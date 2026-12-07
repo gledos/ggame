@@ -380,6 +380,9 @@ extra:
   - icon: fontawesome/brands/x-twitter
     link: https://x.com/gledos_green
     name: gledos Lia green · X
+  - icon: material/rss
+    link: /feed_rss_updated.xml
+    name: 订阅更新（RSS）
   analytics:
     provider: google
     property: G-6NFWGJL748
