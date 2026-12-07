@@ -203,7 +203,7 @@ plugins:
       # 实名制相关
       "catch_the_wind/KOL_前台实名.md": "censorship/实名制.md#kol-前台实名显示"
       "catch_the_wind/KOL-前台实名.md": "censorship/实名制.md#kol-前台实名显示"
-      "censorship/韩国的实名制.md":     "censorship/实名制.md#kol-前台实名显示#韩国的实名制"
+      "censorship/韩国的实名制.md":     "censorship/实名制.md#韩国的实名制"
       "rule/烟花实名制.md":             "censorship/实名制.md#烟花实名制"
       "rule/Sugar_Real_Name.md":        "censorship/实名制.md#白糖实名制"
 
