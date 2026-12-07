@@ -79,8 +79,6 @@ icon: material/home
 
 {{ recent_updates 8 }}
 
-[订阅更新 RSS :material-rss:](feed_rss_updated.xml)
-
 ## 联系方式
 
 > [!abstract] 任何问题都可以联系我：

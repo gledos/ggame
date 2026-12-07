@@ -32,6 +32,11 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
+    /* external_link_icon.css 给所有 href 含「/」的链接的 ::after 设了 height: 1em，
+       会把这层整卡可点的覆盖层压成一行高（首页和子文件夹条目的链接都含「/」） */
+    width: auto;
+    height: auto;
+    overflow: visible;
 }
 .category-listing .post-tags a { position: relative; }
 .category-listing .post-tags:not(:empty),
