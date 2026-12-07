@@ -8,6 +8,8 @@ editor: markdown
 dateCreated: "2021-04-29T16:51:26"
 ---
 
+<!-- 2026-12-07 SEO：本页正文没有任何标题，原模板因此不输出 h1。已改 overrides/partials/content.html，自动用 front matter 的 title 生成 h1，正文未改动。 -->
+
 + [国家电影局明确:加强电影版权保护 依法打击短视频侵权盗版行为 维护电影高质量发展良好网络环境-要闻信息-国家电影局](https://web.archive.org/web/20210429163951/http://www.chinafilm.gov.cn/chinafilm/contents/141/3408.shtml)
 + [国家电影局：整治“XX分钟看电影”行为 - 中新网](https://web.archive.org/web/20210429162301/https://www.chinanews.com/gn/2021/04-29/9466756.shtml)
 + [国家电影局：整治“XX分钟看电影”行为 - 电影局_新浪科技_新浪网](https://web.archive.org/web/20210429162300/https://finance.sina.com.cn/tech/2021-04-29/doc-ikmxzfmk9554426.shtml)

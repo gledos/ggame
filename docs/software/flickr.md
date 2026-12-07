@@ -9,6 +9,8 @@ editor: markdown
 dateCreated: "2020-11-17T03:01:59"
 ---
 
+<!-- 2026-12-07 SEO：本页正文没有任何标题，原模板因此不输出 h1。已改 overrides/partials/content.html，自动用 front matter 的 title 生成 h1，正文未改动。 -->
+
 <!--
 提供图片分享的网路相簿，功能上像是摄影爱好者的小型博客
 -->

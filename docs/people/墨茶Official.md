@@ -9,6 +9,8 @@ editor: markdown
 dateCreated: "2021-01-23T15:21:11"
 ---
 
+<!-- 2026-12-07 SEO：本页正文没有任何标题，原模板因此不输出 h1。已改 overrides/partials/content.html，自动用 front matter 的 title 生成 h1，正文未改动。 -->
+
 墨茶在哔哩哔哩之前还有一个账号，叫TEA黑茶，在2019年12月左右被封禁，可能原因是宣扬左派以及毛主义思想。[^bt_teabm]
 
 [^bt_teabm]: [TEA黑茶的个人空间 - 哔哩哔哩](https://archive.is/vxgqq "https://space.bilibili.com/367407897/dynamic")

@@ -1,0 +1,38 @@
+# 左侧导航（mkdocs.yml 启用了 awesome-nav 插件）。
+# use_index_title：文件夹在导航里显示为它 index.md 的 title，而不是英文文件夹名；子文件夹同样生效。
+# 顺序与主页「板块分类」的分组一致；新增板块文件夹后记得加到这里，否则不会出现在导航里。
+use_index_title: true
+nav:
+  - index.md
+  # 作品
+  - game
+  - text
+  - sound
+  - video
+  - meme
+  # 平台与对象
+  - company
+  - website
+  - software
+  - serviceprovider
+  - technology
+  - people
+  - activities
+  # 审查与规则
+  - censorship
+  - rule
+  - punish
+  - allowlist
+  - blocklist
+  - anti-censorship
+  # 资料与线索
+  - news_archive
+  - research
+  - theme
+  - catch_the_wind
+  - unclear
+  # 站点
+  - tags.md
+  - CODE_OF_CONDUCT.md
+  - warrant_canary.md
+  - mkdocs
