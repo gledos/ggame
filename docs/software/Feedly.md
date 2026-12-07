@@ -1,6 +1,6 @@
 ---
 title: Feedly
-description: 一个RSS聚合器应用程序
+description: "Feedly 是 RSS 聚合器应用，约从2013年起在中国大陆出现访问问题，2014年7月左右443端口被屏蔽，导致无法通过 HTTPS 方式访问。"
 published: true
 date: "2020-10-06T15:03:32"
 tags:

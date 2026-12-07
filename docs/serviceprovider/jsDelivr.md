@@ -1,6 +1,6 @@
 ---
 title: jsDelivr
-description:
+description: "免费公共 CDN 服务，2016年获大陆 ICP 资格，2021年12月失去该资格导致网宿 CDN 停用，2022年4月遭 DNS 污染，域名被解析至 Google、Twitter 等平台 IP，后经撤销与再次污染等反复。"
 published: true
 date: "2022-06-16T08:35:55"
 特殊标签标记: #无标签

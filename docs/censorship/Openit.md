@@ -1,6 +1,6 @@
 ---
 title: "Openit"
-description:
+description: "Openit是免费订阅站点，由三人维护，标语为「致力于打造免费无感的翻墙环境」。核心系统OpenPCRS通过GitHub Action自动收集、测速、筛选代理节点并生成订阅链接，全程无人工干预。"
 published: true
 date: "2022-12-25T14:34:52"
 特殊标签标记: #无标签

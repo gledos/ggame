@@ -1,6 +1,6 @@
 ---
 title: Everything
-description:
+description: "Everything 是 Windows 下的文件搜索工具。LuoYu APT 组织的 WinDealer 通过控制 DNS 请求，使部分用户下载到被植入木马的更新包，木马执行扫描硬盘、访问注册表及 UDP 通讯等操作，相关讨论似受限制。"
 published: true
 date: "2022-09-18T14:22:42"
 特殊标签标记: #无标签

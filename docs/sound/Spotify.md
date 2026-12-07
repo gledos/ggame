@@ -1,6 +1,6 @@
 ---
 title: Spotify
-description:
+description: "Spotify在大陆多次出现网络异常：2022年2月播客《剩余价值》被审查后出现播放故障，2022年5月再次故障并冲上微博热搜。2021年1月因Joe Rogan播客引发虚假信息争议，270名专业人士联名致公开信要求制定政策。"
 published: true
 date: "2022-02-01T11:11:45"
 特殊标签标记: #无标签

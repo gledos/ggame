@@ -1,6 +1,6 @@
 ---
 title: "Goose Goose Duck"
-description:
+description: "《Goose Goose Duck》因玩家使用敏感词名字导致主播被封禁，2023年1月哔哩哔哩发布公告规范直播，并将该游戏列入「不建议直播」名单。"
 published: true
 date: "2023-01-12T22:57:03"
 特殊标签标记: #无标签

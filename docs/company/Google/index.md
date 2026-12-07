@@ -1,6 +1,6 @@
 ---
 title: Google
-description:
+description: "Google公司条目，记录其在中国大陆的多次封锁经历，包括2002年google.com被封锁、2006年google.cn域名劫持事件、敏感词提醒功能、2022年大规模封锁，以及Gmail等内容过滤问题。"
 published: true
 date: "2025-05-13T23:34:54"
 特殊标签标记: #无标签

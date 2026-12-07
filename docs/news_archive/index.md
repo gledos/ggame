@@ -1,8 +1,8 @@
 ---
-title: news_archive
+title: 新闻存档
 search:
   exclude: true
-description:
+description: "新闻存档主要收集讨论「游戏有害论」和批判电子游戏的历史报道，按报道条目查阅当时的措辞、刊载时间与出处。"
 published: true
 date: "2022-02-24T18:16:34"
 特殊标签标记: #介绍与更新页

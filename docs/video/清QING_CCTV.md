@@ -1,6 +1,6 @@
 ---
 title: 清QING CCTV
-description:
+description: "Motion Graphic作品《清QING CCTV》由daidi319创作并发布在Behance，作者声明未授权其他平台转载，有讨论帖询问该作品为何全网消失，链接已永久失效。"
 published: true
 date: "2021-09-16T10:03:40"
 特殊标签标记: #无标签

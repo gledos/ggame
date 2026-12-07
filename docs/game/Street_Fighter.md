@@ -1,6 +1,6 @@
 ---
 title: 街头霸王
-description: 动作天尊卡普空的格斗游戏
+description: "《街头霸王》在中国大陆使用过哪些商标和游戏名？条目对照街机版、国行主机版与手游的命名、角色和服装改动。"
 published: true
 date: "2021-01-05T09:15:26"
 tags:

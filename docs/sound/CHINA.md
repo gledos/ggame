@@ -1,6 +1,6 @@
 ---
 title: CHINA
-description:
+description: "刘乐妍2020年5月在微博透露，花费100万制作的 CHINA MV 从未上线宣传，称「拍坏了，整支都不要了」。MV 制作公司为上海启动音乐文创有限公司，未完成上线的原因不明。"
 published: true
 date: "2021-10-28T15:03:15"
 特殊标签标记: #无标签

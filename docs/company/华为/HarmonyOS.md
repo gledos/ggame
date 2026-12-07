@@ -1,6 +1,6 @@
 ---
 title: HarmonyOS
-description:
+description: "记录 HarmonyOS 的多项争议：纯净模式限制安装第三方应用、OPPO 公关吐槽鸿蒙后离职、发布会在 B 站遭限流、Linux 内核贡献被质疑刷 KPI，以及 HarmonyOS NEXT 的 WebView 上报域名并屏蔽部分网站。"
 published: true
 date: "2024-08-19T16:14:48"
 tags:

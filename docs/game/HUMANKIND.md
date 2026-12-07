@@ -1,6 +1,6 @@
 ---
 title: HUMANKIND
-description:
+description: "历史战略游戏《HUMANKIND》封面图中疑似藏传佛教僧侣形象在发售时被替换，游戏缺少部分族群内容，2021年9月哔哩哔哩和知乎大规模封禁该游戏视频。"
 published: true
 date: "2022-09-12T09:04:53"
 特殊标签标记: #无标签

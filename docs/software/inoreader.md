@@ -1,6 +1,6 @@
 ---
 title: Inoreader
-description: Inoreader是一款基于网络内容和云服务的RSS聚合器
+description: "RSS 聚合器 Inoreader 的大陆访问记录，包括 2014 年网络封锁、2017 年 10 月从 iOS 大陆区 App Store 下架，以及 2020 年 4 月再次被封锁的情况。"
 published: true
 date: "2020-10-06T15:50:32"
 tags:

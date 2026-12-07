@@ -2,7 +2,7 @@
 title: 令状金丝雀
 search:
   exclude: true
-description:
+description: "令状金丝雀是网站声明未收到数据披露要求的机制，名称源自采矿业用金丝雀检测毒气。页面收录2023至2025年间多次带PGP签名的更新记录及停止更新的声明。"
 published: true
 date: "2025-01-21T23:41:38"
 特殊标签标记: #无标签

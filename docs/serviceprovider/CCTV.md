@@ -1,6 +1,6 @@
 ---
 title: CCTV
-description:
+description: "央视2021年端午晚会使用景甜宣传海报时以Photoshop将深V连衣裙修改为普通款式。同年残奥会宣传片《我们是15》在直播中被中断播出。"
 published: true
 date: "2021-06-17T11:15:59"
 特殊标签标记: #无标签

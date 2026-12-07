@@ -1,6 +1,6 @@
 ---
 title: Kindle
-description:
+description: "从亚马逊远程删除奥威尔的电子书，到 Kindle 中国电子书店宣布停止运营，条目梳理数字书籍的访问变化，也收录微博和豆瓣上有关 Kindle 的搜索记录。"
 published: true
 date: "2022-06-13T15:08:25"
 特殊标签标记: #无标签

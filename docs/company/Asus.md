@@ -1,6 +1,6 @@
 ---
 title: 华硕
-description: 一家OEM制造商
+description: "华硕中国分公司小编在社交媒体对 ROG 与 Hololive 联动活动发表不当言论并施压，日本华硕随后取消活动，总公司台湾华硕以内部公开信冷处理，相关媒体报道后被删除。"
 published: true
 date: "2020-12-30T10:02:29"
 tags:

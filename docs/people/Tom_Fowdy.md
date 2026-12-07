@@ -1,6 +1,6 @@
 ---
 title: Tom Fowdy
-description:
+description: "英国评论员 Tom Fowdy 2021年11月在RT发文批评西方对华宣传战，随后被CGTN取消供稿资格，他在微博表达不满并请求读者联名致信，这些微博后来也被删除。"
 published: true
 date: "2022-06-14T12:14:26"
 特殊标签标记: #无标签

@@ -1,6 +1,6 @@
 ---
 title: Behance
-description:
+description: "记录Adobe旗下创意展示平台Behance在大陆的经历：2018年起多次被墙，2022年8月限制大陆注册账号访问，有消息指与内容审查合规要求有关。"
 published: true
 date: "2022-08-17T06:45:46"
 特殊标签标记: #无标签

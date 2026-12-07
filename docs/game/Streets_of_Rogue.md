@@ -1,6 +1,6 @@
 ---
 title: Streets of Rogue
-description:
+description: "《Streets of Rogue》手机移植中文版为通过审核做了大量文字替换，如「警察」改为「队长」、「香烟」改为「棒棒糖」、「杀死」改为「击败」，并移除了肢解与血液效果。"
 published: true
 date: "2022-02-05T00:17:24"
 特殊标签标记: #无标签

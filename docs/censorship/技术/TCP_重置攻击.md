@@ -1,6 +1,6 @@
 ---
 title: TCP重置攻击
-description:
+description: "TCP 连接为何会在访问过程中突然中断？条目整理了有关 TCP 重置与网络审查的历史记录、术语和公开研究。"
 published: true
 date: "2022-06-13T14:05:53"
 特殊标签标记: #无标签

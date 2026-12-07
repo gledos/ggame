@@ -1,6 +1,6 @@
 ---
 title: H萌娘
-description:
+description: "H萌娘是以ACG、色情与政治为主题的MediaWiki百科，2016年建立以安置敏感条目，记录其2022年9月因管理员被调查而关闭及后续两次分叉复活。"
 published: true
 date: "2023-01-09T17:17:59"
 特殊标签标记: #无标签

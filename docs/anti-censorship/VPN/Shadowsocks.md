@@ -1,6 +1,6 @@
 ---
 title: Shadowsocks
-description:
+description: "Shadowsocks 作者 clowwindy 于2015年8月22日清空全部仓库历史，仅留「Removed according to regulations」字样，并在 Issues 中称警方要求其停止开发并删除代码。因仓库已转移至 Shadowsocks 组织，删库未严重影响项目后续开发。"
 published: true
 date: "2023-11-04T20:56:19"
 tags:

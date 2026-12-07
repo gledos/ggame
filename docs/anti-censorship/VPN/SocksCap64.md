@@ -1,6 +1,6 @@
 ---
 title: SocksCap64
-description:
+description: "基于 DLL 注入的代理工具 SocksCap64 与 SSTap 于2017年11月左右停止开发，作者称硬盘烧毁致数据丢失。此后官网被改为游戏网站，下载链接取消，作者推特设为私密，并添加免责声明撇清与代理销售的关系。"
 published: true
 date: "2023-09-17T18:48:17"
 tags:

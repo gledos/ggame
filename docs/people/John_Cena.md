@@ -1,6 +1,6 @@
 ---
 title: John Cena
-description:
+description: "《速度与激情9》主演John Cena因称台湾为国家引发中国网友不满，随后录制中文道歉视频，自称「赵喜娜」表示「很爱中国」，多家媒体均有报道。"
 published: true
 date: "2021-06-02T03:40:14"
 tags:

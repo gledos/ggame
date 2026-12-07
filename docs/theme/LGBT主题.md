@@ -1,6 +1,6 @@
 ---
 title: LGBT 主题
-description:
+description: "LGBT 主题条目按清单、阴柔化男性与女权相关板块编排，收录 2013 年浙大 BBS 禁同性征友、《彩虹伴我心》下架及范坡坡诉广电总局案、2016 年网剧下架、《网络视听节目内容审核通则》等事件。"
 published: true
 date: "2025-02-04T23:37:29"
 tags:

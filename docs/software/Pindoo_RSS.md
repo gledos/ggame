@@ -1,6 +1,6 @@
 ---
 title: 品读RSS
-description:
+description: "品读RSS 是 iOS 端中文 RSS 阅读器，在本地订阅和第三方 Inoreader 中均存在对煎蛋、纽约时报中文网、BBC 等来源的文章审查。作者称因违反苹果规则从大陆区下架，2021年1月回复用户称已移除审查。"
 published: true
 date: "2022-07-05T13:01:47"
 tags:

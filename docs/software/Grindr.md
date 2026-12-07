@@ -1,6 +1,6 @@
 ---
 title: Grindr
-description:
+description: "Grindr 是男性同性社交软件，2009年发布，被昆仑科技收购后首次公开上市失败，2020年1月27日从 App Store 大陆区下架。"
 published: true
 date: "2022-02-01T21:54:06"
 tags:

@@ -1,6 +1,6 @@
 ---
 title: "Notion"
-description:
+description: "Notion 是一款集笔记、知识库、数据表格等功能于一体的协作应用，2016年发布1.0版本。2020年5月25日曾被GFW屏蔽，联合创始人Ivan发邮件告知大陆用户部分恢复情况，并承诺确保信息安全与稳定性。"
 published: true
 date: "2023-01-29T13:47:15"
 特殊标签标记: #无标签

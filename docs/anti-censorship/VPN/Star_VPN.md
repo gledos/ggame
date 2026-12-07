@@ -1,6 +1,6 @@
 ---
 title: Star VPN
-description:
+description: "Star VPN 官方推特于2017年7月29日发文称，苹果将 App Store 大陆区所有 VPN 应用下架。"
 published: true
 date: "2022-07-03T19:02:11"
 tags:

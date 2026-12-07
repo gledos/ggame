@@ -1,6 +1,6 @@
 ---
-title: people
-description:
+title: 人物
+description: "人物板块按人名整理作品、账号及公共言论受到限制的记录。除独立人物条目外，也收录篇幅较短的个案与原始出处。"
 published: true
 date: "2025-09-22T22:52:17"
 特殊标签标记: #介绍与更新页

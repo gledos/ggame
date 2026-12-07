@@ -1,6 +1,6 @@
 ---
 title: The Wall 墙
-description: 一款禅意游戏
+description: "国产独立游戏《墙》以审查为主题，2017年上线Steam后不久在大陆区下架，作者玫瑰狗称被「批评教育」。相关介绍页面、视频和文章陆续被移除，2018年10月全球所有地区均停止销售。"
 published: true
 date: "2022-06-13T15:07:36"
 tags:

@@ -1,6 +1,6 @@
 ---
 title: 淨體
-description:
+description: "《淨體》是港区开发者一人制作的游戏，记录其预计无法在 Steam 大陆区上架的情况及相关募资资讯。"
 published: true
 date: "2022-06-13T15:02:35"
 tags:

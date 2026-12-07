@@ -1,6 +1,6 @@
 ---
 title: 因为版号而暂时下架 Steam 大陆区
-description:
+description: "Steam 大陆区因版号暂时下架的游戏清单，含《中国式家长》《非一般职场》等常规条目与《宅人传说》《离玥传》等特殊情形，并附 Keylol 用户万狐飞仙整理的锁区未归游戏列表。"
 published: true
 date: "2021-10-30T10:48:25"
 tags:

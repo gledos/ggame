@@ -1,6 +1,6 @@
 ---
 title: Telegram
-description:
+description: "Telegram 是一款注重安全与隐私的商业即时通讯软件。条目记录了其被审查的多项事件：2021年 Apple 要求移除含性暗示的动态贴纸、德国因频道内容封锁部分用户、2022年测试版被发现新增华为推送服务。"
 published: true
 date: "2023-09-17T18:44:43"
 tags:

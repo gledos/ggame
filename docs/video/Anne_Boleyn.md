@@ -1,6 +1,6 @@
 ---
 title: Anne Boleyn
-description:
+description: "2021年上线的电视剧《安妮·博林》因角色选角引发大量差评，IMDb评分一度跌至不足2分，后疑因平台增加隐藏高分使均分回升至6分左右。"
 published: true
 date: "2021-11-07T10:42:33"
 特殊标签标记: #无标签

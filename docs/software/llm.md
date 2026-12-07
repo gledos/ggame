@@ -1,6 +1,6 @@
 ---
 title: "LLM"
-description:
+description: "大型语言模型条目，记录 ChatGPT 自 2022 年推出后在微信、淘宝等平台遭封禁或整改的经过，以及越狱、算法备案、AI 绘画封禁和 vivo 蓝心等相关事件。"
 published: true
 date: "2025-05-24T21:54:01"
 特殊标签标记: #无标签

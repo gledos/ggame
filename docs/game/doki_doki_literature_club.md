@@ -1,6 +1,6 @@
 ---
 title: 心跳文学部
-description:
+description: "Steam免费心理恐怖游戏。记录2018年科里斯事件引发哔哩哔哩封禁，DDLC等关键词被屏蔽，二创急剧萎缩，直到2019年UP主发起「多多理财」替代名称才恢复。"
 published: true
 date: "2024-06-02T00:29:55"
 特殊标签标记: #无标签

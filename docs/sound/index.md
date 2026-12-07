@@ -1,6 +1,6 @@
 ---
-title: sound
-description:
+title: 声音
+description: "声音板块按歌曲、演出与音频平台整理音乐发行、歌词和播放限制的记录，也收录 Spotify 等服务的相关事件。"
 published: true
 date: "2025-07-01T23:07:25"
 特殊标签标记: #介绍与更新页

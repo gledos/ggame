@@ -1,6 +1,6 @@
 ---
 title: 還願
-description: 赤燭遊戲开发的恐怖游戏
+description: "赤烛游戏恐怖游戏《還願》的相关记录，包括豆瓣删除页面、Bangumi 锁定页面，以及 2020 年 12 月 GOG 因中国玩家不满而宣布停止上架该游戏的经过与各方反应。"
 published: true
 date: "2022-06-13T14:53:20"
 tags:

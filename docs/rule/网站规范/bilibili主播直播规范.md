@@ -2,7 +2,7 @@
 title: bilibili主播直播规范
 search:
   exclude: true
-description:
+description: "哔哩哔哩主播直播规范收录V2.3至V2.7（含鹅鸭杀修订版）共六个版本，最新版本发布于2023年1月12日。规范基于《哔哩哔哩弹幕网用户使用协议》等制定，明确禁止行为界限，涵盖政治、文化、内容等多个维度的基本原则。"
 published: true
 date: "2022-09-15T08:42:59"
 特殊标签标记: #无标签

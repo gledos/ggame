@@ -1,6 +1,6 @@
 ---
 title: 百合会Yamibo
-description: 专注于百合题材的ACGN的网站
+description: "百合会Yamibo是专注于百合题材的ACGN小说网站。约2020年12月起其微信公众号「300百合会」无理由停更，论坛链接消失。站内顶置了关于禁止政治内容的公告，未登录用户无法查看。"
 published: true
 date: "2020-12-07T14:32:37"
 tags:

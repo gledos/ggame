@@ -1,6 +1,6 @@
 ---
 title: Riders Republic
-description:
+description: "《极限国度》简中译名刻意避免「共和国」一词，繁中则译为《極限共和國》，与华硕「玩家共和国」／「玩家国度」情况类似。"
 published: true
 date: "2024-02-22T23:35:15"
 特殊标签标记: #无标签

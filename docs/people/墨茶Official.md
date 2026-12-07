@@ -1,6 +1,6 @@
 ---
 title: 墨茶Official
-description: 哔哩哔哩视频博主
+description: "哔哩哔哩UP主墨茶Official此前另有一账号TEA黑茶，约在2019年12月被封禁，可能原因是宣扬左派及毛主义思想。"
 published: true
 date: "2021-01-23T15:21:11"
 tags:

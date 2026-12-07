@@ -1,6 +1,6 @@
 ---
 title: Pan Piano
-description:
+description: "Pan Piano 是 YouTuber 小p的频道，以 Cosplay 动画角色并弹奏对应钢琴曲为特色。页面记录其《我的英雄学院》演奏视频删除、因直称「日台友好」引发争议、B站封面审核双重标准，以及最终视频与动态全部消失的事件。"
 published: true
 date: "2022-10-03T16:42:52"
 tags:

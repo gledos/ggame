@@ -1,6 +1,6 @@
 ---
 title: reddit
-description: 曾经超酷的先进论坛
+description: "Reddit是社交新闻聚合平台，约2018年8月在大陆遭到DNS污染，多个中文论坛用户先后确认无法直接访问。"
 published: true
 date: "2021-01-05T14:17:15"
 tags:

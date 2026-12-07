@@ -1,6 +1,6 @@
 ---
 title: SCP 基金会
-description:
+description: "记录 SCP 基金会中文分部在大陆的经历：2021年被列入「儿童邪典」清理范围，SCPCN 随即修改规则限制内容，2023年9月哔哩哔哩重新解封 SCP 相关推送。"
 published: true
 date: "2021-05-01T15:38:17"
 特殊标签标记: #无标签

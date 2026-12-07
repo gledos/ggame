@@ -1,6 +1,6 @@
 ---
 title: New Slave
-description:
+description: "说唱爱好者方略ASTRO发布歌曲《New Slave》后获得关注，随后发表中英文声明，称写作本意是反思与悲伤而非批判分裂，并主动关闭YouTube频道以冷静。声明指出其他平台转发内容不代表其本人立场。"
 published: true
 date: "2022-04-18T22:46:58"
 特殊标签标记: #无标签

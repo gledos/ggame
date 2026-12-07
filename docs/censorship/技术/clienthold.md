@@ -1,6 +1,6 @@
 ---
 title: "clientHold"
-description:
+description: "记录域名注册商设置 clientHold 状态导致网站无法访问的多起事件，包括 2009 年牛博网因有害信息被万网暂停域名解析、电玩巴士与多玩游戏网同期遭遇 clientHold，以及 2010 年新网对多个域名设置该状态等案例。"
 published: true
 date: "2025-05-25T21:51:45"
 特殊标签标记: #无标签

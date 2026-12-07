@@ -1,6 +1,6 @@
 ---
 title: VPN
-description:
+description: "VPN 条目汇编，记录因不可抗力终止维护的代理软件时间线，包括 Shadowsocks、Trojan-Qt5、Clash.NET、Netch 及 Clash for Windows 的删库或停更事件，并列出主流 VPN 应用的归属地信息。"
 published: true
 date: "2023-11-04T16:27:06"
 特殊标签标记: #无标签

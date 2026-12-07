@@ -1,6 +1,6 @@
 ---
 title: Admonition
-description:
+description: "页面梳理 Admonition 提示框的标记语法差异：Material for MkDocs 使用三感叹号，Microsoft Docs 和 Obsidian 使用基于引用的语法。记录了通过 mkdocs-callouts 插件统一语法的方法，以及 2022 年 5 月前后免费启用自定义 Admonition 图标的情况。"
 published: true
 date: "2022-06-14T17:27:45"
 特殊标签标记: #无标签

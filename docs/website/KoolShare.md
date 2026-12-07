@@ -1,6 +1,6 @@
 ---
 title: KoolShare
-description: 主要讨论软路由的论坛
+description: "KoolShare 是一个以软路由讨论为主的论坛，因技术升级和架构调整而关闭。"
 published: true
 date: "2021-10-10T23:08:14"
 tags:

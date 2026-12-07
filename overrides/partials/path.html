@@ -1,0 +1,26 @@
+{% macro crumb(name, href, position) %}
+  <li class="md-path__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+    {% if href %}
+      <a class="md-path__link" itemprop="item" href="{{ href | url }}"><span itemprop="name">{{ name | e }}</span></a>
+    {% else %}
+      <span class="md-ellipsis" aria-current="page" itemprop="name">{{ name | e }}</span>
+    {% endif %}
+    <meta itemprop="position" content="{{ position }}">
+  </li>
+{% endmacro %}
+
+{% if page and page.url and not page.is_homepage and page.url != nav.homepage.url and "path" not in (page.meta.hide or []) %}
+  <nav class="md-path" aria-label="面包屑导航">
+    <ol class="md-path__list" itemscope itemtype="https://schema.org/BreadcrumbList">
+      {{ crumb("首页", nav.homepage.url, 1) }}
+      {% set trail = namespace(position=2) %}
+      {% for section in page.ancestors | reverse %}
+        {% for entry in section.children if entry.is_index and entry.url != page.url %}
+          {{ crumb(entry.title, entry.url, trail.position) }}
+          {% set trail.position = trail.position + 1 %}
+        {% endfor %}
+      {% endfor %}
+      {{ crumb(page.title, none, trail.position) }}
+    </ol>
+  </nav>
+{% endif %}

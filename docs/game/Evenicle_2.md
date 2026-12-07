@@ -1,6 +1,6 @@
 ---
 title: 夏娃年代记2
-description:
+description: "Alicesoft 的《夏娃年代记2》于 2021 年 2 月宣布无法在 Steam 上发布完整英文版，仅以临床试验版形式上架。"
 published: true
 date: "2022-06-13T15:01:51"
 tags:

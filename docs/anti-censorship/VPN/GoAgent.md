@@ -1,6 +1,6 @@
 ---
 title: "GoAgent"
-description:
+description: "记录代理软件GoAgent，使用Python和Google App Engine SDK编写，用法与Shadowsocks相似，需部署服务端，主要依赖Google App Engine环境。"
 published: true
 date: "2023-10-24T17:16:58"
 特殊标签标记: #无标签

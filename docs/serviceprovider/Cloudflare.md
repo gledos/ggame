@@ -1,6 +1,6 @@
 ---
 title: Cloudflare
-description:
+description: "Cloudflare 是经营 CDN 及分布式域名解析的服务商，曾与百度、京东云合作。条目记录其停止服务 8chan、官网遭 DNS 劫持、Pages 与 Workers 被封锁、部分地区屏蔽 IP 及「假墙」机制等事件。"
 published: true
 date: "2024-06-12T00:20:24"
 特殊标签标记: #无标签

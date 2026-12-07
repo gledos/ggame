@@ -1,6 +1,6 @@
 ---
 title: GFWatch
-description:
+description: "记录多伦多公民实验室等机构的研究员创建GFWatch平台测量中国防火长城的DNS审查情况，9个月内测试5.34亿域名，发现31.1万个被审查域名及首次观察到的基于地理位置的封锁行为。"
 published: true
 date: "2022-06-13T13:48:45"
 tags:

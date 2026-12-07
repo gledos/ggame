@@ -1,6 +1,6 @@
 ---
-title: punish
-description:
+title: 处罚
+description: "处罚板块汇集公开通报、约谈和执法个案，包括应用收集个人信息、网络服务经营及其他互联网管理事件。"
 published: true
 date: "2021-08-21T19:08:43"
 特殊标签标记: #介绍与更新页

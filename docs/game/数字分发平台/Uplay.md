@@ -1,6 +1,6 @@
 ---
 title: Uplay
-description: 育碧的游戏平台客户端
+description: "育碧游戏平台的陆服问题记录。2014 年大陆 IP 被封锁 U 点功能，2017 年改版后才正式支持简体中文与人民币结算。另记 EPIC 商城赠送《看门狗2》时因未国区发行而替换为其他游戏。"
 published: true
 date: "2020-09-30T09:42:29"
 tags:

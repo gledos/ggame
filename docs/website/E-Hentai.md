@@ -1,6 +1,6 @@
 ---
 title: E-Hentai
-description: 世界知名的非营利性质的网络同人志分享网站
+description: "E-Hentai 为非营利网络同人志分享网站，记录其表站约2015年被封、里站2020年11月起遭DNS污染、12月起遭SNI阻断等大陆访问受限情况。"
 published: true
 date: "2021-01-18T16:09:34"
 tags:

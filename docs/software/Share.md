@@ -1,6 +1,6 @@
 ---
 title: Share
-description:
+description: "Share 是微博第三方客户端，2021年7月9日因「不可抗拒因素」停止维护并从应用市场下线，作者称其「始终算不上合规产品」，付费未到期用户可申请退款。"
 published: true
 date: "2021-07-10T11:31:52"
 tags:

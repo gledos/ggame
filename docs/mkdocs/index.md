@@ -1,6 +1,6 @@
 ---
 title: mkdocs
-description:
+description: "游戏和谐 Wiki 使用 MkDocs 时留下的建站笔记，涵盖 Markdown 写法、提示框、自定义 404 页面，以及构建过程中遇到的问题。"
 published: true
 date: "2021-11-03T17:03:07"
 特殊标签标记: #介绍与更新页

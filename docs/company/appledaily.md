@@ -1,6 +1,6 @@
 ---
 title: appledaily
-description:
+description: "《苹果日报》于 2021 年 6 月 23 日午夜停止纸质报纸印刷与电子版发行，旗下各社交平台账号随即停用，官方通知提醒读者注意辨别未开设的新账号。"
 published: true
 date: "2021-06-23T22:28:20"
 特殊标签标记: #无标签

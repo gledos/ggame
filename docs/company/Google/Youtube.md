@@ -1,6 +1,6 @@
 ---
 title: Youtube
-description:
+description: "2021年11月11日，YouTube官方公布新政策，停止公开显示倒赞（dislike）数量，改为仅创作者本人可查看。"
 published: true
 date: "2021-11-11T15:09:44"
 特殊标签标记: #无标签

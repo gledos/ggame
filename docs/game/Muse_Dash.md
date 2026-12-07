@@ -1,6 +1,6 @@
 ---
 title: Muse Dash
-description:
+description: "《喵斯快跑》为心动网络发行的音乐节奏游戏。2020 年 hololive 赤井心直播该游戏后引发炎上，心动网络声明限制 hololive 主播直播其游戏。"
 published: true
 date: "2022-10-13T16:51:17"
 tags:

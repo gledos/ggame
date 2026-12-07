@@ -1,6 +1,6 @@
 ---
 title: MOJi辞書
-description:
+description: "MOJi辞書于2022年3月23日宣布因法律法规和整改要求，将下架新闻文章阅读板块及第三方网页搜索功能，B站平台账号内容不受影响。"
 published: true
 date: "2022-04-09T14:53:01"
 特殊标签标记: #无标签

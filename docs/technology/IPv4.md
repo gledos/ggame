@@ -1,6 +1,6 @@
 ---
 title: IPv4
-description:
+description: "2020年7月1日起，电信公告对在网及新增普通宽带只提供动态 IPv6 地址、不再提供公网 IPv4 地址，以推进 IPv6 规模部署。"
 published: true
 date: "2021-10-17T23:15:11"
 特殊标签标记: #无标签

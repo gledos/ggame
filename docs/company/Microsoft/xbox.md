@@ -1,6 +1,6 @@
 ---
 title: "Xbox"
-description: 微软的游戏主机 Xbox，其国行版本锁区与解锁的历史，以及其他的审查、隐私问题情况。
+description: "微软 Xbox 从尝试进入中国大陆到推出国行 Xbox One，经历了哪些市场和地区限制？条目还记录了 Xbox 360 测试版的追踪标记与国服实名认证。"
 published: true
 date: "2024-05-10T23:55:51"
 tags:

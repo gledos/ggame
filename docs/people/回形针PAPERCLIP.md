@@ -1,6 +1,6 @@
 ---
 title: 回形针PAPERCLIP
-description:
+description: "科普视频频道回形针PAPERCLIP于2021年7月14日在哔哩哔哩、微博、知乎等多平台账号被下架，此后哔哩哔哩上的视频也彻底无法观看。"
 published: true
 date: "2022-06-13T15:11:02"
 特殊标签标记: #无标签

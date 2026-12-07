@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ggame.gledos.science/sitemap.xml
+
+# Markdown guide: https://ggame.gledos.science/llms.txt

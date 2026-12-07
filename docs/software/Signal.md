@@ -1,6 +1,6 @@
 ---
 title: Signal
-description: 一款流行的端对端加密即时通讯软件
+description: "Signal 是端对端加密即时通讯软件，在大陆长期存在验证码收不到、网络劣化等问题。2021年3月15日前后被彻底封锁，用户需翻墙使用，此前曾因微信在美将被封禁而下载量激增。"
 published: true
 date: "2021-03-18T12:05:47"
 tags:

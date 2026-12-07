@@ -1,6 +1,6 @@
 ---
 title: "恋爱Flops"
-description:
+description: "原创动画《恋爱Flops》女主角Ilya的国籍在漫画不同章节分别写为保加利亚和俄罗斯，有推测认为与俄罗斯入侵乌克兰有关，制作方试图回避提及俄罗斯。"
 published: true
 date: "2022-11-25T18:20:03"
 特殊标签标记: #无标签

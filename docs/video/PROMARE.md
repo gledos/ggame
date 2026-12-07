@@ -1,6 +1,6 @@
 ---
 title: PROMARE
-description: TRIGGER制作的原创动画电影
+description: "TRIGGER制作的原创动画电影《PROMARE》在中国大陆点映时似乎未被删减，包括男男接吻场景均完整保留。"
 published: true
 date: "2022-07-15T12:34:52"
 tags:

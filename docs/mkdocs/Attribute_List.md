@@ -1,6 +1,6 @@
 ---
 title: "Attribute List"
-description:
+description: "Attribute List 是 Maruku 渲染器设计的 Markdown 扩展语法，用于为元素添加 HTML 属性。页面记录了在 ggame 中实现萌娘百科式「黑幕」效果的方法，包括自定义主题覆盖、锚点跳转和图片背景色等用法。"
 published: true
 date: "2024-12-31T23:04:01"
 特殊标签标记: #无标签

@@ -1,6 +1,6 @@
 ---
 title: "IMSI 拦截器"
-description:
+description: "IMSI拦截器俗称Stingray，可伪装成基站捕获手机IMSI以获取元数据甚至实施中间人攻击。页面引述了对郑州千玺广场2023年10月安装此类设备的分析，称步行人群采集率可达95%。"
 published: true
 date: "2023-11-01T12:48:30"
 特殊标签标记: #无标签

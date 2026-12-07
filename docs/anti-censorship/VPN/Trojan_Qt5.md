@@ -1,6 +1,6 @@
 ---
 title: "Trojan-Qt5"
-description:
+description: "Trojan-Qt5 是基于 Qt5 的 Trojan GUI 客户端。2020年7月29日作者将仓库 README 改为「Removed due to regulationn」并删除全部内容，随后在 Telegram 群发出喝茶表情后失联，社区推测其被约谈。"
 published: true
 date: "2023-11-06T12:55:34"
 tags:

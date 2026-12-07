@@ -1,6 +1,6 @@
 ---
 title: 煎蛋网
-description:
+description: "煎蛋网在 2018 至 2019 年间多次面临关停风险，站长 sein 记录了因历史文章涉黄涉暴及段子被举报而受到的约谈、停业整顿和人工审核等整改措施。"
 published: true
 date: "2022-06-27T09:22:20"
 tags:

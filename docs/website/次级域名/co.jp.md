@@ -1,6 +1,6 @@
 ---
 title: co.jp
-description: 日本流行的「用法是顶级域名的实际二级域名」
+description: "2012年6月，日本co.jp域名疑被中国封锁约30小时，日本雅虎、读卖新闻等无法访问，使用.com和.jp地址的网站不受影响，随后封锁停止。"
 published: true
 date: "2020-12-02T09:58:30"
 tags:

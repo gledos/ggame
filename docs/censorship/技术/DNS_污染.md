@@ -1,6 +1,6 @@
 ---
 title: DNS 污染
-description:
+description: "介绍DNS污染的三种形式——缓存服务器污染、抢答和劫持的原理与应对方案，包括更换DNS、忽略错误IP、使用加密协议等，并记录了2010年智利DNS管理员发现异常等案例。"
 published: true
 date: "2023-10-25T22:14:31"
 tags:

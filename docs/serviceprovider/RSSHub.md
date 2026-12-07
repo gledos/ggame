@@ -1,6 +1,6 @@
 ---
 title: RSSHub
-description: 一个开源、简单易用、易于扩展的 RSS 生成器，可以给任何奇奇怪怪的内容生成 RSS 订阅源
+description: "RSSHub 是 DIYgod 发起的开源 RSS 生成器，可以将网站内容转换成订阅源。项目的 GitHub 讨论记录了用户反映域名受到 DNS 污染的情况。"
 published: true
 date: "2020-10-06T14:35:55"
 tags:

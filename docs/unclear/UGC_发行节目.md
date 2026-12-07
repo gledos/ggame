@@ -1,6 +1,6 @@
 ---
 title: "UGC 发行节目"
-description:
+description: "介绍 UGC 发行节目模式，即版权持有者通过用户投稿渠道发布作品，涵盖 YouTube 动画频道（如 FUNimation）和哔哩哔哩从盗版上传到版权清洗、先审后播后版权方直接投稿的演变。"
 published: true
 date: "2024-04-13T23:13:46"
 特殊标签标记: #无标签

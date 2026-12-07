@@ -1,6 +1,6 @@
 ---
 title: 韵律源点Arcaea
-description:
+description: "音乐游戏《韵律源点 Arcaea》于 2020 年 12 月因 App Store 大陆区大规模下架事件而受波及，无法更新和登录，只能离线游玩，需等待大陆厂商代理方可重新上架。"
 published: true
 date: "2021-01-10T13:23:43"
 特殊标签标记: #无标签

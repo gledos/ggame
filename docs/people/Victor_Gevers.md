@@ -1,6 +1,6 @@
 ---
 title: Victor Gevers
-description:
+description: "安全研究员 Victor Gevers 在 2019 年披露了 SenseNets 的个人信息暴露事件。条目收录他的公开记录，以及有关校园数据和社交网络监控的后续发现。"
 published: true
 date: "2022-11-04T07:04:40"
 特殊标签标记: #无标签

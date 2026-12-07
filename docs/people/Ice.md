@@ -1,6 +1,6 @@
 ---
 title: Ice
-description: 前雷亚游戏音乐总监
+description: "前雷亚游戏音乐总监Ice因自作曲《Telegraph : 1344 7609 2575》中被发现以摩斯电码暗藏「光复香港」信息而离职，专辑下架，《Cytus II》中国版一度停服并删除六首歌曲。"
 published: true
 date: "2022-06-14T12:14:28"
 tags:

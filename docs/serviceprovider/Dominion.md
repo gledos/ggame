@@ -1,6 +1,6 @@
 ---
 title: Dominion
-description:
+description: "Dominion 是美国大选计票系统供应商。条目记录有专家发现其子域名解析指向中国泉州数据中心一事，以及由此在保守派媒体和社交媒体引发的讨论与报道。"
 published: true
 date: "2020-11-24T09:36:40"
 特殊标签标记: #无标签

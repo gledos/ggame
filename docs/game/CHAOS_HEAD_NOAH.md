@@ -1,6 +1,6 @@
 ---
 title: CHAOS;HEAD NOAH
-description:
+description: "CHAOS;HEAD NOAH 的 Steam 版本于 2022 年 9 月因 Valve 要求修改内容而宣布终止发售，欧美玩家发起 #SaveChaosHead 运动并联署请愿，约一周后 Spike Chunsoft 宣布 Steam 同意以原样发布。"
 published: true
 date: "2022-10-24T17:47:41"
 特殊标签标记: #无标签

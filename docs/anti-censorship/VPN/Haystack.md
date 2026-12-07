@@ -1,6 +1,6 @@
 ---
 title: "Haystack"
-description:
+description: "记录2009年发行的代理程序Haystack，专为伊朗用户提供未过滤互联网访问，因开发者采用隐晦式安全策略闭源开发，被密码学专家发现严重漏洞后随开发者离职而消失。"
 published: true
 date: "2023-05-06T14:22:16"
 特殊标签标记: #无标签

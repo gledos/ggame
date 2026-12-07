@@ -1,6 +1,6 @@
 ---
 title: TCPioneer
-description:
+description: "TCPioneer 是 Macronut 制作的 Windows TCP 保护程序，通过特制报文绕过 GFW 审查，2022年初更名为 GhosTCP。2022年9月 Fork 版本维护者 850710247liu 删除了 GitHub 帐号。"
 published: true
 date: "2022-09-07T09:36:02"
 特殊标签标记: #无标签

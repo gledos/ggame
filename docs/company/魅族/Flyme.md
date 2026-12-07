@@ -1,6 +1,6 @@
 ---
 title: Flyme
-description:
+description: "Flyme是魅族开发的Android手机操作系统。2017年5月有用户发现Flyme6截图功能在暗色界面下附带含设备信息的二维码水印，魅族官方称系内测遗留的工作疏漏，用于追溯泄密来源。"
 published: true
 date: "2022-02-19T15:51:06"
 tags:

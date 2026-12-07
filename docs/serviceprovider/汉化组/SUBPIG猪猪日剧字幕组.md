@@ -1,6 +1,6 @@
 ---
 title: SUBPIG猪猪日剧字幕组
-description:
+description: "记录SUBPIG猪猪日剧字幕组于2022年3月11日发布公告，称应有关部门要求关闭网站及所有影视内容，今后转向资讯、新闻类内容。"
 published: true
 date: "2022-03-12T12:15:37"
 特殊标签标记: #无标签

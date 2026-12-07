@@ -1,6 +1,6 @@
 ---
 title: Netch
-description:
+description: "Windows 代理客户端 Netch 支持多种代理模式与协议。2021年11月主要作者删除 master 分支、隐藏组织并宣布停更，仓库被存档只读。2022年3月发布 1.9.5 版本，6月 Telegram 频道称等待有缘人提交新界面后恢复正常状态。"
 published: true
 date: "2023-11-04T15:21:14"
 tags:

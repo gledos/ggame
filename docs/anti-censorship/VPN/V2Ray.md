@@ -1,6 +1,6 @@
 ---
 title: "V2Ray"
-description:
+description: "V2Ray 是支持多协议的代理工具核心，原创 VMess 协议。创始人 Victoria Raymond 于2019年3月失踪，组织成员随后创建 V2Fly 组织继续维护。2023年11月因 GitHub 故障出现仓库 404，V2Fly 团队公告澄清为临时网络问题。"
 published: true
 date: "2023-11-05T22:20:22"
 特殊标签标记: #无标签

@@ -1,6 +1,6 @@
 ---
 title: App Store
-description:
+description: "概述App Store作为苹果设备唯一应用发行平台的地位，记录封禁自由门开发者账号、版号要求、移除VPN应用、下架阅读和社交软件等事件。"
 published: true
 date: "2024-04-21T14:21:26"
 特殊标签标记: #无标签

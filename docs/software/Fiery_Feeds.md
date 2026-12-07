@@ -1,6 +1,6 @@
 ---
 title: Fiery Feeds
-description: 非常专业的 RSS 阅读器
+description: "RSS 阅读器 Fiery Feeds 与 Reeder 一同从苹果中国区 App Store 下架，与同期新闻类应用下架情况类似。"
 published: true
 date: "2020-10-06T14:23:25"
 tags:

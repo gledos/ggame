@@ -1,6 +1,6 @@
 ---
 title: CODING
-description:
+description: "CODING是2014年成立的代码托管平台，2019年被腾讯云收购。2020年1月起Pages的HTTPS等功能需实名认证，2022年5月又要求团队实名认证后才能使用文件网盘和Wiki等共享资源。"
 published: true
 date: "2022-07-03T09:25:53"
 特殊标签标记: #无标签

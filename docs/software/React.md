@@ -1,6 +1,6 @@
 ---
 title: React
-description:
+description: "React 官网于2022年3月3日出现支持乌克兰的顶部公告后，GitHub Issues 被大量中文讨论占据，用户要求移除公告或谴责美国，涉及反战、讽刺等多种立场表达。"
 published: true
 date: "2022-03-03T18:44:46"
 特殊标签标记: #无标签

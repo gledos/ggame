@@ -1,0 +1,29 @@
+"""Serve the built Wiki locally, including its custom GitHub Pages 404 page."""
+from functools import partial
+from http import HTTPStatus
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parent / "site"
+
+
+class PreviewHandler(SimpleHTTPRequestHandler):
+    def send_error(self, code, message=None, explain=None):
+        if code != HTTPStatus.NOT_FOUND:
+            return super().send_error(code, message, explain)
+        try:
+            page = (SITE / "404.html").read_bytes()
+        except FileNotFoundError:
+            return super().send_error(code, message, explain)
+        self.send_response(code)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(page)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(page)
+
+
+if __name__ == "__main__":
+    handler = partial(PreviewHandler, directory=SITE)
+    with ThreadingHTTPServer(("127.0.0.1", 8765), handler) as server:
+        server.serve_forever()

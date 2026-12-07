@@ -1,6 +1,6 @@
 ---
 title: GitHub
-description:
+description: "GitHub 是在线软件源代码托管平台，记录其被大陆多次封锁与网络劣化的经过，包括2021年端口封禁、2022年广东DNS解析异常、2024年SSH封锁及解除等事件。"
 published: true
 date: "2025-05-01T17:29:23"
 tags:

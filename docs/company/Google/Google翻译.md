@@ -1,6 +1,6 @@
 ---
 title: Google翻译
-description:
+description: "Google翻译自2006年起提供服务，使用自有翻译引擎。2014年大陆大规模干扰Google服务后，翻译因.cn域名和境内服务器仍可正常使用。2022年9月Chrome内置翻译的直连通道也失效。"
 published: true
 date: "2022-09-29T15:41:05"
 特殊标签标记: #无标签

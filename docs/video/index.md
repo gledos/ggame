@@ -1,6 +1,6 @@
 ---
-title: video
-description:
+title: 视频
+description: "按片名或活动查阅电影、电视剧、动画和颁奖典礼的播映、剪辑与下架记录，也收录尚未单独成篇的影像作品个案。"
 published: true
 date: "2025-09-22T23:26:37"
 特殊标签标记: #介绍与更新页

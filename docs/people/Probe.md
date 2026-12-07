@@ -1,6 +1,6 @@
 ---
 title: Probe
-description:
+description: "科普频道 Probe 在回形针被封后，宣布花一周时间备份后删除国内社交媒体上的所有账号和内容。"
 published: true
 date: "2021-08-05T08:50:19"
 tags:

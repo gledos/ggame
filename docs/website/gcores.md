@@ -1,6 +1,6 @@
 ---
 title: 机核网
-description:
+description: "机核网旗下电台节目 GADIO 的部分早期内容已被删除或封锁，其服装子品牌吉考斯工业因负责人发布涉核污水言论引发争议，于 2023 年 8 月解约并致歉。"
 published: true
 date: "2023-08-30T12:25:24"
 tags:

@@ -1,6 +1,6 @@
 ---
 title: SIM 卡
-description:
+description: "SIM 卡条目涵盖 MVNO 虚拟运营商概念、万众卡信号屏蔽、实名制、giffgaff 被海关查获、Ultra Mobile 用户被警察传唤等事件，记录境外电话卡在大陆使用引发的各类问题。"
 published: true
 date: "2024-10-25T12:20:14"
 特殊标签标记: #无标签
@@ -24,7 +24,7 @@ icon: material/sim
 
 [MVNO]: https://en.wikipedia.org/wiki/Mobile_virtual_network_operator
 
-虽然名为「移动虚拟运营商」，但「移动虚拟运营商」发行的 SIM 卡片不是 [esim](/technology/esim.md)。
+虽然名为「移动虚拟运营商」，但「移动虚拟运营商」发行的 SIM 卡片不是 [esim](/technology/eSIM.md)。
 
 ## 香港
 

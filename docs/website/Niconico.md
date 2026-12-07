@@ -1,6 +1,6 @@
 ---
 title: Niconico動畫
-description: 
+description: "Niconico动画是日本多玩国公司运营的弹幕视频网站，2006年上线，首创弹幕功能。页面记录其被YouTube停止视频引用、封禁「全自动马力欧」视频及被GFW封锁等事件，并涉及超级马力欧世界自制地图的法律风险与IPS补丁规避方式。"
 published: true
 date: "2022-08-01T23:11:05"
 tags:

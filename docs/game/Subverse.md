@@ -1,6 +1,6 @@
 ---
 title: Subverse
-description:
+description: "《Subverse》因成人内容在Steam大陆区被锁区，开发商随后在GOG等平台也遭部分地区限制。2021年11月开发商发布《We Need Chinese》公告，称大陆后台流量为零，引发争议。"
 published: true
 date: "2022-06-13T15:02:45"
 tags:

@@ -1,6 +1,6 @@
 ---
 title: FIFA 22
-description:
+description: "EA 的《FIFA 22》于 2021 年 7 月上架后因锁区引发关注，推测与腾讯代理同系列游戏有关，部分已预购玩家遭遇商家砍单。"
 published: true
 date: "2021-07-15T11:13:46"
 tags:

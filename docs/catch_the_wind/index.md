@@ -1,6 +1,6 @@
 ---
-title: catch the wind
-description:
+title: 捕风捉影
+description: "「捕风捉影」收集仍待核实的审查线索。各条目保留最初的说法、能够找到的来源，以及哪些环节还缺少证据。"
 published: true
 date: "2025-10-04T17:03:23"
 特殊标签标记: #介绍与更新页

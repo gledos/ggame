@@ -1,6 +1,6 @@
 ---
 title: Eurovision Song Contest 2018
-description:
+description: "2018年欧洲歌唱大赛芒果TV转播版遭审查的记录：爱尔兰选手的两名男演员牵手跳舞画面被剪掉，瑞士选手观众席的彩虹旗被模糊处理，阿尔巴尼亚歌手右臂纹身被遮挡，鼓手颈部以下也被模糊。"
 published: true
 date: "2022-06-13T13:46:24"
 tags:

@@ -1,6 +1,6 @@
 ---
 title: We Are*
-description:
+description: "KID开发的PS2视觉小说，娱乐通移植PC版译名《爱在2026》。记录一处翻译和谐：原文讨论胸部大小，中文版改为讨论谁更漂亮。"
 published: true
 date: "2022-07-27T16:08:29"
 特殊标签标记: #无标签

@@ -1,6 +1,6 @@
 ---
 title: "AMD"
-description:
+description: "介绍AMD公司概况，并记录2022年RX 7900系列公版显卡因产品标注「Made In TaiWan」字样而未能在中国大陆销售的情况。"
 published: true
 date: "2022-12-15T23:13:22"
 特殊标签标记: #无标签

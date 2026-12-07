@@ -1,6 +1,6 @@
 ---
 title: 行为守则
-description:
+description: "游戏和谐 Wiki 的十条社区约定涉及讨论用语、不同意见、批评和编辑态度。后半部分说明如何为需要核实的内容提出来源请求。"
 published: true
 date: "2022-10-26T13:11:31"
 特殊标签标记: #无标签

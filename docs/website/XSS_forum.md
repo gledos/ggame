@@ -1,6 +1,6 @@
 ---
 title: 黑客论坛 XSS
-description:
+description: "俄语黑客论坛 XSS 禁止了所有勒索软件话题，管理员称此类主题危险且有毒，旨在防止论坛因 REvil 等团伙招募下线而获得不必要的关注。"
 published: true
 date: "2021-05-17T14:18:41"
 tags:

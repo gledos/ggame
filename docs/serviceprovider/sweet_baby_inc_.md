@@ -1,6 +1,6 @@
 ---
 title: "Sweet Baby Inc."
-description:
+description: "Sweet Baby Inc. 是加拿大游戏叙事顾问公司，因《心灵杀手2》角色族裔修改引发争议。2024年1月玩家创建 Steam 鉴赏家账号列出其参与作品，公司雇员随后发文号召举报该鉴赏家。"
 published: true
 date: "2024-06-21T20:19:51"
 特殊标签标记: #无标签

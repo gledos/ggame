@@ -1,6 +1,6 @@
 ---
 title: Parler
-description:
+description: "Parler 是一款审查宽松的微型博客社交网络。2021年美国国会大厦冲击事件后，苹果和谷歌将其下架，亚马逊关闭托管服务器，短信、邮件服务及律师也相继与其切割。"
 published: true
 date: "2021-01-14T14:12:33"
 tags:

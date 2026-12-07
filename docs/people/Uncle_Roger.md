@@ -1,6 +1,6 @@
 ---
 title: mrnigelng罗杰叔叔
-description:
+description: "YouTube博主Uncle Roger（黄瑾瑜）因与曾批评中国的网红合作拍摄节目，约一天内全网下架并道歉，被部分评论形容为「膝盖很软」，引发墙内外粉丝争议。"
 published: true
 date: "2022-06-14T12:16:01"
 tags:

@@ -1,6 +1,6 @@
 ---
 title: "Safe Browsing"
-description:
+description: "Google 开发的网页安全检测服务，提供 Lookup API 和 Update API 两种接口，被 Chrome、Firefox 等主流浏览器采用。Update API 采用哈希前缀比对与 k-匿名化机制保护用户隐私，但 URL 分解功能可能降低匿名效果。"
 published: true
 date: "2023-01-12T23:11:01"
 特殊标签标记: #无标签

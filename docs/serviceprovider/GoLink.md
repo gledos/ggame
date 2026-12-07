@@ -1,6 +1,6 @@
 ---
 title: GoLink
-description:
+description: "GoLink 是游戏加速器服务商。条目记录 2021 年 10 月 30 日左右实施强制实名认证，依据《网络安全法》要求用户提供真实身份信息方可使用加速功能。"
 published: true
 date: "2021-10-30T23:01:51"
 特殊标签标记: #无标签

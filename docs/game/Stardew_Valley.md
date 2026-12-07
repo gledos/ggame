@@ -1,6 +1,6 @@
 ---
 title: "Stardew Valley"
-description:
+description: "《星露谷物语》WeGame版移除赌场老虎机并修改部分中文翻译，移动版因腾讯代理长期缺少中文支持，2023年1月更新后终于加入中文，随后腾讯极光计划官网无法访问。"
 published: true
 date: "2023-01-14T20:28:12"
 tags:

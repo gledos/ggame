@@ -1,6 +1,6 @@
 ---
 title: Apex Legends
-description:
+description: "Apex Legends 简中版存在外语限制问题，角色母语台词被大量删减。英文敏感词审查严格，连日语罗马字变体也会被审查。多名哔哩哔哩直播主因游戏内用户名或界面元素触发敏感词而遭封禁。"
 published: true
 date: "2022-07-17T21:28:54"
 特殊标签标记: #无标签

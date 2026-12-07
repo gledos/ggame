@@ -1,6 +1,6 @@
 ---
 title: ZeroNet
-description:
+description: "ZeroNet 是基于比特币认证的去中心化网络，2016 年大陆流量曾占全球 50%。2018 年 4 月起被 GFW 封锁，新版本附带的 Trackers 亦被第一时间屏蔽，中文用户数量随之大幅减少。"
 published: true
 date: "2022-07-03T19:03:49"
 tags:

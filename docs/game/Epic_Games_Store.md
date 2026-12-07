@@ -1,6 +1,6 @@
 ---
 title: Epic Games Store
-description:
+description: "《刺客信条：枭雄》《看门狗》等游戏在 Epic 商店大陆区曾无法免费领取。条目整理了领取后被回收的记录，也收录《底特律：变人》等作品的锁区情况。"
 published: true
 date: "2021-06-11T10:23:50"
 tags:

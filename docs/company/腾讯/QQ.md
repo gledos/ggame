@@ -1,6 +1,6 @@
 ---
 title: QQ
-description:
+description: "腾讯 QQ 曾调整用户名规则、匿名聊天和图片处理方式。条目对照不同客户端的功能变化，并收录用户反映的账号限制及相关争议。"
 published: true
 date: "2025-02-02T21:04:06"
 tags:

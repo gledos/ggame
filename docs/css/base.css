@@ -180,3 +180,10 @@ html>div>img {
 }
 
 /* -------------------- 分割线 -------------------- */
+
+/* Modern 在这个断点以内把目录固定到右下角。为它留出独立的点击区域。 */
+@media screen and (max-width: 59.984375em) {
+    body:has(.md-sidebar-button) .md-footer-meta__inner {
+        padding-inline-end: 3.6rem;
+    }
+}

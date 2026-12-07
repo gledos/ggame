@@ -1,6 +1,6 @@
 ---
 title: WebRTC
-description:
+description: "WebRTC 是支持浏览器实时语音与视频对话的 API，2011 年开源后成为 W3C 推荐标准。条目指出其默认设置下使用 VPN 仍可能暴露真实 IP 地址的泄漏问题。"
 published: true
 date: "2022-10-26T14:29:06"
 特殊标签标记: #无标签

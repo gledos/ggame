@@ -1,6 +1,6 @@
 ---
 title: 健康码模拟
-description:
+description: "健康码模拟是一款生成类似健康码页面的应用，作者Morrowind Xie于2021年1月12日被警方带走，软件从Google Play和GitHub删除。杭州通报称解某某被采取刑事强制措施。"
 published: true
 date: "2021-01-16T15:18:35"
 tags:

@@ -1,6 +1,6 @@
 ---
 title: 龙芯BBS
-description:
+description: "龙芯BBS是龙芯社区运营的论坛。2022年3月1日，「狗剩微闻」网站发布公告宣布龙芯BBS和问答社区依领导要求即将关闭，关闭原因可能与数天前俄乌战争引发的Eclipse开源争议有关。"
 published: true
 date: "2022-03-08T16:11:38"
 特殊标签标记: #无标签

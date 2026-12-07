@@ -1,6 +1,6 @@
 ---
 title: EDGE
-description:
+description: "记录大陆版 EDGE 浏览器新标签页的两项问题：增值电信业务经营许可证字段无法清除，以及2021年8月24日出现无法关闭的广告。"
 published: true
 date: "2021-08-25T12:32:02"
 特殊标签标记: #无标签

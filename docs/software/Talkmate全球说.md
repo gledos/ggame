@@ -1,6 +1,6 @@
 ---
 title: Talkmate全球说
-description:
+description: "Talkmate全球说 于2021年10月29日在微博公告，因国家政策要求下架藏语和维吾尔语课程，恢复时间未定。截至11月15日官网仍未重新上架这两种语言。"
 published: true
 date: "2022-06-15T10:15:56"
 特殊标签标记: #无标签

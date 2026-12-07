@@ -1,6 +1,6 @@
 ---
 title: Apple
-description:
+description: "苹果在大陆不支持的功能目录页，收录知乎用户统计的截至2022年7月共44项缺失功能，涵盖 FaceTime 音频、Apple News、指南针经纬度、地图详细体验等，并记录 XcodeGhost 风波、扫描儿童色情内容、Private Relay 受限等事件。"
 published: true
 date: "2025-01-12T19:21:53"
 tags:
@@ -33,7 +33,7 @@ icon: material/apple
 
 > [!quote]+ Apple在中国大陆已知不支持功能列表【不完全统计共44项】截至2022/7/24[^z2][^z3]
 >
-> 1.  [eSIM](/technology/esim.md)（Apple watch提供、iPhone不支持） **俄罗斯支持**
+> 1.  [eSIM](/technology/eSIM.md)（Apple watch提供、iPhone不支持） **俄罗斯支持**
 > 2.  Callkit
 > 3.  FaceTime audio
 > 4.  FaceTime 群组 **俄罗斯支持**

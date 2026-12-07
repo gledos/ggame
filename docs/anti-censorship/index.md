@@ -1,6 +1,6 @@
 ---
-title: anti-censorship
-description:
+title: 反审查
+description: "反审查板块收集有关网络封锁测量、代理工具和相关服务变迁的记录，包括研究项目的公开资料，以及软件下架和停止维护的经过。"
 published: true
 date: "2021-08-21T19:10:50"
 特殊标签标记: #介绍与更新页

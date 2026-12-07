@@ -1,6 +1,6 @@
 ---
 title: orknow社区
-description: 一个自由讨论的问答社区
+description: "问答社区 orknow 于 2021 年 7 月 21 日左右被 GFW 封锁，导致外部用户无法正常访问该网站。"
 website: orknow.com
 published: true
 date: "2021-07-27T20:25:24"

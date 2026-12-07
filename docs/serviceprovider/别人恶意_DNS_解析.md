@@ -1,6 +1,6 @@
 ---
 title: 别人恶意 DNS 解析
-description:
+description: "DNS 恶意解析条目记录域名被他人随意 CNAME 解析导致服务器被关停的情况，涉及阿里云、腾讯云、青云等 IDC 的处理方式，以及 nip.io 服务引发的解析问题。"
 published: true
 date: "2022-05-12T11:47:26"
 tags:

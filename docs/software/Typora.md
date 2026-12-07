@@ -1,6 +1,6 @@
 ---
 title: Typora
-description:
+description: "Typora 是由大陆公司开发的所见即所得 Markdown 写作工具。条目记录其收费版支付平台将港澳台标识为国家、官方以白色 div 遮挡，以及2021年12月官网 typora.io 被 GFW 封锁后创建简体中文替代域名。"
 published: true
 date: "2022-03-19T10:44:33"
 特殊标签标记: #无标签

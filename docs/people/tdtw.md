@@ -1,6 +1,6 @@
 ---
 title: 推倒柏林墙 
-description:
+description: "推倒柏林墙曾活跃于牛博网与推特，2020年8月底至10月初在推特消失后短暂回归，此后迁至言论限制更少的微型博客 parler 继续发帖。"
 published: true
 date: "2020-10-26T15:15:09"
 tags:

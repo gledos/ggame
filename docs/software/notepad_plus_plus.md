@@ -1,6 +1,6 @@
 ---
 title: Notepad++
-description:
+description: "文本编辑器 Notepad++ 条目，记录 2008 年作者在 SourceForge 主页放置抵制北京奥运横幅后遭屏蔽、2019 年「Free Uyghur Edition」命名引发争议与 DDOS 攻击，以及 v8 版本移除必应搜索等事件。"
 published: true
 date: "2022-06-15T10:14:28"
 tags:

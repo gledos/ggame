@@ -30,3 +30,5 @@ run.bat
 script/gg-calendar.rb
 script/mdcal.py
 site/
+.cache/
+__pycache__/

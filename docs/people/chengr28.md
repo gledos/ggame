@@ -1,6 +1,6 @@
 ---
 title: chengr28
-description:
+description: "chengr28 是 AntiChinaCerts、Pcap_DNSProxy 等网络审查突破工具的作者，2019年8月至10月间删除或隐藏了 GitHub 仓库并清理个人信息，停止使用推特。"
 published: true
 date: "2022-05-07T19:58:31"
 特殊标签标记: #无标签

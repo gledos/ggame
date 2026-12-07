@@ -1,6 +1,6 @@
 ---
 title: DJMAX RESPECT V
-description:
+description: "DJMAX RESPECT V 的 NEXON PACK DLC 于 2021 年 10 月发售时，大陆 IP 和账号无法在 Steam 查看或购买，可能与 NEXON 在大陆的发行商腾讯等因素有关。"
 published: true
 date: "2022-06-13T15:01:42"
 tags:

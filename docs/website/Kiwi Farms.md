@@ -1,6 +1,6 @@
 ---
 title: Kiwi Farms
-description:
+description: "Kiwi Farms 是一个以霸凌风格著称的论坛，记录2021年6月模拟器开发者Near因遭站内霸凌自杀后，域名注册商Dreamhost终止服务、论坛被迫更换注册商的事件。"
 published: true
 date: "2022-06-16T08:45:48"
 tags:

@@ -1,6 +1,6 @@
 ---
 title: Studio FOW
-description:
+description: "记录 Studio FOW 的多项事件：因暴雪停止令不制作守望先锋同人、2018年被 Patreon 封禁、与 GOG 沟通不畅，以及2020年邀请争议 YouTuber Arch 合作引发社区抵制后撤回。"
 published: true
 date: "2022-07-13T19:01:40"
 特殊标签标记: #无标签

@@ -1,6 +1,6 @@
 ---
 title: chonglangTV
-description:
+description: "冲浪TV（chonglangTV）是Reddit上的华语社区，成员多自称「浪人」。2022年3月因违反内容政策被封禁，起因涉及人肉搜索与恋童言论争议。其主要转移子版CLTV亦于同年6月被关闭。"
 published: true
 date: "2022-07-09T23:15:14"
 特殊标签标记: #无标签

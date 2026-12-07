@@ -1,6 +1,6 @@
 ---
 title: "BitTorrent"
-description:
+description: "介绍 BitTorrent 协议及其相关概念，包括设计者 Bram Cohen、DHT 分布式哈希表的历史（最早由 Azureus 于2005年实现）、磁力链接的结构与发展。"
 published: true
 date: "2022-11-28T12:34:11"
 特殊标签标记: #无标签

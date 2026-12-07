@@ -1,6 +1,6 @@
 ---
 title: 神楽七奈
-description:
+description: "神楽七奈曾在哔哩哔哩说明「七奈之日」取自名字与数字的谐音，并解释选择在当天投稿的原因。条目保存了这段动态和百度贴吧的相关讨论。"
 published: true
 date: "2021-07-08T09:16:02"
 tags:

@@ -1,6 +1,6 @@
 ---
 title: Gitee
-description:
+description: "Gitee 是国内代码托管平台，记录其强制私有化代码片段、添加仓库公开须知协议、禁止图床盗链及Pages敏感词审查等审查措施。"
 published: true
 date: "2024-05-08T23:57:29"
 特殊标签标记: #无标签

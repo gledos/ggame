@@ -7,8 +7,8 @@
 
 site_name: 游戏和谐 Wiki
 site_url: https://ggame.gledos.science/
-# site_description: >-
-#   这里是收集许多的和谐游戏的百科，正在持续收录中。
+site_description: 记录游戏的和谐与修改，也收录相关的规则、网站和新闻。
+site_author: gledos Lia green
 
 repo_name: gledos/ggame
 repo_url: https://github.com/gledos/ggame
@@ -36,10 +36,12 @@ theme:
     toggle:
       icon: material/toggle-switch
       name: 切换到亮模式
+  variant: modern
   name: material
   custom_dir: overrides
   language: zh            # 中文，解决中文搜索问题
   features:
+  - navigation.path
   - navigation.prune      # 导航修剪
   - content.tabs.link     # 同步内容选项卡（点击 A 选项卡后，其他的 A 选项卡也会自动被选择） https://squidfunk.github.io/mkdocs-material/reference/content-tabs/#open-me-in-a-new-tab-
   - navigation.indexes    # 文件夹下的 index.md 自动「连接」
@@ -52,7 +54,13 @@ theme:
   # - toc.integrate
   # - tabs                # 顶部选项卡/栏位
 
+validation:
+  links:
+    absolute_links: relative_to_docs
+
 markdown_extensions:
+- category_listing
+- inline_callouts
 # - legacy_em               # 恢复 Markdown 的严格加重符号语义
 - md_in_html                # HTML 内书写 Markdown
 - attr_list                 # 增加 css-html 样式，例如按钮，比如图片定义大小，caption    https://python-markdown.github.io/extensions/attr_list/
@@ -68,7 +76,8 @@ markdown_extensions:
       format: !!python/name:pymdownx.superfences.fence_code_format
 - toc:
     permalink: "#"          # heading anchor
-    slugify: !!python/name:pymdownx.slugs.uslugify     # 解决中文标题解析问题
+    slugify: !!python/object/apply:pymdownx.slugs.slugify
+      kwds: {case: lower}     # 解决中文标题解析问题
 - codehilite:
     guess_lang: false
     linenums: false
@@ -109,11 +118,16 @@ markdown_extensions:
 # - pymdownx.tilde        # 下标
 
 plugins:
+- llmstxt:
+    preprocess: scripts/markdown_export.py
+    sections:
+      全站条目:
+        - "*.md"
+        - "**/*.md"
 - glightbox:               # 添加灯箱功能    https://squidfunk.github.io/mkdocs-material/reference/images/#lightbox
     auto_caption: true
     background: none
 - rss:
-    locale: zh-hans
     abstract_delimiter: ""
     # abstract_chars_count: "-1"
     date_from_meta:
@@ -161,13 +175,13 @@ plugins:
     # - news_archive/*
     # - encryption/*
 - tags:
-    tags_file: tags.md
+    # tags_file: tags.md
     # 新功能 `<!-- material/tags -->` 没法使用…… https://squidfunk.github.io/mkdocs-material/plugins/tags/#config.tags_file
     # 所以暂时沿用这个被弃用的定义页面……
     tags_slugify_format: "{slug}"
 - callouts:               # 微软风格的 admonition     https://github.com/sondregronas/mkdocs-callouts
     breakless_lists: false
-- abs-to-rel              # 绝对路径转相对路径        https://pypi.org/project/mkdocs-abs-rel-plugin/
+# - abs-to-rel              # 绝对路径转相对路径        https://pypi.org/project/mkdocs-abs-rel-plugin/
 # - pdf-export            # 导出为 PDF 格式，不过对于此 Wiki 来说，耗时过多。
 # - roamlinks             # 这是自动将链接转化为易于 mkdocs 的插件
 # - autolinks
@@ -184,136 +198,6 @@ plugins:
     - "kanban.md"
     # regex:
     # - '.*\.(tmp|bin|tar)$'
-- blogging:
-    features:
-      tags:
-        index_page: tags.md
-        insert: bottom
-    time_format: '%Y-%m-%d %H:%M:%S'
-    meta_time_format: '%Y-%m-%dT%H:%M:%S'
-    dirs: # The directories to be included
-    - blog
-    categories:
-    - name: activities
-      dirs:
-      - activities
-      size: 50
-      template: overrides/custom-blog.html
-    - name: allowlist
-      dirs:
-      - allowlist
-      size: 50
-      template: overrides/custom-blog.html
-    - name: anti-censorship
-      dirs:
-      - anti-censorship
-      size: 50
-      template: overrides/custom-blog.html
-    - name: blocklist
-      dirs:
-      - blocklist
-      size: 50
-      template: overrides/custom-blog.html
-    - name: text
-      dirs:
-      - text
-      size: 50
-      template: overrides/custom-blog.html
-    - name: catch_the_wind
-      dirs:
-      - catch_the_wind
-      size: 50
-      template: overrides/custom-blog.html
-    - name: censorship
-      dirs:
-      - censorship
-      size: 50
-      template: overrides/custom-blog.html
-    - name: company
-      dirs:
-      - company
-      size: 50
-      template: overrides/custom-blog.html
-    - name: game
-      dirs:
-      - game
-      size: 50
-      template: overrides/custom-blog.html
-    - name: meme
-      dirs:
-      - meme
-      size: 50
-      template: overrides/custom-blog.html
-    - name: mkdocs
-      dirs:
-      - mkdocs
-      size: 50
-      template: overrides/custom-blog.html
-    - name: news_archive
-      dirs:
-      - news_archive
-      size: 50
-      template: overrides/custom-blog.html
-    - name: people
-      dirs:
-      - people
-      size: 50
-      template: overrides/custom-blog.html
-    - name: punish
-      dirs:
-      - punish
-      size: 50
-      template: overrides/custom-blog.html
-    - name: research
-      dirs:
-      - research
-      size: 50
-      template: overrides/custom-blog.html
-    - name: rule
-      dirs:
-      - rule
-      size: 50
-      template: overrides/custom-blog.html
-    - name: serviceprovider
-      dirs:
-      - serviceprovider
-      size: 50
-      template: overrides/custom-blog.html
-    - name: software
-      dirs:
-      - software
-      size: 50
-      template: overrides/custom-blog.html
-    - name: technology
-      dirs:
-      - technology
-      size: 50
-      template: overrides/custom-blog.html
-    - name: sound
-      dirs:
-      - sound
-      size: 50
-      template: overrides/custom-blog.html
-    - name: unclear
-      dirs:
-      - unclear
-      size: 50
-      template: overrides/custom-blog.html
-    - name: video
-      dirs:
-      - video
-      size: 50
-      template: overrides/custom-blog.html
-    - name: website
-      dirs:
-      - website
-      size: 50
-      template: overrides/custom-blog.html
-    - name: theme
-      dirs:
-      - theme
-      size: 50
-      template: overrides/custom-blog.html
 - redirects:              # 重定向插件                https://github.com/datarobot/mkdocs-redirects
     redirect_maps:
       # 实名制相关
@@ -488,7 +372,10 @@ extra:
   - icon: fontawesome/brands/telegram
     link: https://t.me/gledos_microblogging
   - icon: material/email-outline
-    link: mailto:cngledos@gmail.com
+    link: mailto:gledos.lia@gmail.com
+  - icon: fontawesome/brands/x-twitter
+    link: https://x.com/gledos_green
+    name: gledos Lia green · X
   analytics:
     provider: google
     property: G-6NFWGJL748
@@ -514,17 +401,19 @@ extra:
       - manage
 
 extra_css:
+- "css/home.css"
+- "css/category-listing.css"
 - "css/base.css"               # 格式处理
 - "css/custom_admonitions.css" # 自定义 Admonitions
 - "css/external_link_icon.css" # 外链
 - "css/footnotes.css"          # 脚注 CSS
 
 extra_javascript:
+- js/category-listing.js
 - js/consent.js
 # - https://unpkg.com/mermaid/dist/mermaid.min.js
 
 copyright: >
-  由 gledos 创作的内容，如果没有另外声明，均为 CC0 许可协议。<br>
-  可以在 <a href="https://afdian.com/a/gledos/">爱发电</a> 为此捐赠金钱。<br>
-  使用了 <a href="https://squidfunk.github.io/mkdocs-material/">Material for MkDocs</a> 以及 Github Pages 生成并托管网站。<br>
+  由 gledos Lia green 创作的内容，如果没有另外声明，均为 CC0 许可协议。<br>
+  本站使用 <a href="https://zensical.org/">Zensical</a> 生成，由 GitHub Pages 托管。<br>
   <a href="#__consent">更改 Cookie 设置</a>

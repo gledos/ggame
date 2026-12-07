@@ -1,6 +1,6 @@
 ---
 title: Patreon
-description:
+description: "Patreon 是供内容创作者进行群众募资的平台。页面记录其封禁 Studio FOW 的事件，以及2022年6月在中国大陆出现DNS污染、部分地区被解析到Facebook IP的情况。"
 published: true
 date: "2022-06-05T23:52:18"
 特殊标签标记: #无标签

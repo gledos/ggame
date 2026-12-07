@@ -1,6 +1,6 @@
 ---
 title: Chokomystere
-description:
+description: "Twitter用户「英帝欧」的账号Chokomystere在扮演「中共宣传机器人」与外国网友争论时出现Error 500故障，显示「此机器人意外关闭，请联系管理员」，被多方截图传播成为名场面。"
 published: true
 date: "2021-06-10T11:44:36"
 tags:

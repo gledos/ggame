@@ -1,6 +1,6 @@
 ---
 title: "Tor"
-description:
+description: "Tor 是洋葱路由器匿名通信软件，早在2012年公开节点即被封锁殆尽，需借助网桥协议连接。2023年4月9日 obfs4 协议在大陆使用率骤降约九成，表明 GFW 全面部署了封锁 obfs4 的规则。"
 published: true
 date: "2023-04-19T22:38:35"
 特殊标签标记: #无标签

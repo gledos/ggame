@@ -1,6 +1,6 @@
 ---
 title: 随机波动StochasticVolatility
-description:
+description: "三位女性媒体人发起的泛文化播客「随机波动」，2022年2月21日上线讨论妇女拐卖的节目后一小时内自行下架，团队称迫于线下压力。"
 published: true
 date: "2022-02-24T18:22:15"
 特殊标签标记: #无标签

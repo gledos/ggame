@@ -1,6 +1,6 @@
 ---
 title: "ISOLATION BY DESIGN（设计上的隔离）"
-description:
+description: "收录 GreatFire 与 ARTICLE 19 ASIA 于 2024 年 6 月联合发布的报告《设计上的隔离》，研究中国大陆 Apple App Store 的应用审查情况，统计 VPN、隐私安全、LGBTQ+、新闻等类别应用的下架数量。"
 published: true
 date: "2024-12-10T01:01:15"
 特殊标签标记: #无标签

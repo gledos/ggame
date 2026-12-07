@@ -1,6 +1,6 @@
 ---
 title: DLsite
-description:
+description: "DLsite 是日本数字内容分发平台，记录其封锁大陆访问（约2016年）、微博被封禁（2021年6月）及因信用卡公司审查要求而实施敏感词替换（2024年3月）等事件。"
 published: true
 date: "2024-04-06T11:21:00"
 tags:

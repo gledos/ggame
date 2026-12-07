@@ -1,6 +1,6 @@
 ---
 title: Firefox
-description:
+description: "Firefox 在中国大陆由谋智网络运营，智谋版与国际版存在同步功能替换、主页广告等差异。2022年3月起，大陆用户被限制安装 uBlock Origin 等去广告扩展。"
 published: true
 date: "2022-06-15T10:13:46"
 特殊标签标记: #无标签

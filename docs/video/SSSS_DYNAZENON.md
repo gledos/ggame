@@ -1,6 +1,6 @@
 ---
 title: SSSS.电光机王
-description:
+description: "《SSSS.电光机王》在哔哩哔哩上线时删除了角色千濑的纹身画面，引发观众讨论。"
 published: true
 date: "2022-07-15T12:35:07"
 tags:

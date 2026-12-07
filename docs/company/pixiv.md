@@ -1,6 +1,6 @@
 ---
 title: "pixiv"
-description:
+description: "pixiv 是日本插画与创作社区网站，记录其 2022 年因信用卡公司要求对商业服务施加内容限制引发争议，以及镜像站 vpixiv 上线后自带 R18 屏蔽和关键词审查的情况。"
 published: true
 date: "2023-10-30T09:21:13"
 tags:

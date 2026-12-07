@@ -1,6 +1,6 @@
 ---
 title: WPS Office
-description:
+description: "WPS Office 是金山软件出品的办公软件。条目记录2022年6月用户发现 WPS 审查并锁定编写中的文件引发争议，官方声明称系在线文档链接违规所致，CEO 章庆元后续回应称没有做错但危机应对太慢。"
 published: true
 date: "2022-07-17T14:42:45"
 特殊标签标记: #无标签

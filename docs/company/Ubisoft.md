@@ -1,6 +1,6 @@
 ---
 title: "Ubisoft"
-description:
+description: "育碧是知名游戏公司，记录其 YouTube 繁中频道曾使用洋紫荆和青天白日旗帜作封面、2024 年前雇员透露《荣耀战魂》腾讯版为过审所做大量修改，以及后续审查趋严的情况。"
 published: true
 date: "2023-02-22T19:04:31"
 tags:

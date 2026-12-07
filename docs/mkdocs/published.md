@@ -1,6 +1,6 @@
 ---
 title: published
-description:
+description: "published 是 Jekyll 与 Wiki.js 用于控制页面是否发布的元数据，MkDocs 本身不支持，需借助 mkdocs-exclude 插件按路径或正则排除文件。"
 published: true
 date: "2021-11-09T17:34:09"
 特殊标签标记: #无标签

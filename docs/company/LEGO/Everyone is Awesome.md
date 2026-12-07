@@ -1,6 +1,6 @@
 ---
 title: Everyone is Awesome
-description:
+description: "乐高2021年5月推出18+年龄限制的彩虹主题积木「Everyone is Awesome」（编号40516），同年9月在大陆被下架，涉嫌因敏感话题而遭禁。"
 published: true
 date: "2022-06-13T14:05:37"
 tags:

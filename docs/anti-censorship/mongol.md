@@ -1,6 +1,6 @@
 ---
 title: mongol
-description: Mongol.py is a tool that was inspired by a research paper[0] that described the physical location and number of routers acting for the Great Firewall (GFW) of China
+description: "Mongol.py 是受一项网络测量研究启发的 Python 项目。条目汇集了有关防火长城地理分布的研究线索、项目报道和早期讨论。"
 published: true
 date: "2022-06-13T13:48:42"
 tags:

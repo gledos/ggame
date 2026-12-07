@@ -1,6 +1,6 @@
 ---
 title: 海雯娜NavinaHeyden
-description:
+description: "德国籍博主海雯娜2021年6月开通新浪微博，八天后因发布内容违反《微博投诉操作细则》被禁言三天，哔哩哔哩多个稿件亦以「不适宜内容」为由退回。"
 published: true
 date: "2021-07-10T15:03:27"
 特殊标签标记: #无标签

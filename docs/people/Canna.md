@@ -1,6 +1,6 @@
 ---
 title: Canna
-description:
+description: "英雄联盟SKT T1战队上单选手Canna在英雄选择环节选用「瘟疫之源·图奇」，被部分中国玩家认定为辱华行为，T1官方澄清绝无此意，但中国网友要求交出B/P语音以证清白，引发争议。"
 published: true
 date: "2021-09-11T10:07:55"
 特殊标签标记: #无标签

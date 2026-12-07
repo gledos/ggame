@@ -1,6 +1,6 @@
 ---
 title: Arch
-description:
+description: "前战锤游戏视频YouTuber Arch Warhammer（后改名Arch）的相关事件：2019年被Reddit的r/40kLore板块禁止发言，2020年《战舰世界》官方以反对歧视等理由终止与他的合作并停止赞助，另有一次游戏实况直播邀请记录。"
 published: true
 date: "2021-11-12T09:30:32"
 tags:

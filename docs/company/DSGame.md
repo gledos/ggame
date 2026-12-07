@@ -1,6 +1,6 @@
 ---
 title: "DSGame"
-description:
+description: "成人游戏开发组 DSGame 因成员疑似被拘留而停止运作，正在开发的游戏全部中断，制作组成员在用户群内直接发布后续剧情。UP 主「留三撇很猛」次日将解散消息补充为「疑似」。"
 published: true
 date: "2023-05-24T22:53:26"
 特殊标签标记: #无标签

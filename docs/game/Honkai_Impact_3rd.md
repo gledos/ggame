@@ -2,7 +2,7 @@
 title: 崩坏3
 search:
   exclude: true
-description:
+description: "《崩坏3》与Coser蕾菈因「武漢肺炎」措辞终止合作引发争议，事件涉及官方公告、媒体报道及玩家讨论，另有Coser身份争议和融号事件记录。"
 published: true
 date: "2021-05-07T15:50:50"
 tags:

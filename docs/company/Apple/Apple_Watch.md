@@ -1,6 +1,6 @@
 ---
 title: Apple Watch
-description:
+description: "Apple Watch 心电图功能因医疗器械审批限制长期仅在少数地区解锁，2021年6月才传出通过大陆审核的消息。2022年彩虹表带在大陆官网宣传语中未提及骄傲旗或 LGBTQ+ 概念，与台港英文版形成对比。"
 published: true
 date: "2021-06-26T19:52:48"
 tags:

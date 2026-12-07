@@ -1,6 +1,6 @@
 ---
 title: "cnBeta"
-description:
+description: "中文 IT 资讯网站 cnBeta 的评论功能设有保质期，从 2010 年起逐步缩短至仅显示 24 小时，用户为此开发了月光宝盒等扩展程序以恢复查看历史评论。"
 published: true
 date: "2023-02-08T21:26:42"
 tags:

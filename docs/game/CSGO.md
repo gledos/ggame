@@ -1,6 +1,6 @@
 ---
 title: CSGO
-description:
+description: "CSGO（反恐精英：全球攻势）由 Valve 开发、完美世界代理国服，页面记录了完美世界运营期间的和谐与反和谐、激流大行动和谐、箱子皮肤和谐、旗帜与音乐盒名称修改、趴地问题等多项内容调整。"
 published: true
 date: "2023-11-15T15:22:10"
 tags:

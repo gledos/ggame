@@ -1,6 +1,6 @@
 ---
 title: Björk
-description: 冰岛音乐家
+description: "2020年9月，大陆音乐平台QQ音乐下架冰岛音乐家Björk的全部作品并移除其个人主页，网易云音乐随后也做了相同处理。BBC报道此事与Björk的「自由西藏」姿态有关。"
 published: true
 date: "2022-07-10T21:25:48"
 特殊标签标记: #无标签

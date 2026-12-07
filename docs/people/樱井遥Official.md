@@ -1,6 +1,6 @@
 ---
 title: 樱井遥Official
-description:
+description: "B站UP主樱井遥Official发布讣告称角色因多器官衰竭去世，随后晒出身份证和诊断报告自证，揭示与另一账号为同一人，该账号随后被哔哩哔哩封禁。"
 published: true
 date: "2021-09-28T11:17:31"
 tags:

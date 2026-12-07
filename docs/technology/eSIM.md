@@ -1,6 +1,6 @@
 ---
 title: eSIM
-description:
+description: "eSIM 是焊接在设备上的可编程 SIM 卡，条目记录大陆 eSIM 在手机上推进缓慢的过程，包括国行手机去除 eSIM 功能、一号双终端业务停办新用户，以及华为 5G 通信壳的 eSIM 技术支撑与销售情况。"
 published: true
 date: "2025-09-22T22:39:08"
 特殊标签标记: #无标签

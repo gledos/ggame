@@ -1,6 +1,6 @@
 ---
 title: RSS Reader Prime
-description: 一款新的轻量级的RSS阅读器
+description: "RSS Reader Prime 是一款轻量级 RSS 阅读器。2018年12月因美国政府禁运政策影响被苹果勒令从 App Store 下架，2020年3月又因国内政策从中国区无限期下架，用户可通过其他地区商店或 TestFlight 继续使用。"
 published: true
 date: "2020-10-06T14:20:08"
 tags:

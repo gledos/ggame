@@ -1,6 +1,6 @@
 ---
 title: "betterem"
-description:
+description: "betterem 是 PyMdown 的插件，能更智能地识别加粗和斜体，但对中日韩文字和单词内部分加粗支持不佳，作者因此不建议使用。"
 published: true
 date: "2022-11-23T15:33:39"
 特殊标签标记: #无标签

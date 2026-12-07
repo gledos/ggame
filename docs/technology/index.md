@@ -1,6 +1,6 @@
 ---
-title: technology
-description:
+title: 技术
+description: "从 DNS、短信到 eSIM、BitTorrent 和 WebRTC，技术板块按通信技术与协议整理其应用、管理措施及相关事件。"
 published: true
 date: "2021-08-12T21:19:39"
 特殊标签标记: #介绍与更新页

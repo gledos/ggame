@@ -1,6 +1,6 @@
 ---
 title: Tumblr
-description:
+description: "Tumblr是微博客平台，2013年9月首次被GFW封锁，2016年5月因上海陆家嘴不雅视频事件再次被封锁。2022年2月出现在日喀则网警发布的禁止软件清单中。"
 published: true
 date: "2022-07-09T23:15:14"
 特殊标签标记: #无标签

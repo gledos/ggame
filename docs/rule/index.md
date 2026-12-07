@@ -1,6 +1,6 @@
 ---
-title: rule
-description:
+title: 规则
+description: "规则板块汇集法规、征求意见稿、地方规范、行业协会文件与平台规则，可按发布机构或文件名查阅原文与相关记录。"
 published: true
 date: "2021-08-12T21:09:40"
 特殊标签标记: #介绍与更新页

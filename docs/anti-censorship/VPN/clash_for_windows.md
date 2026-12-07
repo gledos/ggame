@@ -1,6 +1,6 @@
 ---
 title: "Clash for Windows"
-description:
+description: "Clash for Windows 是 Fndroid 开发的跨平台代理客户端 GUI，基于 Clash 核心与 Electron 框架。2023 年 11 月 2 日作者删除 GitHub 仓库并宣布停更，次日 Clash 生态多个关联项目也相继删库或存档，引发社区震动。"
 published: true
 date: "2024-11-09T00:23:32"
 特殊标签标记: #无标签

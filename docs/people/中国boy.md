@@ -1,6 +1,6 @@
 ---
 title: 中国boy
-description: UP 主
+description: "2021年9月27日，UP主中国boy因直播桌面壁纸中出现日本海军军旗而公开道歉，称换桌面时未注意细节，随后将桌面更换为普通壁纸。"
 published: true
 date: "2021-09-27T20:47:50"
 特殊标签标记: #无标签

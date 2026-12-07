@@ -1,6 +1,6 @@
 ---
 title: 群晖
-description: 
+description: "群晖是知名 NAS 品牌，记录其在大陆陆续下架 VPN Server 和 Synology Chat 程序包的情况，以及 2022 年动态域名 myds.me 遭 DNS 污染至 127.0.0.1 的事件。"
 published: true
 date: "2022-06-13T15:08:34"
 tags:

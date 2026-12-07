@@ -1,6 +1,6 @@
 ---
 title: 花园Serena
-description:
+description: "虚拟主播花园Serena 2021年7月在哔哩哔哩直播时因展示未经认证网站标注有误的地图被中断，事后以日语发推道歉并表示将加强中国领土知识学习。"
 published: true
 date: "2021-07-07T13:41:51"
 tags:

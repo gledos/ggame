@@ -1,6 +1,6 @@
 ---
 title: github.io
-description:
+description: "github.io是GitHub Pages域名，2020年7月底被发现无法连接，大量大陆DNS将其解析到127.0.0.1，封锁持续时间未知。"
 published: true
 date: "2022-05-18T02:38:25"
 tags:

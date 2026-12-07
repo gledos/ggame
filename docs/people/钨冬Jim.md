@@ -1,6 +1,6 @@
 ---
 title: 钨冬Jim
-description: 前 Minecraft UP主
+description: "Minecraft UP主钨冬Jim在2021年6至7月间宣布账号永久停更，称因涉及特斯拉内容引发争议，频道处于养老状态，对老观众表示歉意后决定停更。"
 published: true
 date: "2021-07-05T15:21:15"
 tags:

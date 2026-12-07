@@ -1,6 +1,6 @@
 ---
 title: nl2br
-description:
+description: "nl2br 是 Python-Markdown 的扩展，将换行视为硬中断。此 Wiki 选择保留原始换行规则，已注释关闭该功能。"
 published: true
 date: "2021-11-07T15:14:41"
 特殊标签标记: #无标签

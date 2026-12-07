@@ -1,6 +1,6 @@
 ---
 title: "DNS"
-description:
+description: "介绍 DNS 域名系统及安全性演进，从早期易受污染的 UDP/53 查询到 DoT、DoH 等加密方案，记录红鱼 DNS、iQDNS、DNS666 等服务的审查与阻断情况。"
 published: true
 date: "2025-03-07T23:50:55"
 特殊标签标记: #无标签

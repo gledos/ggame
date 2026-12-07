@@ -1,6 +1,6 @@
 ---
 title: APA酒店
-description:
+description: "APA酒店为日本连锁酒店品牌，因在客房摆放右翼书籍引发在日华人不满，页面收录了数十名在日华人游行抗议及相关视频报道的链接。"
 published: true
 date: "2021-07-20T09:54:59"
 特殊标签标记: #无标签

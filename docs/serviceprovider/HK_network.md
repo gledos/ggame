@@ -1,6 +1,6 @@
 ---
 title: 香港网络
-description:
+description: "条目记录 2021 年 1 月 7 日 Smartone、CMHK、HKBN、PCCW 等运营商封锁「香港编年史」网站，据报为港警国安处首次引用《港区国安法》第 43 条封锁网站，引发 IT 界对更大范围封网的讨论。"
 published: true
 date: "2021-01-09T14:39:44"
 tags:

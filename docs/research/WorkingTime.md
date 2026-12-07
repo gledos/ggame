@@ -1,6 +1,6 @@
 ---
 title: WorkingTime
-description:
+description: "WorkingTime 由参与者共同填写，记录不同公司、岗位和部门的上下班时间与每周工作天数。条目整理了作息总表、问卷和相关账号在 2021 年 10 月遭遇限制的经过。"
 published: true
 date: "2022-06-14T13:26:17"
 特殊标签标记: #无标签

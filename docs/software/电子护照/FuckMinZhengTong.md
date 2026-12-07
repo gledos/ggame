@@ -1,6 +1,6 @@
 ---
 title: Fuck闽政通
-description:
+description: "Fuck闽政通是开发者因吐槽闽政通APP启动缓慢而制作的静态页面，用于快速展示健康码。2021年1月13日作者发布道歉信并关闭了GitHub、Twitter等账号，此前因被举报滥用而删除了仓库。"
 published: true
 date: "2021-01-16T15:21:15"
 tags:

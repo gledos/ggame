@@ -1,6 +1,6 @@
 ---
 title: HyperCensorship
-description:
+description: "介绍匿名 GitHub 用户 HyperCensorship，自称珠海互联网审查机构员工，2022 年 10 月在 net4people/bbs 发布多条审查信息，提及为港澳台、新加坡等地提供审查服务及深度学习样本采集。"
 published: true
 date: "2022-10-12T21:05:00"
 特殊标签标记: #无标签
