@@ -20,14 +20,60 @@
   {{ super() }}
   {%- set name = page.meta.title if page.meta and page.meta.title else page.title | striptags -%}
   {%- set og_title = page.meta.seo_title if page.meta and page.meta.seo_title else name -%}
-  {%- set og_description = page.meta.description if page.meta and page.meta.description else config.site_description %}
+  {%- set og_description = page.meta.description if page.meta and page.meta.description else config.site_description -%}
+  {#- 主页的规范地址是站点根目录（构建后 scripts/homepage_canonical.py 也会改 canonical 和 sitemap） -#}
+  {%- set page_url = config.site_url if page.url == "index.html" else page.canonical_url %}
   <meta property="og:type" content="{{ 'website' if page.url == 'index.html' else 'article' }}">
   <meta property="og:site_name" content="{{ config.site_name | e }}">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="{{ og_title | e }}">
   <meta property="og:description" content="{{ og_description | e }}">
-  {%- if page.canonical_url %}
-  <meta property="og:url" content="{{ page.canonical_url }}">
+  {%- if page_url %}
+  <meta property="og:url" content="{{ page_url }}">
+  {%- endif %}
+
+  {#- 结构化数据：主页是 WebSite；其他页面是 Article + 面包屑。
+      面包屑来自 page.ancestors（由近到远，每个分区的第一个子页面是它的 index.md）。
+      front matter 的 date / dateCreated 没写时区，按 UTC+8 处理。 -#}
+  {%- set author = {"@type": "Person", "name": config.site_author} %}
+  {%- if page.url == "index.html" %}
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": config.site_name,
+    "url": config.site_url,
+    "description": config.site_description,
+    "inLanguage": "zh-CN",
+    "publisher": author,
+  } | tojson }}</script>
+  {%- elif page_url %}
+  {%- set modified = page.meta.date | string if page.meta and page.meta.date else "" -%}
+  {%- set created = page.meta.dateCreated | string if page.meta and page.meta.dateCreated else "" %}
+  <script type="application/ld+json">[{{ {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": name,
+    "description": og_description,
+    "url": page_url,
+    "mainEntityOfPage": page_url,
+    "inLanguage": "zh-CN",
+    "image": config.site_url ~ "og-cover.png",
+    "author": author,
+    "publisher": author,
+    "datePublished": (created ~ "+08:00") if (created | length) == 19 else none,
+    "dateModified": (modified ~ "+08:00") if (modified | length) == 19 else none,
+  } | tojson }}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": {{ config.site_name | tojson }}, "item": {{ config.site_url | tojson }}}
+    {%- set ns = namespace(pos=1) -%}
+    {%- for a in page.ancestors | reverse -%}
+      {%- set first = a.children | first -%}
+      {%- if first and first.url and first.url != page.url -%}
+        {%- set ns.pos = ns.pos + 1 -%}
+        , {"@type": "ListItem", "position": {{ ns.pos }}, "name": {{ a.title | striptags | tojson }}, "item": {{ (config.site_url ~ first.url) | tojson }}}
+      {%- endif -%}
+    {%- endfor -%}
+    , {"@type": "ListItem", "position": {{ ns.pos + 1 }}, "name": {{ name | tojson }}}
+  ]}]</script>
   {%- endif %}
   <meta property="og:image" content="{{ config.site_url }}og-cover.png">
   <meta property="og:image:width" content="1200">

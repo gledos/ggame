@@ -8,6 +8,8 @@ editor: markdown
 dateCreated: "2020-12-08T15:05:03"
 ---
 
+<!-- 2026-12-07 SEO：本页正文没有任何标题，原模板因此不输出 h1。已改 overrides/partials/content.html，自动用 front matter 的 title 生成 h1，正文未改动。 -->
+
 2020年7月，一则短视频成为了焦点，内容为黑龙江一处粮仓里储备的玉米泡水发霉，且掺杂大量本应被筛除的碎渣。[^20201001095639]
 
 [^20201001095639]: [谁在浪费粮食？中储粮存粮质量出问题引发民愤_联合早报](https://web.archive.org/web/20201001095639/http://www.uzaobao.com/shiju/20200901/77257.html)

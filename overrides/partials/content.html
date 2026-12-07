@@ -6,7 +6,8 @@
 {% endif %}
 {% include "partials/actions.html" %}
 {% set first = page.toc | first %}
-{% if first and first.level != 1 %}
+{#- 正文没有任何标题（toc 为空）时也要补 h1，否则页面没有 <h1>（2026-12-07 修正） -#}
+{% if not first or first.level != 1 %}
   <h1>{{ page.title | d(config.site_name, true)}}</h1>
 {% endif %}
 {{ page.content }}

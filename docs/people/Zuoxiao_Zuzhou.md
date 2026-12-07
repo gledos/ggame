@@ -8,6 +8,8 @@ editor: markdown
 dateCreated: "2020-11-29T14:46:03"
 ---
 
+<!-- 2026-12-07 SEO：本页正文没有任何标题，原模板因此不输出 h1。已改 overrides/partials/content.html，自动用 front matter 的 title 生成 h1，正文未改动。 -->
+
 1995年冬，左小祖咒、夜千和余伟民由老哥录制第二首录音室歌曲《六枝花》。因歌词的邪异、晦涩，在次年发行的《摇滚北京Ⅱ》中被删除。[^20201129131703]
 
 [^20201129131703]: [左小祖咒介绍 yzysg.com](https://web.archive.org/web/20201129141901/http://zx.yzysg.com/CNABOUT1.ASPX)

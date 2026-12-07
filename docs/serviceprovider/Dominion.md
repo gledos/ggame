@@ -8,6 +8,8 @@ editor: markdown
 dateCreated: "2020-11-24T09:36:40"
 ---
 
+<!-- 2026-12-07 SEO：本页正文没有任何标题，原模板因此不输出 h1。已改 overrides/partials/content.html，自动用 front matter 的 title 生成 h1，正文未改动。 -->
+
 计票提供商 Dominion 子域名解析位置为中国泉州的数据中心。
 
 + [321C on Twitter: "Hey @SidneyPowell1 @LLinWood after seeing the dvs fileshare subdomain for Dominion, I scanned a wildcard "dominionvotingSYSTEMS(.)com" and it led me to a horribly insecure data center in Quanzho, China. 🧐… https://t.co/LNaA0wB4ED"](https://web.archive.org/web/20201124073720/https://twitter.com/schaumby/status/1328991736425803777)

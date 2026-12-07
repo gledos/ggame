@@ -118,6 +118,7 @@ markdown_extensions:
 # - pymdownx.tilde        # 下标
 
 plugins:
+- awesome-nav
 - llmstxt:
     preprocess: scripts/markdown_export.py
     sections:
@@ -206,6 +207,9 @@ plugins:
       "censorship/韩国的实名制.md":     "censorship/实名制.md#韩国的实名制"
       "rule/烟花实名制.md":             "censorship/实名制.md#烟花实名制"
       "rule/Sugar_Real_Name.md":        "censorship/实名制.md#白糖实名制"
+
+      # 同一份通知曾录入两次（2026-12-07 合并）
+      "rule/多部门/关于加强网络游戏虚拟货币管理工作的通知.md": "rule/多部门/文化部、商务部关于加强网络游戏虚拟货币管理工作的通知.md"
 
       # 清朗相关
       "activities/2020清朗专项行动.md":                        "activities/清朗系列行动.md"
