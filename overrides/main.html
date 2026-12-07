@@ -1,5 +1,41 @@
 {% extends "base.html" %}
 
+{#- 标题规则：front matter 写了 seo_title 就整句使用（主页用它）；
+    板块首页（第一层文件夹的 index.md，按 page.url 判断；Zensical 没有 is_homepage / is_index）在名称后加「板块」；其他页面同主题默认。
+    下面两个 block 各算一次，改时要同步。 -#}
+{% block htmltitle %}
+  {%- set parts = page.url | split("/") | list -%}
+  {%- set name = page.meta.title if page.meta and page.meta.title else page.title | striptags -%}
+  {%- if page.meta and page.meta.seo_title -%}
+    {%- set full_title = page.meta.seo_title -%}
+  {%- elif (parts | length) == 2 and (parts | last) == "index.html" -%}
+    {%- set full_title = name ~ "板块 - " ~ config.site_name -%}
+  {%- else -%}
+    {%- set full_title = name ~ " - " ~ config.site_name -%}
+  {%- endif %}
+  <title>{{ full_title | e }}</title>
+{% endblock %}
+
+{% block extrahead %}
+  {{ super() }}
+  {%- set name = page.meta.title if page.meta and page.meta.title else page.title | striptags -%}
+  {%- set og_title = page.meta.seo_title if page.meta and page.meta.seo_title else name -%}
+  {%- set og_description = page.meta.description if page.meta and page.meta.description else config.site_description %}
+  <meta property="og:type" content="{{ 'website' if page.url == 'index.html' else 'article' }}">
+  <meta property="og:site_name" content="{{ config.site_name | e }}">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="{{ og_title | e }}">
+  <meta property="og:description" content="{{ og_description | e }}">
+  {%- if page.canonical_url %}
+  <meta property="og:url" content="{{ page.canonical_url }}">
+  {%- endif %}
+  <meta property="og:image" content="{{ config.site_url }}og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="像素画：档案架、屏幕里被马赛克遮住的游戏怪物，以及被涂黑的存档文件">
+  <meta name="twitter:card" content="summary_large_image">
+{% endblock %}
+
 {% block styles %}
     {{ super() }}
 <!-- 下面的「黑幕（刮刮乐）」CSS 来自：-->

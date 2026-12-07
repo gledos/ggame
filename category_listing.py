@@ -11,21 +11,55 @@ from markdown.preprocessors import Preprocessor
 
 DOCS = Path(__file__).resolve().parent / "docs"
 MARKER = re.compile(r"^(>\s*)?\{\{ blog_content ([\w-]+) \}\}\s*$")
+RECENT = re.compile(r"^\{\{ recent_updates (\d+) \}\}\s*$")
+
+
+def read_meta(path):
+    with path.open(encoding="utf-8") as source:
+        if source.readline().strip() != "---":
+            return None
+        header = []
+        for line in source:
+            if line.strip() == "---":
+                break
+            header.append(line)
+    return yaml.safe_load("".join(header)) or {}
+
+
+def render_recent(limit):
+    """Newest dated entries across all category folders, for the home page."""
+    entries = []
+    for path in DOCS.glob("*/**/*.md"):
+        if path.name == "index.md":
+            continue
+        meta = read_meta(path)
+        if not meta or meta.get("exclude_from_blog") or not meta.get("date"):
+            continue
+        entries.append((str(meta["date"]), path, meta))
+    entries.sort(key=lambda entry: entry[0], reverse=True)
+    cards = []
+    for date, path, meta in entries[:limit]:
+        relative = path.relative_to(DOCS)
+        section_meta = read_meta(DOCS / relative.parts[0] / "index.md") or {}
+        section = escape(str(section_meta.get("title") or relative.parts[0]))
+        title = escape(str(meta.get("title_full") or meta.get("title") or path.stem))
+        url = quote(relative.with_suffix(".html").as_posix())
+        desc = escape(str(meta.get("description") or ""))
+        day = escape(date.partition("T")[0])
+        cards.append(f'<div class="blog-post"><small class="post-section">{section}</small>'
+                     f'<h3><a href="{url}">{title}</a></h3><p>{desc}</p>'
+                     f'<small>更新时间：<time datetime="{escape(date)}">{day}</time></small></div>')
+    return ('<div class="category-listing recent-updates"><div data-blog-page="1">'
+            + "".join(cards) + '</div></div>')
 
 
 def render_listing(category):
     folder = DOCS / category
     entries = []
     for path in sorted(folder.rglob("*.md")):
-        with path.open(encoding="utf-8") as source:
-            if source.readline().strip() != "---":
-                continue
-            header = []
-            for line in source:
-                if line.strip() == "---":
-                    break
-                header.append(line)
-        meta = yaml.safe_load("".join(header)) or {}
+        meta = read_meta(path)
+        if meta is None:
+            continue
         if meta.get("exclude_from_blog") or not meta.get("date"):
             continue
         date = str(meta["date"]).replace("T", " ")
@@ -54,6 +88,10 @@ def render_listing(category):
 class CategoryListings(Preprocessor):
     def run(self, lines):
         for index, line in enumerate(lines):
+            recent = RECENT.fullmatch(line)
+            if recent:
+                lines[index] = self.md.htmlStash.store(render_recent(int(recent[1])))
+                continue
             match = MARKER.fullmatch(line)
             if match:
                 html = render_listing(match[2])
