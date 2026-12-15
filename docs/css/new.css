@@ -1,0 +1,266 @@
+/* ========== 按钮样式 ========== */
+
+/* 主下载按钮：渐变背景 + 圆角 */
+.md-typeset .md-button--main {
+    border-radius: 10px;
+    background: rgba(0, 206, 209, 0.8);
+    background-image: linear-gradient(120deg, #40E0D0 0%, #00BFFF 100%);
+    color: aliceblue;
+    box-shadow: var(--md-shadow-z1);
+    border-width: 0;
+}
+
+/* 主按钮悬停效果 */
+.md-typeset .md-button--main:hover {
+    background-image: unset;
+    background-color: #00CED1;
+    color: whitesmoke;
+}
+
+/* 格状按钮（宽高各 50%） */
+.md-typeset .md-button--cell {
+    border: .05rem solid var(--md-primary-fg-color);
+    border-radius: .2rem;
+    box-shadow: var(--md-shadow-z1);
+    page-break-inside: avoid;
+    width: 50%;
+    height: 50%;
+    margin-bottom: .1rem;
+}
+
+.md-typeset .md-button--cell .subtext {
+    font-size: .7em;
+    font-weight: 100;
+}
+
+/* 格状按钮变体（宽 95%，桌面端 49%） */
+.md-typeset .md-button--cell1 {
+    border: .05rem solid var(--md-primary-fg-color);
+    border-radius: .2rem;
+    box-shadow: var(--md-shadow-z1);
+    page-break-inside: avoid;
+    width: 95%;
+    height: 50%;
+    margin-bottom: .1rem;
+}
+
+@media screen and (min-width: 768px) {
+    .md-typeset .md-button--cell1 {
+        width: 49%;
+    }
+}
+
+.md-typeset .md-button--cell1 .subtext1 {
+    font-size: .7em;
+    font-weight: 100;
+}
+
+/* ========== 弹窗样式 ========== */
+
+/* 弹窗遮罩层 */
+.popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(.1rem);
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    animation: fadeIn 0.5s forwards;
+}
+
+/* 弹窗内容框 */
+.popup-content {
+    background-color: var(--md-default-bg-color);
+    border-radius: 10px;
+    padding-top: 10px;
+    padding-right: 40px;
+    padding-bottom: 40px;
+    padding-left: 40px;
+    text-align: left;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 700px;
+    height: 400px;
+    position: relative;
+    transform: translateY(-30px);
+    opacity: 0;
+    animation: slideDown 0.5s forwards;
+}
+
+@media only screen and (max-width: 450px) {
+    .popup-content h2 {
+        font-size: 22px;
+    }
+}
+
+/* 弹窗内可滚动区域 */
+.popup-overflow {
+    max-height: 155px;
+    overflow-y: auto;
+    padding-right: 10px;
+    margin-bottom: 20px;
+}
+
+/* 弹窗按钮容器 */
+.pp-buttons {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+}
+
+/* 弹窗按钮基础样式 */
+.pp-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: background-color 0.3s;
+}
+
+/* 确认按钮（第一个） */
+.pp-button:first-child {
+    background-color: var(--md-primary-fg-color);
+    color: white;
+}
+
+/* 取消按钮（最后一个） */
+.pp-button:last-child {
+    background-color: #f1f1f1;
+    color: black;
+}
+
+/* 悬停效果 */
+.pp-button:first-child:hover {
+    background-color: var(--md-primary-fg-color--dark);
+}
+
+.pp-button:last-child:hover {
+    background-color: #e0e0e0;
+}
+
+/* ========== 动画关键帧 ========== */
+
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes slideDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* ===== 独立公告弹窗 gg-popup，不影响原有 .popup ===== */
+.gg-popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(.1rem);
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    animation: ggFadeIn 0.5s forwards;
+}
+
+.gg-popup-content {
+    background-color: var(--md-default-bg-color);
+    border-radius: 10px;
+    padding: 10px 40px 40px 40px;
+    text-align: left;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 700px;
+    height: 400px;
+    position: relative;
+    transform: translateY(-30px);
+    opacity: 0;
+    animation: ggSlideDown 0.5s forwards;
+}
+
+@media only screen and (max-width: 450px) {
+    .gg-popup-content h2 {
+        font-size: 22px;
+    }
+}
+
+.gg-popup-overflow {
+    max-height: 155px;
+    overflow-y: auto;
+    padding-right: 10px;
+    margin-bottom: 20px;
+}
+
+.gg-popup-buttons {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+}
+
+.gg-popup-button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: background-color 0.3s;
+}
+
+.gg-popup-button:first-child {
+    background-color: var(--md-primary-fg-color);
+    color: white;
+}
+
+.gg-popup-button:last-child {
+    background-color: #f1f1f1;
+    color: black;
+}
+
+.gg-popup-button:first-child:hover {
+    background-color: var(--md-primary-fg-color--dark);
+}
+
+.gg-popup-button:last-child:hover {
+    background-color: #e0e0e0;
+}
+
+@keyframes ggFadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+@keyframes ggSlideDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ggFadeOut {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+}
