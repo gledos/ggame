@@ -61,7 +61,7 @@ icon: material/cellphone-remove
 | 蓝莺IM | 第二批、第三批 |  |
 | 风栖物语 | 第二批、第三批 |  |
 
-## 相关条目
+## 相关内容
 
 +   [国家反诈中心](/censorship/国家反诈中心.md)
 +   [APP侵害用户权益专项整治行动](/punish/APP侵害用户权益专项整治行动/index.md)
