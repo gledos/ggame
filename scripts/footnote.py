@@ -164,17 +164,22 @@ def attachment_part(key: str) -> str:
     return text
 
 
-def footnote(key: str, attach: list[str], page: Path | None) -> str:
+def footnote(key: str, attach: list[str], page: Path | None, related: bool = False) -> str:
+    """生成一行脚注；related=True 时生成「相关链接」提示框里的一行（写法与脚注相同，只是没有标签）。"""
     data, meta, children = fetch(key)
     url = data.get("url", "")
     if not url:
         sys.exit(f"footnote.py: 条目 {key} 没有原网址。")
 
-    existing = existing_footnotes(page)
-    label, reused = choose_label(url, existing)
-    if reused:
-        warn(f"这个来源在页面里已有脚注 [^{label}]，请沿用，不要新建。")
-        return f"[^{label}]: {existing[label]}"
+    if related:
+        prefix = "> +   "
+    else:
+        existing = existing_footnotes(page)
+        label, reused = choose_label(url, existing)
+        if reused:
+            warn(f"这个来源在页面里已有脚注 [^{label}]，请沿用，不要新建。")
+            return f"[^{label}]: {existing[label]}"
+        prefix = f"[^{label}]: "
 
     opening, title, closing = bracket(data.get("title", ""), data.get("itemType") in UNTITLED_TYPES)
     site = next((data[f] for f in SITE_FIELDS if data.get(f)), "")
@@ -184,7 +189,7 @@ def footnote(key: str, attach: list[str], page: Path | None) -> str:
         warn("条目没有访问日期，参照日期留空。")
 
     fields = [authors(data), f"{opening}[{md_text(title)}]({md_url(url)}){closing}", site, date]
-    line = f"[^{label}]: " + ", ".join(f for f in fields if f) + "."
+    line = prefix + ", ".join(f for f in fields if f) + "."
 
     links = archive_links(children)
     line += "（" + ", ".join([f"参照 {accessed}"] + links) + "）"
@@ -207,8 +212,9 @@ def main() -> None:
     parser.add_argument("key", help="Zotero 条目的 KEY")
     parser.add_argument("--attach", nargs="*", default=[], metavar="KEY", help="网页附件对应的 Zotero 条目 KEY")
     parser.add_argument("--page", type=Path, help="脚注要放入的页面，用来检查标签是否重复")
+    parser.add_argument("--related", action="store_true", help="生成「相关链接」提示框里的一行，而不是脚注")
     args = parser.parse_args()
-    print(footnote(args.key, args.attach, args.page))
+    print(footnote(args.key, args.attach, args.page, args.related))
 
 
 if __name__ == "__main__":

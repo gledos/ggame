@@ -494,6 +494,7 @@ def main() -> None:
     parser.add_argument("--zotero-folder", help="Zotero 文件夹（ggame_mac 之下），默认按页面路径")
     parser.add_argument("--skip-at", action="store_true", help="不使用 archive.today")
     parser.add_argument("--no-qwen", action="store_true", help="不使用本地 Qwen")
+    parser.add_argument("--related", action="store_true", help="输出「相关链接」提示框里的一行，而不是脚注")
     parser.add_argument("--no-zotero", action="store_true", help="只存档和核对，不写 Zotero、不生成脚注（测试用）")
     args = parser.parse_args()
 
@@ -533,8 +534,8 @@ def main() -> None:
         for note in source.notes:
             print(f"  注意：{note}")
     if not args.no_zotero:
-        print("\n脚注：")
-        print(footnote_mod.footnote(main_source.key, [s.key for s in attachments], args.page))
+        print("\n相关链接：" if args.related else "\n脚注：")
+        print(footnote_mod.footnote(main_source.key, [s.key for s in attachments], args.page, args.related))
 
 
 if __name__ == "__main__":
