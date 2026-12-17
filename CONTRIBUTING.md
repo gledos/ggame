@@ -87,9 +87,9 @@
 uv run scripts/archive.py 原网址 --page docs/路径/页面.md [--attach 附件网址 --attach-title 附件标题 …]
 ```
 
-它会：用 Internet Archive 的 API 存档；下载原网页和存档比较正文，拿不准时交给本地 Qwen 判断；Internet Archive 存不了或存不全时，在 agent-browser 的窗口里提交 archive.today（遇到人机验证会发通知，等人在窗口里完成）；在 Zotero 按页面路径建文件夹和条目，加本地快照和存档链接；最后打印脚注。自动识别的作者、网站、日期会列在输出里，不对时用 `--author`、`--site`、`--date`、`--title` 覆盖后重跑（已存在的条目和链接不会重复建立）。系列页面的来源用 `--zotero-folder` 指定文件夹，例如 `--zotero-folder punish/涉诈情况突出APP通报`。
+它会：用 Internet Archive 的 API 存档；下载原网页和存档比较正文，拿不准时交给本机的 Qwen 服务判断；Internet Archive 存不了或存不全时，在 agent-browser 的窗口里提交 archive.today（遇到人机验证会发通知，等人在窗口里完成）；在 Zotero 按页面路径建文件夹和条目，加本地快照和存档链接；最后打印脚注。自动识别的作者、网站、日期会列在输出里，不对时用 `--author`、`--site`、`--date`、`--title` 覆盖后重跑（已存在的条目和链接不会重复建立）。系列页面的来源用 `--zotero-folder` 指定文件夹，例如 `--zotero-folder punish/涉诈情况突出APP通报`。
 
-本机设置放在不进 git 的 `.secrets/`：`ia-s3.env`（Internet Archive 的 S3 密钥）和 `archive.env`（本地 Qwen 模型和 llama-server 路径，可选）。浏览器用 [agent-browser](https://github.com/vercel-labs/agent-browser)（`brew install agent-browser && agent-browser install`），资料目录在 `~/.agent-browser/profiles/ggame-archive`。
+本机设置放在不进 git 的 `.secrets/`：`ia-s3.env`（Internet Archive 的 S3 密钥）和 `archive.env`（本机常驻 Qwen 服务的地址、模型名和密钥文件路径，可选；脚本只调用已在运行的服务，不自己加载模型）。浏览器用 [agent-browser](https://github.com/vercel-labs/agent-browser)（`brew install agent-browser && agent-browser install`），资料目录在 `~/.agent-browser/profiles/ggame-archive`。
 
 手动做时的步骤：
 
