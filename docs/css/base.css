@@ -290,7 +290,7 @@ html>div>img {
     display: flow-root;
 }
 
-/* 文字在侧边栏旁边就结束的提示框不绕排，整块收窄，底边不再伸到侧边栏下面空着（由 js/sidebar-wrap.js 判断） */
+/* 侧边栏下方的文字都很短、用不到右边宽度的提示框不绕排，整块收窄，右下角不再伸出去空着（由 js/sidebar-wrap.js 判断） */
 .md-typeset .sidebar-narrow {
     display: flow-root;
 }
