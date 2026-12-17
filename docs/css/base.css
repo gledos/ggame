@@ -221,6 +221,11 @@ html>div>img {
     display: flow-root;
 }
 
+/* 紧跟在侧边栏后面的提示框展开时，标题行贴着侧边栏，少了框本身的右内边距，箭头会右移；补回这段距离 */
+.md-typeset details.inline.end + details:not(.inline)[open] > summary::after {
+    right: 0.8rem;
+}
+
 /* 提示框绕开侧边栏时，在两处转角补上圆角：
    ::before 在侧边栏左上方（提示框顶边碰到侧边栏的地方），
    ::after 在侧边栏右下方（提示框重新铺满整行的地方）。
