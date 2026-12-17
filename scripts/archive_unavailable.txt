@@ -1,0 +1,10 @@
+# 无法网络存档的网站
+# 每行：域名<Tab>Internet Archive<Tab>Archive Today<Tab>说明
+# 「否」表示存不了，以后不再尝试；「可」表示可以存。两种都「否」时只存 Zotero，脚注加附言。
+# footnote.py 按域名（含子域名）匹配这里的记录。
+weibo.com	否	否	需要登录
+weibo.cn	否	否	需要登录
+x.com	否	否	需要登录
+twitter.com	否	否	需要登录
+facebook.com	否	否	需要登录
+mp.weixin.qq.com	否	可	Internet Archive 只存到微信的验证页（2026-12-17）
