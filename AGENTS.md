@@ -16,6 +16,8 @@ python3 serve-preview.py
 
 写作规范和脚注格式见 [docs/mkdocs/写作规范.md](docs/mkdocs/写作规范.md)，动手写之前先读一遍；元数据侧边栏见 [docs/mkdocs/元数据侧边栏.md](docs/mkdocs/元数据侧边栏.md)，写条目的流程、存档和 Zotero 整理方法见 [贡献指南](CONTRIBUTING.md)。新内容的来源用 `scripts/archive.py` 存档、存进 Zotero 并生成脚注（只生成脚注时用 `scripts/footnote.py`）。新页面、新内容的来源可以直接存档，不必先问维护者。「相关链接」提示框里的外部链接写法与脚注相同，用 `scripts/archive.py --related` 生成。
 
+需要浏览器时用 agent-browser 的 `ggame-archive` 会话（登录状态和 archive.today 的验证都留在里面；curl 和别的浏览器打开 archive.today 会遇到人机验证）。它启动时加载 `~/.agent-browser/extensions/` 里的 Zotero Connector 和 SingleFile。要登录才能看、或脚本下载不到的网页，`archive.py` 用 SingleFile 存成单个 HTML 文件，附进 Zotero 条目。
+
 最容易写错的两条：
 
 -   **脚注标签的位置**：标签放在标点后面；标签后面还有文字时加一个空格，几个标签连写时不加空格，例如 `……抹黑中国，[^1][^2] 并暗示应该封禁此游戏。[^3]`。
