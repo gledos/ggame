@@ -4,14 +4,18 @@
     display: none;
 }
 
-/* 中国大陆访问状态：链接前的彩色圆点，颜色沿用 GreatFire 网站的配色。
-   写法：[blocked](https://en.greatfire.org/https/example.com "2026-12-17 查询"){.gfw-blocked}
+/* 中国大陆访问状态：GreatFire 图标 + 彩色圆点，只有这两样可以点击，后面的文字不是链接。
+   圆点颜色沿用 GreatFire 网站的配色。
+   写法：[](https://en.greatfire.org/https/example.com "GreatFire，2026-12-17 查询"){.gfw-blocked} blocked
 */
 .md-typeset a.gfw-blocked,
 .md-typeset a.gfw-ok,
 .md-typeset a.gfw-partial,
 .md-typeset a.gfw-unknown {
+    display: inline-block;
     white-space: nowrap;
+    margin-right: 0.2em;
+    text-decoration: none;
 }
 
 .md-typeset a.gfw-blocked::before,
@@ -20,12 +24,20 @@
 .md-typeset a.gfw-unknown::before {
     content: "";
     display: inline-block;
-    width: 0.6em;
-    height: 0.6em;
-    margin-right: 0.3em;
+    width: 0.55em;
+    height: 0.55em;
+    margin-left: 0.25em;
     border-radius: 50%;
-    vertical-align: 0.05em;
+    vertical-align: 0.08em;
     background-color: var(--gfw-color);
+}
+
+/* 不再显示外链箭头，图标本身已说明是外链 */
+article a.gfw-blocked::after,
+article a.gfw-ok::after,
+article a.gfw-partial::after,
+article a.gfw-unknown::after {
+    display: none !important;
 }
 
 .md-typeset a.gfw-blocked { --gfw-color: #d60000; }
@@ -206,8 +218,10 @@ html>div>img {
 
 .md-typeset .infobox table:not([class]) {
     display: table;
-    width: 100%;
-    table-layout: fixed;
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+    table-layout: auto;
     border: none;
     box-shadow: none;
     background: none;
@@ -226,7 +240,8 @@ html>div>img {
 }
 
 .md-typeset .infobox table:not([class]) tr > :first-child {
-    width: 36%;
+    white-space: nowrap;
+    padding-right: 0.9rem;
     font-weight: 700;
     color: var(--md-default-fg-color--light);
 }
