@@ -7,17 +7,16 @@ dateCreated: "2023-01-23T18:41:55"
 
 ## 简介
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ VALORANT
 >
 > ![标志](https://s3.tebi.io/ggame/ShareX/game_Valorant_logo_12609.png)
 >
-> ```yaml
-> 标题:
-> - 英文: VALORANT
-> - 官方简体中文: 无畏契约
-> - 非官方简体中文: 瓦罗兰特
-> - 繁体中文: 特戰英豪
-> ```
+> <div markdown=1 class="infobox">
+>
+> | 名称 | VALORANT<br>无畏契约<br>瓦罗兰特<br>特戰英豪 |
+> | ---- | -------------------------------------------- |
+>
+> </div>
 
 <!--
 logo: https://www.steamgriddb.com/logo/12609

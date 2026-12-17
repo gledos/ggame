@@ -9,15 +9,16 @@ dateCreated: "2023-02-22T19:04:31"
 
 ## 简介
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ Ubisoft
 >
 > ![标志](https://s3.tebi.io/ggame/ShareX/company_ubisoft_logo.svg)
 >
-> ```yaml
-> 标题:
-> - 英文: Ubisoft
-> - 简体中文: 育碧
-> ```
+> <div markdown=1 class="infobox">
+>
+> | 名称 | Ubisoft<br>育碧 |
+> | ---- | --------------- |
+>
+> </div>
 
 Ubisoft 是知名的游戏公司。
 

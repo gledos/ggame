@@ -10,15 +10,16 @@ dateCreated: "2023-01-14T20:28:12"
 
 ## 简介
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ Stardew Valley
 >
 > ![标志](https://s3.tebi.io/ggame/ShareX/game_Stardew_Valley_logo.png)
 >
-> ```yaml
-> 标题:
-> - 英文: Stardew Valley
-> - 中文: 星露谷物语
-> ```
+> <div markdown=1 class="infobox">
+>
+> | 名称 | Stardew Valley<br>星露谷物语 |
+> | ---- | ---------------------------- |
+>
+> </div>
 
 《星露谷物语》是一款模仿牧场物语的游戏。
 

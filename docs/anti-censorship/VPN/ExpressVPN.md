@@ -15,15 +15,18 @@ ExpressVPN 是帮助用户隐藏 IP 地址的工具，推出于 2009年，可以
 
 2017年7月29日，ExpressVPN 更新了一篇博客：
 
-> [!summary]+ 元数据
+> [!summary inline end]+ ExpressVPN
 >
-> ```YAML
-> 标题: Apple removes VPN Apps from China App Store
-> 发布时间: July 29, 2017
-> 最后更新时间: September 13, 2021
-> 链接: https://www.expressvpn.com/blog/china-ios-app-store-removes-vpns/
-> 快照: https://archive.is/2PRiB
-> ```
+> <div markdown=1 class="infobox">
+>
+> | 名称         | Apple removes VPN Apps from China App Store                                         |
+> | ------------ | ----------------------------------------------------------------------------------- |
+> | 发布时间     | July 29, 2017                                                                       |
+> | 最后更新时间 | September 13, 2021                                                                  |
+> | 链接         | [expressvpn.com](https://www.expressvpn.com/blog/china-ios-app-store-removes-vpns/) |
+> | 快照         | [archive.is](https://archive.is/2PRiB)                                              |
+>
+> </div>
 
 > [!quote]+ Apple removes VPN Apps from China App Store
 >

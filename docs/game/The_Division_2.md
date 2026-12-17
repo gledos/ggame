@@ -9,16 +9,16 @@ dateCreated: "2021-07-06T11:59:54"
 
 ## 简介
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ 全境封锁2
 >
 > ![标志](https://s3.tebi.io/ggame/game/The_Division_2/364f7229f6bf11728d997e4240761830.jpg)[^logo]
 >
-> ```yaml
-> 标题:
-> - 简体中文: 汤姆克兰西：全境封锁2
-> - 繁体中文: 湯姆克蘭西：全境封鎖2
-> - 英文: Tom Clancy's The Division 2 
-> ```
+> <div markdown=1 class="infobox">
+>
+> | 名称 | 汤姆克兰西：全境封锁2<br>湯姆克蘭西：全境封鎖2<br>Tom Clancy's The Division 2 |
+> | ---- | ----------------------------------------------------------------------------- |
+>
+> </div>
 
 [^logo]: <https://www.steamgriddb.com/grid/72761>
 

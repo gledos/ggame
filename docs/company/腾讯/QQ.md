@@ -12,7 +12,7 @@ dateCreated: "2021-06-02T03:46:58"
 
 <!--ICQ-Like 即时通讯软件-->
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ QQ
 >
 > ![QQ 黑色 logo<br>https://worldvectorlogo.com/logo/qq-3](https://s3.tebi.io/ggame/company/腾讯/QQ/qq-3.webp "https://worldvectorlogo.com/logo/qq-3")
 >
@@ -24,7 +24,7 @@ dateCreated: "2021-06-02T03:46:58"
 > | 手机平台 | :material-apple-ios: iOS<br>:material-android: Android                                           |
 > | 开发     | 腾讯                                                                                             |
 > | 曾用名   | OICQ<br>QICQ                                                                                     |
-> | 时间     | 1999年2月11日                                                                                    |
+> | 时间     | 1999-02-11                                                                                       |
 >
 > </div>
 

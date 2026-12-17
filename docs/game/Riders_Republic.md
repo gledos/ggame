@@ -7,16 +7,16 @@ dateCreated: "2021-11-11T10:20:16"
 
 ## 简介
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ Riders Republic
 >
 > ![标志](https://s3.tebi.io/ggame/ShareX/game_Riders_Republic_logo.webp "https://www.steamgriddb.com/game/416531")
 >
-> ```yaml
-> 标题:
-> - 英文: "Riders Republic"
-> - 简体中文: "极限国度"
-> - 繁体中文: "極限共和國"
-> ```
+> <div markdown=1 class="infobox">
+>
+> | 名称 | "Riders Republic"<br>"极限国度"<br>"極限共和國" |
+> | ---- | ----------------------------------------------- |
+>
+> </div>
 
 《极限国度》是育碧阿讷西开发的体育游戏，于 2021年10月28日 全球发售。[^wiki]
 

@@ -7,14 +7,15 @@ dateCreated: "2021-11-28T19:02:30"
 
 ## 简介
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ Twitter
 >
-> ```yaml
-> 名称:
-> - 原名: Twitter
-> - 官方中文译名: 推特
-> 网址: twitter.com
-> ```
+> <div markdown=1 class="infobox">
+>
+> | 名称 | Twitter<br>推特 |
+> | ---- | --------------- |
+> | 网址 | twitter.com     |
+>
+> </div>
 
 Twitter 是源于美国的微博客及社交网络服务平台。它可以让用户更新不超过 280 个字符的消息（中文、日文和韩文为 140 个），
 这些消息也被称作「推文 (Tweet)」。这个服务是由杰克·多西在 2006年3月 创办并在当年 7 月启动的。[^wiki]

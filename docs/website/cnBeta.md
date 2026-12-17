@@ -9,15 +9,16 @@ dateCreated: "2023-02-08T13:08:04"
 
 ## 简介
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ cnBeta
 >
 > ![标志](https://s3.tebi.io/ggame/ShareX/website_cnBeta_logo.png)
 >
-> ```yaml
-> 域名:
-> - cnbeta.com
-> - cnbeta.com.tw
-> ```
+> <div markdown=1 class="infobox">
+>
+> | 域名 | cnbeta.com<br>cnbeta.com.tw |
+> | ---- | --------------------------- |
+>
+> </div>
 
 cnBeta 是提供 IT 相关新闻资讯、技术文章和评论的中文网站。
 

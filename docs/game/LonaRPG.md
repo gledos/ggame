@@ -11,13 +11,13 @@ dateCreated: "2022-01-14T13:47:44"
 
 ## 简介
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ LonaRPG
 >
 > ![标志 https://www.steamgriddb.com/grid/231323](https://s3.tebi.io/ggame/ShareX/game_LonaRPG_logo1.jpg "https://www.steamgriddb.com/grid/231323")
 >
 > <div markdown=1 class="infobox">
 >
-> | 标题      | 🗽 LonaRPG<br>‼️ 洛娜的世界<br>                |
+> | 名称      | 🗽 LonaRPG<br>‼️ 洛娜的世界                    |
 > | --------- | ---------------------------------------------- |
 > | 平台      | :material-microsoft-windows: Microsoft Windows |
 > | 开发      | 417-中華民國光束炮（eccma417）                 |

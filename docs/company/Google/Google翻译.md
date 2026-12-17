@@ -8,15 +8,16 @@ icon: material/google-translate
 
 ## 简介
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ Google翻译
 >
 > ![标志](https://s3.tebi.io/ggame/company/Google/Google翻译/Google_Translate_logo.svg)[^logo]
 >
-> ```yaml
-> 名称:
-> - 英文: Google Translate
-> - 中文: 谷歌翻译
-> ```
+> <div markdown=1 class="infobox">
+>
+> | 名称 | Google Translate<br>谷歌翻译 |
+> | ---- | ---------------------------- |
+>
+> </div>
 
 [^logo]: <https://commons.wikimedia.org/wiki/File:Google_Translate_logo.svg>
 

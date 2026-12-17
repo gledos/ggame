@@ -57,12 +57,15 @@ icon: material/sim
     dateCreated: "2021-12-01T15:43:26"
 -->
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ SIM 卡
 >
-> ```yaml
-> 名称: giffgaff
-> 网站: giffgaff.com
-> ```
+> <div markdown=1 class="infobox">
+>
+> | 名称 | giffgaff     |
+> | ---- | ------------ |
+> | 网站 | giffgaff.com |
+>
+> </div>
 
 giffgaff 是一家总部位于英国的移动电话公司。giffgaff 与传统的移动电话运营商不同，区别在于其用户也可以参与公司的部分运营，
 如销售、客服、营销环节等。并且十分简单，giffgaff 没有营业厅，只需在网络上就能办理各种服务。

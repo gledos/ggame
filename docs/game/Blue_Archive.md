@@ -7,19 +7,19 @@ dateCreated: "2022-11-14T21:57:06"
 
 ## 简介
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ Blue Archive
 >
 > ![标志 https://commons.wikimedia.org/wiki/File:Blue_Archive_logo.svg](https://s3.tebi.io/ggame/ShareX/game_Blue_Archive_logo.svg "https://commons.wikimedia.org/wiki/File:Blue_Archive_logo.svg"){: style="background-color: white" }
 >
 > <div markdown=1 class="infobox">
 >
-> | 标题     | 🥷 ブルーアーカイブ<br>🐼 蔚蓝档案<br>‼️ 碧蓝档案<br>🧋 蔚藍檔案<br>🗽 Blue Archive<br>🫰 블루 아카이브 |
-> | -------- | ---------------------------------------------------------------------------------------------------- |
-> | 平台     | :material-apple-ios: iOS<br>:material-android: Android                                               |
-> | 开发     | NEXON                                                                                                |
-> | 运营     | 🥷 Yostar<br>🌐 NEXON<br>🐼 上海悠星                                                                  |
-> | 时间     | 🥷 2021年2月4日<br>🌐 2021年11月9日<br>🐼 2023年8月3日                                                |
-> | 引擎     | :material-unity: Unity                                                                               |
+> | 名称 | 🥷 ブルーアーカイブ<br>🐼 蔚蓝档案<br>‼️ 碧蓝档案<br>🧋 蔚藍檔案<br>🗽 Blue Archive<br>🫰 블루 아카이브 |
+> | ---- | ------------------------------------------------------------------------------------------------------- |
+> | 平台 | :material-apple-ios: iOS<br>:material-android: Android                                                  |
+> | 开发 | NEXON                                                                                                   |
+> | 运营 | 🥷 Yostar<br>🌐 NEXON<br>🐼 上海悠星                                                                    |
+> | 时间 | 🥷 2021-02-04<br>🌐 2021-11-09<br>🐼 2023-08-03                                                         |
+> | 引擎 | :material-unity: Unity                                                                                  |
 >
 > </div>
 

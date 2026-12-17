@@ -7,18 +7,16 @@ dateCreated: "2023-01-10T10:45:37"
 
 ## 简介
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ Goose Goose Duck
 >
 > ![标志](https://s3.tebi.io/ggame/ShareX/Goose_Goose_Duck_cover.jpg)
 >
-> ```yaml
-> 标题:
-> - 英文: Goose Goose Duck
-> - 中文译名:
->   - 鹅鸭杀
->   - 鸭鸭杀
->   - 鹅鹅鸭
-> ```
+> <div markdown=1 class="infobox">
+>
+> | 名称 | Goose Goose Duck<br>鹅鸭杀<br>鸭鸭杀<br>鹅鹅鸭 |
+> | ---- | ---------------------------------------------- |
+>
+> </div>
 
 _Goose Goose Duck_ 是一款<ruby>模仿<rp>(</rp><rt>抄袭</rt><rp>)</rp></ruby> _Among Us_ 的游戏，核心是狼人杀。
 

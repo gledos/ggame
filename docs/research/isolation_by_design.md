@@ -28,14 +28,15 @@ Store in China and Human Rights Implications."（设计上的隔离：苹果应�
 
 ## ISOLATION BY DESIGN: Censorship in Apple's App Store in China and Human Rigths Implications
 
-> [!summary]+ 元数据
+> [!summary inline end]+ ISOLATION BY DESIGN（设计上的隔离）
 >
-> ```yaml
-> 标题:
-> - 英文: "Isolation by Design: Censorship in Apple’s App Store in China and Human Rights Implications"
-> - 简体中文: "设计上的隔离：苹果应用商店在中国的审查制度及其对人权的影响"
-> 链接: https://appcensorship.org/files/Isolation-By-Design.pdf
-> ```
+> <div markdown=1 class="infobox">
+>
+> | 名称 | "Isolation by Design: Censorship in Apple’s App Store in China and Human Rights Implications"<br>"设计上的隔离：苹果应用商店在中国的审查制度及其对人权的影响" |
+> | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+> | 链接 | [appcensorship.org](https://appcensorship.org/files/Isolation-By-Design.pdf)                                                                                  |
+>
+> </div>
 
 <!-- 1 -->
 
