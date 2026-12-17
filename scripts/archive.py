@@ -9,7 +9,7 @@
 
 流程（详见 CONTRIBUTING.md 的「存档」一节）：
 1. 用 Internet Archive 的 Save Page Now API 存档（密钥在 .secrets/ia-s3.env）。
-2. 下载原网页和存档，比较正文；拿不准时交给本地 Qwen（llama-server）判断。
+2. 下载原网页和存档，比较正文；拿不准时交给本机常驻的 Qwen 服务判断。
 3. Internet Archive 存不了或存不全时，用 agent-browser 打开 archive.today 提交；
    遇到人机验证会发通知，等你在窗口里完成。
 4. 在 Zotero 的 ggame_mac/<页面路径> 建条目，加本地快照和存档链接。
@@ -17,8 +17,8 @@
 
 本机设置放在 .secrets/（不进 git）：
     ia-s3.env    IA_ACCESS_KEY=…、IA_SECRET_KEY=…
-    archive.env  QWEN_MODEL=模型 .gguf 路径（可选；不设就不用 Qwen，拿不准的交给人看）
-                 QWEN_PORT（默认 8091）、LLAMA_SERVER（默认 llama-server）
+    archive.env  QWEN_BASE、QWEN_MODEL、QWEN_KEY_FILE：本机常驻 Qwen 服务的地址、模型名和密钥文件（可选；
+                 不设或服务没响应就不用 Qwen，拿不准的交给人看）
 """
 
 from __future__ import annotations
@@ -192,68 +192,52 @@ class Verdict:
 
 
 class Qwen:
-    """按需启动 llama-server 上的本地 Qwen，只用来判断存档内容是否完整、补元数据。"""
+    """本机常驻的 Qwen 4 服务（OpenAI 兼容接口），只用来判断存档是否完整、补元数据。
+
+    服务由维护者另外运行，这里绝不自己加载模型：再加载一份会挤爆内存。
+    设置见 .secrets/archive.env：QWEN_BASE、QWEN_MODEL、QWEN_KEY_FILE（密钥文件路径，运行时读取，不打印）。
+    """
 
     def __init__(self, settings: dict):
-        self.model = settings.get("QWEN_MODEL")
-        self.mmproj = settings.get("QWEN_MMPROJ")
-        self.port = int(settings.get("QWEN_PORT", "8091"))
-        self.binary = settings.get("LLAMA_SERVER", "llama-server")
-        self.process: subprocess.Popen | None = None
+        self.base = settings.get("QWEN_BASE", "").rstrip("/")
+        self.model = settings.get("QWEN_MODEL", "")
+        self.key_file = Path(os.path.expanduser(settings.get("QWEN_KEY_FILE", ""))) if settings.get("QWEN_KEY_FILE") else None
+        self._ready: bool | None = None
 
-    @property
-    def base(self) -> str:
-        return f"http://127.0.0.1:{self.port}"
-
-    def _healthy(self) -> bool:
-        try:
-            with LOCAL.open(self.base + "/health", timeout=3) as response:
-                return response.status == 200
-        except OSError:
-            return False
+    def _headers(self) -> dict:
+        headers = {"Content-Type": "application/json"}
+        if self.key_file and self.key_file.exists():
+            headers["Authorization"] = "Bearer " + self.key_file.read_text(encoding="utf-8").strip()
+        return headers
 
     def available(self) -> bool:
-        if self._healthy():
-            return True
-        if not self.model or not Path(self.model).exists():
-            return False
-        log(f"启动本地 Qwen（{Path(self.model).name}）……")
-        command = [self.binary, "-m", self.model, "--port", str(self.port), "-c", "32768", "-ngl", "99"]
-        self.process = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        for _ in range(180):
-            if self._healthy():
-                return True
-            if self.process.poll() is not None:
-                log("llama-server 启动失败。")
-                self.process = None
-                return False
-            time.sleep(1)
-        log("llama-server 启动超时。")
-        return False
+        if self._ready is None:
+            self._ready = False
+            if self.base and self.model:
+                try:
+                    request = urllib.request.Request(self.base + "/models", headers=self._headers())
+                    with LOCAL.open(request, timeout=10) as response:
+                        self._ready = response.status == 200
+                except OSError as error:
+                    log(f"本地 Qwen 服务没有响应（{error}），这次不用 Qwen。")
+        return self._ready
 
     def ask(self, system: str, user: str) -> dict:
+        # system 固定放最前面、每次不变，让服务复用前缀缓存；只用一路并发。
         body = {
+            "model": self.model,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "temperature": 0,
-            "response_format": {"type": "json_object"},
-            "chat_template_kwargs": {"enable_thinking": False},
+            "reasoning_effort": "none",
         }
-        request = urllib.request.Request(
-            self.base + "/v1/chat/completions", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}
-        )
-        with LOCAL.open(request, timeout=600) as response:
-            content = json.load(response)["choices"][0]["message"]["content"]
+        request = urllib.request.Request(self.base + "/chat/completions", data=json.dumps(body).encode(), headers=self._headers())
+        with LOCAL.open(request, timeout=300) as response:
+            content = json.load(response)["choices"][0]["message"]["content"] or ""
         content = re.sub(r"<think>.*?</think>", "", content, flags=re.S).strip()
         return json.loads(content[content.find("{"): content.rfind("}") + 1])
 
     def close(self) -> None:
-        if self.process:
-            self.process.terminate()
-            try:
-                self.process.wait(timeout=20)
-            except subprocess.TimeoutExpired:
-                self.process.kill()
-            self.process = None
+        """服务常驻，不需要关闭。"""
 
 
 def verify(original: bytes | None, snapshot: bytes, content_type: str, qwen: Qwen) -> Verdict:
