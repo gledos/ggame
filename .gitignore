@@ -32,3 +32,6 @@ script/mdcal.py
 site/
 .cache/
 __pycache__/
+
+# 本机密钥
+.secrets/
