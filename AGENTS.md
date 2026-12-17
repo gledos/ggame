@@ -14,7 +14,7 @@ python3 serve-preview.py
 
 ## 写作、脚注和存档
 
-写作规范、脚注格式、存档流程和 Zotero 整理方法见 [贡献指南](CONTRIBUTING.md)。新内容的脚注用 `scripts/footnote.py` 从 Zotero 条目生成。
+写作规范、脚注格式、存档流程和 Zotero 整理方法见 [贡献指南](CONTRIBUTING.md)。新内容的来源用 `scripts/archive.py` 存档、存进 Zotero 并生成脚注（只生成脚注时用 `scripts/footnote.py`）。新页面、新内容的来源可以直接存档，不必先问维护者。
 
 ## 编辑页面和搜索摘要
 
