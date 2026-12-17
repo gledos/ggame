@@ -8,6 +8,11 @@ SITE = Path(__file__).resolve().parent / "site"
 
 
 class PreviewHandler(SimpleHTTPRequestHandler):
+    def end_headers(self):
+        # 本机预览经常重新构建：不让浏览器缓存，刷新就能看到最新的 CSS 和 JS
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
     def send_error(self, code, message=None, explain=None):
         if code != HTTPStatus.NOT_FOUND:
             return super().send_error(code, message, explain)
