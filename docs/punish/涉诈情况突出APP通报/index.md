@@ -63,5 +63,7 @@ icon: material/cellphone-remove
 
 ## 相关内容
 
-+   [国家反诈中心](/censorship/国家反诈中心.md)
-+   [APP侵害用户权益专项整治行动](/punish/APP侵害用户权益专项整治行动/index.md)
+> [!abstract]+ 相关链接
+>
+> +   [国家反诈中心](/censorship/国家反诈中心.md)
+> +   [APP侵害用户权益专项整治行动](/punish/APP侵害用户权益专项整治行动/index.md)
