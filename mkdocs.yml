@@ -16,6 +16,9 @@ repo_url: https://github.com/gledos/ggame
 use_directory_urls: false   # gledos 不喜欢的 URL 风格，所以要关闭
 edit_uri: ""                # 隐藏编辑按钮
 
+draft_docs: |                # 草稿：文件名以 _ 开头的页面不进正式网站
+  _*.md
+
 theme:
   favicon: favicon.png
   icon:
