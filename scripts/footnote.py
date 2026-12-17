@@ -74,9 +74,39 @@ def iso_date(text: str) -> str:
     return "-".join(parts)
 
 
-def bracket(title: str, untitled: bool) -> tuple[str, str, str]:
+# 书、影视、游戏、专辑等「作品」；其余（网页、报道、帖子）算文章
+WORK_TYPES = {"book", "film", "videoRecording", "audioRecording", "computerProgram", "artwork",
+              "tvBroadcast", "radioBroadcast", "podcast", "map"}
+
+
+def language(title: str) -> str:
+    """按标题里的文字判断书名写法：日文有假名，韩文有谚文，没有汉字的拉丁字母标题按英文处理。"""
+    if re.search(r"[\u3040-\u30ff]", title):
+        return "ja"
+    if re.search(r"[\uac00-\ud7af\u1100-\u11ff]", title):
+        return "ko"
+    if not re.search(r"[\u4e00-\u9fff]", title) and re.search(r"[A-Za-zÀ-ž]", title):
+        return "latin"
+    return "zh"
+
+
+def bracket(title: str, untitled: bool, item_type: str = "") -> tuple[str, str, str]:
+    """标题两边的符号（GWLM 2-3）：中文《》；日文作品『』、文章「」；韩文作品《》、文章〈〉；
+    英文等拉丁字母的语言用斜体。没有标题、摘录开头的内容用「」。"""
     if untitled:
         return "「", title.replace("「", "『").replace("」", "』"), "」"
+    lang = language(title)
+    work = item_type in WORK_TYPES
+    if lang == "ja":
+        if work:
+            return "『", title.replace("『", "「").replace("』", "」"), "』"
+        return "「", title.replace("「", "『").replace("」", "』"), "」"
+    if lang == "ko":
+        if work:
+            return "《", title.replace("《", "〈").replace("》", "〉"), "》"
+        return "〈", title, "〉"
+    if lang == "latin":
+        return "*", title.replace("*", r"\*"), "*"
     return "《", title.replace("《", "〈").replace("》", "〉"), "》"
 
 
@@ -181,7 +211,7 @@ def footnote(key: str, attach: list[str], page: Path | None, related: bool = Fal
             return f"[^{label}]: {existing[label]}"
         prefix = f"[^{label}]: "
 
-    opening, title, closing = bracket(data.get("title", ""), data.get("itemType") in UNTITLED_TYPES)
+    opening, title, closing = bracket(data.get("title", ""), data.get("itemType") in UNTITLED_TYPES, data.get("itemType", ""))
     site = next((data[f] for f in SITE_FIELDS if data.get(f)), "")
     date = iso_date(meta.get("parsedDate") or data.get("date", ""))
     accessed = (data.get("accessDate") or "")[:10]
