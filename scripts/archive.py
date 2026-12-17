@@ -1,0 +1,557 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["trafilatura>=2.0"]
+# ///
+"""把一个脚注来源（以及它的附件）存档，存进 Zotero，并生成脚注。
+
+用法：
+    uv run scripts/archive.py 原网址 --page docs/路径/页面.md [--attach 附件网址 --attach-title 附件标题 ...]
+
+流程（详见 CONTRIBUTING.md 的「存档」一节）：
+1. 用 Internet Archive 的 Save Page Now API 存档（密钥在 .secrets/ia-s3.env）。
+2. 下载原网页和存档，比较正文；拿不准时交给本地 Qwen（llama-server）判断。
+3. Internet Archive 存不了或存不全时，用 agent-browser 打开 archive.today 提交；
+   遇到人机验证会发通知，等你在窗口里完成。
+4. 在 Zotero 的 ggame_mac/<页面路径> 建条目，加本地快照和存档链接。
+5. 打印脚注。
+
+本机设置放在 .secrets/（不进 git）：
+    ia-s3.env    IA_ACCESS_KEY=…、IA_SECRET_KEY=…
+    archive.env  QWEN_MODEL=模型 .gguf 路径（可选；不设就不用 Qwen，拿不准的交给人看）
+                 QWEN_PORT（默认 8091）、LLAMA_SERVER（默认 llama-server）
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import gzip
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import trafilatura
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import footnote as footnote_mod  # noqa: E402
+import zotero_local as zot  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+SECRETS = ROOT / ".secrets"
+UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0 Safari/537.36"
+LOCAL = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+AB_SESSION = "ggame-archive"
+AB_PROFILE = Path.home() / ".agent-browser" / "profiles" / "ggame-archive"
+
+# 存档里出现、原网页里没有的这些字样，说明存到的是验证页、登录页或错误页。
+BLOCK_MARKERS = (
+    "环境异常", "完成验证", "请完成验证", "安全验证", "人机验证", "验证码", "请登录", "登录后查看", "扫码登录",
+    "captcha", "are you a robot", "verify you are human", "just a moment", "access denied",
+    "sign in to continue", "log in to continue", "enable javascript", "403 forbidden", "404 not found",
+)
+
+
+def log(message: str) -> None:
+    print(message, file=sys.stderr, flush=True)
+
+
+def load_env(name: str) -> dict:
+    path = SECRETS / name
+    if not path.exists():
+        return {}
+    out = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if "=" in line and not line.lstrip().startswith("#"):
+            key, value = line.split("=", 1)
+            out[key.strip()] = value.strip()
+    return out
+
+
+def notify(message: str) -> None:
+    subprocess.run(["osascript", "-e", f'display notification "{message}" with title "ggame 存档"'], capture_output=True)
+
+
+# ---------------------------------------------------------------- 下载
+
+
+def fetch(url: str, headers: dict | None = None, tries: int = 3, timeout: int = 60) -> tuple[bytes, str]:
+    """下载网址（走环境变量里的代理），返回 (内容, Content-Type)。"""
+    last = None
+    for attempt in range(tries):
+        request = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip", **(headers or {})})
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                body = response.read()
+                if response.headers.get("Content-Encoding") == "gzip" or body[:2] == b"\x1f\x8b":
+                    body = gzip.decompress(body)
+                return body, response.headers.get("Content-Type", "")
+        except urllib.error.HTTPError as error:
+            if error.code < 500 and error.code != 429:
+                raise
+            last = error
+        except OSError as error:
+            last = error
+        time.sleep(5 * (attempt + 1))
+    raise OSError(f"下载失败：{url}（{last}）")
+
+
+def looks_blocked(body: bytes) -> bool:
+    """下载到的是验证页、登录页之类，而不是正文。"""
+    text = (page_text(body) or body.decode("utf-8", errors="replace")[:5000]).lower()
+    return len(normalize(text)) < 2000 and any(m in text for m in BLOCK_MARKERS)
+
+
+def browser_fetch(url: str) -> bytes:
+    """用 agent-browser 的窗口打开网页，取渲染后的 HTML（给拦截脚本下载的网站用，例如微信公众号）。"""
+    AB_PROFILE.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["agent-browser", "--session", AB_SESSION, "--headed", "--profile", str(AB_PROFILE), "open", url],
+                   capture_output=True, text=True, timeout=120)
+    time.sleep(4)
+    html = ab_eval("document.documentElement.outerHTML")
+    return f"<!DOCTYPE html>\n{html}".encode() if html else b""
+
+
+def is_pdf(body: bytes, content_type: str) -> bool:
+    return body[:5] == b"%PDF-" or "pdf" in content_type
+
+
+def page_text(body: bytes) -> str:
+    html = body.decode("utf-8", errors="replace")
+    return trafilatura.extract(html, include_comments=False, include_tables=True, favor_recall=True) or ""
+
+
+# ---------------------------------------------------------------- Internet Archive
+
+
+def ia_save(url: str, keys: dict) -> str:
+    """用 SPN2 API 存档，返回存档地址。"""
+    auth = {"Authorization": f"LOW {keys['IA_ACCESS_KEY']}:{keys['IA_SECRET_KEY']}", "Accept": "application/json"}
+    data = urllib.parse.urlencode({"url": url, "capture_all": "1", "skip_first_archive": "1"}).encode()
+    for attempt in range(3):
+        try:
+            request = urllib.request.Request("https://web.archive.org/save", data=data, headers=auth, method="POST")
+            with urllib.request.urlopen(request, timeout=60) as response:
+                job = json.load(response)
+            break
+        except OSError as error:
+            if attempt == 2:
+                raise RuntimeError(f"提交到 Internet Archive 失败：{error}") from error
+            time.sleep(10)
+    if not job.get("job_id"):
+        raise RuntimeError(f"Internet Archive 拒绝了提交：{job.get('message') or job}")
+    deadline = time.time() + 600
+    while time.time() < deadline:
+        time.sleep(6)
+        try:
+            body, _ = fetch(f"https://web.archive.org/save/status/{job['job_id']}", auth, tries=2)
+        except OSError:
+            continue
+        status = json.loads(body)
+        if status.get("status") == "success":
+            return f"https://web.archive.org/web/{status['timestamp']}/{status.get('original_url') or url}"
+        if status.get("status") == "error":
+            raise RuntimeError(f"Internet Archive 存档出错：{status.get('message') or status.get('status_ext')}")
+    raise RuntimeError("Internet Archive 存档超时（10 分钟）。")
+
+
+def ia_raw(archive_url: str) -> str:
+    return re.sub(r"(/web/\d+)/", r"\1id_/", archive_url, count=1)
+
+
+# ---------------------------------------------------------------- 核对
+
+
+def normalize(text: str) -> str:
+    return re.sub(r"\s+", "", text).lower()
+
+
+def coverage(original: str, snapshot: str) -> float:
+    """原网页正文里的句段，有多少出现在存档里。"""
+    snap = normalize(snapshot)
+    pieces = [normalize(p) for p in re.split(r"[\n。！？!?]", original)]
+    pieces = [p for p in pieces if len(p) >= 10]
+    if not pieces:
+        return 1.0 if normalize(original) in snap else 0.0
+    return sum(p in snap for p in pieces) / len(pieces)
+
+
+@dataclass
+class Verdict:
+    status: str  # ok / incomplete / uncertain
+    reason: str
+
+
+class Qwen:
+    """按需启动 llama-server 上的本地 Qwen，只用来判断存档内容是否完整、补元数据。"""
+
+    def __init__(self, settings: dict):
+        self.model = settings.get("QWEN_MODEL")
+        self.mmproj = settings.get("QWEN_MMPROJ")
+        self.port = int(settings.get("QWEN_PORT", "8091"))
+        self.binary = settings.get("LLAMA_SERVER", "llama-server")
+        self.process: subprocess.Popen | None = None
+
+    @property
+    def base(self) -> str:
+        return f"http://127.0.0.1:{self.port}"
+
+    def _healthy(self) -> bool:
+        try:
+            with LOCAL.open(self.base + "/health", timeout=3) as response:
+                return response.status == 200
+        except OSError:
+            return False
+
+    def available(self) -> bool:
+        if self._healthy():
+            return True
+        if not self.model or not Path(self.model).exists():
+            return False
+        log(f"启动本地 Qwen（{Path(self.model).name}）……")
+        command = [self.binary, "-m", self.model, "--port", str(self.port), "-c", "32768", "-ngl", "99"]
+        self.process = subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for _ in range(180):
+            if self._healthy():
+                return True
+            if self.process.poll() is not None:
+                log("llama-server 启动失败。")
+                self.process = None
+                return False
+            time.sleep(1)
+        log("llama-server 启动超时。")
+        return False
+
+    def ask(self, system: str, user: str) -> dict:
+        body = {
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            "temperature": 0,
+            "response_format": {"type": "json_object"},
+            "chat_template_kwargs": {"enable_thinking": False},
+        }
+        request = urllib.request.Request(
+            self.base + "/v1/chat/completions", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}
+        )
+        with LOCAL.open(request, timeout=600) as response:
+            content = json.load(response)["choices"][0]["message"]["content"]
+        content = re.sub(r"<think>.*?</think>", "", content, flags=re.S).strip()
+        return json.loads(content[content.find("{"): content.rfind("}") + 1])
+
+    def close(self) -> None:
+        if self.process:
+            self.process.terminate()
+            try:
+                self.process.wait(timeout=20)
+            except subprocess.TimeoutExpired:
+                self.process.kill()
+            self.process = None
+
+
+def verify(original: bytes | None, snapshot: bytes, content_type: str, qwen: Qwen) -> Verdict:
+    if is_pdf(snapshot, content_type) or (original and is_pdf(original, "")):
+        if original is None:
+            return Verdict("ok" if snapshot[:5] == b"%PDF-" else "incomplete", "PDF（原文件下载失败，只检查了存档是 PDF）")
+        same = hashlib.sha256(original).digest() == hashlib.sha256(snapshot).digest()
+        return Verdict("ok" if same else "incomplete", "PDF 与原文件" + ("完全一致" if same else "不一致"))
+
+    snap_text = page_text(snapshot)
+    orig_text = page_text(original) if original else ""
+    lowered_snap, lowered_orig = snap_text.lower(), orig_text.lower()
+    hits = [m for m in BLOCK_MARKERS if m in lowered_snap and m not in lowered_orig]
+    if hits and len(normalize(snap_text)) < 2000:
+        return Verdict("incomplete", f"存档像是验证页或错误页（出现「{hits[0]}」）")
+    if len(normalize(snap_text)) < 50:
+        return Verdict("incomplete", "存档几乎没有正文")
+    if orig_text:
+        ratio = coverage(orig_text, snap_text)
+        if ratio >= 0.85:
+            return Verdict("ok", f"正文覆盖 {ratio:.0%}")
+        if ratio < 0.4:
+            return Verdict("incomplete", f"正文覆盖只有 {ratio:.0%}")
+        reason = f"正文覆盖 {ratio:.0%}"
+    else:
+        reason = "原网页下载失败，无法对照"
+
+    if qwen.available():
+        try:
+            answer = qwen.ask(
+                "你负责检查网页存档是否完整。只回答 JSON：{\"complete\": true 或 false, \"reason\": \"一句中文理由\"}。"
+                "存档是验证页、登录页、错误页，或缺少正文主体时，complete 为 false。导航、广告、评论缺失不算不完整。",
+                f"【原网页正文】\n{orig_text[:6000] or '（下载失败）'}\n\n【存档正文】\n{snap_text[:6000]}",
+            )
+            return Verdict("ok" if answer.get("complete") else "incomplete", f"{reason}；Qwen：{answer.get('reason', '')}")
+        except (OSError, ValueError, KeyError) as error:
+            reason += f"；Qwen 判断失败（{error}）"
+    return Verdict("uncertain", reason + "，需要人工看一下")
+
+
+# ---------------------------------------------------------------- archive.today（agent-browser）
+
+
+def ab(*args: str, timeout: int = 90) -> str:
+    result = subprocess.run(["agent-browser", "--session", AB_SESSION, *args], capture_output=True, text=True, timeout=timeout)
+    return result.stdout.strip().splitlines()[-1] if result.stdout.strip() else ""
+
+
+def ab_eval(js: str) -> str:
+    raw = ab("eval", js)
+    try:
+        return json.loads(raw)
+    except ValueError:
+        return raw
+
+
+def at_save(url: str) -> tuple[str, str]:
+    """在 agent-browser 的窗口里提交到 archive.today，返回 (完整地址, 短地址)。"""
+    AB_PROFILE.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["agent-browser", "--session", AB_SESSION, "--headed", "--profile", str(AB_PROFILE),
+                    "open", "https://archive.ph/"], capture_output=True, text=True, timeout=120)
+    ab_eval(f"document.querySelector('#url').value = {json.dumps(url)}; document.querySelector('#submiturl').submit(); 1")
+    notified = False
+    deadline = time.time() + 900
+    while time.time() < deadline:
+        time.sleep(5)
+        current = ab("get", "url")
+        text = str(ab_eval("document.body ? document.body.innerText.slice(0, 400) : ''"))
+        if any(m in text for m in ("One more step", "security check", "Just a moment")):
+            if not notified:
+                notify("请在 agent-browser 的窗口里完成 archive.today 的人机验证")
+                log("archive.today 要求人机验证，等你在 agent-browser 的窗口里完成……")
+                notified = True
+            continue
+        if "/wip/" in current:
+            continue
+        links = ab_eval(
+            "JSON.stringify({s:(document.querySelector('#SHARE_SHORTLINK')||{}).value||'',"
+            "l:(document.querySelector('#SHARE_LONGLINK')||{}).value||'',"
+            "old:[...document.querySelectorAll('a[href]')].map(a=>a.href)"
+            ".filter(h=>/^https?:\\/\\/archive\\.[a-z]+\\/[A-Za-z0-9]{4,6}$/.test(h))})"
+        )
+        links = json.loads(links) if isinstance(links, str) and links.startswith("{") else links
+        if isinstance(links, dict) and links.get("s") and links.get("l"):
+            fix = lambda u: re.sub(r"^https?://archive\.[a-z]+/", "https://archive.today/", u)  # noqa: E731
+            return fix(links["l"]), fix(links["s"])
+        if isinstance(links, dict) and links.get("old") and "/submit" in current:
+            # 已经有人存过：打开最新的那份存档读取地址。
+            ab("open", links["old"][0])
+    raise RuntimeError("archive.today 存档超时（15 分钟）。")
+
+
+# ---------------------------------------------------------------- 元数据与 Zotero
+
+
+@dataclass
+class Source:
+    url: str
+    title: str = ""
+    author: str = ""
+    site: str = ""
+    date: str = ""
+    body: bytes | None = None
+    content_type: str = ""
+    ia: str = ""
+    at: tuple[str, str] | None = None
+    verdict: Verdict | None = None
+    notes: list[str] = field(default_factory=list)
+    key: str = ""
+
+
+def site_metadata(source: Source, html: str) -> None:
+    """常见网站的专门规则，优先于通用识别。"""
+    if urllib.parse.urlsplit(source.url).hostname == "mp.weixin.qq.com":
+        nickname = re.search(r'var nickname = htmlDecode\("([^"]*)"\)', html)
+        created = re.search(r'var ct = "(\d{9,11})"', html)
+        title = re.search(r'<meta property="og:title" content="([^"]*)"', html)
+        source.author = source.author or (nickname.group(1) if nickname else "")
+        source.site = source.site or "微信公众号"
+        if created and not source.date:
+            stamp = dt.datetime.fromtimestamp(int(created.group(1)), dt.timezone(dt.timedelta(hours=8)))
+            source.date = stamp.date().isoformat()
+        source.title = source.title or (title.group(1) if title else "")
+
+
+def guess_metadata(source: Source, qwen: Qwen | None) -> None:
+    if source.body and not is_pdf(source.body, source.content_type):
+        site_metadata(source, source.body.decode("utf-8", errors="replace"))
+        meta = trafilatura.extract_metadata(source.body.decode("utf-8", errors="replace"))
+        if meta:
+            source.title = source.title or (meta.title or "")
+            source.author = source.author or (meta.author or "")
+            source.site = source.site or (meta.sitename or "")
+            source.date = source.date or (meta.date or "")
+        if qwen and not (source.author and source.site and source.date) and qwen.available():
+            try:
+                answer = qwen.ask(
+                    "从网页正文开头提取引用信息，只回答 JSON：{\"title\": \"\", \"author\": \"\", \"site\": \"\", \"date\": \"YYYY-MM-DD\"}。"
+                    "author 是作者、发布机构或账号；site 是网站对外显示的名称（不是域名）；不知道的留空。",
+                    f"网址：{source.url}\n已知：标题={source.title}；作者={source.author}；网站={source.site}；日期={source.date}\n\n"
+                    + page_text(source.body)[:3000],
+                )
+                source.title = source.title or answer.get("title", "")
+                source.author = source.author or answer.get("author", "")
+                source.site = source.site or answer.get("site", "")
+                source.date = source.date or answer.get("date", "")
+            except (OSError, ValueError, KeyError) as error:
+                source.notes.append(f"Qwen 提取元数据失败：{error}")
+    source.title = re.sub(r"\s+(?=[（《「〈])|(?<=[）》」〉])\s+", "", source.title.strip())
+    if not source.title:
+        source.title = urllib.parse.unquote(urllib.parse.urlsplit(source.url).path.rsplit("/", 1)[-1]) or source.url
+
+
+def zotero_folder(page: Path, override: str | None) -> str:
+    if override:
+        return "ggame_mac/" + override.strip("/")
+    relative = page.resolve().relative_to((ROOT / "docs").resolve())
+    return "/".join(["ggame_mac", *relative.parent.parts, relative.stem])
+
+
+def save_to_zotero(source: Source, collection: str, accessed: str, publisher_default: str = "") -> str:
+    existing = zot.find_item(collection, source.url)
+    pdf = bool(source.body and is_pdf(source.body, source.content_type))
+    if existing:
+        key = existing["key"]
+    else:
+        fields = {
+            "itemType": "document" if pdf else "webpage",
+            "title": source.title,
+            "creators": [{"creatorType": "author", "name": source.author}] if source.author else [],
+            "date": source.date,
+            "url": source.url,
+            "accessDate": accessed,
+            "collections": [collection],
+            "tags": [{"tag": "ggame"}],
+        }
+        fields["publisher" if pdf else "websiteTitle"] = source.site or publisher_default
+        key = zot.create_item(fields)
+    if source.ia:
+        zot.add_link(key, zot.IA, source.ia)
+    if source.at:
+        zot.add_link(key, zot.AT, source.at[0])
+        zot.add_link(key, zot.AT_SHORT, source.at[1])
+    if source.body and not zot.has_file(key):
+        suffix = ".pdf" if pdf else ".html"
+        name = re.sub(r'[\\/:*?"<>|\s]+', "_", source.title)[:80] or "snapshot"
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / f"{name}{suffix}"
+            path.write_bytes(source.body)
+            zot.attach_file(key, path)
+    return key
+
+
+# ---------------------------------------------------------------- 主流程
+
+
+def process(source: Source, keys: dict, qwen: Qwen, skip_at: bool) -> None:
+    status = footnote_mod.unavailable(source.url) or (False, False)
+    ia_blocked, at_blocked = status
+
+    try:
+        source.body, source.content_type = fetch(source.url)
+    except OSError as error:
+        source.notes.append(f"原网页下载失败：{error}")
+    if source.body is not None and not is_pdf(source.body, source.content_type) and looks_blocked(source.body):
+        log(f"原网页拦截了脚本下载，改用 agent-browser 打开：{source.url}")
+        try:
+            rendered = browser_fetch(source.url)
+            source.body = rendered if rendered and not looks_blocked(rendered) else None
+        except (OSError, subprocess.TimeoutExpired):
+            source.body = None
+        if source.body is None:
+            source.notes.append("原网页在浏览器里也打不开正文；Zotero 里没有本地快照，需要手动补")
+        else:
+            source.content_type = "text/html"
+
+    if ia_blocked:
+        source.notes.append("Internet Archive 存不了这个网站（见 archive_unavailable.txt），跳过")
+    else:
+        try:
+            log(f"Internet Archive：{source.url}")
+            source.ia = ia_save(source.url, keys)
+            snapshot, snap_type = fetch(ia_raw(source.ia))
+            source.verdict = verify(source.body, snapshot, snap_type or source.content_type, qwen)
+            if source.body is None and source.verdict.status == "ok":
+                source.body, source.content_type = snapshot, snap_type
+        except (RuntimeError, OSError) as error:
+            source.verdict = Verdict("incomplete", str(error))
+        if source.verdict.status == "incomplete":
+            source.notes.append(f"Internet Archive 存档不可用：{source.verdict.reason}")
+            source.ia = ""
+
+    needs_at = not source.ia or (source.verdict and source.verdict.status == "uncertain")
+    if needs_at and not at_blocked and not skip_at:
+        try:
+            log(f"archive.today：{source.url}")
+            source.at = at_save(source.url)
+        except (RuntimeError, OSError, subprocess.TimeoutExpired) as error:
+            source.notes.append(f"archive.today 失败：{error}")
+    if not source.ia and not source.at:
+        source.notes.append("两种网络存档都没有成功；只存进 Zotero。确认存不了的话，把网站记进 archive_unavailable.txt")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="存档一个脚注来源，存进 Zotero，并生成脚注。")
+    parser.add_argument("url", help="来源的原网址")
+    parser.add_argument("--page", type=Path, required=True, help="脚注要放入的页面，例如 docs/game/Steam.md")
+    parser.add_argument("--attach", action="append", default=[], metavar="URL", help="网页附件的网址（可重复）")
+    parser.add_argument("--attach-title", action="append", default=[], metavar="标题", help="附件标题，按 --attach 的顺序")
+    parser.add_argument("--title", default="", help="覆盖自动识别的标题")
+    parser.add_argument("--author", default="", help="覆盖自动识别的作者")
+    parser.add_argument("--site", default="", help="覆盖自动识别的网站名")
+    parser.add_argument("--date", default="", help="覆盖自动识别的发布日期")
+    parser.add_argument("--zotero-folder", help="Zotero 文件夹（ggame_mac 之下），默认按页面路径")
+    parser.add_argument("--skip-at", action="store_true", help="不使用 archive.today")
+    parser.add_argument("--no-qwen", action="store_true", help="不使用本地 Qwen")
+    parser.add_argument("--no-zotero", action="store_true", help="只存档和核对，不写 Zotero、不生成脚注（测试用）")
+    args = parser.parse_args()
+
+    keys = load_env("ia-s3.env")
+    if not keys.get("IA_ACCESS_KEY"):
+        sys.exit(f"archive.py: 缺少 Internet Archive 密钥（{SECRETS / 'ia-s3.env'}）。")
+    qwen = Qwen({} if args.no_qwen else load_env("archive.env"))
+    accessed = dt.date.today().isoformat()
+
+    main_source = Source(args.url, args.title, args.author, args.site, args.date)
+    attachments = [Source(u, title) for u, title in zip(args.attach, args.attach_title + [""] * len(args.attach))]
+    try:
+        for source in [main_source, *attachments]:
+            process(source, keys, qwen, args.skip_at)
+        guess_metadata(main_source, qwen)
+        for source in attachments:
+            source.author = source.author or main_source.author
+            source.date = source.date or main_source.date
+            source.site = source.site or main_source.site
+            guess_metadata(source, None)
+    finally:
+        qwen.close()
+
+    folder = zotero_folder(args.page, args.zotero_folder)
+    if not args.no_zotero:
+        collection = zot.ensure_collection(folder)
+        for source in [main_source, *attachments]:
+            source.key = save_to_zotero(source, collection, accessed)
+
+    print(f"Zotero 文件夹：{folder}")
+    for source in [main_source, *attachments]:
+        print(f"\n- {source.title}\n  {source.url}\n  Zotero：{source.key}")
+        print(f"  元数据：作者={source.author or '（无）'}；网站={source.site or '（无）'}；日期={source.date or '（无）'}")
+        print(f"  Internet Archive：{source.ia or '（无）'}" + (f"（{source.verdict.reason}）" if source.verdict else ""))
+        if source.at:
+            print(f"  Archive Today：{source.at[0]}（短链 {source.at[1]}）")
+        for note in source.notes:
+            print(f"  注意：{note}")
+    if not args.no_zotero:
+        print("\n脚注：")
+        print(footnote_mod.footnote(main_source.key, [s.key for s in attachments], args.page))
+
+
+if __name__ == "__main__":
+    main()
