@@ -190,7 +190,8 @@ def footnote(key: str, attach: list[str], page: Path | None) -> str:
     line += "（" + ", ".join([f"参照 {accessed}"] + links) + "）"
 
     if attach:
-        line += "附件：" + "、".join(attachment_part(k) for k in attach)
+        parts = [attachment_part(k) for k in attach]
+        line += "附件：" + ("".join("<br>" + part for part in parts) if len(parts) > 1 else parts[0])
 
     if not links:
         status = unavailable(url)
