@@ -216,6 +216,12 @@ html>div>img {
     margin-top: 0.3rem;   /* 与旁边提示框的顶部对齐 */
 }
 
+/* 侧边栏可以越过下一个标题；但下一节自己也有侧边栏时，这一节的标题排到上一个侧边栏下方，
+   每个侧边栏和自己的小节对齐（标题上的 sidebar-clear 由 inline_callouts.py 加上） */
+.md-typeset .sidebar-clear {
+    clear: right;
+}
+
 /* 绕排的提示框展开时，标题行仍排在侧边栏旁边，箭头不跑到侧边栏底下 */
 .md-typeset details:not(.inline) > summary {
     display: flow-root;

@@ -53,11 +53,31 @@ class ExcludeRuleFromSearch(Treeprocessor):
                 element.set("data-search-exclude", "")
 
 
+class ClearBeforeSidebar(Treeprocessor):
+    """侧边栏可以越过下一个标题；但下一节自己也有侧边栏时，这一节的标题要排到上一个侧边栏的下方，
+    让每个侧边栏和自己的小节对齐。做法是给侧边栏所在小节的标题加上 sidebar-clear。"""
+
+    HEADINGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
+
+    def run(self, root):
+        for parent in root.iter():
+            children = list(parent)
+            for index, child in enumerate(children):
+                classes = (child.get("class") or "").split()
+                if child.tag not in ("details", "div") or not {"inline", "end"} <= set(classes):
+                    continue
+                for previous in reversed(children[:index]):
+                    if previous.tag in self.HEADINGS:
+                        previous.set("class", " ".join(filter(None, [previous.get("class"), "sidebar-clear"])))
+                        break
+
+
 class InlineCalloutExtension(Extension):
     def extendMarkdown(self, md):
         # Keep title footnotes and emphasis available to the inline parser.
         md.treeprocessors.register(InlineCallouts(md), "wiki_inline_callouts", 21)
         md.treeprocessors.register(ExcludeRuleFromSearch(md), "wiki_rule_search_exclude", 0)
+        md.treeprocessors.register(ClearBeforeSidebar(md), "wiki_sidebar_clear", 1)
 
 
 def makeExtension(**kwargs):
