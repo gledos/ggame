@@ -28,6 +28,10 @@ python3 serve-preview.py
 
 元数据侧栏沿用 `> [!summary inline end]+ 元数据`。本地扩展 `inline_callouts.py` 将它转换为 Modern 的右侧提示框；`+` 默认展开，`-` 默认收起，窄屏由主题排回正文。修改提示框渲染时，可用《永劫无间》检查标题、折叠、图片脚注和代码块。
 
+## 合并进来的大型文档分站
+
+2026-12-17 起，原分站 ggame-large-document（gld.gledos.science）的内容并入本站：`docs/punish/APP侵害用户权益专项整治行动/`（工信部侵害通报与下架通报）和 `docs/allowlist/游戏审批结果/`（国产网络游戏审批信息）。这些页面 front matter 后留有 `<!-- 2026-12-17 合并：… -->` 注释，记着原地址和改动。Zensical 的搜索索引对单个小节有约 128 KB 的上限，超出时构建直接失败：审批名单这类大表格要按小节拆开（2017年8、9月已每 250 项分一个 `###` 小节），不要整页排除搜索，否则搜不到游戏名。分站仓库只负责把旧链接跳到这里，新内容请写在本仓库。
+
 ## Markdown 阅读入口
 
 构建时，Zensical 的 `llmstxt` 配置从已渲染的页面生成公开 Markdown。构建脚本将完整条目索引保存为 `llms-pages.txt`，再为 `llms.txt` 写入简短的板块入口。HTML 页头通过 `describedby` 和 `alternate` 提供索引和当前页 Markdown 的地址。`docs/robots.txt` 声明生产站点地图，注释中的索引地址供直接阅读。
