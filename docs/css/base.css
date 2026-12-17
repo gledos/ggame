@@ -290,6 +290,11 @@ html>div>img {
     display: flow-root;
 }
 
+/* 文字在侧边栏旁边就结束的提示框不绕排，整块收窄，底边不再伸到侧边栏下面空着（由 js/sidebar-wrap.js 判断） */
+.md-typeset .sidebar-narrow {
+    display: flow-root;
+}
+
 /* 侧边栏里的表格：占满宽度，没有边框和底色；左列是字段名，右列是内容。 */
 .md-typeset .infobox .md-typeset__scrollwrap,
 .md-typeset .infobox .md-typeset__table {
