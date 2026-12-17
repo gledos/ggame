@@ -56,7 +56,7 @@ AB_PROFILE = Path.home() / ".agent-browser" / "profiles" / "ggame-archive"
 
 # 存档里出现、原网页里没有的这些字样，说明存到的是验证页、登录页或错误页。
 BLOCK_MARKERS = (
-    "环境异常", "完成验证", "请完成验证", "安全验证", "人机验证", "验证码", "请登录", "登录后查看", "扫码登录",
+    "环境异常", "完成验证", "请完成验证", "安全验证", "人机验证", "验证码", "请登录", "登录后查看", "扫码登录", "阅读权限", "没有权限",
     "captcha", "are you a robot", "verify you are human", "just a moment", "access denied",
     "sign in to continue", "log in to continue", "enable javascript", "403 forbidden", "404 not found",
 )
@@ -165,19 +165,16 @@ def ia_save(url: str, keys: dict) -> str:
     raise RuntimeError("Internet Archive 存档超时（10 分钟）。")
 
 
-def ia_existing(url: str) -> str:
-    """找 Internet Archive 里已有的快照（原网站失效、存不了新快照时用），没有就返回空字符串。"""
-    query = urllib.parse.urlencode({"url": url, "output": "json", "filter": "statuscode:200", "limit": "-1",
-                                    "fl": "timestamp,original"})
+def ia_existing(url: str, today: str = "") -> list[str]:
+    """Internet Archive 里已有的快照（原网站失效、存不了新快照时用），从新到旧，不含今天存的。"""
+    query = urllib.parse.urlencode({"url": url, "output": "json", "filter": "statuscode:200",
+                                    "fl": "timestamp,original", "collapse": "digest"})
     try:
         body, _ = fetch(f"https://web.archive.org/cdx/search/cdx?{query}", tries=2)
-        rows = json.loads(body or b"[]")
+        rows = json.loads(body or b"[]")[1:]
     except (OSError, ValueError):
-        return ""
-    if len(rows) < 2:
-        return ""
-    timestamp, original = rows[-1]
-    return f"https://web.archive.org/web/{timestamp}/{original}"
+        return []
+    return [f"https://web.archive.org/web/{t}/{o}" for t, o in reversed(rows) if not (today and t.startswith(today))]
 
 
 def ia_raw(archive_url: str) -> str:
@@ -488,16 +485,20 @@ def process(source: Source, keys: dict, qwen: Qwen, skip_at: bool) -> None:
         if source.verdict.status == "incomplete":
             source.notes.append(f"Internet Archive 存档不可用：{source.verdict.reason}")
             source.ia = ""
-            existing = ia_existing(source.url)
-            if existing:
-                source.ia = existing
-                source.verdict = Verdict("ok", "沿用 Internet Archive 已有的快照")
+            today = time.strftime("%Y%m%d", time.gmtime())
+            for existing in ia_existing(source.url, today)[:8]:
+                try:
+                    snapshot, snap_type = fetch(ia_raw(existing), tries=2)
+                except OSError:
+                    continue
+                verdict = verify(source.body, snapshot, snap_type or source.content_type, qwen)
+                if verdict.status == "incomplete":
+                    continue
+                source.ia, source.verdict = existing, Verdict(verdict.status, "沿用已有的快照；" + verdict.reason)
                 source.notes.append(f"沿用已有的快照：{existing}")
                 if source.body is None:
-                    try:
-                        source.body, source.content_type = fetch(ia_raw(existing))
-                    except OSError:
-                        pass
+                    source.body, source.content_type = snapshot, snap_type
+                break
 
     needs_at = not source.ia or (source.verdict and source.verdict.status == "uncertain")
     if needs_at and gone:
