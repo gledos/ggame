@@ -7,17 +7,16 @@ dateCreated: "2021-12-17T23:44:06"
 
 ## 简介
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ Microsoft Bing
 >
-> ```YAML
-> 名称:
-> - 英文名: Microsoft Bing
-> - 中文名: 微软必应
-> 域名:
-> - 国际版: www.bing.com
-> - 大陆版: cn.bing.com
-> 推出时间: 2009年6月1日
-> ```
+> <div markdown=1 class="infobox">
+>
+> | 名称     | Microsoft Bing<br>微软必应                  |
+> | -------- | ------------------------------------------- |
+> | 域名     | 国际版：www.bing.com<br>大陆版：cn.bing.com |
+> | 推出时间 | 2009-06-01                                  |
+>
+> </div>
 
 <ruby>微软必应<rp>(</rp><rt>Microsoft Bing</rt><rp>)</rp></ruby>是一款由微软公司推出的网路搜寻引擎，
 前身分别是 MSN Search、Windows Live Search 以及 Live Search。

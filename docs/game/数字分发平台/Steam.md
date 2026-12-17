@@ -11,7 +11,7 @@ dateCreated: "2021-03-18T10:34:26"
 
 ## 简介
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ Steam
 >
 > ![标志](https://s3.tebi.io/ggame/game/数字分发平台/Steam/Steam_GodScopePrime.webp)
 >
@@ -22,7 +22,7 @@ dateCreated: "2021-03-18T10:34:26"
 > | 平台 | :material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS<br>:simple-linux: Linux |
 > | 开发 | Valve                                                                                            |
 > | 运营 | Valve                                                                                            |
-> | 时间 | 🌐 2003年9月12日<br>🐼 2021年2月9日                                                              |
+> | 时间 | 🌐 2003-09-12<br>🐼 2021-02-09                                                                   |
 >
 > </div>
 

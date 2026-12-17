@@ -8,15 +8,16 @@ icon: material/google
 
 ## 简介
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ Google
 >
 > ![标志](https://s3.tebi.io/ggame/company/Google/Google_2015_logo.svg)[^logo]
 >
-> ```yaml
-> 标题:
-> - 英文: Google
-> - 中文: 谷歌
-> ```
+> <div markdown=1 class="infobox">
+>
+> | 名称 | Google<br>谷歌 |
+> | ---- | -------------- |
+>
+> </div>
 
 [^logo]: [谷歌徽标](https://commons.wikimedia.org/wiki/File:Google_2015_logo.svg), wikimedia commons.
 

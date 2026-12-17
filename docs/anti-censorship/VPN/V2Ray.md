@@ -7,7 +7,7 @@ dateCreated: "2023-11-04T20:55:44"
 
 ## 简介
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ V2Ray
 >
 > ![标志](https://s3.tebi.io/ggame/ShareX/anti-censorship_VPN_V2Ray.svg)[^logo]
 

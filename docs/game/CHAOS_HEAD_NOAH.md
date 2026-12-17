@@ -7,16 +7,16 @@ dateCreated: "2022-10-24T17:47:41"
 
 ## 简介
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ CHAOS;HEAD NOAH
 >
 > ![标志](https://s3.tebi.io/ggame/game/CHAOS_HEAD_NOAH/Cakekaku.webp)[^logo]
 >
-> ```yaml
-> 标题:
-> - 原名: CHAOS;HEAD NOAH
-> - 简体中文: 混沌头脑 诺亚
-> - 繁体中文: 混沌思緒 諾亞
-> ```
+> <div markdown=1 class="infobox">
+>
+> | 名称 | CHAOS;HEAD NOAH<br>混沌头脑 诺亚<br>混沌思緒 諾亞 |
+> | ---- | ------------------------------------------------- |
+>
+> </div>
 
 [^logo]: Cakekaku, 《[Chaos;Head Noah](https://www.steamgriddb.com/logo/63374)》, SteamGridDB, 2022-09-01. (参照 2022-10-24).
 

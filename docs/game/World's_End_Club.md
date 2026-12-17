@@ -7,18 +7,19 @@ dateCreated: "2021-09-17T13:40:49"
 
 ## 简介
 
-> [!summary]+ 元数据
+> [!summary inline end]+ World's End Club
 >
-> ```yaml
-> 英文名: World's End Club
-> 日文名: ワールズエンドクラブ
-> 中文名: 世界末日俱乐部
-> 发售日:
-> - Apple Arcade: 2020年9月4日
-> - Nintendo Switch: 2021年春季
-> 官网: https://www.deathmarchclub.com/
-> Apple Arcade: https://apps.apple.com/jp/app/worlds-end-club/id1486537612
-> ```
+> <div markdown=1 class="infobox">
+>
+> | 英文名       | World's End Club                                                             |
+> | ------------ | ---------------------------------------------------------------------------- |
+> | 日文名       | ワールズエンドクラブ                                                         |
+> | 中文名       | 世界末日俱乐部                                                               |
+> | 发售日       | Apple Arcade：2020-09-04<br>Nintendo Switch：2021年春季                      |
+> | 官网         | [deathmarchclub.com](https://www.deathmarchclub.com/)                        |
+> | Apple Arcade | [apps.apple.com](https://apps.apple.com/jp/app/worlds-end-club/id1486537612) |
+>
+> </div>
 
 世界末日俱乐部是打越钢太郎与小高和刚联合打造的游戏。
 

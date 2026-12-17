@@ -7,7 +7,7 @@ dateCreated: "2023-01-29T13:47:15"
 
 ## 简介
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ Notion
 >
 > ![标志](https://s3.tebi.io/ggame/ShareX/software_notion_logo.svg)
 

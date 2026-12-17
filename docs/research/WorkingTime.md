@@ -7,12 +7,15 @@ dateCreated: "2021-11-01T22:40:31"
 
 ## 简介
 
-> [!summary]+ 元数据
+> [!summary inline end]+ WorkingTime
 >
-> ```YAML
-> GitHub仓库名: WorkerLivesMatter/WorkingTime 
-> 组织地址: [WorkerLivesMatter · GitHub](https://web.archive.org/web/20211105033734/https://github.com/WorkerLivesMatter)
-> ```
+> <div markdown=1 class="infobox">
+>
+> | GitHub仓库名 | WorkerLivesMatter/WorkingTime                                                                                 |
+> | ------------ | ------------------------------------------------------------------------------------------------------------- |
+> | 组织地址     | [WorkerLivesMatter · GitHub](https://web.archive.org/web/20211105033734/https://github.com/WorkerLivesMatter) |
+>
+> </div>
 
 > [!quote]+ README.md[^jmn]
 >

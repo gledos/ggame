@@ -9,17 +9,18 @@ dateCreated: "2022-11-15T23:56:37"
 
 ## 简介
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ 简介
 >
 > ![Pixiv 标志](https://s3.tebi.io/ggame/ShareX/company_Pixiv_logo.svg)
 > {: align=center }
 >
-> ```yaml
-> 名称: pixiv
-> 域名:
-> - www.pixiv.net
-> - www.pixiv.co.jp
-> ```
+> <div markdown=1 class="infobox">
+>
+> | 名称 | pixiv                            |
+> | ---- | -------------------------------- |
+> | 域名 | www.pixiv.net<br>www.pixiv.co.jp |
+>
+> </div>
 
 pixiv 股份有限公司运营了 pixiv 网站，此网站主要由日本艺术家所组成的以插图、漫画和小说艺术为中心的虚拟社区网站。由上谷隆宏等人于 2007年9月10日 首次推出第一个测试版，网站名称的词源来自<ruby>像素<rp>(</rp><rt>pixel</rt><rp>)</rp></ruby>。 
 
@@ -46,15 +47,18 @@ pixiv 股份有限公司运营了 pixiv 网站，此网站主要由日本艺术�
 
 ## vpixiv
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ vpixiv
 >
 > ![vpixiv 标志](https://s3.tebi.io/ggame/website/vpixiv/logo.png)
 > {: align=center }
 >
-> ```yaml
-> 名称: vpixiv
-> 域名: vpixiv.net
-> ```
+> <div markdown=1 class="infobox">
+>
+> | 名称 | vpixiv     |
+> | ---- | ---------- |
+> | 域名 | vpixiv.net |
+>
+> </div>
 
 vpixiv 是 AWM 个人开发的提供<ruby>P站<rp>(</rp><rt>pixiv</rt><rp>)</rp></ruby>画、动图、漫画、小说的镜像网站，最新内容实时更新。[^info] 因为是 2022年6月11日 左右上线的网站，所以还未像 pixiv 一样，被 GFW 封锁。[^8hqbO]
 

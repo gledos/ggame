@@ -7,7 +7,7 @@ dateCreated: "2023-01-30T12:40:50"
 
 ## 简介
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ Zoom
 >
 > ![标志](https://s3.tebi.io/ggame/ShareX/software_Zoom_Logo_2022.svg "https://commons.wikimedia.org/wiki/File:Zoom_Logo_2022.svg")
 

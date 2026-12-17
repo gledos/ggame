@@ -7,16 +7,19 @@ tags:
 dateCreated: "2021-09-16T23:49:56"
 ---
 
-> [!abstract]+ 元数据
+> [!summary inline end]+ Everyone is Awesome
 >
-> ```yaml
-> 名称: Everyone is Awesome
-> 年龄: 18+
-> 零件数量: 346
-> 商品编号: 40516
-> 小人偶: 11
-> 网页: https://www.lego.com/zh-tw/product/everyone-is-awesome-40516
-> ```
+> <div markdown=1 class="infobox">
+>
+> | 名称     | Everyone is Awesome                                                      |
+> | -------- | ------------------------------------------------------------------------ |
+> | 年龄     | 18+                                                                      |
+> | 零件数量 | 346                                                                      |
+> | 商品编号 | 40516                                                                    |
+> | 小人偶   | 11                                                                       |
+> | 网页     | [lego.com](https://www.lego.com/zh-tw/product/everyone-is-awesome-40516) |
+>
+> </div>
 
 ## 禁止彩虹积木
 

@@ -7,7 +7,7 @@ dateCreated: "2023-01-15T16:32:44"
 
 ## 简介
 
-> [!summary inline end]+ 元数据
+> [!summary inline end]+ AdGuard
 >
 > ![标志](https://s3.tebi.io/ggame/ShareX/software_AdGuard_logo.svg){: width=100% }
 
