@@ -1,11 +1,9 @@
 ---
 title: Reeder 4
 description: "Reeder 4 是苹果设备上的 RSS 阅读器，与 Fiery Feeds 一同从中国区 App Store 下架，用户在 V2EX 等平台确认了这一情况。"
-published: true
 date: "2020-10-06T14:11:59"
 tags:
 - rss
-editor: markdown
 dateCreated: "2020-10-06T14:11:59"
 ---
 

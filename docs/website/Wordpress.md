@@ -1,11 +1,9 @@
 ---
 title: Wordpress
 description: "流亡港人网站 HKLC 于 2021 年 6 月启用不足两周即遭 Wordpress 强制下架，站长致函交涉未获回复，截至同年 8 月 9 日仍未解封。"
-published: true
 date: "2021-08-09T09:49:34"
 tags:
 - 博客
-editor: markdown
 dateCreated: "2021-08-09T09:49:34"
 ---
 

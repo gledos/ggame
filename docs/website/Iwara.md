@@ -1,10 +1,7 @@
 ---
 title: Iwara
 description: "Iwara 是MMD视频托管网站，记录其里站域名在2021年8月前遭大陆DNS污染无法访问，以及用户被举报制作淫秽物品的情况。"
-published: true
 date: "2024-11-27T17:17:45"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-08-21T13:17:30"
 ---
 

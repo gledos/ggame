@@ -1,10 +1,7 @@
 ---
 title: "IMDb"
 description: "记录亚马逊旗下IMDb自2010年起多次被GFW封锁解封，以及路透社报道约2019年北京要求亚马逊限制星级评价和评论等事项。"
-published: true
 date: "2023-11-01T13:08:38"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2023-11-01T13:08:38"
 icon: simple/imdb
 ---

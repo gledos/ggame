@@ -1,10 +1,7 @@
 ---
 title: 俄罗斯ISP
 description: "俄罗斯 ISP 审查条目引述资料，记述俄罗斯政府要求 ISP 安装黑盒子（DPI 设备）以封锁和过滤网站，普京曾视互联网为 CIA 项目，并对 Twitter 实施限速惩罚。"
-published: true
 date: "2021-11-16T10:54:29"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-11-16T10:54:29"
 ---
 

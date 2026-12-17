@@ -1,14 +1,12 @@
 ---
 title: V2EX
 description: "V2EX是信息技术交流论坛，2007年和2015年两次遭GFW封锁，站长Livid发文回应并提及自我审查。2015年4月取得ICP备案后恢复访问。2021年1月被腾讯安全监测服务标记为危险网址。"
-published: true
 date: "2025-10-04T16:12:50"
 tags:
 - 论坛
 - 腾讯
 - gfw
 - 秘密屏蔽
-editor: markdown
 dateCreated: "2021-03-18T10:43:01"
 ---
 

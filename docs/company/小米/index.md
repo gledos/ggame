@@ -1,10 +1,7 @@
 ---
 title: 小米
 description: "小米公司条目，记录部分手机在古巴等六地被锁机、小米13发布会因江泽民逝世推迟、个人开发者上架限制逐步收紧，以及公司名称由来的多种说法。"
-published: true
 date: "2025-01-12T19:21:44"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-09-14T23:16:45"
 icon: simple/xiaomi
 ---

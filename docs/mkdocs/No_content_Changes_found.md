@@ -1,10 +1,7 @@
 ---
 title: No content Changes found
 description: "Obsidian 编辑文件时会将 CRLF 自动替换为 LF，导致 Github Desktop 误报「No content Changes found」。页面记录了用 `git rm -r --cached .` 清除缓存的方法，以及统一使用 LF 换行符的解决思路。"
-published: true
 date: "2021-11-07T16:39:55"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-11-07T16:39:55"
 ---
 

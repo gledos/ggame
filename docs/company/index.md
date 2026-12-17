@@ -1,10 +1,7 @@
 ---
 title: 公司
 description: "按公司与组织查找游戏机、商店、软件和媒体服务的地区差异、内容变动与政策记录，包括微软、索尼和任天堂等专题。"
-published: true
 date: "2025-10-04T17:31:20"
-特殊标签标记: #介绍与更新页
-editor: markdown
 dateCreated: "2021-08-12T21:08:56"
 exclude_from_blog: true
 icon: material/office-building

@@ -1,10 +1,7 @@
 ---
 title: 机动战士高达 闪光的哈萨维
 description: "《机动战士高达 闪光的哈萨维》在哔哩哔哩上线时存在删节，有用户对比原版与B站特供版截图发现画面差异。"
-published: true
 date: "2021-07-08T15:21:16"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-07-08T15:21:16"
 ---
 

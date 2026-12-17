@@ -1,10 +1,7 @@
 ---
 title: 捕风捉影
 description: "「捕风捉影」收集仍待核实的审查线索。各条目保留最初的说法、能够找到的来源，以及哪些环节还缺少证据。"
-published: true
 date: "2025-10-04T17:03:23"
-特殊标签标记: #介绍与更新页
-editor: markdown
 dateCreated: "2021-08-21T19:09:54"
 exclude_from_blog: true
 icon: material/wind-power

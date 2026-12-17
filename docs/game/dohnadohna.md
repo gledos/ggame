@@ -1,10 +1,7 @@
 ---
 title: 多娜多娜一起来干坏事吧
 description: "ALICESOFT开发的成人角色扮演游戏，30周年纪念作，2020年11月27日发行。记录哔哩哔哩因题材限制下架相关视频，UP主以「赛博朋克1127」替代名称补档。"
-published: true
 date: "2022-08-31T11:27:39"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-04-19T15:20:55"
 ---
 

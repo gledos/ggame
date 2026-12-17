@@ -1,11 +1,9 @@
 ---
 title: 领英
 description: "领英2011年遭 GFW 封锁，2014年大陆版开放注册但功能受限并实行内容审查。2021年关闭大陆新用户注册，随后宣布退出大陆市场，同日新浪微博辟谣称系战略调整。"
-published: true
 date: "2021-03-28T07:09:37"
 tags:
 - gfw
-editor: markdown
 dateCreated: "2021-03-28T07:09:37"
 ---
 

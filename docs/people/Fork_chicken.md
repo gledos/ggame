@@ -1,12 +1,10 @@
 ---
 title: 叉雞
 description: "YouTuber「叉雞」以奇闻异事节目为主，2020年10月一期视频中讲述与冒牌货斗智斗勇的故事，并在片尾以帧时间插入敏感词水印，被收录于隐蔽追踪水印主题。"
-published: true
 date: "2021-01-13T16:25:12"
 tags:
 - youtuber
 - diy
-editor: markdown
 dateCreated: "2021-01-13T16:25:12"
 ---
 

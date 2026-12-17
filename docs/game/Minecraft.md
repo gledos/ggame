@@ -1,12 +1,10 @@
 ---
 title: Minecraft
 description: "Minecraft 大陆版相关记录，涵盖国际版下架、Minecraft Live 2020 地图问题、19w13a 移除 Notch 标语、锁区、敏感词与皮肤审查等事件。"
-published: true
 date: "2025-08-02T19:43:12"
 tags:
 - 地图
 - restraint
-editor: markdown
 dateCreated: "2020-10-10T09:00:29"
 ---
 

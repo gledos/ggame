@@ -1,13 +1,11 @@
 ---
 title: LonaRPG
 description: "RPG游戏《LonaRPG》2020年准备上架Steam未通过审核，2021年DLsite以「过度政治思想表现内容」为由下架该游戏，开发者公布相关邮件通知。"
-published: true
 date: "2024-11-26T21:28:09"
 tags:
 - diy
 - steam
 - roc_flag
-editor: markdown
 dateCreated: "2022-01-14T13:47:44"
 ---
 

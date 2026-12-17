@@ -1,11 +1,9 @@
 ---
 title: Fuck-XueXiQiangGuo
 description: "记录GitHub上开源项目Fuck-XueXiQiangGuo，一款供体制内人士完成「学习强国」任务的刷分软件，获超7000星，开发者遭人肉和寻衅滋事指控，微信亦封锁相关关键词。"
-published: true
 date: "2021-06-02T03:59:30"
 tags:
 - github
-editor: markdown
 dateCreated: "2021-03-18T10:39:30"
 ---
 

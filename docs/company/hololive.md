@@ -1,13 +1,11 @@
 ---
 title: hololive
 description: "hololive 以经营虚拟 YouTuber 为主业，页面集中收录赤井心与桐生可可因不当言论引发争议后的讨论、懒人包、新闻报道、公司声明及后续处理措施。"
-published: true
 date: "2021-06-11T13:33:40"
 tags:
 - youtuber
 - hololive
 - vtuber
-editor: markdown
 dateCreated: "2021-03-18T10:33:47"
 ---
 

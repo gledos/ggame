@@ -1,10 +1,7 @@
 ---
 title: Keybase
 description: "Keybase 是基于 PGP 技术的社交网络平台，可将用户身份映射到公钥。条目记录 2020 年 5 月被 Zoom 收购后其 GitHub 仓库几乎停止更新。"
-published: true
 date: "2023-01-30T12:20:32"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-11-03T21:13:33"
 icon: simple/keybase
 ---

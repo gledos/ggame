@@ -1,10 +1,7 @@
 ---
 title: Nerf
 description: "Nerf部分产品在新西兰、德国和大陆使用灰色扳机以满足当地玩具力度要求，弹簧直径比橙色扳机版本细0.1毫米，导致初速等性能差异。"
-published: true
 date: "2022-05-25T11:59:10"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2022-05-25T11:59:10"
 ---
 

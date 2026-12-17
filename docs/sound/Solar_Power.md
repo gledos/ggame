@@ -1,10 +1,7 @@
 ---
 title: Solar Power
 description: "Lorde专辑《Solar Power》封面在中国音乐平台遭到修改：网易云音乐和豆瓣使用带「圣光」遮挡的封面，QQ音乐则采用与酷我音乐相同的裁剪版本。"
-published: true
 date: "2022-07-10T21:27:43"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-06-11T09:43:01"
 ---
 

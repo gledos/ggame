@@ -1,10 +1,7 @@
 ---
 title: blued
 description: "Blued 是一款男同社交应用。条目记录其因保护未成年人关闭注册一周，以及2021年9月应用崩溃后用户涌向微博讨论、相关超话被屏蔽的事件。"
-published: true
 date: "2022-07-04T22:16:06"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-09-05T19:23:10"
 ---
 

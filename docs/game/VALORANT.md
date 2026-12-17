@@ -1,10 +1,7 @@
 ---
 title: "VALORANT"
 description: "拳头公司FPS游戏《VALORANT》大陆版定名《无畏契约》，宣传CG中「programmed to kill」被译为「能把你屏蔽了」，官网角色介绍与港台繁中版本存在措辞差异，角色名和武器名均有改动。"
-published: true
 date: "2023-05-05T10:33:02"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2023-01-23T18:41:55"
 ---
 

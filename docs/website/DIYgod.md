@@ -2,12 +2,10 @@
 title: DIYgod
 description: "DIYgod博客于2021年7月31日被GFW封锁，同期Leohearts的Blog于7月29日左右被封锁，兔子鮮笙的域名tuzi.moe也在近期被封锁。"
 website: diygod.me
-published: true
 date: "2021-07-31T21:56:32"
 tags:
 - 博客
 - gfw
-editor: markdown
 dateCreated: "2021-07-31T21:56:32"
 ---
 

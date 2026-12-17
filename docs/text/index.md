@@ -1,10 +1,7 @@
 ---
 title: 文字
 description: "文字板块整理书籍和其他文字作品的出版、内容修改与流通记录，并为篇幅较短的作品保留集中查阅的入口。"
-published: true
 date: "2025-05-22T23:39:15"
-特殊标签标记: #介绍与更新页
-editor: markdown
 dateCreated: "2021-08-21T19:10:08"
 exclude_from_blog: true
 icon: material/text

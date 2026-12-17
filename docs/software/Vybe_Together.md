@@ -1,10 +1,7 @@
 ---
 title: Vybe Together
 description: "Vybe Together 是一款仅有 iOS 版的聚会组织应用。条目记录其约在2020年12月被苹果下架，TikTok 官方账号也因违反社区准则被删除，官方主页与推特留下告别语句。"
-published: true
 date: "2021-01-05T14:00:43"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-01-05T14:00:43"
 ---
 

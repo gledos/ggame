@@ -1,10 +1,7 @@
 ---
 title: Jonah Scott
 description: "《恋与制作人》的英语配音演员 Jonah Scott 因涉及台湾的推文被撤换。条目收录他本人的回应，以及英语和中文社区对这次换角的讨论。"
-published: true
 date: "2021-06-08T15:55:34"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-06-08T15:55:34"
 ---
 

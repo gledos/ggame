@@ -1,11 +1,9 @@
 ---
 title: --dirtyreload
 description: "MkDocs 在页面超过五百个后生成耗时达二十秒，使用 `--dirtyreload` 参数可加速调试时的增量生成，避免每次全量构建。"
-published: true
 date: "2021-11-04T16:44:58"
 tags:
 - 参数
-editor: markdown
 dateCreated: "2021-11-04T16:44:58"
 ---
 

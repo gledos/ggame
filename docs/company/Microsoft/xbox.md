@@ -1,11 +1,9 @@
 ---
 title: "Xbox"
 description: "微软 Xbox 从尝试进入中国大陆到推出国行 Xbox One，经历了哪些市场和地区限制？条目还记录了 Xbox 360 测试版的追踪标记与国服实名认证。"
-published: true
 date: "2024-05-10T23:55:51"
 tags:
 - 水印
-editor: markdown
 dateCreated: "2020-09-19T03:02:57"
 ---
 

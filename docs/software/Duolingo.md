@@ -1,12 +1,10 @@
 ---
 title: 多邻国
 description: "多邻国在题目中曾将中国地图替换为矩形旗帜。2021 年 8 月 5 日该应用从大陆多个 Android 应用商店下架，iOS 大陆区未受影响，彭博社等媒体对此作了报道。"
-published: true
 date: "2021-06-27T13:11:43"
 tags:
 - 地图
 - restraint
-editor: markdown
 dateCreated: "2021-06-27T13:11:43"
 ---
 

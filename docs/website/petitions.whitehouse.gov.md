@@ -1,10 +1,7 @@
 ---
 title: 我们人民
 description: "美国白宫的「We the People」联署网站在 2017 年底曾临时下线，2021 年 1 月又改为跳转至白宫首页。条目对照两次变化及当时公开的解释。"
-published: true
 date: "2021-01-24T10:00:03"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-01-24T10:00:03"
 ---
 

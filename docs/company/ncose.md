@@ -1,10 +1,7 @@
 ---
 title: "NCOSE"
 description: "NCOSE 是美国非营利组织，前身为 Morality in Media，长期针对色情内容平台施压，Steam 曾被列入其「肮脏名单」作为首要目标，政治光谱被定义为极右翼保守派。"
-published: true
 date: "2023-11-11T20:33:50"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2023-11-11T16:18:47"
 ---
 

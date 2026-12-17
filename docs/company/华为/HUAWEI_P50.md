@@ -1,10 +1,7 @@
 ---
 title: HUAWEI P50
 description: "记录华为 P50 仅支持4G引发的用户讨论，包括 B 站和抖音上「改5G」相关视频被下架的情况。"
-published: true
 date: "2022-06-13T14:09:52"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-08-15T10:59:37"
 ---
 
