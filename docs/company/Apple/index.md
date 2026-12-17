@@ -152,7 +152,7 @@ Emojipedia 表示将手机地区设置为中国，那么输入法键盘中的 �
 [^50884]: Josh Horwitz, [You can’t use the Taiwan flag emoji on a Chinese iPhone](https://web.archive.org/web/20241124234047/https://qz.com/1250884/you-cant-use-the-taiwan-flag-emoji-on-a-chinese-iphone), Quartz, 2018-04-12. (参照 2024-12-26).
 
 该审查还在 2018年7月，造成了 iPhone 意外崩溃。原因是这段审查代码存在问题，在某些情况下，只要有人发送 🇹🇼 的短信，
-接收者的 iPhone 就会崩溃并重启。[^74606]（随后该漏洞被修复）
+接收者的 iPhone 就会崩溃并重启。[^74606] （随后该漏洞被修复）
 
 [^74606]: Andy Greenberg, [Apple’s China-Friendly Censorship Caused an iPhone-Crashing Bug](https://web.archive.org/web/20241213074606/https://www.wired.com/story/apple-china-censorship-bug-iphone-crash-emoji/), Wired, 2018-07-10. 参照: 2024-12-26. [Online].
 
@@ -488,7 +488,7 @@ Apple News 具有严格的地区认证，会从 IP 地址和移动运营商信�
 ## FaceTime 反诈更新
 
 2024年5月 的月底左右，一些 iPhone 用户收到了标题为「紧急更新」，内容为「本更新可协助 FaceTime 通话反欺诈及防范其他安全风险，
-请轻点此通知更新 iPhone，获取紧急更新。」[^44539][^98680]（外语社区没有讨论，说明这是本地特供的更新）
+请轻点此通知更新 iPhone，获取紧急更新。」[^44539][^98680] （外语社区没有讨论，说明这是本地特供的更新）
 
 [^44539]: cwcauc, 《[iOS 今天提示紧急更新，关于 Facetime 通话反欺诈](https://web.archive.org/web/20240528085903/https://v2ex.com/t/1044539)》, V2EX／[水深火热](/website/V2EX.md#水深火热), 2024-05-28. (参照 2024-06-05).
 

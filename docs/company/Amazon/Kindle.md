@@ -32,7 +32,7 @@ dateCreated: "2021-07-08T17:39:49"
 
 [^ack]: [继停止纸质书业务之后，亚马逊官网不再上架Kindle - 知乎](https://web.archive.org/web/20220105070712/https://zhuanlan.zhihu.com/p/76322781)
 
-2021年10月22日，天猫的「Kindle官方旗舰店」终止了经营，[^tm]随后Amazon.cn 的「Kindle商店」页面删除了跳转到天猫旗舰店的链接。
+2021年10月22日，天猫的「Kindle官方旗舰店」终止了经营，[^tm] 随后Amazon.cn 的「Kindle商店」页面删除了跳转到天猫旗舰店的链接。
 
 [^tm]: [Kindle 的天猫旗舰店为什么没了？到底发生了什么？ - 知乎](https://web.archive.org/web/20220105060611/https://www.zhihu.com/question/488673995)
 

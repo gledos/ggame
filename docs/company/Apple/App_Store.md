@@ -100,7 +100,7 @@ App Store 是苹果公司为 iPhone, iPod Touch 和 iPad 等产品提供的 App 
 
 [^iircuyvi7014036]: [国区 App Store 谷歌 Gmail 或已下架|谷歌|Gmail_新浪科技_新浪网](https://web.archive.org/web/20210101114449/https://tech.sina.com.cn/digi/2020-06-06/doc-iircuyvi7014036.shtml)
 
-2020年12月23日，非营利监督组织“问责运动”(CfA)下属的“科技透明项目”(TTP)12月23日发布了一份调查报告，[^5712479]报告指出苹果对于中华人民共和国政府对于 App Store 大陆区的 APP 删除申请几乎无阻拦，[^mdPCH]且删除的软件大部分都是政治敏感，并非苹果公司所声称的色情赌博违法内容。[^20201231123904][^20201231094050]
+2020年12月23日，非营利监督组织“问责运动”(CfA)下属的“科技透明项目”(TTP)12月23日发布了一份调查报告，[^5712479] 报告指出苹果对于中华人民共和国政府对于 App Store 大陆区的 APP 删除申请几乎无阻拦，[^mdPCH] 且删除的软件大部分都是政治敏感，并非苹果公司所声称的色情赌博违法内容。[^20201231123904][^20201231094050]
 
 [^5712479]: [“问责运动”调查报告：苹果公司主动下架其中国应用商城中的政治敏感APP](https://web.archive.org/web/20201224222209/https://www.voachinese.com/a/cfa-ttp-investigation-apple-is-censoring-political-apps-in-its-china-app-store-20201224/5712479.html)
 

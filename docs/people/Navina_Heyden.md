@@ -7,7 +7,7 @@ dateCreated: "2021-07-10T15:03:27"
 
 ## 言论被限制
 
-2021年6月23日，海雯娜开通了新浪微博，[^nsmb]然后在 6月30日 凌晨两点 因为发布的内容违反了《微博投诉操作细则》，账号被禁言 3 天。[^b3d1][^b3d2]
+2021年6月23日，海雯娜开通了新浪微博，[^nsmb] 然后在 6月30日 凌晨两点 因为发布的内容违反了《微博投诉操作细则》，账号被禁言 3 天。[^b3d1][^b3d2]
 
 [^nsmb]: [Navina Heyden on Twitter: "我是德国女生Navina Heyden，今天开启了我的微博，我打算把今后我的推特翻译成中文在微博发表（with some help from Chinese speakers）。同时我也会分享一些我的旅行和体会（照片和视频 我的中文名字是海雯娜 https://t.co/NexkvFqpvS… https://t.co/wNpeMrh6ku"](https://web.archive.org/web/20210710070755/https://twitter.com/NavinaHeyden/status/1407667802396401664)
 

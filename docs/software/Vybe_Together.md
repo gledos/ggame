@@ -7,7 +7,7 @@ dateCreated: "2021-01-05T14:00:43"
 
 ## 遭到审查
 
-该软件只有 ios 版，在2020年12月下旬左右，苹果公司将该软件下架了。[^vt_d]没有什么理由，外界猜测是媒体夸张的数据让苹果公司下架了该软件
+该软件只有 ios 版，在2020年12月下旬左右，苹果公司将该软件下架了。[^vt_d] 没有什么理由，外界猜测是媒体夸张的数据让苹果公司下架了该软件
 
 [^vt_d]: [Apple pulls iPhone app promoting secret parties during the COVID-19 pandemic - The Verge](https://web.archive.org/web/20210104230513/https://www.theverge.com/2020/12/29/22205298/apple-tiktok-vybe-together-pandemic-underground-party-app-removed)
 

@@ -80,7 +80,7 @@ dateCreated: "2021-01-29T11:00:39"
 
 此方法俗称打 Mod，Valve 不会对饰品的 Mod（模型、纹理、图标、音效和文字等）进行严格的校验。
 
-所以 Dota 2 有各种 skinchanger 这种免费更换皮肤的插件，这种操作基本没有 VAC 封禁的案例。[^d2wvac]（不过 CSGO 就不能这么玩了）替换 vpk 模型文件，可以做到完全的反和谐，不过得注意不要使用包含其他功能的 Mod。
+所以 Dota 2 有各种 skinchanger 这种免费更换皮肤的插件，这种操作基本没有 VAC 封禁的案例。[^d2wvac] （不过 CSGO 就不能这么玩了）替换 vpk 模型文件，可以做到完全的反和谐，不过得注意不要使用包含其他功能的 Mod。
 
 [^d2wvac]: 《[封禁](https://web.archive.org/web/20210916163948/https://dota2.fandom.com/zh/wiki/封禁)》, Dota 2 Wiki. (参照 2022-10-15).
 

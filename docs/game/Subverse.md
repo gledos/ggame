@@ -13,7 +13,7 @@ dateCreated: "2021-11-10T21:47:33"
 
 2021年3月27日，游戏的 Kickstarter 页面更新了一条新的信息，此游戏将在新的自研游戏平台 [Streemster](/game/数字分发平台/Streemster.md) 上线，预计时间是 2021年3月28日 格林威治标准时间 16:00 。目的是为德国、韩国等地区的玩家提供服务，因为这些地区的 Steam 都禁止了该游戏。
 
-2021年10月25日，该游戏在 GOG 上架，Subverse 方面原本计划是让所有人都能玩到，[^78058]不过还是有德国以及其他地区的 GOG 商店禁止了该游戏。[^631261]
+2021年10月25日，该游戏在 GOG 上架，Subverse 方面原本计划是让所有人都能玩到，[^78058] 不过还是有德国以及其他地区的 GOG 商店禁止了该游戏。[^631261]
 
 [^78058]: [Subverse - Scifi Adults-Only RPG on Twitter: "GOG IS LIVE LETS GO! 🎉 https://t.co/FkeR7CK98O For those cucked, blue balled, and blocked by countries laws and Steam, GOG is here! It's time to play (legally)!… https://t.co/uOUy8tLefL"](https://web.archive.org/web/20211025220221/https://twitter.com/subversegame/status/1452656800457805829)
 

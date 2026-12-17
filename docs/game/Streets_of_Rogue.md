@@ -7,7 +7,7 @@ dateCreated: "2022-02-05T00:17:24"
 
 ## 中文版和谐
 
-可能是为了通过审核，手机移植版的中文名没有沿用之前流行的《地痞街区》，而是使用了《代号：街区》作为标题，[^qrL3CGffbS]不过目前还不能完全确定。
+可能是为了通过审核，手机移植版的中文名没有沿用之前流行的《地痞街区》，而是使用了《代号：街区》作为标题，[^qrL3CGffbS] 不过目前还不能完全确定。
 
 [^qrL3CGffbS]: [tinyBuild on Twitter: "Happy to Announce that we are bringing the mobile version of Streets of Rogue to China! 十分开心地告诉大家Streets of Rogue 代号：街区 手游版即将上线中国！ 👉https://t.co/ApnAY54mru… https://t.co/qrL3CGffbS"](https://web.archive.org/web/20220119153446/https://twitter.com/tinyBuild/status/1483825239586918407)
 

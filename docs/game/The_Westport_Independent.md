@@ -13,7 +13,7 @@ dateCreated: "2021-06-26T23:09:15"
 
 ![优酷宣传](/src/game/TWI/TWI_Y_PV.webp)
 
-使用优酷搜索《西港独立社》这款游戏，不会返回任何视频。[^yksw]有一个宣传片也被优酷屏蔽了。[^pv_wb]
+使用优酷搜索《西港独立社》这款游戏，不会返回任何视频。[^yksw] 有一个宣传片也被优酷屏蔽了。[^pv_wb]
 
 [^yksw]: [优酷搜索 西港独立社](https://so.youku.com/search_video/q_%E8%A5%BF%E6%B8%AF%E7%8B%AC%E7%AB%8B%E7%A4%BE?searchfrom=1)
 
@@ -25,6 +25,6 @@ dateCreated: "2021-06-26T23:09:15"
 
 ![谷歌搜索](/src/game/TWI/TWI_G.webp)
 
-使用百度搜索，仅有 5 万条结果，[^twi_b]而谷歌能够搜索到 77 万条结果。
+使用百度搜索，仅有 5 万条结果，[^twi_b] 而谷歌能够搜索到 77 万条结果。
 
 [^twi_b]: [西港独立社 - 百度搜索](https://archive.is/GptvB "https://www.baidu.com/s?&wd=西港独立社")
