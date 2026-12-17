@@ -10,7 +10,8 @@
 流程（详见 CONTRIBUTING.md 的「存档」一节）：
 1. 用 Internet Archive 的 Save Page Now API 存档（密钥在 .secrets/ia-s3.env）。
 2. 下载原网页和存档，比较正文；拿不准时交给本机常驻的 Qwen 服务判断。
-3. Internet Archive 存不了或存不全时，用 agent-browser 打开 archive.today 提交；
+3. Internet Archive 存不了新快照时，先沿用它已有的快照；都没有或存不全时，用 agent-browser 打开 archive.today 提交
+   （原网页已经 4xx 时不提交）；
    遇到人机验证会发通知，等你在窗口里完成。
 4. 在 Zotero 的 ggame_mac/<页面路径> 建条目，加本地快照和存档链接。
 5. 打印脚注。
@@ -162,6 +163,21 @@ def ia_save(url: str, keys: dict) -> str:
         if status.get("status") == "error":
             raise RuntimeError(f"Internet Archive 存档出错：{status.get('message') or status.get('status_ext')}")
     raise RuntimeError("Internet Archive 存档超时（10 分钟）。")
+
+
+def ia_existing(url: str) -> str:
+    """找 Internet Archive 里已有的快照（原网站失效、存不了新快照时用），没有就返回空字符串。"""
+    query = urllib.parse.urlencode({"url": url, "output": "json", "filter": "statuscode:200", "limit": "-1",
+                                    "fl": "timestamp,original"})
+    try:
+        body, _ = fetch(f"https://web.archive.org/cdx/search/cdx?{query}", tries=2)
+        rows = json.loads(body or b"[]")
+    except (OSError, ValueError):
+        return ""
+    if len(rows) < 2:
+        return ""
+    timestamp, original = rows[-1]
+    return f"https://web.archive.org/web/{timestamp}/{original}"
 
 
 def ia_raw(archive_url: str) -> str:
@@ -438,10 +454,13 @@ def process(source: Source, keys: dict, qwen: Qwen, skip_at: bool) -> None:
     status = footnote_mod.unavailable(source.url) or (False, False)
     ia_blocked, at_blocked = status
 
+    gone = False
     try:
         source.body, source.content_type = fetch(source.url)
     except OSError as error:
         source.notes.append(f"原网页下载失败：{error}")
+        # 4xx 说明原网页已经不在了，archive.today 只会存下错误页
+        gone = isinstance(error, urllib.error.HTTPError) and 400 <= error.code < 500
     if source.body is not None and not is_pdf(source.body, source.content_type) and looks_blocked(source.body):
         log(f"原网页拦截了脚本下载，改用 agent-browser 打开：{source.url}")
         try:
@@ -469,9 +488,21 @@ def process(source: Source, keys: dict, qwen: Qwen, skip_at: bool) -> None:
         if source.verdict.status == "incomplete":
             source.notes.append(f"Internet Archive 存档不可用：{source.verdict.reason}")
             source.ia = ""
+            existing = ia_existing(source.url)
+            if existing:
+                source.ia = existing
+                source.verdict = Verdict("ok", "沿用 Internet Archive 已有的快照")
+                source.notes.append(f"沿用已有的快照：{existing}")
+                if source.body is None:
+                    try:
+                        source.body, source.content_type = fetch(ia_raw(existing))
+                    except OSError:
+                        pass
 
     needs_at = not source.ia or (source.verdict and source.verdict.status == "uncertain")
-    if needs_at and not at_blocked and not skip_at:
+    if needs_at and gone:
+        source.notes.append("原网页已经打不开，archive.today 只会存下错误页，跳过；请找其它旧存档")
+    elif needs_at and not at_blocked and not skip_at:
         try:
             log(f"archive.today：{source.url}")
             source.at = at_save(source.url)

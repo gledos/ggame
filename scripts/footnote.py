@@ -79,23 +79,36 @@ WORK_TYPES = {"book", "film", "videoRecording", "audioRecording", "computerProgr
               "tvBroadcast", "radioBroadcast", "podcast", "map"}
 
 
-def language(title: str) -> str:
-    """按标题里的文字判断书名写法：日文有假名，韩文有谚文，没有汉字的拉丁字母标题按英文处理。"""
+FRENCH_WORDS = {"le", "la", "les", "des", "du", "une", "et", "pour", "dans", "sur", "au", "aux", "est", "qui", "avec", "pas"}
+GERMAN_WORDS = {"der", "die", "das", "und", "nicht", "mit", "für", "ist", "ein", "eine", "zum", "zur", "im", "vom", "auf", "den", "dem"}
+
+
+def language(title: str, declared: str = "") -> str:
+    """书名写法用的语言。Zotero 条目的「语言」字段（如 fr、de-DE、ja）优先；
+    没填时按标题里的文字判断：假名→日文，谚文→韩文，没有汉字的拉丁字母按法文、德文、英文的特征判断。"""
+    declared = (declared or "").lower()[:2]
+    if declared in {"zh", "ja", "ko", "fr", "de", "en"}:
+        return declared
     if re.search(r"[\u3040-\u30ff]", title):
         return "ja"
     if re.search(r"[\uac00-\ud7af\u1100-\u11ff]", title):
         return "ko"
-    if not re.search(r"[\u4e00-\u9fff]", title) and re.search(r"[A-Za-zÀ-ž]", title):
-        return "latin"
-    return "zh"
+    if re.search(r"[\u4e00-\u9fff]", title) or not re.search(r"[A-Za-zÀ-ž]", title):
+        return "zh"
+    words = set(re.findall(r"[a-zà-öø-ž]+", title.lower()))
+    if re.search(r"[äöüß]", title, re.I) or len(words & GERMAN_WORDS) >= 2:
+        return "de"
+    if re.search(r"[éèêàçùâîôûœ«»]", title, re.I) or re.search(r"\b[ldjq]['’]", title.lower()) or len(words & FRENCH_WORDS) >= 2:
+        return "fr"
+    return "en"
 
 
-def bracket(title: str, untitled: bool, item_type: str = "") -> tuple[str, str, str]:
+def bracket(title: str, untitled: bool, item_type: str = "", declared: str = "") -> tuple[str, str, str]:
     """标题两边的符号（GWLM 2-3）：中文《》；日文作品『』、文章「」；韩文作品《》、文章〈〉；
-    英文等拉丁字母的语言用斜体。没有标题、摘录开头的内容用「」。"""
+    英文用斜体；法文作品斜体、文章 « »；德文用 „“。没有标题、摘录开头的内容用「」。"""
     if untitled:
         return "「", title.replace("「", "『").replace("」", "』"), "」"
-    lang = language(title)
+    lang = language(title, declared)
     work = item_type in WORK_TYPES
     if lang == "ja":
         if work:
@@ -105,7 +118,11 @@ def bracket(title: str, untitled: bool, item_type: str = "") -> tuple[str, str, 
         if work:
             return "《", title.replace("《", "〈").replace("》", "〉"), "》"
         return "〈", title, "〉"
-    if lang == "latin":
+    if lang == "fr" and not work:
+        return "«\u00a0", title, "\u00a0»"
+    if lang == "de":
+        return "„", title, "“"
+    if lang in {"en", "fr"}:
         return "*", title.replace("*", r"\*"), "*"
     return "《", title.replace("《", "〈").replace("》", "〉"), "》"
 
@@ -211,7 +228,8 @@ def footnote(key: str, attach: list[str], page: Path | None, related: bool = Fal
             return f"[^{label}]: {existing[label]}"
         prefix = f"[^{label}]: "
 
-    opening, title, closing = bracket(data.get("title", ""), data.get("itemType") in UNTITLED_TYPES, data.get("itemType", ""))
+    opening, title, closing = bracket(data.get("title", ""), data.get("itemType") in UNTITLED_TYPES, data.get("itemType", ""),
+                                     data.get("language", ""))
     site = next((data[f] for f in SITE_FIELDS if data.get(f)), "")
     date = iso_date(meta.get("parsedDate") or data.get("date", ""))
     accessed = (data.get("accessDate") or "")[:10]
