@@ -427,6 +427,7 @@ extra_css:
 extra_javascript:
 - js/category-listing.js
 - js/consent.js
+- js/sidebar-wrap.js
 # - https://unpkg.com/mermaid/dist/mermaid.min.js
 
 copyright: >
