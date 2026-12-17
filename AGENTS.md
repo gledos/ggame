@@ -10,19 +10,24 @@ uv run scripts/check_site.py
 python3 serve-preview.py
 ```
 
-构建脚本使用 uv 创建隔离环境，并为本地 Markdown 扩展 `category_listing.py` 设置导入路径。静态文件生成于 `site/`。预览地址是 <http://127.0.0.1:8765/>。用一个不存在的深层地址可以测试自定义 404；预览服务应返回 HTTP 404 并显示 `overrides/404.html` 的内容。修改源文件后重新构建，再刷新预览。
+构建脚本使用 uv 创建隔离环境，并为本地 Markdown 扩展 `category_listing.py`、`inline_callouts.py` 设置导入路径。静态文件生成于 `site/`。预览地址是 <http://127.0.0.1:8765/>。用一个不存在的深层地址可以测试自定义 404；预览服务应返回 HTTP 404 并显示 `overrides/404.html` 的内容。修改源文件后重新构建，再刷新预览。
 
 ## 写作、脚注和存档
 
-写作规范和脚注格式见 [docs/mkdocs/写作规范.md](docs/mkdocs/写作规范.md)，元数据侧边栏见 [docs/mkdocs/元数据侧边栏.md](docs/mkdocs/元数据侧边栏.md)，写条目的流程、存档和 Zotero 整理方法见 [贡献指南](CONTRIBUTING.md)。新内容的来源用 `scripts/archive.py` 存档、存进 Zotero 并生成脚注（只生成脚注时用 `scripts/footnote.py`）。新页面、新内容的来源可以直接存档，不必先问维护者。
+写作规范和脚注格式见 [docs/mkdocs/写作规范.md](docs/mkdocs/写作规范.md)，动手写之前先读一遍；元数据侧边栏见 [docs/mkdocs/元数据侧边栏.md](docs/mkdocs/元数据侧边栏.md)，写条目的流程、存档和 Zotero 整理方法见 [贡献指南](CONTRIBUTING.md)。新内容的来源用 `scripts/archive.py` 存档、存进 Zotero 并生成脚注（只生成脚注时用 `scripts/footnote.py`）。新页面、新内容的来源可以直接存档，不必先问维护者。「相关链接」提示框里的外部链接写法与脚注相同，用 `scripts/archive.py --related` 生成。
+
+最容易写错的两条：
+
+-   **脚注标签的位置**：标签放在标点后面；标签后面还有文字时加一个空格，几个标签连写时不加空格，例如 `……抹黑中国，[^1][^2] 并暗示应该封禁此游戏。[^3]`。
+-   **更新时间**：新增内容或修正内容时才更新 front matter 的 `date`；只改样式、排版、格式（包括批量整理旧页面）时不更新。`dateCreated` 建页时写一次，之后不改。时间用北京时间的实际时间，不要编造。
 
 ## 编辑页面和搜索摘要
 
 每个内容页在 YAML front matter 的 `description` 写自己的中文摘要。先读正文，选出读者可以从这一页查到的对象、事件或文献。信息较少时可以只写一句。保存当事人自述、报道归属、待考或日期不明等限定。人物和作品条目的摘要应说明本站具体记录了什么。法规页区分征求意见稿、正式文本和转载说明。不要从标题推断处罚原因或审查动机。
 
-沿用页面自己的标题、日期和正文。单纯补摘要时保留原有日期。首页摘要由维护者单独编辑。站点默认描述和作者署名在 `mkdocs.yml`，页面级字段优先。摘要也会出现在板块的「最近更新」卡片里。可以在本机使用模型辅助起草，再对照来源校读；已保存的摘要随仓库构建，CI 无需模型服务或密钥。
+沿用页面自己的标题、日期和正文。单纯补摘要时保留原有日期。新页面开头必填的字段、草稿（文件名以 `_` 开头）的写法见写作规范的「页面开头的字段」。首页摘要由维护者单独编辑。站点默认描述和作者署名在 `mkdocs.yml`，页面级字段优先。摘要也会出现在板块的「最近更新」卡片里。可以在本机使用模型辅助起草，再对照来源校读；已保存的摘要随仓库构建，CI 无需模型服务或密钥。
 
-验证脚本逐条读取 sitemap，检查生成的 HTML、canonical 和摘要。站内搜索的收录设置与网页的 description 分开维护。新增文章宜保留既有的 `.html` 路径和中文标题锚点。板块页的最近更新列表由 `category_listing.py` 读取条目元数据生成，导航保留 `navigation.prune`。
+验证脚本逐条读取 sitemap，检查生成的 HTML、canonical 和摘要。站内搜索的收录设置与网页的 description 分开维护：超过 1000 字的 `rule` 提示框由 `inline_callouts.py` 自动排除，不必给整页写 `search: exclude`。新增文章宜保留既有的 `.html` 路径和中文标题锚点。板块页的最近更新列表由 `category_listing.py` 读取条目元数据生成，导航保留 `navigation.prune`。
 
 左侧导航由 awesome-nav 根据 `docs/.nav.yml` 生成：文件夹显示为其 `index.md` 的 `title`，顶层顺序与首页「板块分类」的分组一致。新增顶层板块文件夹时要同时加入 `.nav.yml` 和首页的板块卡片。
 
@@ -30,7 +35,7 @@ python3 serve-preview.py
 
 `overrides/main.html` 生成标题、Open Graph / Twitter Card 和 JSON-LD（首页 WebSite，其余页面 Article 与面包屑）。页面可在 front matter 写 `seo_title` 整句覆盖标题。Zensical 的模板引擎是 minijinja：没有 `page.is_homepage`、`page.is_index`，也不能调用字符串方法（`.split()`、`.count()`），判断页面类型用 `page.url` 和过滤器。分享封面是 `docs/og-cover.png`（1200×630），像素画源文件在 `art/og-cover.px.js`。构建后 `scripts/sitemap_lastmod.py` 按 `date` 给 sitemap 写入 `lastmod`，`scripts/homepage_canonical.py` 把首页的 canonical 和 sitemap 地址改为站点根目录。正文没有标题的页面由 `overrides/partials/content.html` 用 `title` 补出 h1，正文里不要再写一级标题。为 SEO 处理过的条目在 front matter 后留有 `<!-- 2026-12-07 SEO：… -->` 注释，说明改了什么、哪些正文待补充。
 
-元数据侧栏沿用 `> [!summary inline end]+ 元数据`。本地扩展 `inline_callouts.py` 将它转换为 Modern 的右侧提示框；`+` 默认展开，`-` 默认收起，窄屏由主题排回正文。修改提示框渲染时，可用《永劫无间》检查标题、折叠、图片脚注和代码块。
+元数据侧边栏写作 `> [!summary inline end]+ 条目名称`（标题是条目的名字，不写「元数据」），字段和写法见 [docs/mkdocs/元数据侧边栏.md](docs/mkdocs/元数据侧边栏.md)。本地扩展 `inline_callouts.py` 将它转换为 Modern 的右侧提示框；`+` 默认展开，`-` 默认收起，窄屏由主题排回正文，下方的提示框会绕开侧边栏排版（样式在 `docs/css/base.css`）。旧页面里还有 `> [!abstract]+ 元数据` 的写法，待逐步改成侧边栏。修改提示框渲染时，可用《永劫无间》《遊戲軟體分級管理辦法》检查标题、折叠、绕排、图片脚注和代码块。
 
 ## 合并进来的大型文档分站
 
