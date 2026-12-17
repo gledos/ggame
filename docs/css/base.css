@@ -213,12 +213,36 @@ html>div>img {
     position: relative;
     z-index: 1;
     clear: right;   /* 一页有几个侧边栏时上下排列，不并排 */
+    margin-top: 0.3rem;   /* 与旁边提示框的顶部对齐 */
+}
+
+/* 侧边栏的展开箭头与标题文字垂直居中 */
+.md-typeset details.inline.end > summary::after {
+    top: 50%;
+    margin-top: -0.5rem;
 }
 
 .md-typeset details:not(.inline),
 .md-typeset .admonition:not(.inline) {
     display: block;
     overflow: visible;
+}
+
+/* 改成 display: block 后，标题的上边距会漏到框外，标题显得偏上；改用框的内边距。 */
+.md-typeset details:not(.inline)[open],
+.md-typeset .admonition:not(.inline) {
+    padding-top: 0.6rem;
+    padding-bottom: 0.05rem;
+}
+
+.md-typeset details:not(.inline)[open] > summary,
+.md-typeset .admonition:not(.inline) > .admonition-title {
+    margin-top: 0;
+}
+
+/* 折叠时只有一行，不需要绕排：整块排在侧边栏旁边，保留右边的圆角。 */
+.md-typeset details:not(.inline):not([open]) {
+    display: flow-root;
 }
 
 /* 侧边栏里的表格：占满宽度，没有边框和底色；左列是字段名，右列是内容。 */
