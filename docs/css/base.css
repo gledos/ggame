@@ -291,8 +291,9 @@ html>div>img {
 }
 
 /* 侧边栏下方的文字都很短、用不到右边宽度的提示框不绕排，整块收窄，右下角不再伸出去空着（由 js/sidebar-wrap.js 判断） */
-.md-typeset .sidebar-narrow {
-    display: flow-root;
+.md-typeset details.sidebar-narrow:not(.inline),
+.md-typeset .admonition.sidebar-narrow:not(.inline) {
+    display: flow-root;   /* 要比上面的 details:not(.inline) { display: block } 优先 */
 }
 
 /* 侧边栏里的表格：占满宽度，没有边框和底色；左列是字段名，右列是内容。 */
