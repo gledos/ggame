@@ -21,7 +21,7 @@ jsDelivr 是免费的公共 CDN，它可以直接从 npm 和 GitHub 存储库提
 
 ## 失去 ICP 资格
 
-2021年12月20日，jsDelivr 失去了大陆的 ICP 资格，这导致大陆的 CDN 禁用了其账户，影响了大陆和台湾的用户，[^5652]因为 jsDelivr 在台湾同样使用了大陆的网宿科技的 CDN 服务。[^1710]随后 jsDelivr 将受影响的地区的流量设置为附近的 Fastly CDN 提供，[^2525][^jsds]虽然会慢不少，但这也是唯一的办法。
+2021年12月20日，jsDelivr 失去了大陆的 ICP 资格，这导致大陆的 CDN 禁用了其账户，影响了大陆和台湾的用户，[^5652] 因为 jsDelivr 在台湾同样使用了大陆的网宿科技的 CDN 服务。[^1710] 随后 jsDelivr 将受影响的地区的流量设置为附近的 Fastly CDN 提供，[^2525][^jsds] 虽然会慢不少，但这也是唯一的办法。
 
 [^5652]: jsDelivr CDN, 《[Unfortunately today jsDelivr unexpectedly lost its ICP license in China ……](https://web.archive.org/web/20220519203611/https://twitter.com/jsDelivr/status/1472870623051456522)》, Twitter, 2021-12-20. (参照 2022-05-29).
 
@@ -41,7 +41,7 @@ jsDelivr 是免费的公共 CDN，它可以直接从 npm 和 GitHub 存储库提
 
 ## DNS 污染
 
-2022年4月28日，jsDelivr 被发现遭受到了 DNS 污染的审查，[^849894]大量地区的 DNS 将 `cdn.jsdelivr.net` 解析到了 google、twitter 和 facebook 的 IP 。
+2022年4月28日，jsDelivr 被发现遭受到了 DNS 污染的审查，[^849894] 大量地区的 DNS 将 `cdn.jsdelivr.net` 解析到了 google、twitter 和 facebook 的 IP 。
 
 [^849894]: XIU2, 《[刚刚发现 cdn.jsdelivr.net 已经被 DNS 污 染 了。。。](https://web.archive.org/web/20220524030010/https://www.v2ex.com/t/849894)》, V2EX, 2022-04-28. (参照 2022-05-28).
 
@@ -76,7 +76,7 @@ jsDelivr 是免费的公共 CDN，它可以直接从 npm 和 GitHub 存储库提
 >
 > +   「[cdn.jsdelivr.net DNS检测](https://web.archive.org/web/20220528143905/https://zijian.aliyun.com/detect/dns/DNS_PING-91433b39aff9db99decd9d9d89eb4e2c-1653748680516)」, 阿里云网站运维检测平台, 2022-05-28. (参照 2022-05-28).
 
-备注：以上审查均只针对 `cdn.jsdelivr.net` 主站域名，[^6295]其他的域名截至 2022年5月29日 均未受到审查：
+备注：以上审查均只针对 `cdn.jsdelivr.net` 主站域名，[^6295] 其他的域名截至 2022年5月29日 均未受到审查：
 
 > [!abstract]+ 域名清单
 >

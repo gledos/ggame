@@ -90,7 +90,7 @@ Fndroid 随后在 Telegram 频道和 X（Twitter），发布了说明：「停�
 
 [^opboh]: EAimTY, 《[基于荷尔蒙开发的开源项目](https://web.archive.org/web/20231103102043/https://www.eaimty.com/2023/opensource-project-based-on-hormone/)》, EAimTY’s Blog, 2023-11-03. (参照 2023-11-04).
 
-2023年12月2日，Telegram 上有人观察到 metacubex/Clash.Meta 复活了，[^hd]但修改了仓库名为 mihomo。[^97259][^85500]
+2023年12月2日，Telegram 上有人观察到 metacubex/Clash.Meta 复活了，[^hd] 但修改了仓库名为 mihomo。[^97259][^85500]
 而在文档里出现了这样的内容：「虚空终端是一个基于开源项目原神的二次开发版本」，有人认为是 meta → 元 → 原，
 所以玩了原神的梗。[^22905]
 

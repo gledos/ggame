@@ -33,7 +33,7 @@ Google 现在拥有众多产品，包括电子邮箱 [Gmail](/company/Google/ind
 [^abdc0]: Justine Lau, _[A history of Google in China](https://web.archive.org/web/20171102155453/http://ig-legacy.ft.com/content/faf86fbc-0009-11df-8626-00144feabdc0)_, Financial Times, 2010-07-09. (参照 2023-12-14).
 
 2002年8月 月底左右，google.com 在大陆被封锁，[^13853] 然后在两周后解封，[^93277] 但是快照系统被继续封禁，
-原因可能是用户能依靠快照阅读被 GFW 封禁的网站。[^abdc0]（这属于 [依附的自由](/theme/突破网络审查主题.md#依附的自由)）
+原因可能是用户能依靠快照阅读被 GFW 封禁的网站。[^abdc0] （这属于 [依附的自由](/theme/突破网络审查主题.md#依附的自由)）
 
 [^13853]: AP, _[China blocks Google as congress looms](https://web.archive.org/web/20230608113853/https://www.theguardian.com/technology/2002/sep/04/internetnews.china)_, The Guardian, 2002-09-04. 参照: 2023-12-14. [Online].
 

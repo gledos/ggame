@@ -21,7 +21,7 @@ dateCreated: "2021-04-22T12:22:03"
 
 ## 还愿 GOG 版下架
 
-2020年12月16日的早些时候，赤柱游戏在推特[^20201216125845]、Facebook与plurk[^20201216155429]都公布了游戏会上GOG平台的预告
+2020年12月16日的早些时候，赤柱游戏在推特[^20201216125845]、Facebook与plurk[^20201216155429] 都公布了游戏会上GOG平台的预告
 
 [^20201216125845]: [redcandlegames on Twitter: "Hello friends, we want to share with you– Red Candle will publish \#還願Devotion on Dec 18 on GOG. https://t.co/dlC6qzBiHx The content and the price of the re-release remains the same, for $16.99 / €13.99 Thank you for your trust and support. We wish you a happy end of the year… https://t.co/BhwLu4s61b"](https://web.archive.org/web/20201216125845/https://twitter.com/redcandlegames/status/1339148313032060929)
 

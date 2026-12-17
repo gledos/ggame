@@ -15,7 +15,7 @@ dateCreated: "2021-06-26T19:52:48"
 
 [^HE_F]: [Apple Watch ECG app launches in Hong Kong and Europe - CNET](https://web.archive.org/web/20201107232357/https://www.cnet.com/news/apple-watch-ecg-app-launches-in-hong-kong-and-europe/)
 
-2020 年下半年，华为与 OPPO 都推出了含有 ECG 功能的智能手表，[^howe]并且 HUAWEI WATCH GT 2 Pro ECG款 的官网写着: 「华为首款获得国家药品监督管理局  二类医疗器械注册证的智能穿戴医疗设备」[^hw_gt2]
+2020 年下半年，华为与 OPPO 都推出了含有 ECG 功能的智能手表，[^howe] 并且 HUAWEI WATCH GT 2 Pro ECG款 的官网写着: 「华为首款获得国家药品监督管理局  二类医疗器械注册证的智能穿戴医疗设备」[^hw_gt2]
 
 [^howe]: [先有 OPPO 后有华为，智能手表 ECG 功能将被普及？ - 网易订阅](https://web.archive.org/web/20210626122012/https://www.163.com/dy/article/FQE3BHNC053173PP.html)
 

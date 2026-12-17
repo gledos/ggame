@@ -20,7 +20,7 @@ dateCreated: "2021-09-16T23:49:56"
 
 ## 禁止彩虹积木
 
-2021年5月，乐高公司推出了「Everyone is Awesome」这款「彩虹」主题的 18+ 年龄限制的积木。[^lgbtq]2021年9月时，这款积木开始在大陆被下架。[^247094324]
+2021年5月，乐高公司推出了「Everyone is Awesome」这款「彩虹」主题的 18+ 年龄限制的积木。[^lgbtq] 2021年9月时，这款积木开始在大陆被下架。[^247094324]
 
 [^lgbtq]: [樂高首款彩虹盒組！Lego響應「同志驕傲月」推出彩虹配色積木人偶，以光譜設計傳達每個人都是獨特又美好的存在 - Vogue Taiwan](https://web.archive.org/web/20210916151729/https://www.vogue.com.tw/lifestyle/article/lego-lgbtq-everyone-is-awesome)
 
