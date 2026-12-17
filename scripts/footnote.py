@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""从本机 Zotero 条目生成 ggame 脚注。
+
+用法：
+    uv run scripts/footnote.py 条目KEY [--attach 附件条目KEY ...] [--page docs/路径/页面.md]
+
+格式和规则见 CONTRIBUTING.md 的「脚注」一节。脚本只读取 Zotero，不修改任何东西；
+结果打印到标准输出，提示信息打印到标准错误。
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+API = "http://127.0.0.1:23119/api/users/0"
+ROOT = Path(__file__).resolve().parent.parent
+UNAVAILABLE = ROOT / "scripts" / "archive_unavailable.txt"
+OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+IA, AT, AT_SHORT = "Internet Archive", "Archive Today", "Archive Today（短链）"
+UNTITLED_TYPES = {"forumPost"}
+SITE_FIELDS = ("websiteTitle", "forumTitle", "blogTitle", "publicationTitle", "publisher", "institution")
+
+
+def warn(message: str) -> None:
+    print(f"footnote.py: {message}", file=sys.stderr)
+
+
+def get(path: str):
+    try:
+        with OPENER.open(API + path, timeout=10) as response:
+            return json.load(response)
+    except OSError as error:
+        sys.exit(
+            f"footnote.py: 读不到 Zotero（{error}）。请确认 Zotero 正在运行，并已开启"
+            "「允许此计算机上的其他应用程序与 Zotero 通信」。"
+        )
+
+
+def fetch(key: str) -> tuple[dict, dict, list[dict]]:
+    item = get(f"/items/{key}")
+    children = [child["data"] for child in get(f"/items/{key}/children")]
+    return item["data"], item.get("meta", {}), children
+
+
+def creator_name(creator: dict) -> str:
+    if creator.get("name"):
+        return creator["name"]
+    last, first = creator.get("lastName", ""), creator.get("firstName", "")
+    if re.search(r"[぀-ヿ㐀-鿿]", last + first):
+        return last + first
+    return " ".join(part for part in (first, last) if part)
+
+
+def authors(data: dict) -> str:
+    names = [creator_name(c) for c in data.get("creators", []) if c.get("creatorType") in (None, "author", "contributor")]
+    return "、".join(name for name in names if name)
+
+
+def iso_date(text: str) -> str:
+    """把 Zotero 的日期整理成 YYYY-MM-DD、YYYY-MM 或 YYYY。"""
+    text = (text or "").strip()
+    match = re.match(r"(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?", text)
+    if not match:
+        return text
+    year, month, day = match.groups()
+    parts = [year] + [f"{int(p):02d}" for p in (month, day) if p and int(p)]
+    return "-".join(parts)
+
+
+def bracket(title: str, untitled: bool) -> tuple[str, str, str]:
+    if untitled:
+        return "「", title.replace("「", "『").replace("」", "』"), "」"
+    return "《", title.replace("《", "〈").replace("》", "〉"), "》"
+
+
+def md_text(text: str) -> str:
+    return text.replace("[", r"\[").replace("]", r"\]")
+
+
+def md_url(url: str) -> str:
+    return url.replace(" ", "%20").replace("(", "%28").replace(")", "%29")
+
+
+def archive_links(children: list[dict]) -> list[str]:
+    links = {c.get("title"): c.get("url") for c in children if c.get("linkMode") == "linked_url" and c.get("url")}
+    out = []
+    if links.get(IA):
+        out.append(f"[{IA}]({md_url(links[IA])})")
+    if links.get(AT):
+        short = links.get(AT_SHORT)
+        title = f' "{short}"' if short else ""
+        out.append(f"[{AT}]({md_url(links[AT])}{title})")
+        if not short:
+            warn("Archive Today 只有完整地址，缺少短地址（链接附件「Archive Today（短链）」）。")
+    elif links.get(AT_SHORT):
+        warn("只有 Archive Today 短地址，脚注需要完整地址；请补上链接附件「Archive Today」。")
+    return out
+
+
+def unavailable(url: str) -> tuple[bool, bool] | None:
+    """返回 (Internet Archive 存不了, Archive Today 存不了)；网站不在清单里时返回 None。"""
+    host = urllib.parse.urlsplit(url).hostname or ""
+    for line in UNAVAILABLE.read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        domain, ia, at, *_ = line.split("\t") + ["", "", ""]
+        if host == domain or host.endswith("." + domain):
+            return ia.strip() == "否", at.strip() == "否"
+    return None
+
+
+def label_source(url: str) -> str:
+    parts = urllib.parse.urlsplit(url)
+    if parts.query:
+        return re.sub(r"[^A-Za-z0-9]", "", parts.query)
+    segment = parts.path.rstrip("/").rsplit("/", 1)[-1]
+    segment = re.sub(r"\.[A-Za-z0-9]{1,5}$", "", segment)
+    return re.sub(r"[^A-Za-z0-9]", "", segment) or re.sub(r"[^A-Za-z0-9]", "", parts.netloc)
+
+
+def existing_footnotes(page: Path | None) -> dict[str, str]:
+    if not page:
+        return {}
+    text = page.read_text(encoding="utf-8")
+    return dict(re.findall(r"^\[\^([^\]]+)\]:\s*(.*)$", text, flags=re.M))
+
+
+def choose_label(url: str, existing: dict[str, str]) -> tuple[str, bool]:
+    """返回 (标签, 是否沿用已有脚注)。"""
+    for label, body in existing.items():
+        first = re.search(r"\]\((\S+?)(?: \"([^\"]+)\")?\)", body)
+        if first and url in (first.group(1), md_url(first.group(1)), first.group(2)):
+            return label, True
+    source = label_source(url)
+    for length in range(5, len(source) + 1):
+        label = source[-length:]
+        if label not in existing:
+            return label, False
+    base, number = source or "ref", 2
+    while f"{base}-{number}" in existing:
+        number += 1
+    return f"{base}-{number}", False
+
+
+def attachment_part(key: str) -> str:
+    data, _meta, children = fetch(key)
+    title = data.get("title", "").removeprefix("附件：")
+    url = data.get("url", "")
+    if not url:
+        warn(f"附件条目 {key} 没有原网址。")
+    text = f"〈[{md_text(title.replace('〈', '《').replace('〉', '》'))}]({md_url(url)})〉"
+    links = archive_links(children)
+    if links:
+        text += "（" + ", ".join(links) + "）"
+    else:
+        warn(f"附件「{title}」还没有网络存档。")
+    return text
+
+
+def footnote(key: str, attach: list[str], page: Path | None) -> str:
+    data, meta, children = fetch(key)
+    url = data.get("url", "")
+    if not url:
+        sys.exit(f"footnote.py: 条目 {key} 没有原网址。")
+
+    existing = existing_footnotes(page)
+    label, reused = choose_label(url, existing)
+    if reused:
+        warn(f"这个来源在页面里已有脚注 [^{label}]，请沿用，不要新建。")
+        return f"[^{label}]: {existing[label]}"
+
+    opening, title, closing = bracket(data.get("title", ""), data.get("itemType") in UNTITLED_TYPES)
+    site = next((data[f] for f in SITE_FIELDS if data.get(f)), "")
+    date = iso_date(meta.get("parsedDate") or data.get("date", ""))
+    accessed = (data.get("accessDate") or "")[:10]
+    if not accessed:
+        warn("条目没有访问日期，参照日期留空。")
+
+    fields = [authors(data), f"{opening}[{md_text(title)}]({md_url(url)}){closing}", site, date]
+    line = f"[^{label}]: " + ", ".join(f for f in fields if f) + "."
+
+    links = archive_links(children)
+    line += "（" + ", ".join([f"参照 {accessed}"] + links) + "）"
+
+    if attach:
+        line += "附件：" + "、".join(attachment_part(k) for k in attach)
+
+    if not links:
+        status = unavailable(url)
+        if status == (True, True):
+            line += "附言：无法保存到 Internet Archive 或 Archive Today。"
+        else:
+            warn("这个来源还没有网络存档；存好后把地址作为链接附件加进 Zotero 条目，再重新生成。")
+    return line
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="从本机 Zotero 条目生成 ggame 脚注。")
+    parser.add_argument("key", help="Zotero 条目的 KEY")
+    parser.add_argument("--attach", nargs="*", default=[], metavar="KEY", help="网页附件对应的 Zotero 条目 KEY")
+    parser.add_argument("--page", type=Path, help="脚注要放入的页面，用来检查标签是否重复")
+    args = parser.parse_args()
+    print(footnote(args.key, args.attach, args.page))
+
+
+if __name__ == "__main__":
+    main()
