@@ -53,6 +53,9 @@ UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML,
 LOCAL = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 AB_SESSION = "ggame-archive"
 AB_PROFILE = Path.home() / ".agent-browser" / "profiles" / "ggame-archive"
+# agent-browser 启动时加载的扩展（从 Chrome 网上应用店下载后解压）：Zotero Connector，以及 SingleFile。
+# SingleFile 的库也用来把网页存成单个 HTML 文件（图片、样式都内嵌），见 singlefile_snapshot()。
+AB_EXTENSIONS = [Path.home() / ".agent-browser" / "extensions" / name for name in ("zotero-connector", "singlefile")]
 
 # 存档里出现、原网页里没有的这些字样，说明存到的是验证页、登录页或错误页。
 BLOCK_MARKERS = (
@@ -112,12 +115,46 @@ def looks_blocked(body: bytes) -> bool:
     return len(normalize(text)) < 2000 and any(m in text for m in BLOCK_MARKERS)
 
 
-def browser_fetch(url: str) -> bytes:
-    """用 agent-browser 的窗口打开网页，取渲染后的 HTML（给拦截脚本下载的网站用，例如微信公众号）。"""
+def ab_open(url: str) -> None:
+    """在有窗口的 agent-browser 里打开网址（第一次启动时加载扩展和登录状态）。"""
     AB_PROFILE.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["agent-browser", "--session", AB_SESSION, "--headed", "--profile", str(AB_PROFILE), "open", url],
-                   capture_output=True, text=True, timeout=120)
+    extensions = [arg for path in AB_EXTENSIONS if (path / "manifest.json").exists() for arg in ("--extension", str(path))]
+    subprocess.run(["agent-browser", "--session", AB_SESSION, "--headed", "--profile", str(AB_PROFILE), *extensions,
+                    "open", url], capture_output=True, text=True, timeout=120)
+
+
+SINGLEFILE_OPTIONS = {
+    "removeHiddenElements": True, "removeUnusedStyles": True, "removeUnusedFonts": True, "compressHTML": True,
+    "removeAlternativeFonts": True, "removeAlternativeMedias": True, "removeAlternativeImages": True,
+    "groupDuplicateImages": True, "loadDeferredImages": True, "loadDeferredImagesMaxIdleTime": 1500,
+    "blockScripts": True, "saveFavicon": True, "insertSingleFileComment": True, "insertMetaCSP": True,
+}
+
+
+def singlefile_snapshot() -> bytes:
+    """把 agent-browser 当前页面用 SingleFile 存成单个 HTML 文件；做不到时返回空。"""
+    library = AB_EXTENSIONS[1] / "lib" / "single-file.js"
+    if not library.exists():
+        return b""
+    script = (library.read_text(encoding="utf-8") + "\n;(async () => (await singlefile.getPageData("
+              + json.dumps(SINGLEFILE_OPTIONS) + ")).content)()")
+    try:
+        result = subprocess.run(["agent-browser", "--session", AB_SESSION, "--json", "eval", "--stdin"], input=script,
+                                capture_output=True, text=True, timeout=300)
+        data = json.loads(result.stdout).get("data")
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return b""
+    content = data.get("result") if isinstance(data, dict) else data
+    return content.encode() if isinstance(content, str) and content.startswith("<!DOCTYPE") else b""
+
+
+def browser_fetch(url: str) -> bytes:
+    """用 agent-browser 的窗口打开网页，存成单个 HTML 文件（给拦截脚本下载、或要登录才能看的网站用）。"""
+    ab_open(url)
     time.sleep(4)
+    snapshot = singlefile_snapshot()
+    if snapshot:
+        return snapshot
     html = ab_eval("document.documentElement.outerHTML")
     return f"<!DOCTYPE html>\n{html}".encode() if html else b""
 
@@ -309,9 +346,7 @@ def ab_eval(js: str) -> str:
 
 def at_save(url: str) -> tuple[str, str]:
     """在 agent-browser 的窗口里提交到 archive.today，返回 (完整地址, 短地址)。"""
-    AB_PROFILE.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["agent-browser", "--session", AB_SESSION, "--headed", "--profile", str(AB_PROFILE),
-                    "open", "https://archive.ph/"], capture_output=True, text=True, timeout=120)
+    ab_open("https://archive.ph/")
     ab_eval(f"document.querySelector('#url').value = {json.dumps(url)}; document.querySelector('#submiturl').submit(); 1")
     notified = False
     deadline = time.time() + 900
