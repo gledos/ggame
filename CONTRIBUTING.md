@@ -41,7 +41,7 @@
 | 原网址        | 标题链接到原网址，不链接存档。                                                                                                             |
 | 网站／栏目    | 网站对外显示的名称，不写域名。需要写平台和账号或栏目时，用全角 ／ 隔开，例如「微信公众号／新华社」。                                       |
 | 发布日期      | 见「写作规范」的日期写法。                                                                                                                 |
-| 括号          | 全角括号，括号前后不加空格，括号后不加句号。括号内以「参照 日期」开头，依次接 Internet Archive、Archive Today，以半角逗号分隔。             |
+| 括号          | 全角括号，括号前后不加空格，括号后不加句号。括号内以「参照 日期」开头，接着是存档链接（通常只有 Internet Archive），以半角逗号分隔。         |
 | 参照日期      | 阅读或存档的日期。                                                                                                                         |
 | Archive Today | 链接写完整地址（`https://archive.today/时间戳/原网址`），短地址（`https://archive.today/短码`）写在链接标题里，两者都保留。域名用 archive.today。 |
 
@@ -55,10 +55,14 @@
 
 ### 附件
 
-网页带有附件（一般 1～3 个）时，附件并入网页的脚注，不另起一条。附件是网页的一部分，按 GWLM 18-1 用〈〉，写在括号后面，以「附件：」开头，多个附件之间用顿号：
+网页带有附件（一般 1～3 个）时，附件并入网页的脚注，不另起一条。附件是网页的一部分，按 GWLM 18-1 用〈〉，写在括号后面，以「附件：」开头。只有一个附件时直接接在后面；有多个附件时，每个附件前加 `<br>`，各占一行，源码仍保持一行：
 
 ```markdown
 [^cad24]: 工业和信息化部网络安全管理局, 《[关于涉诈情况突出APP的通报（2026年第四批）](https://www.miit.gov.cn/…/art_f708e39a0e964c158be79091ee1cad24.html)》, 工业和信息化部, 2026-12-16.（参照 2026-12-17, [Internet Archive](https://web.archive.org/web/…)）附件：〈[涉诈情况突出的APP名单（2026年第四批）、已处置的APP名单](https://www.miit.gov.cn/…/68360e850e2d4203b8e9b895ed64d24b.pdf)〉（[Internet Archive](https://web.archive.org/web/…)）
+```
+
+```markdown
+…（参照 2026-12-17, [Internet Archive](…)）附件：<br>〈[附件一](….pdf)〉（[Internet Archive](…)）<br>〈[附件二](….pdf)〉（[Internet Archive](…)）
 ```
 
 附件的括号里只写存档链接，参照日期与网页相同。附件后还有附言时，附言放在最后。
@@ -77,10 +81,10 @@
 
 ## 存档
 
-每个脚注来源存三份：Internet Archive（Wayback Machine）、Archive Today、本地 Zotero。
+每个脚注来源存进本地 Zotero，并做网络存档：
 
-1. 用 `https://web.archive.org/save/原网址` 保存到 Internet Archive，并打开存档确认内容完整（不是登录页、验证页或空白页）。
-2. 在 archive.today 提交原网址。它常要求人机验证，需要人工完成。存好后记下完整地址和短地址。
+1. 保存到 Internet Archive（Wayback Machine），并确认存档内容完整（不是登录页、验证页或空白页，正文齐全）。
+2. 只有 Internet Archive 存不了或存不全时，才在 archive.today 提交原网址。它常要求人机验证，需要人工完成。存好后记下完整地址和短地址。
 3. 存进 Zotero，见下一节。
 
 两种网络存档都存不了的网站，只存 Zotero，并记入 [`scripts/archive_unavailable.txt`](scripts/archive_unavailable.txt)，以后不再尝试。只有一种存不了时，也记下来，注明是哪一种。
