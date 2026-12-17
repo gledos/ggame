@@ -116,3 +116,10 @@ a[href^="https://zh.wikisource.org"], [href^="https://en.wikisource.org"], [href
     padding-left: 1.5em;
     background-size: 16px;
 }
+
+/* GreatFire 的中国大陆访问检测 */
+a[href^="https://en.greatfire.org"], [href^="https://zh.greatfire.org"], [href^="https://greatfire.org"] {
+    background: url(../src/external-links/greatfire.png) no-repeat left 0.125em center;
+    padding-left: 1.5em;
+    background-size: 16px;
+}

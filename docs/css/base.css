@@ -4,6 +4,35 @@
     display: none;
 }
 
+/* 中国大陆访问状态：链接前的彩色圆点，颜色沿用 GreatFire 网站的配色。
+   写法：[blocked](https://en.greatfire.org/https/example.com "2026-12-17 查询"){.gfw-blocked}
+*/
+.md-typeset a.gfw-blocked,
+.md-typeset a.gfw-ok,
+.md-typeset a.gfw-partial,
+.md-typeset a.gfw-unknown {
+    white-space: nowrap;
+}
+
+.md-typeset a.gfw-blocked::before,
+.md-typeset a.gfw-ok::before,
+.md-typeset a.gfw-partial::before,
+.md-typeset a.gfw-unknown::before {
+    content: "";
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    margin-right: 0.3em;
+    border-radius: 50%;
+    vertical-align: 0.05em;
+    background-color: var(--gfw-color);
+}
+
+.md-typeset a.gfw-blocked { --gfw-color: #d60000; }
+.md-typeset a.gfw-ok { --gfw-color: #45d541; }
+.md-typeset a.gfw-partial { --gfw-color: #f1c40f; }
+.md-typeset a.gfw-unknown { --gfw-color: #8a8a8a; }
+
 /* -------------------- 分割线 -------------------- */
 
 /* 防止标题后的 # 被复制 */
@@ -137,23 +166,74 @@ html>div>img {
     类似维基百科的 infobox，用法可参考 game/战地4 条目的简介。
 */
 
-.infobox table {
+/* 元数据侧边栏本身：去掉提示框的彩色边框、图标和底色，只留很淡的底色区分正文。 */
+.md-typeset details.abstract.inline.end {
+    border: none;
+    box-shadow: none;
+    background-color: var(--md-code-bg-color);
+    border-radius: 0.3rem;
+    width: 15rem;
+    padding: 0 0.6rem 0.4rem;
+}
+
+.md-typeset details.abstract.inline.end > summary {
+    background: none;
+    padding: 0.5rem 1.6rem 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.md-typeset details.abstract.inline.end > summary::before {
+    display: none;
+}
+
+.md-typeset details.abstract.inline.end img {
+    display: block;
+    margin: 0.2rem auto 0.4rem;
+    max-width: 100%;
+}
+
+/* 侧边栏里的表格：占满宽度，没有边框和底色；左列是字段名，右列是内容。 */
+.md-typeset .infobox .md-typeset__scrollwrap,
+.md-typeset .infobox .md-typeset__table {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    display: block;
+    overflow: visible;
+}
+
+.md-typeset .infobox table:not([class]) {
+    display: table;
+    width: 100%;
     table-layout: fixed;
-    border: none !important;
-    line-height: 1.2em !important;
+    border: none;
+    box-shadow: none;
+    background: none;
+    font-size: 0.68rem;
+    line-height: 1.4;
 }
 
-.infobox td {
-    border-top: none !important;
+.md-typeset .infobox table:not([class]) th,
+.md-typeset .infobox table:not([class]) td {
+    border: none;
+    background: none;
+    padding: 0.2rem 0.3rem;
+    vertical-align: top;
+    font-weight: normal;
+    min-width: 0;
 }
 
-.infobox th,
-.infobox td {
-    font-size: 85%;
-    font-weight: 500 !important;
-    padding-top: 3px !important;
-    min-width: 2rem !important;
-    padding-bottom: 3px !important;
+.md-typeset .infobox table:not([class]) tr > :first-child {
+    width: 36%;
+    font-weight: 700;
+    color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .infobox table:not([class]) tr:hover {
+    background: none;
+    box-shadow: none;
 }
 
 /* -------------------- 分割线 -------------------- */

@@ -14,7 +14,9 @@ icon: material/file-document
 
 ## 简介
 
-`/mkdocs` 这个目录是放置更此 Wiki 相关的信息，主要是 mkdocs 技术方面的内容。
+`/mkdocs` 这个目录放置编写本 Wiki 的写作规范和建站心得，包括 mkdocs 技术方面的内容。
+
+编写条目前请先看 [写作规范](写作规范.md) 和 [元数据侧边栏](元数据侧边栏.md)。
 
 > [!note]+ 最近更新
 >
