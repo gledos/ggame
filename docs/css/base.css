@@ -181,7 +181,7 @@ html>div>img {
 /* 元数据侧边栏本身：去掉提示框的彩色边框、图标和底色，只留很淡的底色区分正文。 */
 .md-typeset details.abstract.inline.end {
     border: none;
-    box-shadow: none;
+    box-shadow: 0 0 0 0.6rem var(--md-default-bg-color);
     background-color: var(--md-code-bg-color);
     border-radius: 0.3rem;
     width: 15rem;
@@ -204,6 +204,21 @@ html>div>img {
     display: block;
     margin: 0.2rem auto 0.4rem;
     max-width: 100%;
+}
+
+/* 侧边栏旁边的提示框像文字绕图一样绕开侧边栏：旁边的部分收窄，过了侧边栏后铺满整行。
+   主题默认让提示框整块收窄（display: flow-root），侧边栏下方会空出一大片。
+   侧边栏四周加一圈页面底色，盖住下面提示框的边框和底色。 */
+.md-typeset details.inline.end {
+    position: relative;
+    z-index: 1;
+    clear: right;   /* 一页有几个侧边栏时上下排列，不并排 */
+}
+
+.md-typeset details:not(.inline),
+.md-typeset .admonition:not(.inline) {
+    display: block;
+    overflow: visible;
 }
 
 /* 侧边栏里的表格：占满宽度，没有边框和底色；左列是字段名，右列是内容。 */
