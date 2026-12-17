@@ -9,7 +9,7 @@ dateCreated: "2022-11-15T23:56:37"
 
 ## 简介
 
-> [!summary inline end]+ 简介
+> [!summary]+ 简介
 >
 > ![Pixiv 标志](https://s3.tebi.io/ggame/ShareX/company_Pixiv_logo.svg)
 > {: align=center }
