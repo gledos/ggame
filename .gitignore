@@ -35,3 +35,6 @@ __pycache__/
 
 # 本机密钥
 .secrets/
+
+# macOS 自动生成的文件
+.DS_Store

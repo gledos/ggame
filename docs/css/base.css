@@ -4,7 +4,7 @@
     display: none;
 }
 
-/* 中国大陆访问状态：GreatFire 图标 + 彩色圆点，只有这两样可以点击，后面的文字不是链接。
+/* GFW 状态：GreatFire 图标 + 彩色圆点，只有这两样可以点击，后面的文字不是链接。
    圆点颜色沿用 GreatFire 网站的配色。
    写法：[](https://en.greatfire.org/https/example.com "GreatFire，2026-12-17 查询"){.gfw-blocked} blocked
 */

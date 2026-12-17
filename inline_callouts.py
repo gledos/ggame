@@ -38,12 +38,18 @@ class InlineCallouts(Treeprocessor):
 
 
 class ExcludeRuleFromSearch(Treeprocessor):
-    """法规全文框（rule）不进站内搜索：给它加上 data-search-exclude，
-    简介等其它内容仍然可以搜到。"""
+    """法规全文不进站内搜索：超过 LONG_RULE 字的 rule 提示框加上 data-search-exclude。
+    简介、说明文字和较短的法规摘录仍然可以搜到。"""
+
+    LONG_RULE = 1000
 
     def run(self, root):
         for element in root.iter():
-            if element.tag in ("details", "div") and "rule" in (element.get("class") or "").split():
+            if element.tag not in ("details", "div"):
+                continue
+            if "rule" not in (element.get("class") or "").split():
+                continue
+            if len("".join(element.itertext()).strip()) > self.LONG_RULE:
                 element.set("data-search-exclude", "")
 
 
