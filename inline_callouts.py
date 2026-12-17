@@ -37,10 +37,21 @@ class InlineCallouts(Treeprocessor):
                 quote.insert(1, body)
 
 
+class ExcludeRuleFromSearch(Treeprocessor):
+    """法规全文框（rule）不进站内搜索：给它加上 data-search-exclude，
+    简介等其它内容仍然可以搜到。"""
+
+    def run(self, root):
+        for element in root.iter():
+            if element.tag in ("details", "div") and "rule" in (element.get("class") or "").split():
+                element.set("data-search-exclude", "")
+
+
 class InlineCalloutExtension(Extension):
     def extendMarkdown(self, md):
         # Keep title footnotes and emphasis available to the inline parser.
         md.treeprocessors.register(InlineCallouts(md), "wiki_inline_callouts", 21)
+        md.treeprocessors.register(ExcludeRuleFromSearch(md), "wiki_rule_search_exclude", 0)
 
 
 def makeExtension(**kwargs):
