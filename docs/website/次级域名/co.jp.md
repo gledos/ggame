@@ -1,11 +1,9 @@
 ---
 title: co.jp
 description: "2012年6月，日本co.jp域名疑被中国封锁约30小时，日本雅虎、读卖新闻等无法访问，使用.com和.jp地址的网站不受影响，随后封锁停止。"
-published: true
 date: "2020-12-02T09:58:30"
 tags:
 - gfw
-editor: markdown
 dateCreated: "2020-10-10T09:08:58"
 ---
 

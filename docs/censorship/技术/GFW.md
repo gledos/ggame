@@ -1,10 +1,7 @@
 ---
 title: "GFW"
 description: "介绍GFW的技术原理，涵盖DNS污染、TCP重置、深度包检测、SNI封锁等手段，从早期明文协议检测讲到HTTPS时代SNI封锁的演进，并记录了屏蔽Vercel、河南审查加强等时间线事件。"
-published: true
 date: "2025-10-04T16:56:32"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2023-02-17T17:44:15"
 ---
 

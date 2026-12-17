@@ -1,10 +1,7 @@
 ---
 title: 关于侵害用户权益行为的APP（第二批）通报
 description: "工业和信息化部2020年1月通报第二批15款侵害用户权益的APP，并说明第一批中3款未整改的APP已于1月3日下架。"
-published: true
 date: "2021-10-17T18:29:42"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-10-17T18:29:42"
 ---
 

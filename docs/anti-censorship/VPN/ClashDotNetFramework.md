@@ -1,11 +1,9 @@
 ---
 title: ClashDotNetFramework
 description: "Clash.NET 是 Windows 上的 Clash 客户端。2021 年 8 月，作者发布最后一个版本后修改了 GitHub 项目的说明，条目按时间整理了仓库移除前后的记录。"
-published: true
 date: "2022-07-03T19:02:49"
 tags:
 - proxy
-editor: markdown
 dateCreated: "2021-10-27T12:51:05"
 ---
 

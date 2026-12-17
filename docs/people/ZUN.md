@@ -1,10 +1,7 @@
 ---
 title: ZUN
 description: "ZUN 条目记录其在日语广播节目中被传可能说过一句辱华的话，因缺乏直接证据无法确认真实性，另收录其对中日高铁事故及报道管制看法的引述。"
-published: true
 date: "2021-05-04T05:26:29"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-06-22T09:25:26"
 ---
 

@@ -1,10 +1,7 @@
 ---
 title: 主题
 description: "主题板块把分散于不同作品、人物和平台的记录按议题串联起来，可查找版号与 Steam 下架、追踪水印、博客等专题。"
-published: true
 date: "2021-08-21T19:10:59"
-特殊标签标记: #介绍与更新页
-editor: markdown
 dateCreated: "2021-08-21T19:10:59"
 exclude_from_blog: true
 icon: material/tag-text

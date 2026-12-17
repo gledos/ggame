@@ -1,11 +1,9 @@
 ---
 title: 战斗妖精雪风
 description: "《战斗妖精雪风》在哔哩哔哩的评论功能于2020年10月至2021年5月间被关闭，弹幕也在2020年11月底至12月中旬期间禁止发送。"
-published: true
 date: "2022-07-15T12:35:03"
 tags:
 - 动画
-editor: markdown
 dateCreated: "2021-05-10T07:17:31"
 ---
 

@@ -1,10 +1,7 @@
 ---
 title: Audacity
 description: "开源音频编辑软件 Audacity 于 2021 年 7 月更新用户协议，新增收集与分享用户信息的要求，引发社区争议，页面列出相关讨论链接。"
-published: true
 date: "2021-07-05T16:09:21"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-07-05T16:09:21"
 ---
 

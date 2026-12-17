@@ -1,10 +1,7 @@
 ---
 title: GoDaddy
 description: "GoDaddy 是域名注册及网站托管上市公司。条目记录 2010 年 5 月其主机遭封锁（山东网通用户改 DNS 后可访问）及 2011 年 7 月西安电信 DNS 屏蔽 GoDaddy 解析服务器的事件。"
-published: true
 date: "2020-10-07T04:03:33"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2020-10-07T04:03:33"
 icon: simple/godaddy
 ---

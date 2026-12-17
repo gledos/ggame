@@ -1,10 +1,7 @@
 ---
 title: WAPI
 description: "WAPI 即无线局域网鉴别与保密基础结构，条目以时间线形式梳理其标准制定过程，包括 2001 年中国宽带无线 IP 标准工作组的成立及创始会员单位，并涉及 Wi-Fi 手机禁令、路由器限制与 CallKit 禁用等议题。"
-published: true
 date: "2024-11-07T00:13:53"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-06-10T08:58:51"
 ---
 

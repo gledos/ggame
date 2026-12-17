@@ -1,10 +1,7 @@
 ---
 title: しゅきぴ(Shukipi) - ＝LOVE
 description: "偶像团体＝LOVE的歌曲《しゅきぴ》无法在网易云音乐等平台收听，该团体其他歌曲可正常播放。网友以「〇〇〇」替代歌词中的敏感词进行传播。"
-published: true
 date: "2022-07-10T21:23:32"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-05-19T14:28:23"
 ---
 

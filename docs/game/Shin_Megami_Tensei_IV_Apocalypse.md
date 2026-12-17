@@ -1,10 +1,7 @@
 ---
 title: 真・女神转生IV Final
 description: "《真·女神转生IV Final》中 ACG 汉化组在「忧国之辈」系列挑战任务里对台词做了修改，记录了部分原文与译文对照。"
-published: true
 date: "2021-05-31T13:15:24"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-05-31T09:32:23"
 ---
 

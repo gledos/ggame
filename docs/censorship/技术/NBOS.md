@@ -1,10 +1,7 @@
 ---
 title: NBOS(Network Behavior Observation System)
 description: "仅含两条外部链接：一个基于NetFlow的网络行为观测系统技术详情页，以及一条推文称在公网发现了疑似山西省教育网的监控后台。"
-published: true
 date: "2022-06-13T14:05:55"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-07-10T23:23:34"
 ---
 

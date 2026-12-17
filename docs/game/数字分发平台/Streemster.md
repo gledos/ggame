@@ -1,11 +1,9 @@
 ---
 title: Streemster
 description: "Subverse 开发商 Studio FOW 因德国、韩国等地区限制色情内容上架 Steam，决定自建数字分发平台 Streemster。截至 2021 年 11 月 10 日，该平台仍未上线。"
-published: true
 date: "2021-11-10T22:58:14"
 tags:
 - steam
-editor: markdown
 dateCreated: "2021-11-10T22:58:14"
 ---
 

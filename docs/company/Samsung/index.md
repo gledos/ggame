@@ -1,11 +1,9 @@
 ---
 title: "三星"
 description: "记录三星手机在大陆引发的争议，包括港版手机自动将114DNS设为备用DNS、定期请求腾讯域名等问题，以及 HeaDuck 研究所对此的系列追踪分析。"
-published: true
 date: "2024-12-04T23:27:29"
 tags:
 - dns
-editor: markdown
 dateCreated: "2024-12-04T16:18:43"
 ---
 

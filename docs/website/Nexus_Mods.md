@@ -1,10 +1,7 @@
 ---
 title: Nexus Mods
 description: "Nexus Mods 是全球最大的MOD托管与分发网站。2020年10月宣布禁止上传涉及美国社会政治问题的MOD，禁令适用于当年9月28日之后的上传，待下任总统就职后再审查该限制。"
-published: true
 date: "2020-10-03T13:26:10"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2020-10-03T13:26:10"
 ---
 

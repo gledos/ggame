@@ -1,10 +1,7 @@
 ---
 title: "PlayStation"
 description: "索尼 PlayStation 的大陆版本有哪些区域限制？从国行 PS4 的系统更新到 PSN 服务与游戏审查，条目按事件整理了玩家记录和相关资料。"
-published: true
 date: "2024-05-12T20:55:13"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2024-05-11T18:29:32"
 ---
 

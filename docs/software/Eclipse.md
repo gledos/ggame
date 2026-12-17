@@ -1,10 +1,7 @@
 ---
 title: Eclipse
 description: "2022年2月，Eclipse 开发者以中国在联合国投票及 LoongArch 独立性为由，投票反对合并龙芯提交的 LoongArch64 支持代码，该争议可能影响了龙芯BBS与问答社区并导致其关闭。"
-published: true
 date: "2022-03-08T17:02:18"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2022-03-08T17:02:18"
 ---
 

@@ -1,11 +1,9 @@
 ---
 title: 喵速次元
 description: "喵速次元的通知频道在 2021 年 1 月宣布关闭服务。运营者在通知中称自己受到警方调查，条目保存了这段自述和曾使用的频道资料。"
-published: true
 date: "2022-07-03T19:02:16"
 tags:
 - proxy
-editor: markdown
 dateCreated: "2021-01-22T05:55:34"
 ---
 

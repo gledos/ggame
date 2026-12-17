@@ -1,11 +1,9 @@
 ---
 title: Solidot
 description: "Solidot是科技资讯网站与奇客交流社区。2017年要求注册用户登记手机号码，2020年隐藏匿名评论，2021年7月起将此前文章「备份收藏」并关闭评论区，需邮件申请查看历史内容。"
-published: true
 date: "2021-07-13T16:41:12"
 tags:
 - 回审
-editor: markdown
 dateCreated: "2021-07-13T16:41:12"
 ---
 

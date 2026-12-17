@@ -1,10 +1,7 @@
 ---
 title: PDD
 description: "游戏主播PDD直播中因身穿涉嫌辱华品牌服装被观众提醒，短时间内连续更换多件衣服，搜索确认后换上一件无外露商标的上衣。"
-published: true
 date: "2021-04-06T15:24:01"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-04-06T15:24:01"
 ---
 

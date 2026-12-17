@@ -1,10 +1,7 @@
 ---
 title: Galgame汉化
 description: "部分 Galgame 汉化组在补丁窗口标题中添加禁止直播与录播上传至视频平台的声明，此限制并非翻译原文所有，属于汉化组自行附加的条件。"
-published: true
 date: "2022-06-13T15:01:56"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-09-16T19:34:34"
 ---
 

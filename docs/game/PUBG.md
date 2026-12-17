@@ -1,10 +1,7 @@
 ---
 title: "PUBG: BATTLEGROUNDS"
 description: "PUBG 记录旭日头盔事件及 2021 年大陆直播平台下架绝地求生板块、改名「吃鸡」等限制措施，与版号问题相关。"
-published: true
 date: "2024-08-07T14:22:56"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-10-16T09:42:30"
 ---
 

@@ -1,11 +1,9 @@
 ---
 title: Dota 2
 description: "Valve 开发的多人竞技游戏《Dota 2》在大陆版中因完美世界的敏感词系统导致饰品文字被和谐，页面记录了文字和谐、覆盖 License 反和谐及移除 License 等多种反和谐方式与Steam平台License优先级机制。"
-published: true
 date: "2022-10-15T14:40:49"
 tags:
 - steam
-editor: markdown
 dateCreated: "2021-01-29T11:00:39"
 ---
 

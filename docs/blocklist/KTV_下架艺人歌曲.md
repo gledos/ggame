@@ -1,11 +1,9 @@
 ---
 title: KTV 下架艺人歌曲
 description: "记录2021年10月社交媒体传出的KTV店铺下架「劣迹艺人」歌曲消息，列出赵薇、张哲瀚、吴亦凡、罗志祥等因政治问题、违法乱纪或失德失范被下架歌曲的艺人及其事件。"
-published: true
 date: "2022-06-13T14:06:11"
 tags:
 - 靖国神社
-editor: markdown
 dateCreated: "2021-10-20T15:57:01"
 ---
 

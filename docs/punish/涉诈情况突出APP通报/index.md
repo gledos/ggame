@@ -1,10 +1,7 @@
 ---
 title: 涉诈情况突出APP通报
 description: "工业和信息化部网络安全管理局按批次通报被利用实施电信网络诈骗的小众APP。本页汇总2026年第一至四批名单，并列出被多次点名的APP及其处置结果。"
-published: true
 date: "2026-12-17T12:01:30"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2026-12-17T12:01:30"
 icon: material/cellphone-remove
 ---

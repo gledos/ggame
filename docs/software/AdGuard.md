@@ -1,10 +1,7 @@
 ---
 title: "AdGuard"
 description: "AdGuard 系列广告拦截软件于 2014 年底被 Google Play 下架，2023 年 1 月官方宣布其 VPN 和 DNS 官网域名均被 GFW 封禁。"
-published: true
 date: "2023-01-15T16:32:44"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2023-01-15T16:32:44"
 ---
 

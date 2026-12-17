@@ -1,10 +1,7 @@
 ---
 title: Freenom
 description: "Freenom 提供免费顶级域名注册。条目记录 2021 年 9 月 2 日起湖北移动 4G/5G 网络无法访问其 .cf、.ml、.tk、.gq、.ga 五类域名。"
-published: true
 date: "2021-09-11T09:31:40"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2021-09-11T09:31:40"
 ---
 

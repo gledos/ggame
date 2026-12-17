@@ -1,10 +1,7 @@
 ---
 title: Facebook
 description: "Facebook 被指为大陆定制审查工具，包括标记浏览量超万次帖子的「病毒式计数器」。2025 年 4 月 Sarah Wynn-Williams 在国会作证时指责 Meta 出卖港台用户权利给大陆，并允许大陆政府访问相关用户数据。"
-published: true
 date: "2025-04-14T23:50:07"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2025-04-14T23:42:53"
 ---
 

@@ -1,13 +1,11 @@
 ---
 title: Steam
 description: "Valve 推出的数字游戏发行平台，2003 年上线。页面记录大陆地区相关问题，包括地图显示被改为热力图、个人主页因违规好友连坐、强制转区、正式封锁、禁止区块链游戏与 NFT、色情游戏锁区及版号下架等事件。"
-published: true
 date: "2025-03-21T13:22:11"
 tags:
 - steam
 - 游戏平台
 - 地图
-editor: markdown
 dateCreated: "2021-03-18T10:34:26"
 ---
 

@@ -1,10 +1,7 @@
 ---
 title: 电人N
 description: "科幻恐怖漫画《电人N》于2019至2020年连载，汉化组对出场角色打上马赛克，第30话仍被盗版漫画网站下架。"
-published: true
 date: "2022-07-29T08:56:17"
-特殊标签标记: #无标签
-editor: markdown
 dateCreated: "2022-07-29T08:56:17"
 ---
 

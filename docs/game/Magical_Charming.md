@@ -1,11 +1,9 @@
 ---
 title: 魔卡魅恋
 description: "《魔卡魅恋！零之编年史》从Steam突然下架，发行商HIKARI FIELD称非主动操作且未收到平台通知，导致无印版也无法上架Steam。"
-published: true
 date: "2021-07-04T16:12:19"
 tags:
 - steam
-editor: markdown
 dateCreated: "2021-07-04T16:12:19"
 ---
 
