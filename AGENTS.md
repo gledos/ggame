@@ -12,6 +12,15 @@ python3 serve-preview.py
 
 构建脚本使用 uv 创建隔离环境，并为本地 Markdown 扩展 `category_listing.py`、`inline_callouts.py` 设置导入路径。静态文件生成于 `site/`。预览地址是 <http://127.0.0.1:8765/>。用一个不存在的深层地址可以测试自定义 404；预览服务应返回 HTTP 404 并显示 `overrides/404.html` 的内容。修改源文件后重新构建，再刷新预览。
 
+## 文件夹和分支
+
+-   `ggame`（主文件夹）：签出 `master`，和 GitHub 保持一致，不在这里改东西。本机设置 `.secrets/`（Internet Archive 密钥、`archive.env`）放在这里，不进 git；`scripts/archive.py` 在工作树里运行时也会到这里找。
+-   `ggame-zensical`（工作树）：固定的工作文件夹，在分支上修改、构建、预览（`site/`、`.cache/` 都在这里）。不要删除或清空这个文件夹。
+-   维护者用 rebase 方式合并 PR。PR 合并后：
+    1.  在主文件夹拉取 master：`git -C ../ggame pull --ff-only origin master`。
+    2.  在工作树里从最新的 master 开新分支：`git fetch origin && git switch -c 新分支名 origin/master`，再删除已合并的旧分支（`git branch -D 旧分支名`；rebase 合并后提交号会变，`-d` 可能拒绝）。
+-   推送和开 PR 前先问维护者。
+
 ## 写作、脚注和存档
 
 写作规范和脚注格式见 [docs/mkdocs/写作规范.md](docs/mkdocs/写作规范.md)，动手写之前先读一遍；元数据侧边栏见 [docs/mkdocs/元数据侧边栏.md](docs/mkdocs/元数据侧边栏.md)，写条目的流程、存档和 Zotero 整理方法见 [贡献指南](CONTRIBUTING.md)。新内容的来源用 `scripts/archive.py` 存档、存进 Zotero 并生成脚注（只生成脚注时用 `scripts/footnote.py`）。新页面、新内容的来源可以直接存档，不必先问维护者。「相关链接」提示框里的外部链接写法与脚注相同，用 `scripts/archive.py --related` 生成。

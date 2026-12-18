@@ -16,7 +16,7 @@
 4. 在 Zotero 的 ggame_mac/<页面路径> 建条目，加本地快照和存档链接。
 5. 打印脚注。
 
-本机设置放在 .secrets/（不进 git）：
+本机设置放在主文件夹的 .secrets/（不进 git；在工作树里运行时也读主文件夹的）：
     ia-s3.env    IA_ACCESS_KEY=…、IA_SECRET_KEY=…
     archive.env  QWEN_BASE、QWEN_MODEL、QWEN_KEY_FILE：本机常驻 Qwen 服务的地址、模型名和密钥文件（可选；
                  不设或服务没响应就不用 Qwen，拿不准的交给人看）
@@ -48,7 +48,21 @@ import footnote as footnote_mod  # noqa: E402
 import zotero_local as zot  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-SECRETS = ROOT / ".secrets"
+
+
+def secrets_folder() -> Path:
+    """本机设置 .secrets/ 放在主文件夹（ggame）里；在工作树（ggame-zensical）里运行时也去主文件夹找。"""
+    if (ROOT / ".secrets").is_dir():
+        return ROOT / ".secrets"
+    try:
+        common = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                                capture_output=True, text=True, timeout=10).stdout.strip()
+    except OSError:
+        common = ""
+    return Path(common).parent / ".secrets" if common else ROOT / ".secrets"
+
+
+SECRETS = secrets_folder()
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0 Safari/537.36"
 LOCAL = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 AB_SESSION = "ggame-archive"
