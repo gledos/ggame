@@ -32,7 +32,9 @@ python3 serve-preview.py
 
 ## 图片、视频和 PDF
 
-条目里的媒体文件放在 Cloudflare R2，地址为 `https://media.gledos.science/ggame/…`，仓库的 `docs/src/` 只留外链图标等站点资源（`scripts/check_site.py` 会检查）。上传流程和压缩脚本见 [Lia 的工作流程](.github/LIA-WORKFLOW.md) 的「图片、视频等媒体」，每个文件压缩前后的哈希记在 `media/manifest.csv`。图片是 JPEG XL，视频是 AV1 + Opus 的 WebM（原片码率很低、AV1 压不过的保留 MP4）。`docs/js/media-polyfill.js` 在浏览器不支持时按需加载 jxl-rs-polyfill 和 ogv.js，两者按版本号放在 `media.gledos.science/lib/`；升级时上传新版本目录，再改脚本里的版本号。`external_link_icon.css` 把 `.jxl` 当作图片链接处理。
+条目里的媒体文件放在 Cloudflare R2，地址为 `https://media.gledos.science/ggame/…`，仓库里不再有 `docs/src/`，新放进去的文件会被 `scripts/check_site.py` 报错。上传流程和压缩脚本见 [Lia 的工作流程](.github/LIA-WORKFLOW.md) 的「图片、视频等媒体」，每个文件压缩前后的哈希记在 `media/manifest.csv`。图片是 JPEG XL，视频是 AV1 + Opus 的 WebM（原片码率很低、AV1 压不过的保留 MP4）。`docs/js/media-polyfill.js` 在浏览器不支持时按需加载 jxl-rs-polyfill 和 ogv.js，两者按版本号放在 `media.gledos.science/lib/`；升级时上传新版本目录，再改脚本里的版本号。
+
+正文链接旁的小图标（常见网站、文件类型、外链箭头）在 `docs/css/external_link_icon.css`，由 `scripts/link_icons.py` 生成：图标取自 Zensical 自带的图标库，要加网站或换图标，改脚本里的 `SITES`、`FILES` 再运行 `uv run scripts/link_icons.py`，不要直接改 CSS。
 
 ## 合并进来的大型文档分站
 
