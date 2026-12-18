@@ -20,6 +20,8 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install uv==0.13.6
       - run: ./build-preview.sh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}  # scripts/contributors.py 读取参与者名单
       - run: uv run scripts/check_site.py
       - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         uses: actions/upload-pages-artifact@v4

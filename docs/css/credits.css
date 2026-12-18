@@ -15,11 +15,13 @@
 .credits-media { --motif: #c19361; }
 .credits-archive { --motif: #8c8f6a; }
 .credits-help { --motif: #c47878; }
+.credits-people { --motif: #6c8ebf; }
 .md-typeset .credits li > a {
     display: grid;
     grid-template-columns: 2rem 1fr;
     column-gap: .65rem;
     align-items: start;
+    align-content: start;
     height: 100%;
     box-sizing: border-box;
     padding: .65rem .75rem;
@@ -51,5 +53,13 @@
     font-size: .8rem;
     font-weight: 650;
 }
-/* 外链图标对卡片没有意义 */
+/* 外链和网站图标对卡片没有意义 */
+.md-typeset .credits li > a::before,
 .md-typeset .credits li > a::after { display: none !important; }
+/* 参与者的头像（由 scripts/contributors.py 在构建后写入） */
+.md-typeset .credits li > a > .credits-avatar {
+    grid-row: span 2;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+}
