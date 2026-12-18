@@ -1,10 +1,3 @@
-# official tutorial
-# mkdocs-material: https://squidfunk.github.io/mkdocs-material/
-# mkdocs: https://www.mkdocs.org/user-guide/configuration/
-# bug 已修复 ../
-
-# 测试内容 ……
-
 site_name: 游戏和谐 Wiki
 site_url: https://ggame.gledos.science/
 site_description: 记录游戏的和谐与修改，也收录相关的规则、网站和新闻。
@@ -57,11 +50,6 @@ theme:
   - header.autohide
   - announce.dismiss      # 公告栏关闭按钮 https://squidfunk.github.io/mkdocs-material/setup/setting-up-the-header/?h=setting+up+header
   - navigation.top        # 回到顶部的按钮
-  # - search.highlight
-  # - navigation.instant  # XHR 支持
-  # - navigation.tracking # 自动锚点更新
-  # - toc.integrate
-  # - tabs                # 顶部选项卡/栏位
 
 validation:
   links:
@@ -70,10 +58,8 @@ validation:
 markdown_extensions:
 - category_listing
 - inline_callouts
-# - legacy_em               # 恢复 Markdown 的严格加重符号语义
 - md_in_html                # HTML 内书写 Markdown
 - attr_list                 # 增加 css-html 样式，例如按钮，比如图片定义大小，caption    https://python-markdown.github.io/extensions/attr_list/
-# - legacy_attrs            # 增加 css-html 样式，已废弃，不推荐使用    https://python-markdown.github.io/extensions/legacy_attrs/
 - admonition                # 突出显示一些东西，比如 !!!info|bug|tips之类
 - footnotes                 # 支持脚注[^1]
 - def_list                  # 支持有序、无序、任务列表
@@ -90,20 +76,14 @@ markdown_extensions:
 - codehilite:
     guess_lang: false
     linenums: false
-# - pymdownx.betterem:
-#     smart_enable: all
 - pymdownx.tabbed:        # 标签页 https://squidfunk.github.io/mkdocs-material/reference/content-tabs/ # C++/python 代码例子切换
     alternate_style: true
-    # slugify: !!python/object/apply:pymdownx.slugs.slugify
-    #   kwds:
-    #     case: lower
 - meta                    # YAML 元数据
 - pymdownx.tasklist
 - pymdownx.details
 - pymdownx.highlight      # 代码块相关
 - pymdownx.inlinehilite   # 代码块相关
 - pymdownx.snippets
-# - pymdownx.magiclink    # 魔法链接，自动把裸露的链接转化成 <a> 标签
 - pymdownx.mark
 - pymdownx.critic         # 支持 markdown 高亮==、删除、注解等高级样式
 - pymdownx.keys           # 支持 快捷键渲染
@@ -113,18 +93,6 @@ markdown_extensions:
     options:
       custom_icons:
         - overrides/.icons
-# pymdownx.b64            # 将图片编码为 base64
-# - abbr                  # 缩写词，因为没有多少 Markdown 使用这样的语法，所以不会使用。
-# - nl2br                 # newline-to-break markdown 非严格换行，我不喜欢的插件
-# - pymdownx.arithmatex   # 数学公式latex支持
-# - pymdownx.pathconverter:
-#     base_path: ''       # default: ''
-#     relative_path: ''   # default ''
-#     absolute: false     # default: false
-#     tags: 'a script img link object embed'
-# - pymdownx.caret        # 上标、下划线
-# - pymdownx.smartsymbols # 1st 2en 以及特殊符号
-# - pymdownx.tilde        # 下标
 
 plugins:
 - awesome-nav
@@ -139,7 +107,6 @@ plugins:
     background: none
 - rss:
     abstract_delimiter: ""
-    # abstract_chars_count: "-1"
     date_from_meta:
       as_creation: dateCreated
       as_update: date
@@ -152,38 +119,13 @@ plugins:
       utm_medium: "RSS"
       utm_campaign: "feed-syndication"
     use_git: false
-# - offline                 # 离线使用    https://squidfunk.github.io/mkdocs-material/setup/building-for-offline-usage/
-# - typeset                 # 排版插件    https://squidfunk.github.io/mkdocs-material/reference/#configuration
-# - progress                # 显示构建状态，方便除错？    https://github.com/obuya/mkdocs-new-features-notifier
 - mkdocs-video:           # 支持内嵌本地视频    https://pypi.org/project/mkdocs-video/
     is_video: True
     css_style:
       width: "100%"
       height: "100%"
-# - minify:                 # 将文件 minify 的插件   https://github.com/byrnereese/mkdocs-minify-plugin
-#     minify_html: true     # html 过多，导致生成时间变成了三倍……
-#     minify_js: true       # 只压缩 js 和 css 效果又不明显，所以不打算使用……
-#     minify_css: true
-#     htmlmin_opts:
-#       remove_comments: true
-  #   js_files:
-  #   - my/javascript/dir/file1.js
-  #   css_files:
-  #   - css/external_link_icon.css
-  #   - css/footnotes.css
-  #   - css/base.css
-  #   - css/custom_admonitions.css
 - search:
     separator: '[\s\u200b\-]'
-# - exclude-search:
-    # exclude:
-    # - CODE_OF_CONDUCT.md
-    # - tags.md
-    # - warrant_canary.md
-    # - 待办事项.md
-    # - rule/*
-    # - news_archive/*
-    # - encryption/*
 - tags:
     # tags_file: tags.md
     # 新功能 `<!-- material/tags -->` 没法使用…… https://squidfunk.github.io/mkdocs-material/plugins/tags/#config.tags_file
@@ -191,23 +133,18 @@ plugins:
     tags_slugify_format: "{slug}"
 - callouts:               # 微软风格的 admonition     https://github.com/sondregronas/mkdocs-callouts
     breakless_lists: false
-# - abs-to-rel              # 绝对路径转相对路径        https://pypi.org/project/mkdocs-abs-rel-plugin/
-# - pdf-export            # 导出为 PDF 格式，不过对于此 Wiki 来说，耗时过多。
-# - roamlinks             # 这是自动将链接转化为易于 mkdocs 的插件
-# - autolinks
 - exclude:
     glob:
     - ".trash/*"
     - "*.gz"
     - "*.tmp"
+    - "*.DS_Store"          # macOS 的文件夹设置，不进网站
     - "encryption/*"
     - "liquid/*"
     - "mkdocs/本地/*"
     - "src/_HD_/*"
     - "templates/*"
     - "kanban.md"
-    # regex:
-    # - '.*\.(tmp|bin|tar)$'
 - redirects:              # 重定向插件                https://github.com/datarobot/mkdocs-redirects
     redirect_maps:
       # 实名制相关
@@ -428,9 +365,87 @@ extra_javascript:
 - js/category-listing.js
 - js/consent.js
 - js/sidebar-wrap.js
-# - https://unpkg.com/mermaid/dist/mermaid.min.js
 
 copyright: >
   由 gledos Lia green 创作的内容，如果没有另外声明，均为 CC0 许可协议。<br>
   本站使用 <a href="https://zensical.org/">Zensical</a> 生成，由 GitHub Pages 托管。<br>
   <a href="#__consent">更改 Cookie 设置</a>
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 试过但没有采用的设置
+#
+# 以下是迁移到 Zensical 之前，在 MkDocs / Material 上试用插件和扩展留下的记录，
+# 保留在这里备查，不参与构建。要重新启用某一项，把它移回上面对应的位置。
+# 文档链接是当时的地址，可能已经失效。
+#
+# 参考：
+#   mkdocs-material: https://squidfunk.github.io/mkdocs-material/
+#   mkdocs: https://www.mkdocs.org/user-guide/configuration/
+#
+# theme.features：
+#   - search.highlight
+#   - navigation.instant  # XHR 支持
+#   - navigation.tracking # 自动锚点更新
+#   - toc.integrate
+#   - tabs                # 顶部选项卡/栏位
+#
+# markdown_extensions：
+#   - legacy_em               # 恢复 Markdown 的严格加重符号语义
+#   - legacy_attrs            # 增加 css-html 样式，已废弃，不推荐使用    https://python-markdown.github.io/extensions/legacy_attrs/
+#   - pymdownx.betterem:
+#       smart_enable: all
+#   - pymdownx.tabbed 的 slugify 选项：
+#       slugify: !!python/object/apply:pymdownx.slugs.slugify
+#         kwds:
+#           case: lower
+#   - pymdownx.magiclink    # 魔法链接，自动把裸露的链接转化成 <a> 标签
+#   - pymdownx.b64          # 将图片编码为 base64
+#   - abbr                  # 缩写词，因为没有多少 Markdown 使用这样的语法，所以不会使用。
+#   - nl2br                 # newline-to-break markdown 非严格换行，我不喜欢的插件
+#   - pymdownx.arithmatex   # 数学公式latex支持
+#   - pymdownx.pathconverter:
+#       base_path: ''       # default: ''
+#       relative_path: ''   # default ''
+#       absolute: false     # default: false
+#       tags: 'a script img link object embed'
+#   - pymdownx.caret        # 上标、下划线
+#   - pymdownx.smartsymbols # 1st 2en 以及特殊符号
+#   - pymdownx.tilde        # 下标
+#
+# plugins：
+#   - rss 的 abstract_chars_count: "-1"
+#   - offline                 # 离线使用    https://squidfunk.github.io/mkdocs-material/setup/building-for-offline-usage/
+#   - typeset                 # 排版插件    https://squidfunk.github.io/mkdocs-material/reference/#configuration
+#   - progress                # 显示构建状态，方便除错？    https://github.com/obuya/mkdocs-new-features-notifier
+#   - minify:                 # 将文件 minify 的插件   https://github.com/byrnereese/mkdocs-minify-plugin
+#       minify_html: true     # html 过多，导致生成时间变成了三倍……
+#       minify_js: true       # 只压缩 js 和 css 效果又不明显，所以不打算使用……
+#       minify_css: true
+#       htmlmin_opts:
+#         remove_comments: true
+#       js_files:
+#       - my/javascript/dir/file1.js
+#       css_files:
+#       - css/external_link_icon.css
+#       - css/footnotes.css
+#       - css/base.css
+#       - css/custom_admonitions.css
+#   - exclude-search:
+#       exclude:
+#       - CODE_OF_CONDUCT.md
+#       - tags.md
+#       - warrant_canary.md
+#       - 待办事项.md
+#       - rule/*
+#       - news_archive/*
+#       - encryption/*
+#   - abs-to-rel              # 绝对路径转相对路径        https://pypi.org/project/mkdocs-abs-rel-plugin/
+#   - pdf-export              # 导出为 PDF 格式，不过对于此 Wiki 来说，耗时过多。
+#   - roamlinks               # 这是自动将链接转化为易于 mkdocs 的插件
+#   - autolinks
+#   - exclude 的 regex 写法：
+#       regex:
+#       - '.*\.(tmp|bin|tar)$'
+#
+# extra_javascript：
+#   - https://unpkg.com/mermaid/dist/mermaid.min.js
