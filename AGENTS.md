@@ -4,7 +4,7 @@
 
 ## 先确认你在谁的电脑上
 
-运行 `git rev-parse --path-format=absolute --git-common-dir`，看它的上一级文件夹（仓库的主签出）里有没有 `.secrets/` 文件夹。
+看仓库根目录里有没有 `.secrets/` 文件夹。如果当前目录是 git 工作树，看的是主签出：运行 `git rev-parse --path-format=absolute --git-common-dir`，它的上一级文件夹就是主签出。
 
 +   **有**：你在维护者 Lia 的电脑上。先读 [.github/LIA-WORKFLOW.md](.github/LIA-WORKFLOW.md)，按它做；它和本文冲突时（例如运行存档脚本），以它为准。
 +   **没有**：你在帮其他人贡献。按本文和 [贡献指南](CONTRIBUTING.md) 做，**不要**照 .github/LIA-WORKFLOW.md 做：那是 Lia 本机的流程，要用她的密钥、Zotero 和浏览器会话。
@@ -19,11 +19,13 @@ uv run scripts/check_site.py  # 检查摘要、canonical、站点地图
 python3 serve-preview.py      # 预览 http://127.0.0.1:8765/
 ```
 
-PR 的 CI 运行同样的构建和检查。两条命令都通过，再交给用户提交。
+PR 的 CI 运行同样的构建和检查。前两条命令都通过，再交给用户提交；第三条只用于在浏览器里预览。
 
 ## 写条目
 
 先读 [贡献指南](CONTRIBUTING.md) 的「提交 PR」，它列出了所有硬性要求。最重要的几条：
+
++   动手前先在 `docs/` 里搜一下条目名称，已有条目就在原页面里补充，不要另建一页。
 
 +   每页开头的 front matter 写 `title`、`description`、`date`、`dateCreated`。`description` 是一两句中文摘要，全站不能重复，检查脚本会核对。
 +   每个说法附来源：用 Markdown 脚注写来源的标题和网址即可，不用存档。
