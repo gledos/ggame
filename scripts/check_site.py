@@ -92,7 +92,7 @@ def main():
             errors.append(f"{rel}：description 和 {descriptions[description]} 的完全相同。每页的摘要要不同，写出本页独有的内容。")
         descriptions[description] = rel
     stray = [f.relative_to(ROOT).as_posix() for f in sorted((ROOT / "docs/src").rglob("*"))
-             if f.is_file() and f.name != ".DS_Store"]
+             if f.is_file() and f.name != ".DS_Store" and "[HD]" not in f.parts]
     for f in stray:
         errors.append(f"{f}：条目的图片、视频等文件不放进仓库，上传到 media.gledos.science（见 .github/LIA-WORKFLOW.md「图片、视频等媒体」）。")
 

@@ -9,10 +9,10 @@
 ```sh
 ./build-preview.sh
 uv run scripts/check_site.py
-python3 serve-preview.py
+python3 scripts/serve-preview.py
 ```
 
-构建脚本使用 uv 创建隔离环境，并为本地 Markdown 扩展 `category_listing.py`、`inline_callouts.py` 设置导入路径。静态文件生成于 `site/`。预览地址是 <http://127.0.0.1:8765/>。用一个不存在的深层地址可以测试自定义 404；预览服务应返回 HTTP 404 并显示 `overrides/404.html` 的内容。修改源文件后重新构建，再刷新预览。
+构建脚本使用 uv 创建隔离环境，并为本地 Markdown 扩展 `extensions/category_listing.py`、`extensions/inline_callouts.py` 设置导入路径。静态文件生成于 `site/`。预览地址是 <http://127.0.0.1:8765/>。用一个不存在的深层地址可以测试自定义 404；预览服务应返回 HTTP 404 并显示 `overrides/404.html` 的内容。修改源文件后重新构建，再刷新预览。
 
 `mkdocs.yml` 末尾的「试过但没有采用的设置」注释记着以前试用过的插件和扩展，不参与构建。停用某个设置时，把它移到那里并写明原因，不要留在正文中间注释掉。
 
@@ -20,7 +20,7 @@ python3 serve-preview.py
 
 新页面开头必填的字段、草稿（文件名以 `_` 开头）的写法见写作规范的「页面开头的字段」。站点默认描述和作者署名在 `mkdocs.yml`，页面级字段优先。摘要也会出现在板块的「最近更新」卡片里；怎么写摘要见 [Lia 的工作流程](.github/LIA-WORKFLOW.md#搜索摘要)。
 
-验证脚本逐条读取 sitemap，检查生成的 HTML、canonical 和摘要。站内搜索的收录设置与网页的 description 分开维护：超过 1000 字的 `rule` 提示框由 `inline_callouts.py` 自动排除，不必给整页写 `search: exclude`。新增文章宜保留既有的 `.html` 路径和中文标题锚点。板块页的最近更新列表由 `category_listing.py` 读取条目元数据生成，导航保留 `navigation.prune`。
+验证脚本逐条读取 sitemap，检查生成的 HTML、canonical 和摘要。站内搜索的收录设置与网页的 description 分开维护：超过 1000 字的 `rule` 提示框由 `extensions/inline_callouts.py` 自动排除，不必给整页写 `search: exclude`。新增文章宜保留既有的 `.html` 路径和中文标题锚点。板块页的最近更新列表由 `extensions/category_listing.py` 读取条目元数据生成，导航保留 `navigation.prune`。
 
 左侧导航由 awesome-nav 根据 `docs/.nav.yml` 生成：文件夹显示为其 `index.md` 的 `title`，顶层顺序与首页「板块分类」的分组一致。新增顶层板块文件夹时要同时加入 `.nav.yml` 和首页的板块卡片。
 
@@ -28,7 +28,7 @@ python3 serve-preview.py
 
 `overrides/main.html` 生成标题、Open Graph / Twitter Card 和 JSON-LD（首页 WebSite，其余页面 Article 与面包屑）。页面可在 front matter 写 `seo_title` 整句覆盖标题。Zensical 的模板引擎是 minijinja：没有 `page.is_homepage`、`page.is_index`，也不能调用字符串方法（`.split()`、`.count()`），判断页面类型用 `page.url` 和过滤器。分享封面是 `docs/og-cover.png`（1200×630），像素画源文件在 `art/og-cover.px.js`。构建后 `scripts/sitemap_lastmod.py` 按 `date` 给 sitemap 写入 `lastmod`，`scripts/homepage_canonical.py` 把首页的 canonical 和 sitemap 地址改为站点根目录。RSS 和 JSON Feed 输出全文（`mkdocs.yml` 的 `abstract_chars_count: -1`，不加 `utm_` 参数）；构建后 `scripts/feed_fulltext.py` 把条目正文里的站内相对地址改成完整网址，并删除 HTML 注释，`scripts/check_site.py` 会检查这两点。正文没有标题的页面由 `overrides/partials/content.html` 用 `title` 补出 h1，正文里不要再写一级标题。为 SEO 处理过的条目在 front matter 后留有 `<!-- 2026-12-07 SEO：… -->` 注释，说明改了什么、哪些正文待补充。
 
-元数据侧边栏写作 `> [!summary inline end]+ 条目名称`（标题是条目的名字，不写「元数据」），字段和写法见 [元数据侧边栏](docs/mkdocs/元数据侧边栏.md)。本地扩展 `inline_callouts.py` 将它转换为 Modern 的右侧提示框；`+` 默认展开，`-` 默认收起，窄屏由主题排回正文，下方的提示框会绕开侧边栏排版（样式在 `docs/css/base.css`）。2026-12-17 已把旧页面的「元数据」框统一改成侧边栏（嵌套在其它提示框里的除外）。修改提示框渲染时，可用《永劫无间》《遊戲軟體分級管理辦法》检查标题、折叠、绕排、图片脚注和代码块。
+元数据侧边栏写作 `> [!summary inline end]+ 条目名称`（标题是条目的名字，不写「元数据」），字段和写法见 [元数据侧边栏](docs/mkdocs/元数据侧边栏.md)。本地扩展 `extensions/inline_callouts.py` 将它转换为 Modern 的右侧提示框；`+` 默认展开，`-` 默认收起，窄屏由主题排回正文，下方的提示框会绕开侧边栏排版（样式在 `docs/css/base.css`）。2026-12-17 已把旧页面的「元数据」框统一改成侧边栏（嵌套在其它提示框里的除外）。修改提示框渲染时，可用《永劫无间》《遊戲軟體分級管理辦法》检查标题、折叠、绕排、图片脚注和代码块。
 
 ## 图片、视频和 PDF
 

@@ -46,7 +46,7 @@
 ```sh
 ./build-preview.sh
 uv run scripts/check_site.py
-python3 serve-preview.py
+python3 scripts/serve-preview.py
 ```
 
 然后打开 <http://127.0.0.1:8765/>。构建、发布和仓库结构的细节见 [维护说明](MAINTAINING.md)。
@@ -58,7 +58,7 @@ python3 serve-preview.py
 | `docs/`                                     | 条目正文、图片和附件                               |
 | `mkdocs.yml`                                | 站点配置（Zensical 读取）                          |
 | `overrides/`                                | 页面模板（SEO、404 页）                            |
-| `category_listing.py`、`inline_callouts.py` | 本地 Markdown 扩展：板块最近更新列表、元数据侧边栏 |
+| `extensions/`                               | 本地 Markdown 扩展：板块最近更新列表、元数据侧边栏 |
 | `scripts/`                                  | 构建后处理和站点检查                               |
 | `scripts/archive/`                          | Lia 本机用的来源存档、Zotero 和脚注生成            |
 | `.github/workflows/ci.yml`                  | 构建、检查并发布到 GitHub Pages                    |

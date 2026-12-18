@@ -9,7 +9,7 @@ from pymdownx.slugs import slugify
 from markdown.extensions import Extension
 from markdown.preprocessors import Preprocessor
 
-DOCS = Path(__file__).resolve().parent / "docs"
+DOCS = Path(__file__).resolve().parents[1] / "docs"
 MARKER = re.compile(r"^(>\s*)?\{\{ blog_content ([\w-]+) \}\}\s*$")
 RECENT = re.compile(r"^\{\{ recent_updates (\d+) \}\}\s*$")
 
