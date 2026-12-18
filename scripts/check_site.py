@@ -35,7 +35,7 @@ class PageHead(HTMLParser):
 def main():
     config = yaml.load((ROOT / "mkdocs.yml").read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
     domain = (ROOT / "docs/CNAME").read_text().strip()
-    for name in ("index.html", "404.html", "search.json", "feed_rss_updated.xml", "llms.txt", "llms-pages.txt", "robots.txt", "CNAME"):
+    for name in ("index.html", "404.html", "search.json", "feed_rss_updated.xml", "llms.txt", "llms-pages.txt", "robots.txt", "ads.txt", "CNAME"):
         if not (SITE / name).is_file():
             raise SystemExit(f"Missing site/{name}")
     if (SITE / "CNAME").read_text().strip() != domain:
