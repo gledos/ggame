@@ -2,7 +2,7 @@
 # requires-python = ">=3.12"
 # dependencies = ["PyYAML==6.0.4"]
 # ///
-"""Check the generated Wiki before uploading its GitHub Pages artifact."""
+"""检查构建好的网站（site/），通过后才上传到 GitHub Pages。报错写明出错的页面和改法。"""
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -37,57 +37,61 @@ def main():
     domain = (ROOT / "docs/CNAME").read_text().strip()
     for name in ("index.html", "404.html", "search.json", "feed_rss_updated.xml", "llms.txt", "llms-pages.txt", "robots.txt", "ads.txt", "CNAME"):
         if not (SITE / name).is_file():
-            raise SystemExit(f"Missing site/{name}")
+            raise SystemExit(f"site/ 里缺少 {name}：先运行 ./build-preview.sh，构建失败时看它的报错。")
     if (SITE / "CNAME").read_text().strip() != domain:
-        raise SystemExit("Unexpected custom domain in site/CNAME")
+        raise SystemExit("site/CNAME 的域名和 docs/CNAME 不一致：不要改 docs/CNAME。")
 
     pages = ElementTree.parse(SITE / "sitemap.xml").findall(".//{*}loc")
     if not pages:
-        raise SystemExit("Empty sitemap")
+        raise SystemExit("站点地图是空的：构建可能失败了，重新运行 ./build-preview.sh 看报错。")
     descriptions = {}
     errors = []
     for loc in pages:
         url = loc.text
         parsed = urlsplit(url)
         if parsed.scheme != "https" or parsed.netloc != domain:
-            errors.append(f"Unexpected sitemap address: {url}")
+            errors.append(f"站点地图里有不属于本站的地址：{url}")
             continue
         path = unquote(parsed.path).lstrip("/")
         file = SITE / (path + "index.html" if not path or path.endswith("/") else path)
         if not file.is_file():
-            errors.append(f"Missing HTML: {path}")
+            errors.append(f"{path}：站点地图里有，但没有生成网页。")
             continue
         if not file.with_suffix(".md").is_file():
-            errors.append(f"Missing public Markdown: {path}")
+            errors.append(f"{path}：没有生成同名的 .md 文件（llmstxt 设置可能有误）。")
         source = ROOT / "docs" / file.relative_to(SITE).with_suffix(".md")
         if not source.is_file():
-            errors.append(f"No Markdown source: {path}")
+            errors.append(f"{path}：找不到 docs/ 里对应的 Markdown 源文件。")
             continue
+        rel = source.relative_to(ROOT)
         text = source.read_text(encoding="utf-8")
         opening, separator, rest = text.partition("\n")
         front, closing, _ = rest.partition("\n---\n")
         if opening != "---" or not separator or not closing:
-            errors.append(f"Missing front matter: {source}")
+            errors.append(f"{rel}：开头缺少 front matter。第一行写 ---，接着写 title、description、date、dateCreated，再用一行 --- 结束；见 CONTRIBUTING.md 的「页面开头的字段」。")
             continue
         meta = yaml.safe_load(front) or {}
+        if not str(meta.get("description") or "").strip():
+            errors.append(f"{rel}：front matter 缺少 description。写一两句中文摘要：先说这是什么，再说本页记录了什么。")
+            continue
         head = PageHead()
         head.feed(file.read_text(encoding="utf-8").partition("</head>")[0])
         if head.canonical != url:
-            errors.append(f"Canonical differs from sitemap: {path}")
+            errors.append(f"{path}：canonical 地址和站点地图不一致（模板问题，见 MAINTAINING.md 的 SEO 一节）。")
         if len(head.descriptions) != 1 or not head.descriptions[0]:
-            errors.append(f"Missing or repeated description tag: {path}")
+            errors.append(f"{path}：网页里没有或有多个 description 标签（模板问题，见 MAINTAINING.md 的 SEO 一节）。")
             continue
         description = head.descriptions[0]
         if description != meta.get("description"):
-            errors.append(f"Rendered description differs from source: {path}")
+            errors.append(f"{rel}：网页里的摘要和 front matter 的 description 不一致。description 只写纯文本，不写 Markdown，加双引号。")
         if head.author != (meta.get("author") or config["site_author"]):
-            errors.append(f"Unexpected author: {path}")
+            errors.append(f"{rel}：网页的作者和 front matter 的 author（或 mkdocs.yml 的 site_author）不一致。")
         if description in descriptions:
-            errors.append(f"Duplicate description: {path} and {descriptions[description]}")
-        descriptions[description] = path
+            errors.append(f"{rel}：description 和 {descriptions[description]} 的完全相同。每页的摘要要不同，写出本页独有的内容。")
+        descriptions[description] = rel
     if errors:
-        raise SystemExit("\n".join(errors))
-    print(f"Checked {len(pages)} sitemap URLs, canonical links and unique descriptions.")
+        raise SystemExit(f"站点检查发现 {len(errors)} 个问题：\n" + "\n".join(errors))
+    print(f"已检查站点地图里的 {len(pages)} 个地址：canonical、摘要都没有问题。")
 
 
 if __name__ == "__main__":
