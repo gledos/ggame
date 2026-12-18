@@ -80,6 +80,7 @@ FILES = [
 ]
 
 EXTERNAL = "lucide/arrow-up-right"
+ARCHIVES = {"simple/internetarchive", "material/archive-outline"}
 OWN = ["ggame.gledos.science", "127.0.0.1", "localhost", "raw.githubusercontent.com/gledos/ggame"]
 
 # 不加图标的链接：灯箱里的图片、标题锚点、脚注回链、致谢页的卡片
@@ -135,7 +136,8 @@ def main():
     # 2. 常见网站：图标放在链接前面，后面不加箭头
     css.append("/* 常见网站：图标放在链接前面，后面不加箭头 */")
     any_site = []
-    for label, icon, domains in SITES:
+    # 存档网站写在最后：存档链接里含有原网址（如 web.archive.org/web/…/www.gov.cn/…），要显示存档网站的图标
+    for label, icon, domains in sorted(SITES, key=lambda t: t[1] in ARCHIVES):
         sel = f"article a:is({site_selectors(domains)}){SKIP}"
         any_site.append(site_selectors(domains))
         css.append(f"/* {label} */\n{sel}::before {{ --icon: {var(icon)}; }}")
