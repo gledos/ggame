@@ -5,7 +5,7 @@
 """把一个脚注来源（以及它的附件）存档，存进 Zotero，并生成脚注。
 
 用法：
-    uv run scripts/archive.py 原网址 --page docs/路径/页面.md [--attach 附件网址 --attach-title 附件标题 ...]
+    uv run scripts/archive/archive.py 原网址 --page docs/路径/页面.md [--attach 附件网址 --attach-title 附件标题 ...]
 
 流程（详见 .github/LIA-WORKFLOW.md 的「存档与 Zotero」一节）：
 1. 用 Internet Archive 的 Save Page Now API 存档（密钥在 .secrets/ia-s3.env）。
@@ -47,7 +47,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import footnote as footnote_mod  # noqa: E402
 import zotero_local as zot  # noqa: E402
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def secrets_folder() -> Path:

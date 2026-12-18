@@ -33,7 +33,7 @@ PR 的 CI 运行同样的构建和检查。前两条命令都通过，再交给�
 
 不要做的事：
 
-+   不要运行 `scripts/archive.py`、`scripts/footnote.py`。它们要用 Lia 本机的 Zotero 和密钥，也会往公共存档服务提交网页。
++   不要运行 `scripts/archive/` 里的脚本（存档、脚注、Zotero）。它们要用 Lia 本机的 Zotero 和密钥，也会往公共存档服务提交网页。`scripts/` 下其它脚本是构建和检查用的。
 +   不要按 [写作规范](docs/mkdocs/写作规范.md) 批量改写已有条目。写作规范是 Lia 给自己定的，合并时她会调整格式。
 +   不要改已有条目的 `dateCreated`；只在补充或修正内容时更新 `date`。
 +   推送、开 PR 之前，先征得你的用户同意。

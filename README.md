@@ -59,7 +59,8 @@ python3 serve-preview.py
 | `mkdocs.yml`                                | 站点配置（Zensical 读取）                          |
 | `overrides/`                                | 页面模板（SEO、404 页）                            |
 | `category_listing.py`、`inline_callouts.py` | 本地 Markdown 扩展：板块最近更新列表、元数据侧边栏 |
-| `scripts/`                                  | 构建后处理、站点检查、来源存档和脚注生成           |
+| `scripts/`                                  | 构建后处理和站点检查                               |
+| `scripts/archive/`                          | Lia 本机用的来源存档、Zotero 和脚注生成            |
 | `.github/workflows/ci.yml`                  | 构建、检查并发布到 GitHub Pages                    |
 
 ## 许可
