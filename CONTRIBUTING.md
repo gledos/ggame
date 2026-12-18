@@ -25,8 +25,8 @@
 
 写作规范放在网站的 mkdocs 文件夹里，和其它建站心得放在一起：
 
--   [写作规范](docs/mkdocs/写作规范.md)：采用的通用写作律法模块、页面结构、脚注标签的位置、脚注格式。
--   [元数据侧边栏](docs/mkdocs/元数据侧边栏.md)：侧边栏的写法、各类条目的字段、GFW 状态。
++   [写作规范](docs/mkdocs/写作规范.md)：采用的通用写作律法模块、页面结构、脚注标签的位置、脚注格式。
++   [元数据侧边栏](docs/mkdocs/元数据侧边栏.md)：侧边栏的写法、各类条目的字段、GFW 状态。
 
 ## 存档与 Zotero
 
@@ -42,17 +42,17 @@
 
 ### 网络存档
 
--   以 Internet Archive 为主；Archive Today 只在 Internet Archive 存不了或存不全时使用。
--   两种都存不了的网站，只存 Zotero，并记入 [`scripts/archive_unavailable.txt`](scripts/archive_unavailable.txt)，以后不再尝试。只有一种存不了时，也记下来，注明是哪一种（例如微信公众号文章只能存 Archive Today）。
++   以 Internet Archive 为主；Archive Today 只在 Internet Archive 存不了或存不全时使用。
++   两种都存不了的网站，只存 Zotero，并记入 [`scripts/archive_unavailable.txt`](scripts/archive_unavailable.txt)，以后不再尝试。只有一种存不了时，也记下来，注明是哪一种（例如微信公众号文章只能存 Archive Today）。
 
 ### Zotero 文件夹
 
 本地 Zotero 的 `ggame_mac` 文件夹对应 `docs/`，子文件夹与页面路径一致，脚本会自动建立：
 
-| 页面                                             | Zotero 文件夹                          |
-| ------------------------------------------------ | -------------------------------------- |
-| `docs/game/Steam.md`                             | `ggame_mac/game/Steam`                 |
-| `docs/game/index.md`                             | `ggame_mac/game/index`                 |
+| 页面                                              | Zotero 文件夹                          |
+| ------------------------------------------------- | -------------------------------------- |
+| `docs/game/Steam.md`                              | `ggame_mac/game/Steam`                 |
+| `docs/game/index.md`                              | `ggame_mac/game/index`                 |
 | `docs/punish/涉诈情况突出APP通报/2026年第四批.md` | `ggame_mac/punish/涉诈情况突出APP通报` |
 
 普通条目各建一个文件夹；板块的 `index.md` 也建文件夹；同一系列里只有一两个页面的条目（例如各批次的通报），来源放在系列文件夹里，用 `--zotero-folder punish/涉诈情况突出APP通报` 指定。
@@ -67,6 +67,6 @@ uv run scripts/footnote.py 条目KEY [--attach 附件条目KEY …] --page docs/
 
 ### 本机设置
 
--   `.secrets/`（不进 git）：`ia-s3.env` 放 Internet Archive 的 S3 密钥；`archive.env` 放本机常驻 Qwen 服务的地址、模型名和密钥文件路径（可选；脚本只调用已在运行的服务，不自己加载模型）。
--   Zotero 需开启「允许此计算机上的其他应用程序与 Zotero 通信」，并用 `zotero-mcp authorize-local` 授权本地写入。
--   浏览器用 [agent-browser](https://github.com/vercel-labs/agent-browser)（`brew install agent-browser && agent-browser install`），资料目录在 `~/.agent-browser/profiles/ggame-archive`。
++   `.secrets/`（不进 git）：`ia-s3.env` 放 Internet Archive 的 S3 密钥；`archive.env` 放本机常驻 Qwen 服务的地址、模型名和密钥文件路径（可选；脚本只调用已在运行的服务，不自己加载模型）。
++   Zotero 需开启「允许此计算机上的其他应用程序与 Zotero 通信」，并用 `zotero-mcp authorize-local` 授权本地写入。
++   浏览器用 [agent-browser](https://github.com/vercel-labs/agent-browser)（`brew install agent-browser && agent-browser install`），资料目录在 `~/.agent-browser/profiles/ggame-archive`。
