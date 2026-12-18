@@ -29,7 +29,9 @@
 
 附上来源链接（新闻、公告、截图等）会让整理快很多。
 
-想直接修改条目，可以提交 GitHub PR。写条目的流程、脚注和存档方法见 [贡献指南](CONTRIBUTING.md)，写作规范见 [docs/mkdocs/写作规范.md](docs/mkdocs/写作规范.md)。参与前请阅读 [行为准则](docs/CODE_OF_CONDUCT.md)。
+想直接修改条目，可以提交 GitHub PR。只要遵守 [行为准则](docs/CODE_OF_CONDUCT.md)，写清楚内容、附上来源链接就行。
+
+[写作规范](docs/mkdocs/写作规范.md) 是 Lia 给自己定的规范，**提交 PR 不必遵守**。合并时 Lia 可能会稍微调整格式，让它和其它条目一致。想了解本站条目的写法和存档方法，可以看 [贡献指南](CONTRIBUTING.md)。
 
 ### 署名
 
