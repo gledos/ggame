@@ -4,6 +4,8 @@
 
 确保同意遵守 [行为准则](https://github.com/gledos/ggame/blob/master/docs/CODE_OF_CONDUCT.md) 就好。
 
+下面的流程、写作规范和存档方法是 Lia 自己写条目时的做法，**提交 PR 不必照做**：写清楚内容、附上来源链接就行，合并时 Lia 可能会稍微调整格式。不想写 Markdown 的话，也可以用 issues、邮件或 Telegram 告诉 Lia，见 [README 的「参与」](README.md#参与)。
+
 构建、预览和发布等技术细节见 [维护说明](AGENTS.md)。
 
 ## 写一篇条目的流程
