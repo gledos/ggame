@@ -5,6 +5,8 @@
 """检查构建好的网站（site/），通过后才上传到 GitHub Pages。报错写明出错的页面和改法。"""
 from html.parser import HTMLParser
 from pathlib import Path
+import html
+import re
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
 
@@ -89,6 +91,14 @@ def main():
         if description in descriptions:
             errors.append(f"{rel}：description 和 {descriptions[description]} 的完全相同。每页的摘要要不同，写出本页独有的内容。")
         descriptions[description] = rel
+    for feed in sorted(SITE.glob("feed_rss_*.xml")):
+        text = html.unescape("".join(re.findall(r"<item>.*?</item>", feed.read_text(encoding="utf-8"), re.S)))
+        relative = re.findall(r'\s(?:href|src|poster)="(?![a-z][a-z0-9+.-]*:|//|#)([^"]+)"', text, re.I)
+        if relative:
+            errors.append(f"{feed.name}：有 {len(relative)} 个相对地址（如 {relative[0]}），scripts/feed_fulltext.py 没有运行或漏改。")
+        if "utm_" in text:
+            errors.append(f"{feed.name}：链接里还有 utm_ 参数，检查 mkdocs.yml 的 rss 设置。")
+
     if errors:
         raise SystemExit(f"站点检查发现 {len(errors)} 个问题：\n" + "\n".join(errors))
     print(f"已检查站点地图里的 {len(pages)} 个地址：canonical、摘要都没有问题。")

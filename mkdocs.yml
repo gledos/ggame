@@ -105,7 +105,8 @@ plugins:
 - glightbox:               # 添加灯箱功能    https://squidfunk.github.io/mkdocs-material/reference/images/#lightbox
     auto_caption: true
     background: none
-- rss:
+- rss:                     # 全文输出；构建后 scripts/feed_fulltext.py 补全站内链接、删除 HTML 注释
+    abstract_chars_count: -1
     abstract_delimiter: ""
     date_from_meta:
       as_creation: dateCreated
@@ -114,10 +115,6 @@ plugins:
     categories:
     - tags
     match_path: ".*"
-    url_parameters:
-      utm_source: "documentation"
-      utm_medium: "RSS"
-      utm_campaign: "feed-syndication"
     use_git: false
 - mkdocs-video:           # 支持内嵌本地视频    https://pypi.org/project/mkdocs-video/
     is_video: True
