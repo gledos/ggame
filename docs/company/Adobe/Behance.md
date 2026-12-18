@@ -10,7 +10,7 @@ icon: simple/behance
 
 > [!summary inline end]+ Behance
 >
-> ![标志](https://s3.tebi.io/ggame/company/Adobe/Behance/Behance_logo.svg)[^logo]
+> ![标志](https://media.gledos.science/ggame/company/Adobe/Behance/Behance_logo.svg)[^logo]
 >
 > ```yaml
 > 标题:

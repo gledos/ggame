@@ -95,7 +95,7 @@ Gitee 曾有个 codes 功能，类似于 GitHub Gist，能创建代码片段并�
 
 [^I5EYEC]: 大风和豆腐干, 《[为啥我写个文章都违规了](https://web.archive.org/web/20220704145036/https://gitee.com/oschina/git-osc/issues/I5EYEC)》, Gitee, 开源中国/Gitee Feedback, Issue \#I5EYEC, 2022-06-30. (参照 2022-07-05).
 
-![大风和豆腐干的gitee截图](https://s3.tebi.io/ggame/website/gitee/大风和豆腐干的gitee截图.webp)
+![大风和豆腐干的gitee截图](https://media.gledos.science/ggame/website/gitee/大风和豆腐干的gitee截图.webp)
 
 原因是关键词审查（敏感词），至少会审查这些内容「s**av**e」「以**下注**意」「在手机**上访**问」，这些文字的加粗部分就是关键词。[^I5F3YL][^864017]
 

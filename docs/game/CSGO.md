@@ -97,19 +97,19 @@ CS:GO 在开发时，似乎有 [红卫兵][]（T 阵营）、[PLA][]（CT 阵营
 
 > [!quote]+ Hildskjalf的动态[^K0USq]
 >
-> ![MAC-10](/src/game/csgo/MAC-10.webp)
+> ![MAC-10](https://media.gledos.science/ggame/game/csgo/MAC-10.webp)
 >
-> ![P250](/src/game/csgo/P250.webp)
+> ![P250](https://media.gledos.science/ggame/game/csgo/P250.webp)
 >
-> ![SG-553](/src/game/csgo/SG-553.webp)
+> ![SG-553](https://media.gledos.science/ggame/game/csgo/SG-553.webp)
 >
-> ![布章1](/src/game/csgo/布章1.webp)
+> ![布章1](https://media.gledos.science/ggame/game/csgo/布章1.webp)
 >
-> ![布章2](/src/game/csgo/布章2.webp)
+> ![布章2](https://media.gledos.science/ggame/game/csgo/布章2.webp)
 >
-> ![布章3](/src/game/csgo/布章3.webp)
+> ![布章3](https://media.gledos.science/ggame/game/csgo/布章3.webp)
 >
-> ![贴纸](/src/game/csgo/贴纸.webp)
+> ![贴纸](https://media.gledos.science/ggame/game/csgo/贴纸.webp)
 
 [^K0USq]: Hildskjalf, [哔哩哔哩动态](https://archive.is/K0USq "https://t.bilibili.com/573870367335100723"), 哔哩哔哩.
 
@@ -125,8 +125,8 @@ CS:GO 在开发时，似乎有 [红卫兵][]（T 阵营）、[PLA][]（CT 阵营
 > [!abstract]+ R8 Revolver | Crazy 8
 >
 > <img-comparison-slider markdown=1>
-> ![未审查_R8](https://s3.tebi.io/ggame/game/csgo/未审查_R8_Revolver_Crazy_8.webp){: .off-glb slot="first" }
-> ![已审查_R8](https://s3.tebi.io/ggame/game/csgo/已审查_R8_Revolver_Crazy_8.webp){: .off-glb slot="second" }
+> ![未审查_R8](https://media.gledos.science/ggame/game/csgo/未审查_R8_Revolver_Crazy_8.webp){: .off-glb slot="first" }
+> ![已审查_R8](https://media.gledos.science/ggame/game/csgo/已审查_R8_Revolver_Crazy_8.webp){: .off-glb slot="second" }
 > </img-comparison-slider>
 
 ## 台湾战队被取消资格
@@ -201,162 +201,162 @@ CS:GO 在开发时，似乎有 [红卫兵][]（T 阵营）、[PLA][]（CT 阵营
 | tw   | ![tw_f][] | ![tw_r][]{: width=50% }   | si    | ![si_f][] | ![si_r][]{: width=50% }    |
 | ua   | ![ua_f][] | ![ua_r][]{: width=50% }   |       |           |                            |
 
-[ae_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/ae.png
-[ar_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/ar.png
-[at_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/at.png
-[au_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/au.png
-[be_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/be.png
-[bg_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/bg.png
-[br_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/br.png
-[by_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/by.png
-[ca_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/ca.png
-[cc_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/cc.png
-[ch_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/ch.png
-[cl_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/cl.png
-[cn_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/cn.png
-[cz_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/cz.png
-[de_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/de.png
-[dk_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/dk.png
-[dz_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/dz.png
-[ee_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/ee.png
-[es_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/es.png
-[eu_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/eu.png
-[fi_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/fi.png
-[fr_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/fr.png
-[gb_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/gb.png
-[gp_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/gp.png
-[gr_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/gr.png
-[hk_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/hk.png
-[hr_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/hr.png
-[hu_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/hu.png
-[id_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/id.png
-[ie_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/ie.png
-[il_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/il.png
-[in_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/in.png
-[ir_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/ir.png
-[is_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/is.png
-[it_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/it.png
-[jp_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/jp.png
-[kr_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/kr.png
-[kz_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/kz.png
-[lt_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/lt.png
-[lu_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/lu.png
-[lv_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/lv.png
-[ly_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/ly.png
-[mk_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/mk.png
-[mo_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/mo.png
-[mx_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/mx.png
-[my_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/my.png
-[nl_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/nl.png
-[no_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/no.png
-[nz_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/nz.png
-[pe_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/pe.png
-[ph_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/ph.png
-[pk_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/pk.png
-[pl_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/pl.png
-[pt_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/pt.png
-[re_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/re.png
-[ro_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/ro.png
-[rs_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/rs.png
-[ru_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/ru.png
-[sa_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/sa.png
-[se_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/se.png
-[sg_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/sg.png
-[si_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/si.png
-[sk_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/sk.png
-[sq_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/sq.png
-[th_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/th.png
-[tr_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/tr.png
-[tw_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/tw.png
-[ua_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/ua.png
-[us_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/us.png
-[ve_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/ve.png
-[vn_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/vn.png
-[za_f]: https://s3.tebi.io/ggame/game/csgo/旗帜/flags/za.png
+[ae_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/ae.jxl
+[ar_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/ar.jxl
+[at_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/at.jxl
+[au_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/au.jxl
+[be_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/be.jxl
+[bg_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/bg.jxl
+[br_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/br.jxl
+[by_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/by.jxl
+[ca_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/ca.jxl
+[cc_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/cc.jxl
+[ch_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/ch.jxl
+[cl_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/cl.jxl
+[cn_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/cn.jxl
+[cz_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/cz.jxl
+[de_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/de.jxl
+[dk_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/dk.jxl
+[dz_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/dz.jxl
+[ee_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/ee.jxl
+[es_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/es.jxl
+[eu_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/eu.jxl
+[fi_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/fi.jxl
+[fr_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/fr.jxl
+[gb_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/gb.jxl
+[gp_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/gp.jxl
+[gr_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/gr.jxl
+[hk_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/hk.jxl
+[hr_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/hr.jxl
+[hu_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/hu.jxl
+[id_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/id.jxl
+[ie_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/ie.jxl
+[il_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/il.jxl
+[in_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/in.jxl
+[ir_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/ir.jxl
+[is_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/is.jxl
+[it_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/it.jxl
+[jp_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/jp.jxl
+[kr_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/kr.jxl
+[kz_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/kz.jxl
+[lt_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/lt.jxl
+[lu_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/lu.jxl
+[lv_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/lv.jxl
+[ly_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/ly.jxl
+[mk_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/mk.jxl
+[mo_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/mo.jxl
+[mx_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/mx.jxl
+[my_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/my.jxl
+[nl_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/nl.jxl
+[no_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/no.jxl
+[nz_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/nz.jxl
+[pe_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/pe.jxl
+[ph_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/ph.jxl
+[pk_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/pk.jxl
+[pl_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/pl.jxl
+[pt_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/pt.jxl
+[re_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/re.jxl
+[ro_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/ro.jxl
+[rs_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/rs.jxl
+[ru_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/ru.jxl
+[sa_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/sa.jxl
+[se_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/se.jxl
+[sg_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/sg.jxl
+[si_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/si.jxl
+[sk_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/sk.jxl
+[sq_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/sq.jxl
+[th_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/th.jxl
+[tr_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/tr.jxl
+[tw_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/tw.jxl
+[ua_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/ua.jxl
+[us_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/us.jxl
+[ve_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/ve.jxl
+[vn_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/vn.jxl
+[za_f]: https://media.gledos.science/ggame/game/csgo/旗帜/flags/za.jxl
 
-[ae_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/ae.png
-[ar_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/ar.png
-[asia_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/asia.png
-[at_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/at.png
-[au_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/au.png
-[be_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/be.png
-[bg_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/bg.png
-[br_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/br.png
-[by_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/by.png
-[ca_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/ca.png
-[cc_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/cc.png
-[ch_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/ch.png
-[cl_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/cl.png
-[cn_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/cn.png
-[cz_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/cz.png
-[de_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/de.png
-[dk_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/dk.png
-[dz_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/dz.png
-[ee_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/ee.png
-[es_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/es.png
-[eu_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/eu.png
-[fi_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/fi.png
-[fr_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/fr.png
-[gb_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/gb.png
-[gp_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/gp.png
-[gr_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/gr.png
-[hk_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/hk.png
-[hr_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/hr.png
-[hu_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/hu.png
-[id_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/id.png
-[ie_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/ie.png
-[il_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/il.png
-[in_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/in.png
-[ir_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/ir.png
-[is_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/is.png
-[it_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/it.png
-[jp_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/jp.png
-[kr_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/kr.png
-[kz_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/kz.png
-[lt_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/lt.png
-[lu_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/lu.png
-[lv_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/lv.png
-[ly_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/ly.png
-[mk_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/mk.png
-[mo_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/mo.png
-[mx_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/mx.png
-[my_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/my.png
-[nam_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/nam.png
-[nl_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/nl.png
-[no_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/no.png
-[nz_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/nz.png
-[oce_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/oce.png
-[pe_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/pe.png
-[ph_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/ph.png
-[pk_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/pk.png
-[pl_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/pl.png
-[pt_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/pt.png
-[re_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/re.png
-[ro_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/ro.png
-[rs_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/rs.png
-[ru_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/ru.png
-[sa_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/sa.png
-[sam_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/sam.png
-[se_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/se.png
-[sg_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/sg.png
-[si_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/si.png
-[sk_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/sk.png
-[sq_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/sq.png
-[th_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/th.png
-[tr_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/tr.png
-[tw_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/tw.png
-[ua_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/ua.png
-[us_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/us.png
-[ve_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/ve.png
-[vn_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/vn.png
-[world_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/world.png
-[za_r]: https://s3.tebi.io/ggame/game/csgo/旗帜/regions/za.png
+[ae_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/ae.jxl
+[ar_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/ar.jxl
+[asia_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/asia.jxl
+[at_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/at.jxl
+[au_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/au.jxl
+[be_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/be.jxl
+[bg_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/bg.jxl
+[br_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/br.jxl
+[by_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/by.jxl
+[ca_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/ca.jxl
+[cc_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/cc.jxl
+[ch_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/ch.jxl
+[cl_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/cl.jxl
+[cn_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/cn.jxl
+[cz_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/cz.jxl
+[de_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/de.jxl
+[dk_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/dk.jxl
+[dz_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/dz.jxl
+[ee_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/ee.jxl
+[es_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/es.jxl
+[eu_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/eu.jxl
+[fi_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/fi.jxl
+[fr_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/fr.jxl
+[gb_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/gb.jxl
+[gp_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/gp.jxl
+[gr_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/gr.jxl
+[hk_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/hk.jxl
+[hr_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/hr.jxl
+[hu_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/hu.jxl
+[id_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/id.jxl
+[ie_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/ie.jxl
+[il_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/il.jxl
+[in_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/in.jxl
+[ir_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/ir.jxl
+[is_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/is.jxl
+[it_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/it.jxl
+[jp_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/jp.jxl
+[kr_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/kr.jxl
+[kz_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/kz.jxl
+[lt_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/lt.jxl
+[lu_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/lu.jxl
+[lv_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/lv.jxl
+[ly_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/ly.jxl
+[mk_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/mk.jxl
+[mo_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/mo.jxl
+[mx_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/mx.jxl
+[my_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/my.jxl
+[nam_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/nam.jxl
+[nl_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/nl.jxl
+[no_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/no.jxl
+[nz_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/nz.jxl
+[oce_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/oce.jxl
+[pe_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/pe.jxl
+[ph_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/ph.jxl
+[pk_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/pk.jxl
+[pl_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/pl.jxl
+[pt_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/pt.jxl
+[re_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/re.jxl
+[ro_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/ro.jxl
+[rs_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/rs.jxl
+[ru_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/ru.jxl
+[sa_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/sa.jxl
+[sam_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/sam.jxl
+[se_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/se.jxl
+[sg_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/sg.jxl
+[si_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/si.jxl
+[sk_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/sk.jxl
+[sq_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/sq.jxl
+[th_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/th.jxl
+[tr_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/tr.jxl
+[tw_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/tw.jxl
+[ua_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/ua.jxl
+[us_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/us.jxl
+[ve_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/ve.jxl
+[vn_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/vn.jxl
+[world_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/world.jxl
+[za_r]: https://media.gledos.science/ggame/game/csgo/旗帜/regions/za.jxl
 
 ## 修改音乐盒名称
 
 > [!summary inline end]+ 反恐精英：全球攻势
 >
-> ![The Lowlife Pack](https://s3.tebi.io/ggame/game/csgo/The_Lowlife_Pack.webp)
+> ![The Lowlife Pack](https://media.gledos.science/ggame/game/csgo/The_Lowlife_Pack.jxl)
 >
 > ```yaml
 > 英文名: Music Kit | Neck Deep, The Lowlife Pack

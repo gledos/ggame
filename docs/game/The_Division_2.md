@@ -11,7 +11,7 @@ dateCreated: "2021-07-06T11:59:54"
 
 > [!summary inline end]+ 全境封锁2
 >
-> ![标志](https://s3.tebi.io/ggame/game/The_Division_2/364f7229f6bf11728d997e4240761830.jpg)[^logo]
+> ![标志](https://media.gledos.science/ggame/game/The_Division_2/364f7229f6bf11728d997e4240761830.jxl)[^logo]
 >
 > <div markdown=1 class="infobox">
 >

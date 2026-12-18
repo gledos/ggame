@@ -153,8 +153,8 @@ Nintendo Switch 是任天堂于 2017 年发售的游戏主机。开发期间的�
 | :------------: | :-----------: |
 | ![Global-11][] | ![China-11][] |
 
-[Global-11]: https://s3.tebi.io/ggame/ShareX/company_任天堂_switch_Global-11.webp
-[China-11]: https://s3.tebi.io/ggame/ShareX/company_任天堂_switch_China-11.webp
+[Global-11]: https://media.gledos.science/ggame/ShareX/company_任天堂_switch_Global-11.webp
+[China-11]: https://media.gledos.science/ggame/ShareX/company_任天堂_switch_China-11.webp
 
 2022年7月29日 发售的《[异度神剑3](/game/异度神剑3.md)》，其简体中文的翻译被玩家发现，「命运共同体」被翻译成了「同舟共济」。
 

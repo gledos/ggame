@@ -9,7 +9,7 @@ dateCreated: "2021-10-30T16:15:19"
 
 > [!summary inline end]+ Roblox
 >
-> ![标志](https://s3.tebi.io/ggame/game/Roblox/Roblox_Logo_Black.svg)[^logo]
+> ![标志](https://media.gledos.science/ggame/game/Roblox/Roblox_Logo_Black.svg)[^logo]
 >
 > ```yaml
 > 标题:

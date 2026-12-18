@@ -9,7 +9,7 @@ dateCreated: "2023-01-30T12:40:50"
 
 > [!summary inline end]+ Zoom
 >
-> ![标志](https://s3.tebi.io/ggame/ShareX/software_Zoom_Logo_2022.svg "https://commons.wikimedia.org/wiki/File:Zoom_Logo_2022.svg")
+> ![标志](https://media.gledos.science/ggame/ShareX/software_Zoom_Logo_2022.svg "https://commons.wikimedia.org/wiki/File:Zoom_Logo_2022.svg")
 
 Zoom Meetings 是一款由 Zoom Video Communications 开发的专有视频对话软件。其免费方案支持最多 100名 与会者同时参与，并设有 40 分钟的时长限制。用户亦可透过订阅付费方案升级，当中最高级方案支持最多 1000 名与会者同时参与、长达 30 小时的会议。[^wiki]
 

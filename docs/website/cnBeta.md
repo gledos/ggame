@@ -11,7 +11,7 @@ dateCreated: "2023-02-08T13:08:04"
 
 > [!summary inline end]+ cnBeta
 >
-> ![标志](https://s3.tebi.io/ggame/ShareX/website_cnBeta_logo.png)
+> ![标志](https://media.gledos.science/ggame/ShareX/website_cnBeta_logo.jxl)
 >
 > <div markdown=1 class="infobox">
 >

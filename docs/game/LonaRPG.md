@@ -13,7 +13,7 @@ dateCreated: "2022-01-14T13:47:44"
 
 > [!summary inline end]+ LonaRPG
 >
-> ![标志 https://www.steamgriddb.com/grid/231323](https://s3.tebi.io/ggame/ShareX/game_LonaRPG_logo1.jpg "https://www.steamgriddb.com/grid/231323")
+> ![标志 https://www.steamgriddb.com/grid/231323](https://media.gledos.science/ggame/ShareX/game_LonaRPG_logo1.jxl "https://www.steamgriddb.com/grid/231323")
 >
 > <div markdown=1 class="infobox">
 >
@@ -90,23 +90,23 @@ LonaRPG 是一款以色情为主要内容之一的 RPG 游戏，但游戏十分�
 
 === "ENG"
 
-    ![ENG](https://s3.tebi.io/ggame/ShareX/game_LonaRPG_WarningENG.png)
+    ![ENG](https://media.gledos.science/ggame/ShareX/game_LonaRPG_WarningENG.jxl)
 
 === "ESP"
 
-    ![ESP](https://s3.tebi.io/ggame/ShareX/game_LonaRPG_WarningESP.png)
+    ![ESP](https://media.gledos.science/ggame/ShareX/game_LonaRPG_WarningESP.jxl)
 
 === "RUS"
 
-    ![RUS](https://s3.tebi.io/ggame/ShareX/game_LonaRPG_WarningRUS.png)
+    ![RUS](https://media.gledos.science/ggame/ShareX/game_LonaRPG_WarningRUS.jxl)
 
 === "KOR"
 
-    ![KOR](https://s3.tebi.io/ggame/ShareX/game_LonaRPG_WarningKOR.png)
+    ![KOR](https://media.gledos.science/ggame/ShareX/game_LonaRPG_WarningKOR.jxl)
 
 === "CHT"
 
-    ![CHT](https://s3.tebi.io/ggame/ShareX/game_LonaRPG_WarningCHT.png)
+    ![CHT](https://media.gledos.science/ggame/ShareX/game_LonaRPG_WarningCHT.jxl)
 
 不过哔哩哔哩等地依然能搜索到此游戏的游玩视频，[^31629] 不像其他其他出现政治不正确元素的游戏，[^pol]
 比如<ruby>[還願](/game/Devotion.md)<rt>Devotion</rt></ruby>那样，完全被抹去了痕迹。

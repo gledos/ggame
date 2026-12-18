@@ -14,7 +14,7 @@ dateCreated: "2021-06-02T03:46:58"
 
 > [!summary inline end]+ QQ
 >
-> ![QQ 黑色 logo<br>https://worldvectorlogo.com/logo/qq-3](https://s3.tebi.io/ggame/company/腾讯/QQ/qq-3.webp "https://worldvectorlogo.com/logo/qq-3")
+> ![QQ 黑色 logo<br>https://worldvectorlogo.com/logo/qq-3](https://media.gledos.science/ggame/company/腾讯/QQ/qq-3.jxl "https://worldvectorlogo.com/logo/qq-3")
 >
 > <div markdown=1 class="infobox">
 >

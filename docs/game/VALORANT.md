@@ -9,7 +9,7 @@ dateCreated: "2023-01-23T18:41:55"
 
 > [!summary inline end]+ VALORANT
 >
-> ![标志](https://s3.tebi.io/ggame/ShareX/game_Valorant_logo_12609.png)
+> ![标志](https://media.gledos.science/ggame/ShareX/game_Valorant_logo_12609.jxl)
 >
 > <div markdown=1 class="infobox">
 >

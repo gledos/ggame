@@ -9,7 +9,7 @@ dateCreated: "2023-11-04T20:55:44"
 
 > [!summary inline end]+ V2Ray
 >
-> ![标志](https://s3.tebi.io/ggame/ShareX/anti-censorship_VPN_V2Ray.svg)[^logo]
+> ![标志](https://media.gledos.science/ggame/ShareX/anti-censorship_VPN_V2Ray.svg)[^logo]
 
 [^logo]: 临摹自 v2fly.org 官网的图片，协议为 [知识共享署名 4.0 国际许可协议](https://creativecommons.org/licenses/by/4.0/deed.zh) 协议授权。
 

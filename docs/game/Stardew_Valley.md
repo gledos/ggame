@@ -12,7 +12,7 @@ dateCreated: "2023-01-14T20:28:12"
 
 > [!summary inline end]+ Stardew Valley
 >
-> ![标志](https://s3.tebi.io/ggame/ShareX/game_Stardew_Valley_logo.png)
+> ![标志](https://media.gledos.science/ggame/ShareX/game_Stardew_Valley_logo.jxl)
 >
 > <div markdown=1 class="infobox">
 >

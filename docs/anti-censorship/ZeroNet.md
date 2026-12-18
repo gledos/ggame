@@ -13,7 +13,7 @@ ZeroNet 是相当成熟的去中心化网络，2016年 大陆流量达到了全�
 
 [^0Pic]: [Is ZeroNet more popular in china? (over 50% of all ZeroExpose traffic is Chinese) - Imgur](https://web.archive.org/web/20211223123025/https://imgur.com/9GPgBNc)
 
-![流量图](/src/anti-censorship/ZeroNet/ZeroNet_China.webp)
+![流量图](https://media.gledos.science/ggame/anti-censorship/ZeroNet/ZeroNet_China.webp)
 
 ZeroNet 基于现有的网络设施，运行在 Python3 上，使用比特币的认证算法确保网站的安全性，自带的域名系统基于域名币 (Namecoin) ，内置了多种服务，比如博客、微型博客、电子邮件和聊天室等等，也有其他的开发者为其添砖加瓦。
 

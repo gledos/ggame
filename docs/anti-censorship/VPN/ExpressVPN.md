@@ -44,7 +44,7 @@ ExpressVPN 是帮助用户隐藏 IP 地址的工具，推出于 2009年，可以
 >
 > Our commitment to an open and free internet remains stronger than ever, and we will continue the fight in helping our users to stay connected, no matter where they are located.
 >
-> ![Screenshot of the notification ExpressVPN received from Apple about the removal of ExpressVPN's iOS app from the China App Store.](/src/anti-censorship/VPN/ExpressVPN/china-app-store-app-removal-notification.png)
+> ![Screenshot of the notification ExpressVPN received from Apple about the removal of ExpressVPN's iOS app from the China App Store.](https://media.gledos.science/ggame/anti-censorship/VPN/ExpressVPN/china-app-store-app-removal-notification.jxl)
 >
 > Screenshot of the notification ExpressVPN received from Apple about the removal of ExpressVPN’s iOS app from the China App Store.
 

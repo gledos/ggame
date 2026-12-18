@@ -9,7 +9,7 @@ dateCreated: "2021-11-11T10:20:16"
 
 > [!summary inline end]+ Riders Republic
 >
-> ![标志](https://s3.tebi.io/ggame/ShareX/game_Riders_Republic_logo.webp "https://www.steamgriddb.com/game/416531")
+> ![标志](https://media.gledos.science/ggame/ShareX/game_Riders_Republic_logo.webp "https://www.steamgriddb.com/game/416531")
 >
 > <div markdown=1 class="infobox">
 >
