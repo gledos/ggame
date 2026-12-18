@@ -6,7 +6,7 @@
 
 ## 文件夹和分支
 
-+   `ggame`（主文件夹）：签出 `master`，和 GitHub 保持一致，不在这里改东西。本机设置 `.secrets/`（Internet Archive 密钥、`archive.env`）放在这里，不进 git；`scripts/archive.py` 在工作树里运行时也会到这里找。AGENTS.md 也靠它判断 agent 是否在 Lia 的电脑上，新设备要先建好 `.secrets/`。
++   `ggame`（主文件夹）：签出 `master`，和 GitHub 保持一致，不在这里改东西。本机设置 `.secrets/`（Internet Archive 密钥、`archive.env`）放在这里，不进 git；`scripts/archive/archive.py` 在工作树里运行时也会到这里找。AGENTS.md 也靠它判断 agent 是否在 Lia 的电脑上，新设备要先建好 `.secrets/`。
 +   `ggame-zensical`（工作树）：固定的工作文件夹，在分支上修改、构建、预览（`site/`、`.cache/` 都在这里）。不要删除或清空这个文件夹。
 +   Lia 用 rebase 方式合并 PR。PR 合并后：
     1.  在主文件夹拉取 master：`git -C ../ggame pull --ff-only origin master`。
@@ -21,7 +21,7 @@
 2.  每引用一个来源，运行一次存档脚本。它会存档、把来源存进 Zotero，并打印出一行写好的脚注：
 
     ```sh
-    uv run scripts/archive.py 原网址 --page docs/路径/页面.md
+    uv run scripts/archive/archive.py 原网址 --page docs/路径/页面.md
     ```
 
 3.  把打印出的脚注贴到页面底部，在正文引用处的标点后面写上脚注标签，例如 `……共 26 款。[^cad24]`。
@@ -34,15 +34,15 @@
 
 +   **脚注标签的位置**：标签放在标点后面；标签后面还有文字时加一个空格，几个标签连写时不加空格，例如 `……抹黑中国，[^1][^2] 并暗示应该封禁此游戏。[^3]`。
 +   **更新时间**：新增内容或修正内容时才更新 front matter 的 `date`；只改样式、排版、格式（包括批量整理旧页面）时不更新。`dateCreated` 建页时写一次，之后不改。时间用北京时间的实际时间，不要编造。
-+   **更新旧条目**：只按现在的规范更新、重置已有条目（改格式、换脚注写法，不加新内容）时，只用条目里已有的链接（多为当时的存档快照）。没有 Lia 的特别说明，不要打开原网址，也不要对旧来源运行 `scripts/archive.py`。条目是照这些快照写的，它们就是证据；原网页可能已经失效、改动或被审查，重新存档只会存下改过的版本或错误页，还会触发 archive.today 的人机验证。补写空白条目、给条目加新内容属于写新内容，照常查找、存档新来源。
++   **更新旧条目**：只按现在的规范更新、重置已有条目（改格式、换脚注写法，不加新内容）时，只用条目里已有的链接（多为当时的存档快照）。没有 Lia 的特别说明，不要打开原网址，也不要对旧来源运行 `scripts/archive/archive.py`。条目是照这些快照写的，它们就是证据；原网页可能已经失效、改动或被审查，重新存档只会存下改过的版本或错误页，还会触发 archive.today 的人机验证。补写空白条目、给条目加新内容属于写新内容，照常查找、存档新来源。
 
 ## 处理外部 PR
 
-外部贡献者不必遵守写作规范，脚注也只写了标题和网址。合并前后按写作规范调整格式，对新来源运行 `scripts/archive.py` 存档并换成统一的脚注。贡献者要求署名但不是通过 PR 贡献的，写在 README 末尾。
+外部贡献者不必遵守写作规范，脚注也只写了标题和网址。合并前后按写作规范调整格式，对新来源运行 `scripts/archive/archive.py` 存档并换成统一的脚注。贡献者要求署名但不是通过 PR 贡献的，写在 README 末尾。
 
 ## 存档与 Zotero
 
-每个来源都存进本地 Zotero，并做网络存档。`scripts/archive.py` 依次做这些事：
+每个来源都存进本地 Zotero，并做网络存档。`scripts/archive/archive.py` 依次做这些事：
 
 1.  用 Internet Archive 的 API 存档。
 2.  下载原网页和存档，比较正文，确认存到的不是验证页、登录页或空白页；拿不准时交给本机的 Qwen 服务判断。
@@ -57,7 +57,7 @@
 ### 网络存档
 
 +   以 Internet Archive 为主；Archive Today 只在 Internet Archive 存不了或存不全时使用。
-+   两种都存不了的网站，只存 Zotero，并记入 [`scripts/archive_unavailable.txt`](../scripts/archive_unavailable.txt)，
++   两种都存不了的网站，只存 Zotero，并记入 [`scripts/archive/archive_unavailable.txt`](../scripts/archive/archive_unavailable.txt)，
     以后不再尝试。只有一种存不了时，也记下来，注明是哪一种（例如微信公众号文章只能存 Archive Today）。
 
 ### Zotero 文件夹
@@ -81,7 +81,7 @@
 已经在 Zotero 里的条目，可以只生成脚注：
 
 ```sh
-uv run scripts/footnote.py 条目KEY [--attach 附件条目KEY …] --page docs/路径/页面.md
+uv run scripts/archive/footnote.py 条目KEY [--attach 附件条目KEY …] --page docs/路径/页面.md
 ```
 
 ## 搜索摘要

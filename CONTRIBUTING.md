@@ -50,7 +50,7 @@ dateCreated: "2026-12-17T17:30:00"
 +   来源没写清楚的（例如具体日期），就写「具体日期不明」或者不写，不要推测。
 +   页面里的「〔待续〕」等占位可以直接换成新内容。
 
-来源的网络存档、Zotero 整理和统一的脚注格式由 Lia 合并时处理，不用自己做。不要运行 `scripts/archive.py` 和 `scripts/footnote.py`：它们要用 Lia 本机的 Zotero 和密钥。
+来源的网络存档、Zotero 整理和统一的脚注格式由 Lia 合并时处理，不用自己做。不要运行 `scripts/archive/` 里的脚本：它们要用 Lia 本机的 Zotero 和密钥。
 
 ### 检查
 
