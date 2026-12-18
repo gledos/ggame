@@ -31,7 +31,7 @@
 
 想直接修改条目，可以提交 GitHub PR。只要遵守 [行为准则](docs/CODE_OF_CONDUCT.md)，写清楚内容、附上来源链接就行。
 
-[写作规范](docs/mkdocs/写作规范.md) 是 Lia 给自己定的规范，**提交 PR 不必遵守**。合并时 Lia 可能会稍微调整格式，让它和其它条目一致。想了解本站条目的写法和存档方法，可以看 [贡献指南](CONTRIBUTING.md)。
+[写作规范](docs/mkdocs/写作规范.md) 是 Lia 给自己定的规范，**提交 PR 不必遵守**。合并时 Lia 可能会稍微调整格式，让它和其它条目一致。PR 的具体要求见 [贡献指南](CONTRIBUTING.md)。
 
 ### 署名
 
@@ -49,7 +49,7 @@ uv run scripts/check_site.py
 python3 serve-preview.py
 ```
 
-然后打开 <http://127.0.0.1:8765/>。构建、发布和仓库结构的细节见 [维护说明](AGENTS.md)。
+然后打开 <http://127.0.0.1:8765/>。构建、发布和仓库结构的细节见 [维护说明](MAINTAINING.md)。
 
 ## 仓库结构
 

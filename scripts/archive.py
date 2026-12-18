@@ -7,7 +7,7 @@
 用法：
     uv run scripts/archive.py 原网址 --page docs/路径/页面.md [--attach 附件网址 --attach-title 附件标题 ...]
 
-流程（详见 CONTRIBUTING.md 的「存档」一节）：
+流程（详见 .github/LIA-WORKFLOW.md 的「存档与 Zotero」一节）：
 1. 用 Internet Archive 的 Save Page Now API 存档（密钥在 .secrets/ia-s3.env）。
 2. 下载原网页和存档，比较正文；拿不准时交给本机常驻的 Qwen 服务判断。
 3. Internet Archive 存不了新快照时，先沿用它已有的快照；都没有或存不全时，用 agent-browser 打开 archive.today 提交

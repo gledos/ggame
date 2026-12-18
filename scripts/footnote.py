@@ -4,7 +4,7 @@
 用法：
     uv run scripts/footnote.py 条目KEY [--attach 附件条目KEY ...] [--page docs/路径/页面.md]
 
-格式和规则见 CONTRIBUTING.md 的「脚注」一节。脚本只读取 Zotero，不修改任何东西；
+格式和规则见 docs/mkdocs/写作规范.md 的「脚注格式」一节。脚本只读取 Zotero，不修改任何东西；
 结果打印到标准输出，提示信息打印到标准错误。
 """
 
