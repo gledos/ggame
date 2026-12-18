@@ -52,7 +52,7 @@ def card(c):
     (AVATARS / f"{c['id']}.{ext}").write_bytes(data)
     return (f'<li><a href="https://github.com/{login}">'
             f'<img class="credits-avatar off-glb" src="../assets/contributors/{c["id"]}.{ext}" alt="" width="48" height="48" loading="lazy">'
-            f'<strong>{login}</strong>提交 {c["contributions"]} 次</a></li>')
+            f'<strong>{login}</strong>GitHub</a></li>')
 
 
 def main():

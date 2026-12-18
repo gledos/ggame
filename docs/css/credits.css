@@ -17,14 +17,12 @@
 .credits-help { --motif: #c47878; }
 .credits-people { --motif: #6c8ebf; }
 .md-typeset .credits li > a {
-    display: grid;
-    grid-template-columns: 2rem 1fr;
-    column-gap: .65rem;
-    align-items: start;
-    align-content: start;
+    /* 图标绝对定位在左边，名字和说明正常排版（说明里可以有行内代码） */
+    position: relative;
+    display: block;
     height: 100%;
     box-sizing: border-box;
-    padding: .65rem .75rem;
+    padding: .65rem .75rem .65rem 3.4rem;
     border: 1px solid var(--md-default-fg-color--lightest);
     border-radius: .5rem;
     background: linear-gradient(105deg, var(--md-default-bg-color) 40%, color-mix(in srgb, var(--motif) 9%, var(--md-default-bg-color)));
@@ -41,7 +39,9 @@
     transform: translateY(-1px);
 }
 .md-typeset .credits li > a > .twemoji {
-    grid-row: span 2;
+    position: absolute;
+    top: .7rem;
+    left: .75rem;
     width: 2rem;
     height: 2rem;
     color: var(--motif);
@@ -58,7 +58,9 @@
 .md-typeset .credits li > a::after { display: none !important; }
 /* 参与者的头像（由 scripts/contributors.py 在构建后写入） */
 .md-typeset .credits li > a > .credits-avatar {
-    grid-row: span 2;
+    position: absolute;
+    top: .65rem;
+    left: .75rem;
     width: 2rem;
     height: 2rem;
     border-radius: 50%;
