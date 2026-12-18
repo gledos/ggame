@@ -13,7 +13,7 @@ dateCreated: "2021-03-18T10:34:26"
 
 > [!summary inline end]+ Steam
 >
-> ![标志](https://s3.tebi.io/ggame/game/数字分发平台/Steam/Steam_GodScopePrime.webp)
+> ![标志](https://media.gledos.science/ggame/game/数字分发平台/Steam/Steam_GodScopePrime.webp)
 >
 > <div markdown=1 class="infobox">
 >

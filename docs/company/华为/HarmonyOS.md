@@ -17,7 +17,7 @@ dateCreated: "2021-06-04T05:20:27"
 
 [^11947]: [鸿蒙纯净模式怎么开启，怎么关闭？鸿蒙纯净模式退不出去怎么办？](https://web.archive.org/web/20210604044029/https://www.qqtn.com/article/article_311947_1.html), 腾牛网.
 
-![在阴暗的房间中和孤独的女孩子的物语](/src/在阴暗的房间中和孤独的女孩子的物语.webp)
+![在阴暗的房间中和孤独的女孩子的物语](https://media.gledos.science/ggame/在阴暗的房间中和孤独的女孩子的物语.webp)
 
 不过 NGA 有网友称，在关闭纯净模式后，依然无法安装《在阴暗的房间中和孤独的女孩子的物语》。[^2gISZ]
 

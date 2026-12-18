@@ -330,7 +330,7 @@ iPhone 7 的 (PRODUCT) RED 版本，因为 2017年1月1日 实施的《中华人
 
 [^4569845]: 海彦, 《[苹果发布会将台湾与中港并列惹“环时”不满](https://web.archive.org/web/20180914004202/https://www.voachinese.com/a/apple-lists-taiwan-as-a-country-in-its-introduction-of-iphone-x-max-20180913/4569845.html)》, 美国之音, 2018-09-13. (参照 2022-08-03).
 
-![苹果发布会](https://s3.tebi.io/ggame/company/Apple/available-iPhone-Xs-and-Xs-Max.webp)
+![苹果发布会](https://media.gledos.science/ggame/company/Apple/available-iPhone-Xs-and-Xs-Max.jxl)
 
 ## Apple News
 

@@ -11,7 +11,7 @@ dateCreated: "2023-02-22T19:04:31"
 
 > [!summary inline end]+ Ubisoft
 >
-> ![标志](https://s3.tebi.io/ggame/ShareX/company_ubisoft_logo.svg)
+> ![标志](https://media.gledos.science/ggame/ShareX/company_ubisoft_logo.svg)
 >
 > <div markdown=1 class="infobox">
 >
@@ -28,7 +28,7 @@ Ubisoft 是知名的游戏公司。
 
 [Ubisoft 官方中文頻道]: https://www.youtube.com/@UbisoftTCH/videos
 
-![YouTube 示例](https://s3.tebi.io/ggame/ShareX/company_ubisoft_UbisoftSEA_YouTube.webp)
+![YouTube 示例](https://media.gledos.science/ggame/ShareX/company_ubisoft_UbisoftSEA_YouTube.webp)
 
 最后观察到这种封面，是 2020年4月23日 的《[〈Trackmania〉遊戲畫面預告片]》，之后 Ubisoft 的视频就停止使用旗帜了。
 

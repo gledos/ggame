@@ -50,7 +50,7 @@ dateCreated: "2020-10-10T09:06:36"
 >
 > ---
 >
-> ![sticker](https://s3.tebi.io/ggame/game/原神/sticker.webp)
+> ![sticker](https://media.gledos.science/ggame/game/原神/sticker.webp)
 
 ## 尘歌壶
 

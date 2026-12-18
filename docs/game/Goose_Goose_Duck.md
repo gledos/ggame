@@ -9,7 +9,7 @@ dateCreated: "2023-01-10T10:45:37"
 
 > [!summary inline end]+ Goose Goose Duck
 >
-> ![标志](https://s3.tebi.io/ggame/ShareX/Goose_Goose_Duck_cover.jpg)
+> ![标志](https://media.gledos.science/ggame/ShareX/Goose_Goose_Duck_cover.jxl)
 >
 > <div markdown=1 class="infobox">
 >

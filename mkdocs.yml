@@ -352,6 +352,7 @@ extra:
 
 extra_css:
 - "css/home.css"
+- "css/credits.css"            # 致谢页的卡片墙
 - "css/category-listing.css"
 - "css/base.css"               # 格式处理
 - "css/custom_admonitions.css" # 自定义 Admonitions
@@ -362,10 +363,11 @@ extra_javascript:
 - js/category-listing.js
 - js/consent.js
 - js/sidebar-wrap.js
+- js/media-polyfill.js         # JPEG XL、AV1 视频的回退（jxl-rs-polyfill、ogv.js，放在 media.gledos.science/lib/）
 
 copyright: >
   由 gledos Lia green 创作的内容，如果没有另外声明，均为 CC0 许可协议。<br>
-  本站使用 <a href="https://zensical.org/">Zensical</a> 生成，由 GitHub Pages 托管。<br>
+  本站使用 <a href="https://zensical.org/">Zensical</a> 生成，由 GitHub Pages 托管。用到的开源项目见<a href="/mkdocs/致谢.html">致谢</a>。<br>
   <a href="#__consent">更改 Cookie 设置</a>
 
 # ─────────────────────────────────────────────────────────────────────────────

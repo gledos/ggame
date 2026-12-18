@@ -9,7 +9,7 @@ dateCreated: "2021-04-19T15:20:55"
 
 > [!summary inline end]+ 多娜多娜一起来干坏事吧
 >
-> ![标志](https://s3.tebi.io/ggame/game/dohnadohna/多娜多娜简中版LOGO.webp)[^cover]
+> ![标志](https://media.gledos.science/ggame/game/dohnadohna/多娜多娜简中版LOGO.jxl)[^cover]
 >
 > <div markdown=1 class="infobox">
 >

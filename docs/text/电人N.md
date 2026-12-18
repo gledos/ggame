@@ -9,7 +9,7 @@ dateCreated: "2022-07-29T08:56:17"
 
 > [!summary inline end]+ 电人N
 >
-> ![电人N封面](https://s3.tebi.io/ggame/book/电人N/封面.webp)
+> ![电人N封面](https://media.gledos.science/ggame/book/电人N/封面.jxl)
 > {: align=center }
 >
 > ```yaml
@@ -31,4 +31,4 @@ dateCreated: "2022-07-29T08:56:17"
 
 [^m1299579]: 「电人N漫画 中有部份章节可能含有暴力、血腥、色情或不当的语言等内容，根据中华电信hinet法律法规，我们将对 电人N漫画 进行屏蔽。给您带来不便，敬请谅解！」, 《[电人N漫画_第30话](https://archive.ph/ceUYH "https://www.dm5.cn/m1299579/")》, 动漫屋. (参照 2022-07-29).
 
-![dm5截图](https://s3.tebi.io/ggame/book/电人N/dm5截图.webp)
+![dm5截图](https://media.gledos.science/ggame/book/电人N/dm5截图.webp)

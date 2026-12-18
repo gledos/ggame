@@ -10,7 +10,7 @@ icon: material/google-translate
 
 > [!summary inline end]+ Google翻译
 >
-> ![标志](https://s3.tebi.io/ggame/company/Google/Google翻译/Google_Translate_logo.svg)[^logo]
+> ![标志](https://media.gledos.science/ggame/company/Google/Google翻译/Google_Translate_logo.svg)[^logo]
 >
 > <div markdown=1 class="infobox">
 >

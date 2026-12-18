@@ -55,7 +55,7 @@ dateCreated: "2021-07-01T14:20:18"
 
 > [!summary inline end]+ 照片[^gMyxf]
 >
-> ![ilonazuest.animals 的摄影内容](https://s3.tebi.io/ggame/company/Sony/249334658.jpg)
+> ![ilonazuest.animals 的摄影内容](https://media.gledos.science/ggame/company/Sony/249334658.jxl)
 
 [^gMyxf]: ilonazuest.animals, 「[Ilona Züst……](https://archive.ph/8dqIB "https://www.instagram.com/p/CVnHligMyxf/")」, Instagram, 2021-10-29. (参照 2023-01-05).
 

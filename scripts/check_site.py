@@ -91,6 +91,11 @@ def main():
         if description in descriptions:
             errors.append(f"{rel}：description 和 {descriptions[description]} 的完全相同。每页的摘要要不同，写出本页独有的内容。")
         descriptions[description] = rel
+    stray = [f.relative_to(ROOT).as_posix() for f in sorted((ROOT / "docs/src").rglob("*"))
+             if f.is_file() and "external-links" not in f.parts and f.name != ".DS_Store"]
+    for f in stray:
+        errors.append(f"{f}：条目的图片、视频等文件不放进仓库，上传到 media.gledos.science（见 .github/LIA-WORKFLOW.md「图片、视频等媒体」）。")
+
     for feed in sorted(SITE.glob("feed_rss_*.xml")):
         text = html.unescape("".join(re.findall(r"<item>.*?</item>", feed.read_text(encoding="utf-8"), re.S)))
         relative = re.findall(r'\s(?:href|src|poster)="(?![a-z][a-z0-9+.-]*:|//|#)([^"]+)"', text, re.I)

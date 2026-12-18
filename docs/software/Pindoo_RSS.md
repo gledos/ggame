@@ -37,12 +37,12 @@ dateCreated: "2021-01-25T14:48:05"
 
 > [!abstract]+ 几张相关图片
 >
-> ![BBC](/src/photo/Pindoo_RSS/bbc_b.png)
+> ![BBC](https://media.gledos.science/ggame/photo/Pindoo_RSS/bbc_b.jxl)
 >
-> ![煎蛋网](/src/photo/Pindoo_RSS/jd_b.png)
+> ![煎蛋网](https://media.gledos.science/ggame/photo/Pindoo_RSS/jd_b.jxl)
 >
-> ![纽约时报](/src/photo/Pindoo_RSS/nyt_b.png)
+> ![纽约时报](https://media.gledos.science/ggame/photo/Pindoo_RSS/nyt_b.jxl)
 >
-> ![特别说明](/src/photo/Pindoo_RSS/Q&A.png)
+> ![特别说明](https://media.gledos.science/ggame/photo/Pindoo_RSS/Q&A.jxl)
 >
-> ![作者的回信](/src/photo/Pindoo_RSS/message.jpg)
+> ![作者的回信](https://media.gledos.science/ggame/photo/Pindoo_RSS/message.jpg.jxl)

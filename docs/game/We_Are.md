@@ -9,7 +9,7 @@ dateCreated: "2022-07-27T16:08:29"
 
 > [!summary inline end]+ We Are*
 >
-> ![标志](https://s3.tebi.io/ggame/game/We_Are_爱在2026/We_Are_爱在2026_logo.webp)
+> ![标志](https://media.gledos.science/ggame/game/We_Are_爱在2026/We_Are_爱在2026_logo.jxl)
 >
 > ```yaml
 > 标题:

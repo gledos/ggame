@@ -30,6 +30,10 @@ python3 serve-preview.py
 
 元数据侧边栏写作 `> [!summary inline end]+ 条目名称`（标题是条目的名字，不写「元数据」），字段和写法见 [元数据侧边栏](docs/mkdocs/元数据侧边栏.md)。本地扩展 `inline_callouts.py` 将它转换为 Modern 的右侧提示框；`+` 默认展开，`-` 默认收起，窄屏由主题排回正文，下方的提示框会绕开侧边栏排版（样式在 `docs/css/base.css`）。2026-12-17 已把旧页面的「元数据」框统一改成侧边栏（嵌套在其它提示框里的除外）。修改提示框渲染时，可用《永劫无间》《遊戲軟體分級管理辦法》检查标题、折叠、绕排、图片脚注和代码块。
 
+## 图片、视频和 PDF
+
+条目里的媒体文件放在 Cloudflare R2，地址为 `https://media.gledos.science/ggame/…`，仓库的 `docs/src/` 只留外链图标等站点资源（`scripts/check_site.py` 会检查）。上传流程和压缩脚本见 [Lia 的工作流程](.github/LIA-WORKFLOW.md) 的「图片、视频等媒体」，每个文件压缩前后的哈希记在 `media/manifest.csv`。图片是 JPEG XL，视频是 AV1 + Opus 的 WebM（原片码率很低、AV1 压不过的保留 MP4）。`docs/js/media-polyfill.js` 在浏览器不支持时按需加载 jxl-rs-polyfill 和 ogv.js，两者按版本号放在 `media.gledos.science/lib/`；升级时上传新版本目录，再改脚本里的版本号。`external_link_icon.css` 把 `.jxl` 当作图片链接处理。
+
 ## 合并进来的大型文档分站
 
 2026-12-17 起，原分站 ggame-large-document（gld.gledos.science）的内容并入本站：`docs/punish/APP侵害用户权益专项整治行动/`（工信部侵害通报与下架通报）和 `docs/allowlist/游戏审批结果/`（国产网络游戏审批信息）。这些页面 front matter 后留有 `<!-- 2026-12-17 合并：… -->` 注释，记着原地址和改动。Zensical 的搜索索引对单个小节有约 128 KB 的上限，超出时构建直接失败：审批名单这类大表格要按小节拆开（2017年8、9月已每 250 项分一个 `###` 小节），不要整页排除搜索，否则搜不到游戏名。分站仓库只负责把旧链接跳到这里，新内容请写在本仓库。

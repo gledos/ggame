@@ -9,7 +9,7 @@ dateCreated: "2022-08-17T14:50:03"
 
 > [!summary inline end]+ Pinterest
 >
-> ![标志](https://s3.tebi.io/ggame/website/Pinterest/pinterest-5.svg)
+> ![标志](https://media.gledos.science/ggame/website/Pinterest/pinterest-5.svg)
 >
 > ```yaml
 > 标题:

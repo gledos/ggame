@@ -9,7 +9,7 @@ dateCreated: "2023-01-29T13:47:15"
 
 > [!summary inline end]+ Notion
 >
-> ![标志](https://s3.tebi.io/ggame/ShareX/software_notion_logo.svg)
+> ![标志](https://media.gledos.science/ggame/ShareX/software_notion_logo.svg)
 
 Notion 是一款集成了笔记、知识库、数据表格、看板、日历等多种能力于一体的应用程序，它支持个人使用者单独使用，也可以与他人进行跨平台协作。在 2016年3月 发布了 1.0 版本。[^wiki]
 

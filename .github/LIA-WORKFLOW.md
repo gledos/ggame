@@ -36,6 +36,21 @@
 +   **更新时间**：新增内容或修正内容时才更新 front matter 的 `date`；只改样式、排版、格式（包括批量整理旧页面）时不更新。`dateCreated` 建页时写一次，之后不改。时间用北京时间的实际时间，不要编造。
 +   **更新旧条目**：只按现在的规范更新、重置已有条目（改格式、换脚注写法，不加新内容）时，只用条目里已有的链接（多为当时的存档快照）。没有 Lia 的特别说明，不要打开原网址，也不要对旧来源运行 `scripts/archive/archive.py`。条目是照这些快照写的，它们就是证据；原网页可能已经失效、改动或被审查，重新存档只会存下改过的版本或错误页，还会触发 archive.today 的人机验证。补写空白条目、给条目加新内容属于写新内容，照常查找、存档新来源。
 
+## 图片、视频等媒体
+
+条目用到的图片、视频、PDF 不进仓库，放在 Cloudflare R2，地址是 `https://media.gledos.science/ggame/<路径>`，路径按条目所在的 `docs/` 目录取。工作目录是 `../ggame-media`（说明见那里的 README.md），rclone remote 为 `r2-gledos:media`。
+
+1.  原图放进 `ggame-media/files/ggame/<路径>/`。
+2.  图片转 JPEG XL：`./jxl_pick.py 源目录 files/ggame/<路径> --prefix ggame/<路径>/ --manifest manifest.csv`。脚本试几种方案，选体积最小、SSIMULACRA2 不低于 90 的一个；SVG、AVIF、有损 WebP 原样保留。要不要缩小分辨率由 Lia 手动决定。
+3.  视频转 AV1 + Opus 的 WebM：`./av1_pick.py files/ggame/<路径> --base files/ggame --out files/ggame --prefix ggame/ --manifest manifest.csv`。脚本试几档 CRF，选 VMAF 不低于 93 里体积最小的；AV1 压不过原片时保留原片（码率本来就很低的旧视频常常这样）。
+4.  上传：`./upload.py files/ggame/<路径>`。默认不覆盖已有文件，并写入一年的缓存头；已发布的文件不要原名替换，改了就换个文件名。
+5.  页面里直接写完整地址：图片 `![说明](https://media.gledos.science/ggame/…/图.jxl)`，视频 `![type:video](https://media.gledos.science/ggame/…/视频.webm)`。
+6.  把 `ggame-media/manifest.csv` 复制到仓库的 `media/manifest.csv`，随页面一起提交。清单记着每个文件压缩前后的 SHA-256、大小、来源路径和压缩方案。
+
+不支持 JPEG XL 或 AV1 的浏览器由 `docs/js/media-polyfill.js` 处理：它按需加载 jxl-rs-polyfill 和 ogv.js（放在 `media.gledos.science/lib/`，按版本号分目录）。要测试视频回退，在页面地址后加 `?polyfill=force`。
+
+旧图床 Tebi 已经关闭。它的图片大多从 Wayback Machine 找回并上传了；还有 31 张没找到，原图在 Lia 的旧电脑上，页面里仍是 `s3.tebi.io` 的失效链接。
+
 ## 处理外部 PR
 
 外部贡献者不必遵守写作规范，脚注也只写了标题和网址。合并前后按写作规范调整格式，对新来源运行 `scripts/archive/archive.py` 存档并换成统一的脚注。贡献者要求署名但不是通过 PR 贡献的，写在 README 末尾。

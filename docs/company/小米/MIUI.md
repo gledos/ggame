@@ -182,7 +182,7 @@ MIUI 是小米公司的手机系统（基于 Android/AOSP），最初 2010 年�
 
 [^hw24]: 之后在 2024年8月，华为 HarmonyOS 上也观察到此限制。
 
-![已停止访问该网页](/src/website/remove.bg/URL_b.webp)
+![已停止访问该网页](https://media.gledos.science/ggame/website/remove.bg/URL_b.webp)
 
 ## 添加防回滚机制
 
@@ -513,8 +513,8 @@ MIUI 从 API Level 26 的 3.0 版本，到目前最新的 API Level 29 的 4.3.0
 
 [^854685]: MiketsuSmasher, 《[小米工程师向 AOSP 提交了一份禁止用户获取 APK 文件的补丁，后被驳回](https://web.archive.org/web/20220530053613/https://www.v2ex.com/t/854685)》, V2EX, 2022-05-23. (参照 2022-06-01).
 
-![这一定是小米bug_00.10.833](https://s3.tebi.io/ggame/ShareX/company_小米_MIUI_相机敏感词_这一定是小米bug_00.10.833.webp){: width=45% }
-![这一定是小米bug_00.12.179](https://s3.tebi.io/ggame/ShareX/company_小米_MIUI_相机敏感词_这一定是小米bug_00.12.179.webp){: width=45% }
+![这一定是小米bug_00.10.833](https://media.gledos.science/ggame/ShareX/company_小米_MIUI_相机敏感词_这一定是小米bug_00.10.833.jxl){: width=45% }
+![这一定是小米bug_00.12.179](https://media.gledos.science/ggame/ShareX/company_小米_MIUI_相机敏感词_这一定是小米bug_00.12.179.jxl){: width=45% }
 
 ## 限制 ADB
 

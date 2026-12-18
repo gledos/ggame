@@ -11,7 +11,7 @@ dateCreated: "2022-11-15T23:56:37"
 
 > [!summary inline end]+ 简介
 >
-> ![Pixiv 标志](https://s3.tebi.io/ggame/ShareX/company_Pixiv_logo.svg)
+> ![Pixiv 标志](https://media.gledos.science/ggame/ShareX/company_Pixiv_logo.svg)
 > {: align=center }
 >
 > <div markdown=1 class="infobox">
@@ -49,7 +49,7 @@ pixiv 股份有限公司运营了 pixiv 网站，此网站主要由日本艺术�
 
 > [!summary inline end]+ vpixiv
 >
-> ![vpixiv 标志](https://s3.tebi.io/ggame/website/vpixiv/logo.png)
+> ![vpixiv 标志](https://media.gledos.science/ggame/website/vpixiv/logo.jxl)
 > {: align=center }
 >
 > <div markdown=1 class="infobox">

@@ -11,7 +11,7 @@ dateCreated: "2021-04-11T02:14:28"
 
 > [!summary inline end]+ 标志
 >
-> ![标志](https://s3.tebi.io/ggame/video/海绵宝宝/spongebob-squarepante-seeklogo.com.svg)[^logo]
+> ![标志](https://media.gledos.science/ggame/video/海绵宝宝/spongebob-squarepante-seeklogo.com.svg)[^logo]
 
 [^logo]: <https://seeklogo.com/vector-logo/356252/spongebob-squarepante>
 
@@ -49,7 +49,7 @@ TV-Y7 是美国电视节目的年龄限制标准之一，意为建议7岁以上�
 
 [^0S6J0]: Bekannte, 《[朋友给我说破站海绵宝宝把海盗船长的骷髅头给河蟹了我还不信 直到我自己去看了看…](https://archive.ph/0S6J0 "https://m.weibo.cn/detail/4809325992744011")》, 新浪微博, 2022-09-02. (参照 2022-09-06).
 
-![哔哩哔哩与爱奇艺版本的对比图](https://s3.tebi.io/ggame/video/海绵宝宝/哔哩哔哩_爱奇艺.jpg)
+![哔哩哔哩与爱奇艺版本的对比图](https://media.gledos.science/ggame/video/海绵宝宝/哔哩哔哩_爱奇艺.jxl)
 
 评论中还有人补充到：优酷的也没有骷髅标志，有人认为造成差异的原因和来源的版本以及时间有关，全文如下：
 

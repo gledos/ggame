@@ -19,14 +19,14 @@ dateCreated: "2022-09-12T09:04:53"
 |:----------:|:----------:|
 | ![2020s][] | ![2020b][] |
 
-[2020s]: https://s3.tebi.io/ggame/game/HUMANKIND/2020.webp
-[2020b]: https://s3.tebi.io/ggame/game/HUMANKIND/2020b.webp
+[2020s]: https://media.gledos.science/ggame/game/HUMANKIND/2020.webp
+[2020b]: https://media.gledos.science/ggame/game/HUMANKIND/2020b.webp
 
 可以看到一个像是穿着僧衣的喇嘛藏传佛教僧侣的人，在画面的最左侧。
 
 2021 年，但在游戏正式发售时，却使用了宇航员将其替代：
 
-![2021](https://s3.tebi.io/ggame/game/HUMANKIND/2021.jpg)
+![2021](https://media.gledos.science/ggame/game/HUMANKIND/2021.jxl)
 
 尚不明确修改的原因。
 

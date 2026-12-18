@@ -11,7 +11,7 @@ dateCreated: "2022-08-31T15:16:29"
 
 > [!summary inline end]+ 标志
 >
-> ![标志](https://s3.tebi.io/ggame/game/Muse_Dash/logo.webp)[^logo]
+> ![标志](https://media.gledos.science/ggame/game/Muse_Dash/logo.jxl)[^logo]
 >
 > ```yaml
 > 标题:

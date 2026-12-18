@@ -100,7 +100,7 @@ dateCreated: "2021-10-14T16:39:38"
 
 | 修改前                                            | 修改后                                            |
 | ------------------------------------------------- | ------------------------------------------------- |
-| ![佩可_旧](/src/game/公主连结Re_Dive/佩可_旧.jpg) | ![佩可_新](/src/game/公主连结Re_Dive/佩可_新.jpg) |
+| ![佩可_旧](https://media.gledos.science/ggame/game/公主连结Re_Dive/佩可_旧.jxl) | ![佩可_新](https://media.gledos.science/ggame/game/公主连结Re_Dive/佩可_新.jxl) |
 
 目前尚不清楚游戏更新后是否会实装这些改变
 
