@@ -16,7 +16,7 @@
 ```sh
 ./build-preview.sh            # 生成 site/
 uv run scripts/check_site.py  # 检查摘要、canonical、站点地图
-python3 serve-preview.py      # 预览 http://127.0.0.1:8765/
+python3 scripts/serve-preview.py      # 预览 http://127.0.0.1:8765/
 ```
 
 PR 的 CI 运行同样的构建和检查。前两条命令都通过，再交给用户提交；第三条只用于在浏览器里预览。
@@ -40,4 +40,4 @@ PR 的 CI 运行同样的构建和检查。前两条命令都通过，再交给�
 
 ## 修改网站本身
 
-改模板（`overrides/`）、本地扩展（`category_listing.py`、`inline_callouts.py`）、构建脚本、`mkdocs.yml` 或 CI 之前，先读 [维护说明](MAINTAINING.md)。
+改模板（`overrides/`）、本地扩展（`extensions/category_listing.py`、`extensions/inline_callouts.py`）、构建脚本、`mkdocs.yml` 或 CI 之前，先读 [维护说明](MAINTAINING.md)。

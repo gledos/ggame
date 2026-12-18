@@ -60,7 +60,7 @@ dateCreated: "2026-12-17T17:30:00"
 ```sh
 ./build-preview.sh
 uv run scripts/check_site.py
-python3 serve-preview.py
+python3 scripts/serve-preview.py
 ```
 
 前两条命令（构建和检查）都通过后，用第三条启动预览，打开 <http://127.0.0.1:8765/> 看看页面。PR 的 CI 会运行同样的检查。
