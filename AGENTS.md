@@ -1,6 +1,6 @@
 # 给 agent 的说明
 
-这是 [游戏和谐 Wiki](https://ggame.gledos.science/) 的源文件仓库：条目是 `docs/` 里的 Markdown，用 Zensical 生成静态网站，由 GitHub Pages 托管。
+这是 [游戏和谐 Wiki](https://ggame.gledos.science/) 的源文件仓库：条目是 `docs/` 里的 Markdown，用 Zensical 生成静态网站，由 GitHub Pages 托管（正在迁到 Cloudflare，见维护说明）。
 
 ## 先确认你在谁的电脑上
 

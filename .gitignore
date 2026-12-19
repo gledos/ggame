@@ -8,3 +8,6 @@ __pycache__/
 
 # macOS 自动生成的文件
 .DS_Store
+
+# wrangler dev 的本地缓存
+.wrangler/

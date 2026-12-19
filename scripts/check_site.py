@@ -6,8 +6,9 @@
 from html.parser import HTMLParser
 from pathlib import Path
 import html
+import json
 import re
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
 import yaml
@@ -34,20 +35,135 @@ class PageHead(HTMLParser):
             self.canonical = attrs.get("href")
 
 
+class SideNav(HTMLParser):
+    """读侧栏导航里 nav-lazy.js 要用到的两种地方：收起的文件夹（li[data-gg-path]）和截断的列表（ul[data-gg-lo]）。"""
+
+    def __init__(self):
+        super().__init__()
+        self.stack = []        # 打开着的元素：[标签, 属性]
+        self.folders = []      # [编号, 标题, 链接]
+        self.windows = []      # [编号, lo, hi, [标题…]]
+        self.title = None      # 正在读的标题：[目标列表, 文字片段]
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        parent = self.stack[-1] if self.stack else None
+        if tag == "li" and "data-gg-path" in attrs:
+            self.folders.append([attrs["data-gg-path"], None, None])
+        if tag == "a" and parent and parent[0] == "li" and "data-gg-path" in parent[1] and self.folders[-1][2] is None:
+            self.folders[-1][2] = attrs.get("href")
+        if tag == "ul" and "data-gg-lo" in attrs:
+            self.windows.append([attrs["data-gg-path"], int(attrs["data-gg-lo"]), int(attrs["data-gg-hi"]), []])
+            attrs["gg-window"] = len(self.windows) - 1
+        if tag == "li" and parent and parent[0] == "ul" and "gg-window" in parent[1] and "gg-nav-more" not in attrs.get("class", ""):
+            attrs["gg-item"] = parent[1]["gg-window"]
+        if tag == "span" and "md-ellipsis" in attrs.get("class", "").split() and self.title is None:
+            # 标题记到最近的 li 上：收起的文件夹、截断列表的一项，或两者都是
+            targets = []
+            for name, item in reversed(self.stack):
+                if name != "li":
+                    continue
+                if "data-gg-path" in item and not item.get("gg-read-folder"):
+                    item["gg-read-folder"] = True
+                    targets.append(("folder", len(self.folders) - 1))
+                if "gg-item" in item and not item.get("gg-read"):
+                    item["gg-read"] = True
+                    targets.append(("window", item["gg-item"]))
+                break
+            if targets:
+                self.title = [targets, []]
+                attrs["gg-title"] = True
+        if tag not in ("input", "br", "img", "meta", "link"):
+            self.stack.append([tag, attrs])
+
+    def handle_endtag(self, tag):
+        while self.stack:
+            name, attrs = self.stack.pop()
+            if attrs.get("gg-title") and self.title:
+                targets, parts = self.title
+                text = " ".join("".join(parts).split())
+                for kind, number in targets:
+                    if kind == "folder":
+                        self.folders[number][1] = text
+                    else:
+                        self.windows[number][3].append(text)
+                self.title = None
+            if name == tag:
+                break
+
+    def handle_data(self, data):
+        if self.title:
+            self.title[1].append(data)
+
+
+def nav_node(cache, path):
+    """按 __nav_3_2_5 这样的编号在 site/nav/*.json 里找节点。"""
+    parts = [int(n) for n in path.removeprefix("__nav_").split("_")]
+    if parts[0] not in cache:
+        file = SITE / "nav" / f"{parts[0]}.json"
+        cache[parts[0]] = json.loads(file.read_text(encoding="utf-8")) if file.is_file() else None
+    node = cache[parts[0]]
+    for n in parts[1:]:
+        node = node["c"][n - 1] if node and "c" in node and n <= len(node["c"]) else None
+    return node
+
+
+def first_url(node):
+    index = next((c for c in node["c"] if c.get("x")), None)
+    if index:
+        return index["u"]
+    while "c" in node:
+        node = node["c"][0]
+    return node["u"]
+
+
+def check_nav(page, file, cache, errors):
+    """侧栏里收起的文件夹、截断的列表，要和 site/nav/*.json 对得上，否则 nav-lazy.js 会补错。"""
+    text = file.read_text(encoding="utf-8")
+    start = text.find('<nav class="md-nav md-nav--primary"')
+    end = text.find("md-sidebar--secondary", start)
+    if start < 0:
+        return
+    nav = SideNav()
+    nav.feed(text[start:end if end > 0 else None])
+    hint = "（侧栏模板 overrides/partials/nav-item.html 和目录数据 nav-data.html 不一致，见 MAINTAINING.md 的「侧栏导航按需加载」）"
+    for path, title, href in nav.folders:
+        node = nav_node(cache, path)
+        if not node or "c" not in node:
+            errors.append(f"{page}：侧栏的收起文件夹 {path}（{title}）在目录数据里找不到{hint}。")
+        elif node["t"] != title:
+            errors.append(f"{page}：侧栏的收起文件夹 {path} 叫「{title}」，目录数据里是「{node['t']}」{hint}。")
+        elif href and unquote(urlsplit(urljoin("https://site/" + page, href)).path).lstrip("/") != unquote(first_url(node)):
+            errors.append(f"{page}：侧栏的收起文件夹 {path}（{title}）链接和目录数据不一致{hint}。")
+    for path, lo, hi, titles in nav.windows:
+        node = nav_node(cache, path)
+        if not node or "c" not in node or hi > len(node["c"]):
+            errors.append(f"{page}：侧栏截断的列表 {path} 在目录数据里找不到或项数不够{hint}。")
+            continue
+        index = next((c for c in node["c"] if c.get("x")), None)
+        expected = [c["t"] for c in node["c"][lo - 1:hi] if c is not index]
+        if titles != expected:
+            errors.append(f"{page}：侧栏截断的列表 {path} 的条目和目录数据不一致{hint}。")
+
+
 def main():
     config = yaml.load((ROOT / "mkdocs.yml").read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
     domain = (ROOT / "docs/CNAME").read_text().strip()
-    for name in ("index.html", "404.html", "search.json", "feed_rss_updated.xml", "llms.txt", "llms-pages.txt", "robots.txt", "ads.txt", "CNAME"):
+    for name in ("index.html", "404.html", "pagefind/pagefind.js", "sitemap-full.xml", "pagefind/titles.json", "nav/2.json", "css/nav-icons.css", "feed_rss_updated.xml", "llms.txt", "llms-pages.txt", "robots.txt", "ads.txt", "CNAME"):
         if not (SITE / name).is_file():
             raise SystemExit(f"site/ 里缺少 {name}：先运行 ./build-preview.sh，构建失败时看它的报错。")
     if (SITE / "CNAME").read_text().strip() != domain:
         raise SystemExit("site/CNAME 的域名和 docs/CNAME 不一致：不要改 docs/CNAME。")
 
-    pages = ElementTree.parse(SITE / "sitemap.xml").findall(".//{*}loc")
+    pages = ElementTree.parse(SITE / "sitemap-full.xml").findall(".//{*}loc")
+    slim = [loc.text for loc in ElementTree.parse(SITE / "sitemap.xml").findall(".//{*}loc")]
+    if slim != [loc.text for loc in pages]:
+        raise SystemExit("site/sitemap.xml（只有地址，给主题用）和 sitemap-full.xml 的地址不一致：scripts/split_sitemap.py 要在改站点地图的脚本之后运行。")
     if not pages:
         raise SystemExit("站点地图是空的：构建可能失败了，重新运行 ./build-preview.sh 看报错。")
     descriptions = {}
     errors = []
+    nav_cache = {}
     for loc in pages:
         url = loc.text
         parsed = urlsplit(url)
@@ -76,6 +192,7 @@ def main():
         if not str(meta.get("description") or "").strip():
             errors.append(f"{rel}：front matter 缺少 description。写一两句中文摘要：先说这是什么，再说本页记录了什么。")
             continue
+        check_nav(path, file, nav_cache, errors)
         head = PageHead()
         head.feed(file.read_text(encoding="utf-8").partition("</head>")[0])
         if head.canonical != url:
@@ -106,7 +223,7 @@ def main():
 
     if errors:
         raise SystemExit(f"站点检查发现 {len(errors)} 个问题：\n" + "\n".join(errors))
-    print(f"已检查站点地图里的 {len(pages)} 个地址：canonical、摘要都没有问题。")
+    print(f"已检查站点地图里的 {len(pages)} 个地址：canonical、摘要、侧栏目录数据都没有问题。")
 
 
 if __name__ == "__main__":

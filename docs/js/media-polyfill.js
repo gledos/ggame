@@ -1,5 +1,5 @@
 /*
- * 让不支持 JPEG XL 或 AV1 的浏览器也能看本站的图片和视频。
+ * 让不支持 JPEG XL 或 AV1 的浏览器也能看本站的图片和视频；正文图片提前两屏开始下载。
  *
  * - JPEG XL：页面上有 .jxl 图片时加载 jxl-rs-polyfill。浏览器能原生解码时它什么也不做，
  *   也不会下载 WASM；不能时用 WASM 解码成 PNG 显示。
@@ -17,8 +17,12 @@
   var FORCE = /[?&]polyfill=force\b/.test(location.search);
 
   // ── JPEG XL ────────────────────────────────────────────────────────────
+  var jxlStarted = false;
   function startJxl() {
+    // polyfill 启动后用 MutationObserver 处理之后换进来的图片，所以只需启动一次
+    if (jxlStarted) return;
     if (!document.querySelector('img[src$=".jxl"], a[href$=".jxl"], source[srcset*=".jxl"]')) return;
+    jxlStarted = true;
     import(JXL + "jxl-polyfill.js")
       .then(function (mod) {
         return new mod.JXLPolyfill({ wasmUrl: JXL + "jxl_wasm_bg.wasm", handleCSSBackgrounds: false }).start();
@@ -137,7 +141,28 @@
       .catch(function (err) { console.warn("ogv.js 加载失败：", err); });
   }
 
-  function start() { startJxl(); startVideos(); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  // ── 提前两屏下载图片 ───────────────────────────────────────────────────
+  // 构建时给正文图片加了 loading="lazy"（scripts/image_attrs.py），浏览器自己决定提前多远开始下载，
+  // 有时要快滚到才开始。这里在图片离屏幕还有两屏时就把它改成 eager，让它马上开始下载。
+  var preloader = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.loading = "eager";
+      preloader.unobserve(entry.target);
+    });
+  }, { rootMargin: "200% 0px" }) : null;
+
+  function preloadImages() {
+    if (!preloader) return;
+    preloader.disconnect();  // 换页后旧正文的图片已经不在了
+    document.querySelectorAll('.md-content img[loading="lazy"], .md-content iframe[loading="lazy"]').forEach(function (el) {
+      preloader.observe(el);
+    });
+  }
+
+  function start() { preloadImages(); startJxl(); startVideos(); }
+  // 开了 navigation.instant 后，点站内链接只替换正文，要在每次换页后重新处理新页面的媒体
+  if (window.document$) window.document$.subscribe(start);
+  else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();

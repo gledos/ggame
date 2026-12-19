@@ -12,4 +12,6 @@ function showCategoryPage() {
   if (number === current) listing.scrollIntoView();
 }
 window.addEventListener("hashchange", showCategoryPage);
-showCategoryPage();
+// 开了 navigation.instant 后，点站内链接只替换正文，要在每次换页后重新运行
+if (window.document$) window.document$.subscribe(showCategoryPage);
+else showCategoryPage();

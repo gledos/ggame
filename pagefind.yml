@@ -1,0 +1,10 @@
+# Pagefind 站内搜索：构建后由 build-preview.sh 运行，索引写到 site/pagefind/，搜索框在 docs/js/search.js。
+# 只索引 scripts/mark_pagefind_body.py 标了 data-pagefind-body 的 <article>（正文）。
+# 正文全部收录；下面排除的只是页面上的界面元素，不是内容。
+site: site
+exclude_selectors:
+  - ".md-tags"                            # 标签（仍作为筛选项，见 overrides/partials/tags.html）
+  - ".md-source-file"                     # 更新时间、创建时间
+  - "article.md-content__inner > small"   # 「由于更新时间是手动更新的……」
+  - ".headerlink"                         # 标题后的 #
+  - ".footnote-backref"                   # 脚注里的 ↩

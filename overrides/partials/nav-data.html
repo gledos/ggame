@@ -1,0 +1,26 @@
+{#- 整站目录的数据，给 js/nav-lazy.js 按需补全侧栏用。
+    只在主页输出（见 main.html），构建后 scripts/nav_data.py 把它拆成 site/nav/<序号>.json
+    （每个第一层条目一份，序号同导航里的 __nav_<序号>），再从主页里删掉。
+
+    每个节点：
+      t  标题（文件夹取文件夹标题，和侧栏显示的一致）
+      u  页面地址（相对站点根目录）；文件夹没有
+      x  是文件夹首页（navigation.indexes 的 index.md）时为 1
+      i  图标名（front matter 的 icon，如 material/gamepad；文件夹取它首页的），样式在 css/nav-icons.css
+      c  子节点，顺序和 nav-item.html 的 loop.index 一致（包括首页），序号据此对上 __nav_3_2_5 这样的编号 -#}
+{%- macro node(item) -%}
+  {%- if item.children -%}
+    {%- set _ = namespace(index=none) -%}
+    {%- for c in item.children -%}
+      {%- if c.is_index and _.index is none %}{% set _.index = c %}{% endif -%}
+    {%- endfor -%}
+    {"t":{{ (item.title or _.index.title) | tojson }}
+    {%- if _.index and _.index.meta and _.index.meta.icon %},"i":{{ _.index.meta.icon | tojson }}{% endif -%}
+    ,"c":[{% for c in item.children %}{{ node(c) }}{% if not loop.last %},{% endif %}{% endfor %}]}
+  {%- else -%}
+    {"t":{{ item.title | tojson }},"u":{{ item.url | tojson }}
+    {%- if item.is_index %},"x":1{% endif -%}
+    {%- if item.meta and item.meta.icon %},"i":{{ item.meta.icon | tojson }}{% endif %}}
+  {%- endif -%}
+{%- endmacro -%}
+<script type="application/json" id="gg-nav-data">[{% for item in nav.items %}{{ node(item) }}{% if not loop.last %},{% endif %}{% endfor %}]</script>
