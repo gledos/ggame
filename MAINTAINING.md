@@ -42,6 +42,8 @@ python3 scripts/serve-preview.py
 
 转场在 `docs/js/transition.js` 和 `docs/css/transition.css`：点下链接后 0.15 秒新页面还没到，就在当前页面屏幕里随机挑一部分词和图片视频，用黑条从左到右涂掉（暗色主题涂成浅灰），从上往下扫过去；新页面到了，涂黑的旧正文被换掉，新正文淡入。挑词用浏览器的 `Intl.Segmenter` 分词，中日英都按整词涂，不会只涂半个词；不支持的旧浏览器按英文单词、中文每两字一段。每个词有 `START_CHANCE`（20%）的机会开始涂，涂了以后下一个词有 `GO_ON_CHANCE`（55%）的机会接着涂，遇到标点停；图片视频按 `MEDIA_CHANCE`（50%）整块涂，三个比例都在脚本开头。新页面来得更快（网速快、或鼠标悬停时已经预先下载）就直接换上，没有动画。黑条的位置是脚本量出来的，只量屏幕里的部分，最多 800 条。正在涂黑的旧正文带 `gg-redacting`，淡入的样式不能套到它身上，否则旧正文会先透明再淡入，看起来闪一下。系统开了「减弱动态效果」时黑条直接出现、不淡入。
 
+未解决：有人在 Chrome 慢速 4G 下点分类页「最近更新」里的卡片（例如 `video/index.html#条目清单`），看到页面先回到顶部再涂黑，本地没能复现。线上再遇到时，记下网址和操作再查。
+
 ### 侧栏导航按需加载
 
 侧栏导航原本占每页 HTML 的大半，现在由三部分组成：
@@ -75,7 +77,7 @@ python3 scripts/serve-preview.py
 
 条目里的媒体文件放在 Cloudflare R2，地址为 `https://media.gledos.science/ggame/…`，仓库里不再有 `docs/src/`，新放进去的文件会被 `scripts/check_site.py` 报错。上传流程和压缩脚本见 [Lia 的工作流程](.github/LIA-WORKFLOW.md) 的「图片、视频等媒体」，每个文件压缩前后的哈希记在 `media/manifest.csv`。图片是 JPEG XL，视频是 AV1 + Opus 的 WebM（原片码率很低、AV1 压不过的保留 MP4）。`docs/js/media-polyfill.js` 在浏览器不支持时按需加载 jxl-rs-polyfill 和 ogv.js，两者按版本号放在 `media.gledos.science/lib/`；升级时上传新版本目录，再改脚本里的版本号。
 
-正文图片在构建时由 `scripts/image_attrs.py` 加上 `loading="lazy"`，并按 `media/image-sizes.csv` 补上宽高，让浏览器在图片下载前就按比例留出位置、页面不跳动；有 JS 时 `media-polyfill.js` 在图片离屏幕还有两屏时就让它开始下载。上传新图片后运行 `uv run scripts/update_image_sizes.py`，它从同级的 `ggame-media/files/` 读原件量尺寸（要用 `jxlinfo`、`magick`、`ffprobe`），把 CSV 的改动一起提交；没有记录的图片照样显示，只是加载时页面会动一下。正文用到媒体域名的页面，`overrides/main.html` 会在页头加 `preconnect`，提前建立连接。
+正文图片在构建时由 `scripts/image_attrs.py` 加上 `loading="lazy"`，并按 `media/image-sizes.csv` 补上宽高，让浏览器在图片下载前就按比例留出位置、页面不跳动；有 JS 时 `media-polyfill.js` 在图片离屏幕还有两屏时就让它开始下载。上传新图片后运行 `uv run scripts/update_image_sizes.py`，它从同级的 `ggame-media/files/` 读原件量尺寸（要用 `jxlinfo`、`magick`、`ffprobe`），把 CSV 的改动一起提交；没有记录的图片照样显示，只是加载时页面会动一下。目前有 5 张图在 `ggame-media/files/` 里找不到原件，所以没有尺寸：`catch_the_wind_妈见打手办_OnPRxcFH8zo.jpg`、闪耀暖暖的 3 个 `.new.gif`、`photo/Pindoo_RSS/message.jpg`。正文用到媒体域名的页面，`overrides/main.html` 会在页头加 `preconnect`，提前建立连接。
 
 正文链接旁的小图标（常见网站、文件类型、外链箭头）在 `docs/css/external_link_icon.css`，由 `scripts/link_icons.py` 生成：图标取自 Zensical 自带的图标库，要加网站或换图标，改脚本里的 `SITES`、`FILES` 再运行 `uv run scripts/link_icons.py`，不要直接改 CSS。它同时更新「外部链接符号」页里的演示表。
 
@@ -110,5 +112,5 @@ python3 scripts/serve-preview.py
 - 令牌：账户令牌，权限只有「Workers 脚本：编辑」，存在 GitHub 仓库 `cloudflare` 环境的 secret `CLOUDFLARE_API_TOKEN` 里，环境只允许 `master`。换令牌：打开 [预填好的令牌页面](https://dash.cloudflare.com/?to=/:account/api-tokens&permissionGroupKeys=%5B%7B%22key%22%3A%22workers_scripts%22%2C%22type%22%3A%22edit%22%7D%5D&name=ggame%20GitHub%20deploy) 建新令牌，再运行 `gh secret set CLOUDFLARE_API_TOKEN --env cloudflare --repo gledos/ggame` 粘贴进去。
 - 域名：`ggame.gledos.science` 在 Cloudflare 后台挂在 Worker `ggame` 上（Workers → ggame → 设置 → 域名和路由），DNS 记录由 Cloudflare 自动管理。不写进 `wrangler.jsonc`，所以令牌不需要区域权限。
 - `workers.dev` 测试地址和预览地址都关掉了（`wrangler.jsonc` 的 `workers_dev`、`preview_urls`），地址里有账户子域；CI 日志里也会把 workers.dev 地址遮掉。
-- 区域 gledos.science 开了「始终使用 HTTPS」，最低 TLS 1.2；压缩规则见上。这两项对整个区域生效，包括 media.gledos.science。
+- 区域 gledos.science 开了「始终使用 HTTPS」、最低 TLS 1.2 和 0-RTT（老访客重连少等一个来回；Cloudflare 只让不改数据的请求走 0-RTT，静态网站不怕重放），对整个区域生效，包括 media.gledos.science。压缩规则见上。没开 HSTS：网站不传账号密码，http 已经会跳到 https，HSTS 开了以后很难撤回，收益不抵风险。
 - GitHub Pages 的构建和部署还留在 `ci.yml` 里，作为备用。要退回：在 Cloudflare 后台删掉 Worker 的自定义域名，再加回 `ggame` → `gledos.github.io` 的 CNAME（仅 DNS）。观察一段时间没问题后，删掉 `ci.yml` 里 GitHub Pages 的上传和部署，关掉仓库的 Pages。
