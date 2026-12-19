@@ -1,0 +1,71 @@
+"""生成部署到 Cloudflare Workers 静态资源时用的三个文件，写进 site/（构建最后运行）。
+
+- site/_headers：缓存。带哈希的主题文件、Pagefind 索引分片一年不变（immutable）；
+  自己写的 css/、js/ 没有哈希，缓存一小时；HTML 和其它文件用 Cloudflare 默认值
+  （max-age=0, must-revalidate，配合 ETag，没改过的页面只回 304）。
+  workers.dev 测试地址加 noindex，免得被搜索引擎收录成重复站点。
+- site/_redirects：wrangler.jsonc 关掉了 html_handling（否则 /xxx.html 会被重定向到 /xxx，
+  和本站所有链接、canonical、站点地图都对不上），所以首页 / 要显式指到 index.html，
+  文件夹地址（/game/）重定向到 /game/index.html，和 GitHub Pages 的行为一致。
+- site/.assetsignore：不上传的文件（macOS 的 .DS_Store、GitHub Pages 用的 CNAME）。
+"""
+
+from pathlib import Path
+from urllib.parse import quote
+
+SITE = Path(__file__).resolve().parent.parent / "site"
+
+HEADERS = """\
+# 由 scripts/cloudflare_files.py 生成，不要手改
+/assets/javascripts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/stylesheets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/pagefind/fragment/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/pagefind/index/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/pagefind/filter/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/css/*
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+/js/*
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+https://:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
+"""
+
+
+def main() -> None:
+    (SITE / "_headers").write_text(HEADERS, encoding="utf-8")
+
+    lines = ["# 由 scripts/cloudflare_files.py 生成，不要手改", "/ /index.html 200"]
+    for index in sorted(SITE.rglob("index.html")):
+        folder = index.parent.relative_to(SITE).as_posix()
+        if folder == ".":
+            continue
+        encoded = quote(folder)
+        lines.append(f"/{encoded}/ /{encoded}/index.html 301")
+        lines.append(f"/{encoded} /{encoded}/index.html 301")
+    (SITE / "_redirects").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    (SITE / ".assetsignore").write_text(".DS_Store\nCNAME\n", encoding="utf-8")
+    print(f"cloudflare_files：_headers、_redirects（{len(lines) - 1} 条）、.assetsignore")
+
+
+if __name__ == "__main__":
+    main()

@@ -50,6 +50,9 @@ theme:
   - header.autohide
   - announce.dismiss      # 公告栏关闭按钮 https://squidfunk.github.io/mkdocs-material/setup/setting-up-the-header/?h=setting+up+header
   - navigation.top        # 回到顶部的按钮
+  - navigation.instant    # 点站内链接时只替换正文，不整页重载（自定义脚本要订阅 document$）
+  - navigation.instant.prefetch  # 鼠标移到链接上就预先下载
+  - navigation.instant.progress  # 页面顶部的加载进度条
 
 validation:
   links:
@@ -121,8 +124,8 @@ plugins:
     css_style:
       width: "100%"
       height: "100%"
-- search:
-    separator: '[\s\u200b\-]'
+- search:                # Zensical 自带的搜索，不写也会默认启用，所以要显式关掉；站内搜索改用 Pagefind（pagefind.yml、docs/js/search.js）
+    enabled: false
 - tags:
     # tags_file: tags.md
     # 新功能 `<!-- material/tags -->` 没法使用…… https://squidfunk.github.io/mkdocs-material/plugins/tags/#config.tags_file
@@ -358,11 +361,17 @@ extra_css:
 - "css/custom_admonitions.css" # 自定义 Admonitions
 - "css/external_link_icon.css" # 外链
 - "css/footnotes.css"          # 脚注 CSS
+- "css/search.css"             # 页头的搜索按钮
+- "css/transition.css"         # 换页时涂黑当前页、新页淡入
+- "css/nav-icons.css"          # 侧栏图标（构建时生成）
 
 extra_javascript:
 - js/category-listing.js
 - js/consent.js
 - js/sidebar-wrap.js
+- js/nav-lazy.js               # 侧栏导航按需补全、就地展开文件夹（数据在 site/nav/）
+- js/transition.js             # 换页时涂黑当前页、新页淡入
+- js/search.js                 # 站内搜索（Pagefind），说明见 MAINTAINING.md
 - js/media-polyfill.js         # JPEG XL、AV1 视频的回退（jxl-rs-polyfill、ogv.js，放在 media.gledos.science/lib/）
 
 copyright: >
@@ -383,7 +392,6 @@ copyright: >
 #
 # theme.features：
 #   - search.highlight
-#   - navigation.instant  # XHR 支持
 #   - navigation.tracking # 自动锚点更新
 #   - toc.integrate
 #   - tabs                # 顶部选项卡/栏位
@@ -438,6 +446,10 @@ copyright: >
 #       - rule/*
 #       - news_archive/*
 #       - encryption/*
+#   - search：Zensical 自带的搜索，2026-12 换成 Pagefind。原来的设置：
+#     它在每个页面都要先下载 8 MB 的 search.json 才能开始搜索。
+#       - search:
+#           separator: '[\s\u200b\-]'
 #   - abs-to-rel              # 绝对路径转相对路径        https://pypi.org/project/mkdocs-abs-rel-plugin/
 #   - pdf-export              # 导出为 PDF 格式，不过对于此 Wiki 来说，耗时过多。
 #   - roamlinks               # 这是自动将链接转化为易于 mkdocs 的插件

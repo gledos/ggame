@@ -24,6 +24,13 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}  # scripts/contributors.py 读取参与者名单
       - run: uv run scripts/check_site.py
       - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site
+          include-hidden-files: true  # site/.assetsignore
+          retention-days: 7
+      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         uses: actions/upload-pages-artifact@v4
         with:
           path: site
@@ -45,3 +52,30 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # 部署到 Cloudflare Workers 静态资源（wrangler.jsonc）。令牌存在仓库的 cloudflare 环境里，
+  # 环境设成只有 master 能用：PR（包括 fork 来的）的构建读不到它，合并后才部署。
+  # 还没建这个环境或令牌时，这一步失败，不影响上面的 GitHub Pages 部署。
+  deploy-cloudflare:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: cloudflare
+      cancel-in-progress: false
+    environment: cloudflare
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: wrangler.jsonc
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v5
+        with:
+          name: site
+          path: site
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: npx --yes wrangler@4 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

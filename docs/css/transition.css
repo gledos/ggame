@@ -1,0 +1,54 @@
+/* 换页时的涂黑和淡入（配合 js/transition.js）
+ *
+ * 开了 navigation.instant 后，点站内链接只替换正文容器：
+ * 1. 点下链接后新页面很快就到（网速快、或鼠标悬停时已经预先下载）：直接换上，什么动画也没有。
+ * 2. 稍慢：当前页面屏幕里随机挑一部分词（按浏览器分词，不会只涂半个词）和图片视频，用黑条从左到右涂掉
+ *    （.gg-redact 里的 .gg-bar，位置由脚本量出来），从上往下扫过去，涂完就停着等。暗色下反过来，涂成浅灰。
+ * 3. 新页面到了：涂黑的旧正文连同黑条一起被换掉，新正文淡入（html.gg-faded）。
+ * 只动正文，左右的导航和目录不动。首次打开页面时不播放。
+ */
+@keyframes gg-fade-in {
+  from { opacity: 0; }
+}
+
+/* 只给新正文淡入；正在涂黑的旧正文（.gg-redacting）不能套上，否则它会从透明重新淡入一次，看起来闪一下 */
+html.gg-faded .md-content:not(.gg-redacting) {
+  animation: gg-fade-in 160ms ease-out;
+}
+
+/* 黑条的容器：放在旧正文里，跟着页面滚动，换页时随旧正文一起被换掉 */
+.gg-redact {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.gg-bar {
+  position: absolute;
+  border-radius: 0.1rem;
+  background: #000;
+  transform-origin: left center;
+  animation: gg-redact 260ms cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+
+/* 图片、视频等媒体：整块涂黑 */
+.gg-bar.gg-media {
+  border-radius: 0.2rem;
+}
+
+/* 暗色：反过来涂成浅灰 */
+[data-md-color-scheme="slate"] .gg-bar {
+  background: #d4d4d8;
+}
+
+@keyframes gg-redact {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* 系统设置了「减弱动态效果」时：黑条直接出现，新正文不淡入 */
+@media (prefers-reduced-motion: reduce) {
+  html.gg-faded .md-content:not(.gg-redacting) { animation: none; }
+  .gg-bar { animation: none; }
+}

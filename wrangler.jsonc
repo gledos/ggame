@@ -1,0 +1,18 @@
+// 部署到 Cloudflare Workers 静态资源的配置，CI 在构建和检查通过后运行 wrangler deploy。
+// 只有静态文件，没有 Worker 脚本：请求不计入 Workers 的每日请求额度。
+// 缓存头和重定向由 scripts/cloudflare_files.py 写进 site/_headers、site/_redirects。
+{
+  "$schema": "https://www.unpkg.com/wrangler/config-schema.json",
+  "name": "ggame",
+  "compatibility_date": "2026-12-18",
+  // gledos.science 所在的 Cloudflare 账户；账户 ID 不是机密，令牌才是（存在 GitHub 的 cloudflare 环境里）
+  "account_id": "8c8084d9701e1b1730f76ad2feb4140a",
+  "assets": {
+    "directory": "./site",
+    // 本站网址都带 .html；默认的 auto-trailing-slash 会把 /xxx.html 重定向到 /xxx，所以关掉
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  },
+  // 先用 ggame.<账户子域>.workers.dev 测试；确认没问题后再接上正式域名，见 MAINTAINING.md「Cloudflare」
+  "workers_dev": true
+}

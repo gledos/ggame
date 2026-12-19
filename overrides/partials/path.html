@@ -13,14 +13,17 @@
   <nav class="md-path" aria-label="面包屑导航">
     <ol class="md-path__list" itemscope itemtype="https://schema.org/BreadcrumbList">
       {{ crumb("首页", nav.homepage.url, 1) }}
-      {% set trail = namespace(position=2) %}
+      {% set trail = namespace(position=2, names=[]) %}
       {% for section in page.ancestors | reverse %}
         {% for entry in section.children if entry.is_index and entry.url != page.url %}
           {{ crumb(entry.title, entry.url, trail.position) }}
           {% set trail.position = trail.position + 1 %}
+          {% set trail.names = trail.names + [entry.title] %}
         {% endfor %}
       {% endfor %}
       {{ crumb(page.title, none, trail.position) }}
     </ol>
+    {#- 搜索框（docs/js/search.js）在结果标题下显示的路径 -#}
+    <span hidden data-pagefind-meta="path">{{ trail.names | join(" › ") }}</span>
   </nav>
 {% endif %}

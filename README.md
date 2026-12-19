@@ -61,7 +61,7 @@ python3 scripts/serve-preview.py
 | `extensions/`                               | 本地 Markdown 扩展：板块最近更新列表、元数据侧边栏 |
 | `scripts/`                                  | 构建后处理和站点检查                               |
 | `scripts/archive/`                          | Lia 本机用的来源存档、Zotero 和脚注生成            |
-| `.github/workflows/ci.yml`                  | 构建、检查并发布到 GitHub Pages                    |
+| `.github/workflows/ci.yml`                  | 构建、检查并发布到 GitHub Pages 和 Cloudflare     |
 
 ## 许可
 

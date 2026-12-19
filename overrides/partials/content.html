@@ -10,7 +10,13 @@
 {% if not first or first.level != 1 %}
   <h1>{{ page.title | d(config.site_name, true)}}</h1>
 {% endif %}
+{#- 审批名单页在 Pagefind 里降权到 0.1，免得名单里成百上千的游戏名把「原神」这类条目页挤到后面。
+    其它页面不加包裹层，以免主题里 `.md-content__inner>pre` 这类直接子元素样式失效 -#}
+{% if "国产网络游戏审批信息/" in page.url or "%E5%9B%BD%E4%BA%A7%E7%BD%91%E7%BB%9C%E6%B8%B8%E6%88%8F%E5%AE%A1%E6%89%B9%E4%BF%A1%E6%81%AF/" in page.url %}
+<div data-pagefind-weight="0.1" style="display: contents">{{ page.content }}</div>
+{% else %}
 {{ page.content }}
+{% endif %}
 {% if page.meta and (
   page.meta.git_revision_date_localized or
   page.meta.revision_date

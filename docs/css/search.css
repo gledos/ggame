@@ -1,0 +1,26 @@
+/* 页头的搜索按钮（overrides/partials/header.html）。
+   按钮本身沿用主题的 .md-search__button 和 .md-header__button 样式；
+   外层原本是 .md-search，换成 .gg-search 后，这几条从 Zensical 的 main.css 照搬过来。
+   窄屏的图标按钮原本是 .md-header__button[for=__search]，这里保持同样的优先级。 */
+.gg-search {
+  position: relative;
+}
+@media screen and (min-width: 45em) {
+  .gg-search {
+    padding: .2rem 0;
+  }
+}
+@media screen and (max-width: 59.984375em) {
+  .gg-search {
+    display: none;
+  }
+}
+@media screen and (min-width: 60em) {
+  .md-header__button.gg-search-toggle {
+    display: none;
+  }
+}
+.no-js .gg-search,
+.no-js .md-header__button.gg-search-toggle {
+  display: none;
+}

@@ -1,0 +1,171 @@
+// 换页时把当前页面涂黑，新页面到了再淡入，样式见 css/transition.css。
+//
+// Zensical 的 navigation.instant 在点下站内链接（或浏览器前进、后退）时先发出 location$，
+// 再下载新页面；替换好正文后发出 document$。这里在两者之间：
+// - location$ 之后 REDACT_DELAY 毫秒新页面还没到，就把当前正文屏幕里随机一部分词和媒体涂黑（暗色下涂成浅灰），
+//   并让新正文到时淡入（gg-faded）。新页面来得更快时什么也不做，直接换上。
+// - document$：旧正文连同黑条一起被换掉。新正文的淡入动画播完后再去掉 gg-faded，中途去掉会打断动画。
+// 只在同一页里跳小节（地址只有 # 后面不同）时什么也不做。
+(function () {
+  "use strict";
+
+  if (!window.location$ || !window.document$) return;  // 没开 navigation.instant 或主题脚本没加载
+
+  var REDACT_DELAY = 150;  // 毫秒：新页面这么久还没到才开始涂黑
+  var SWEEP = 900;         // 毫秒：黑条从屏幕顶部扫到底部用的时间
+  var MAX_BARS = 800;      // 黑条数量上限，太长的表格之类不至于卡
+  var FADE_IN = 160;       // 毫秒，和 transition.css 里 gg-fade-in 的时长一致（只用于保底定时器）
+  var root = document.documentElement;
+  var MEDIA = "img, video, iframe, canvas, object, embed, .mermaid";
+
+  // ── 随机挑要涂黑的词 ─────────────────────────────────────────────────
+  // 用浏览器自带的分词（Intl.Segmenter，中文也能分词），所以不会只涂半个词。
+  // 每个词有 START_CHANCE 的机会开始涂，涂了之后下一个词有 GO_ON_CHANCE 的机会接着涂，
+  // 碰到标点就停；平均每段两三个词，大约涂掉三分之一的文字。
+  var START_CHANCE = 0.2;
+  var GO_ON_CHANCE = 0.55;
+  var MEDIA_CHANCE = 0.5;  // 每张图片、每段视频被涂黑的机会
+  var segmenter = window.Intl && Intl.Segmenter ? new Intl.Segmenter(root.lang || "zh", { granularity: "word" }) : null;
+
+  function segments(text) {
+    if (segmenter) {
+      return Array.from(segmenter.segment(text), function (s) {
+        return { start: s.index, end: s.index + s.segment.length, word: s.isWordLike, space: !s.segment.trim() };
+      });
+    }
+    // 不支持分词的旧浏览器：英文按单词，中文两个字一段
+    var out = [], re = /[A-Za-z0-9\u00C0-\u024F'’-]+|[\u3400-\u9FFF\uF900-\uFAFF]{1,2}|\s+|[^]/g, m;
+    while ((m = re.exec(text))) out.push({ start: m.index, end: m.index + m[0].length, word: /[\w\u3400-\u9FFF]/.test(m[0]), space: !m[0].trim() });
+    return out;
+  }
+
+  // 返回要涂黑的几段：[[起点, 终点], …]（按字符位置）
+  function pickRuns(text) {
+    var runs = [], run = null;
+    segments(text).forEach(function (s) {
+      if (s.word) {
+        if (run && Math.random() < GO_ON_CHANCE) run[1] = s.end;
+        else if (Math.random() < START_CHANCE) runs.push(run = [s.start, s.end]);
+        else run = null;
+      } else if (!s.space) {
+        run = null;  // 标点：这一段到此为止
+      }
+      // 空格（英文词之间）：不打断，下一个词接着涂时连空格一起涂
+    });
+    return runs;
+  }
+
+  // ── 量出屏幕里要涂的词、媒体 ─────────────────────────────────────────
+  function measure(content, top, bottom) {
+    var lines = [], media = [];
+    var walker = document.createTreeWalker(content, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          return node.data.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        }
+        var rect = node.getBoundingClientRect();
+        // 行内元素（链接、加粗）的框只代表它所在的行，里面可能包着一张大图，不能按框跳过
+        var inline = getComputedStyle(node).display === "inline";
+        if (!inline && (!rect.width || !rect.height || rect.bottom < top || rect.top > bottom)) return NodeFilter.FILTER_REJECT;
+        // 媒体整块涂黑，不再往里看；小图标（脚注的外链图标之类）当文字处理，跳过
+        var isMedia = node.matches(MEDIA) || (node.tagName === "svg" && rect.width >= 40 && rect.height >= 40);
+        if (isMedia) {
+          if (rect.width && rect.height && rect.bottom > top && rect.top < bottom && Math.random() < MEDIA_CHANCE) media.push(rect);
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_SKIP;
+      },
+    });
+    var range = document.createRange();
+    for (var node = walker.nextNode(); node && lines.length < MAX_BARS * 2; node = walker.nextNode()) {
+      // 随机挑几段词，量出每段占的位置（一段跨行时有好几个框）
+      pickRuns(node.data).forEach(function (run) {
+        range.setStart(node, run[0]);
+        range.setEnd(node, run[1]);
+        var rects = range.getClientRects();
+        for (var i = 0; i < rects.length; i++) {
+          var r = rects[i];
+          if (r.width > 1 && r.bottom > top && r.top < bottom) lines.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom });
+        }
+      });
+    }
+    // 紧挨着的两段（一段词跨了链接、加粗的边界）合成一条；隔开的词保持分开
+    lines.sort(function (a, b) { return a.top - b.top || a.left - b.left; });
+    var merged = [];
+    lines.forEach(function (r) {
+      var last = merged[merged.length - 1];
+      if (last && Math.abs(last.top - r.top) < 4 && Math.abs(last.bottom - r.bottom) < 6 && r.left - last.right < 2 && r.left >= last.left) {
+        last.right = Math.max(last.right, r.right);
+        last.top = Math.min(last.top, r.top);
+        last.bottom = Math.max(last.bottom, r.bottom);
+      } else {
+        merged.push(r);
+      }
+    });
+    return { lines: merged, media: media };
+  }
+
+  // ── 涂黑 ─────────────────────────────────────────────────────────────
+  function redact(content) {
+    var header = document.querySelector(".md-header");
+    var top = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+    var bottom = innerHeight;
+    var found = measure(content, top, bottom);
+    if (getComputedStyle(content).position === "static") content.style.position = "relative";
+    var box = content.getBoundingClientRect();
+    var overlay = document.createElement("div");
+    overlay.className = "gg-redact";
+    var height = Math.max(1, bottom - top), html = "";
+
+    function bar(r, extra, minHeight) {
+      // 文字行的框比字高一点，上下各收一点，看起来更像涂在字上
+      var pad = minHeight ? 0 : Math.min(2, (r.bottom - r.top) * 0.08);
+      var delay = Math.max(0, (r.top - top) / height) * SWEEP + Math.random() * 80;
+      var duration = 160 + Math.min(1, (r.right - r.left) / Math.max(1, box.width)) * 200;
+      return '<span class="gg-bar' + extra + '" style="left:' + (r.left - box.left).toFixed(1) + "px;top:"
+        + (r.top - box.top + pad).toFixed(1) + "px;width:" + (r.right - r.left).toFixed(1) + "px;height:"
+        + Math.max(2, r.bottom - r.top - 2 * pad).toFixed(1) + "px;animation-delay:" + Math.round(delay)
+        + "ms;animation-duration:" + Math.round(duration) + 'ms"></span>';
+    }
+    found.media.forEach(function (r) { html += bar(r, " gg-media", true); });
+    found.lines.slice(0, MAX_BARS).forEach(function (r) { html += bar(r, ""); });
+    overlay.innerHTML = html;
+    content.append(overlay);
+  }
+
+  // ── 换页 ─────────────────────────────────────────────────────────────
+  var path = location.pathname;
+  var redactTimer, cleanupTimer;
+
+  window.location$.subscribe(function (url) {
+    if (url.pathname === path) return;
+    path = url.pathname;
+    clearTimeout(cleanupTimer);
+    clearTimeout(redactTimer);
+    root.classList.remove("gg-faded");
+    var content = document.querySelector(".md-content");
+    redactTimer = setTimeout(function () {
+      if (!content || !content.isConnected || content.querySelector(":scope > .gg-redact")) return;
+      content.classList.add("gg-redacting");  // 先标记，免得淡入的样式套到旧正文上
+      root.classList.add("gg-faded");
+      redact(content);
+    }, REDACT_DELAY);
+  });
+
+  window.document$.subscribe(function () {
+    clearTimeout(redactTimer);
+    path = location.pathname;
+    if (!root.classList.contains("gg-faded")) return;
+    // 换上新页面后浏览器常要忙一阵（排版、运行脚本），动画会推迟开始，
+    // 所以等动画真正播完再去掉 gg-faded；定时器只是保底（动画被系统设置关掉时不会有 animationend）
+    var content = document.querySelector(".md-content");
+    var done = function (e) {
+      if (e && e.target !== content) return;  // 正文里其它元素的动画也会冒泡上来
+      clearTimeout(cleanupTimer);
+      if (content) content.removeEventListener("animationend", done);
+      root.classList.remove("gg-faded");
+    };
+    if (content) content.addEventListener("animationend", done);
+    cleanupTimer = setTimeout(done, FADE_IN + 1000);
+  });
+})();

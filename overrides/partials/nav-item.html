@@ -1,0 +1,203 @@
+{#-
+  复制自 Zensical（zensical-ui 0.0.44）的 partials/nav-item.html。改动有三处，都标了「gg：」：
+  0. 图标改用 css/nav-icons.css 的遮罩图，不内嵌 SVG。
+  1. 收起（pruned）的文件夹加 data-gg-path、data-gg-level，js/nav-lazy.js 点它时就地展开，不再跳到文件夹首页。
+  2. 当前所在的大文件夹（有首页、超过 GG_LIMIT 项）只输出当前页前后 GG_RADIUS 项，
+     两头各放一个「还有 N 项」的链接指向文件夹首页（首页的条目清单列着全部条目）；
+     js/nav-lazy.js 再从 site/nav/*.json 把省掉的条目补回来。没有 JS 的访客和爬虫照样能用这些链接。
+  升级 Zensical 后要和新版的同名文件对比，见 MAINTAINING.md 的「升级 Zensical」。
+-#}
+
+{% macro render_status(nav_item, type) %}
+  {% set class = "md-status md-status--" ~ type %}
+  {% if config.extra.status and config.extra.status[type] %}
+    <span class="{{ class }}" title="{{ config.extra.status[type] }}">
+    </span>
+  {% else %}
+    <span class="{{ class }}"></span>
+  {% endif %}
+{% endmacro %}
+{% macro render_title(nav_item, ref) %}
+  {% set ref = ref or nav_item %}
+  {{ ref.title or nav_item.title }}
+{% endmacro %}
+{% macro render_content(nav_item, ref) %}
+  {% set ref = ref or nav_item %}
+  {% if nav_item.meta and nav_item.meta.icon %}
+    {#- gg：图标不再内嵌 SVG，改用 css/nav-icons.css 里的遮罩图（构建时由 scripts/nav_data.py 生成），
+        每页能省下约 4 KB（gzip 后），图标文件只下载一次 #}
+    <span class="gg-nav-icon gg-i-{{ nav_item.meta.icon | replace('/', '-') }}"></span>
+  {% endif %}
+  <span class="md-ellipsis">
+    {{ render_title(nav_item, ref) }}
+    {% if nav_item.meta and nav_item.meta.subtitle %}
+      <br>
+      <small>{{ nav_item.meta.subtitle }}</small>
+    {% endif %}
+  </span>
+  {% if nav_item.meta and nav_item.encrypted %}
+    {{ render_status(nav_item, "encrypted") }}
+  {% endif %}
+  {% if nav_item.meta and nav_item.meta.status %}
+    {{ render_status(nav_item, nav_item.meta.status) }}
+  {% endif %}
+{% endmacro %}
+{% macro render_pruned(nav_item, ref, content) %}
+  {% set ref = ref or nav_item %}
+  {% set content = content or ref %}
+  {% set first = content if content.is_index else nav_item.children | first %}
+  {% if first and first.children %}
+    {{ render_pruned(first, ref, content) }}
+  {% else %}
+    <a href="{{ first.url | url }}" class="md-nav__link">
+      {{ render_content(content, ref) }}
+      {% if not content.is_index or nav_item.children | length > 1 %}
+        <span class="md-nav__icon md-icon"></span>
+      {% endif %}
+    </a>
+  {% endif %}
+{% endmacro %}
+{% macro render(nav_item, path, level, parent) %}
+  {% set class = "md-nav__item" %}
+  {% if nav_item.active %}
+    {% set class = class ~ " md-nav__item--active" %}
+  {% endif %}
+  {% if nav_item.pages %}
+    {% if page in nav_item.pages %}
+      {% set nav_item = page %}
+    {% endif %}
+  {% endif %}
+  {% if nav_item.children %}
+    {% set _ = namespace(index = none) %}
+    {% if "navigation.indexes" in features %}
+      {% for item in nav_item.children %}
+        {% if item.is_index and _.index is none %}
+          {% set _.index = item %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+    {% set index = _.index %}
+    {% if "navigation.tabs" in features %}
+      {% if level == 1 and nav_item.active %}
+        {% set class = class ~ " md-nav__item--section" %}
+        {% set is_section = true %}
+      {% endif %}
+      {% if "navigation.sections" in features %}
+        {% if level == 2 and parent.active %}
+          {% set class = class ~ " md-nav__item--section" %}
+          {% set is_section = true %}
+        {% endif %}
+      {% endif %}
+    {% elif "navigation.sections" in features %}
+      {% if level == 1 %}
+        {% set class = class ~ " md-nav__item--section" %}
+        {% set is_section = true %}
+      {% endif %}
+    {% endif %}
+    {% if "navigation.prune" in features %}
+      {% if not is_section and not nav_item.active %}
+        {% set class = class ~ " md-nav__item--pruned" %}
+        {% set is_pruned = true %}
+      {% endif %}
+    {% endif %}
+    {#- gg：收起的文件夹记下编号和层级 #}
+    <li class="{{ class }} md-nav__item--nested"{% if is_pruned %} data-gg-path="{{ path }}" data-gg-level="{{ level }}"{% endif %}>
+      {% if not is_pruned %}
+        {% set checked = "checked" if nav_item.active %}
+        {% if "navigation.expand" in features and not checked %}
+          {% set indeterminate = "md-toggle--indeterminate" %}
+        {% endif %}
+        <input class="md-nav__toggle md-toggle {{ indeterminate }}" type="checkbox" id="{{ path }}" {{ checked }}>
+        {% if not index %}
+          {% set tabindex = "0" if not is_section %}
+          <label class="md-nav__link" for="{{ path }}" id="{{ path }}_label" tabindex="{{ tabindex }}">
+            {{ render_content(nav_item) }}
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        {% else %}
+          {% set class = "md-nav__link--active" if index.active %}
+          <div class="md-nav__link md-nav__container">
+            <a href="{{ index.url | url }}" class="md-nav__link {{ class }}">
+              {{ render_content(index, nav_item) }}
+            </a>
+            {% if nav_item.children | length > 1 %}
+              {% set tabindex = "0" if not is_section %}
+              <label class="md-nav__link {{ class }}" for="{{ path }}" id="{{ path }}_label" tabindex="{{ tabindex }}">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            {% endif %}
+          </div>
+        {% endif %}
+        {% if not index or nav_item.children | length > 1 %}
+          <nav class="md-nav" data-md-level="{{ level }}" aria-labelledby="{{ path }}_label" aria-expanded="{{ nav_item.active | tojson }}">
+            <label class="md-nav__title" for="{{ path }}">
+              <span class="md-nav__icon md-icon"></span>
+              {{ render_title(nav_item) }}
+            </label>
+            {#- gg：当前所在的大文件夹只输出当前页前后几项（lo..hi，按 loop.index 计） #}
+            {% set GG_LIMIT = 30 %}{% set GG_RADIUS = 10 %}{#- gg：截断阈值和窗口半径 #}
+            {% set gg = namespace(lo=1, hi=nav_item.children | length, before=0, after=0) %}
+            {% if index and nav_item.active and nav_item.children | length > GG_LIMIT %}
+              {% for item in nav_item.children %}
+                {% if item.active %}
+                  {% set gg.lo = loop.index - GG_RADIUS %}
+                  {% set gg.hi = loop.index + GG_RADIUS %}
+                {% endif %}
+              {% endfor %}
+              {% if gg.lo < 1 %}{% set gg.lo = 1 %}{% endif %}
+              {% if gg.hi > nav_item.children | length %}{% set gg.hi = nav_item.children | length %}{% endif %}
+              {% for item in nav_item.children %}
+                {% if item != index and loop.index < gg.lo %}{% set gg.before = gg.before + 1 %}{% endif %}
+                {% if item != index and loop.index > gg.hi %}{% set gg.after = gg.after + 1 %}{% endif %}
+              {% endfor %}
+            {% endif %}
+            <ul class="md-nav__list" data-md-scrollfix{% if gg.before or gg.after %} data-gg-path="{{ path }}" data-gg-level="{{ level }}" data-gg-lo="{{ gg.lo }}" data-gg-hi="{{ gg.hi }}"{% endif %}>
+              {% if gg.before %}
+                <li class="md-nav__item gg-nav-more"><a href="{{ index.url | url }}" class="md-nav__link"><span class="md-ellipsis">前面还有 {{ gg.before }} 项</span></a></li>
+              {% endif %}
+              {% for item in nav_item.children %}
+                {% if (not index or item != index) and loop.index >= gg.lo and loop.index <= gg.hi %}
+                  {{ render(item, path ~ "_" ~ loop.index, level + 1, nav_item) }}
+                {% endif %}
+              {% endfor %}
+              {% if gg.after %}
+                <li class="md-nav__item gg-nav-more"><a href="{{ index.url | url }}" class="md-nav__link"><span class="md-ellipsis">后面还有 {{ gg.after }} 项</span></a></li>
+              {% endif %}
+            </ul>
+          </nav>
+        {% endif %}
+      {% else %}
+        {{ render_pruned(nav_item, none, index) }}
+      {% endif %}
+    </li>
+  {% elif nav_item.active %}
+    <li class="{{ class }}">
+      {% set toc = page.toc %}
+      {% if config.theme.variant == "classic" %}
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      {% endif %}
+      {% set first = toc | first %}
+      {% if first and first.level == 1 %}
+        {% set toc = first.children %}
+      {% endif %}
+      {% if toc %}
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          {{ render_content(nav_item) }}
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      {% endif %}
+      <a href="{{ nav_item.url | url }}" class="md-nav__link md-nav__link--active">
+        {{ render_content(nav_item) }}
+      </a>
+      {% if toc %}
+        {% include "partials/toc.html" %}
+      {% endif %}
+    </li>
+  {% else %}
+    <li class="{{ class }}">
+      <a href="{{ nav_item.url | url }}" class="md-nav__link">
+        {{ render_content(nav_item) }}
+      </a>
+    </li>
+  {% endif %}
+{% endmacro %}

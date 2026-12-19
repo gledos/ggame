@@ -80,6 +80,14 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="像素画：档案架、屏幕里被马赛克遮住的游戏怪物，以及被涂黑的存档文件">
   <meta name="twitter:card" content="summary_large_image">
+  {#- 正文里有放在 media.gledos.science 的图片、视频时，提前和它建立连接，第一张图能早一点开始下载 #}
+  {%- if page.content and "https://media.gledos.science/" in page.content %}
+  <link rel="preconnect" href="https://media.gledos.science">
+  {%- endif %}
+  {#- 整站目录数据，构建后由 scripts/nav_data.py 拆成 site/nav/*.json 并从主页删掉 #}
+  {%- if page.url == "index.html" %}
+  {% include "partials/nav-data.html" %}
+  {%- endif %}
 {% endblock %}
 
 {% block styles %}
