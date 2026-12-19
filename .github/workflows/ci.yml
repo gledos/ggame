@@ -76,6 +76,10 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
-      - run: npx --yes wrangler@4 deploy
+      # 日志是公开的：把 workers.dev 地址（含账户子域）遮掉再输出
+      - run: |
+          set -o pipefail
+          npx --yes wrangler@4 deploy 2>&1 | sed -E 's#[A-Za-z0-9.-]+\.workers\.dev#<workers.dev 地址>#g'
+        shell: bash
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
