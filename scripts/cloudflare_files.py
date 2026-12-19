@@ -45,7 +45,7 @@ HEADERS = """\
   ! Cache-Control
   Cache-Control: public, max-age=3600
 
-https://:subdomain.workers.dev/*
+https://:worker.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
 """
 

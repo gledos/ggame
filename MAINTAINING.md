@@ -97,7 +97,7 @@ python3 scripts/serve-preview.py
 
 ### Cloudflare（Workers 静态资源）
 
-网站正在从 GitHub Pages 迁到 Cloudflare Workers 静态资源，好处是 brotli 压缩，以及能按文件类型设缓存：带哈希的主题文件和 Pagefind 分片缓存一年，`css/`、`js/` 一小时，HTML 每次向 Cloudflare 确认（没改过只回 304）。配置在 `wrangler.jsonc`，缓存头和重定向由构建最后的 `scripts/cloudflare_files.py` 写进 `site/_headers`、`site/_redirects`，不要手改 `site/` 里的这两个文件。
+网站由 Cloudflare Workers 静态资源提供（2026-12-19 从 GitHub Pages 切换过来）。好处主要是缓存能按文件类型设：带哈希的主题文件和 Pagefind 分片缓存一年，`css/`、`js/` 一小时，HTML 每次向 Cloudflare 确认（没改过只回 304）。压缩体积和 GitHub Pages 的 gzip 差不多：Cloudflare 的 brotli 让 HTML 小 3–5%，JS、CSS 反而略大，浏览器会自己选。访客到 Cloudflare 这一段自动用后量子混合密钥交换（X25519MLKEM768），不用设置。配置在 `wrangler.jsonc`，缓存头和重定向由构建最后的 `scripts/cloudflare_files.py` 写进 `site/_headers`、`site/_redirects`，不要手改 `site/` 里的这两个文件。
 
 - `html_handling` 设为 `none`：Cloudflare 默认会把 `/xxx.html` 重定向到 `/xxx`，和本站的链接、canonical、站点地图都对不上。代价是首页 `/` 和文件夹地址（`/game/`、`/game`）要靠 `_redirects` 补：首页内部改指 `index.html`，文件夹 301 到 `…/index.html`。新增文件夹时脚本会自动加上。
 - 找不到的地址返回 `404.html`，状态码 404。
@@ -105,10 +105,10 @@ python3 scripts/serve-preview.py
 - CI 的 `deploy-cloudflare` 任务在 `master` 构建、检查通过后运行 `npx wrangler@4 deploy`。令牌存在 GitHub 仓库的 `cloudflare` 环境里（Settings → Environments），环境设成只有 `master` 分支能用：PR 的构建（包括 fork 来的）读不到令牌，合并之后才部署。所以在手机上的 GitHub 里合并 PR 也会自动部署，不需要电脑。账户 ID 写在 `wrangler.jsonc` 里，它不是机密。用 GitHub Actions 构建、只把结果上传给 Cloudflare，不占 Cloudflare 的构建次数（Workers Builds 免费版每月 3,000 分钟），构建环境也和 PR 检查完全一样。
 - 本地模拟 Cloudflare：构建后运行 `npx --yes wrangler@4 dev --port 8787`，用 curl 看状态码、重定向和缓存头。
 
-切换步骤（要在 Cloudflare 和 GitHub 上操作，按顺序）：
+现在的设置（换令牌、换域名时照着核对）：
 
-1. 打开 [预填好的令牌页面](https://dash.cloudflare.com/?to=/:account/api-tokens&permissionGroupKeys=%5B%7B%22key%22%3A%22workers_scripts%22%2C%22type%22%3A%22edit%22%7D%5D&name=ggame%20GitHub%20deploy)（账户令牌，不挂在个人账号上；权限只有「Workers 脚本：编辑」），选 gledos.science 所在的账户，一路「继续」到「创建」，复制令牌。令牌只显示这一次，不用另存。
-2. 在终端运行 `gh secret set CLOUDFLARE_API_TOKEN --env cloudflare --repo gledos/ggame`，粘贴令牌后回车（输入时不显示）。`cloudflare` 环境已经建好，只有 `master` 分支能用；以后换令牌也只重复这两步。
-3. 合并后 CI 会部署到 `ggame.<账户子域>.workers.dev`（这个地址带 `X-Robots-Tag: noindex`），在那里检查首页、条目、文件夹地址、搜索和 404。
-4. 删掉 DNS 里 `ggame` 指向 `gledos.github.io` 的 CNAME，在 `wrangler.jsonc` 加上 `"routes": [{ "pattern": "ggame.gledos.science", "custom_domain": true }]` 再部署（或在 Workers 设置里添加自定义域名）。Cloudflare 会自动建 DNS 记录和证书。
-5. 观察几天没问题后，再删掉 `ci.yml` 里 GitHub Pages 的上传和部署，关掉仓库的 Pages。要退回，只需删掉自定义域名，把 CNAME 改回 `gledos.github.io`。
+- 令牌：账户令牌，权限只有「Workers 脚本：编辑」，存在 GitHub 仓库 `cloudflare` 环境的 secret `CLOUDFLARE_API_TOKEN` 里，环境只允许 `master`。换令牌：打开 [预填好的令牌页面](https://dash.cloudflare.com/?to=/:account/api-tokens&permissionGroupKeys=%5B%7B%22key%22%3A%22workers_scripts%22%2C%22type%22%3A%22edit%22%7D%5D&name=ggame%20GitHub%20deploy) 建新令牌，再运行 `gh secret set CLOUDFLARE_API_TOKEN --env cloudflare --repo gledos/ggame` 粘贴进去。
+- 域名：`ggame.gledos.science` 在 Cloudflare 后台挂在 Worker `ggame` 上（Workers → ggame → 设置 → 域名和路由），DNS 记录由 Cloudflare 自动管理。不写进 `wrangler.jsonc`，所以令牌不需要区域权限。
+- `workers.dev` 测试地址和预览地址都关掉了（`wrangler.jsonc` 的 `workers_dev`、`preview_urls`），地址里有账户子域；CI 日志里也会把 workers.dev 地址遮掉。
+- 区域 gledos.science 开了「始终使用 HTTPS」，最低 TLS 1.2。这两项对整个区域生效，包括 media.gledos.science。
+- GitHub Pages 的构建和部署还留在 `ci.yml` 里，作为备用。要退回：在 Cloudflare 后台删掉 Worker 的自定义域名，再加回 `ggame` → `gledos.github.io` 的 CNAME（仅 DNS）。观察一段时间没问题后，删掉 `ci.yml` 里 GitHub Pages 的上传和部署，关掉仓库的 Pages。

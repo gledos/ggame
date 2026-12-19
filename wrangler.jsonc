@@ -13,6 +13,9 @@
     "html_handling": "none",
     "not_found_handling": "404-page"
   },
-  // 先用 ggame.<账户子域>.workers.dev 测试；确认没问题后再接上正式域名，见 MAINTAINING.md「Cloudflare」
-  "workers_dev": true
+  // 正式域名 ggame.gledos.science 是在 Cloudflare 后台挂上的（Workers → ggame → 域名），不写在这里：
+  // 写进来的话 wrangler 每次部署都要改域名，令牌就得多给区域权限。
+  // 不开 workers.dev 测试地址和预览地址（地址里有账户子域，日志又是公开的）
+  "workers_dev": false,
+  "preview_urls": false
 }
