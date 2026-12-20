@@ -20,7 +20,9 @@ def main() -> None:
     locs = re.findall(r"<loc>[^<]+</loc>", text)
     if not locs:
         raise SystemExit("split_sitemap：site/sitemap.xml 里没有地址，构建可能失败了")
-    (SITE / "sitemap-full.xml").write_text(text, encoding="utf-8")
+    # 标题索引仅用于导航，保留在主题的地址列表中。
+    public = re.sub(r"<url>\s*<loc>https://[^/]+/catalog\.html</loc>.*?</url>\s*", "", text, flags=re.S)
+    (SITE / "sitemap-full.xml").write_text(public, encoding="utf-8")
     slim = ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + "".join(f"<url>{loc}</url>\n" for loc in locs)

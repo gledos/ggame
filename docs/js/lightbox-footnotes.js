@@ -3,7 +3,7 @@
   "use strict";
 
   function scan() {
-    var images = document.querySelectorAll("article a.glightbox > img[data-footnote]");
+    var images = document.querySelectorAll("article a:is(.glightbox, .gg-archived-image) > img[data-footnote]");
     if (!images.length) return;
     var numbers = new Map();
     document.querySelectorAll("article .footnote > ol > li").forEach(function (item, index) {
@@ -13,13 +13,21 @@
       var id = "fn:" + img.dataset.footnote;
       var number = numbers.get(id);
       if (!number) return;
-      var caption = document.createElement("span");
-      caption.textContent = img.alt;
       var link = document.createElement("a");
       link.className = "gg-lightbox-note";
       link.href = "#" + encodeURIComponent(id).replace("%3A", ":");
       link.textContent = "[" + number + "]";
       link.setAttribute("aria-label", "查看图片来源，脚注 " + number);
+      if (img.parentElement.classList.contains("gg-archived-image")) {
+        if (img.parentElement.nextElementSibling?.matches("sup[data-gg-source]")) return;
+        const ref = document.createElement("sup");
+        ref.dataset.ggSource = "";
+        ref.appendChild(link);
+        img.parentElement.after(ref);
+        return;
+      }
+      var caption = document.createElement("span");
+      caption.textContent = img.alt;
       caption.appendChild(link);
       img.parentElement.dataset.title = caption.innerHTML;
     });

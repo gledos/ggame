@@ -6,6 +6,7 @@
 // 地址里的 #blog-pN 照样写进历史记录：浏览器前进、后退（popstate）和直接打开带 #blog-pN 的网址也能切到对应页。
 (() => {
   "use strict";
+  if (document.documentElement.hasAttribute("data-gg-archive")) return;
 
   function show(listing, number, scroll) {
     const pages = listing.querySelectorAll("[data-blog-page]");

@@ -8,6 +8,7 @@
 // 滑块渲染好之前是隐藏的，所以这一步不会让页面跳动。
 (() => {
   "use strict";
+  if (document.documentElement.hasAttribute("data-gg-archive")) return;
 
   const SRC = "https://media.gledos.science/lib/img-comparison-slider@8.0.7/index.js";
   let loaded = false;

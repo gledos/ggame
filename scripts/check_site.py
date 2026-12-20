@@ -155,10 +155,15 @@ def main():
     if (SITE / "CNAME").read_text().strip() != domain:
         raise SystemExit("site/CNAME 的域名和 docs/CNAME 不一致：不要改 docs/CNAME。")
 
-    pages = ElementTree.parse(SITE / "sitemap-full.xml").findall(".//{*}loc")
-    slim = [loc.text for loc in ElementTree.parse(SITE / "sitemap.xml").findall(".//{*}loc")]
-    if slim != [loc.text for loc in pages]:
-        raise SystemExit("site/sitemap.xml（只有地址，给主题用）和 sitemap-full.xml 的地址不一致：scripts/split_sitemap.py 要在改站点地图的脚本之后运行。")
+    pages = ElementTree.parse(SITE / "sitemap.xml").findall(".//{*}loc")
+    public = ElementTree.parse(SITE / "sitemap-full.xml").findall(".//{*}loc")
+    catalog = f"https://{domain}/catalog.html"
+    urls = [loc.text for loc in pages]
+    if urls.count(catalog) != 1 or [url for url in urls if url != catalog] != [loc.text for loc in public]:
+        raise SystemExit("主题用的 sitemap.xml 应比 sitemap-full.xml 只多一个 catalog.html。")
+    index = (SITE / "catalog.html").read_text(encoding="utf-8")
+    if '<meta name="robots" content="noindex, follow">' not in index.partition("</head>")[0] or "data-pagefind-body" in index:
+        raise SystemExit("catalog.html 应设置 noindex, follow，并从 Pagefind 排除。")
     if not pages:
         raise SystemExit("站点地图是空的：构建可能失败了，重新运行 ./build-preview.sh 看报错。")
     descriptions = {}

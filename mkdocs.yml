@@ -380,7 +380,7 @@ extra_javascript:
 copyright: >
   由 gledos Lia green 创作的内容，如果没有另外声明，均为 CC0 许可协议。<br>
   本站使用 <a href="https://zensical.org/">Zensical</a> 生成，由 Cloudflare 托管。用到的开源项目见 <a href="/mkdocs/致谢.html">致谢</a>。<br>
-  <a href="#__consent">更改 Cookie 设置</a>
+  <a class="gg-consent-link" href="#__consent">更改 Cookie 设置</a>
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 试过但没有采用的设置

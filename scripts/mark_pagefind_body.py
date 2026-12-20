@@ -3,7 +3,7 @@
 Zensical's article template is compiled into the package, so the attribute is added
 to the built HTML. A wrapper <div> in overrides/partials/content.html would break the
 theme's direct-child rules such as `.md-content__inner>pre`. Pages without the article
-(redirect stubs from mkdocs-redirects) and 404.html are left unmarked, so Pagefind
+(redirect stubs from mkdocs-redirects) and the 404 and catalog pages are left unmarked, so Pagefind
 skips them.
 """
 from pathlib import Path
@@ -14,7 +14,7 @@ MARKED = '<article class="md-content__inner md-typeset" data-pagefind-body>'
 
 marked = 0
 for page in site.rglob("*.html"):
-    if page == site / "404.html":
+    if page in (site / "404.html", site / "catalog.html"):
         continue
     html = page.read_text(encoding="utf-8")
     if html.count(ARTICLE) == 1:

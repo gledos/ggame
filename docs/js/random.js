@@ -4,6 +4,7 @@
 // 页面加载时什么都不做，点击时才去读站点地图；读不到就照链接原来的地址走（游戏板块首页）。
 (() => {
   "use strict";
+  if (document.documentElement.hasAttribute("data-gg-archive")) return;
 
   const base = __md_scope;  // 主题已处理各级目录和 404 页的根路径
 

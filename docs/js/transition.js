@@ -8,6 +8,7 @@
 // 只在同一页里跳小节（地址只有 # 后面不同）时什么也不做。
 (function () {
   "use strict";
+  if (document.documentElement.hasAttribute("data-gg-archive")) return;
 
   var REDACT_DELAY = 80;  // 毫秒：新页面这么久还没到才开始涂黑
   var SWEEP = 650;         // 毫秒：黑条从第一条扫到底部用的时间

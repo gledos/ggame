@@ -107,7 +107,7 @@ app《<ruby>逆统战：烽火<rt>逆統戰：烽火</rt></ruby>》。并表示�
 > **特此通报，望全体员工引以为戒，坚守岗位底线，以高度的责任感和使命感，共同守护企业社会形象和声誉，**
 > **保证业务健康可持续发展。**
 
-<blockquote class="twitter-tweet" data-media-max-width="560"><p lang="zh" dir="ltr">近日，37手游旗下游戏《时光杂货店》的广告，因包含“回收地沟油”“城管没收摊贩水果”等内容，引发争议。有网民认为“这广告不是挺贴切真实生活吗？哪不对了？”还有网民认为广告内容夸大抹黑。<br> 4月21日，37手游人力资源部通报：游戏使用了违背社会公序良俗的素材，多人被处理。 <a href="https://t.co/WcvAhHoaRH">pic.twitter.com/WcvAhHoaRH</a></p>&mdash; 李老师不是你老师 (@whyyoutouzhele) <a href="https://twitter.com/whyyoutouzhele/status/1915720855788896343">April 25, 2025</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+<blockquote class="twitter-tweet" data-media-max-width="560"><p lang="zh" dir="ltr">近日，37手游旗下游戏《时光杂货店》的广告，因包含“回收地沟油”“城管没收摊贩水果”等内容，引发争议。有网民认为“这广告不是挺贴切真实生活吗？哪不对了？”还有网民认为广告内容夸大抹黑。<br> 4月21日，37手游人力资源部通报：游戏使用了违背社会公序良俗的素材，多人被处理。 <a href="https://t.co/WcvAhHoaRH">pic.twitter.com/WcvAhHoaRH</a></p>&mdash; 李老师不是你老师 (@whyyoutouzhele) <a href="https://twitter.com/whyyoutouzhele/status/1915720855788896343">April 25, 2025</a></blockquote> <template data-gg-live><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script></template>
 
 ### 捞女游戏
 

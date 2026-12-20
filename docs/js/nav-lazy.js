@@ -8,6 +8,17 @@
 // 数据和页面对不上（例如缓存里是旧数据）时，先强制重新下载一次，仍对不上就退回原来的链接跳转。
 (function () {
   "use strict";
+  const archive = document.documentElement.dataset.ggArchive;
+  if (archive === "preview") {
+    // 仅本地模拟时保留参数。真实存档由回放服务重写链接。
+    for (const link of document.querySelectorAll('a[href]:not([href^="#"])')) {
+      if (link.origin !== location.origin || !/(?:\.html|\/)$/.test(link.pathname)) continue;
+      const query = new URLSearchParams(link.search);
+      query.set("archive", "1");
+      link.search = query.toString();
+    }
+  }
+  if (archive) return;
 
   var base = __md_scope;  // 主题已处理各级目录和 404 页的根路径
   var cache = {};

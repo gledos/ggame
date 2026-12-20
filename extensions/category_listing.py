@@ -126,6 +126,31 @@ def render_recent(limit):
             + "".join(cards) + '</div></div>')
 
 
+def render_catalog():
+    """单页标题索引。普通链接在不执行脚本的存档中也能浏览。"""
+    groups = {}
+    for path in sorted(entry_pages()):
+        rel = path.relative_to(DOCS)
+        meta = read_meta(path) or {}
+        title = str(meta.get("title_full") or meta.get("title") or path.stem)
+        url = quote(rel.with_suffix(".html").as_posix())
+        groups.setdefault(rel.parts[0], []).append((title, url))
+    info = sections()
+    jumps, blocks = [], []
+    for folder, items in groups.items():
+        name = escape(info.get(folder, {}).get("title") or folder)
+        anchor = "catalog-" + escape(folder)
+        jumps.append(f'<a class="gg-tag-chip" href="#{anchor}">{name}（{len(items)}）</a>')
+        links = "".join(f'<li><a href="{url}">{escape(title)}</a></li>'
+                        for title, url in sorted(items, key=lambda item: item[0].casefold()))
+        blocks.append(f'<section><h2 id="{anchor}">{name}</h2><ul>{links}</ul></section>')
+    return ('<div class="gg-catalog">'
+            '<div class="gg-catalog-tools" hidden><label class="gg-searchbar">'
+            '<input type="search" aria-label="筛选条目标题" placeholder="输入标题关键词" autocomplete="off">'
+            '</label><span role="status"></span></div>'
+            '<nav aria-label="跳到板块">' + "".join(jumps) + '</nav>' + "".join(blocks) + '</div>')
+
+
 def render_listing(category):
     folder = DOCS / category
     entries = []
@@ -174,6 +199,9 @@ class CategoryListings(Preprocessor):
         for index, line in enumerate(lines):
             if "{{ " in line and COUNTS.search(line):
                 line = lines[index] = COUNTS.sub(lambda found: count(found[1]), line)
+            if line.strip() == "{{ entry_catalog }}":
+                lines[index] = self.md.htmlStash.store(render_catalog())
+                continue
             if SECTION_MAP.fullmatch(line):
                 lines[index] = self.md.htmlStash.store(render_section_map())
                 continue
