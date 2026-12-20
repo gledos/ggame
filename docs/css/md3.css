@@ -949,6 +949,14 @@ html body .glightbox-clean .gslide-title {
 
 html body .glightbox-clean .gslide-title:last-child { margin-bottom: 0; }
 
+html body .glightbox-clean .gg-lightbox-note {
+    color: var(--gg-primary);
+    font-size: .85em;
+    font-weight: 600;
+    vertical-align: super;
+    padding: .35em;
+}
+html body .glightbox-clean .gg-lightbox-note:hover { text-decoration: underline; }
 html body .glightbox-clean .gslide-desc {
     font-family: inherit;
     font-size: var(--gg-font-label-m);

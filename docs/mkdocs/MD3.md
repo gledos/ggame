@@ -1,7 +1,7 @@
 ---
 title: Material Design 3 视觉
 description: "游戏和谐 Wiki 按 Material Design 3 重做的外观：设计原则，颜色、圆角、字阶、状态层、动效、间距等设计变量，按钮、标签、列表、提示框、脚注等组件的用法，并把每个组件和 Zensical 原生样式并排渲染对比。"
-date: "2026-12-20T17:37:12"
+date: "2026-12-20T19:53:00"
 dateCreated: "2026-12-19T21:27:09"
 ---
 
@@ -394,9 +394,9 @@ Zensical 原生的按钮是 `.md-button`，本站已不再使用。
 
 ### 图片灯箱
 
-点正文里的图片会打开灯箱（Zensical 自带的 GLightbox，本站只用 CSS 改了外观）：遮罩更深，宽窗口时图片和说明合成一张大圆角卡片，关闭、上一张、下一张是圆形的色调按钮；窄窗口时照 GLightbox 原来的做法左右滑动换图。点下面的海报试试：[^poster]
+点正文里的图片会打开灯箱（Zensical 自带的 GLightbox）：遮罩更深，宽窗口时图片和说明合成一张大圆角卡片，关闭、上一张、下一张是圆形的色调按钮；窄窗口时照 GLightbox 原来的做法左右滑动换图。图片加上 `{data-footnote="poster"}` 后，灯箱说明末尾会显示本页脚注 `[^poster]` 的编号。点编号会关闭灯箱，跳到图片来源。可以点下面的海报试试。[^poster]
 
-![《天降》海报。宽窗口里，图片和这段说明合成一张圆角卡片。](https://media.gledos.science/ggame/video/天降/Falling_from_the_Sky.webp){ width="240" }
+![《天降》海报。宽窗口里，图片和这段说明合成一张圆角卡片。](https://media.gledos.science/ggame/video/天降/Falling_from_the_Sky.webp){ width="240" data-footnote="poster" }
 
 ### 其它
 

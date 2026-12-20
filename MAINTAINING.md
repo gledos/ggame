@@ -58,6 +58,7 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 +   阅读设置由 `overrides/partials/settings-init.html` 在首屏恢复，`settings.html` 提供对话框，`docs/js/settings.js` 用 `__md_set("gg-settings", ...)` 保存偏好。主题色、字体、字号、行距、宽度、阅读模式和设置弹窗动效在 `docs/css/settings.css`。自选色用相对 OKLCH 配色，明暗切换时暂时停用独立过渡。改变文字排版后触发 `gg-layout-change`，让资料框重新计算环绕。外链开关用 `--gg-external-display` 控制 `scripts/link_icons.py` 生成的外链样式，文件类型图标独立保留。水波纹挂在选项的 `label` 上，文字样式只选中 `input + span`，避免影响波纹。搜索弹窗和换页动效也要遵守减少动效的偏好。
 +   按住水波纹（`docs/js/ripple.js`，样式在 `docs/css/ripple.css`）：照 Material Web 的 md-ripple 写，只在按下时运行。要给新组件加水波纹，把选择器加进脚本里的 `HOSTS`。搜索弹窗的 Shadow DOM 单独引入同一份样式，脚本通过 `composedPath()` 找到实际按下的按钮。左侧导航、右侧目录、顶栏按钮（菜单、LOGO、阅读设置、窄窗口的搜索、GitHub 仓库）也在里面，悬停叠 8% 状态层。
 +   黑幕（`docs/js/heimu.js`，样式在 `transition.css` 的「黑幕」一节，和换页涂黑共用墨色、缓动）：写法 `**文字**{: .heimu }` 或 `<span class="heimu">`。盖着时是小圆角墨块，悬停变浅、按下有水波纹；点一下（或 Tab 选中后按回车、空格）墨色从左往右擦掉，再点一下涂回去。盖上时文字要等墨色涂满再隐藏，不然像在给空白涂黑。旧的黑幕样式原来在 `overrides/main.html`，2026-12 移走。测试页 `docs/mkdocs/测试/黑幕.md`。
++   灯箱来源脚注：图片加 `{data-footnote="标签"}`，标签与本页的 `[^标签]` 对应。如果正文中没有引用这条脚注，给第一张引用它的图片加 `id="fnref:标签"` 供脚注回跳。`docs/js/lightbox-footnotes.js` 每次换页后按脚注列表给灯箱说明加上编号，关闭灯箱后才跳到脚注。升级后检查 GLightbox 的 `data-title`、`.gclose` 和脚注的 `fn:` 锚点。
 +   图片圆角：可点开放大的正文图片有圆角，带透明通道的（标志、图标）不切：SVG 按扩展名判断，位图由 `docs/js/image-alpha.js` 加载后抽查像素，结果记在 localStorage（`gg-image-alpha`）。图床要保持 `Access-Control-Allow-Origin: *`，否则读不了像素，图片保持圆角。
 +   提示框套提示框：里面一层底色淡一级（同色系 3%），再往里一层回到原来的深浅，一层层交替（`md3.css`「提示框」一节）。
 +   回顶滚动由 `docs/js/back-top.js` 接管，时长 320 毫秒。主题继续管理按钮显隐。开启减少动效时直接回顶。
