@@ -180,8 +180,15 @@ rt {
     display: none;
 }
 
-.md-typeset details.abstract.inline.end img {
+/* 降低 display 的优先级，让主题能隐藏另一版标志。 */
+:where(.md-typeset details.abstract.inline.end) img {
     display: block;
+}
+[data-md-color-scheme=default] img.only-dark,
+[data-md-color-scheme=slate] img.only-light {
+    display: none;
+}
+.md-typeset details.abstract.inline.end img {
     margin: 0.2rem auto 0.4rem;
     max-width: 100%;
 }

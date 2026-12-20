@@ -79,6 +79,7 @@
     --link-icon-material-image-outline: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M19 19H5V5h14m0-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-5.04 9.29-2.75 3.54-1.96-2.36L6.5 17h11z%22/%3E%3C/svg%3E");
     --link-icon-material-video-outline: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M15 8v8H5V8zm1-2H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4V7a1 1 0 0 0-1-1%22/%3E%3C/svg%3E");
     --link-icon-material-file-pdf-box: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m-9.5 8.5c0 .8-.7 1.5-1.5 1.5H7v2H5.5V9H8c.8 0 1.5.7 1.5 1.5zm5 2c0 .8-.7 1.5-1.5 1.5h-2.5V9H13c.8 0 1.5.7 1.5 1.5zm4-3H17v1h1.5V13H17v2h-1.5V9h3zm-6.5 0h1v3h-1zm-5 0h1v1H7z%22/%3E%3C/svg%3E");
+    --link-icon-material-lock-outline: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12 17a2 2 0 0 1-2-2c0-1.11.89-2 2-2a2 2 0 0 1 2 2 2 2 0 0 1-2 2m6 3V10H6v10zm0-12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10c0-1.11.89-2 2-2h1V6a5 5 0 0 1 5-5 5 5 0 0 1 5 5v2zm-6-5a3 3 0 0 0-3 3v2h6V6a3 3 0 0 0-3-3%22/%3E%3C/svg%3E");
 }
 
 /* 站外链接：后面加外链箭头，位置和脚注编号一样高 */
@@ -411,4 +412,22 @@ article a:is([href$=".pdf" i]):not(.glightbox):not(.headerlink):not(.footnote-ba
     mask: var(--link-icon-material-file-pdf-box) center / contain no-repeat;
     content: "" / "（PDF）";
     margin-left: .15em;
+}
+
+/* 需登录：文字后依次显示外链箭头、锁 */
+article a.login-required[href^="http"]:not(.glightbox):not(.headerlink):not(.footnote-backref):not(.credits a)::after {
+    content: "" / "（需登录）";
+    display: inline-block;
+    width: 1.56em;
+    height: .9em;
+    margin-left: .05em;
+    vertical-align: .28em;
+    background-color: currentColor;
+    -webkit-mask: var(--link-icon-lucide-arrow-up-right) left center / .66em .66em no-repeat, var(--link-icon-material-lock-outline) right center / .86em .86em no-repeat;
+    mask: var(--link-icon-lucide-arrow-up-right) left center / .66em .66em no-repeat, var(--link-icon-material-lock-outline) right center / .86em .86em no-repeat;
+}
+[data-gg-hide-icons] article a.login-required[href^="http"]:not(.glightbox):not(.headerlink):not(.footnote-backref):not(.credits a)::after {
+    width: .9em;
+    -webkit-mask: var(--link-icon-material-lock-outline) right center / .86em .86em no-repeat;
+    mask: var(--link-icon-material-lock-outline) right center / .86em .86em no-repeat;
 }

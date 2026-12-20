@@ -74,6 +74,7 @@
 +   以 Internet Archive 为主；Archive Today 只在 Internet Archive 存不了或存不全时使用。
 +   两种都存不了的网站，只存 Zotero，并记入 [`scripts/archive/archive_unavailable.txt`](../scripts/archive/archive_unavailable.txt)，
     以后不再尝试。只有一种存不了时，也记下来，注明是哪一种（例如微信公众号文章只能存 Archive Today）。
++   清单中的「略」表示主动跳过该服务。SteamGridDB 的标志来源只保存到 Zotero，无需网络存档。
 
 ### Zotero 文件夹
 

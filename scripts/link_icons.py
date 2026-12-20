@@ -203,6 +203,28 @@ def main():
                    f'\n    content: "" / "（{label}）";\n    margin-left: .15em;\n}}')
     css.append("")
 
+    # 登录限制只标在明确指定的原文链接上。关闭外链装饰时仍保留访问条件。
+    lock = f"{var('material/lock-outline')} right center / .86em .86em no-repeat"
+    arrow = f"{var(EXTERNAL)} left center / .66em .66em no-repeat"
+    gated = f'article a.login-required[href^="http"]{SKIP}::after'
+    css += ["/* 需登录：文字后依次显示外链箭头、锁 */",
+            f'{gated} {{',
+            '    content: "" / "（需登录）";',
+            '    display: inline-block;',
+            '    width: 1.56em;',
+            '    height: .9em;',
+            '    margin-left: .05em;',
+            '    vertical-align: .28em;',
+            '    background-color: currentColor;',
+            f'    -webkit-mask: {arrow}, {lock};',
+            f'    mask: {arrow}, {lock};',
+            '}',
+            f'[data-gg-hide-icons] {gated} {{',
+            '    width: .9em;',
+            f'    -webkit-mask: {lock};',
+            f'    mask: {lock};',
+            '}', ""]
+
     head = ["/* 由 scripts/link_icons.py 生成，不要手改：改脚本里的表，再运行 uv run scripts/link_icons.py。 */",
             "/* 图标来自 Zensical 自带的图标库（Simple Icons、Material Design Icons、Lucide），以遮罩显示，颜色跟随链接文字。 */",
             "", ":root {"] + [f"    {v}: {data_uri(i)};" for i, v in vars_.items()] + ["}", ""]

@@ -497,8 +497,9 @@ def save_to_zotero(source: Source, collection: str, accessed: str, publisher_def
 
 
 def process(source: Source, keys: dict, qwen: Qwen, skip_at: bool) -> None:
-    status = footnote_mod.unavailable(source.url) or (False, False)
-    ia_blocked, at_blocked = status
+    ia_policy, at_policy = footnote_mod.archive_policy(source.url)
+    ia_blocked = ia_policy in ("否", "略")
+    at_blocked = at_policy in ("否", "略")
 
     gone = False
     try:
@@ -559,7 +560,10 @@ def process(source: Source, keys: dict, qwen: Qwen, skip_at: bool) -> None:
         except (RuntimeError, OSError, subprocess.TimeoutExpired) as error:
             source.notes.append(f"archive.today 失败：{error}")
     if not source.ia and not source.at:
-        source.notes.append("两种网络存档都没有成功；只存进 Zotero。确认存不了的话，把网站记进 archive_unavailable.txt")
+        if ia_blocked and at_blocked:
+            source.notes.append("按 archive_unavailable.txt 跳过两种网络存档；只存进 Zotero")
+        else:
+            source.notes.append("两种网络存档都没有成功；只存进 Zotero。确认存不了的话，把网站记进 archive_unavailable.txt")
 
 
 def main() -> None:
