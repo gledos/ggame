@@ -1,7 +1,7 @@
 """生成部署到 Cloudflare Workers 静态资源时用的三个文件，写进 site/（构建最后运行）。
 
 - site/_headers：缓存。带哈希的主题文件、Pagefind 索引分片一年不变（immutable）；
-  自己写的 css/、js/ 没有哈希，缓存一小时；HTML 和其它文件用 Cloudflare 默认值
+  自己写的 css/、js/ 由 asset_versions.py 在引用处加了 ?v=内容哈希，也缓存一年；HTML 和其它文件用 Cloudflare 默认值
   （max-age=0, must-revalidate，配合 ETag，没改过的页面只回 304）。
   workers.dev 测试地址加 noindex，免得被搜索引擎收录成重复站点。
   .md（每页的 Markdown 原文）和 .txt（llms.txt 等）补上 charset=utf-8：Cloudflare 按扩展名只给
@@ -41,11 +41,11 @@ HEADERS = """\
 
 /css/*
   ! Cache-Control
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=31536000, immutable
 
 /js/*
   ! Cache-Control
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=31536000, immutable
 
 /*.md
   ! Content-Type
