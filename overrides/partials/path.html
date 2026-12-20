@@ -1,7 +1,10 @@
-{% macro crumb(name, href, position) %}
+{#- gg：链接前加上该页在侧栏里的图标（css/nav-icons.css 的遮罩图），样式在 css/md3.css 的「面包屑导航」 -#}
+{% macro crumb(name, href, position, icon=none) %}
   <li class="md-path__item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
     {% if href %}
-      <a class="md-path__link" itemprop="item" href="{{ href | url }}"><span itemprop="name">{{ name | e }}</span></a>
+      <a class="md-path__link" itemprop="item" href="{{ href | url }}">
+        {%- if icon %}<span class="gg-nav-icon gg-i-{{ icon | replace('/', '-') }}" aria-hidden="true"></span>{% endif -%}
+        <span itemprop="name">{{ name | e }}</span></a>
     {% else %}
       <span class="md-ellipsis" aria-current="page" itemprop="name">{{ name | e }}</span>
     {% endif %}
@@ -12,11 +15,11 @@
 {% if page and page.url and not page.is_homepage and page.url != nav.homepage.url and "path" not in (page.meta.hide or []) %}
   <nav class="md-path" aria-label="面包屑导航">
     <ol class="md-path__list" itemscope itemtype="https://schema.org/BreadcrumbList">
-      {{ crumb("首页", nav.homepage.url, 1) }}
+      {{ crumb("首页", nav.homepage.url, 1, nav.homepage.meta.icon if nav.homepage.meta else none) }}
       {% set trail = namespace(position=2, names=[]) %}
       {% for section in page.ancestors | reverse %}
         {% for entry in section.children if entry.is_index and entry.url != page.url %}
-          {{ crumb(entry.title, entry.url, trail.position) }}
+          {{ crumb(entry.title, entry.url, trail.position, entry.meta.icon if entry.meta else none) }}
           {% set trail.position = trail.position + 1 %}
           {% set trail.names = trail.names + [entry.title] %}
         {% endfor %}

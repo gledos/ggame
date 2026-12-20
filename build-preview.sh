@@ -4,12 +4,22 @@ cd "$(dirname "$0")"
 # mkdocs.yml 按模块名加载 extensions/ 里的本地 Markdown 扩展
 export PYTHONPATH="$PWD/extensions${PYTHONPATH:+:$PYTHONPATH}"
 export PYTHONDONTWRITEBYTECODE=1
-uv run --isolated --python 3.12 --with-requirements requirements.txt zensical build --clean
+# ./build-preview.sh --drafts：本机预览时连 _ 开头的草稿一起构建（例如 docs/mkdocs/_环绕测试.md）。
+# 做法是复制一份去掉 draft_docs 的配置来构建；CI 和部署不加这个参数，草稿不会发布。
+CONFIG=mkdocs.yml
+if [ "${1:-}" = "--drafts" ]; then
+    CONFIG=.mkdocs-drafts.yml
+    awk '/^draft_docs:/ { skip = 1; next } skip && /^[^ ]/ { skip = 0 } !skip' mkdocs.yml > "$CONFIG"
+    trap 'rm -f .mkdocs-drafts.yml' EXIT
+fi
+uv run --isolated --python 3.12 --with-requirements requirements.txt zensical build --clean -f "$CONFIG"
 python3 scripts/compact_llms_index.py
+python3 scripts/tags_page.py          # 标签页：把 Zensical 的标签列表改写成筛选标签 + 分组列表
 # 侧栏：拆出目录数据 site/nav/*.json，生成图标样式 site/css/nav-icons.css（要读 Zensical 的图标库）
 uv run --isolated --python 3.12 --with-requirements requirements.txt python scripts/nav_data.py
 python3 scripts/mark_pagefind_body.py
 python3 scripts/image_attrs.py        # 正文图片：延迟加载，按 media/image-sizes.csv 补宽高
+python3 scripts/md3_native.py         # MD3 说明页的对比窗口：去掉本站样式的副本 mkdocs/MD3-native.html
 # 站内搜索：Pagefind 读 pagefind.yml，生成 site/pagefind/（extended 版带中文分词）
 uv run --isolated --python 3.12 --with "pagefind[extended]==1.6.0" python -m pagefind
 python3 scripts/pagefind_titles.py

@@ -284,6 +284,4 @@ icon: material/text
 
 text 即文字，一些书籍、文章等文字类型的内容，会被收录到此版块（文件夹）。
 
-> [!note]+ 最近更新
->
-> {{ blog_content text }}
+{{ blog_content text }}

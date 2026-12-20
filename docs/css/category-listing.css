@@ -1,53 +1,161 @@
+/* 条目列表（extensions/category_listing.py 生成）：首页的「最近更新」和各板块首页的条目列表共用。
+   MD3 列表：整行可点，行末有 › 箭头；标题是链接色；宽屏两栏、窄屏一栏。 */
+
+/* 和下面的内容（脚注等）隔开；切页时滚到列表顶部，留出页头的高度 */
+.md-typeset .category-listing {
+    margin-bottom: var(--gg-space-section);
+    scroll-margin-top: 3.6rem;
+}
+
+/* 每一页是一块浅色大圆角面板（首页的「最近更新」只有一页） */
 .category-listing [data-blog-page]:not([hidden]) {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-    gap: .65rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--gg-list-gap) var(--gg-list-pad);
+    padding: var(--gg-list-pad);
+    border-radius: var(--gg-radius-xl);
+    background: var(--gg-surface-container-low);
 }
+
+/* 没有脚本时把所有页都显示出来：写在列表 HTML 里的 <noscript><style> 中（extensions/category_listing.py）。
+   不能用 html.no-js：主题脚本在页面末尾才去掉 no-js，加载时会先显示全部分页再收起，看起来像闪了一下。 */
+
 .category-listing .blog-post {
     min-width: 0;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: .8rem;
+    padding: .6rem var(--gg-list-pad-end) .6rem var(--gg-list-pad-start);
+    border-radius: var(--gg-list-radius);
+    background: var(--gg-chevron) no-repeat var(--gg-list-chevron);
+    overflow-wrap: anywhere;
+    transition: background-color var(--gg-motion-fast);
+}
+
+.category-listing .blog-post:has(h3 a:hover),
+.category-listing .blog-post:focus-within {
+    background-color: var(--gg-state-hover);
+}
+
+/* 板块图标：圆形底色 + 侧栏用的同一个图标，颜色跟着分组（和主页目录、标签页、致谢页一样） */
+.category-listing .gg-entry__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--gg-list-icon);
+    height: var(--gg-list-icon);
+    border-radius: 50%;
+    background: var(--gg-container);
+    color: var(--gg-ink);
+}
+
+.category-listing .gg-entry__icon .gg-nav-icon {
+    width: var(--gg-list-icon-glyph);
+    height: var(--gg-list-icon-glyph);
+    opacity: 1;
+}
+
+.category-listing .gg-entry__body {
+    min-width: 0;
+    flex: 1;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    position: relative;
-    padding: .8rem .9rem;
-    border: 1px solid var(--md-default-fg-color--lightest);
-    border-radius: .55rem;
-    background-color: var(--md-default-bg-color);
-    box-shadow: 0 1px 3px rgb(0 0 0 / .06);
-    overflow-wrap: anywhere;
+    gap: .15rem;
 }
+
+.category-listing .post-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 .6rem;
+    font-size: var(--gg-font-label-m);
+    line-height: 1.4;
+    font-weight: var(--gg-weight-label);
+    letter-spacing: .02em;
+    color: var(--gg-ink, var(--gg-on-surface-variant));
+}
+
+.category-listing .post-section time {
+    color: var(--gg-on-surface-variant);
+    font-variant-numeric: tabular-nums;
+}
+
 .category-listing .blog-post h3 {
     margin: 0;
-    font-size: .84rem;
-    line-height: 1.55;
+    font-size: var(--gg-font-body-l);
+    line-height: 1.5;
+    font-weight: var(--gg-weight-title);
 }
-.category-listing .blog-post:has(a:hover),
-.category-listing .blog-post:focus-within {
-    border-color: var(--md-accent-fg-color);
-    box-shadow: var(--md-shadow-z1);
+
+.category-listing .blog-post h3 a {
+    color: var(--md-typeset-a-color);
+    text-decoration: none;
 }
-.category-listing .blog-post h3 a { color: inherit; text-decoration: none; }
+
+/* 整行可点：标题链接铺满整行 */
 .category-listing .blog-post h3 a::after {
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
     /* external_link_icon.css 给所有 href 含「/」的链接的 ::after 设了 height: 1em，
-       会把这层整卡可点的覆盖层压成一行高（首页和子文件夹条目的链接都含「/」） */
+       会把这层整行可点的覆盖层压成一行高（首页和子文件夹条目的链接都含「/」） */
     width: auto;
     height: auto;
     overflow: visible;
 }
-.category-listing .post-tags a { position: relative; }
-.category-listing .post-tags:not(:empty),
-.category-listing .blog-post p { margin: .3rem 0 0; }
-.category-listing .blog-post p:empty { display: none; }
-.category-listing .blog-post small {
-    padding-top: .45rem;
-    margin-top: auto;
-    color: var(--md-default-fg-color--light);
-    font-variant-numeric: tabular-nums;
+
+.category-listing .blog-post p {
+    margin: 0;
+    font-size: var(--gg-font-body-m);
+    line-height: 1.6;
+    color: var(--gg-on-surface-variant);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
 }
-.category-listing nav { margin: .8rem 0; text-align: center; }
-.category-listing nav a { display: inline-block; padding: .25em 1em; border-radius: 1em; }
-.category-listing nav [aria-current] { background: var(--md-typeset-a-color); color: white; }
+
+.category-listing .blog-post p:empty,
+.category-listing .post-tags:empty { display: none; }
+
+/* 标签（样式在 md3.css 的 .gg-tag-chip）：浮在整行链接上面，可以单独点 */
+.category-listing .post-tags:not(:empty) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem;
+    margin-top: .3rem;
+}
+
+.category-listing .post-tags a {
+    position: relative;
+    z-index: 1;
+    text-decoration: none;
+}
+
+/* 分页：MD3 的胶囊按钮 */
+.category-listing nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .3rem;
+    margin: .8rem 0;
+}
+
+.category-listing nav a {
+    display: inline-grid;
+    place-items: center;
+    min-width: var(--gg-btn-s);
+    height: var(--gg-btn-s);
+    box-sizing: border-box;
+    padding: 0 .6rem;
+    border-radius: calc(var(--gg-btn-s) / 2);
+    font-size: var(--gg-font-body-m);
+    font-weight: var(--gg-weight-label);
+    color: var(--gg-on-surface);
+    text-decoration: none;
+    transition: background-color var(--gg-motion-fast);
+}
+
+.category-listing nav a:is(:hover, :focus-visible) { background-color: var(--gg-state-hover); }
+.category-listing nav [aria-current] { background: var(--gg-secondary-container); color: var(--gg-on-secondary-container); font-weight: var(--gg-weight-label); }

@@ -75,12 +75,31 @@ class ClearBeforeSidebar(Treeprocessor):
                         break
 
 
+class SidebarBeforeTitle(Treeprocessor):
+    """不能折叠的提示框里，标题后面紧跟着侧边栏时（例如「其它人所记录的审查内容」每本书的元数据），
+    把侧边栏挪到标题前面：浮动从卡片顶上开始，标题自己绕开它、长了就换行，不用按标题有几行去算侧边栏往上提多少。
+    可以折叠的提示框（details）不挪：summary 必须是第一个子元素。"""
+
+    def run(self, root):
+        for card in root.iter("div"):
+            if "admonition" not in (card.get("class") or "").split() or len(card) < 2:
+                continue
+            title, sidebar = card[0], card[1]
+            if "admonition-title" not in (title.get("class") or "").split():
+                continue
+            if sidebar.tag not in ("details", "div") or not {"inline", "end"} <= set((sidebar.get("class") or "").split()):
+                continue
+            card.remove(sidebar)
+            card.insert(0, sidebar)
+
+
 class InlineCalloutExtension(Extension):
     def extendMarkdown(self, md):
         # Keep title footnotes and emphasis available to the inline parser.
         md.treeprocessors.register(InlineCallouts(md), "wiki_inline_callouts", 21)
         md.treeprocessors.register(ExcludeRuleFromSearch(md), "wiki_rule_search_exclude", 0)
         md.treeprocessors.register(ClearBeforeSidebar(md), "wiki_sidebar_clear", 1)
+        md.treeprocessors.register(SidebarBeforeTitle(md), "wiki_sidebar_before_title", 0.5)
 
 
 def makeExtension(**kwargs):

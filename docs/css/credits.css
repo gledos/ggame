@@ -1,67 +1,87 @@
-/* 致谢页（mkdocs/致谢.md）的卡片墙：每张卡片是一个链接，左边图标，右边名字和一句说明。
-   配色和首页「板块分类」的卡片一致，每一节用一种颜色。 */
+/* 致谢页（mkdocs/致谢.md）：MD3 列表。每一节是一块浅色圆角面板，里面每行是一个链接：
+   左边是圆形底色里的图标（或参与者头像），右边是名字和一句说明，行末有外链箭头（md3.css 的 --gg-external）。
+   宽屏两栏。每一节用一种颜色（--gg-container 底色、--gg-ink 图标色），前四种和首页的板块分组相同，见 md3.css。 */
+
+.credits-people { --gg-container: var(--gg-other-container); --gg-ink: var(--gg-other-ink); }
+.credits-writing { --gg-container: var(--gg-works-container); --gg-ink: var(--gg-works-ink); }
+.credits-build { --gg-container: var(--gg-actors-container); --gg-ink: var(--gg-actors-ink); }
+.credits-host { --gg-container: var(--gg-control-container); --gg-ink: var(--gg-control-ink); }
+.credits-media { --gg-container: var(--gg-sources-container); --gg-ink: var(--gg-sources-ink); }
+.credits-archive { --gg-container: #e1e6c0; --gg-ink: #474e1f; }
+.credits-help { --gg-container: #ffdad6; --gg-ink: #73332e; }
+
+[data-md-color-scheme=slate] .credits-archive { --gg-container: #3f4620; --gg-ink: #e1e6c0; }
+[data-md-color-scheme=slate] .credits-help { --gg-container: #5d2a26; --gg-ink: #ffdad6; }
+
 .md-typeset .credits ul {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-    gap: .5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: var(--gg-list-gap) var(--gg-list-pad);
     margin: 0 0 1rem;
-    padding: 0;
+    padding: var(--gg-list-pad);
+    border-radius: var(--gg-radius-xl);
+    background: var(--gg-surface-container-low);
     list-style: none;
 }
+
 .md-typeset .credits ul li { margin: 0; }
-.credits-writing { --motif: #6591ce; }
-.credits-build { --motif: #ad7da9; }
-.credits-host { --motif: #569d95; }
-.credits-media { --motif: #c19361; }
-.credits-archive { --motif: #8c8f6a; }
-.credits-help { --motif: #c47878; }
-.credits-people { --motif: #6c8ebf; }
+
 .md-typeset .credits li > a {
     /* 图标绝对定位在左边，名字和说明正常排版（说明里可以有行内代码） */
     position: relative;
     display: block;
     height: 100%;
     box-sizing: border-box;
-    padding: .65rem .75rem .65rem 3.4rem;
-    border: 1px solid var(--md-default-fg-color--lightest);
-    border-radius: .5rem;
-    background: linear-gradient(105deg, var(--md-default-bg-color) 40%, color-mix(in srgb, var(--motif) 9%, var(--md-default-bg-color)));
-    box-shadow: 0 1px 3px rgb(0 0 0 / .06);
-    color: var(--md-default-fg-color--light);
-    font-size: .72rem;
+    /* 左边留出图标（.6rem + 图标 + .8rem 间距），和其它列表的图标、文字位置一致 */
+    padding: .6rem var(--gg-list-pad-end) .6rem calc(var(--gg-list-pad-start) + var(--gg-list-icon) + .8rem);
+    border-radius: var(--gg-list-radius);
+    background: var(--gg-external) no-repeat var(--gg-list-chevron);
+    color: var(--gg-on-surface-variant);
+    font-size: var(--gg-font-body-m);
     line-height: 1.5;
     text-decoration: none;
-    transition: border-color .15s, box-shadow .15s, transform .15s;
+    transition: background-color var(--gg-motion-fast);
 }
-.md-typeset .credits li > a:hover {
-    border-color: color-mix(in srgb, var(--motif) 55%, transparent);
-    box-shadow: 0 3px 10px rgb(0 0 0 / .09);
-    transform: translateY(-1px);
+
+.md-typeset .credits li > a:is(:hover, :focus-visible) {
+    background-color: var(--gg-state-hover);
+    color: var(--gg-on-surface-variant);
 }
+
 .md-typeset .credits li > a > .twemoji {
     position: absolute;
-    top: .7rem;
-    left: .75rem;
-    width: 2rem;
-    height: 2rem;
-    color: var(--motif);
+    top: .6rem;
+    left: var(--gg-list-pad-start);
+    display: grid;
+    place-items: center;
+    width: var(--gg-list-icon);
+    height: var(--gg-list-icon);
+    border-radius: 50%;
+    background: var(--gg-container);
+    color: var(--gg-ink);
 }
-.md-typeset .credits li > a > .twemoji svg { width: 2rem; height: 2rem; max-height: none; }
+
+.md-typeset .credits li > a > .twemoji svg { width: var(--gg-list-icon-glyph); height: var(--gg-list-icon-glyph); max-height: none; }
+
 .md-typeset .credits li > a > strong {
     display: block;
-    color: var(--md-default-fg-color);
-    font-size: .8rem;
-    font-weight: 650;
+    margin-top: .05rem;
+    color: var(--gg-on-surface);
+    font-size: var(--gg-font-body-l);
+    font-weight: var(--gg-weight-title);
 }
-/* 外链和网站图标对卡片没有意义 */
+
+/* 外链和网站图标对这些行没有意义（行末已有箭头） */
 .md-typeset .credits li > a::before,
 .md-typeset .credits li > a::after { display: none !important; }
+
 /* 参与者的头像（由 scripts/contributors.py 在构建后写入） */
 .md-typeset .credits li > a > .credits-avatar {
     position: absolute;
-    top: .65rem;
-    left: .75rem;
-    width: 2rem;
-    height: 2rem;
+    top: .6rem;
+    left: var(--gg-list-pad-start);
+    width: var(--gg-list-icon);
+    height: var(--gg-list-icon);
     border-radius: 50%;
+    background: var(--gg-container);
 }

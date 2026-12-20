@@ -243,6 +243,4 @@ icon: material/file-video
 
 ## 条目清单
 
-> [!note]+ 最近更新
->
-> {{ blog_content video }}
+{{ blog_content video }}

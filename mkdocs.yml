@@ -9,8 +9,9 @@ repo_url: https://github.com/gledos/ggame
 use_directory_urls: false   # gledos 不喜欢的 URL 风格，所以要关闭
 edit_uri: ""                # 隐藏编辑按钮
 
-draft_docs: |                # 草稿：文件名以 _ 开头的页面不进正式网站
+draft_docs: |                # 草稿：文件名以 _ 开头的页面、mkdocs/测试/ 里的测试页不进正式网站
   _*.md
+  mkdocs/测试/
 
 theme:
   favicon: favicon.png
@@ -61,6 +62,7 @@ validation:
 markdown_extensions:
 - category_listing
 - inline_callouts
+- related_links            # 「相关链接」里只有一个链接的条目加上 gg-link-only，显示成整条可点的一行
 - md_in_html                # HTML 内书写 Markdown
 - attr_list                 # 增加 css-html 样式，例如按钮，比如图片定义大小，caption    https://python-markdown.github.io/extensions/attr_list/
 - admonition                # 突出显示一些东西，比如 !!!info|bug|tips之类
@@ -321,7 +323,7 @@ extra:
   social:
   - icon: fontawesome/brands/telegram
     link: https://t.me/gledos_microblogging
-  - icon: material/email-outline
+  - icon: material/email
     link: mailto:gledos.lia@gmail.com
   - icon: fontawesome/brands/x-twitter
     link: https://x.com/gledos_green
@@ -358,11 +360,13 @@ extra_css:
 - "css/credits.css"            # 致谢页的卡片墙
 - "css/category-listing.css"
 - "css/base.css"               # 格式处理
+- "css/md3.css"                # MD3 配色、圆角和通用组件
+- "css/tags.css"               # 标签页
 - "css/custom_admonitions.css" # 自定义 Admonitions
 - "css/external_link_icon.css" # 外链
 - "css/footnotes.css"          # 脚注 CSS
 - "css/search.css"             # 页头的搜索按钮
-- "css/transition.css"         # 换页时涂黑当前页、新页淡入
+- "css/transition.css"         # 换页时涂黑当前页、新页淡入；黑幕
 - "css/nav-icons.css"          # 侧栏图标（构建时生成）
 
 extra_javascript:
@@ -371,12 +375,20 @@ extra_javascript:
 - js/sidebar-wrap.js
 - js/nav-lazy.js               # 侧栏导航按需补全、就地展开文件夹（数据在 site/nav/）
 - js/transition.js             # 换页时涂黑当前页、新页淡入
+- js/heimu.js                  # 黑幕：点击揭开、再点盖上（样式在 css/transition.css）
 - js/search.js                 # 站内搜索（Pagefind），说明见 MAINTAINING.md
+- js/random.js                 # 首页「随便看一篇」：从 sitemap.xml 随机挑一篇条目
+- js/tags.js                   # 标签页的排序和筛选（只在点击时动，页面内容构建时已生成好）
+- js/timeline-filter.js        # 条目里的时间线筛选（technology/WAPI.md），写法见 MAINTAINING.md
+- js/ripple.js                 # 按住水波纹，只在按下时运行；要加组件改脚本里的 HOSTS
+- js/image-compare.js          # 页面里有图像比较滑块时才加载 img-comparison-slider，写法见 docs/mkdocs/图像比较滑块.md
+- js/details-toggle.js         # 「全部展开 / 全部收起」：一次开合一节里的提示框，写法见 MAINTAINING.md
 - js/media-polyfill.js         # JPEG XL、AV1 视频的回退（jxl-rs-polyfill、ogv.js，放在 media.gledos.science/lib/）
+- js/image-alpha.js           # 带透明通道的图片（标志、图标）不切圆角
 
 copyright: >
   由 gledos Lia green 创作的内容，如果没有另外声明，均为 CC0 许可协议。<br>
-  本站使用 <a href="https://zensical.org/">Zensical</a> 生成，由 GitHub Pages 托管。用到的开源项目见<a href="/mkdocs/致谢.html">致谢</a>。<br>
+  本站使用 <a href="https://zensical.org/">Zensical</a> 生成，由 Cloudflare 托管。用到的开源项目见 <a href="/mkdocs/致谢.html">致谢</a>。<br>
   <a href="#__consent">更改 Cookie 设置</a>
 
 # ─────────────────────────────────────────────────────────────────────────────

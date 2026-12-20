@@ -61,64 +61,17 @@ article a.gfw-unknown::after {
 .md-typeset ol ol {
     list-style-type: decimal;
 }
-.md-typeset ul ol ol,
-.md-typeset ol ol ol {
-    list-style-type: decimal;
-}
 
 /* -------------------- 分割线 -------------------- */
 
-/* 字体配置 */
+/* 字体：用主题默认的系统字体（正文 -apple-system、system-ui、Helvetica、Arial；代码 SFMono-Regular、Consolas、Menlo）。
+   2022 年这里设过 --md-text-font 和 --md-code-font，但整串字体名放在一对引号里，浏览器当成一个不存在的字体，
+   从来没有生效过；2026-12 删掉，页面没有变化。要换字体，--md-text-font 只写一个字体名（主题会自己接上后备字体）。 */
 
-:root {
-    --md-text-font: "-apple-system, Noto Sans, Nimbus Sans L, Arial, Liberation Sans, PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, Source Han Sans SC, Source Han Sans CN, Microsoft YaHei, Wenquanyi Micro Hei, WenQuanYi Zen Hei, ST Heiti, SimHei, WenQuanYi Zen Hei Sharp, sans-serif";
-}
-
-:root {
-    --md-code-font: "Sarasa Fixed SC, Noto Sans Mono CJK SC";
-}
-
-rtc,
 rt {
     font-size: 11px;
     line-height: 11px;
 }
-
-/* 废弃部分 */
-
-/* -------------------- 分割线 -------------------- */
-
-/* 行首缩进 */
-
-/* p {
-    text-indent: 2em;
-} */
-
-/* blockquote>p {
-    text-indent: 0em;
-} */
-
-/* li>p,
-.admonition-title {
-    text-indent: 0em;
-} */
-
-/* 防止将图片也给缩进 */
-
-/* p>img,
-html>div>img {
-    display: block
-} */
-
-/* -------------------- 分割线 -------------------- */
-
-/*
-    勾选框位置调整 */
-
-/* .md-typeset,
-.task-list-item [type="checkbox"] {
-    top: .1em;
-} */
 
 /* -------------------- 分割线 -------------------- */
 
@@ -139,7 +92,7 @@ html>div>img {
     font-weight: normal;
 }
 
-/* 似乎优先级存在问题，运行会出错，所以 CSS 被移动到了 /overrides/main.html 下。 */
+/* 黑幕的其余样式在 css/transition.css（和换页涂黑共用墨色和动画），点击揭开由 js/heimu.js 处理。 */
 
 /* -------------------- 分割线 -------------------- */
 
@@ -178,22 +131,48 @@ html>div>img {
     类似维基百科的 infobox，用法可参考 game/战地4 条目的简介。
 */
 
+/* 侧边栏和旁边提示框的间距：
+   --gg-infobox-gap   看得见的间隔。收窄的提示框和侧边栏隔这么远；绕排的提示框被侧边栏外一圈页面底色遮住这么宽。
+   --gg-infobox-text  绕排提示框里的文字，离这圈底色（也就是提示框看得见的右边缘）还要再留这么多，和提示框的内边距一样。
+   文字只会避开侧边栏的外边距，所以侧边栏的左外边距、下外边距 = 两者之和。
+   收窄的提示框（.sidebar-narrow）如果用 display: flow-root，会离侧边栏一整个外边距那么远；
+   所以改成普通的块，右外边距直接空出「侧边栏宽度 + 间隔」，和绕排的提示框看起来一样近。 */
+.md-typeset {
+    --gg-infobox-width: 15rem;
+    --gg-infobox-gap: 0.8rem;
+    --gg-infobox-text: 0.8rem;
+}
+
+@media screen and (min-width: 45em) {
+    /* 下外边距同理：侧边栏下方接着的文字、表格，离那圈底色的下边缘也留 --gg-infobox-text */
+    [dir=ltr] .md-typeset details.inline.end {
+        margin-left: calc(var(--gg-infobox-gap) + var(--gg-infobox-text));
+        margin-bottom: calc(var(--gg-infobox-gap) + var(--gg-infobox-text));
+    }
+}
+
 /* 元数据侧边栏本身：去掉提示框的彩色边框、图标和底色，只留很淡的底色区分正文。 */
 .md-typeset details.abstract.inline.end {
     border: none;
-    box-shadow: 0 0 0 0.6rem var(--md-default-bg-color);
-    background-color: var(--md-code-bg-color);
-    border-radius: 0.3rem;
-    width: 15rem;
+    box-shadow: 0 0 0 var(--gg-infobox-gap) var(--md-default-bg-color);
+    background-color: var(--gg-surface-container-low);
+    border-radius: var(--gg-radius-callout);
+    width: var(--gg-infobox-width);
     padding: 0 0.6rem 0.4rem;
+}
+
+/* 折叠时去掉底部的内边距，标题上下居中 */
+.md-typeset details.abstract.inline.end:not([open]) {
+    padding-bottom: 0;
 }
 
 .md-typeset details.abstract.inline.end > summary {
     background: none;
     padding: 0.5rem 1.6rem 0.4rem;
-    font-size: 0.8rem;
-    font-weight: 700;
+    font-size: var(--gg-font-body-l);
+    font-weight: var(--gg-weight-title);
     text-align: center;
+    color: var(--gg-on-surface);
 }
 
 .md-typeset details.abstract.inline.end > summary::before {
@@ -222,14 +201,17 @@ html>div>img {
     clear: right;
 }
 
-/* 绕排的提示框展开时，标题行仍排在侧边栏旁边，箭头不跑到侧边栏底下 */
+/* 绕排的提示框展开时，标题行仍排在侧边栏旁边，箭头不跑到侧边栏底下。
+   侧边栏的左外边距（间隔 + 文字距离）正好等于框的右内边距，所以箭头离框看得见的右边缘和平常一样，不用另外补 */
 .md-typeset details:not(.inline) > summary {
     display: flow-root;
 }
 
-/* 紧跟在侧边栏后面的提示框展开时，标题行贴着侧边栏，少了框本身的右内边距，箭头会右移；补回这段距离 */
-.md-typeset details.inline.end + details:not(.inline)[open] > summary::after {
-    right: 0.8rem;
+/* 但标题行避开的是侧边栏连同外边距的范围：框从侧边栏底边下面不远处开始时（还在下外边距里），
+   标题行也会收窄，箭头跑到中间。js/sidebar-wrap.js 给这种框加上 sidebar-below，标题行照常铺满 */
+.md-typeset details.sidebar-below:not(.inline) > summary {
+    display: block;
+    overflow: visible;  /* 主题设的 overflow: hidden 也会让标题行避开侧边栏 */
 }
 
 /* 提示框绕开侧边栏时，在两处转角补上圆角：
@@ -240,25 +222,66 @@ html>div>img {
 .md-typeset details.inline.end::after {
     content: "";
     position: absolute;
-    width: 0.4rem;
-    height: 0.4rem;
+    width: var(--gg-radius-callout);
+    height: var(--gg-radius-callout);
     pointer-events: none;
-    background: radial-gradient(circle 0.4rem at 0 100%, transparent 99%, var(--md-default-bg-color) 100%);
+    background: radial-gradient(circle var(--gg-radius-callout) at 0 100%, transparent 99%, var(--md-default-bg-color) 100%);
 }
 
 /* 各向外多盖 1px，遮住亚像素偏差留下的细线 */
+/* 左上那块默认在侧边栏顶端；第一个绕排的提示框从侧边栏中间开始时（上面是收窄的提示框），
+   js/sidebar-wrap.js 把 --gg-corner-top 设成它的顶边位置 */
 .md-typeset details.inline.end::before {
-    top: -1px;
-    left: calc(-0.6rem - 0.4rem);
-    width: calc(0.4rem + 1px);
-    height: calc(0.4rem + 1px);
+    top: calc(var(--gg-corner-top, 0px) - 1px);
+    left: calc(-1 * var(--gg-infobox-gap) - var(--gg-radius-callout));
+    width: calc(var(--gg-radius-callout) + 1px);
+    height: calc(var(--gg-radius-callout) + 1px);
 }
 
 .md-typeset details.inline.end::after {
-    top: calc(100% + 0.6rem - 1px);
+    top: calc(100% + var(--gg-infobox-gap) - 1px);
     right: -1px;
-    width: calc(0.4rem + 1px);
-    height: calc(0.4rem + 1px);
+    width: calc(var(--gg-radius-callout) + 1px);
+    height: calc(var(--gg-radius-callout) + 1px);
+}
+
+/* 嵌在别的提示框里的侧边栏：旁边只有文字，没有要遮住的提示框，
+   外面那圈页面底色和两处补角在有底色的提示框里反而成了白框，去掉 */
+.md-typeset :is(.admonition, details:not(.inline)) details.inline.end {
+    box-shadow: none;
+}
+
+.md-typeset :is(.admonition, details:not(.inline)) details.inline.end::before,
+.md-typeset :is(.admonition, details:not(.inline)) details.inline.end::after {
+    display: none;
+}
+
+/* 嵌在提示框里的侧边栏（例如「其它人所记录的审查内容」里每本书的元数据）：
+   - 大卡片包住侧边栏，侧边栏不伸出卡片下边（flow-root）；
+   - 没有那圈页面底色，左边、下边只留文字间隔 --gg-infobox-text，卡片底边离侧边栏和右边一样远；
+   - 卡片不能折叠时，extensions/inline_callouts.py 把侧边栏挪到标题前面，侧边栏离卡片顶边 .8rem
+     （= 卡片上内边距 .6rem + .2rem，等于卡片右边的内边距），标题绕开它，长了自己换行。 */
+.md-typeset :is(.admonition, details[open]):not(.inline):has(> details.inline.end) {
+    display: flow-root;
+}
+
+@media screen and (min-width: 45em) {
+    [dir] .md-typeset :is(.admonition, details:not(.inline)) > details.inline.end {
+        margin-left: var(--gg-infobox-text);
+        margin-bottom: var(--gg-infobox-text);
+    }
+
+    [dir] .md-typeset .admonition:not(.inline) > details.inline.end:first-child {
+        margin-top: 0.2rem;
+    }
+}
+
+/* 列表项里的侧边栏（例如漫展条目「夏日祭事件」里每个活动的侧边栏）：
+   自己带侧边栏的列表项排到前面的侧边栏下面，侧边栏和自己的提示框对齐，提示框也不会绕开上一项的侧边栏。
+   只清除在这种项的前面：后面不带侧边栏的短列表项照常排在侧边栏旁边，不会被推到侧边栏下面、留出一大块空白
+   （在项的末尾清除就会这样）。和标题前的 sidebar-clear 是同一个道理。 */
+.md-typeset li:has(> details.inline.end, > .admonition.inline.end) {
+    clear: right;
 }
 
 /* 侧边栏的展开箭头与标题文字垂直居中 */
@@ -293,8 +316,13 @@ html>div>img {
 /* 侧边栏下方的文字都很短、用不到右边宽度的提示框不绕排，整块收窄，右下角不再伸出去空着（由 js/sidebar-wrap.js 判断） */
 .md-typeset details.sidebar-narrow:not(.inline),
 .md-typeset .admonition.sidebar-narrow:not(.inline) {
-    display: flow-root;   /* 要比上面的 details:not(.inline) { display: block } 优先 */
+    display: block;
+    margin-right: calc(var(--gg-infobox-width) + var(--gg-infobox-gap));
 }
+
+/* 普通块装不住标题行的上下外边距（会漏到框外，标题贴着框顶）：折叠时改用框的内边距 */
+.md-typeset details.sidebar-narrow:not(.inline):not([open]) { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.md-typeset details.sidebar-narrow:not(.inline):not([open]) > summary { margin-top: 0; margin-bottom: 0; }
 
 /* 侧边栏里的表格：占满宽度，没有边框和底色；左列是字段名，右列是内容。 */
 .md-typeset .infobox .md-typeset__scrollwrap,
@@ -315,7 +343,7 @@ html>div>img {
     border: none;
     box-shadow: none;
     background: none;
-    font-size: 0.68rem;
+    font-size: var(--gg-font-body-m);
     line-height: 1.4;
 }
 
@@ -332,8 +360,14 @@ html>div>img {
 .md-typeset .infobox table:not([class]) tr > :first-child {
     white-space: nowrap;
     padding-right: 0.9rem;
-    font-weight: 700;
-    color: var(--md-default-fg-color--light);
+    font-weight: var(--gg-weight-label);
+    color: var(--gg-on-surface-variant);
+}
+
+/* 内容里很长、没有空格的词（网址、仓库名之类）可以在任意位置折行，不撑破侧边栏 */
+.md-typeset .infobox table:not([class]) td,
+.md-typeset .infobox table:not([class]) tr > :last-child {
+    overflow-wrap: anywhere;
 }
 
 .md-typeset .infobox table:not([class]) tr:hover {
@@ -360,7 +394,7 @@ html>div>img {
 */
 
 .deadlink {
-    color: red !important; /* 设置链接文字颜色为红色 */
+    color: var(--gg-error) !important; /* MD3 的错误色（md3.css），亮色、暗色各一套 */
     text-decoration: line-through; /* 可以添加删除线，更直观地表示失效 */
 }
 

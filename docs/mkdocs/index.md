@@ -15,6 +15,6 @@ icon: material/file-document
 
 编写条目前请先看 [写作规范](写作规范.md) 和 [元数据侧边栏](元数据侧边栏.md)。
 
-> [!note]+ 最近更新
->
-> {{ blog_content mkdocs }}
+## 条目清单
+
+{{ blog_content mkdocs }}

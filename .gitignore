@@ -1,5 +1,6 @@
 # 构建产物和缓存
 site/
+.mkdocs-drafts.yml
 .cache/
 __pycache__/
 

@@ -13,6 +13,6 @@ icon: material/eye-check
 
 allowlist 即允许列表、白名单。
 
-> [!note]+ 最近更新
->
-> {{ blog_content allowlist }}
+## 条目清单
+
+{{ blog_content allowlist }}

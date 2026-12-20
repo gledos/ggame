@@ -13,6 +13,6 @@ icon: material/ruler-square-compass
 
 rule 即规则，一些法规、办法、通知等文件会被收录到此版块（文件夹）。
 
-> [!note]+ 最近更新
->
-> {{ blog_content rule }}
+## 条目清单
+
+{{ blog_content rule }}

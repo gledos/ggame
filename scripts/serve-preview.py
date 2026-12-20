@@ -8,6 +8,13 @@ SITE = Path(__file__).resolve().parents[1] / "site"
 
 
 class PreviewHandler(SimpleHTTPRequestHandler):
+    # 和线上一致（scripts/cloudflare_files.py 的 _headers）：Markdown 原文和 .txt 写明 UTF-8，中文才不会乱码
+    extensions_map = {
+        **SimpleHTTPRequestHandler.extensions_map,
+        ".md": "text/markdown; charset=utf-8",
+        ".txt": "text/plain; charset=utf-8",
+    }
+
     def end_headers(self):
         # 本机预览经常重新构建：不让浏览器缓存，刷新就能看到最新的 CSS 和 JS
         self.send_header("Cache-Control", "no-store")

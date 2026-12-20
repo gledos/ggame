@@ -31,6 +31,4 @@ serviceprovider 即服务，通常指软件或者实体的服务业，比如邮�
 
 ## 条目清单
 
-> [!note]+ 最近更新
->
-> {{ blog_content serviceprovider }}
+{{ blog_content serviceprovider }}

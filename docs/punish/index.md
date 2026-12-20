@@ -28,6 +28,4 @@ icon: material/podium-bronze
 
 punish 即公示，主要收录了「APP侵害用户权益专项整治行动」的相关内容。
 
-> [!note]+ 最近更新
->
-> {{ blog_content punish }}
+{{ blog_content punish }}
