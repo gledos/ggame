@@ -67,7 +67,8 @@ python3 scripts/serve-preview.py
 
 ### PR 说明
 
-照 PR 模板填写：改了什么、来源链接、是否需要署名。PR 合并后，你的 GitHub 用户名会出现在仓库的 Contributors 区域。
+照 PR 模板填写改了什么、检查结果和署名。正文脚注里已有的来源无需在 PR 说明中重复列出，尚未放入条目的素材或补充资料可以按需要附链接。
+PR 合并后，你的 GitHub 用户名会出现在仓库的 Contributors 区域。
 
 ## 参考
 
