@@ -107,8 +107,8 @@
               <div class="u" role="status" aria-live="polite" aria-atomic="true"></div>
               <div class="examples" hidden>
                 <span>试试搜索</span>
-                <button type="button">Minecraft</button>
-                <button type="button">防沉迷</button>
+                <button type="button">炉石传说</button>
+                <button type="button">英雄联盟</button>
                 <button type="button">游戏版号</button>
               </div>
               <ol class="f" id="gg-results" role="listbox"></ol>
