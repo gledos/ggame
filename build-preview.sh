@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 # mkdocs.yml 按模块名加载 extensions/ 里的本地 Markdown 扩展
 export PYTHONPATH="$PWD/extensions${PYTHONPATH:+:$PYTHONPATH}"
 export PYTHONDONTWRITEBYTECODE=1
-# ./build-preview.sh --drafts：本机预览时连 _ 开头的草稿一起构建（例如 docs/mkdocs/_环绕测试.md）。
+# ./build-preview.sh --drafts：本机预览时连 _ 开头的草稿和 docs/mkdocs/测试/ 下的测试页一起构建。
 # 做法是复制一份去掉 draft_docs 的配置来构建；CI 和部署不加这个参数，草稿不会发布。
 CONFIG=mkdocs.yml
 if [ "${1:-}" = "--drafts" ]; then
@@ -20,6 +20,7 @@ uv run --isolated --python 3.12 --with-requirements requirements.txt python scri
 python3 scripts/mark_pagefind_body.py
 python3 scripts/image_attrs.py        # 正文图片：延迟加载，按 media/image-sizes.csv 补宽高
 python3 scripts/md3_native.py         # MD3 说明页的对比窗口：去掉本站样式的副本 mkdocs/MD3-native.html
+python3 scripts/stable_styles.py     # 避免即时导航重写样式表地址时闪出无样式页面
 # 站内搜索：Pagefind 读 pagefind.yml，生成 site/pagefind/（extended 版带中文分词）
 uv run --isolated --python 3.12 --with "pagefind[extended]==1.6.0" python -m pagefind
 python3 scripts/pagefind_titles.py

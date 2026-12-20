@@ -1,5 +1,6 @@
 ---
 title: "Switch"
+site_logo: custom/switch-off
 description: "腾讯引进的国行 Nintendo Switch 于 2019 年 12 月发售。条目记录预售和上市经过、腾讯版的锁区规则，以及国行游戏的审批情况。"
 date: "2024-05-28T11:01:27"
 tags:

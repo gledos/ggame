@@ -14,30 +14,15 @@ draft_docs: |                # 草稿：文件名以 _ 开头的页面、mkdocs/
   mkdocs/测试/
 
 theme:
-  favicon: favicon.png
+  favicon: favicon-ggame.svg
   icon:
-    logo: material/microsoft-xbox-controller-off
+    logo: custom/ggame-off
     admonition:
       quote: custom/cblb
   font: false
-  palette:               # 三种状态：跟随系统 → 亮色 → 暗色 https://squidfunk.github.io/mkdocs-material/setup/changing-the-colors/#automatic-light-dark-mode
-  - media: "(prefers-color-scheme)"
-    primary: blue
-    toggle:
-      icon: material/brightness-auto
-      name: 切换到亮色模式
-  - media: "(prefers-color-scheme: light)"
+  palette:               # 亮暗模式由阅读设置管理，保留主题的配色样式表
     primary: blue
     scheme: default
-    toggle:
-      icon: material/brightness-7
-      name: 切换到暗色模式
-  - media: "(prefers-color-scheme: dark)"
-    primary: blue
-    scheme: slate
-    toggle:
-      icon: material/brightness-4
-      name: 切换为跟随系统
   variant: modern
   name: material
   custom_dir: overrides
@@ -49,7 +34,6 @@ theme:
   - content.tabs.link     # 同步内容选项卡（点击 A 选项卡后，其他的 A 选项卡也会自动被选择） https://squidfunk.github.io/mkdocs-material/reference/content-tabs/#open-me-in-a-new-tab-
   - navigation.indexes    # 文件夹下的 index.md 自动「连接」
   - header.autohide
-  - announce.dismiss      # 公告栏关闭按钮 https://squidfunk.github.io/mkdocs-material/setup/setting-up-the-header/?h=setting+up+header
   - navigation.top        # 回到顶部的按钮
   - navigation.instant    # 点站内链接时只替换正文，不整页重载（自定义脚本要订阅 document$）
   - navigation.instant.prefetch  # 鼠标移到链接上就预先下载
@@ -361,6 +345,8 @@ extra_css:
 - "css/category-listing.css"
 - "css/base.css"               # 格式处理
 - "css/md3.css"                # MD3 配色、圆角和通用组件
+- "css/ripple.css"             # 正文与搜索弹窗共用的水波纹
+- "css/settings.css"           # 阅读设置和主题色
 - "css/tags.css"               # 标签页
 - "css/custom_admonitions.css" # 自定义 Admonitions
 - "css/external_link_icon.css" # 外链
@@ -370,14 +356,18 @@ extra_css:
 - "css/nav-icons.css"          # 侧栏图标（构建时生成）
 
 extra_javascript:
+- js/transition.js             # 换页时涂黑当前页、新页淡入
+- js/settings.js               # 阅读设置对话框
 - js/category-listing.js
 - js/consent.js
 - js/sidebar-wrap.js
 - js/nav-lazy.js               # 侧栏导航按需补全、就地展开文件夹（数据在 site/nav/）
-- js/transition.js             # 换页时涂黑当前页、新页淡入
 - js/heimu.js                  # 黑幕：点击揭开、再点盖上（样式在 css/transition.css）
 - js/search.js                 # 站内搜索（Pagefind），说明见 MAINTAINING.md
 - js/random.js                 # 首页「随便看一篇」：从 sitemap.xml 随机挑一篇条目
+- js/back-top.js               # 回到顶部的滚动动效
+- js/toc.js                    # 窄屏与阅读模式的浮动目录
+- js/code-emoji.js             # 等宽区域里每组 Emoji 占一个汉字宽
 - js/tags.js                   # 标签页的排序和筛选（只在点击时动，页面内容构建时已生成好）
 - js/timeline-filter.js        # 条目里的时间线筛选（technology/WAPI.md），写法见 MAINTAINING.md
 - js/ripple.js                 # 按住水波纹，只在按下时运行；要加组件改脚本里的 HOSTS

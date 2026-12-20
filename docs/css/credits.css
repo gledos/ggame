@@ -52,16 +52,7 @@
     position: absolute;
     top: .6rem;
     left: var(--gg-list-pad-start);
-    display: grid;
-    place-items: center;
-    width: var(--gg-list-icon);
-    height: var(--gg-list-icon);
-    border-radius: 50%;
-    background: var(--gg-container);
-    color: var(--gg-ink);
 }
-
-.md-typeset .credits li > a > .twemoji svg { width: var(--gg-list-icon-glyph); height: var(--gg-list-icon-glyph); max-height: none; }
 
 .md-typeset .credits li > a > strong {
     display: block;

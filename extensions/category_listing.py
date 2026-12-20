@@ -34,8 +34,8 @@ def read_meta(path):
 
 
 def is_draft(path):
-    """草稿：文件名以 _ 开头（与 mkdocs.yml 的 draft_docs 一致），不进任何列表。"""
-    return path.name.startswith("_")
+    """与 mkdocs.yml 的 draft_docs 保持一致，草稿不进任何列表。"""
+    return path.name.startswith("_") or path.is_relative_to(DOCS / "mkdocs" / "测试")
 
 
 def sections():
@@ -83,7 +83,7 @@ def count(kind):
 
 
 def section_icon(info):
-    """板块图标：圆形底色里放侧栏用的同一个图标，颜色跟着分组（css/md3.css）。"""
+    """板块图标：与侧栏用同一个图标，底板形状和颜色跟着分组（css/md3.css）。"""
     if not info.get("icon"):
         return ""
     return (f'<span class="gg-entry__icon" aria-hidden="true">'
@@ -99,8 +99,8 @@ def render_section_map():
 def render_recent(limit):
     """Newest dated entries across all category folders, for the home page."""
     entries = []
-    for path in DOCS.glob("*/**/*.md"):
-        if path.name == "index.md" or is_draft(path):
+    for path in entry_pages():
+        if path.name == "index.md":
             continue
         meta = read_meta(path)
         if not meta or meta.get("exclude_from_blog") or not meta.get("date"):

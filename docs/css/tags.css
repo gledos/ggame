@@ -131,19 +131,6 @@
 /* 外链图标的规则（external_link_icon.css）不该落到这些站内链接上，保险起见去掉 */
 article .gg-tag li a::after { display: none !important; }
 
-.md-typeset .gg-tag .gg-entry__icon {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: var(--gg-list-icon);
-    height: var(--gg-list-icon);
-    border-radius: 50%;
-    background: var(--gg-container);
-    color: var(--gg-ink);
-}
-
-.md-typeset .gg-tag .gg-entry__icon .gg-nav-icon { width: var(--gg-list-icon-glyph); height: var(--gg-list-icon-glyph); opacity: 1; }
-
 .md-typeset .gg-tag__title {
     flex: 1;
     min-width: 0;

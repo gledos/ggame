@@ -1,19 +1,19 @@
 ---
 title: mkdocs
-description: "游戏和谐 Wiki 使用 MkDocs 时留下的建站笔记，涵盖 Markdown 写法、提示框、自定义 404 页面，以及构建过程中遇到的问题。"
-date: "2021-11-03T17:03:07"
+description: "游戏和谐 Wiki 的写作规范、Markdown 写法和建站笔记，包括 Zensical 网站的阅读设置、等宽字体、外链图标和早期使用 MkDocs 的记录。"
+date: "2026-12-20T17:37:12"
 dateCreated: "2021-11-03T17:03:07"
 exclude_from_blog: true
 icon: material/file-document
 ---
 
-请到下方查看最近更新的页面，或者到左边的树状列表，进行查看条目。
-
 ## 简介
 
-`/mkdocs` 这个目录放置编写本 Wiki 的写作规范和建站心得，包括 mkdocs 技术方面的内容。
+这里收录本站的写作规范、建站笔记和早期使用 MkDocs 时的记录。目前网站由 Zensical 生成。
 
 编写条目前请先看 [写作规范](写作规范.md) 和 [元数据侧边栏](元数据侧边栏.md)。
+
+关于网站外观和阅读设置，可查看 [Material Design 3 视觉](MD3.md)、[等宽字体](等宽字体.md)和[外部链接符号](外部链接符号.md)。本站用到的项目和服务见[致谢](致谢.md)。
 
 ## 条目清单
 

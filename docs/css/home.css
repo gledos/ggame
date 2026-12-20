@@ -58,16 +58,34 @@ body:has(.gg-hero) :is(.gg-search, .gg-search-toggle) {
     margin: 0 auto;
 }
 
-.md-typeset .gg-hero__art svg { display: block; width: 100%; height: auto; }
+.md-typeset .gg-hero__art > svg { display: block; width: 100%; height: auto; }
 
 .gg-hero__shape { fill: var(--gg-primary-container); }
-.gg-hero__logo { fill: var(--gg-primary); }
+.gg-hero__logo { color: var(--gg-primary); }
 
-/* 窄屏：图形放到文字上方，缩小 */
+/* 小屏标志和站名同排，按钮在 320px 宽也能放在一行。 */
 @media screen and (max-width: 44.984375em) {
-    .md-typeset .gg-hero { padding: 1.6rem 1.2rem; }
-    .md-typeset .gg-hero__art { order: -1; max-width: 6rem; margin: 0; }
-    .md-typeset .gg-hero h1 { font-size: 1.8rem; }
+    body:has(.gg-hero) .md-main__inner { margin-top: .6rem; }
+    .md-typeset .gg-hero {
+        position: relative;
+        padding: .8rem;
+        --gg-btn-m: 2.4rem;
+    }
+    .md-typeset .gg-hero__art { position: absolute; inset: .7rem .8rem auto auto; width: 2.4rem; }
+    .md-typeset .gg-hero h1 {
+        padding-inline-end: 2.6rem;
+        font-size: clamp(1.05rem, 6.6vw, 1.6rem);
+        line-height: 2.2rem;
+    }
+    .md-typeset .gg-hero__text > p { margin-top: .3rem; font-size: var(--gg-font-body-m); }
+    .md-typeset .gg-hero .gg-searchbar { margin-top: .6rem; padding: 0 .8rem; gap: .5rem; }
+    .md-typeset .gg-hero__actions { margin-top: .5rem; gap: .4rem; }
+    .md-typeset .gg-hero__actions .gg-btn { flex: 1 1 auto; padding: 0 .3rem; gap: .25rem; justify-content: center; }
+    .md-typeset .gg-hero, .md-typeset .gg-hero + .gg-section-head { --gg-space-section: .8rem; }
+}
+
+@media (pointer: coarse), (max-width: 44.984375em) {
+    .md-typeset .gg-hero kbd { display: none; }
 }
 
 /* -------------------- 小节标题（标题 + 右边的按钮） -------------------- */
@@ -146,23 +164,6 @@ body:has(.gg-hero) :is(.gg-search, .gg-search-toggle) {
 .md-typeset .wiki-directory li a:is(:hover, :focus-visible) {
     background-color: var(--gg-state-hover);
     color: var(--gg-on-surface);
-}
-
-.md-typeset .wiki-directory li a .twemoji {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: var(--gg-list-icon);
-    height: var(--gg-list-icon);
-    border-radius: 50%;
-    background: var(--gg-container);
-    color: var(--gg-ink);
-}
-
-.md-typeset .wiki-directory li a .twemoji svg {
-    width: var(--gg-list-icon-glyph);
-    height: var(--gg-list-icon-glyph);
-    max-height: none;
 }
 
 /* -------------------- 联系方式、关于本站、源文件、游客计数 --------------------

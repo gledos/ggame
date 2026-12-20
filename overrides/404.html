@@ -3,8 +3,13 @@ This file was automatically generated - do not edit
 -#}
 {% extends "base.html" %}
 
+{% block extrahead %}
+  {{ super() }}
+  {% include "partials/settings-init.html" %}
+{% endblock %}
+
 {% block htmltitle %}
-<title>404 - Not found</title>
+<title>404 · 找不到页面 - {{ config.site_name | e }}</title>
 {% endblock %}
 
 {% block content %}
@@ -13,6 +18,7 @@ This file was automatically generated - do not edit
   .lost-page h1 {
     margin: 30px 0;
     font-size: 4em;
+    color: var(--gg-primary);
     line-height: 1;
     letter-spacing: -1px;
   }
@@ -64,10 +70,12 @@ This file was automatically generated - do not edit
 </style>
 
 <div class="lost-page">
-  <h1>404 - Not found</h1>
-
-  <p><strong>Page not found :(</strong></p>
-  <p>The requested page could not be found.</p>
+  <h1>404</h1>
+  <p>找不到这个页面。可以搜索条目名称，或回到首页浏览各个板块。</p>
+  <p>
+    <button type="button" class="gg-btn gg-btn--filled" data-gg-search-open>搜索</button>
+    <a class="gg-btn gg-btn--tonal" href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}">回到首页</a>
+  </p>
   <hr>
   <p class="lost-terminal"><span class="lost-line"><span class="lost-text">&gt;: 4 8 15 16 23 42 You're lost.</span></span></p>
 </div>

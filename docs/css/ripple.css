@@ -1,0 +1,20 @@
+/* -------------------- 水波纹（js/ripple.js） --------------------
+   按住时从按下的位置扩散、松手淡出（MD3 pressed 状态）。颜色 currentcolor、不透明度 12%，
+   渐变边缘照抄 Material Web 的 md-ripple。脚本按下时才把 .gg-ripple 加进组件里。 */
+
+.gg-ripple {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.gg-ripple__wave {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, currentcolor max(calc(100% - 70px), 65%), transparent 100%);
+    opacity: .12;
+}

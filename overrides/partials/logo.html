@@ -1,0 +1,7 @@
+{# 主题的即时导航会改写所有 [href]，但 SVGUseElement.href 只读，故用 xlink:href。 #}
+{# 页眉和抽屉不随即时导航一起更新，引用正文里的同一份手柄图形。404 没有正文模板。 #}
+{% if page and page.url %}
+  <svg aria-hidden="true" viewBox="0 0 24 24"><use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#gg-controller"/></svg>
+{% else %}
+  {% include ".icons/" ~ config.theme.icon.logo ~ ".svg" %}
+{% endif %}

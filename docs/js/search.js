@@ -15,11 +15,10 @@
 
   const PAGE_SIZE = 10;        // 每次渲染的页面数
   const SUB_RESULTS = 2;       // 每个页面下面最多列出几个小节
-  const config = JSON.parse(document.getElementById("__config")?.textContent || "{}");
-  const base = new URL((config.base || ".") + "/", location.href);
+  const base = __md_scope;  // 主题已处理各级目录和 404 页的根路径
   const asset = path => new URL(path, base).href;
 
-  const ICON_SEARCH = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>';
+  const ICON_BACK = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"></path></svg>';
   const ICON_FILTER = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20"></path><path d="M6 12h12"></path><path d="M9 19h6"></path></svg>';
 
   // ---------- Pagefind ----------
@@ -84,7 +83,7 @@
   // ---------- 界面 ----------
 
   let ui;                      // 懒建立：第一次打开时
-  const state = { query: "", tags: new Set(), results: [], shown: 0, seq: 0, active: -1, filtersOpen: null };
+  const state = { query: "", tags: new Set(), results: [], shown: 0, seq: 0, active: -1 };
 
   function build() {
     const host = document.createElement("div");
@@ -92,19 +91,26 @@
     const root = host.attachShadow({ mode: "open" });
     root.innerHTML = `
       <link rel="stylesheet" href="${esc(asset("css/search-dialog.css"))}">
-      <dialog class="r" aria-label="站内搜索" aria-modal="true">
+      <link rel="stylesheet" href="${esc(asset("css/ripple.css"))}">
+      <dialog data-gg-search-dialog class="r" aria-label="站内搜索" aria-modal="true">
         <div class="s"></div>
         <div class="n">
           <div class="w">
             <div class="k">
-              <button type="button" class="e" data-close aria-label="关闭搜索">${ICON_SEARCH}</button>
-              <div class="c"><input type="text" name="search" role="combobox" aria-label="查找" aria-autocomplete="list"
+              <button type="button" class="e" data-close aria-label="关闭搜索">${ICON_BACK}</button>
+              <div class="c"><input type="text" name="search" role="combobox" aria-label="搜索" aria-autocomplete="list"
                 aria-controls="gg-results" aria-expanded="true" autocapitalize="off" autocomplete="off" autocorrect="off"
-                spellcheck="false" placeholder="查找" dir="auto"></div>
+                spellcheck="false" placeholder="搜索" dir="auto"></div>
               <button type="button" class="e" data-filters aria-label="筛选" aria-controls="gg-filters" aria-expanded="false">${ICON_FILTER}</button>
             </div>
             <div class="a" tabindex="-1">
               <div class="u" role="status" aria-live="polite" aria-atomic="true"></div>
+              <div class="examples" hidden>
+                <span>试试搜索</span>
+                <button type="button">Minecraft</button>
+                <button type="button">防沉迷</button>
+                <button type="button">游戏版号</button>
+              </div>
               <ol class="f" id="gg-results" role="listbox"></ol>
               <div class="z"></div>
             </div>
@@ -133,7 +139,7 @@
     });
     ui = {
       dialog: $("dialog"), backdrop: $(".s"), panel: $(".n"), input: $("input"),
-      status: $(".u"), list: $(".f"), scroller: $(".a"), sentinel: $(".z"),
+      examples: $(".examples"), status: $(".u"), list: $(".f"), scroller: $(".a"), sentinel: $(".z"),
       filters: $(".o"), tagList: $(".F"), filterButton: $("[data-filters]"),
       isStyled: () => styled, whenStyled,
     };
@@ -141,6 +147,9 @@
     ui.backdrop.addEventListener("click", close);
     $("[data-close]").addEventListener("click", close);
     ui.dialog.addEventListener("cancel", e => { e.preventDefault(); close(); });
+    const wide = matchMedia("(min-width: 681px)");
+    setFiltersOpen(wide.matches);
+    wide.addEventListener("change", e => setFiltersOpen(e.matches));
     ui.filterButton.addEventListener("click", () => setFiltersOpen(ui.filters.classList.contains("g")));
 
     // 结果链接在 Shadow DOM 里，Zensical 的 navigation.instant 认不出来，会整页重载。
@@ -157,6 +166,14 @@
     });
 
     let timer;
+    ui.examples.addEventListener("click", e => {
+      const button = e.target.closest("button");
+      if (!button) return;
+      clearTimeout(timer);
+      ui.input.value = button.textContent;
+      ui.input.focus();
+      search(ui.input.value);
+    });
     ui.input.addEventListener("input", () => {
       clearTimeout(timer);
       timer = setTimeout(() => search(ui.input.value), 120);
@@ -184,7 +201,7 @@
   }
 
   function setFiltersOpen(open) {
-    state.filtersOpen = open;
+    ui.filters.inert = !open;
     ui.filters.classList.toggle("g", !open);
     ui.filters.setAttribute("aria-hidden", String(!open));
     ui.filterButton.setAttribute("aria-expanded", String(open));
@@ -203,10 +220,9 @@
     prepare();
     clearTimeout(closeTimer);
     closeTimer = null;
+    ui.dialog.toggleAttribute("data-gg-reduce", document.documentElement.hasAttribute("data-gg-reduce"));
     ui.backdrop.classList.remove("x");
     ui.panel.classList.remove("g");
-    // 宽屏默认展开筛选栏，窄屏默认收起（和原生一样，窄屏时筛选栏盖在结果上）
-    if (state.filtersOpen === null) setFiltersOpen(matchMedia("(min-width: 681px)").matches);
     if (!ui.dialog.open) {
       // 第一次打开时样式表可能还在路上：先透明地打开，输入框照样能接住键盘输入，样式到了再显示
       if (!ui.isStyled()) {
@@ -224,15 +240,19 @@
     if (!isOpen()) return;
     ui.backdrop.classList.add("x");
     ui.panel.classList.add("g");
-    closeTimer = setTimeout(() => { closeTimer = null; ui.dialog.close(); }, 250);
+    const delay = document.documentElement.hasAttribute("data-gg-reduce") || matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 250;
+    closeTimer = setTimeout(() => { closeTimer = null; ui.dialog.close(); }, delay);
   }
 
   // ---------- 搜索 ----------
 
   async function search(query) {
     const seq = ++state.seq;
+    state.results = [];
     state.query = query.trim();
+    ui.examples.hidden = Boolean(state.query || state.tags.size);
     const { pagefind, titles } = await load();
+    if (seq !== state.seq) return;
     const filters = state.tags.size ? { tag: [...state.tags] } : {};
     let response;
     if (state.query) response = await pagefind.search(state.query, { filters });
@@ -247,6 +267,7 @@
       .map(entry => entry.result);
     state.shown = 0;
     state.active = -1;
+    ui.input.removeAttribute("aria-activedescendant");
     ui.list.replaceChildren();
     ui.scroller.scrollTop = 0;
     ui.status.textContent = response
@@ -256,15 +277,15 @@
     await renderMore();
   }
 
-  let rendering = false;
+  let rendering;  // 旧查询仍在加载时，新查询也要能开始渲染
   async function renderMore() {
-    if (rendering || state.shown >= state.results.length) return;
-    rendering = true;
+    if (rendering === state.seq || state.shown >= state.results.length) return;
+    rendering = state.seq;
     const seq = state.seq;
     const batch = state.results.slice(state.shown, state.shown + PAGE_SIZE);
     const pages = await Promise.all(batch.map(r => r.data()));
-    rendering = false;
     if (seq !== state.seq) return;
+    rendering = undefined;
     state.shown += batch.length;
     const html = pages.map(renderPage).join("");
     ui.list.insertAdjacentHTML("beforeend", html);
@@ -308,9 +329,26 @@
       .filter(([tag, n]) => n > 0 || state.tags.has(tag))
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     for (const tag of state.tags) if (!(tag in counts)) tags.unshift([tag, 0]);
-    ui.tagList.innerHTML = tags.map(([tag, n], i) => `<li role="presentation"><button type="button"
-      class="t${state.tags.has(tag) ? " h" : ""}" data-tag="${esc(tag)}" aria-pressed="${state.tags.has(tag)}"
-      tabindex="${i ? -1 : 0}"><span class="q">${esc(tag)}</span><span class="A">${n}</span></button></li>`).join("");
+    // 筛选后保留已有按钮，让触屏轻点的波纹能继续淡出。
+    const existing = new Map([...ui.tagList.children].map(li => [li.firstElementChild.dataset.tag, li]));
+    const focused = ui.tagList.querySelector("button:focus");
+    ui.tagList.replaceChildren(...tags.map(([tag, n], i) => {
+      let li = existing.get(tag);
+      if (!li) {
+        li = document.createElement("li");
+        li.role = "presentation";
+        li.innerHTML = '<button type="button" class="t"><span class="q"></span><span class="A"></span></button>';
+        li.firstElementChild.dataset.tag = tag;
+        li.querySelector(".q").textContent = tag;
+      }
+      const button = li.firstElementChild;
+      button.classList.toggle("h", state.tags.has(tag));
+      button.setAttribute("aria-pressed", String(state.tags.has(tag)));
+      button.tabIndex = i ? -1 : 0;
+      button.querySelector(".A").textContent = n;
+      return li;
+    }));
+    if (focused?.isConnected) focused.focus({ preventScroll: true });
     ui.filterButton.querySelector(".y")?.remove();
     if (state.tags.size) ui.filterButton.insertAdjacentHTML("beforeend", `<span class="y">${state.tags.size}</span>`);
   }
@@ -350,11 +388,19 @@
     button.addEventListener("focus", prepare, { once: true });
   }
   document.addEventListener("keydown", e => {
-    if (e.defaultPrevented || e.isComposing) return;
-    const typing = e.target.closest?.("input, textarea, select, [contenteditable]");
-    const shortcut = ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")
-      || (!typing && !e.metaKey && !e.ctrlKey && !e.altKey && (e.key === "/" || e.key === "s" || e.key === "f"));
-    if (shortcut) { e.preventDefault(); isOpen() ? close() : open(); }
+    if (e.defaultPrevented || e.isComposing || e.repeat || document.querySelector("#gg-settings[open]")) return;
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      isOpen() ? close() : open();
+      return;
+    }
+    // 单键只用于打开。Shadow DOM 外的 target 是宿主，真正的输入框在事件路径里。
+    if (ui?.dialog.open || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey ||
+        !["/", "s", "f"].includes(e.key)) return;
+    if (e.composedPath().some(node => node instanceof Element &&
+        (node.isContentEditable || node.matches('input, textarea, select, [role="textbox"], [role="searchbox"], [role="combobox"]')))) return;
+    e.preventDefault();
+    open();
   });
   // 点结果跳到同一页的其它小节、或经 navigation.instant 换页时，页面不会重新加载，要自己关掉对话框
   addEventListener("hashchange", close);

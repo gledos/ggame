@@ -159,12 +159,14 @@ def main():
     own = ",".join(f'[href^="https://{d}"],[href^="http://{d}"]' for d in OWN)
     files = {label: ",".join(f'[href$="{e}" i]' for e in exts) for label, _, exts in FILES}
     css = []
+    # 只关闭外链装饰，保留链接指向的文件类型提示。
+    external_icon = ICON.replace("display: inline-block", "display: var(--gg-external-display, inline-block)")
 
     # 三组规则的优先级相同（站内排除写在 :where() 里不计优先级），后写的覆盖先写的。
     # 1. 站外链接：后面加外链箭头
     # 箭头像脚注编号一样放在上标位置
     css += ["/* 站外链接：后面加外链箭头，位置和脚注编号一样高 */",
-            f'article a[href^="http"]:where(:not({own})){SKIP}::after {{\n{ICON.replace("var(--icon)", var(EXTERNAL))}'
+            f'article a[href^="http"]:where(:not({own})){SKIP}::after {{\n{external_icon.replace("var(--icon)", var(EXTERNAL))}'
             '\n    content: "" / "（外部链接）";\n    margin-left: .05em;\n    width: .62em;\n    height: .62em;\n    vertical-align: .5em;\n}', ""]
 
     # 2. 常见网站：图标放在链接前面，后面不加箭头
@@ -176,7 +178,7 @@ def main():
         any_site.append(site_selectors(domains))
         css.append(f"/* {label} */\n{sel}::before {{ --icon: {var(icon)}; }}")
     site = f"article a:is({','.join(any_site)}){SKIP}"
-    css += [f"{site}::before {{\n{ICON}\n    margin-right: .2em;\n}}", f"{site}::after {{ content: none; }}", ""]
+    css += [f"{site}::before {{\n{external_icon}\n    margin-right: .2em;\n}}", f"{site}::after {{ content: none; }}", ""]
 
     # 2b. 存档链接里的原网址也是常见网站时（如 web.archive.org/web/…/https://www.bilibili.com/…）：
     #     存档网站的图标后面再加原网站的图标，两个图标画在同一个 ::before 里（两层遮罩并排）。

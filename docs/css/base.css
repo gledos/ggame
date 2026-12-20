@@ -64,7 +64,8 @@ article a.gfw-unknown::after {
 
 /* -------------------- 分割线 -------------------- */
 
-/* 字体：用主题默认的系统字体（正文 -apple-system、system-ui、Helvetica、Arial；代码 SFMono-Regular、Consolas、Menlo）。
+/* 字体：默认正文和行内代码用主题的系统字体（正文 -apple-system、system-ui、Helvetica、Arial；代码 SFMono-Regular、Consolas、Menlo）。
+   阅读设置里的正文字体见 settings.css，代码块的西文半宽字体见 md3.css。
    2022 年这里设过 --md-text-font 和 --md-code-font，但整串字体名放在一对引号里，浏览器当成一个不存在的字体，
    从来没有生效过；2026-12 删掉，页面没有变化。要换字体，--md-text-font 只写一个字体名（主题会自己接上后备字体）。 */
 
@@ -157,7 +158,7 @@ rt {
     box-shadow: 0 0 0 var(--gg-infobox-gap) var(--md-default-bg-color);
     background-color: var(--gg-surface-container-low);
     border-radius: var(--gg-radius-callout);
-    width: var(--gg-infobox-width);
+    width: min(100%, var(--gg-infobox-width));
     padding: 0 0.6rem 0.4rem;
 }
 

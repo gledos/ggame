@@ -5,8 +5,7 @@
 (() => {
   "use strict";
 
-  const config = JSON.parse(document.getElementById("__config")?.textContent || "{}");
-  const base = new URL((config.base || ".") + "/", location.href);
+  const base = __md_scope;  // 主题已处理各级目录和 404 页的根路径
 
   let pages;                   // Promise<string[]>：条目在站内的路径，例如 game/锋芒录.html
   function load() {
@@ -23,10 +22,25 @@
     return pages;
   }
 
+  // 在按下时就转动骰子，不等动画播完才跳转。
+  function roll(link) {
+    if (!document.documentElement.hasAttribute("data-gg-reduce") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      link.querySelector("svg")?.animate(
+        [0, 24, -5, 0].map(angle => ({ transform: `rotate(${angle}deg)` })),
+        { duration: 260, easing: "ease-out" }
+      );
+    }
+  }
+  document.addEventListener("pointerdown", e => {
+    const link = e.target.closest("[data-gg-random]");
+    if (link && e.button === 0) roll(link);
+  });
+
   document.addEventListener("click", async e => {
     const link = e.target.closest("[data-gg-random]");
     if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     // 在捕获阶段拦下，不让主题的换页脚本先按链接原来的地址换页
+    if (!e.detail) roll(link);  // 键盘激活
     e.preventDefault();
     e.stopPropagation();
     let url;

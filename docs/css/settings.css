@@ -1,0 +1,395 @@
+/* 雾蓝沿用 md3.css。这里只换操作、链接和选中项的色调，板块和提示框保留各自的含义。 */
+[data-gg-theme=green] body {
+    --gg-primary: #146858;
+    --gg-primary-container: #a5f2db;
+    --gg-on-primary-container: #004f41;
+    --gg-secondary-container: #cbe9de;
+    --gg-on-secondary-container: #244e43;
+    --gg-tertiary-container: #e2e5aa;
+    --gg-on-tertiary-container: #414b12;
+}
+[data-gg-theme=green] body[data-md-color-scheme=slate] {
+    --gg-primary: #8ed6c0;
+    --gg-primary-container: #005143;
+    --gg-on-primary-container: #a5f2db;
+    --gg-secondary-container: #304e46;
+    --gg-on-secondary-container: #cbe9de;
+    --gg-tertiary-container: #444c1f;
+    --gg-on-tertiary-container: #e2e5aa;
+}
+[data-gg-theme=purple] body {
+    --gg-primary: #685095;
+    --gg-primary-container: #ebddff;
+    --gg-on-primary-container: #4f367b;
+    --gg-secondary-container: #e8dff4;
+    --gg-on-secondary-container: #4e435f;
+    --gg-tertiary-container: #ffd9e4;
+    --gg-on-tertiary-container: #643448;
+}
+[data-gg-theme=purple] body[data-md-color-scheme=slate] {
+    --gg-primary: #d4bcff;
+    --gg-primary-container: #50397c;
+    --gg-on-primary-container: #ebddff;
+    --gg-secondary-container: #4c4260;
+    --gg-on-secondary-container: #e8dff4;
+    --gg-tertiary-container: #623146;
+    --gg-on-tertiary-container: #ffd9e4;
+}
+[data-gg-theme=rose] body {
+    --gg-primary: #934062;
+    --gg-primary-container: #ffd9e5;
+    --gg-on-primary-container: #762b4a;
+    --gg-secondary-container: #f5dce5;
+    --gg-on-secondary-container: #64404f;
+    --gg-tertiary-container: #ffdbcb;
+    --gg-on-tertiary-container: #673720;
+}
+[data-gg-theme=rose] body[data-md-color-scheme=slate] {
+    --gg-primary: #ffb0cd;
+    --gg-primary-container: #76304d;
+    --gg-on-primary-container: #ffd9e5;
+    --gg-secondary-container: #5f3c4a;
+    --gg-on-secondary-container: #f5dce5;
+    --gg-tertiary-container: #693e2c;
+    --gg-on-tertiary-container: #ffdbcb;
+}
+[data-gg-theme=amber] body {
+    --gg-primary: #855208;
+    --gg-primary-container: #ffddb1;
+    --gg-on-primary-container: #643c00;
+    --gg-secondary-container: #f1e1cb;
+    --gg-on-secondary-container: #5c4329;
+    --gg-tertiary-container: #cdebdc;
+    --gg-on-tertiary-container: #284d40;
+}
+[data-gg-theme=amber] body[data-md-color-scheme=slate] {
+    --gg-primary: #ffbc65;
+    --gg-primary-container: #653e00;
+    --gg-on-primary-container: #ffddb1;
+    --gg-secondary-container: #57452e;
+    --gg-on-secondary-container: #f1e1cb;
+    --gg-tertiary-container: #2e5045;
+    --gg-on-tertiary-container: #cdebdc;
+}
+[data-gg-theme]:not([data-gg-theme=blue]) body {
+    --gg-link: var(--gg-primary);
+    --gg-focus-ring: 2px solid var(--gg-primary);
+}
+[data-gg-theme]:not([data-gg-theme=blue]) body[data-md-color-scheme=slate] { --gg-on-primary: #19171c; }
+
+/* 字号只调正文，不改变导航、搜索和按钮的尺寸。 */
+[data-gg-size=small] article.md-typeset, .gg-options input[value=small] + span { font-size: .7rem; }
+.gg-options input[name=size][value=normal] + span { font-size: .75rem; }
+[data-gg-size=large] article.md-typeset, .gg-options input[value=large] + span { font-size: .9rem; }
+[data-gg-size=larger] article.md-typeset, .gg-options input[value=larger] + span { font-size: 1rem; }
+
+.no-js .gg-settings-open { display: none; }
+#gg-settings {
+    width: min(22rem, 100% - 1.2rem);
+    max-width: none;
+    max-height: calc(100dvh - 1.2rem);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--gg-radius-xl);
+    box-shadow: var(--gg-elevation-4);
+    color: var(--gg-on-surface);
+    background: var(--gg-surface-container-low);
+    font-size: var(--gg-font-body-m);
+    overscroll-behavior: contain;
+}
+html:has(#gg-settings[open]) { overflow: hidden; }
+#gg-settings::backdrop { background: #10162566; }
+#gg-settings form {
+    display: flex;
+    flex-direction: column;
+    max-height: inherit;
+    padding: .8rem 1rem 1rem;
+}
+.gg-settings-body {
+    margin-inline: -.4rem;
+    padding: 0 .4rem .25rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+.gg-settings-head, .gg-settings-actions { flex: none; }
+.gg-settings-head, .gg-settings-actions, .gg-switches label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.gg-settings-head strong { font-size: 1rem; font-weight: var(--gg-weight-title); }
+#gg-settings button, #gg-settings label { cursor: pointer; }
+#gg-settings button { border-radius: 2rem; min-height: var(--gg-btn-s); padding: 0 .8rem; color: var(--gg-primary); }
+#gg-settings .md-icon { width: var(--gg-btn-s); padding: .45rem; color: var(--gg-on-surface-variant); }
+#gg-settings .md-icon svg { height: 1.1rem; width: 1.1rem; }
+#gg-settings fieldset { border: 0; min-width: 0; margin: .65rem 0; padding: 0; }
+#gg-settings legend { color: var(--gg-on-surface-variant); margin-bottom: .35rem; font-weight: var(--gg-weight-label); }
+.gg-code-choice { display: flex; align-items: center; gap: .55rem; color: var(--gg-on-surface-variant); }
+.gg-code-choice select {
+    flex: 1;
+    min-width: 0;
+    height: 2.2rem;
+    padding: 0 .6rem;
+    border: 1px solid var(--gg-outline-variant);
+    border-radius: var(--gg-radius-m);
+    color: var(--gg-on-surface);
+    background-color: var(--gg-surface-container);
+    font: inherit;
+    cursor: pointer;
+}
+
+.gg-options, .gg-colors { display: flex; gap: .18rem; }
+.gg-options label, .gg-colors label {
+    position: relative;
+    flex: 1;
+    border-radius: var(--gg-radius-s);
+    transition: background-color var(--gg-motion-fast), color var(--gg-motion-fast), border-radius var(--gg-motion-shape);
+}
+#gg-settings input[type=radio] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+#gg-settings input[type=radio] + span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .25rem;
+    min-height: 2.2rem;
+    border-radius: inherit;
+}
+.gg-options label { background: var(--gg-surface-container-highest); }
+.gg-options svg { width: .95rem; height: .95rem; fill: currentColor; }
+.gg-options label:first-child { border-start-start-radius: 2rem; border-end-start-radius: 2rem; }
+.gg-options label:last-child { border-start-end-radius: 2rem; border-end-end-radius: 2rem; }
+.gg-options label:has(:checked), #gg-settings .gg-done { background: var(--gg-primary); color: var(--gg-on-primary); border-radius: 2rem; }
+.gg-options label:active { border-radius: var(--gg-radius-s); }
+.gg-colors label { border-radius: var(--gg-radius-m); }
+.gg-colors [data-swatch] { flex-direction: column; font-size: var(--gg-font-label-m); padding: .25rem 0; }
+.gg-colors svg { width: 1.7rem; height: 1.7rem; padding: .3rem; border-radius: 50%; background: var(--swatch); fill: transparent; }
+.gg-colors [data-swatch=blue] { --swatch: #3d5f90; }
+.gg-colors [data-swatch=green] { --swatch: #146858; }
+.gg-colors [data-swatch=purple] { --swatch: #685095; }
+.gg-colors [data-swatch=rose] { --swatch: #934062; }
+.gg-colors [data-swatch=amber] { --swatch: #855208; }
+.gg-colors label:has(:checked) { background: var(--gg-primary-container); color: var(--gg-on-primary-container); }
+.gg-colors :checked + span svg { fill: white; }
+.gg-switches { background: var(--gg-surface-container); border-radius: var(--gg-radius-m); }
+.gg-switches label { min-height: 2.6rem; padding: 0 .7rem; }
+.gg-switches label:first-child { border-radius: var(--gg-radius-m) var(--gg-radius-m) 0 0; }
+.gg-switches label:last-child { border-radius: 0 0 var(--gg-radius-m) var(--gg-radius-m); }
+.gg-switches label + label { border-top: 1px solid var(--gg-outline-variant); }
+@media (min-width: 23.4375em) {
+    .gg-switches {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: .18rem;
+        background: transparent;
+    }
+    .gg-switches label:nth-child(n) {
+        background: var(--gg-surface-container);
+        border: none;
+        border-radius: var(--gg-radius-m);
+    }
+}
+.gg-switches input {
+    flex: none;
+    appearance: none;
+    display: grid;
+    align-items: center;
+    width: 2.4rem;
+    height: 1.4rem;
+    border: 2px solid var(--gg-outline);
+    border-radius: 2rem;
+    background: var(--gg-surface-container-highest);
+    cursor: pointer;
+}
+.gg-switches input::before {
+    content: "";
+    width: .8rem;
+    height: .8rem;
+    margin-inline-start: calc(.3rem - 2px);
+    border-radius: 50%;
+    background: var(--gg-outline);
+    transition: transform var(--gg-motion-fast);
+}
+.gg-switches input:checked { background: var(--gg-primary); border-color: var(--gg-primary); }
+.gg-switches input:checked::before { background: var(--gg-on-primary); transform: translateX(1rem) scale(1.25); }
+.gg-settings-actions { margin-top: .55rem; }
+#gg-settings .gg-done { padding: 0 1.4rem; }
+#gg-settings button, .gg-switches label { transition: box-shadow var(--gg-motion-fast); }
+#gg-settings button:hover, #gg-settings label:hover { box-shadow: inset 0 0 0 4rem var(--gg-state-hover); }
+#gg-settings :focus-visible:not([type=radio]), #gg-settings input:focus-visible + span { outline: var(--gg-focus-ring); outline-offset: 2px; }
+/* 窄屏和横屏上将四项排版设置的标题移到控件旁，保持原有点按高度。 */
+@media (max-width: 30em), (max-height: 48em) {
+    #gg-settings form { padding: .55rem .7rem .7rem; }
+    #gg-settings fieldset { margin: .45rem 0; }
+    #gg-settings .gg-typesetting legend {
+        float: left;
+        width: 3.35rem;
+        line-height: 2.2rem;
+        margin: 0;
+    }
+    .gg-typesetting .gg-options { gap: .12rem; }
+    .gg-typesetting .gg-font-fields { clear: both; }
+    .gg-switches label { padding-inline: .45rem; }
+}
+@media (max-width: 23em) {
+    .gg-options svg { display: none; }
+    .gg-colors { gap: .08rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #gg-settings *, #gg-settings input::before { transition: none; }
+}
+
+/* 自选色保留色相，限定明度与彩度，极浅、极深的颜色也能用来阅读。 */
+:root { --gg-seed: #3972b8; }
+@supports (color: oklch(from red l c h)) {
+    [data-gg-theme=custom] body {
+        --gg-primary: oklch(from var(--gg-seed) .44 min(c, .16) h);
+        --gg-primary-container: oklch(from var(--gg-seed) .9 min(c, .07) h);
+        --gg-on-primary-container: oklch(from var(--gg-seed) .32 min(c, .11) h);
+        --gg-secondary-container: oklch(from var(--gg-seed) .9 min(c, .035) h);
+        --gg-on-secondary-container: oklch(from var(--gg-seed) .36 min(c, .05) h);
+        --gg-tertiary-container: oklch(from var(--gg-seed) .91 min(c, .07) calc(h + 60));
+        --gg-on-tertiary-container: oklch(from var(--gg-seed) .33 min(c, .09) calc(h + 60));
+    }
+    [data-gg-theme=custom] body[data-md-color-scheme=slate] {
+        --gg-primary: oklch(from var(--gg-seed) .82 min(c, .13) h);
+        --gg-primary-container: oklch(from var(--gg-seed) .37 min(c, .11) h);
+        --gg-on-primary-container: oklch(from var(--gg-seed) .9 min(c, .07) h);
+        --gg-secondary-container: oklch(from var(--gg-seed) .38 min(c, .045) h);
+        --gg-on-secondary-container: oklch(from var(--gg-seed) .9 min(c, .035) h);
+        --gg-tertiary-container: oklch(from var(--gg-seed) .36 min(c, .08) calc(h + 60));
+        --gg-on-tertiary-container: oklch(from var(--gg-seed) .91 min(c, .07) calc(h + 60));
+    }
+}
+@supports not (color: oklch(from red l c h)) {
+    .gg-colors label:has([value=custom]) { display: none; }
+}
+.gg-colors [data-swatch=custom] {
+    --swatch: conic-gradient(#f67686, #ffcc6b, #68c99a, #659fff, #bb84ef, #f67686);
+}
+.gg-colors :checked + [data-swatch=custom] svg {
+    background: var(--gg-seed);
+    box-shadow: inset 0 0 0 1px var(--gg-outline-variant);
+    stroke: #0006;
+    paint-order: stroke;
+    stroke-width: 2px;
+}
+/* 让内容按实际高度展开，短屏上只有选项区滚动。 */
+.gg-expand {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+}
+.gg-expand > div { min-height: 0; overflow: hidden; }
+[data-gg-theme=custom] .gg-color-fields,
+[data-gg-font=custom] .gg-font-fields {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .gg-expand {
+        transition: grid-template-rows .22s cubic-bezier(.4, 0, .2, 1), opacity .14s ease-in, visibility .22s;
+    }
+    [data-gg-theme=custom] .gg-color-fields, [data-gg-font=custom] .gg-font-fields {
+        transition: grid-template-rows .32s cubic-bezier(.2, 0, 0, 1), opacity .2s .05s ease-out;
+    }
+}
+:root {
+    --gg-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    --gg-serif: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+}
+[data-gg-font=sans] body { --md-text-font-family: var(--gg-sans); }
+[data-gg-font=serif] body { --md-text-font-family: var(--gg-serif); }
+[data-gg-font=custom] body { --md-text-font: var(--gg-family); }
+.gg-options input[value=sans] + span { font-family: var(--gg-sans); }
+.gg-options input[value=serif] + span { font-family: var(--gg-serif); }
+.gg-font-fields input {
+    display: block;
+    width: calc(100% - .5rem);
+    height: 2.2rem;
+    margin: .5rem .25rem .25rem;
+    padding-inline: .6rem;
+    border: 1px solid var(--gg-outline);
+    border-radius: var(--gg-radius-s);
+    background: var(--gg-surface-container);
+    color: var(--gg-on-surface);
+}
+.gg-font-fields small {
+    display: block;
+    margin-inline: .25rem;
+    color: var(--gg-on-surface-variant);
+    font-size: var(--gg-font-label-m);
+}
+.gg-custom-color {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: .4rem;
+    padding: .2rem .45rem;
+    border-radius: var(--gg-radius-m);
+    background: var(--gg-surface-container);
+}
+.gg-custom-color label { display: flex; gap: .5rem; align-items: center; padding-inline: .35rem; border-radius: var(--gg-radius-s); }
+.gg-custom-color input { height: 2rem; color: inherit; }
+.gg-custom-color input[type=color] {
+    width: 2.6rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+.gg-custom-color input::-webkit-color-swatch { border-radius: var(--gg-radius-s); border: 1px solid var(--gg-outline); }
+.gg-custom-color input::-moz-color-swatch { border-radius: var(--gg-radius-s); border: 1px solid var(--gg-outline); }
+.gg-custom-color input[name=hex] {
+    width: 5rem;
+    text-align: center;
+    border-radius: var(--gg-radius-s);
+    border: 1px solid var(--gg-outline);
+    background: var(--gg-surface-container-low);
+    font-family: monospace;
+}
+[data-gg-hide-icons] { --gg-external-display: none; }
+
+/* 限制正文列，不改手机边距，也不把首页和标签页压成窄列。 */
+[data-gg-width=narrow] .md-content:not(:has(.gg-hero, .gg-tags__filter)) {
+    max-width: 30rem;
+    margin-inline: auto;
+}
+[data-gg-width=wide] .md-main__inner.md-grid:not(:has(.gg-hero, .gg-tags__filter)) { max-width: 74rem; }
+
+html.gg-switching-scheme *, html.gg-switching-scheme ::before, html.gg-switching-scheme ::after {
+    transition: none !important;
+}
+
+@keyframes gg-settings-in {
+    from { opacity: 0; transform: translateY(.8rem) scale(.94); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes gg-settings-out {
+    to { opacity: 0; transform: translateY(.45rem) scale(.97); }
+}
+@keyframes gg-scrim { from { background-color: transparent; } to { background-color: #10162566; } }
+@media (prefers-reduced-motion: no-preference) {
+    html:not([data-gg-reduce]) .gg-settings-open svg { transition: transform .45s var(--gg-ease-spatial); }
+    html:has(#gg-settings[open]:not(.gg-closing)):not([data-gg-reduce]) .gg-settings-open svg { transform: rotate(120deg); }
+    html:not([data-gg-reduce]) #gg-settings[open] { animation: gg-settings-in .32s cubic-bezier(.2, 0, 0, 1) both; }
+    html:not([data-gg-reduce]) #gg-settings[open]::backdrop { animation: gg-scrim .24s ease-out both; }
+    html:not([data-gg-reduce]) #gg-settings.gg-closing { animation: gg-settings-out .18s cubic-bezier(.3, 0, .8, .15) both; }
+    html:not([data-gg-reduce]) #gg-settings.gg-closing::backdrop { animation: gg-scrim .18s ease-in reverse both; }
+}
+
+/* 正文沿用主题的标准行高，标题、按钮和代码仍用各自的行高。 */
+[data-gg-spacing=compact] article.md-typeset { line-height: 1.55; }
+[data-gg-spacing=loose] article.md-typeset { line-height: 2.05; }
+
+/* 只隐藏常驻侧栏。小屏的抽屉和悬浮目录继续可用。 */
+@media screen and (min-width: 60em) {
+    [data-gg-reading] .md-content { margin-inline: auto; max-width: 38rem; }
+    [data-gg-reading][data-gg-width=wide] .md-content { max-width: 48rem; }
+}
+@media screen and (min-width: 76.25em) {
+    [data-gg-reading] .md-sidebar--primary { display: none; }
+}

@@ -1,0 +1,45 @@
+{# 首次绘制前恢复偏好。旧版主题切换按钮按 0 跟随、1 亮、2 暗保存。 #}
+<script>
+(() => {
+  const root = document.documentElement;
+  let prefs;
+  try {
+    prefs = __md_get("gg-settings") || { mode: ["auto", "light", "dark"][__md_get("__palette")?.index] };
+  } catch {}
+  root.dataset.ggMode = prefs?.mode || "auto";
+  root.dataset.ggTheme = prefs?.theme || "blue";
+  root.dataset.ggCodeFont = prefs?.codeFont || "m-plus-1-code";
+  root.dataset.ggFont = prefs?.font || "system";
+  if (typeof prefs?.family === "string" && prefs.family) {
+    root.dataset.ggFamily = prefs.family;
+    root.style.setProperty("--gg-family", JSON.stringify(prefs.family));
+  }
+  root.dataset.ggSpacing = prefs?.spacing || "normal";
+  root.toggleAttribute("data-gg-reading", !!prefs?.reading);
+  root.dataset.ggSize = prefs?.size || "normal";
+  root.dataset.ggWidth = prefs?.width || "normal";
+  root.toggleAttribute("data-gg-hide-icons", prefs?.icons === false);
+  if (/^#[0-9a-f]{6}$/i.test(prefs?.seed)) root.style.setProperty("--gg-seed", prefs.seed);
+  root.toggleAttribute("data-gg-reveal", !!prefs?.reveal);
+  root.toggleAttribute("data-gg-reduce", !!prefs?.reduce);
+
+  const dark = matchMedia("(prefers-color-scheme: dark)");
+  function syncScheme() {
+    const mode = root.dataset.ggMode;
+    const slate = mode === "dark" || (mode === "auto" && dark.matches);
+    const scheme = slate ? "slate" : "default";
+    if (scheme === root.dataset.ggScheme) return;
+    // 文字和背景同一帧换色，避免各个组件按自己的时长过渡。
+    if (document.body) {
+      root.classList.add("gg-switching-scheme");
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("gg-switching-scheme")));
+    }
+    root.dataset.ggScheme = scheme;
+    root.style.colorScheme = slate ? "dark" : "light";
+    if (document.body) document.body.dataset.mdColorScheme = root.dataset.ggScheme;
+  }
+  syncScheme();
+  dark.addEventListener("change", syncScheme);
+  document.addEventListener("gg-mode-change", syncScheme);
+})();
+</script>

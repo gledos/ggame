@@ -38,24 +38,6 @@
     background-color: var(--gg-state-hover);
 }
 
-/* 板块图标：圆形底色 + 侧栏用的同一个图标，颜色跟着分组（和主页目录、标签页、致谢页一样） */
-.category-listing .gg-entry__icon {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: var(--gg-list-icon);
-    height: var(--gg-list-icon);
-    border-radius: 50%;
-    background: var(--gg-container);
-    color: var(--gg-ink);
-}
-
-.category-listing .gg-entry__icon .gg-nav-icon {
-    width: var(--gg-list-icon-glyph);
-    height: var(--gg-list-icon-glyph);
-    opacity: 1;
-}
-
 .category-listing .gg-entry__body {
     min-width: 0;
     flex: 1;
