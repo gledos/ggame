@@ -1,0 +1,22 @@
+{# 必须在主题的 analytics 之前执行。Wayback 可能把 location 改写成原站地址。 #}
+<script>
+(() => {
+  const root = document.documentElement;
+  const host = location.hostname;
+  const preview = ["localhost", "127.0.0.1", "[::1]"].includes(host)
+    && new URLSearchParams(location.search).get("archive") === "1";
+  const replay = preview || typeof window.__wm?.wombat === "function"
+    || typeof window._WBWombatInit === "function"
+    || /(^|\.)(web\.archive\.org|archive-it\.org|arquivo\.pt|webarchive\.nationalarchives\.gov\.uk|perma\.cc|archive\.(today|is|ph|li|vn|fo|md))$/.test(host);
+  if (replay) {
+    root.dataset.ggArchive = preview ? "preview" : "replay";
+    {# 主题、GitHub 和广告读取空对象等同于拒绝全部，不改动已保存的偏好。 #}
+    const get = window.__md_get;
+    window.__md_get = (key, ...args) => key === "__consent" ? {} : get(key, ...args);
+  }
+})();
+</script>
+<style>
+html:not([data-gg-active]) #__consent:not(:target),
+html[data-gg-archive] #__consent { display: none !important; }
+</style>

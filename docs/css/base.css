@@ -407,3 +407,8 @@ rt {
         padding-inline-end: 3.6rem;
     }
 }
+
+/* 存档和无脚本页面仅显示能直接使用的入口。 */
+html:is(.no-js, [data-gg-archive]) :is(.gg-consent-link, .gg-counter, [data-gg-random]),
+html[data-gg-archive] .category-listing nav,
+html.no-js :is(.gg-settings-open, .gg-tags__tools) { display: none !important; }

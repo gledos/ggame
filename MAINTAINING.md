@@ -88,13 +88,23 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 
 站内搜索用 [Pagefind](https://pagefind.app/)，Zensical 自带的搜索在 `mkdocs.yml` 里关掉了（`search: enabled: false`）。原生搜索每个页面都要先下载 8 MB 的 `search.json`；Pagefind 把索引切成小块，一次搜索只下载几十到一两百 KB。构建脚本在 Zensical 之后依次运行：
 
-1.  `scripts/mark_pagefind_body.py` 给每页的 `<article>` 加 `data-pagefind-body`，Pagefind 只索引正文。重定向页和 404 没有这个标记，不进索引。不在模板里包一层 div，是因为包裹层会让主题里 `.md-content__inner>pre` 这类直接子元素样式失效。
+1.  `scripts/mark_pagefind_body.py` 给每页的 `<article>` 加 `data-pagefind-body`，Pagefind 只索引正文。重定向页、404 和条目索引页没有这个标记，不进索引。不在模板里包一层 div，是因为包裹层会让主题里 `.md-content__inner>pre` 这类直接子元素样式失效。
 2.  Pagefind 按 `pagefind.yml` 生成 `site/pagefind/`（约 16 MB，随网站一起发布），约 2 秒。Pagefind 是 Rust 写的预编译程序，用 uv 从 PyPI 装固定版本（`pagefind[extended]`，extended 版带中文分词），不需要 Node；升级时改 `build-preview.sh` 里的版本号。正文全部收录，只排除标签、日期、标题旁的 `#` 这类界面元素。旧的 `data-search-exclude` 标记（长法规提示框、`{data-search-exclude}` 小节）是原生搜索用的，Pagefind 不理会。审批名单页在 `overrides/partials/content.html` 里降权到 0.1，免得名单里的游戏名把条目页挤到后面。
 3.  `scripts/pagefind_titles.py` 生成 `pagefind/titles.json`（结果 id → 页面标题）。Pagefind 按词频排序，标题命中加分偏弱，搜索框用这张表把标题命中的结果排到前面。
 
 搜索框在 `docs/js/search.js`，外观仿照原生：DOM 结构和类名照搬，样式 `docs/css/search-dialog.css` 是原生那份的副本，放在 Shadow DOM 里，颜色取自主题变量，跟着亮色、暗色切换。页头按钮在 `overrides/partials/header.html`（复制自 Zensical，只改了搜索按钮），样式在 `docs/css/search.css`。筛选栏的标签来自 `overrides/partials/tags.html` 的 `data-pagefind-filter="tag"`，结果下面的路径来自 `overrides/partials/path.html` 的 `data-pagefind-meta="path"`。快捷键：Ctrl/⌘+K、`/`、`s`、`f`。升级 Zensical 后对照新版的 `partials/header.html`、`partials/tags.html` 同步这两个副本。
 
 单键 s、f、/ 只在对话框关闭且未编辑文字时打开搜索。外层监听器拿到的目标可能是 Shadow DOM 宿主，要用 `composedPath()` 判断编辑状态。升级后逐字输入 `Steam`、`Minecraft` 和 `s/f`，再检查输入法选字、Esc、方向键和回车。
+
+### 网页存档与无脚本阅读
+
+本地预览时打开 <http://127.0.0.1:8765/?archive=1>。这个参数只在本机回环地址生效，`docs/js/nav-lazy.js` 会在本地预览的站内页面链接中保留它。另开不带参数的首页检查正常搜索、拒绝 Cookie 和从页脚重新打开设置。再禁用 JavaScript，检查搜索入口、板块清单和对比图。
+
++   `overrides/partials/archive-init.html` 在主题统计代码前检查回放域名和 Wayback 注入的对象。识别到回放时，读取 `__consent` 返回空对象，既不改偏好，也不启用统计、广告或 GitHub 计数。保留主题的同意组件，移除它可能让主题跳过同意检查。原站的 `docs/js/consent.js` 等读者首次操作才显示提示，减少静态快照遮挡。
++   `overrides/main.html` 在主题启动前关闭即时导航。侧栏保留构建好的板块链接，板块首页展示完整清单。搜索入口始终有指向 `catalog.html` 的普通链接。标题和链接由 `extensions/category_listing.py` 写入索引，筛选脚本只用本页数据。原站的全文搜索加载失败时，搜索框也会提供索引链接。存档时建议另存索引页及所需板块首页，保存单篇文章不会连带保存它们。
++   需要联网的计数器和推文脚本放在 `<template data-gg-live>` 内，由 `docs/js/consent.js` 在普通访问时插入。推文文字、图片链接等可直接阅读的内容放在模板外。回放时图片对比滑块改为左右排列，灯箱图片保留原图链接。
+
+条目索引使用 `noindex, follow`，不参与 Pagefind 全文搜索。`scripts/split_sitemap.py` 只在主题导航使用的 `sitemap.xml` 中保留它，搜索引擎使用的 `sitemap-full.xml` 省略此页。`scripts/check_site.py` 会核对这一差异。
 
 ### 换页和转场
 
@@ -116,7 +126,7 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 2.  **目录数据**：`overrides/partials/nav-data.html` 在构建时把整站目录写进主页，`scripts/nav_data.py` 再拆成 `site/nav/<序号>.json`（每个第一层条目一份），从主页删掉，同时生成 `site/css/nav-icons.css`（`docs/css/nav-icons.css` 只是占位）。
 3.  **脚本**：`docs/js/nav-lazy.js` 打开页面后把截断的条目补回来，点收起的文件夹时就地展开，不再跳到文件夹首页。生成的 HTML 照搬 `nav-item.html`，展开、收起仍由主题的 CSS 处理。数据和页面对不上时会强制重新下载一次，仍对不上就退回原来的链接跳转。
 
-没有 JS 的访客和爬虫看到的是精简导航，链接都能用；文件夹首页的条目清单列着全部条目，爬虫另有 `sitemap.xml`。截断阈值和半径在 `nav-item.html` 里（`GG_LIMIT`、`GG_RADIUS`）。
+没有 JS 的访客和爬虫看到的是精简导航，链接都能用；文件夹首页的条目清单列着全部条目，爬虫按 `robots.txt` 中的指引读取 `sitemap-full.xml`。截断阈值和半径在 `nav-item.html` 里（`GG_LIMIT`、`GG_RADIUS`）。
 
 `scripts/check_site.py` 逐页核对侧栏里收起的文件夹（标题、链接）和截断的列表（条目和顺序）是否和 `site/nav/*.json` 一致，两边对不上时 CI 会失败，并指出是哪一页、哪个编号。
 

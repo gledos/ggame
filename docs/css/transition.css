@@ -118,10 +118,12 @@ html.gg-faded .md-content:not(.gg-redacting) {
 }
 
 /* 默认揭开时，在 heimu.js 接手之前也不先画黑条。 */
+html.no-js .md-typeset .heimu:hover,
 [data-gg-reveal] .md-typeset .heimu:not([aria-pressed]) {
   background-image: none;
   color: inherit;
 }
+html.no-js .md-typeset .heimu:hover a,
 [data-gg-reveal] .md-typeset .heimu:not([aria-pressed]) a { color: var(--md-typeset-a-color); }
 
 html[data-gg-reduce] *, html[data-gg-reduce] ::before, html[data-gg-reduce] ::after {

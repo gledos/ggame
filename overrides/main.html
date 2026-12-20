@@ -18,6 +18,9 @@
 
 {% block extrahead %}
   {{ super() }}
+  {% if page.url == "catalog.html" %}
+  <meta name="robots" content="noindex, follow">
+  {% endif %}
   {% include "partials/settings-init.html" %}
   {%- set name = page.meta.title if page.meta and page.meta.title else page.title | striptags -%}
   {%- set og_title = page.meta.seo_title if page.meta and page.meta.seo_title else name -%}
@@ -99,4 +102,28 @@
     font-weight: normal;
 }
 </style>
+{% endblock %}
+
+{% block analytics %}
+  {% include "partials/archive-init.html" %}
+  {{ super() }}
+{% endblock %}
+
+{% block config %}
+  {{ super() }}
+  {# 在主题 bundle 启动前关闭即时导航，否则会请求快照外的 sitemap 和正文。 #}
+  <script>
+  if (document.documentElement.hasAttribute("data-gg-archive")) {
+    const node = document.getElementById("__config");
+    const config = JSON.parse(node.textContent);
+    config.features = config.features.filter(name => !name.startsWith("navigation.instant"));
+    node.textContent = JSON.stringify(config);
+    document.querySelectorAll(".category-listing [data-blog-page]").forEach(page => page.hidden = false);
+    {# 保留原图链接，避免主题请求第三方灯箱。 #}
+    for (const link of document.querySelectorAll("a.glightbox")) {
+      link.classList.replace("glightbox", "gg-archived-image");
+      link.title = link.dataset.title || "";
+    }
+  }
+  </script>
 {% endblock %}

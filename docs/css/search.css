@@ -20,7 +20,22 @@
     display: none;
   }
 }
-.no-js .gg-search,
-.no-js .md-header__button.gg-search-toggle {
-  display: none;
+
+/* 存档和无脚本入口是普通索引链接，不提示不可用的快捷键。 */
+html:is(.no-js, [data-gg-archive]) .gg-search .md-search__button::after,
+html:is(.no-js, [data-gg-archive]) .gg-searchbar kbd { display: none; }
+.md-typeset a.gg-searchbar { text-decoration: none; }
+.gg-search .md-search__button { display: flex; align-items: center; }
+
+/* 条目索引只排版页面中已有的链接。 */
+.gg-catalog nav, .gg-catalog-tools:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-block: .8rem;
 }
+.gg-catalog-tools [role=status] { color: var(--gg-on-surface-variant); }
+.gg-catalog ul { columns: 15rem; column-gap: 1.4rem; }
+.md-typeset .gg-catalog li { margin: 0 0 .45rem; break-inside: avoid; }
+.gg-catalog section[hidden], .gg-catalog nav[hidden] { display: none; }

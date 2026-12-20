@@ -1,0 +1,31 @@
+{# 内联在索引页，脚本、样式和搜索分片均未存档时也能按标题筛选。 #}
+<script>
+(() => {
+  const catalog = document.querySelector(".gg-catalog");
+  if (!catalog) return;
+  const tools = catalog.querySelector(".gg-catalog-tools");
+  const input = tools.querySelector("input");
+  const norm = text => text.toLowerCase().replace(/\s+/g, "");
+  const groups = Array.from(catalog.querySelectorAll("section"), section => ({
+    section,
+    items: Array.from(section.querySelectorAll("li"), li => [li, norm(li.textContent)])
+  }));
+  function filter() {
+    const query = norm(input.value);
+    let count = 0;
+    for (const {section, items} of groups) {
+      const before = count;
+      for (const [li, title] of items) {
+        li.hidden = !title.includes(query);
+        if (!li.hidden) count++;
+      }
+      section.hidden = count === before;
+    }
+    catalog.querySelector("nav").hidden = !!query;
+    tools.querySelector("[role=status]").textContent = query ? (count ? "找到 " + count + " 个条目" : "没有匹配的标题") : "";
+  }
+  tools.hidden = false;
+  input.addEventListener("input", filter);
+  filter();
+})();
+</script>

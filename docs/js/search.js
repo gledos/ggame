@@ -13,6 +13,9 @@
 (() => {
   "use strict";
 
+  // 存档直接使用搜索入口的普通链接，不预加载 Pagefind 和弹窗样式。
+  if (document.documentElement.hasAttribute("data-gg-archive")) return;
+
   const PAGE_SIZE = 10;        // 每次渲染的页面数
   const SUB_RESULTS = 2;       // 每个页面下面最多列出几个小节
   const base = __md_scope;  // 主题已处理各级目录和 404 页的根路径
@@ -246,8 +249,22 @@
 
   // ---------- 搜索 ----------
 
-  async function search(query) {
+  function unavailable(seq) {
+    if (seq !== state.seq) return;
+    state.results = [];
+    ui.list.replaceChildren();
+    const link = document.createElement("a");
+    link.href = document.querySelector("a[data-gg-search-open]").href;
+    link.textContent = "浏览条目索引";
+    ui.status.replaceChildren("全文搜索暂时不可用。", link);
+  }
+
+  function search(query) {
     const seq = ++state.seq;
+    runSearch(query, seq).catch(() => unavailable(seq));
+  }
+
+  async function runSearch(query, seq) {
     state.results = [];
     state.query = query.trim();
     ui.examples.hidden = Boolean(state.query || state.tags.size);
@@ -283,7 +300,13 @@
     rendering = state.seq;
     const seq = state.seq;
     const batch = state.results.slice(state.shown, state.shown + PAGE_SIZE);
-    const pages = await Promise.all(batch.map(r => r.data()));
+    let pages;
+    try {
+      pages = await Promise.all(batch.map(r => r.data()));
+    } catch {
+      unavailable(seq);
+      return;
+    }
     if (seq !== state.seq) return;
     rendering = undefined;
     state.shown += batch.length;
@@ -381,8 +404,11 @@
 
   document.addEventListener("click", e => {
     const opener = e.target.closest("[data-gg-search-open]");
-    if (opener) { e.preventDefault(); open(); }
-  });
+    if (!opener || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    e.stopPropagation();  // 在即时导航接管索引链接之前打开搜索
+    open();
+  }, true);
   for (const button of document.querySelectorAll("[data-gg-search-open]")) {
     button.addEventListener("pointerenter", prepare, { once: true });
     button.addEventListener("focus", prepare, { once: true });

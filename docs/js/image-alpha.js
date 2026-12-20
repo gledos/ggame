@@ -5,6 +5,7 @@
 // 图床 media.gledos.science 允许跨域读取（Access-Control-Allow-Origin: *）。浏览器解不了的格式查不了，就保持圆角。
 (function () {
   "use strict";
+  if (document.documentElement.hasAttribute("data-gg-archive")) return;
 
   var SELECTOR = ".md-typeset a.glightbox > img:not([src$='.svg'])";
   var KEY = "gg-image-alpha";

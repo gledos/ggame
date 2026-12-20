@@ -1440,3 +1440,17 @@ img-comparison-slider.rendered [slot=second] { display: unset; }
 .md-footer .md-social__link:is(:hover, :focus-visible) { background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); }
 
 .md-footer .md-social__link svg { width: 1rem; height: 1rem; max-height: none; fill: currentcolor; }
+
+/* 无法运行比较滑块时，两张图直接并排显示。 */
+html:is(.no-js, [data-gg-archive]) img-comparison-slider {
+  visibility: visible;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .4rem;
+  cursor: auto;
+}
+html:is(.no-js, [data-gg-archive]) img-comparison-slider img[slot] {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

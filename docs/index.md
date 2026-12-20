@@ -16,11 +16,11 @@ hide:
 
 记录游戏的和谐与修改，也收录相关的规则、网站和新闻。
 
-<button type="button" class="gg-searchbar" data-gg-search-open>
+<a href="catalog.html" class="gg-searchbar" data-gg-search-open>
 <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
 <span>搜索 {{ entry_count }} 个条目</span>
 <kbd>⌘K</kbd>
-</button>
+</a>
 
 <div class="gg-hero__actions">
 <a class="gg-btn gg-btn--filled" href="game/index.html">浏览游戏条目</a>
@@ -136,11 +136,11 @@ ggame 的含义是 GGAME Game Archive & Modify Encyclopedia。[^ggame]
 由 gledos Lia green 创作的内容，如果没有另外声明，均为 CC0 许可协议。
 
 </div>
-<div markdown="1">
+<div class="gg-counter" markdown="1">
 
 ## 游客计数
 
-![网页游客计数器](https://count.getloli.com/get/@:ggame)
+<template data-gg-live><img alt="网页游客计数器" src="https://count.getloli.com/get/@:ggame" loading="lazy"></template>
 
 </div>
 </div>

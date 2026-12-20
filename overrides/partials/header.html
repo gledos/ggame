@@ -45,14 +45,14 @@
     {% endif %}
     {#- 站内搜索改用 Pagefind（docs/js/search.js）：原生 search 插件已停用，
         按钮沿用原生的 class，外观不变；.md-search 换成 .gg-search，免得主题脚本去下载 search.json -#}
-    <button type="button" class="md-header__button md-icon gg-search-toggle" data-gg-search-open aria-label="搜索">
+    <a href="{{ 'catalog.html' | url }}" class="md-header__button md-icon gg-search-toggle" data-gg-search-open aria-label="搜索">
       {% set icon = config.theme.icon.search or "material/magnify" %}
       {% include ".icons/" ~ icon ~ ".svg" %}
-    </button>
+    </a>
     <div class="gg-search" role="search">
-      <button type="button" class="md-search__button" data-gg-search-open>
+      <a href="{{ 'catalog.html' | url }}" class="md-search__button" data-gg-search-open>
         搜索
-      </button>
+      </a>
     </div>
     <div class="md-header__source">
       {% if config.repo_url %}

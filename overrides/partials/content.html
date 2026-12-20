@@ -49,3 +49,6 @@
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
   <g id="gg-controller">{% include ".icons/" ~ controller ~ ".svg" %}</g>
 </defs></svg>
+{% if page.url == "catalog.html" %}
+  {% include "partials/catalog-filter.html" %}
+{% endif %}
