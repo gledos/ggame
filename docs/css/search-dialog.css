@@ -11,7 +11,10 @@
 @media(max-width:740px){.n{border-radius:0}}
 .k{padding:8px 12px;border-bottom-color:var(--gg-outline-variant)}
 .e,.e:before{border-radius:50%}
-.e svg{stroke:var(--gg-on-surface-variant);opacity:1}
+/* 悬停底色在图标下方，按下时沿用按钮文字色绘制波纹。 */
+.e{color:var(--gg-on-surface-variant)}
+.e:before{background-color:var(--gg-state-hover);z-index:-1}
+.e svg{stroke:currentColor;opacity:1}
 .c input{color:var(--gg-on-surface)}
 .c input::placeholder{color:var(--gg-on-surface-variant)}
 .o{background-color:var(--gg-surface-container-low);border-inline-start-color:var(--gg-outline-variant)}
@@ -24,3 +27,29 @@
 .t.h{color:var(--gg-on-secondary-container)}
 .t.h:before{background-color:var(--gg-secondary-container)}
 .y{background:var(--gg-primary);color:var(--gg-on-primary)}
+
+/* 搜索示例与命中词。选中行仍用冷色，命中词用暖色。 */
+.examples:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 18px;
+  color: var(--gg-on-surface-variant);
+  font-size: 14px;
+}
+.examples button {
+  padding: 0 14px;
+  min-height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gg-secondary-container);
+  color: var(--gg-on-secondary-container);
+  font: inherit;
+  cursor: pointer;
+}
+.examples button:is(:hover, :focus-visible) { background: color-mix(in srgb, currentcolor 8%, var(--gg-secondary-container)); }
+.r button:focus-visible { outline: var(--gg-focus-ring); outline-offset: 2px; }
+.i mark { background: var(--gg-tertiary-container); color: var(--gg-on-tertiary-container); border-radius: 3px; }
+.i mark u { text-decoration: none; }
+[data-gg-reduce].r, [data-gg-reduce].r * { transition: none !important; }

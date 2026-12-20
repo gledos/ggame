@@ -7,13 +7,23 @@
 
   var SELECTOR = ".md-typeset .heimu";
 
+  function applyDefault(el) {
+    var reveal = document.documentElement.hasAttribute("data-gg-reveal");
+    el.classList.toggle("gg-revealed", reveal);
+    el.setAttribute("aria-pressed", String(reveal));
+  }
+
   function prepare() {
     document.querySelectorAll(SELECTOR + ":not([tabindex])").forEach(function (el) {
       el.tabIndex = 0;
       el.setAttribute("role", "button");
-      el.setAttribute("aria-pressed", "false");
+      applyDefault(el);
     });
   }
+
+  document.addEventListener("gg-reveal-change", function () {
+    document.querySelectorAll(SELECTOR).forEach(applyDefault);
+  });
 
   function toggle(el) {
     var open = el.classList.toggle("gg-revealed");

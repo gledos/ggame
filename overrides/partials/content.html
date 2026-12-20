@@ -43,3 +43,9 @@
 {% endif %}
 {% endif %}
 <!-- 新增部分结束 -->
+
+{# site_logo 和导航的 icon 一样，直接写图标路径，不含 .svg。 #}
+{% set controller = page.meta.site_logo or config.theme.icon.logo %}
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+  <g id="gg-controller">{% include ".icons/" ~ controller ~ ".svg" %}</g>
+</defs></svg>

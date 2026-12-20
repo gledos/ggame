@@ -1,5 +1,5 @@
 {#-
-  复制自 Zensical 的 partials/header.html；唯一改动：搜索按钮（见下方注释）
+  复制自 Zensical 的 partials/header.html；gg：阅读设置、搜索按钮
 -#}
 {% set class = "md-header" %}
 {% if "navigation.tabs.sticky" in features %}
@@ -7,6 +7,8 @@
 {% elif "navigation.tabs" not in features %}
   {% set class = class ~ " md-header--shadow" %}
 {% endif %}
+{# 此时 body 刚建立，在显示正文前应用已选的亮暗模式。 #}
+<script>document.body.dataset.mdColorScheme = document.documentElement.dataset.ggScheme || "default"</script>
 <header class="{{ class }}" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
     <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-header__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
@@ -35,26 +37,21 @@
         </div>
       </div>
     </div>
-    {% if config.theme.palette %}
-      {% if not config.theme.palette is mapping %}
-        {% include "partials/palette.html" %}
-      {% endif %}
-    {% endif %}
-    {% if not config.theme.palette is mapping %}
-      {% include "partials/javascripts/palette.html" %}
-    {% endif %}
+    <button type="button" class="md-header__button md-icon gg-settings-open" aria-label="阅读设置" aria-haspopup="dialog" aria-controls="gg-settings">
+      {% include ".icons/material/cog.svg" %}
+    </button>
     {% if config.extra.alternate %}
       {% include "partials/alternate.html" %}
     {% endif %}
     {#- 站内搜索改用 Pagefind（docs/js/search.js）：原生 search 插件已停用，
         按钮沿用原生的 class，外观不变；.md-search 换成 .gg-search，免得主题脚本去下载 search.json -#}
-    <button type="button" class="md-header__button md-icon gg-search-toggle" data-gg-search-open aria-label="{{ lang.t('search') }}">
+    <button type="button" class="md-header__button md-icon gg-search-toggle" data-gg-search-open aria-label="搜索">
       {% set icon = config.theme.icon.search or "material/magnify" %}
       {% include ".icons/" ~ icon ~ ".svg" %}
     </button>
     <div class="gg-search" role="search">
       <button type="button" class="md-search__button" data-gg-search-open>
-        {{ lang.t('search') }}
+        搜索
       </button>
     </div>
     <div class="md-header__source">
@@ -69,3 +66,4 @@
     {% endif %}
   {% endif %}
 </header>
+{% include "partials/settings.html" %}

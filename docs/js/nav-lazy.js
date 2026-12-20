@@ -9,8 +9,7 @@
 (function () {
   "use strict";
 
-  var config = JSON.parse(document.getElementById("__config")?.textContent || "{}");
-  var base = new URL((config.base || ".") + "/", location.href);
+  var base = __md_scope;  // 主题已处理各级目录和 404 页的根路径
   var cache = {};
 
   function load(section, fresh) {

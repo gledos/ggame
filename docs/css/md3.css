@@ -8,7 +8,7 @@
 
 /* -------------------- 配色 --------------------
    以站点原来的蓝色为种子色，按 MD3 的色调规则取色（亮色、暗色各一套）。
-   四个分组（首页的 wiki-group-xxx）沿用原来的蓝、紫、青、琥珀，用作图标的圆形底色和图标色。 */
+   四个分组（首页的 wiki-group-xxx）沿用原来的蓝、紫、青、琥珀，用作图标的底色和图标色。 */
 
 :root {
     --gg-primary: #3d5f90;
@@ -80,7 +80,7 @@
     --gg-list-pad: .4rem;
     --gg-list-gap: 2px;
     --gg-list-radius: calc(var(--gg-radius-xl) - var(--gg-list-pad));
-    --gg-list-icon: 2rem;        /* 行首的圆形图标底 */
+    --gg-list-icon: 2rem;        /* 行首的图标底板 */
     --gg-list-icon-glyph: 1.1rem;
     --gg-list-chevron: right .6rem center / 1rem;  /* 行末箭头的位置和大小 */
     --gg-list-pad-start: .6rem;  /* 行的左内边距 */
@@ -147,12 +147,55 @@
     --md-typeset-a-color: var(--gg-link);
 }
 
-/* 分组配色：data-group 或首页的 wiki-group-xxx 上取用 --gg-container / --gg-ink */
-[data-group=works], .wiki-group-works { --gg-container: var(--gg-works-container); --gg-ink: var(--gg-works-ink); }
-[data-group=actors], .wiki-group-actors { --gg-container: var(--gg-actors-container); --gg-ink: var(--gg-actors-ink); }
-[data-group=control], .wiki-group-control { --gg-container: var(--gg-control-container); --gg-ink: var(--gg-control-ink); }
-[data-group=sources], .wiki-group-sources { --gg-container: var(--gg-sources-container); --gg-ink: var(--gg-sources-ink); }
+/* 主页板块目录、最近更新、标签页共用板块图标。只改变底板的轮廓，图标保持正立。 */
+[data-group=works], .wiki-group-works {
+    --gg-container: var(--gg-works-container);
+    --gg-ink: var(--gg-works-ink);
+    --gg-shape: url("shapes/works.svg");
+}
+[data-group=actors], .wiki-group-actors {
+    --gg-container: var(--gg-actors-container);
+    --gg-ink: var(--gg-actors-ink);
+    --gg-shape-radius: 30%;
+}
+[data-group=control], .wiki-group-control {
+    --gg-container: var(--gg-control-container);
+    --gg-ink: var(--gg-control-ink);
+    --gg-shape: url("shapes/control.svg");
+}
+[data-group=sources], .wiki-group-sources {
+    --gg-container: var(--gg-sources-container);
+    --gg-ink: var(--gg-sources-ink);
+    --gg-shape: url("shapes/sources.svg");
+}
 [data-group=other] { --gg-container: var(--gg-other-container); --gg-ink: var(--gg-other-ink); }
+
+/* Markdown 生成 .twemoji，列表生成 .gg-entry__icon。致谢页没有板块分组，保留圆形。 */
+.md-typeset :is(.wiki-directory li a > .twemoji, .gg-entry__icon, .credits li > a > .twemoji) {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--gg-list-icon);
+    height: var(--gg-list-icon);
+    border-radius: var(--gg-shape-radius, 0);
+    -webkit-mask: var(--gg-shape, none) center / contain no-repeat;
+    mask: var(--gg-shape, none) center / contain no-repeat;
+    background: var(--gg-container);
+    color: var(--gg-ink);
+}
+
+.credits, [data-group=other] { --gg-shape-radius: 50%; }
+
+.md-typeset :is(.wiki-directory li a > .twemoji, .gg-entry__icon, .credits li > a > .twemoji) > :is(svg, .gg-nav-icon) {
+    width: var(--gg-list-icon-glyph);
+    height: var(--gg-list-icon-glyph);
+    max-height: none;
+    opacity: 1;
+}
+
+@media screen and (max-width: 44.984375em) {
+    .md-typeset { --gg-list-icon: 1.8rem; }
+}
 
 /* -------------------- 正文链接 --------------------
    主题本来就给链接加下划线；改成细一点、浅一点的线，悬停时变实。 */
@@ -457,7 +500,7 @@ article a:is(.gg-btn, .gg-chip, .gg-icon-btn, .gg-text-btn)::after {
     width: .85rem;
     height: .85rem;
     opacity: 1;
-    color: var(--gg-primary);
+    color: var(--gg-crumb, var(--gg-primary));
 }
 
 .md-path__item:not(:first-child)::before { background-color: var(--gg-outline); }
@@ -581,6 +624,49 @@ article details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-onl
 
 /* -------------------- 代码 -------------------- */
 
+/* ASCII 每字 0.5em，汉字和全角标点由本机字体按 1em 排。不要继承正文的负字距。 */
+@font-face {
+    font-family: "GG M PLUS 1 Code";
+    src: url("../fonts/m-plus-1-code-latin-400-normal.woff2") format("woff2");
+    font-display: swap;
+    unicode-range: U+0020-007E, U+00A0-00FF;
+}
+@font-face {
+    font-family: "GG Ubuntu Mono";
+    src: url("../fonts/ubuntu-mono-latin-400-normal.woff2") format("woff2");
+    font-display: swap;
+    unicode-range: U+0020-007E, U+00A0-00FF;
+}
+@font-face {
+    font-family: "GG Kosugi Maru";
+    src: url("../fonts/kosugi-maru-latin-400-normal.woff2") format("woff2");
+    font-display: swap;
+    unicode-range: U+0020-007E, U+00A0-00FF;
+}
+@font-face {
+    font-family: "GG Inconsolata";
+    src: url("../fonts/inconsolata-latin-400-normal.woff2") format("woff2");
+    font-display: swap;
+    unicode-range: U+0020-007E, U+00A0-00FF;
+}
+[data-gg-code-font="ubuntu-mono"] { --gg-code-face: "GG Ubuntu Mono"; }
+[data-gg-code-font="kosugi-maru"] { --gg-code-face: "GG Kosugi Maru"; }
+[data-gg-code-font="inconsolata"] { --gg-code-face: "GG Inconsolata"; }
+.md-typeset pre, .md-typeset pre code {
+    font-family: var(--gg-code-face, "GG M PLUS 1 Code"), "Sarasa Mono SC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", monospace;
+    /* 清掉正文显式开启的 kern 和 liga，避免日文假名等被成对收窄。 */
+    font-feature-settings: normal;
+    font-variant-ligatures: none;
+    font-kerning: none;
+    letter-spacing: normal;
+    word-spacing: normal;
+    text-autospace: no-autospace;
+    text-spacing-trim: space-all;
+}
+/* 一个完整的 Emoji 占一格，字形比格子大时由 code-emoji.js 缩小。 */
+.gg-code-emoji { display: inline-block; width: 1em; white-space: nowrap; line-height: 1; }
+.gg-code-emoji > span { display: inline-block; transform-origin: left center; }
+
 .md-typeset pre > code { border-radius: var(--gg-radius-block); }
 
 /* -------------------- 表格 --------------------
@@ -648,7 +734,7 @@ article details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-onl
 }
 
 /* -------------------- 顶栏按钮 --------------------
-   菜单、LOGO、切换主题、窄窗口的搜索按钮：圆形，悬停叠 8% 的状态层（主题是变透明），按下有水波纹。
+   菜单、LOGO、阅读设置、窄窗口的搜索按钮：圆形，悬停叠 8% 的状态层（主题是变透明），按下有水波纹。
    GitHub 仓库：图标和仓库名一起放进胶囊里。 */
 
 .md-header__button {
@@ -957,27 +1043,6 @@ html body.glightbox-mobile .glightbox-container .gdesc-inner { padding: .6rem .9
     background-image: var(--gg-check);
 }
 
-/* -------------------- 水波纹（js/ripple.js） --------------------
-   按住时从按下的位置扩散、松手淡出（MD3 pressed 状态）。颜色 currentcolor、不透明度 12%，
-   渐变边缘照抄 Material Web 的 md-ripple。脚本按下时才把 .gg-ripple 加进组件里。 */
-
-.gg-ripple {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    overflow: hidden;
-    pointer-events: none;
-}
-
-.gg-ripple__wave {
-    position: absolute;
-    top: 0;
-    left: 0;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, currentcolor max(calc(100% - 70px), 65%), transparent 100%);
-    opacity: .12;
-}
-
 /* -------------------- 图像比较滑块 <img-comparison-slider>（js/image-compare.js） --------------------
    前四条照抄库自带的 styles.css：渲染好之前先隐藏，免得两张图上下叠着闪一下。
    外观：白色分隔线和把手加阴影，深浅两种图上都看得清；整体用内容块圆角；键盘选中时有焦点框。 */
@@ -1177,6 +1242,21 @@ img-comparison-slider.rendered [slot=second] { display: unset; }
 
 .md-top:is(:hover, :focus) { background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); color: var(--gg-on-secondary-container); box-shadow: var(--gg-elevation-4); }
 
+/* 主题给 hidden 设了零时长。保留它的水平居中，退出时轻轻下沉。 */
+@media (prefers-reduced-motion: no-preference) {
+    .md-top {
+        transition: opacity .18s ease-out, transform .34s var(--gg-ease-spatial),
+                    background-color var(--gg-motion-fast), box-shadow var(--gg-motion-fast);
+    }
+    .md-top[hidden] {
+        transform: translate(-50%, .7rem) scale(.9);
+        transition: opacity .16s ease-in, transform .2s cubic-bezier(.3, 0, .8, .15);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .md-top, .md-top[hidden] { transition: none; }
+}
+
 /* -------------------- 目录按钮 --------------------
    窄窗口里右下角打开目录的按钮（主题的 .md-sidebar-button，半透明白色圆形）。
    改成 MD3 的小号悬浮按钮：40px 见方、12px 圆角、和回到顶部同一个浅色底、阴影；悬停加深、按下有水波纹。 */
@@ -1210,12 +1290,74 @@ img-comparison-slider.rendered [slot=second] { display: unset; }
 
 /* 按钮打开的目录卡片：MD3 菜单。主题是 8px 圆角的白卡片，里面 24px 圆角的当前项胶囊几乎贴着卡片边，两种圆角对不上。
    改成浅色容器底（surface-container）、四周留 .4rem，卡片圆角 = 胶囊圆角 + .4rem，内外圆角同心；阴影和悬浮按钮同一级。 */
-@media screen and (max-width: 59.984375em) {
+/* 阅读模式复用同一个目录。宽屏主题脚本会写入行内的 top 和 height。 */
+@media screen and (min-width: 60em) {
+    [data-gg-reading] .md-sidebar--secondary {
+        position: fixed;
+        inset: auto .8rem 1.6rem auto;
+        top: auto !important;
+        width: auto;
+        height: auto;
+        padding: 0;
+        z-index: 2;
+    }
+    [data-gg-reading] .md-sidebar--secondary .md-sidebar__scrollwrap {
+        height: auto !important;
+        overflow: visible;
+        scrollbar-gutter: auto;
+    }
+    [data-gg-reading] .md-sidebar--secondary .md-sidebar-button { display: inline-flex; cursor: pointer; }
+    [data-gg-reading] .md-sidebar--secondary .md-sidebar-button::after {
+        content: "";
+        background-color: currentColor;
+        mask: var(--md-toc-icon) center / contain no-repeat;
+        transition: transform .25s;
+    }
+    [data-gg-reading] .md-sidebar--secondary .md-sidebar__inner {
+        position: absolute;
+        right: 0;
+        bottom: 2.7rem;
+        width: 14rem;
+        max-height: 50vh;
+        overflow-y: auto;
+        opacity: 0;
+        pointer-events: none;
+    }
+    [data-gg-reading] .md-sidebar--secondary [type=checkbox]:checked ~ .md-sidebar__inner {
+        pointer-events: auto;
+        transform: none;
+        opacity: 1;
+    }
+    [data-gg-reading] .md-sidebar--secondary .md-nav--secondary { margin-top: 0; }
+}
+
+:where(.gg-toc-narrow, [data-gg-reading]) {
+    #__toc:checked ~ .md-sidebar-button__wrapper .md-sidebar-button::after {
+        --md-toc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6l12 12M6 18 18 6' stroke='black' stroke-width='2'/%3E%3C/svg%3E");
+        transform: rotate(90deg);
+    }
+
+    .md-sidebar--secondary .md-sidebar-button:focus-visible { outline: var(--gg-focus-ring); }
     .md-sidebar--secondary .md-sidebar__inner {
+        visibility: hidden;
+        transform-origin: bottom right;
+        transform: translateY(.6rem) scale(.85);
+        transition: transform .16s, opacity .16s, visibility 0s .16s;
         padding: .4rem;
         border-radius: calc(var(--gg-nav-pill-radius, 1.2rem) + .4rem);
         background-color: var(--gg-surface-container);
         box-shadow: var(--gg-elevation-3);
+    }
+
+    .md-sidebar--secondary [type=checkbox]:checked ~ .md-sidebar__inner {
+        visibility: visible;
+        transition: transform .24s var(--gg-ease-spatial), opacity .15s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .md-sidebar--secondary .md-sidebar-button::after,
+        .md-sidebar--secondary .md-sidebar__inner,
+        .md-sidebar--secondary [type=checkbox]:checked ~ .md-sidebar__inner { transition: none; }
     }
 
     .md-sidebar--secondary .md-nav__title {

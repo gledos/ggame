@@ -9,10 +9,8 @@
 (function () {
   "use strict";
 
-  if (!window.location$ || !window.document$) return;  // 没开 navigation.instant 或主题脚本没加载
-
-  var REDACT_DELAY = 150;  // 毫秒：新页面这么久还没到才开始涂黑
-  var SWEEP = 900;         // 毫秒：黑条从屏幕顶部扫到底部用的时间
+  var REDACT_DELAY = 80;  // 毫秒：新页面这么久还没到才开始涂黑
+  var SWEEP = 650;         // 毫秒：黑条从第一条扫到底部用的时间
   var MAX_BARS = 800;      // 黑条数量上限，太长的表格之类不至于卡
   var FADE_IN = 160;       // 毫秒，和 transition.css 里 gg-fade-in 的时长一致（只用于保底定时器）
   var root = document.documentElement;
@@ -115,12 +113,16 @@
     var box = content.getBoundingClientRect();
     var overlay = document.createElement("div");
     overlay.className = "gg-redact";
+    // 从第一条可见黑条起扫，避免页首有大块留白时在空白处等几百毫秒。
+    var first = bottom;
+    found.lines.concat(found.media).forEach(function (r) { first = Math.min(first, r.top); });
+    top = Math.max(top, first);
     var height = Math.max(1, bottom - top), html = "";
 
     function bar(r, extra, minHeight) {
       // 文字行的框比字高一点，上下各收一点，看起来更像涂在字上
       var pad = minHeight ? 0 : Math.min(2, (r.bottom - r.top) * 0.08);
-      var delay = Math.max(0, (r.top - top) / height) * SWEEP + Math.random() * 80;
+      var delay = Math.max(0, (r.top - top) / height) * SWEEP + Math.random() * 24;
       var duration = 160 + Math.min(1, (r.right - r.left) / Math.max(1, box.width)) * 200;
       return '<span class="gg-bar' + extra + '" style="left:' + (r.left - box.left).toFixed(1) + "px;top:"
         + (r.top - box.top + pad).toFixed(1) + "px;width:" + (r.right - r.left).toFixed(1) + "px;height:"
@@ -135,21 +137,61 @@
 
   // ── 换页 ─────────────────────────────────────────────────────────────
   var path = location.pathname;
-  var redactTimer, cleanupTimer;
+  var redactTimer, cleanupTimer, fallbackTimer;
 
-  window.location$.subscribe(function (url) {
-    if (url.pathname === path) return;
-    path = url.pathname;
-    clearTimeout(cleanupTimer);
+  function reset() {
     clearTimeout(redactTimer);
+    clearTimeout(cleanupTimer);
+    clearTimeout(fallbackTimer);
+    fallbackTimer = null;
     root.classList.remove("gg-faded");
-    var content = document.querySelector(".md-content");
+    var old = document.querySelector(".md-content.gg-redacting");
+    if (old) {
+      old.classList.remove("gg-redacting");
+      old.querySelector(":scope > .gg-redact")?.remove();
+    }
+  }
+
+  function begin(content) {
+    reset();
+    if (!content || root.hasAttribute("data-gg-reduce") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     redactTimer = setTimeout(function () {
-      if (!content || !content.isConnected || content.querySelector(":scope > .gg-redact")) return;
-      content.classList.add("gg-redacting");  // 先标记，免得淡入的样式套到旧正文上
+      if (!content.isConnected) return;
+      content.classList.add("gg-redacting");
       root.classList.add("gg-faded");
       redact(content);
     }, REDACT_DELAY);
+  }
+
+  // 慢网下 sitemap 可能还没到，主题尚未接管点击。只为普通的本站页面跳转补上涂黑，
+  // 不阻止浏览器导航。取消加载或从往返缓存返回时不能留下黑条。
+  window.addEventListener("click", function (event) {
+    if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var link = event.target.closest?.("a[href]");
+    if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+    if (link.origin !== location.origin || link.pathname === location.pathname || !/(?:\.html|\/)$/.test(link.pathname)) return;
+    begin(document.querySelector(".md-content"));
+    fallbackTimer = setTimeout(reset, 15000);
+  });
+  window.addEventListener("pagehide", reset);
+  window.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && fallbackTimer) reset();
+  });
+
+  if (!window.location$ || !window.document$) return;
+  window.location$.subscribe(function (url) {
+    if (url.pathname === path) return;
+    path = url.pathname;
+    var content = document.querySelector(".md-content");
+    // 经过一次即时换页后，主题在地址的 hash 变化时会立即滚到目标位置，
+    // 正文替换后还会再滚一次。只在下一帧绘制前旧正文仍在时抵消第一次滚动。
+    var x = scrollX, y = scrollY;
+    requestAnimationFrame(function () {
+      if (content?.isConnected && (scrollX !== x || scrollY !== y)) {
+        window.scrollTo({ left: x, top: y, behavior: "instant" });
+      }
+    });
+    begin(content);
   });
 
   window.document$.subscribe(function () {
@@ -160,7 +202,7 @@
     // 所以等动画真正播完再去掉 gg-faded；定时器只是保底（动画被系统设置关掉时不会有 animationend）
     var content = document.querySelector(".md-content");
     var done = function (e) {
-      if (e && e.target !== content) return;  // 正文里其它元素的动画也会冒泡上来
+      if (e && (e.target !== content || e.animationName !== "gg-fade-in")) return;  // 正文里其它元素的动画也会冒泡上来
       clearTimeout(cleanupTimer);
       if (content) content.removeEventListener("animationend", done);
       root.classList.remove("gg-faded");

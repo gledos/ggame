@@ -19,6 +19,8 @@ from urllib.parse import quote
 
 import zensical_ui
 
+from category_listing import sections
+
 SITE = Path(__file__).resolve().parent.parent / "site"
 ICONS = Path(zensical_ui.__file__).resolve().parent / "templates" / ".icons"
 PATTERN = re.compile(r'\s*<script type="application/json" id="gg-nav-data">(.*?)</script>', re.S)
@@ -85,6 +87,10 @@ def main() -> None:
     for node in tree:
         icon_names(node, names)
     css = CSS_HEADER + "\n" + "".join(icon_rule(name) for name in sorted(names))
+    # 首页目录是分组的唯一来源。只给面包屑里的板块图标着色。
+    for section in sections().values():
+        if section["icon"] and section["group"] != "other":
+            css += f'.md-path__link .{section["icon"]} {{ --gg-crumb: var(--gg-{section["group"]}-ink); }}\n'
     (SITE / "css" / "nav-icons.css").write_text(css, encoding="utf-8")
 
     print(f"nav_data：写入了 {written} 份目录数据（site/nav/），{len(names)} 个侧栏图标（site/css/nav-icons.css）")

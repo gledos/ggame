@@ -1,5 +1,6 @@
 ---
 title: Sony
+site_logo: custom/playstation-off
 description: "记录索尼中国在大陆的多起争议事件：2019年WI-1000XM2上市日恰逢国家公祭日、2021年新品发布会与卢沟桥事变日期重合被罚款十万元、2022年毛泽东诗句配图引发争议。"
 date: "2023-01-05T23:13:25"
 dateCreated: "2021-07-01T14:20:18"

@@ -1,5 +1,6 @@
 ---
 title: "Microsoft"
+site_logo: material/microsoft-xbox-controller-off
 description: "收录微软公司条目，重点记录2002年《南风窗》对时任中国区总裁唐骏的采访，唐骏阐述微软在中国市场对政府关系应采取「领导凌驾于你之上是应该的」姿态。"
 date: "2024-05-10T12:19:28"
 dateCreated: "2024-05-10T10:02:41"

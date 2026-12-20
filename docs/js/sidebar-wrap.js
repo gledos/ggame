@@ -104,6 +104,7 @@
 
   window.addEventListener("load", fit);
   window.addEventListener("resize", schedule);
+  document.addEventListener("gg-layout-change", schedule);
   watch();
   if (window.document$) window.document$.subscribe(function () { watch(); schedule(); });
 })();

@@ -1,0 +1,91 @@
+<dialog id="gg-settings" aria-labelledby="gg-settings-title">
+  <form method="dialog">
+    <div class="gg-settings-head">
+      <strong id="gg-settings-title">阅读设置</strong>
+      <button class="md-icon" aria-label="关闭阅读设置" autofocus>{% include ".icons/material/close.svg" %}</button>
+    </div>
+    <div class="gg-settings-body">
+      <fieldset>
+        <legend>外观</legend>
+        <div class="gg-options">
+          {% for value, label, icon in [["auto", "跟随系统", "brightness-auto"], ["light", "浅色", "white-balance-sunny"], ["dark", "深色", "weather-night"]] %}
+            <label><input type="radio" name="mode" value="{{ value }}"><span>{% include ".icons/material/" ~ icon ~ ".svg" %}{{ label }}</span></label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>主题色</legend>
+        <div class="gg-colors">
+          {% for value, label in [["blue", "雾蓝"], ["green", "松绿"], ["purple", "藤紫"], ["rose", "玫红"], ["amber", "琥珀"], ["custom", "自定义"]] %}
+            <label><input type="radio" name="theme" value="{{ value }}"><span data-swatch="{{ value }}">{% include ".icons/material/check.svg" %}{{ label }}</span></label>
+          {% endfor %}
+        </div>
+        <div class="gg-expand gg-color-fields">
+          <div>
+            <div class="gg-custom-color">
+              <label>选择颜色<input type="color" name="seed" value="#3972b8"></label>
+              <input name="hex" aria-label="十六进制颜色值" maxlength="7" autocomplete="off" spellcheck="false" placeholder="#3972B8">
+            </div>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset class="gg-typesetting">
+        <legend>网站字体</legend>
+        <div class="gg-options">
+          {% for value, label in [["system", "系统"], ["sans", "黑体"], ["serif", "宋体"], ["custom", "自定义"]] %}
+            <label><input type="radio" name="font" value="{{ value }}"><span>{{ label }}</span></label>
+          {% endfor %}
+        </div>
+        <div class="gg-expand gg-font-fields">
+          <div>
+            <input name="family" aria-label="本机字体名称" aria-describedby="gg-font-help" maxlength="80" autocomplete="off" spellcheck="false" placeholder="输入字体名，如 霞鹜文楷">
+            <small id="gg-font-help">只使用本机已安装的字体。找不到时沿用系统字体。</small>
+          </div>
+        </div>
+      </fieldset>
+      <div class="gg-code-choice">
+        <label for="gg-code-font">代码字体</label>
+        <select id="gg-code-font" name="codeFont">
+          <option value="m-plus-1-code">M PLUS 1 Code</option>
+          <option value="ubuntu-mono">Ubuntu Mono</option>
+          <option value="kosugi-maru">Kosugi Maru</option>
+          <option value="inconsolata">Inconsolata</option>
+        </select>
+      </div>
+      <fieldset class="gg-typesetting">
+        <legend>正文字号</legend>
+        <div class="gg-options">
+          {% for value, label in [["small", "小"], ["normal", "标准"], ["large", "大"], ["larger", "特大"]] %}
+            <label><input type="radio" name="size" value="{{ value }}"><span>{{ label }}</span></label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <fieldset class="gg-typesetting">
+        <legend>正文行距</legend>
+        <div class="gg-options">
+          {% for value, label in [["compact", "紧凑"], ["normal", "标准"], ["loose", "宽松"]] %}
+            <label><input type="radio" name="spacing" value="{{ value }}"><span>{{ label }}</span></label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <fieldset class="gg-typesetting">
+        <legend>正文宽度</legend>
+        <div class="gg-options">
+          {% for value, label in [["narrow", "窄"], ["normal", "标准"], ["wide", "宽"]] %}
+            <label><input type="radio" name="width" value="{{ value }}"><span>{{ label }}</span></label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <div class="gg-switches">
+        <label>阅读模式<input type="checkbox" name="reading" role="switch"></label>
+        <label>显示外链图标<input type="checkbox" name="icons" role="switch"></label>
+        <label>减少动效<input type="checkbox" name="reduce" role="switch"></label>
+        <label>默认揭开黑幕<input type="checkbox" name="reveal" role="switch"></label>
+      </div>
+    </div>
+    <div class="gg-settings-actions">
+      <button type="button" data-reset>恢复默认</button>
+      <button class="gg-done">完成</button>
+    </div>
+  </form>
+</dialog>
