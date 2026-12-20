@@ -1,108 +1,198 @@
-.md-typeset:has(.wiki-intro) > h1 {
-    margin-bottom: .75rem;
-    color: var(--md-default-fg-color);
-    font-weight: 700;
-    letter-spacing: -.035em;
+/* 首页（docs/index.md）。配色和按钮在 md3.css，「最近更新」的列表在 category-listing.css。 */
+
+/* 首页正文里有搜索框，页头不再放搜索按钮 */
+body:has(.gg-hero) :is(.gg-search, .gg-search-toggle) {
+    display: none;
 }
-.wiki-intro {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    padding: 1.25rem;
-    border-radius: .75rem;
-    background: linear-gradient(110deg, var(--md-default-fg-color--lightest), color-mix(in srgb, var(--md-typeset-a-color) 10%, transparent));
-}
-.wiki-intro > p { position: relative; max-width: 78%; margin: 0; }
-.wiki-intro > p + p { margin-top: .6rem; }
-.wiki-intro > p:first-child { position: static; margin: 0; }
-.wiki-intro .wiki-symbol {
-    position: absolute;
-    right: -.7rem;
-    top: 50%;
-    transform: translateY(-50%) rotate(-14deg);
-    color: var(--md-typeset-a-color);
-    opacity: .14;
-    font-size: 6rem;
-    z-index: -1;
-}
-.md-typeset a.wiki-start {
-    display: inline-flex;
+
+/* -------------------- 开头 -------------------- */
+
+.md-typeset .gg-hero {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: .4em;
-    font-weight: 650;
+    gap: 1.6rem;
+    padding: 2.4rem;
+    margin-bottom: var(--gg-space-section);
+    border-radius: var(--gg-radius-xl);
+    background: color-mix(in srgb, var(--gg-primary-container) 45%, var(--md-default-bg-color));
 }
-.md-typeset .wiki-directory ul {
+
+.md-typeset .gg-hero__text {
+    flex: 999 1 22rem;
+    min-width: 0;
+}
+
+.md-typeset .gg-hero h1 {
+    margin: 0;
+    font-size: 2.25rem;
+    line-height: 1.15;
+    font-weight: var(--gg-weight-label);
+    letter-spacing: 0;
+    color: var(--gg-on-surface);
+}
+
+.md-typeset .gg-hero h1 .headerlink { display: none; }
+
+.md-typeset .gg-hero__text > p {
+    margin: .6rem 0 0;
+    font-size: .9rem;
+    line-height: 1.55;
+    color: var(--gg-on-surface-variant);
+}
+
+/* 搜索栏（样式在 md3.css 的 .gg-searchbar）：点了打开站内搜索（js/search.js 认 data-gg-search-open） */
+.md-typeset .gg-hero .gg-searchbar { margin-top: 1.4rem; }
+
+.md-typeset .gg-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1rem;
+}
+
+/* 右边的站点标志：放在 MD3 Expressive 风格的波浪圆形里 */
+.md-typeset .gg-hero__art {
+    flex: 1 1 8rem;
+    max-width: 11rem;
+    margin: 0 auto;
+}
+
+.md-typeset .gg-hero__art svg { display: block; width: 100%; height: auto; }
+
+.gg-hero__shape { fill: var(--gg-primary-container); }
+.gg-hero__logo { fill: var(--gg-primary); }
+
+/* 窄屏：图形放到文字上方，缩小 */
+@media screen and (max-width: 44.984375em) {
+    .md-typeset .gg-hero { padding: 1.6rem 1.2rem; }
+    .md-typeset .gg-hero__art { order: -1; max-width: 6rem; margin: 0; }
+    .md-typeset .gg-hero h1 { font-size: 1.8rem; }
+}
+
+/* -------------------- 小节标题（标题 + 右边的按钮） -------------------- */
+
+.md-typeset .gg-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .4rem 1rem;
+    margin: var(--gg-space-section) .4rem .6rem;
+}
+
+.md-typeset .gg-section-head h2 { margin: 0; }
+.md-typeset .gg-section-head p { margin: 0; }
+
+/* -------------------- 板块分类：四组，各是一块 MD3 列表 -------------------- */
+
+.md-typeset .gg-groups {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.6rem), 1fr));
-    gap: .45rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .6rem;
+}
+
+@media screen and (max-width: 59.984375em) {
+    .md-typeset .gg-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media screen and (max-width: 29.984375em) {
+    .md-typeset .gg-groups { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 列表的尺寸都取自 md3.css 的 --gg-list-*，和最近更新、板块清单、标签页、致谢页一致 */
+.md-typeset .wiki-directory {
+    padding: .8rem var(--gg-list-pad) var(--gg-list-pad);
+    border-radius: var(--gg-radius-xl);
+    background: var(--gg-surface-container-low);
+}
+
+/* 主页用 h3；mkdocs/MD3.md 的示例用 p.gg-directory__title，免得在目录里多出一节 */
+.md-typeset .wiki-directory :is(h3, .gg-directory__title) {
+    margin: 0;
+    padding: 0 .6rem .4rem;
+    font-size: var(--gg-font-body-l);
+    font-weight: var(--gg-weight-title);
+    color: var(--gg-ink);
+}
+
+.md-typeset .wiki-directory h3 .headerlink { display: none; }
+
+.md-typeset .wiki-directory ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gg-list-gap);
     margin: 0;
     padding: 0;
     list-style: none;
 }
+
 .md-typeset .wiki-directory ul li { margin: 0; } /* 盖过主题 [dir] ul li 的缩进 */
-/* 颜色跟随分组，而不是卡片位置 */
-.wiki-group-works { --motif: #6591ce; }
-.wiki-group-actors { --motif: #ad7da9; }
-.wiki-group-control { --motif: #569d95; }
-.wiki-group-sources { --motif: #c19361; }
-.wiki-directory + .wiki-directory { margin-top: 1rem; }
-.md-typeset .wiki-directory h3 {
-    display: flex;
-    align-items: center;
-    gap: .45em;
-    margin: 0 0 .5rem;
-    font-size: .74rem;
-    font-weight: 650;
-    color: var(--md-default-fg-color--light);
-}
-.md-typeset .wiki-directory h3::before {
-    content: "";
-    width: .55em;
-    height: .55em;
-    border-radius: 50%;
-    background: var(--motif);
-}
-.md-typeset .wiki-directory h3 .headerlink { display: none; }
+
 .md-typeset .wiki-directory li a {
-    position: relative;
     display: flex;
     align-items: center;
-    min-height: 2.75rem;
+    gap: .8rem;
+    min-height: 2.8rem;
+    padding: 0 var(--gg-list-pad-end) 0 var(--gg-list-pad-start);
+    border-radius: var(--gg-list-radius);
+    background: var(--gg-chevron) no-repeat var(--gg-list-chevron);
+    color: var(--gg-on-surface);
+    font-size: var(--gg-font-body-l);
     text-decoration: none;
-    padding: .45rem 2.6rem .45rem .7rem;
-    overflow: hidden;
-    border: 1px solid var(--md-default-fg-color--lightest);
-    border-radius: .5rem;
-    color: var(--md-default-fg-color);
-    background: linear-gradient(105deg, var(--md-default-bg-color) 30%, color-mix(in srgb, var(--motif) 9%, var(--md-default-bg-color)));
-    box-shadow: 0 1px 3px rgb(0 0 0 / .06);
-    font-size: .78rem;
-    font-weight: 600;
-}
-.md-typeset .wiki-directory li a .twemoji {
-    position: absolute;
-    inset-inline-end: -.15rem;
-    top: 50%;
-    transform: translateY(-50%) rotate(-10deg);
-    font-size: 2.65rem;
-    color: var(--motif);
-    opacity: .36;
-    pointer-events: none;
-}
-.md-typeset .wiki-directory li a:is(:hover, :focus-visible) {
-    border-color: var(--motif);
-    box-shadow: var(--md-shadow-z1);
+    transition: background-color var(--gg-motion-fast);
 }
 
-.recent-updates .post-section {
-    color: var(--md-typeset-a-color);
-    font-size: .64rem;
-    font-weight: 600;
-    margin-bottom: .15rem;
+.md-typeset .wiki-directory li a:is(:hover, :focus-visible) {
+    background-color: var(--gg-state-hover);
+    color: var(--gg-on-surface);
 }
-.recent-updates .blog-post p {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden;
+
+.md-typeset .wiki-directory li a .twemoji {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--gg-list-icon);
+    height: var(--gg-list-icon);
+    border-radius: 50%;
+    background: var(--gg-container);
+    color: var(--gg-ink);
+}
+
+.md-typeset .wiki-directory li a .twemoji svg {
+    width: var(--gg-list-icon-glyph);
+    height: var(--gg-list-icon-glyph);
+    max-height: none;
+}
+
+/* -------------------- 联系方式、关于本站、源文件、游客计数 --------------------
+   按这一块自己的宽度排：宽时四栏，中等两栏（2 + 2），窄时一栏。
+   用容器查询而不是屏幕宽度，因为侧栏开合会改变正文宽度。 */
+
+.md-typeset .gg-about {
+    container-type: inline-size;
+    margin: var(--gg-space-section) .4rem 0;
+}
+
+.md-typeset .gg-about__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem;
+}
+
+@container (min-width: 50rem) {
+    .md-typeset .gg-about__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@container (max-width: 26rem) {
+    .md-typeset .gg-about__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.md-typeset .gg-about h2 { margin-top: 0; }
+.md-typeset .gg-about img { max-width: 100%; height: auto; }
+
+.md-typeset .gg-about p:has(> .gg-chip) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
 }

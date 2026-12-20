@@ -1,14 +1,16 @@
 {#-
   This file was automatically generated - do not edit
 -#}
-{% if tags %}
-  {% include "partials/tags.html" %}
-{% endif %}
 {% include "partials/actions.html" %}
 {% set first = page.toc | first %}
 {#- 正文没有任何标题（toc 为空）时也要补 h1，否则页面没有 <h1>（2026-12-07 修正） -#}
 {% if not first or first.level != 1 %}
   <h1>{{ page.title | d(config.site_name, true)}}</h1>
+{% endif %}
+{#- gg：标签放在标题下面（主题原本放在标题上方、紧贴面包屑导航）。
+    正文自己写了一级标题的页面，标签仍在正文之前 -#}
+{% if tags %}
+  {% include "partials/tags.html" %}
 {% endif %}
 {#- 审批名单页在 Pagefind 里降权到 0.1，免得名单里成百上千的游戏名把「原神」这类条目页挤到后面。
     其它页面不加包裹层，以免主题里 `.md-content__inner>pre` 这类直接子元素样式失效 -#}
@@ -27,8 +29,17 @@
 {% include "partials/comments.html" %}
 
 <!-- 新增部分 -->
+{#- 页底的创建、更新时间（样式在 css/md3.css 的 .gg-dates）。图标是 Material 的 calendar-plus、calendar-edit（全站用实心图标） -#}
 {% if page.meta.date %}
-<aside class="md-source-file" style="margin-right: .6rem; align-items: center; color: var(--md-default-fg-color--light); display: inline-flex; font-size: .68rem; gap: .3rem;"><span class="md-source-file__fact" style="display: inline-flex;"><span class="md-icon" title="更新时间"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"></path></svg></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" style="padding-left: 8px;padding-top: 2px;"><span>{{ page.meta.date }}</span></span></span><span class="md-source-file__fact" style="display: inline-flex;"><span class="md-icon" title="创建时间"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.47 15.08 11 13V7h1.5v5.25l3.08 1.83c-.41.28-.79.62-1.11 1m-1.39 4.84c-.36.05-.71.08-1.08.08-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8c0 .37-.03.72-.08 1.08.69.1 1.33.32 1.92.64.1-.56.16-1.13.16-1.72 0-5.5-4.5-10-10-10S2 6.5 2 12s4.47 10 10 10c.59 0 1.16-.06 1.72-.16-.32-.59-.54-1.23-.64-1.92M18 15v3h-3v2h3v3h2v-3h3v-2h-3v-3h-2Z"></path></svg></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" style="padding-left: 8px;padding-top: 2px;"><span>{{ page.meta.dateCreated }}</span></span></span></aside>
-<small><small><p>（由于更新时间是手动更新的，所以部分页面内容已更新，但忘记修改新的日期了……）</p></small></small>
+<aside class="gg-dates">
+{%- if page.meta.dateCreated %}
+<span class="gg-date"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 19V8H5v11zM16 1h2v2h1a2 2 0 0 1 2 2v14c0 1.11-.89 2-2 2H5a2 2 0 0 1-2-2V5c0-1.11.89-2 2-2h1V1h2v2h8zm-5 8.5h2v3h3v2h-3v3h-2v-3H8v-2h3z"/></svg>创建<time datetime="{{ page.meta.dateCreated }}">{{ page.meta.dateCreated | replace("T", " ") }}</time></span>
+{%- endif %}
+<span class="gg-date"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v-2H5V8h14v1h2V5a2 2 0 0 0-2-2m2.7 10.35-1 1-2.05-2 1-1c.2-.21.54-.22.77 0l1.28 1.28c.19.2.19.52 0 .72M12 18.94l6.07-6.06 2.05 2L14.06 21H12z"/></svg>更新<time datetime="{{ page.meta.date }}">{{ page.meta.date | replace("T", " ") }}</time></span>
+</aside>
+{#- 2026 年起更新时间由脚本写入，是准的；之前手写的才可能漏改，只在那些页面上加这句说明 -#}
+{% if (page.meta.date | string) < "2026" %}
+<p class="gg-dates__note">（由于更新时间是手动更新的，所以部分页面内容已更新，但忘记修改新的日期了……）</p>
+{% endif %}
 {% endif %}
 <!-- 新增部分结束 -->

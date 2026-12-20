@@ -13,6 +13,6 @@ icon: material/beaker
 
 technology 即技术，一些技术会被收录到此版块（文件夹）。
 
-> [!note]+ 最近更新
->
-> {{ blog_content technology }}
+## 条目清单
+
+{{ blog_content technology }}

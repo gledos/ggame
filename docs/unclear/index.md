@@ -13,9 +13,9 @@ icon: material/file-question
 
 unclear 即尚不明确，一些尚不明确的内容会被收录到此版块（文件夹）。
 
-> [!note]+ 最近更新
->
-> {{ blog_content unclear }}
+## 条目清单
+
+{{ blog_content unclear }}
 
 <!--
 ## 不知道如何记录的内容

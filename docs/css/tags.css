@@ -1,0 +1,187 @@
+/* 标签页（tags.html）。HTML 由 scripts/tags_page.py 在构建后生成，排序和筛选见 js/tags.js。
+   上面是一块浅灰底的筛选区（输入框、排序开关、筛选标签），下面每个标签一块 MD3 列表，宽屏两栏。 */
+
+.md-typeset .gg-tags__filter {
+    margin-top: var(--gg-space-section);
+    padding: 1rem 1rem 1.1rem;
+    border-radius: var(--gg-radius-xl);
+    background: var(--gg-surface-container-low);
+}
+
+.md-typeset .gg-tags__tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+}
+
+/* 输入框和排序按钮组的样式在 md3.css（.gg-searchbar、.gg-button-group），和首页的搜索栏一致 */
+.md-typeset .gg-tags__field { flex: 1 1 13rem; }
+
+/* 筛选标签（单个标签的样式在 md3.css 的 .gg-tag-chip 和 .gg-filter-chip），后面跟条目数 */
+.md-typeset ul.gg-tags__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin: .9rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.md-typeset ul.gg-tags__chips li { margin: 0; }
+
+.md-typeset .gg-filter-chip__count {
+    display: inline-block;   /* 让 scripts/tags_page.py 写的 min-width 生效 */
+    margin-left: .3rem;
+    font-size: var(--gg-font-label-m);
+    color: var(--gg-on-surface-variant);
+    font-variant-numeric: tabular-nums;
+}
+
+/* 选了标签后，和已选标签没有共同条目的标签变暗（js/tags.js）。仍然可以点（点了改成只选它），
+   所以只把文字、# 和边框调浅，不降低整体不透明度，悬停照样有状态层 */
+.md-typeset .gg-filter-chip--dim {
+    border-color: color-mix(in srgb, var(--gg-outline-variant) 55%, transparent);
+    color: var(--gg-outline);
+}
+
+.md-typeset .gg-filter-chip--dim::before,
+.md-typeset .gg-filter-chip--dim .gg-filter-chip__count {
+    color: color-mix(in srgb, var(--gg-outline) 70%, transparent);
+}
+
+/* 按钮本身是 md3.css 的 .gg-text-btn，这里只管位置 */
+.md-typeset .gg-tags__clear { margin-top: .6rem; }
+
+/* -------------------- 各标签的条目 -------------------- */
+
+.md-typeset .gg-tags__lists {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    align-items: start;
+    gap: .6rem;
+    margin-top: var(--gg-space-section);
+}
+
+/* 列表的尺寸都取自 md3.css 的 --gg-list-*，和主页目录、板块清单、致谢页一致 */
+/* 选了两个以上标签时的合并列表（js/tags.js 生成），占满一行 */
+.md-typeset .gg-tag--result { grid-column: 1 / -1; }
+.md-typeset .gg-tag--result h2 { flex-wrap: wrap; gap: .2rem .4rem; }
+
+.md-typeset .gg-tag {
+    padding: .8rem var(--gg-list-pad) var(--gg-list-pad);
+    border-radius: var(--gg-radius-xl);
+    background: var(--gg-surface-container-low);
+}
+
+.md-typeset .gg-tag h2 {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    margin: 0;
+    padding: 0 .6rem .4rem;
+    font-size: var(--gg-font-body-l);
+    font-weight: var(--gg-weight-title);
+    scroll-margin-top: 4rem;
+}
+
+/* 和标签里的 # 一样（.gg-tag-chip::before） */
+.md-typeset .gg-tag__hash { margin-right: .12em; color: var(--gg-on-surface-variant); font-weight: 400; }
+/* 普通列表的 # 直接放在 flex 的 h2 里，抵掉 h2 的间距，和标签里的「#名称」一样紧 */
+.md-typeset .gg-tag h2 > .gg-tag__hash { margin-right: calc(.12em - .4rem); }
+
+.md-typeset .gg-tag__count {
+    margin-left: auto;
+    padding: .1rem .5rem;
+    border-radius: 100vmax;  /* 胶囊形 */
+    background: var(--gg-secondary-container);
+    color: var(--gg-on-secondary-container);
+    font-size: var(--gg-font-label-m);
+    font-weight: var(--gg-weight-label);
+}
+
+.md-typeset .gg-tag ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gg-list-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.md-typeset .gg-tag ul li { margin: 0; }
+
+.md-typeset .gg-tag li a {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    min-height: 2.8rem;
+    padding: 0 var(--gg-list-pad-end) 0 var(--gg-list-pad-start);
+    border-radius: var(--gg-list-radius);
+    background: var(--gg-chevron) no-repeat var(--gg-list-chevron);
+    color: var(--gg-on-surface);
+    font-size: var(--gg-font-body-l);
+    text-decoration: none;
+    transition: background-color var(--gg-motion-fast);
+}
+
+.md-typeset .gg-tag li a:is(:hover, :focus-visible) { background-color: var(--gg-state-hover); color: var(--gg-on-surface); }
+
+/* 外链图标的规则（external_link_icon.css）不该落到这些站内链接上，保险起见去掉 */
+article .gg-tag li a::after { display: none !important; }
+
+.md-typeset .gg-tag .gg-entry__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--gg-list-icon);
+    height: var(--gg-list-icon);
+    border-radius: 50%;
+    background: var(--gg-container);
+    color: var(--gg-ink);
+}
+
+.md-typeset .gg-tag .gg-entry__icon .gg-nav-icon { width: var(--gg-list-icon-glyph); height: var(--gg-list-icon-glyph); opacity: 1; }
+
+.md-typeset .gg-tag__title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.md-typeset .gg-tag__section {
+    flex: none;
+    font-size: var(--gg-font-label-m);
+    color: var(--gg-on-surface-variant);
+}
+
+/* 展开其余 N 篇：原生的 details，不靠脚本 */
+.md-typeset details.gg-tag__more {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-size: inherit;
+}
+
+/* 按钮本身是 md3.css 的 .gg-text-btn。主题给 details > summary 的样式（整行宽、左边留 1.6rem 给箭头、2px 圆角）
+   比 .gg-text-btn 优先，所以这里把文字按钮的形状再写一遍 */
+.md-typeset details.gg-tag__more > summary.gg-text-btn {
+    display: inline-flex;
+    width: auto;
+    min-height: 0;
+    margin: .2rem 0 0 .2rem;
+    padding: 0 .8rem;
+    border-radius: calc(var(--gg-btn-s) / 2);
+    background-color: transparent;
+}
+
+.md-typeset details.gg-tag__more > summary.gg-text-btn:is(:hover, :focus-visible) { background-color: var(--gg-state-hover); }
+
+.md-typeset details.gg-tag__more > summary::before,
+.md-typeset details.gg-tag__more > summary::after { display: none; }
+.md-typeset details.gg-tag__more[open] > summary { display: none; }

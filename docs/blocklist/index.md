@@ -13,6 +13,6 @@ icon: material/eye-off
 
 blocklist 即禁止名单、黑名单，一些禁止清单会被收录到此版块（文件夹）。
 
-> [!note]+ 最近更新
->
-> {{ blog_content blocklist }}
+## 条目清单
+
+{{ blog_content blocklist }}

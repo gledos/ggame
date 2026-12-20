@@ -4,7 +4,7 @@ description: "审查板块整理先审后播、网络服务封锁等做法，也
 date: "2021-08-21T19:09:39"
 dateCreated: "2021-08-21T19:09:39"
 exclude_from_blog: true
-icon: material/book-cancel
+icon: material/book-lock
 ---
 
 请到下方查看最近更新的页面，或者到左边的树状列表，进行查看条目。
@@ -13,6 +13,6 @@ icon: material/book-cancel
 
 censorship 即审查，一些审查的手段会被收录到此版块（文件夹）。
 
-> [!note]+ 最近更新
->
-> {{ blog_content censorship }}
+## 条目清单
+
+{{ blog_content censorship }}

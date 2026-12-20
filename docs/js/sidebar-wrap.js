@@ -26,24 +26,60 @@
     return right;
   }
 
-  function fit() {
-    var sidebars = document.querySelectorAll(".md-typeset details.inline.end, .md-typeset .admonition.inline.end");
-    var boxes = [];
-    sidebars.forEach(function (sidebar) {
-      for (var el = sidebar.nextElementSibling; el; el = el.nextElementSibling) {
-        if (/^H[1-6]$/.test(el.tagName) || el.matches(".inline.end")) break;
-        if (el.matches(BOXES)) boxes.push([el, sidebar]);
+  // 侧边栏和它旁边的提示框配对。侧边栏可以越过下一个标题，所以往后找时不在普通标题处停下；
+  // 只在下一节自己也有侧边栏时停下（那一节的标题带 sidebar-clear，排到这个侧边栏下面，见 extensions/inline_callouts.py）。
+  // 紧挨着的几个侧边栏（中间没有别的内容，如 CSGO 条目的两代游戏）上下叠成一列，当成一组，按整组的范围判断。
+  function groups() {
+    var list = [];
+    document.querySelectorAll(".md-typeset details.inline.end, .md-typeset .admonition.inline.end").forEach(function (sidebar) {
+      var prev = sidebar.previousElementSibling;
+      var last = list[list.length - 1];
+      if (last && prev && last.sidebars.indexOf(prev) >= 0) { last.sidebars.push(sidebar); return; }
+      list.push({ sidebars: [sidebar], boxes: [] });
+    });
+    list.forEach(function (group) {
+      var lastSidebar = group.sidebars[group.sidebars.length - 1];
+      for (var el = lastSidebar.nextElementSibling; el; el = el.nextElementSibling) {
+        if (el.matches(".inline.end") || (/^H[1-6]$/.test(el.tagName) && el.classList.contains("sidebar-clear"))) break;
+        if (el.matches(BOXES)) group.boxes.push(el);
       }
     });
+    return list;
+  }
+
+  function fit() {
+    var list = groups();
     // 先全部恢复绕排，再逐个判断
-    boxes.forEach(function (pair) { pair[0].classList.remove("sidebar-narrow"); });
-    boxes.forEach(function (pair) {
-      var box = pair[0];
-      var sidebar = pair[1].getBoundingClientRect();
-      if (box.getBoundingClientRect().top >= sidebar.bottom) return;
-      // 侧边栏左边、留出间隔后的位置；下方的文字没超过它，说明右边的宽度没用上
-      var limit = sidebar.left - parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.2;
-      if (rightmostTextBelow(box, sidebar.bottom) <= limit) box.classList.add("sidebar-narrow");
+    list.forEach(function (group) {
+      group.boxes.forEach(function (box) { box.classList.remove("sidebar-narrow", "sidebar-below"); });
+    });
+    list.forEach(function (group) {
+      var top = Infinity, bottom = -Infinity, limit = Infinity;
+      group.sidebars.forEach(function (sidebar) {
+        var rect = sidebar.getBoundingClientRect();
+        top = Math.min(top, rect.top);
+        bottom = Math.max(bottom, rect.bottom);
+        // 侧边栏左边、留出间隔后的位置（= 侧边栏的左外边距，见 base.css 的 --gg-infobox-gap / --gg-infobox-text）
+        limit = Math.min(limit, rect.left - parseFloat(getComputedStyle(sidebar).marginLeft));
+      });
+      group.boxes.forEach(function (box) {
+        // 已经排到侧边栏底边以下：标题行不用再避开侧边栏（见 base.css 的 .sidebar-below）
+        if (box.getBoundingClientRect().top >= bottom) { box.classList.add("sidebar-below"); return; }
+        // 侧边栏下方的文字没超过侧边栏左边，说明右边的宽度没用上
+        if (rightmostTextBelow(box, bottom) <= limit) box.classList.add("sidebar-narrow");
+      });
+      // 每个侧边栏左上的圆角补块放到它旁边第一个绕排提示框的顶边（见 base.css 的 --gg-corner-top）
+      group.sidebars.forEach(function (sidebar) {
+        var rect = sidebar.getBoundingClientRect();
+        var corner = 0;
+        for (var i = 0; i < group.boxes.length; i++) {
+          if (group.boxes[i].classList.contains("sidebar-narrow")) continue;
+          var boxTop = group.boxes[i].getBoundingClientRect().top;
+          if (boxTop >= rect.bottom) break;
+          if (boxTop > rect.top) { corner = boxTop - rect.top; break; }
+        }
+        sidebar.style.setProperty("--gg-corner-top", corner + "px");
+      });
     });
   }
 
@@ -53,8 +89,21 @@
     timer = setTimeout(fit, 50);
   }
 
+  // 提示框展开、收起：open 属性一变就在同一帧里重新判断（MutationObserver 在浏览器画下一帧之前运行）。
+  // 用 toggle 事件或延时的话，会先按旧的收窄状态画一帧，框的右边缘闪一下。
+  var observer = new MutationObserver(function (records) {
+    for (var i = 0; i < records.length; i++) {
+      if (records[i].target.tagName === "DETAILS") { fit(); return; }
+    }
+  });
+  function watch() {
+    observer.disconnect();
+    var article = document.querySelector(".md-content");
+    if (article) observer.observe(article, { attributes: true, attributeFilter: ["open"], subtree: true });
+  }
+
   window.addEventListener("load", fit);
   window.addEventListener("resize", schedule);
-  document.addEventListener("toggle", schedule, true);  // 提示框展开、收起
-  if (window.document$) window.document$.subscribe(schedule);
+  watch();
+  if (window.document$) window.document$.subscribe(function () { watch(); schedule(); });
 })();

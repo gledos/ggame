@@ -13,6 +13,4 @@ theme 即主题，ggame 含有大量分散的内容，所以主题条目就能�
 
 ## 主题
 
-> [!note]+ 最近更新
->
-> {{ blog_content theme }}
+{{ blog_content theme }}

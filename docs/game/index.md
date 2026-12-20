@@ -143,6 +143,4 @@ app《<ruby>逆统战：烽火<rt>逆統戰：烽火</rt></ruby>》。并表示�
 
 ## 条目清单
 
-> [!note]+ 最近更新
->
-> {{ blog_content game }}
+{{ blog_content game }}

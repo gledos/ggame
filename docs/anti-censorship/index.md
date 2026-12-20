@@ -4,7 +4,7 @@ description: "反审查板块收集有关网络封锁测量、代理工具和相
 date: "2021-08-21T19:10:50"
 dateCreated: "2021-08-21T19:10:50"
 exclude_from_blog: true
-icon: material/book-lock
+icon: material/lock-open-variant
 ---
 
 ## 前言
@@ -76,6 +76,6 @@ icon: material/book-lock
 
 anti-censorship 即反审查，一些破除网络审查的工具就会被收录到此版块（文件夹）。
 
-> [!note]+ 最近更新
->
-> {{ blog_content anti-censorship }}
+## 条目清单
+
+{{ blog_content anti-censorship }}

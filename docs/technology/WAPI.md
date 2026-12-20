@@ -11,43 +11,6 @@ WAPI 的全称是<ruby>无线局域网鉴别与保密基础结构<rt>WLAN Authen
 
 ## 时间线
 
-<style>
-/* 以下 css 与 javascript 由 GPT 生成：<https://chat.openai.com/share/897b69b7-107a-4f3a-bce0-0e8c9a1ae2ce> */
-
-.tl.hidden {
-    display: none;
-}
-
-.tl, .summary {
-    display: block;
-}
-</style>
-
-<script>
-function toggleElements(selector, action) {
-    var elements = document.querySelectorAll(selector);
-    elements.forEach(function (element) {
-        element.classList[action]('hidden');
-    });
-}
-
-function showTheme(theme) {
-    // 隐藏所有的时间线段落和相关 .theme
-    toggleElements('.tl, .theme', 'add');
-
-    // 显示特定主题的时间线段落和相关 .theme
-    toggleElements('.tl.' + theme + ', .tl.' + theme + ' .theme', 'remove');
-}
-
-function showAll() {
-    // 显示所有的时间线段落和相关 .theme
-    toggleElements('.tl, .theme', 'remove');
-
-    // 隐藏 .theme
-    toggleElements('.theme', 'add');
-}
-</script>
-
 <!--
 待探索的内容
 
@@ -57,35 +20,37 @@ function showAll() {
         第三方补丁，就能用3G了。进recovery刷一次就行了，后面再清除数据或者重刷系统也不影响。
 -->
 
-<button class="md-button" onclick="showTheme('oz')">机构专题</button>
-<button class="md-button" onclick="showTheme('dv')">机型专题</button>
-<button class="md-button" onclick="showTheme('ft')">事件专题</button>
-<button class="md-button" onclick="showAll()">全部展示</button>
-
-<!-- 机构专题 -->
-
-<button class="md-button tl oz ip mii ca ct cu cm iwncomm theme hidden" onclick="showTheme('ip')">中国宽带无线IP标准工作组</button>
-<button class="md-button tl oz ip mii ca ct cu cm iwncomm theme hidden" onclick="showTheme('mii')">信产／工信部</button>
-<button class="md-button tl oz ip mii ca ct cu cm iwncomm theme hidden" onclick="showTheme('ca')">国家密码管理局</button>
-<button class="md-button tl oz ip mii ca ct cu cm iwncomm theme hidden" onclick="showTheme('ct')">中国电信</button>
-<button class="md-button tl oz ip mii ca ct cu cm iwncomm theme hidden" onclick="showTheme('cu')">中国联通</button>
-<button class="md-button tl oz ip mii ca ct cu cm iwncomm theme hidden" onclick="showTheme('cm')">中国移动</button>
-<button class="md-button tl oz ip mii ca ct cu cm iwncomm theme hidden" onclick="showTheme('iwncomm')">西电捷通</button>
-
-<!-- 机型专题 -->
-
-<button class="md-button tl dv c1250i a3100 n5530 m8 p50 theme hidden" onclick="showTheme('c1250i')">Calypso C1250i</button>
-<button class="md-button tl dv c1250i a3100 n5530 m8 p50 theme hidden" onclick="showTheme('p50')">明基 P50</button>
-<button class="md-button tl dv c1250i a3100 n5530 m8 p50 theme hidden" onclick="showTheme('m8')">魅族 M8</button>
-<button class="md-button tl dv c1250i a3100 n5530 m8 p50 theme hidden" onclick="showTheme('a3100')">摩托罗拉 A3100（联通定制 3G 版）</button>
-<button class="md-button tl dv c1250i a3100 n5530 m8 p50 theme hidden" onclick="showTheme('n5530')">诺基亚 5530 XpressMusic</button>
-
-<!-- 事件专题 -->
-
-<button class="md-button tl ft tn2004 theme hidden" onclick="showTheme('tn2004')">2004 年贸易谈判</button>
+<div class="gg-timeline-filter" data-gg-timeline data-group="all">
+<div class="gg-button-group" role="group" aria-label="按专题筛选时间线">
+<button type="button" aria-pressed="true" data-gg-tl-group="all">全部</button>
+<button type="button" aria-pressed="false" data-gg-tl-group="oz">机构</button>
+<button type="button" aria-pressed="false" data-gg-tl-group="dv">机型</button>
+<button type="button" aria-pressed="false" data-gg-tl-group="ft">事件</button>
+</div>
+<ul class="gg-timeline-filter__chips" data-gg-tl-group="oz" aria-label="机构" hidden>
+<li><button type="button" class="gg-tag-chip gg-filter-chip gg-filter-chip--plain" aria-pressed="false" data-gg-tl-topic="ip">中国宽带无线IP标准工作组</button></li>
+<li><button type="button" class="gg-tag-chip gg-filter-chip gg-filter-chip--plain" aria-pressed="false" data-gg-tl-topic="mii">信产／工信部</button></li>
+<li><button type="button" class="gg-tag-chip gg-filter-chip gg-filter-chip--plain" aria-pressed="false" data-gg-tl-topic="ca">国家密码管理局</button></li>
+<li><button type="button" class="gg-tag-chip gg-filter-chip gg-filter-chip--plain" aria-pressed="false" data-gg-tl-topic="ct">中国电信</button></li>
+<li><button type="button" class="gg-tag-chip gg-filter-chip gg-filter-chip--plain" aria-pressed="false" data-gg-tl-topic="cu">中国联通</button></li>
+<li><button type="button" class="gg-tag-chip gg-filter-chip gg-filter-chip--plain" aria-pressed="false" data-gg-tl-topic="cm">中国移动</button></li>
+<li><button type="button" class="gg-tag-chip gg-filter-chip gg-filter-chip--plain" aria-pressed="false" data-gg-tl-topic="iwncomm">西电捷通</button></li>
+</ul>
+<ul class="gg-timeline-filter__chips" data-gg-tl-group="dv" aria-label="机型" hidden>
+<li><button type="button" class="gg-tag-chip gg-filter-chip gg-filter-chip--plain" aria-pressed="false" data-gg-tl-topic="c1250i">Calypso C1250i</button></li>
+<li><button type="button" class="gg-tag-chip gg-filter-chip gg-filter-chip--plain" aria-pressed="false" data-gg-tl-topic="p50">明基 P50</button></li>
+<li><button type="button" class="gg-tag-chip gg-filter-chip gg-filter-chip--plain" aria-pressed="false" data-gg-tl-topic="m8">魅族 M8</button></li>
+<li><button type="button" class="gg-tag-chip gg-filter-chip gg-filter-chip--plain" aria-pressed="false" data-gg-tl-topic="a3100">摩托罗拉 A3100（联通定制 3G 版）</button></li>
+<li><button type="button" class="gg-tag-chip gg-filter-chip gg-filter-chip--plain" aria-pressed="false" data-gg-tl-topic="n5530">诺基亚 5530 XpressMusic</button></li>
+</ul>
+<ul class="gg-timeline-filter__chips" data-gg-tl-group="ft" aria-label="事件" hidden>
+<li><button type="button" class="gg-tag-chip gg-filter-chip gg-filter-chip--plain" aria-pressed="false" data-gg-tl-topic="tn2004">2004 年贸易谈判</button></li>
+</ul>
+<p class="gg-timeline-filter__status" aria-live="polite" hidden></p>
+</div>
 
 Wi-Fi 手机在 2009年4月17日 之前被禁止，但实际上还是有漏网之鱼。
-{: .tl .p50 .m8 .theme .hidden }
+{: .tl-note .p50 .m8 }
 
 2001年8月，在国家信息产业部科技司的指导下，二十多家单位于在北京召开了「中国宽带无线IP标准工作组」（China Broadband
 Wireless IP Standard group，缩写为 ChinaBWIPS，后文简称为 BWIPS）成立会议。[^bjhtm]
@@ -136,7 +101,7 @@ Wireless IP Standard group，缩写为 ChinaBWIPS，后文简称为 BWIPS）成�
 
 <div markdown="1" class="tl ip">
 
-> [!quoti]+ 《工作组背景》（摘录）[^bjhtm]
+> [!quote]+ 《工作组背景》（摘录）[^bjhtm]
 >
 > 随着中国加入 WTO，经济全球化的步伐大大加快，而国内计算机网络特别是有关无线IP技术方面的标准很少，甚至还没有，
 > 这对于我国面临的国际国内市场、技术的竞争极其不利。为了推动网络化建设，提高我国在无线 IP 方面的国际地位，掌握核心技术，

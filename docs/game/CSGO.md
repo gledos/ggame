@@ -119,9 +119,6 @@ CS:GO 在开发时，似乎有 [红卫兵][]（T 阵营）、[PLA][]（CT 阵营
 
 [^678144017188257801]: RushB中文网, 《[新箱子唯一一件和谐皮肤，区别是枪身的骷髅有无。](https://archive.ph/y6hcE "https://t.bilibili.com/678144017188257801")》, 哔哩哔哩, 2022-07-02. (参照 2022-07-02).
 
-<script defer src="https://unpkg.com/img-comparison-slider@7/dist/index.js"></script>
-<link rel="stylesheet" href="https://unpkg.com/img-comparison-slider@7/dist/styles.css"/>
-
 > [!abstract]+ R8 Revolver | Crazy 8
 >
 > <img-comparison-slider markdown=1>

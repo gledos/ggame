@@ -72,20 +72,6 @@ dateCreated: "2022-11-14T21:57:06"
 +   <ruby>天雨亚子<rt>아코 메모리얼</rt></ruby>图像部分修改
 +   <ruby>角楯花凛<rt>카쿠다테 카린</rt></ruby>的部分台词
 
-<script
-    defer
-    src="https://cdn.jsdelivr.net/npm/img-comparison-slider@8/dist/index.js"
-></script>
-<link
-    rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/img-comparison-slider@8/dist/styles.css"
-/>
-
-<style>
-    .off-glb{ background: var(--md-default-bg-color); }
-    /* 让透明图使用 MkDocs 的背景色，这样就不会重叠 */
-</style>
-
 > [!abstract]+ 狮子堂泉（泳装）对照[^00l2d][^bakc]
 >
 > <img-comparison-slider markdown=1>

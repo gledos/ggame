@@ -13,6 +13,6 @@ icon: material/run
 
 Activities 即运动、活动，这里会收录相关的条目。
 
-> [!note]+ 最近更新
->
-> {{ blog_content activities }}
+## 条目清单
+
+{{ blog_content activities }}

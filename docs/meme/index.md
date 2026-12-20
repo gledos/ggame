@@ -45,6 +45,4 @@ icon: material/human-female-dance
 
 meme 即模因（梗），一些模因（梗）会被收录到此版块（文件夹）。
 
-> [!note]+ 最近更新
->
-> {{ blog_content meme }}
+{{ blog_content meme }}

@@ -6,7 +6,20 @@
  *    （.gg-redact 里的 .gg-bar，位置由脚本量出来），从上往下扫过去，涂完就停着等。暗色下反过来，涂成浅灰。
  * 3. 新页面到了：涂黑的旧正文连同黑条一起被换掉，新正文淡入（html.gg-faded）。
  * 只动正文，左右的导航和目录不动。首次打开页面时不播放。
+ *
+ * 正文里的黑幕（.heimu，js/heimu.js）和这里的黑条是同一种墨色、同一条缓动曲线：
+ * 点一下，黑条从左往右擦掉（换页涂黑倒着放），再点一下从左往右重新涂上。
  */
+
+:root {
+  --gg-redact-ink: #000;
+  --gg-redact-ease: cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+/* 暗色：反过来涂成浅灰 */
+[data-md-color-scheme="slate"] {
+  --gg-redact-ink: #d4d4d8;
+}
 @keyframes gg-fade-in {
   from { opacity: 0; }
 }
@@ -27,9 +40,9 @@ html.gg-faded .md-content:not(.gg-redacting) {
 .gg-bar {
   position: absolute;
   border-radius: 0.1rem;
-  background: #000;
+  background: var(--gg-redact-ink);
   transform-origin: left center;
-  animation: gg-redact 260ms cubic-bezier(0.6, 0, 0.3, 1) both;
+  animation: gg-redact 260ms var(--gg-redact-ease) both;
 }
 
 /* 图片、视频等媒体：整块涂黑 */
@@ -37,18 +50,69 @@ html.gg-faded .md-content:not(.gg-redacting) {
   border-radius: 0.2rem;
 }
 
-/* 暗色：反过来涂成浅灰 */
-[data-md-color-scheme="slate"] .gg-bar {
-  background: #d4d4d8;
-}
-
 @keyframes gg-redact {
   from { transform: scaleX(0); }
   to   { transform: scaleX(1); }
 }
 
-/* 系统设置了「减弱动态效果」时：黑条直接出现，新正文不淡入 */
+/* ── 黑幕 ───────────────────────────────────────────────────────────────
+ * 写法：**文字**{: .heimu } 或 <span class="heimu">文字</span>，也可以给整段加 {: .heimu }。
+ * 盖着时：墨色小圆角块（跨行时每行两头都是圆角），文字透明；悬停变浅一点、按下有水波纹，表示能点。
+ * 点一下（或用 Tab 选中后按回车、空格）：墨色从左往右擦掉，文字显出来，留一层很淡的底色标明这里原来是黑幕。
+ * 墨色用一层 background-image 画，擦掉 = 把它的宽度从 100% 缩到 0（揭开时贴右边缩、盖上时贴左边长）。
+ * 选中文字时也能看到（和以前一样）。 */
+.md-typeset .heimu {
+  --gg-heimu-ink: var(--gg-redact-ink);
+  padding: 0 0.1em;
+  border-radius: 0.2rem;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: transparent;
+  text-shadow: none;
+  background-color: transparent;
+  background-image: linear-gradient(var(--gg-heimu-ink), var(--gg-heimu-ink));
+  background-position: left center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  /* 盖上时：墨色从左往右涂（260ms），文字和淡底色等涂完再藏起来，不然看起来像在给空白涂黑 */
+  transition: background-size 260ms var(--gg-redact-ease), background-color 0s 260ms, color 0s 260ms;
+}
+
+.md-typeset .heimu a { color: transparent; transition: color 0s 260ms; }
+
+.md-typeset .heimu:not(.gg-revealed):hover {
+  --gg-heimu-ink: color-mix(in srgb, var(--gg-redact-ink) 82%, var(--md-default-bg-color));
+}
+
+.md-typeset .heimu:focus-visible {
+  outline: var(--gg-focus-ring);
+  outline-offset: 2px;
+}
+
+/* 水波纹（js/ripple.js）：盖着时文字是透明的，波纹改用页面底色 */
+.md-typeset .heimu:not(.gg-revealed) > .gg-ripple { color: var(--md-default-bg-color); }
+
+.md-typeset .heimu.gg-revealed {
+  color: inherit;
+  background-color: var(--gg-surface-container-highest);
+  background-position: right center;
+  background-size: 0% 100%;
+  /* 揭开时：墨色擦掉的同时文字和淡底色跟着出来 */
+  transition: background-size 260ms var(--gg-redact-ease), background-color 160ms 120ms, color 160ms 60ms;
+}
+
+.md-typeset .heimu.gg-revealed a { color: var(--md-typeset-a-color); transition: color 160ms 60ms; }
+
+.md-typeset .heimu::selection,
+.md-typeset .heimu ::selection {
+  background-color: var(--gg-redact-ink);
+  color: var(--md-default-bg-color);
+}
+
+/* 系统设置了「减弱动态效果」时：黑条直接出现，新正文不淡入，黑幕直接揭开 */
 @media (prefers-reduced-motion: reduce) {
   html.gg-faded .md-content:not(.gg-redacting) { animation: none; }
   .gg-bar { animation: none; }
+  .md-typeset .heimu { transition: none; }
 }

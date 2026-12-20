@@ -26,6 +26,4 @@ catch the wind 即捕风捉影，一些捕风捉影的事件会被收录到此�
 
 ## 条目清单
 
-> [!note]+ 最近更新
->
-> {{ blog_content catch_the_wind }}
+{{ blog_content catch_the_wind }}

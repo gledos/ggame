@@ -22,14 +22,51 @@ python3 scripts/serve-preview.py
 
 验证脚本逐条读取 sitemap，检查生成的 HTML、canonical 和摘要。新增文章宜保留既有的 `.html` 路径和中文标题锚点。板块页的最近更新列表由 `extensions/category_listing.py` 读取条目元数据生成，导航保留 `navigation.prune`。
 
-左侧导航由 awesome-nav 根据 `docs/.nav.yml` 生成：文件夹显示为其 `index.md` 的 `title`，顶层顺序与首页「板块分类」的分组一致。新增顶层板块文件夹时要同时加入 `.nav.yml` 和首页的板块卡片。
+### 外观（MD3）
+
+全站外观仿照 Material Design 3，但不改主题模板，只靠样式表覆盖：
+
++   给读者看的说明在 `docs/mkdocs/MD3.md`（Material Design 3 视觉）：原则、设计变量、各组件。改了外观要同步更新它。条目里 Zensical 原本就有的组件，旁边的 `<iframe class="gg-compare__native">` 载入 `mkdocs/MD3-native.html?demo=<示例 id>`（不要用 `#<示例 id>`：同源 iframe 跳到锚点时会把外面的页面也滚过去，进入 MD3 页时会被连着滚好几次）；这个文件由构建时的 `scripts/md3_native.py` 生成：复制 `MD3.html`，去掉本站全部 `css/*.css`，只显示地址指向的那个示例，并去掉 Pagefind 标记、加 noindex（不进站点地图、不进搜索）。新增对比时，示例外面包一层带 `id` 的 `<div markdown>`，小窗口的高度写在 `style` 里（按桌面宽度下原生样式示例的实际高度），加载时才不会跳动；窗口窄、文字换行时，副本里的脚本会把小窗口调到正好装下示例。副本本身不能滚动，触控板和滚轮的滑动都交给外面的页面。
++   设计变量（`docs/css/md3.css` 开头）：全站同类的东西共用同一组变量，新写样式时先用它们，不要再写死数值。
+    +   字号只用四档字阶：`--gg-font-label-s`（11px）、`--gg-font-label-m`（12px）、`--gg-font-body-m`（14px）、`--gg-font-body-l`（16px）。首页大标题这类展示字号除外。字重两档：标题用 `--gg-weight-title`，标签、按钮、徽章、数字用 `--gg-weight-label`。
+    +   悬停一律用状态层：背景透明的元素设 `background-color: var(--gg-state-hover)`，有底色的元素把底色写进元素自己的 `--gg-fill`（`background-color: var(--gg-fill)`），悬停时设 `background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill))`。不要用内阴影（`box-shadow: inset 0 0 0 100vmax …`）画：颜色里有 `currentcolor` 时浏览器不会渐变，过渡到一半才突然变色。它取元素自身文字颜色的 8%，所以蓝字按钮是蓝色的一层，亮暗模式都对，不用另写暗色。
+    +   键盘焦点框是 `--gg-focus-ring`，已经对正文里所有链接、按钮、`<summary>`、输入框生效；出现时播放 `--gg-focus-anim`（外扩再缩回，照 Material Web）。
+    +   阴影只用 `--gg-elevation-1/3/4` 三级（照 MD3）：按钮悬停 1 级，回到顶部和灯箱卡片 3 级、悬停 4 级。
+    +   按钮两档高度：`--gg-btn-s`（一般按钮、文字按钮、图标按钮、分页）和 `--gg-btn-m`（首页大按钮、灯箱按钮、按钮组、搜索栏，都是 56px）。文字按钮是 `.gg-text-btn`，标签页的「清除筛选」「展开其余 N 篇」也用它。
+    +   列表：主页目录、主页最近更新、板块条目清单、标签页、致谢页、相关链接都用 `--gg-list-*`（面板内边距、行间距、行的圆角、圆形图标的大小、行末箭头的位置）。行的圆角是面板圆角减去面板内边距，内外圆弧同心。
+    +   圆角分级：大面板（列表、脚注、筛选区、首页横幅）用 `--gg-radius-xl`；正文里的内容块（提示框、元数据侧边栏、代码块、表格、图片）用 `--gg-radius-block`；未选中的标签这类小元件用 `--gg-radius-s`；胶囊形的东西圆角取高度的一半（如 `calc(var(--gg-chip-h) / 2)`）。标签、面包屑导航的高度是 `--gg-chip-h`。
+    +   动效两档：颜色、底色、状态层的过渡用 `--gg-motion-fast`；圆角等形状变化用 `--gg-motion-shape`（带回弹的缓动）。
+    +   面板之间、面板和正文之间的上下间距用 `--gg-space-section`。
+    +   图标一律用实心版本（Material Design Icons 不带 `-outline` 的那个）；板块的图标以板块首页 front matter 的 `icon` 为准，主页目录里要写同一个。
++   `docs/css/md3.css`：色彩（`--gg-*`，亮色、暗色各一套，覆盖主题的 `--md-*` 变量）、圆角、按钮（`.gg-btn`、`.gg-text-btn`、`.gg-icon-btn`）、搜索栏 `.gg-searchbar`（首页和标签页共用）、连接按钮组 `.gg-button-group`（选中的变圆）、标签 `.gg-tag-chip`（全站唯一的标签样式：条目标题下、标签页的筛选标签、板块清单每一行里都用它，前面一个浅色的 #；板块清单里用紧凑尺寸 `.gg-tag-chip--dense`）、筛选标签 `.gg-filter-chip`（在 `.gg-tag-chip` 之上加选中状态：换底色、变成胶囊形，不加勾）、提示框、表格、内容选项卡、目录和侧栏选中项、脚注、页头搜索按钮、回到顶部按钮、窄窗口右下角的目录按钮（MD3 小号悬浮按钮）、页脚（内容放进圆角面板，社交链接是图标按钮；外层保留页面底色并排在上层，挡住滚到底的左侧导航栏）。搜索对话框的 MD3 外观写在 `docs/css/search-dialog.css` 末尾，在复制来的原生样式之后。
++   条目页（也在 `md3.css`）：提示框按类型归到几个色系（蓝、绿、琥珀、红、规则的玫红、引用的中性灰），`docs/css/custom_admonitions.css` 只给 rule、email、calendar 换图标；只有标题和一个列表的摘要框（「相关链接」）显示成分段列表：整条只有一个链接的条目由 `extensions/related_links.py` 标上 `gg-link-only`，显示成整条可点的一行（CSS 的 `:only-child` 不看文字，分不出「链接, 网站, 日期.」这种带说明的写法，所以在构建时判断），带说明文字的条目照常显示成文字加链接；整条可点的那种，外链的行末是斜箭头、站内链接是 ›（按网址判断，因为主题加载后会把站内链接改写成完整网址，要排除本站域名和本机预览地址）；脚注字号比正文小，每条一块、编号放在圆标里；存档链接（Internet Archive、Archive Today）和其它脚注链接一样，不另加样式；回到正文的箭头一直显示（主题把它设成透明时仍占位置，会挤出空行），被引用多次的脚注在箭头后标 a、b、c，每个都能跳回对应的引用处。脚注的箭头和页底日期用脚注文字的浅色（`--md-default-fg-color--light`），页脚的版权说明用 `--gg-on-surface-variant`，鼠标移到某条脚注上时它的箭头才变深。图片灯箱是主题自带的 GLightbox，`md3.css` 的「图片灯箱」一节只用 CSS 覆盖它的外观（它的样式点图片时才从 jsDelivr 加载、排在本站样式之后，所以选择器都加了 `html body`）；窗口窄于 769px 时 GLightbox 进入「手机模式」（`<body>` 上加 `glightbox-mobile`），上一张、下一张照它原来的做法不显示（滑动换图），这里只改了说明栏和图片圆角。升级 Zensical 后，宽窗口和窄窗口下各点开一张带说明的图片看一下。元数据侧边栏的样式在 `docs/css/base.css`：不画分隔线（像维基百科的信息框），很长的网址、仓库名可以在任意位置折行。
++   条目的标签在标题下面（`overrides/partials/content.html`，主题原本放在标题上方），`overrides/partials/tags.html` 给它们加了 `gg-tag-chip`；间距像标题下的一段文字，主题为标题上方准备的外边距、内边距在 `md3.css` 里清掉了。面包屑导航（`overrides/partials/path.html`）每一级前面是该板块在侧栏里的图标，样式在 `md3.css` 的「面包屑导航」。
++   页底的创建、更新时间写在 `overrides/partials/content.html` 末尾本站自己加的那段（`.gg-dates`），图标是 Material 的 calendar-plus 和 calendar-edit，样式在 `md3.css`：不能点，所以只是浅色的图标加文字，不画边框。「更新时间是手动更新的」那句说明只在更新时间早于 2026 年的页面上显示。板块分组的颜色用 `data-group="works|actors|control|sources|other"` 或 `.wiki-group-*` 取。
++   首页：`docs/index.md` 用 HTML 写了开头的大块、搜索按钮（`data-gg-search-open`，打开站内搜索）和「随便看一篇」（`data-gg-random`，`docs/js/random.js` 点击时才读 `sitemap.xml` 挑一篇，跳过板块首页和 `mkdocs/`）；首页用 `:has(.gg-hero)` 藏起页头的搜索框。样式在 `docs/css/home.css`。
++   条目数和标签数：Markdown 里写 `{{ entry_count }}`、`{{ tag_count }}`，由 `extensions/category_listing.py` 构建时算好（条目不含顶层板块首页、草稿和 `mkdocs/`）。
++   标签页：`docs/tags.md` 里的 `{{ section_map }}` 输出各板块的标题、图标和分组；构建后 `scripts/tags_page.py` 把 Zensical 生成的标签列表改写成筛选标签加分组列表，每个标签先显示 5 篇，其余放进 `<details>`。内容都在 HTML 里，页面打开时不会跳动；`docs/js/tags.js` 只在点击、输入时排序和筛选。筛选是分面筛选（取交集）：选中标签后，和已选标签有共同条目的标签照常显示，数字换成「再选它还剩几篇」，没有共同条目的加上 `gg-filter-chip--dim` 变暗；点亮着的标签是加进筛选，点变暗的标签是改成只选它，点已选的标签是取消；选一个标签时显示它自己的列表，两个以上时脚本在列表最前面生成一个合并列表 `.gg-tag--result`。每个标签有哪些条目，是第一次点击时从页面里的链接读出来的，不另存数据。样式在 `docs/css/tags.css`。
++   时间线筛选（`docs/js/timeline-filter.js`，样式在 `md3.css` 的「时间线筛选」，目前用在 `docs/technology/WAPI.md`）：时间线的每一段写 `{: .tl .专题 .专题 }`（没有专题的只写 `.tl`，只在「全部」里显示）；只在选中某个专题时才显示的说明写 `{: .tl-note .专题 }`。筛选栏是一段 HTML：`[data-gg-timeline]` 里一个连接按钮组 `button[data-gg-tl-group]`（`all` 是全部），每组一串专题标签 `ul[data-gg-tl-group] > li > button[data-gg-tl-topic]`（`.gg-tag-chip .gg-filter-chip .gg-filter-chip--plain`，没有 #）。选一组显示这一组任一专题的段落，再选一个专题只显示它，再点一次回到整组。照抄 WAPI.md 的那段 HTML 改专题名即可，脚本对所有页面生效。
++   「全部展开 / 全部收起」（`docs/js/details-toggle.js`，样式在 `md3.css`，目前用在 `docs/censorship/游戏审查要求笔记/网络游戏出版合规讲座.md`）：照抄那一页的 `<p class="gg-details-toggle">…</p>` 即可。按钮只开合它所在那一节（前一个二级、三级标题到下一个之间）的可折叠提示框；一节里可以放几个，它们一起变，手动开合提示框时字也跟着变。
++   按住水波纹（`docs/js/ripple.js`，样式在 `md3.css`）：照 Material Web 的 md-ripple 写，只在按下时运行。要给新组件加水波纹，把选择器加进脚本里的 `HOSTS`。 左侧导航、右侧目录、顶栏按钮（菜单、LOGO、切换主题、窄窗口的搜索、GitHub 仓库）也在里面，悬停叠 8% 状态层。
++   黑幕（`docs/js/heimu.js`，样式在 `transition.css` 的「黑幕」一节，和换页涂黑共用墨色、缓动）：写法 `**文字**{: .heimu }` 或 `<span class="heimu">`。盖着时是小圆角墨块，悬停变浅、按下有水波纹；点一下（或 Tab 选中后按回车、空格）墨色从左往右擦掉，再点一下涂回去。盖上时文字要等墨色涂满再隐藏，不然像在给空白涂黑。旧的黑幕样式原来在 `overrides/main.html`，2026-12 移走。测试页 `docs/mkdocs/测试/黑幕.md`。
++   图片圆角：可点开放大的正文图片有圆角，带透明通道的（标志、图标）不切：SVG 按扩展名判断，位图由 `docs/js/image-alpha.js` 加载后抽查像素，结果记在 localStorage（`gg-image-alpha`）。图床要保持 `Access-Control-Allow-Origin: *`，否则读不了像素，图片保持圆角。
++   提示框套提示框：里面一层底色淡一级（同色系 3%），再往里一层回到原来的深浅，一层层交替（`md3.css`「提示框」一节）。
++   窄窗口目录按钮打开的目录卡片：MD3 菜单，浅色容器底，卡片圆角 = 当前项胶囊圆角 + 内边距，内外同心（`md3.css`「目录按钮」一节）。
++   图像比较滑块（`docs/js/image-compare.js`，样式在 `md3.css`）：页面里有 `<img-comparison-slider>` 时才加载 img-comparison-slider，条目里不再写 `<script>` 和 `<link>`。库放在 `media.gledos.science/lib/img-comparison-slider@8.0.7/`（和 media-polyfill.js 的库一样按版本分目录，升级时上传新目录再改脚本里的地址）。库自带的 styles.css 只有「渲染好之前先隐藏」几行，已抄进 `md3.css`。脚本加载库之前给每个滑块塞一个 `slot="handle"` 的竖条把手。写法见 `docs/mkdocs/图像比较滑块.md`。
++   条目里少量专用样式也收进了 `md3.css`，不要再在条目里写 `<style>`：讲座幻灯片转写 `.gg-slide`（第一段是页眉），法规来源的红色天平图标 `:material-scale-balance:{ .gg-law }`（颜色是 `--gg-error`，和危险类提示框同色），透明图垫底色 `.off-glb`（在 `base.css`）。
++   致谢页（`docs/mkdocs/致谢.md`）的列表样式在 `docs/css/credits.css`：每节一块面板，图标放在该节颜色的圆形里。
++   最近更新和板块列表的样式在 `docs/css/category-listing.css`，板块图标沿用 `css/nav-icons.css` 的 `.gg-nav-icon`。板块首页在 `## 条目清单` 下面直接写 `{{ blog_content 文件夹名 }}`，不再套提示框；超过 50 篇时分页，第一页以外在 HTML 里就是 `hidden`，`docs/js/category-listing.js` 只在点页码时切换（在捕获阶段处理点击：主题的局部换页会接管页内锚点，不触发 `hashchange`），没有脚本时全部显示。
+
+不要在页面加载后用脚本改动版面：能在构建时生成的就在构建时生成。
+
+左侧导航由 awesome-nav 根据 `docs/.nav.yml` 生成：文件夹显示为其 `index.md` 的 `title`，顶层顺序与首页「板块分类」的分组一致。新增顶层板块文件夹时要同时加入 `.nav.yml` 和首页的板块卡片，板块的 `index.md` 按写作规范的「页面结构」在最后写 `## 条目清单` 和 `{{ blog_content 文件夹名 }}`。
 
 ### 站内搜索
 
 站内搜索用 [Pagefind](https://pagefind.app/)，Zensical 自带的搜索在 `mkdocs.yml` 里关掉了（`search: enabled: false`）。原生搜索每个页面都要先下载 8 MB 的 `search.json`；Pagefind 把索引切成小块，一次搜索只下载几十到一两百 KB。构建脚本在 Zensical 之后依次运行：
 
 1.  `scripts/mark_pagefind_body.py` 给每页的 `<article>` 加 `data-pagefind-body`，Pagefind 只索引正文。重定向页和 404 没有这个标记，不进索引。不在模板里包一层 div，是因为包裹层会让主题里 `.md-content__inner>pre` 这类直接子元素样式失效。
-2.  Pagefind 按 `pagefind.yml` 生成 `site/pagefind/`（约 16 MB，由 GitHub Pages 一起发布），约 2 秒。Pagefind 是 Rust 写的预编译程序，用 uv 从 PyPI 装固定版本（`pagefind[extended]`，extended 版带中文分词），不需要 Node；升级时改 `build-preview.sh` 里的版本号。正文全部收录，只排除标签、日期、标题旁的 `#` 这类界面元素。旧的 `data-search-exclude` 标记（长法规提示框、`{data-search-exclude}` 小节）是原生搜索用的，Pagefind 不理会。审批名单页在 `overrides/partials/content.html` 里降权到 0.1，免得名单里的游戏名把条目页挤到后面。
+2.  Pagefind 按 `pagefind.yml` 生成 `site/pagefind/`（约 16 MB，随网站一起发布），约 2 秒。Pagefind 是 Rust 写的预编译程序，用 uv 从 PyPI 装固定版本（`pagefind[extended]`，extended 版带中文分词），不需要 Node；升级时改 `build-preview.sh` 里的版本号。正文全部收录，只排除标签、日期、标题旁的 `#` 这类界面元素。旧的 `data-search-exclude` 标记（长法规提示框、`{data-search-exclude}` 小节）是原生搜索用的，Pagefind 不理会。审批名单页在 `overrides/partials/content.html` 里降权到 0.1，免得名单里的游戏名把条目页挤到后面。
 3.  `scripts/pagefind_titles.py` 生成 `pagefind/titles.json`（结果 id → 页面标题）。Pagefind 按词频排序，标题命中加分偏弱，搜索框用这张表把标题命中的结果排到前面。
 
 搜索框在 `docs/js/search.js`，外观仿照原生：DOM 结构和类名照搬，样式 `docs/css/search-dialog.css` 是原生那份的副本，放在 Shadow DOM 里，颜色取自主题变量，跟着亮色、暗色切换。页头按钮在 `overrides/partials/header.html`（复制自 Zensical，只改了搜索按钮），样式在 `docs/css/search.css`。筛选栏的标签来自 `overrides/partials/tags.html` 的 `data-pagefind-filter="tag"`，结果下面的路径来自 `overrides/partials/path.html` 的 `data-pagefind-meta="path"`。快捷键：Ctrl/⌘+K、`/`、`s`、`f`。升级 Zensical 后对照新版的 `partials/header.html`、`partials/tags.html` 同步这两个副本。
@@ -38,7 +75,7 @@ python3 scripts/serve-preview.py
 
 `mkdocs.yml` 开了 `navigation.instant`：点站内链接时只下载新页面的 HTML，替换正文、侧栏和页头标题，CSS、JS 和搜索都不重新加载。只有 `sitemap.xml` 里的地址走这条路（主题在访客打开第一页时下载它；构建后 `scripts/split_sitemap.py` 把完整版移到 `sitemap-full.xml` 给搜索引擎，`robots.txt` 指向它，`sitemap.xml` 只留地址，gzip 后从 30 KB 减到 20 KB），其它链接（重定向页、`/index.html` 这种写法）照常整页加载。`navigation.instant.prefetch` 在鼠标移到链接上时预先下载，`navigation.instant.progress` 在加载慢时显示页顶的细进度条。
 
-自定义脚本只在整页加载时运行一次，换页后要重新处理新正文的，都订阅主题的 `document$`（每次换页后触发，首次加载也触发一次）：`category-listing.js`、`sidebar-wrap.js`、`media-polyfill.js`、`nav-lazy.js`。新写的脚本也要这样做。搜索结果在 Shadow DOM 里，主题认不出来，`search.js` 代为点一个页面里的链接，让它也走局部更新。
+自定义脚本只在整页加载时运行一次，换页后要重新处理新正文的，都订阅主题的 `document$`（每次换页后触发，首次加载也触发一次）：`category-listing.js`、`sidebar-wrap.js`、`media-polyfill.js`、`nav-lazy.js`、`heimu.js`、`image-alpha.js`。新写的脚本也要这样做。搜索结果在 Shadow DOM 里，主题认不出来，`search.js` 代为点一个页面里的链接，让它也走局部更新。
 
 转场在 `docs/js/transition.js` 和 `docs/css/transition.css`：点下链接后 0.15 秒新页面还没到，就在当前页面屏幕里随机挑一部分词和图片视频，用黑条从左到右涂掉（暗色主题涂成浅灰），从上往下扫过去；新页面到了，涂黑的旧正文被换掉，新正文淡入。挑词用浏览器的 `Intl.Segmenter` 分词，中日英都按整词涂，不会只涂半个词；不支持的旧浏览器按英文单词、中文每两字一段。每个词有 `START_CHANCE`（20%）的机会开始涂，涂了以后下一个词有 `GO_ON_CHANCE`（55%）的机会接着涂，遇到标点停；图片视频按 `MEDIA_CHANCE`（50%）整块涂，三个比例都在脚本开头。新页面来得更快（网速快、或鼠标悬停时已经预先下载）就直接换上，没有动画。黑条的位置是脚本量出来的，只量屏幕里的部分，最多 800 条。正在涂黑的旧正文带 `gg-redacting`，淡入的样式不能套到它身上，否则旧正文会先透明再淡入，看起来闪一下。系统开了「减弱动态效果」时黑条直接出现、不淡入。
 
@@ -61,17 +98,28 @@ python3 scripts/serve-preview.py
 改了 `requirements.txt` 里 Zensical 或 zensical-ui 的版本后，先跑 `./build-preview.sh` 和 `uv run scripts/check_site.py`，再在预览里逐项检查。下面这些都依赖主题的内部结构，升级可能悄悄弄坏它们：
 
 1.  **复制过来的模板**：用新版的同名文件对比 `overrides/partials/` 下的 `header.html`、`tags.html`、`nav-item.html`，把新版的改动合进来，保留标了「gg：」或注释说明的改动。`nav-data.html` 输出的数据结构要和 `nav-item.html` 的遍历方式一致（编号 `__nav_3_2_5` 按 `loop.index`，包括文件夹首页）。
-2.  **搜索**：`docs/css/search-dialog.css` 是从主题脚本里提取的原生搜索样式，按文件头的说明重新提取。打开搜索框（⌘K）、输入、用上下键和回车跳转、按标签筛选，亮色和暗色都看一下。
+2.  **搜索**：`docs/css/search-dialog.css` 是从主题脚本里提取的原生搜索样式，按文件头的说明重新提取，只替换复制来的那一行，保留末尾 ggame 自己加的 MD3 部分。打开搜索框（⌘K）、输入、用上下键和回车跳转、按标签筛选，亮色和暗色都看一下。
 3.  **换页**：点几个站内链接，确认没有整页重载（页面不闪白、侧栏不跳）；浏览器前进、后退；点搜索结果。主题提供的 `window.document$`、`window.location$` 如果改名或去掉，`transition.js`、`nav-lazy.js` 等脚本会静默失效。
 4.  **转场**：在浏览器开发者工具里把网速调慢（Network → Slow 3G），点链接，应看到当前页面被黑条逐行涂掉，新页面到了再淡入；亮色、暗色都看一下。
 5.  **侧栏**：`check_site.py` 先会逐页核对模板和目录数据。然后在浏览器里：打开一篇大文件夹里的条目（如 `game/防沉迷系统.html`），侧栏应列出整个文件夹，当前项在侧栏中间；点一个收起的文件夹（如「公司」），应就地展开而不跳转，再点它的箭头能收起；在手机宽度下打开菜单重复一遍。侧栏图标要显示出来（`css/nav-icons.css` 照搬了主题 `.md-nav__link svg` 的尺寸和透明度，主题改了要跟着改）。
-6.  **其它脚本**：分类列表的分页、侧栏旁提示框的排版（`sidebar-wrap.js`）、JPEG XL 图片和 AV1 视频的回退、Mermaid 图，换页之后都要正常。
+6.  **标签页**：`scripts/tags_page.py` 认的是主题标签列表的 HTML（带 `id` 的标题、里面一个 `span.md-tag`，后面跟一个链接列表）。结构变了它会让构建失败，按报错调整脚本里的正则。之后打开 `tags.html`，点几个标签筛选、切换排序、展开「其余 N 篇」。
+7.  **其它脚本**：分类列表的分页、侧栏旁提示框的排版（`sidebar-wrap.js`）、JPEG XL 图片和 AV1 视频的回退、Mermaid 图，换页之后都要正常。
+8.  **改了外观的主题部件**：`md3.css` 按主题的类名改了回到顶部（`.md-top`）、窄窗口右下角的目录按钮（`.md-sidebar--secondary .md-sidebar-button`）、页脚（`.md-footer`、`.md-footer-meta__inner`、`.md-social__link`）、提示框、脚注、表格、灯箱。类名变了，这些部件会悄悄变回主题原样（不会报错）。主题选择器的优先级变高也会盖掉这里的样式，目录按钮就是因为主题写的是 `.md-sidebar--secondary .md-sidebar-button` 才跟着写成两级。升级后用 `./build-preview.sh --drafts` 打开 `mkdocs/测试/` 的四个测试页，右下角的自动检查全部通过；再看一眼页脚和窄窗口的目录按钮，亮色、暗色各一次。
 
 ## SEO 和元数据侧边栏
 
 `overrides/main.html` 生成标题、Open Graph / Twitter Card 和 JSON-LD（首页 WebSite，其余页面 Article 与面包屑）。页面可在 front matter 写 `seo_title` 整句覆盖标题。Zensical 的模板引擎是 minijinja：没有 `page.is_homepage`、`page.is_index`，也不能调用字符串方法（`.split()`、`.count()`），判断页面类型用 `page.url` 和过滤器。分享封面是 `docs/og-cover.png`（1200×630），像素画源文件在 `art/og-cover.px.js`。构建后 `scripts/sitemap_lastmod.py` 按 `date` 给 sitemap 写入 `lastmod`，`scripts/homepage_canonical.py` 把首页的 canonical 和 sitemap 地址改为站点根目录。RSS 和 JSON Feed 输出全文（`mkdocs.yml` 的 `abstract_chars_count: -1`，不加 `utm_` 参数）；构建后 `scripts/feed_fulltext.py` 把条目正文里的站内相对地址改成完整网址，并删除 HTML 注释，`scripts/check_site.py` 会检查这两点。正文没有标题的页面由 `overrides/partials/content.html` 用 `title` 补出 h1，正文里不要再写一级标题。为 SEO 处理过的条目在 front matter 后留有 `<!-- 2026-12-07 SEO：… -->` 注释，说明改了什么、哪些正文待补充。
 
-元数据侧边栏写作 `> [!summary inline end]+ 条目名称`（标题是条目的名字，不写「元数据」），字段和写法见 [元数据侧边栏](docs/mkdocs/元数据侧边栏.md)。本地扩展 `extensions/inline_callouts.py` 将它转换为 Modern 的右侧提示框；`+` 默认展开，`-` 默认收起，窄屏由主题排回正文，下方的提示框会绕开侧边栏排版（样式在 `docs/css/base.css`）。2026-12-17 已把旧页面的「元数据」框统一改成侧边栏（嵌套在其它提示框里的除外）。修改提示框渲染时，可用《永劫无间》《遊戲軟體分級管理辦法》检查标题、折叠、绕排、图片脚注和代码块。
+元数据侧边栏写作 `> [!summary inline end]+ 条目名称`（标题是条目的名字，不写「元数据」），字段和写法见 [元数据侧边栏](docs/mkdocs/元数据侧边栏.md)。本地扩展 `extensions/inline_callouts.py` 将它转换为 Modern 的右侧提示框；`+` 默认展开，`-` 默认收起，窄屏由主题排回正文，下方的提示框会绕开侧边栏排版（样式在 `docs/css/base.css`）。间距由 `base.css` 开头的三个变量决定：`--gg-infobox-width`（侧边栏宽度）、`--gg-infobox-gap`（看得见的间隔）、`--gg-infobox-text`（绕排时文字离提示框右边缘的距离）；侧边栏的左外边距、下外边距是后两者之和，收窄的提示框（`sidebar-narrow`，由 `docs/js/sidebar-wrap.js` 判断）用右外边距空出「宽度 + 间隔」，折叠时改用内边距让标题行居中；侧边栏左上的圆角补块由同一个脚本移到第一个绕排提示框的顶边（`--gg-corner-top`）。这个脚本在 `<details>` 的 `open` 属性一变就重新判断（MutationObserver，画下一帧之前），不要改回 `toggle` 事件或延时，否则展开、收起时框的右边缘会闪一帧。表格的滚动容器按表格自然宽度排版（`md3.css` 表格一节），放不下时浏览器会把它排到侧边栏下方。表格下方去掉了主题留的文字基线空隙和下外边距，和段落之后的距离一样。普通引用块的样式要加 `[dir]` 前缀才盖得过主题，否则会多出一根主题自带的竖线。2026-12-17 已把旧页面的「元数据」框统一改成侧边栏；2026-12-20 又把嵌在提示框里的（漫展、涉台用语、电视剧内容制作通则）拆到正文里。只剩「其它人所记录的审查内容」的 50 本书仍嵌在每本书的提示框里：这种嵌在提示框里的侧边栏由提示框包住（`display: flow-root`，侧边栏不伸出卡片），左边、下边只留文字间隔；不能折叠的提示框里，`extensions/inline_callouts.py` 的 `SidebarBeforeTitle` 在构建时把侧边栏挪到标题前面，侧边栏贴着卡片顶部（上、右离卡片边缘一样远），标题自己绕开它、长了就换行。列表项里的侧边栏（漫展「夏日祭事件」）：自己带侧边栏的列表项排到前面的侧边栏下面（`clear: right`，和标题前的 `sidebar-clear` 同理），后面不带侧边栏的短列表项照常排在侧边栏旁边。不要改成在列表项末尾清除浮动：那样后面的列表项全被推到侧边栏下面，空出一大块。`sidebar-wrap.js` 找侧边栏旁边的提示框时越过普通标题（侧边栏可以越过下一个标题，下一节的提示框也在它旁边，否则会钻到侧边栏底下、右边被截掉），到下一个侧边栏或带 `sidebar-clear` 的标题为止；紧挨着的几个侧边栏（如 CSGO 条目的两代游戏）叠成一列，当成一组判断。这些情况都在测试页「环绕」的 16 到 19 节，检查脚本会报侧边栏被挤下去、提示框压到别处的侧边栏下面、嵌套的侧边栏伸出卡片、列表项被推到侧边栏下面。嵌在提示框里的侧边栏不画外面那圈页面底色和两处补角（提示框里没有要遮住的框，画了反而是一圈白框）。框从侧边栏底边下面不远处开始时（还在侧边栏的下外边距里），标题行会因为避开侧边栏而收窄、箭头跑到中间（主题给标题行设了 `overflow: hidden`），`sidebar-wrap.js` 给这种框加 `sidebar-below`，让标题行照常铺满。修改提示框渲染时，可用《永劫无间》《遊戲軟體分級管理辦法》检查标题、折叠、绕排、图片脚注和代码块。
+
+测试页放在 `docs/mkdocs/测试/`（`mkdocs.yml` 的 `draft_docs` 把整个目录当草稿，不发布）。每页把一类容易改坏的排版各放一节，页面末尾的脚本自动量位置，把每节的结果列在右下角（✓ 通过、✗ 写明差了多少），也存进 `window.ggCheckProblems`；右下角的面板和量位置的小工具是同目录的 `检查.js`，各页只写自己的检查（`ggCheck.add(function (report, t) { … })`，规则写在各页脚本开头的注释里）。
+
++   `环绕.md`：元数据侧边栏旁边的各种情况（长短提示框、折叠、宽表格和小表格、代码块和图片、嵌套、连续两节都有侧边栏等），按 `base.css` 的变量量间距。
++   `提示框.md`：各种类型的色系、折叠、长标题、只有标题、以列表或代码块或表格结尾、嵌套、相关链接、普通引用块、内容选项卡、全部展开按钮、`!!!` 和 `???` 旧写法。
++   `脚注.md`：引用多次的 a、b、c，很长的网址，多段脚注，存档链接，在提示框、表格、列表里引用。
++   `表格.md`：小表、宽表、对齐、长网址、只有表头、只有一列、提示框和列表里的表格。
+
+测试页平时不构建。预览时运行 `./build-preview.sh --drafts`（复制一份去掉 `draft_docs` 的配置来构建，CI 和部署不加这个参数），再整页打开 `/mkdocs/测试/环绕.html` 等（检查脚本写在正文里，站内换页过去不会运行）。改了侧边栏、提示框、脚注、表格的样式或 `sidebar-wrap.js` 后，宽窗口、窄窗口、暗色各看一遍，展开、收起几个提示框；发现新的问题情况，就在对应的页面里加一节。
 
 ## 图片、视频和 PDF
 
@@ -79,7 +127,7 @@ python3 scripts/serve-preview.py
 
 正文图片在构建时由 `scripts/image_attrs.py` 加上 `loading="lazy"`，并按 `media/image-sizes.csv` 补上宽高，让浏览器在图片下载前就按比例留出位置、页面不跳动；有 JS 时 `media-polyfill.js` 在图片离屏幕还有两屏时就让它开始下载。上传新图片后运行 `uv run scripts/update_image_sizes.py`，它从同级的 `ggame-media/files/` 读原件量尺寸（要用 `jxlinfo`、`magick`、`ffprobe`），把 CSV 的改动一起提交；没有记录的图片照样显示，只是加载时页面会动一下。目前有 5 张图在 `ggame-media/files/` 里找不到原件，所以没有尺寸：`catch_the_wind_妈见打手办_OnPRxcFH8zo.jpg`、闪耀暖暖的 3 个 `.new.gif`、`photo/Pindoo_RSS/message.jpg`。正文用到媒体域名的页面，`overrides/main.html` 会在页头加 `preconnect`，提前建立连接。
 
-正文链接旁的小图标（常见网站、文件类型、外链箭头）在 `docs/css/external_link_icon.css`，由 `scripts/link_icons.py` 生成：图标取自 Zensical 自带的图标库，要加网站或换图标，改脚本里的 `SITES`、`FILES` 再运行 `uv run scripts/link_icons.py`，不要直接改 CSS。它同时更新「外部链接符号」页里的演示表。
+正文链接旁的小图标（常见网站、文件类型、外链箭头）在 `docs/css/external_link_icon.css`，由 `scripts/link_icons.py` 生成：图标取自 Zensical 自带的图标库，要加网站或换图标，改脚本里的 `SITES`、`FILES` 再运行 `uv run scripts/link_icons.py`，不要直接改 CSS。它同时更新「外部链接符号」页里的演示表。SVG 原样嵌入，不要缩短路径坐标：试过保留 2 位小数，小红书、维基文库等图标显示不全（2026-12）。本站自制的网站图标放在 `overrides/.icons/custom/site-*.svg`（24×24，单色）：有清晰矢量的取原轮廓，只有位图的对照大图重画（2026-12 起）：几何图形按原图逐行量出的边缘坐标手写圆、直线、圆角矩形（不同心的圆各自拟合圆心），曲线图形用少量三次贝塞尔曲线最小二乘贴合原图边缘，画完把 SVG 半透明叠在原图上、再算重合度核对；App 图标只取里面的图形。银杏叶（中国青年网）、搜狐、环球网、澎湃、观察者网还是旧的自动描边版本，待重画。标志是单个汉字的用系统字体的字形，方块里镂空一个字的图标用 SVG 的 `<mask>`；生成时坐标就只保留 1 位小数（这和事后缩短现成 SVG 不同，不会出错）。不要拿 16、32 像素的 favicon 描，描出来不清楚。存档链接（Internet Archive、archive.today）的网址里嵌着原网址、而原网站也在 `SITES` 里时，存档图标后面再加原网站的图标：每个网站一条规则按嵌着的原网址设 `--icon2`，存档网站的规则用两层遮罩把两个图标并排画在同一个 `::before` 里，所以规则数是网站数加存档网站数，不是两者相乘。网站的顺序有讲究：同一个网址匹配几条时后写的生效，所以子域名单独有图标的写在后面（QQ 在微信公众号前，Apple 在 App Store 前，Google 在 Google Play 前）。
 
 致谢页的「参与者」由 `scripts/contributors.py` 在构建最后写入：从 GitHub API 取仓库参与者，头像下载到 `site/assets/contributors/`，读者打开页面时不连接 GitHub。CI 给它传 `GITHUB_TOKEN`；取不到名单时保留页面里原有的链接卡片，构建不会失败。
 
@@ -99,7 +147,7 @@ python3 scripts/serve-preview.py
 
 ### Cloudflare（Workers 静态资源）
 
-网站由 Cloudflare Workers 静态资源提供（2026-12-19 从 GitHub Pages 切换过来）。好处主要是缓存能按文件类型设：带哈希的主题文件和 Pagefind 分片缓存一年，`css/`、`js/` 一小时，HTML 每次向 Cloudflare 确认（没改过只回 304）。压缩算法由区域的压缩规则指定（Cloudflare 后台 → gledos.science → 规则 → 压缩规则，只匹配 ggame.gledos.science）：JS、CSS、JSON 和 `/sitemap*` 用 gzip，其余（HTML、RSS、SVG）用 brotli。免费版默认给支持 zstd 的浏览器发 zstd，但 Cloudflare 实时压缩的档位低，zstd 每种都最大；brotli 对 HTML 比 gzip 小 3–5%，对已压缩过的 JS、CSS 反而大 2–5%。访客到 Cloudflare 这一段自动用后量子混合密钥交换（X25519MLKEM768），不用设置。配置在 `wrangler.jsonc`，缓存头和重定向由构建最后的 `scripts/cloudflare_files.py` 写进 `site/_headers`、`site/_redirects`，不要手改 `site/` 里的这两个文件。
+网站由 Cloudflare Workers 静态资源提供（2026-12-19 从 GitHub Pages 切换过来）。好处主要是缓存能按文件类型设：带哈希的主题文件和 Pagefind 分片缓存一年，`css/`、`js/` 一小时，HTML 每次向 Cloudflare 确认（没改过只回 304）。压缩算法由区域的压缩规则指定（Cloudflare 后台 → gledos.science → 规则 → 压缩规则，只匹配 ggame.gledos.science）：JS、CSS、JSON 和 `/sitemap*` 用 gzip，其余（HTML、RSS、SVG）用 brotli。免费版默认给支持 zstd 的浏览器发 zstd，但 Cloudflare 实时压缩的档位低，zstd 每种都最大；brotli 对 HTML 比 gzip 小 3–5%，对已压缩过的 JS、CSS 反而大 2–5%。访客到 Cloudflare 这一段自动用后量子混合密钥交换（X25519MLKEM768），不用设置。配置在 `wrangler.jsonc`，缓存头和重定向由构建最后的 `scripts/cloudflare_files.py` 写进 `site/_headers`、`site/_redirects`，不要手改 `site/` 里的这两个文件。Cloudflare 按扩展名给 `.md`（每页的 Markdown 原文）和 `.txt`（`llms.txt` 等）发 `text/markdown`、`text/plain`，不带编码，浏览器会猜错、把中文显示成乱码，所以 `_headers` 给这两类文件写明 `charset=utf-8`；本机预览的 `scripts/serve-preview.py` 也照样设置。
 
 - `html_handling` 设为 `none`：Cloudflare 默认会把 `/xxx.html` 重定向到 `/xxx`，和本站的链接、canonical、站点地图都对不上。代价是首页 `/` 和文件夹地址（`/game/`、`/game`）要靠 `_redirects` 补：首页内部改指 `index.html`，文件夹 301 到 `…/index.html`。新增文件夹时脚本会自动加上。
 - 找不到的地址返回 `404.html`，状态码 404。

@@ -373,6 +373,4 @@ people 即人物，一些人物、昵称或者一些组织。会被收录到此�
 
 ## 条目清单
 
-> [!note]+ 最近更新
->
-> {{ blog_content people }}
+{{ blog_content people }}

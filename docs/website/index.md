@@ -276,6 +276,4 @@ website 即网站，一些网站相关的内容会被收录到此版块（文件
 
 ## 条目清单
 
-> [!note]+ 最近更新
->
-> {{ blog_content website }}
+{{ blog_content website }}

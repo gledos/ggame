@@ -27,6 +27,4 @@ icon: material/apps
 
 software 即软件，一些软件会被收录到此版块（文件夹）。
 
-> [!note]+ 最近更新
->
-> {{ blog_content software }}
+{{ blog_content software }}

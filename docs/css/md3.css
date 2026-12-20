@@ -1,0 +1,1292 @@
+/* Material Design 3 风格：配色、圆角和全站通用的组件。
+   设计稿见 Claude 画布「ggame 主页与标签页美化方案」的方案 D。
+   只覆盖 Zensical 的 CSS 变量和类名，不改模板；主页、标签页、板块列表各有自己的文件
+   （home.css、tags.css、category-listing.css），这里只放它们共用的部分。
+
+   规则：能点的东西一定有外形或颜色——正文链接是蓝色带下划线，按钮和标签有底色或边框，
+   列表的整行可点时行末有 › 箭头；黑色文字一律不可点。 */
+
+/* -------------------- 配色 --------------------
+   以站点原来的蓝色为种子色，按 MD3 的色调规则取色（亮色、暗色各一套）。
+   四个分组（首页的 wiki-group-xxx）沿用原来的蓝、紫、青、琥珀，用作图标的圆形底色和图标色。 */
+
+:root {
+    --gg-primary: #3d5f90;
+    --gg-on-primary: #fff;
+    --gg-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='m4 9.2 3.3 3.3L14 5.8' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");  /* 复选框的勾，颜色同 --gg-on-primary */
+    --gg-primary-container: #d6e3ff;
+    --gg-on-primary-container: #1f3a62;
+    --gg-secondary-container: #dbe2f9;
+    --gg-on-secondary-container: #3f4759;
+    --gg-tertiary-container: #ffdcc2;
+    --gg-on-tertiary-container: #4f2f0c;
+    --gg-surface-container-low: #f4f5fa;
+    --gg-surface-container: #eef0f6;
+    --gg-surface-container-high: #e8eaf1;
+    --gg-surface-container-highest: #e2e2e9;
+    /* 搜索栏和搜索对话框：亮色用白色，比灰色干净 */
+    --gg-search-surface: #fff;
+    --gg-on-surface: #1a1c20;
+    --gg-on-surface-variant: #44474e;
+    --gg-outline: #74777f;
+    --gg-error: #b3261e;
+    --gg-outline-variant: #c4c6d0;
+    --gg-link: #2f5a96;
+    /* 状态层（MD3 state layer）：悬停时盖上一层元素自身文字颜色的 8%。
+       用 currentcolor，所以蓝色的文字按钮自动是蓝色的一层、白字的实心按钮是白色的一层，亮暗两种模式都对。
+       背景透明的元素直接当 background-color 用；有底色的元素把底色写进 --gg-fill，
+       悬停时 background-color 换成 color-mix(in srgb, currentcolor 8%, var(--gg-fill))（--gg-fill 要写在元素自己身上）。
+       不要用内阴影（box-shadow）画状态层：颜色里有 currentcolor 时浏览器不会渐变，过渡到一半突然变色。 */
+    --gg-state-hover: color-mix(in srgb, currentcolor 8%, transparent);
+    /* 键盘焦点框：全站可点的东西用同一种 */
+    --gg-focus-ring: 2px solid var(--gg-primary);
+    /* 焦点框出现时先往外扩到 6px 再缩回 2px，照 Material Web 的 md-focus-ring（0.6 秒，emphasized 缓动） */
+    /* 阴影分级，照 MD3 的 elevation 1、3、4 级：按钮悬停用 1 级，浮在页面上的东西（回到顶部、灯箱卡片）用 3 级，
+       它们悬停时升到 4 级。图像比较滑块的把手叠在图片上，阴影另写，不算在这里。 */
+    --gg-elevation-1: 0 1px 2px rgb(0 0 0 / .3), 0 1px 3px 1px rgb(0 0 0 / .15);
+    --gg-elevation-3: 0 1px 3px rgb(0 0 0 / .3), 0 4px 8px 3px rgb(0 0 0 / .15);
+    --gg-elevation-4: 0 2px 3px rgb(0 0 0 / .3), 0 6px 10px 4px rgb(0 0 0 / .15);
+    --gg-focus-anim: gg-focus-ring .6s cubic-bezier(.2, 0, 0, 1);
+    /* 列表行末的 › 箭头 */
+    --gg-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2374777f' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E");
+    /* 外链的行末箭头（斜向右上） */
+    --gg-external: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2374777f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 16 16 8M9 8h7v7'/%3E%3C/svg%3E");
+
+    --gg-works-container: #d6e3ff;    --gg-works-ink: #2b4c7e;
+    --gg-actors-container: #f7d8f2;   --gg-actors-ink: #6a3c66;
+    --gg-control-container: #c9eae3;  --gg-control-ink: #1f5c53;
+    --gg-sources-container: #ffdcbd;  --gg-sources-ink: #6e4512;
+    --gg-other-container: #e2e2e9;    --gg-other-ink: #44474e;
+
+    /* 圆角：MD3 的 small / medium / large / extra-large */
+    --gg-radius-s: .4rem;
+    --gg-radius-m: .6rem;
+    --gg-radius-l: .8rem;
+    --gg-radius-xl: 1.4rem;
+    /* 提示框的圆角；base.css 里提示框绕开元数据侧边栏时补的转角也用它 */
+    --gg-radius-block: var(--gg-radius-l);
+    --gg-radius-callout: var(--gg-radius-block);
+    /* 圆角分两级：大面板（列表、脚注、筛选区、首页横幅）用 xl，正文里的内容块（提示框、元数据侧边栏、代码块、表格、图片）用 --gg-radius-block；
+       面板里的行按同心圆算（--gg-list-radius）；胶囊形的东西圆角取高度的一半。 */
+
+    /* 字阶（MD3 type scale，1rem = 20px）：全站的字号只用这几档；首页大标题这类展示字号除外 */
+    --gg-font-label-s: .55rem;  /* 11px：脚注、徽章里的数字 */
+    --gg-font-label-m: .6rem;   /* 12px：日期、所属板块、数量、说明小字 */
+    --gg-font-body-m: .7rem;    /* 14px：按钮、标签、列表的说明、提示框正文 */
+    --gg-font-body-l: .8rem;    /* 16px：列表标题、面板标题、搜索栏 */
+
+    /* 列表（MD3 list）：主页目录、主页最近更新、板块条目清单、标签页、致谢页共用。
+       浅色面板里一行一行的链接；行的圆角 = 面板圆角 − 面板内边距，内外两条圆弧同心。 */
+    --gg-list-pad: .4rem;
+    --gg-list-gap: 2px;
+    --gg-list-radius: calc(var(--gg-radius-xl) - var(--gg-list-pad));
+    --gg-list-icon: 2rem;        /* 行首的圆形图标底 */
+    --gg-list-icon-glyph: 1.1rem;
+    --gg-list-chevron: right .6rem center / 1rem;  /* 行末箭头的位置和大小 */
+    --gg-list-pad-start: .6rem;  /* 行的左内边距 */
+    --gg-list-pad-end: 2.2rem;   /* 行的右内边距，留给行末箭头 */
+
+    /* 按钮高度：S 用于一般按钮和图标按钮，M 用于首页大按钮、灯箱按钮、按钮组 */
+    --gg-btn-s: 2rem;
+    --gg-btn-m: 2.8rem;    /* 56px，和搜索栏同高（MD3 的中号按钮、搜索栏都是 56dp） */
+    --gg-chip-h: 1.6rem;
+
+    /* 字重两档：标题（面板标题、提示框标题、列表标题）用 title；标签、按钮、徽章、数字用 label */
+    --gg-weight-title: 600;
+    --gg-weight-label: 500;   /* 标签、带图标的标签、面包屑导航 */
+
+    /* 面板之间、面板和正文之间的间距 */
+    --gg-space-section: 1.6rem;
+
+    /* 动效两档：颜色和状态层的变化用 fast；形状变化（圆角）用 shape，略带回弹 */
+    --gg-motion-fast: .15s;
+
+    /* MD3 Expressive 的形状变化：快速、略带回弹 */
+    --gg-ease-spatial: cubic-bezier(.34, 1.36, .64, 1);
+    --gg-motion-shape: .35s var(--gg-ease-spatial);
+}
+
+[data-md-color-scheme=slate] {
+    --gg-primary: #a8c8ff;
+    --gg-on-primary: #05305f;
+    --gg-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='m4 9.2 3.3 3.3L14 5.8' fill='none' stroke='%2305305f' stroke-width='2'/%3E%3C/svg%3E");
+    --gg-primary-container: #254777;
+    --gg-on-primary-container: #d6e3ff;
+    --gg-secondary-container: #3e4759;
+    --gg-on-secondary-container: #dbe2f9;
+    --gg-tertiary-container: #653e14;
+    --gg-on-tertiary-container: #ffdcc2;
+    --gg-surface-container-low: #15171b;
+    --gg-surface-container: #1b1d22;
+    --gg-surface-container-high: #24262c;
+    --gg-surface-container-highest: #2f3036;
+    --gg-search-surface: var(--gg-surface-container-high);
+    --gg-on-surface: #e2e2e9;
+    --gg-on-surface-variant: #c4c6d0;
+    --gg-outline: #8e9099;
+    --gg-error: #ffb4ab;
+    --gg-outline-variant: #44474e;
+    --gg-link: #a8c8ff;
+    --gg-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e9099' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E");
+    --gg-external: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e9099' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 16 16 8M9 8h7v7'/%3E%3C/svg%3E");
+
+    --gg-works-container: #254777;    --gg-works-ink: #d6e3ff;
+    --gg-actors-container: #5a3557;   --gg-actors-ink: #f7d8f2;
+    --gg-control-container: #1d4d46;  --gg-control-ink: #c9eae3;
+    --gg-sources-container: #5c3b10;  --gg-sources-ink: #ffdcbd;
+    --gg-other-container: #34363c;    --gg-other-ink: #c4c6d0;
+}
+
+/* 盖过 mkdocs.yml 里 primary: blue 生成的颜色（[data-md-color-primary=blue]） */
+[data-md-color-scheme][data-md-color-primary] {
+    --md-primary-fg-color: var(--gg-primary);
+    --md-primary-fg-color--light: var(--gg-primary);
+    --md-primary-fg-color--dark: var(--gg-primary);
+    --md-accent-fg-color: var(--gg-primary);
+    --md-accent-fg-color--transparent: color-mix(in srgb, var(--gg-primary) 12%, transparent);
+    --md-typeset-a-color: var(--gg-link);
+}
+
+/* 分组配色：data-group 或首页的 wiki-group-xxx 上取用 --gg-container / --gg-ink */
+[data-group=works], .wiki-group-works { --gg-container: var(--gg-works-container); --gg-ink: var(--gg-works-ink); }
+[data-group=actors], .wiki-group-actors { --gg-container: var(--gg-actors-container); --gg-ink: var(--gg-actors-ink); }
+[data-group=control], .wiki-group-control { --gg-container: var(--gg-control-container); --gg-ink: var(--gg-control-ink); }
+[data-group=sources], .wiki-group-sources { --gg-container: var(--gg-sources-container); --gg-ink: var(--gg-sources-ink); }
+[data-group=other] { --gg-container: var(--gg-other-container); --gg-ink: var(--gg-other-ink); }
+
+/* -------------------- 正文链接 --------------------
+   主题本来就给链接加下划线；改成细一点、浅一点的线，悬停时变实。 */
+
+.md-typeset a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: .2em;
+    text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent);
+}
+
+.md-typeset a:is(:hover, :focus-visible) {
+    text-decoration-color: currentcolor;
+}
+
+/* -------------------- 按钮、标签、图标按钮（首页等处手写 HTML 时用） -------------------- */
+
+.md-typeset .gg-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    height: var(--gg-btn-m);
+    padding: 0 1.2rem;
+    border-radius: calc(var(--gg-btn-m) / 2);
+    font-size: var(--gg-font-body-m);
+    font-weight: var(--gg-weight-label);
+    line-height: 1;
+    background-color: var(--gg-fill);
+    text-decoration: none;
+    transition: background-color var(--gg-motion-fast), box-shadow var(--gg-motion-fast);
+}
+
+.md-typeset .gg-btn svg { width: 1.1rem; height: 1.1rem; flex: none; }
+.md-typeset .gg-btn--filled { --gg-fill: var(--gg-primary); color: var(--gg-on-primary); }
+.md-typeset .gg-btn--tonal { --gg-fill: var(--gg-tertiary-container); color: var(--gg-on-tertiary-container); padding-left: .9rem; }
+.md-typeset .gg-btn:is(:hover, :focus-visible) { background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); box-shadow: var(--gg-elevation-1); }
+.md-typeset .gg-btn--filled:is(:hover, :focus-visible) { color: var(--gg-on-primary); }
+.md-typeset .gg-btn--tonal:is(:hover, :focus-visible) { color: var(--gg-on-tertiary-container); }
+
+/* 文字按钮：蓝色文字，悬停出现蓝色的状态层。标签页的「清除筛选」「展开其余 N 篇」也用它（<button>、<summary>） */
+.md-typeset .gg-text-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    height: var(--gg-btn-s);
+    box-sizing: border-box;
+    padding: 0 .8rem;
+    border: 0;
+    border-radius: calc(var(--gg-btn-s) / 2);
+    background: transparent;
+    color: var(--gg-primary);
+    font: inherit;
+    font-size: var(--gg-font-body-m);
+    font-weight: var(--gg-weight-label);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--gg-motion-fast);
+}
+
+.md-typeset .gg-text-btn:is(:hover, :focus-visible) { background-color: var(--gg-state-hover); color: var(--gg-primary); }
+.md-typeset .gg-text-btn[hidden] { display: none; }
+.md-typeset .gg-text-btn .twemoji, .md-typeset .gg-text-btn svg { width: 1rem; height: 1rem; }
+
+/* 圆形图标按钮（例如 RSS） */
+.md-typeset .gg-icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: var(--gg-btn-s);
+    height: var(--gg-btn-s);
+    border-radius: 50%;
+    --gg-fill: var(--gg-secondary-container);
+    background-color: var(--gg-fill);
+    color: var(--gg-on-secondary-container);
+    text-decoration: none;
+    transition: background-color var(--gg-motion-fast);
+}
+
+.md-typeset .gg-icon-btn:is(:hover, :focus-visible) { color: var(--gg-on-secondary-container); background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); }
+.md-typeset .gg-icon-btn .twemoji { display: contents; }
+.md-typeset .gg-icon-btn svg { width: 1rem; height: 1rem; max-height: none; fill: currentcolor; }
+/* RSS 图标的分量偏在左下角，往右上挪一点，看起来才居中 */
+.md-typeset .gg-icon-btn--rss svg { transform: translate(6%, -6%); }
+
+/* 搜索栏（MD3 search bar）：首页的搜索按钮和标签页的筛选框共用。
+   胶囊形；亮色是白底，暗色是比周围亮一级的底色；左边放大镜，右边可放快捷键提示。 */
+.md-typeset .gg-searchbar {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 28rem;
+    height: var(--gg-btn-m);
+    margin: 0;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: calc(var(--gg-btn-m) / 2);
+    --gg-fill: var(--gg-search-surface);
+    background-color: var(--gg-fill);
+    color: var(--gg-on-surface-variant);
+    font: inherit;
+    font-size: var(--gg-font-body-l);
+    text-align: left;
+    cursor: text;
+    transition: background-color var(--gg-motion-fast);
+}
+
+.md-typeset .gg-searchbar:hover { background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); }
+.md-typeset .gg-searchbar:is(:focus-visible, :focus-within) { outline: var(--gg-focus-ring); outline-offset: 2px; }
+.md-typeset .gg-searchbar input:focus-visible { outline: 0; } /* 焦点框画在外面的搜索栏上 */
+.md-typeset .gg-searchbar svg { flex: none; width: 1.2rem; height: 1.2rem; fill: none; stroke: currentcolor; stroke-width: 2.2; stroke-linecap: round; }
+.md-typeset .gg-searchbar > span { flex: 1; min-width: 0; }
+
+.md-typeset .gg-searchbar input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--gg-on-surface);
+    font: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.md-typeset .gg-searchbar input::placeholder { color: var(--gg-on-surface-variant); opacity: 1; }
+
+.md-typeset .gg-searchbar kbd {
+    flex: none;
+    padding: .2rem .45rem;
+    border: 1px solid var(--gg-outline-variant);
+    border-radius: var(--gg-radius-s);
+    box-shadow: none;
+    background: transparent;
+    color: var(--gg-on-surface-variant);
+    font-size: var(--gg-font-label-m);
+}
+
+/* 连接按钮组（MD3 Expressive connected button group）：几个按钮挨在一起，
+   组的两端是圆头，中间的角是小圆角；选中的那个整个变圆，换成主色。 */
+.md-typeset .gg-button-group {
+    display: flex;
+    gap: .1rem;
+}
+
+.md-typeset .gg-button-group button {
+    display: inline-flex;
+    align-items: center;
+    height: var(--gg-btn-m);
+    padding: 0 1.2rem;   /* 和 .gg-btn 一样 */
+    border: 0;
+    border-radius: var(--gg-radius-s);
+    --gg-fill: var(--gg-surface-container-highest);
+    background-color: var(--gg-fill);
+    color: var(--gg-on-surface-variant);
+    font: inherit;
+    font-size: var(--gg-font-body-m);
+    font-weight: var(--gg-weight-label);
+    cursor: pointer;
+    transition: border-radius var(--gg-motion-shape), background-color var(--gg-motion-fast), color var(--gg-motion-fast);
+}
+
+.md-typeset .gg-button-group button:first-child { border-radius: calc(var(--gg-btn-m) / 2) var(--gg-radius-s) var(--gg-radius-s) calc(var(--gg-btn-m) / 2); }
+.md-typeset .gg-button-group button:last-child { border-radius: var(--gg-radius-s) calc(var(--gg-btn-m) / 2) calc(var(--gg-btn-m) / 2) var(--gg-radius-s); }
+.md-typeset .gg-button-group button:hover { background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); }
+.md-typeset .gg-button-group button[aria-pressed=true] { border-radius: calc(var(--gg-btn-m) / 2); --gg-fill: var(--gg-primary); color: var(--gg-on-primary); }
+/* 按下时角变方一点 */
+.md-typeset .gg-button-group button:active { border-radius: var(--gg-radius-s); }
+
+/* -------------------- 标签（.gg-tag-chip） --------------------
+   全站的标签都用这一种：条目标题下（overrides/partials/tags.html）、标签页的筛选标签（scripts/tags_page.py）、
+   板块清单每一行里（extensions/category_listing.py）。MD3 的带边框小标签：小圆角、浅色边框，前面一个浅色的 #，
+   悬停时出现底色。板块清单里空间小，用紧凑尺寸 .gg-tag-chip--dense。 */
+.md-typeset .gg-tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    height: var(--gg-chip-h);
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 .6rem 0 .45rem;
+    border: 1px solid var(--gg-outline-variant);
+    border-radius: var(--gg-radius-s);
+    --gg-fill: var(--md-default-bg-color);
+    background-color: var(--gg-fill);
+    color: var(--gg-on-surface);
+    font-size: var(--gg-font-body-m);
+    font-weight: var(--gg-weight-label);
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: border-radius var(--gg-motion-shape), background-color var(--gg-motion-fast);
+}
+
+.md-typeset .gg-tag-chip::before {
+    content: "#";
+    margin-right: .12em;
+    color: var(--gg-on-surface-variant);
+    font-weight: 400;
+}
+
+.md-typeset :is(a.gg-tag-chip, button.gg-tag-chip, .gg-chip):is(:hover, :focus-visible) {
+    background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill));
+    color: var(--gg-on-surface);
+}
+
+.md-typeset .gg-tag-chip--dense {
+    height: 1.3rem;
+    padding: 0 .45rem 0 .35rem;
+    font-size: var(--gg-font-label-m);
+}
+
+/* 标签页的筛选标签：选中后换底色并变成胶囊形（不加勾，免得把后面的标签挤走） */
+.md-typeset .gg-filter-chip[aria-pressed=true] {
+    border-color: transparent;
+    border-radius: calc(var(--gg-chip-h) / 2);
+    --gg-fill: var(--gg-secondary-container);
+    color: var(--gg-on-secondary-container);
+}
+
+/* 带图标的标签（MD3 assist chip，首页的联系方式）：和 .gg-tag-chip 同高、同边框、同底色，前面是图标而不是 # */
+.md-typeset .gg-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    height: var(--gg-chip-h);
+    box-sizing: border-box;
+    padding: 0 .7rem 0 .5rem;
+    border: 1px solid var(--gg-outline-variant);
+    border-radius: var(--gg-radius-s);
+    --gg-fill: var(--md-default-bg-color);
+    background-color: var(--gg-fill);
+    color: var(--gg-on-surface);
+    font-size: var(--gg-font-body-m);
+    font-weight: var(--gg-weight-label);
+    line-height: 1;
+    text-decoration: none;
+    transition: background-color var(--gg-motion-fast);
+}
+
+.md-typeset .gg-chip .twemoji { color: var(--gg-primary); }
+
+/* 键盘焦点：用 Tab 键移动时，可点的东西一律显示同一种焦点框（鼠标点击不显示） */
+.md-typeset :is(a, button, summary, input, [tabindex]):focus-visible,
+.md-path__link:focus-visible {
+    outline: var(--gg-focus-ring);
+    outline-offset: 2px;
+}
+
+/* 板块清单的一行：链接是标题，覆盖整行；焦点框画在整行上 */
+.md-typeset .category-listing .blog-post h3 a:focus-visible { outline: 0; }
+.md-typeset .category-listing .blog-post:has(h3 a:focus-visible) { outline: var(--gg-focus-ring); outline-offset: -2px; animation: var(--gg-focus-anim); }
+
+/* 焦点框动画：所有用键盘选中的东西都一样（没有画焦点框的元素，改 outline-width 也看不出来） */
+@keyframes gg-focus-ring { 25% { outline-width: 6px; } }
+:focus-visible, html body .glightbox-container .gbtn.focused { animation: var(--gg-focus-anim); }
+@media (prefers-reduced-motion: reduce) {
+    :focus-visible, .md-typeset .category-listing .blog-post:has(h3 a:focus-visible), html body .glightbox-container .gbtn.focused { animation: none; }
+}
+
+/* 自己带图标的按钮和标签，不再加外链箭头和网站图标（external_link_icon.css） */
+article a:is(.gg-btn, .gg-chip, .gg-icon-btn, .gg-text-btn)::before,
+article a:is(.gg-btn, .gg-chip, .gg-icon-btn, .gg-text-btn)::after {
+    display: none !important;
+}
+
+/* 条目的标签：在标题下面（overrides/partials/content.html），样式见上面的 .gg-tag-chip。
+   标签像标题下的一段文字：贴近上面的标题，和下面的标题之间是普通段落的距离 */
+.md-typeset h1:has(+ .md-tags) { margin-bottom: .5rem; }
+
+/* 主题给 .md-tags 另有上外边距和上内边距（为放在标题上方准备的），这里一并清掉 */
+.md-content .md-typeset .md-tags {
+    gap: .4rem;
+    margin: 0 0 1em;
+    padding-top: 0;
+}
+
+/* -------------------- 面包屑导航（overrides/partials/path.html） --------------------
+   每一级是一个带图标的胶囊形文字按钮，悬停时出现底色；当前页是普通文字。 */
+
+.md-path__list { gap: .1rem; }
+
+.md-path__link {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    height: var(--gg-chip-h);
+    padding: 0 .6rem 0 .45rem;
+    border-radius: calc(var(--gg-chip-h) / 2);
+    color: var(--gg-on-surface-variant);
+    font-weight: var(--gg-weight-label);
+    transition: background-color var(--gg-motion-fast), color var(--gg-motion-fast);
+}
+
+.md-path__link:is(:hover, :focus-visible) {
+    background: var(--gg-state-hover);
+    color: var(--gg-on-surface);
+}
+
+.md-path__link .gg-nav-icon {
+    width: .85rem;
+    height: .85rem;
+    opacity: 1;
+    color: var(--gg-primary);
+}
+
+.md-path__item:not(:first-child)::before { background-color: var(--gg-outline); }
+.md-path__item [aria-current=page] { padding: 0 .3rem; color: var(--gg-on-surface); font-weight: var(--gg-weight-label); }
+
+/* -------------------- 提示框 --------------------
+   MD3 的浅色容器：每种提示框归到一个色系，底色是该色系的颜色调得很淡，图标和展开箭头用该色系的深色。
+   色系：蓝（备注、摘要、信息、日期、邮件）、绿（提示、成功）、琥珀（警告、疑问、示例）、
+   红（危险、失败、错误）、玫红（规则）、中性灰（引用）。
+   颜色在亮色、暗色下各有一套；底色用 color-mix 从强调色和页面底色混出来，暗色时自动跟着变。 */
+
+.md-typeset :is(.admonition, details:not(.gg-tag__more)) {
+    --gg-callout: #3d5f90;
+    border: 0;
+    border-radius: var(--gg-radius-callout);
+    box-shadow: none;
+    background-color: color-mix(in srgb, var(--gg-callout) 9%, var(--md-default-bg-color));
+    font-size: var(--gg-font-body-m);
+}
+
+[data-md-color-scheme=slate] .md-typeset :is(.admonition, details:not(.gg-tag__more)) {
+    --gg-callout: #a8c8ff;
+    background-color: color-mix(in srgb, var(--gg-callout) 11%, var(--md-default-bg-color));
+}
+
+.md-typeset :is(.admonition, details:not(.gg-tag__more)):is(.tip, .success, .hint, .check, .done) { --gg-callout: #2e6b46; }
+.md-typeset :is(.admonition, details:not(.gg-tag__more)):is(.warning, .question, .example, .caution, .attention, .help, .faq) { --gg-callout: #8a5a00; }
+.md-typeset :is(.admonition, details:not(.gg-tag__more)):is(.danger, .failure, .bug, .error, .fail, .missing) { --gg-callout: var(--gg-error); }
+.md-typeset :is(.admonition, details:not(.gg-tag__more)).rule { --gg-callout: #9c4060; }
+.md-typeset :is(.admonition, details:not(.gg-tag__more)):is(.quote, .cite) { --gg-callout: #5d5f67; }
+
+[data-md-color-scheme=slate] .md-typeset :is(.admonition, details:not(.gg-tag__more)):is(.tip, .success, .hint, .check, .done) { --gg-callout: #94d5a8; }
+[data-md-color-scheme=slate] .md-typeset :is(.admonition, details:not(.gg-tag__more)):is(.warning, .question, .example, .caution, .attention, .help, .faq) { --gg-callout: #f2be6b; }
+[data-md-color-scheme=slate] .md-typeset :is(.admonition, details:not(.gg-tag__more)).rule { --gg-callout: #ffb1c6; }
+[data-md-color-scheme=slate] .md-typeset :is(.admonition, details:not(.gg-tag__more)):is(.quote, .cite) { --gg-callout: #c4c6d0; }
+
+/* 引用用得最多（上千处），底色再淡一点，接近页面上其它浅灰的面 */
+.md-typeset :is(.admonition, details:not(.gg-tag__more)):is(.quote, .cite) { background-color: var(--gg-surface-container-low); }
+
+/* 提示框里再套提示框（例如「其它人所记录的审查」里一季一个大框、里面每部番剧一个小框）：
+   同一种提示框底色一样，内外分不清。里面一层改用很淡的同色系底（3%），像卡片里的一条条列表项；
+   再往里一层回到原来的深浅，一层层交替。侧边栏（.inline）不算，它有自己的样式。 */
+.md-typeset :is(.admonition, details:not(.gg-tag__more)) :is(.admonition, details:not(.gg-tag__more)):not(.inline) {
+    background-color: color-mix(in srgb, var(--gg-callout) 3%, var(--md-default-bg-color));
+}
+
+.md-typeset :is(.admonition, details:not(.gg-tag__more)) :is(.admonition, details:not(.gg-tag__more)) :is(.admonition, details:not(.gg-tag__more)):not(.inline) {
+    background-color: color-mix(in srgb, var(--gg-callout) 9%, var(--md-default-bg-color));
+}
+
+[data-md-color-scheme=slate] .md-typeset :is(.admonition, details:not(.gg-tag__more)) :is(.admonition, details:not(.gg-tag__more)):not(.inline) {
+    background-color: color-mix(in srgb, var(--gg-callout) 4%, var(--md-default-bg-color));
+}
+
+[data-md-color-scheme=slate] .md-typeset :is(.admonition, details:not(.gg-tag__more)) :is(.admonition, details:not(.gg-tag__more)) :is(.admonition, details:not(.gg-tag__more)):not(.inline) {
+    background-color: color-mix(in srgb, var(--gg-callout) 11%, var(--md-default-bg-color));
+}
+
+.md-typeset :is(.admonition, details:not(.gg-tag__more)) > :is(.admonition-title, summary) {
+    font-weight: var(--gg-weight-title);
+    color: var(--gg-on-surface);
+}
+
+.md-typeset :is(.admonition, details:not(.gg-tag__more)) > :is(.admonition-title, summary)::before { background-color: var(--gg-callout); }
+.md-typeset :is(.admonition, details:not(.gg-tag__more)) > :is(.admonition-title, summary)::after { color: var(--gg-callout); }
+
+/* 「相关链接」（只有标题和一个列表的摘要框）：MD3 Expressive 的分段列表，
+   每条是一块白底的小面，彼此隔 2px，整组的上下两端是大圆角。 */
+.md-typeset details.abstract:not(.inline) > summary + ul:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gg-list-gap);
+    margin: 0 0 .6rem;
+    padding: 0;
+    list-style: none;
+}
+
+.md-typeset details.abstract:not(.inline) > summary + ul:last-child > li {
+    margin: 0;
+    padding: .5rem .6rem;
+    border-radius: var(--gg-radius-s);
+    background: var(--md-default-bg-color);
+}
+
+.md-typeset details.abstract:not(.inline) > summary + ul:last-child > li:first-child { border-top-left-radius: var(--gg-radius-l); border-top-right-radius: var(--gg-radius-l); }
+.md-typeset details.abstract:not(.inline) > summary + ul:last-child > li:last-child { border-bottom-left-radius: var(--gg-radius-l); border-bottom-right-radius: var(--gg-radius-l); }
+
+/* 带说明文字的那种（「《标题》, 网站, 日期.」）：普通文字加链接，说明文字用浅一点的颜色 */
+.md-typeset details.abstract:not(.inline) > summary + ul:last-child > li:not(.gg-link-only) {
+    color: var(--gg-on-surface-variant);
+    line-height: 1.6;
+}
+
+/* 只有一个链接的那一条（由 extensions/related_links.py 标上 gg-link-only）：整条可点，行末有 › */
+.md-typeset details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-only {
+    padding: 0;
+}
+
+.md-typeset details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-only > a {
+    display: block;
+    padding: .5rem var(--gg-list-pad-end) .5rem var(--gg-list-pad-start);
+    border-radius: inherit;
+    background: var(--gg-chevron) no-repeat var(--gg-list-chevron);
+    text-decoration: none;
+    transition: background-color var(--gg-motion-fast);
+}
+
+.md-typeset details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-only > a:is(:hover, :focus-visible) {
+    background-color: var(--gg-state-hover);
+}
+
+/* 外链：行末换成斜向右上的箭头，不再在文字后面另加外链符号（external_link_icon.css 的 ::after）。
+   主题加载后会把站内链接改写成完整网址，所以和 external_link_icon.css 一样按网址排除本站和本机预览 */
+.md-typeset details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-only > a[href^="http"]:not([href*="//ggame.gledos.science"], [href*="//127.0.0.1"], [href*="//localhost"]) {
+    background-image: var(--gg-external);
+}
+
+article details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-only > a[href^="http"]::after {
+    display: none !important;
+}
+
+/* -------------------- 代码 -------------------- */
+
+.md-typeset pre > code { border-radius: var(--gg-radius-block); }
+
+/* -------------------- 表格 --------------------
+   圆角外框，表头用浅灰底，行之间只留细线。 */
+
+/* 表格外面的滚动容器按表格的自然宽度排版（主题的负外边距左右各 .8rem，提示框里各 .6rem，所以上限要加回来）。
+   旁边有元数据侧边栏时：放得下就排在侧边栏旁边；放不下，浏览器会把它整块排到侧边栏下方，
+   而不是挤成一条窄列、横向滚动一整张表。纯 CSS，加载时不会跳动。 */
+.md-typeset .md-typeset__scrollwrap { width: max-content; max-width: calc(100% + 1.6rem); }
+.md-typeset :is(.admonition, details) .md-typeset__scrollwrap { max-width: calc(100% + 1.2rem); }
+
+/* 表格下方和段落一样只留滚动框的外边距：主题把表格排成行内块，底下会留出文字基线的空隙（约 8px），
+   外层又有 .5em 的下外边距，加起来比段落多空 15px，提示框以表格结尾时尤其明显 */
+.md-typeset .md-typeset__table { margin-bottom: 0; }
+.md-typeset .md-typeset__table > table { vertical-align: top; }
+
+.md-typeset table:not([class]) {
+    border: 1px solid var(--gg-outline-variant);
+    border-radius: var(--gg-radius-block);
+    overflow: hidden;
+}
+
+.md-typeset table:not([class]) th {
+    background: var(--gg-surface-container);
+    color: var(--gg-on-surface);
+}
+
+.md-typeset table:not([class]) td {
+    border-top: 1px solid var(--gg-outline-variant);
+}
+
+.md-typeset table:not([class]) tbody tr:hover {
+    background: var(--gg-surface-container-low);
+    box-shadow: none;
+}
+
+/* -------------------- 侧栏导航、目录 --------------------
+   MD3 导航抽屉：当前项是一整条胶囊形的底色。 */
+
+.md-nav__link {
+    border-radius: 1.2rem;
+}
+
+.md-nav--primary .md-nav__item .md-nav__link--active,
+.md-nav--secondary .md-nav__link--active {
+    background: var(--gg-secondary-container);
+    color: var(--gg-on-secondary-container);
+}
+
+.md-nav__item .md-nav__link--active,
+.md-nav__item .md-nav__link--active code {
+    color: var(--gg-on-secondary-container);
+}
+
+/* 悬停：左侧索引和右侧目录一样，整条胶囊叠一层 8% 的状态层（主题的目录悬停只变字色）；当前项在自己的底色上加深。
+   按下有水波纹（js/ripple.js 的 HOSTS）。 */
+.md-nav :is(a, label).md-nav__link:is(:hover, :focus-visible):not(.md-nav__link--active) {
+    color: var(--md-default-fg-color);
+    background-color: var(--gg-state-hover);
+}
+
+.md-nav :is(a, label).md-nav__link--active:is(:hover, :focus-visible) {
+    color: var(--gg-on-secondary-container);
+    background-color: color-mix(in srgb, currentcolor 8%, var(--gg-secondary-container));
+}
+
+/* -------------------- 顶栏按钮 --------------------
+   菜单、LOGO、切换主题、窄窗口的搜索按钮：圆形，悬停叠 8% 的状态层（主题是变透明），按下有水波纹。
+   GitHub 仓库：图标和仓库名一起放进胶囊里。 */
+
+.md-header__button {
+    border-radius: 50%;
+    transition: background-color var(--gg-motion-fast);
+}
+
+.md-header__button:hover,
+.md-header__button:focus-visible {
+    opacity: 1;
+    background-color: var(--gg-state-hover);
+}
+
+.md-header .md-source {
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    max-width: 100%;
+    height: 2rem;
+    margin: .2rem 0;
+    padding-right: .8rem;
+    border-radius: 1rem;
+    transition: background-color var(--gg-motion-fast);
+}
+
+.md-header .md-source:hover,
+.md-header .md-source:focus-visible {
+    opacity: 1;
+    background-color: var(--gg-state-hover);
+}
+
+.md-header .md-source__icon { height: 2rem; }
+
+/* 主题的仓库名按外框宽度的百分比限宽，外框改成随内容伸缩后会互相卡住、被截短，改成固定上限 */
+.md-header .md-source__repository {
+    max-width: 10rem;
+    margin-left: 0;
+    padding-left: 0;
+}
+
+/* -------------------- 脚注 --------------------
+   整块是浅灰底的大圆角面板；每条来源是一块白底的小面（MD3 Expressive 的分段列表），
+   编号放进小圆标里。存档链接（Internet Archive、Archive Today）和其它脚注链接一样，不另加样式。 */
+
+.md-typeset .footnote {
+    margin-top: var(--gg-space-section);
+    padding: .5rem;
+    font-size: var(--gg-font-label-s);
+    line-height: 1.55;
+    border-radius: var(--gg-radius-xl);
+    background: var(--gg-surface-container-low);
+}
+
+.md-typeset .footnote > hr { display: none; }
+
+.md-typeset .footnote > ol {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gg-list-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: gg-fn;
+}
+
+.md-typeset .footnote > ol > li {
+    position: relative;
+    margin: 0;
+    padding: .3rem .6rem .3rem 1.95rem;
+    border-radius: var(--gg-radius-s);
+    background: var(--md-default-bg-color);
+    counter-increment: gg-fn;
+}
+
+/* 两端的圆角 = 外面面板的圆角 − 面板的内边距，内外两条圆弧才同心 */
+.md-typeset .footnote > ol > li:first-child { border-top-left-radius: calc(var(--gg-radius-xl) - .5rem); border-top-right-radius: calc(var(--gg-radius-xl) - .5rem); }
+.md-typeset .footnote > ol > li:last-child { border-bottom-left-radius: calc(var(--gg-radius-xl) - .5rem); border-bottom-right-radius: calc(var(--gg-radius-xl) - .5rem); }
+
+.md-typeset .footnote > ol > li::before {
+    content: counter(gg-fn);
+    position: absolute;
+    top: .3rem;
+    left: .5rem;
+    min-width: 1rem;
+    height: 1rem;
+    padding: 0 .2rem;
+    box-sizing: border-box;
+    border-radius: .5rem;
+    background: var(--gg-secondary-container);
+    color: var(--gg-on-secondary-container);
+    font-size: var(--gg-font-label-s);
+    font-weight: var(--gg-weight-label);
+    line-height: 1rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.md-typeset .footnote > ol > li > p { margin: 0; }
+.md-typeset .footnote > ol > li > p + p { margin-top: .4rem; }
+
+/* 点脚注编号跳到这里时，这一条短暂换成浅蓝底 */
+.md-typeset .footnote > ol > li:target { background: color-mix(in srgb, var(--gg-primary-container) 60%, var(--md-default-bg-color)); }
+
+/* 回到正文的箭头：主题平时把它设成透明、悬停才出现，但透明时照样占位置，会挤出看不见的空行。
+   改成一直显示。一条脚注在正文里被引用了几次时，像维基百科那样在箭头后面标 a、b、c……，每个都能跳回对应的引用处。 */
+.md-typeset .footnote > ol > li { counter-reset: gg-fn-back; }
+
+.md-typeset .footnote-backref {
+    color: var(--md-default-fg-color--light);
+    text-decoration: none;
+    opacity: 1;
+    transform: none;
+    transition: color var(--gg-motion-fast);
+}
+
+/* 平时和脚注文字一样浅；鼠标移到这条脚注上时变深，移到箭头上时是主色 */
+.md-typeset .footnote > ol > li:hover .footnote-backref { color: var(--gg-on-surface); }
+.md-typeset .footnote > ol > li .footnote-backref:hover { color: var(--gg-primary); }
+
+/* 引用不止一次时：第一个箭头后面标 a，后面的只显示字母 */
+.md-typeset .footnote-backref:has(+ .footnote-backref),
+.md-typeset .footnote-backref + .footnote-backref { counter-increment: gg-fn-back; }
+
+.md-typeset .footnote-backref:has(+ .footnote-backref)::after,
+.md-typeset .footnote-backref + .footnote-backref::after {
+    content: counter(gg-fn-back, lower-alpha);
+    margin: 0 .1rem 0 .05rem;
+    line-height: 0;  /* 字母往上抬了一点，不设的话会把这一行撑高，文字和编号圆标就错开了 */
+    font-size: var(--gg-font-label-s);
+    font-weight: var(--gg-weight-label);
+    vertical-align: .1em;
+}
+
+.md-typeset .footnote-backref + .footnote-backref::before { display: none; }
+
+/* -------------------- 正文 --------------------
+   二级标题字重调轻一点；引用块左边是圆头的竖条；可点开放大的图片加圆角。 */
+
+.md-typeset h2 { font-weight: var(--gg-weight-title); letter-spacing: 0; }
+
+/* [dir] 前缀：主题的规则写成 [dir=ltr] .md-typeset blockquote，不加就盖不过它，会出现两根竖线 */
+[dir] .md-typeset blockquote {
+    border-left: 0;
+    border-right: 0;
+    padding-left: .9rem;
+    position: relative;
+    color: var(--gg-on-surface-variant);
+}
+
+.md-typeset blockquote::before {
+    content: "";
+    position: absolute;
+    top: .1rem;
+    bottom: .1rem;
+    left: 0;
+    width: .2rem;
+    border-radius: .1rem;
+    background: var(--gg-outline-variant);
+}
+
+.md-typeset a.glightbox > img { border-radius: var(--gg-radius-block); }
+
+/* 带透明通道的图（标志、图标）不切圆角：四角可能有图形，切掉就缺了一块。
+   SVG 按扩展名判断；位图由 js/image-alpha.js 加载后抽查像素，有透明像素就加 gg-alpha。 */
+.md-typeset a.glightbox > :is(img[src$=".svg"], img.gg-alpha) { border-radius: 0; }
+
+/* -------------------- 页底的创建、更新时间（overrides/partials/content.html） --------------------
+   两个带图标的小标签；下面一行小字说明更新时间是手动写的。 */
+
+/* 不能点，所以不画边框、不用主色：只是浅色的图标和文字 */
+.md-typeset .gg-dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .2rem 1.2rem;
+    margin-top: var(--gg-space-section);
+}
+
+.md-typeset .gg-date {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    color: var(--md-default-fg-color--light);
+    font-size: var(--gg-font-label-m);
+}
+
+.md-typeset .gg-date svg { width: .9rem; height: .9rem; fill: currentcolor; }
+.md-typeset .gg-date time { font-variant-numeric: tabular-nums; }
+
+.md-typeset .gg-dates__note {
+    margin: .5rem 0 0;
+    font-size: var(--gg-font-label-s);
+    color: var(--md-default-fg-color--light);
+}
+
+/* -------------------- 图片灯箱（GLightbox） --------------------
+   主题自带 GLightbox，点图片时才从 jsDelivr 加载它的样式，那份样式排在本文件之后，
+   所以这里的选择器都加 html body 提高优先级。只改外观，不动脚本和设置。
+   深色遮罩；宽屏时图片和说明合成一张大圆角卡片；关闭、上一张、下一张是 MD3 的圆形色调按钮。 */
+
+html body .goverlay { background: rgb(0 0 0 / .85); }
+
+html body .glightbox-clean .gslide-description { background: var(--gg-surface-container); }
+html body .glightbox-clean .gdesc-inner { padding: .7rem 1rem; }
+
+html body .glightbox-clean .gslide-title {
+    margin-bottom: .2rem;
+    font-family: inherit;
+    font-size: var(--gg-font-body-m);
+    line-height: 1.5;
+    color: var(--gg-on-surface);
+}
+
+html body .glightbox-clean .gslide-title:last-child { margin-bottom: 0; }
+
+html body .glightbox-clean .gslide-desc {
+    font-family: inherit;
+    font-size: var(--gg-font-label-m);
+    line-height: 1.5;
+    color: var(--gg-on-surface-variant);
+}
+
+@media (min-width: 769px) {
+    html body .glightbox-clean .gslide-media {
+        overflow: hidden;
+        border-radius: var(--gg-radius-xl);
+        box-shadow: var(--gg-elevation-3);
+    }
+
+    html body .glightbox-clean .desc-bottom .gslide-media { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+
+    /* 高图加上说明栏会超出屏幕：图片最高 = 屏幕高度 − 说明栏 − 上下留白 */
+    html body .glightbox-clean .desc-bottom .gslide-image img { max-height: calc(100vh - 6rem); }
+
+    html body .glightbox-clean .gslide-description.description-bottom {
+        border-radius: 0 0 var(--gg-radius-xl) var(--gg-radius-xl);
+    }
+}
+
+html body .glightbox-clean :is(.gclose, .gnext, .gprev) {
+    width: var(--gg-btn-m);
+    height: var(--gg-btn-m);
+    border-radius: 50%;
+    --gg-fill: var(--gg-secondary-container);
+    background-color: var(--gg-fill);
+    color: var(--gg-on-secondary-container);
+    opacity: 1;
+    transition: background-color var(--gg-motion-fast), opacity var(--gg-motion-fast);
+}
+
+html body .glightbox-clean :is(.gclose, .gnext, .gprev):hover {
+    background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill));
+}
+
+html body .glightbox-clean :is(.gclose, .gnext, .gprev) path { fill: var(--gg-on-secondary-container); }
+html body .glightbox-clean :is(.gnext, .gprev) svg { width: 1rem; }
+html body .glightbox-clean .gclose svg { width: .8rem; }
+html body .glightbox-clean .gclose { top: 1rem; right: 1rem; }
+html body .glightbox-clean :is(.gclose, .gnext, .gprev).disabled { opacity: .38; }
+html body .glightbox-container .gbtn.focused { outline: 2px solid var(--gg-secondary-container); outline-offset: 2px; }
+
+@media (min-width: 769px) {
+    html body .glightbox-clean .gprev { left: 1.2rem; }
+    html body .glightbox-clean .gnext { right: 1.2rem; }
+}
+
+/* 窄屏（GLightbox 的「手机模式」，宽度不到 769px）：上一张、下一张照它原来的做法不显示（左右滑动换图）；
+   说明原本是贴在底部的黑色渐变条，这里换成浮在底部的圆角浅色面，图片也加圆角。 */
+html body.glightbox-mobile .glightbox-clean .gslide-image img { border-radius: var(--gg-radius-l); }
+
+html body.glightbox-mobile .glightbox-container .gslide-description {
+    left: .8rem;
+    right: .8rem;
+    bottom: .8rem;
+    width: auto;
+    padding: 0;
+    border-radius: var(--gg-radius-l);
+    background: var(--gg-surface-container);
+}
+
+html body.glightbox-mobile .glightbox-container .gslide-title { color: var(--gg-on-surface); font-size: var(--gg-font-body-m); }
+html body.glightbox-mobile .glightbox-container .gdesc-inner { padding: .6rem .9rem; }
+
+/* 按钮做的筛选标签（时间线筛选）：没有 #，用正文字体 */
+.md-typeset button.gg-tag-chip { font-family: inherit; cursor: pointer; }
+.md-typeset .gg-filter-chip--plain { padding: 0 .75rem; }
+.md-typeset .gg-filter-chip--plain::before { content: none; }
+
+/* -------------------- 任务清单的复选框 --------------------
+   Markdown 的 - [ ] / - [x]（pymdownx.tasklist）。MD3 的复选框：18px 方框、2px 圆角、2px 边框；
+   勾上时填主色、画勾。条目里的清单只是标记，不能点，所以不按 MD3 的「禁用」变淡。 */
+
+.md-typeset .task-list-item > input[type=checkbox] {
+    appearance: none;
+    width: .9rem;
+    height: .9rem;
+    margin: 0;  /* 位置用主题的绝对定位（放在列表符号的位置） */
+    box-sizing: border-box;
+    border: 2px solid var(--gg-on-surface-variant);
+    border-radius: 2px;
+    background: transparent center / 100% no-repeat;
+}
+
+.md-typeset .task-list-item > input[type=checkbox]:checked {
+    border-color: var(--gg-primary);
+    background-color: var(--gg-primary);
+    background-image: var(--gg-check);
+}
+
+/* -------------------- 水波纹（js/ripple.js） --------------------
+   按住时从按下的位置扩散、松手淡出（MD3 pressed 状态）。颜色 currentcolor、不透明度 12%，
+   渐变边缘照抄 Material Web 的 md-ripple。脚本按下时才把 .gg-ripple 加进组件里。 */
+
+.gg-ripple {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.gg-ripple__wave {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, currentcolor max(calc(100% - 70px), 65%), transparent 100%);
+    opacity: .12;
+}
+
+/* -------------------- 图像比较滑块 <img-comparison-slider>（js/image-compare.js） --------------------
+   前四条照抄库自带的 styles.css：渲染好之前先隐藏，免得两张图上下叠着闪一下。
+   外观：白色分隔线和把手加阴影，深浅两种图上都看得清；整体用内容块圆角；键盘选中时有焦点框。 */
+
+img-comparison-slider { visibility: hidden; }
+img-comparison-slider [slot=second] { display: none; }
+img-comparison-slider.rendered { visibility: inherit; }
+img-comparison-slider.rendered [slot=second] { display: unset; }
+
+.md-typeset img-comparison-slider {
+    --divider-width: 2px;
+    --divider-color: #fff;
+    --divider-shadow: 0 0 3px rgb(0 0 0 / .45);
+    border-radius: var(--gg-radius-block);
+    overflow: hidden;
+    cursor: ew-resize;
+}
+
+.md-typeset img-comparison-slider:focus-visible { outline: var(--gg-focus-ring); outline-offset: 2px; }
+
+/* 把手（js/image-compare.js 塞进去的 slot="handle"）：MD3 滑块那样的竖条，白色加阴影，深浅图上都看得清；
+   按住拖动时变细，和 MD3 滑块按下时一样 */
+.md-typeset .gg-compare-handle {
+    display: block;
+    width: .5rem;
+    height: 2.8rem;
+    border-radius: .25rem;
+    background: #fff;
+    box-shadow: 0 1px 3px rgb(0 0 0 / .45);  /* 叠在图片上，比 --gg-elevation-* 深一些才看得清 */
+    transition: width var(--gg-motion-fast) var(--gg-ease-spatial, ease), border-radius var(--gg-motion-fast);
+}
+
+.md-typeset img-comparison-slider:active .gg-compare-handle { width: .3rem; border-radius: .15rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    .md-typeset .gg-compare-handle { transition: none; }
+}
+
+/* -------------------- 法规来源图标 .gg-law --------------------
+   脚注里法律法规来源前的天平图标（theme/广电总局的限制列表.md）：
+   :material-scale-balance:{ .gg-law }，用错误色，暗色模式自动换浅红。 */
+
+.md-typeset .gg-law { color: var(--gg-error); }
+
+/* -------------------- 幻灯片转写 .gg-slide --------------------
+   把讲座 PPT 的一页抄成文字时用（censorship/游戏审查要求笔记/网络游戏出版合规讲座.md）：
+   一张白底卡片，第一段是幻灯片页眉，用小号灰字。 */
+
+.md-typeset .gg-slide {
+    margin: 1em 0;
+    padding: .8rem 1.2rem;
+    border: 1px solid var(--gg-outline-variant);
+    border-radius: var(--gg-radius-block);
+    background-color: var(--md-default-bg-color);
+}
+
+.md-typeset .gg-slide > :first-child {
+    margin-top: 0;
+    color: var(--gg-on-surface-variant);
+    font-size: var(--gg-font-label-m);
+}
+
+.md-typeset .gg-slide > :last-child { margin-bottom: 0; }
+
+/* -------------------- 全部展开 / 全部收起（js/details-toggle.js） --------------------
+   文字按钮 .gg-text-btn，图标按状态换：收起时是「展开」的上下箭头，全都打开后是「收起」的箭头。 */
+
+.md-typeset .gg-details-toggle { margin: .6em 0 .4em; }
+.md-typeset [data-gg-details-toggle][aria-expanded=true] .gg-details-toggle__more,
+.md-typeset [data-gg-details-toggle]:not([aria-expanded=true]) .gg-details-toggle__less { display: none; }
+.md-typeset [data-gg-details-toggle] svg { fill: currentcolor; }
+
+/* -------------------- 时间线筛选（js/timeline-filter.js，用在 technology/WAPI.md） --------------------
+   上面一排是连接按钮组（全部、机构、机型、事件），选了一组后下面出现这一组的专题标签。
+   .tl-note 是只在选中某个专题时才显示的说明，平时隐藏（静态的 CSS，不会在加载时跳动）。 */
+
+.md-typeset .gg-timeline-filter { margin: 1em 0 1.6em; }
+
+.md-typeset ul.gg-timeline-filter__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin: .8rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.md-typeset ul.gg-timeline-filter__chips[hidden] { display: none; }
+.md-typeset ul.gg-timeline-filter__chips li { margin: 0; }
+
+.md-typeset .gg-timeline-filter__status {
+    margin: .6rem 0 0;
+    color: var(--gg-on-surface-variant);
+    font-size: var(--gg-font-label-m);
+}
+
+.md-typeset .tl-note:not([data-gg-shown]) { display: none; }
+
+/* -------------------- 并排对比（mkdocs/MD3.md） --------------------
+   左边是本站的样子，右边的 iframe 载入构建时生成的 MD3-native.html（去掉本站全部样式，只剩 Zensical 原生样式，
+   见 scripts/md3_native.py），只显示同一个示例。iframe 的高度写在条目里，加载时不会跳动。 */
+
+.md-typeset .gg-compare {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--gg-list-pad);
+    margin: 1em 0;
+    padding: var(--gg-list-pad);
+    border-radius: var(--gg-radius-xl);
+    background: var(--gg-surface-container-low);
+}
+
+.md-typeset .gg-compare__side {
+    min-width: 0;
+    padding: .6rem;
+    border-radius: var(--gg-list-radius);
+    background: var(--md-default-bg-color);
+}
+
+.md-typeset .gg-compare__label {
+    margin: 0 0 .4rem;
+    color: var(--gg-on-surface-variant);
+    font-size: var(--gg-font-label-m);
+    font-weight: var(--gg-weight-label);
+}
+
+/* 示例面板里的一排组件 */
+.md-typeset .gg-demo-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem;
+}
+
+.md-typeset .gg-demo-row + .gg-demo-row { margin-top: .8rem; }
+.md-typeset .gg-demo-row .gg-searchbar { flex: 1 1 14rem; }
+
+.md-typeset .gg-compare__side > div > :first-child { margin-top: 0; }
+.md-typeset .gg-compare__side > div > :last-child { margin-bottom: 0; }
+
+.md-typeset .gg-compare__native {
+    display: block;
+    width: 100%;
+    border: 0;
+}
+
+/* 色板：设计变量一节的小色块 */
+.md-typeset .gg-swatch {
+    display: inline-block;
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 1px solid var(--gg-outline-variant);
+    border-radius: var(--gg-radius-s);
+    vertical-align: middle;
+}
+
+/* -------------------- 内容选项卡（=== "标题"） --------------------
+   MD3 的主选项卡：选中项是主色文字，下面一条带圆头的指示条。 */
+
+.md-typeset .tabbed-labels > label { font-weight: var(--gg-weight-label); border-radius: var(--gg-radius-s) var(--gg-radius-s) 0 0; transition: background-color var(--gg-motion-fast), color var(--gg-motion-fast); }
+.md-typeset .tabbed-labels > label:hover { background: var(--gg-state-hover); color: var(--gg-on-surface); }
+.md-typeset .tabbed-labels::before { height: 3px; border-radius: 3px 3px 0 0; background: var(--gg-primary); }
+
+/* -------------------- 页头的搜索按钮 --------------------
+   胶囊形，和首页的搜索栏同一种底色。放大镜和 ⌘K 是主题用绝对定位画的，跟着调位置。 */
+
+.gg-search .md-search__button {
+    height: 2rem;
+    padding-left: 2.1rem;
+    border-radius: 1rem;
+    --gg-fill: var(--gg-surface-container-highest);
+    background-color: var(--gg-fill);
+    color: var(--gg-on-surface-variant);
+    transition: background-color var(--gg-motion-fast), color var(--gg-motion-fast);
+}
+
+.gg-search .md-search__button:is(:hover, :focus) {
+    background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill));
+    color: var(--gg-on-surface);
+}
+
+.gg-search .md-search__button::before { top: .5rem; left: .7rem; background-color: var(--gg-on-surface-variant); }
+.gg-search .md-search__button::after { top: .45rem; right: .5rem; border-radius: var(--gg-radius-s); background: var(--md-default-bg-color); }
+
+/* -------------------- 回到顶部 --------------------
+   MD3 的扩展悬浮按钮：浅色底、圆角方形、阴影。 */
+
+.md-top {
+    border-radius: 1rem;
+    --gg-fill: var(--gg-secondary-container);
+    background-color: var(--gg-fill);
+    color: var(--gg-on-secondary-container);
+    box-shadow: var(--gg-elevation-3);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.md-top:is(:hover, :focus) { background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); color: var(--gg-on-secondary-container); box-shadow: var(--gg-elevation-4); }
+
+/* -------------------- 目录按钮 --------------------
+   窄窗口里右下角打开目录的按钮（主题的 .md-sidebar-button，半透明白色圆形）。
+   改成 MD3 的小号悬浮按钮：40px 见方、12px 圆角、和回到顶部同一个浅色底、阴影；悬停加深、按下有水波纹。 */
+
+.md-sidebar--secondary .md-sidebar-button {
+    width: var(--gg-btn-s);
+    height: var(--gg-btn-s);
+    padding: 0;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--gg-radius-m);
+    --gg-fill: var(--gg-secondary-container);
+    background-color: var(--gg-fill);
+    color: var(--gg-on-secondary-container);
+    box-shadow: var(--gg-elevation-3);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transition: background-color var(--gg-motion-fast), box-shadow var(--gg-motion-fast);
+}
+
+.md-sidebar--secondary .md-sidebar-button::after { width: 1.2rem; height: 1.2rem; }
+
+/* 主题悬停、获得焦点时换成强调色实心底；MD3 只叠一层 8% 的状态层（键盘焦点另有焦点框） */
+.md-sidebar--secondary .md-sidebar-button:focus { background-color: var(--gg-fill); color: var(--gg-on-secondary-container); }
+
+.md-sidebar--secondary .md-sidebar-button:hover {
+    color: var(--gg-on-secondary-container);
+    background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill));
+    box-shadow: var(--gg-elevation-4);
+}
+
+/* 按钮打开的目录卡片：MD3 菜单。主题是 8px 圆角的白卡片，里面 24px 圆角的当前项胶囊几乎贴着卡片边，两种圆角对不上。
+   改成浅色容器底（surface-container）、四周留 .4rem，卡片圆角 = 胶囊圆角 + .4rem，内外圆角同心；阴影和悬浮按钮同一级。 */
+@media screen and (max-width: 59.984375em) {
+    .md-sidebar--secondary .md-sidebar__inner {
+        padding: .4rem;
+        border-radius: calc(var(--gg-nav-pill-radius, 1.2rem) + .4rem);
+        background-color: var(--gg-surface-container);
+        box-shadow: var(--gg-elevation-3);
+    }
+
+    .md-sidebar--secondary .md-nav__title {
+        padding: .4rem .6rem .3rem;
+        background: none;
+        box-shadow: none;
+    }
+
+    .md-sidebar--secondary .md-nav__link {
+        margin-inline: 0;
+    }
+}
+
+/* -------------------- 代码块的复制按钮 -------------------- */
+
+.md-clipboard { border-radius: 50%; }
+
+/* -------------------- 页脚 -------------------- */
+
+/* 不再是贴着窗口底边的一整条灰底：内容放进一张和正文卡片同样圆角的面板，四周留出页面底色。
+   社交链接做成和首页一样的图标按钮（浅色圆底，悬停加深，按下有水波纹），一看就能点。 */
+/* 外层仍要不透明、排在上层：左边的导航栏（sticky）滚到底时会伸到页脚这里，要被页脚挡住 */
+.md-footer {
+    position: relative;
+    z-index: 1;
+    border-top: 0;
+    background: var(--md-default-bg-color);
+}
+
+.md-footer-meta { background: none; }
+
+.md-footer-meta__inner {
+    align-items: center;
+    gap: .4rem 1.2rem;
+    margin: 0 auto .8rem;
+    padding: .8rem 1rem;
+    border-radius: var(--gg-radius-xl);
+    background-color: var(--gg-surface-container-low);
+}
+
+@media screen and (max-width: 76.234375em) {
+    .md-footer-meta__inner { margin-inline: .6rem; }
+}
+
+/* 版权说明：说明小字（12px），颜色和脚注文字一样浅（主题的 __highlight 把它加深了）；链接用正文的链接色 */
+.md-footer .md-copyright {
+    margin: 0;
+    padding: 0;
+    font-size: var(--gg-font-label-m);
+    line-height: 1.8;
+}
+
+.md-footer .md-copyright,
+.md-footer .md-copyright__highlight { color: var(--gg-on-surface-variant); }
+
+.md-footer-meta.md-typeset .md-copyright a { color: var(--gg-link); }
+
+.md-footer .md-social { gap: .4rem; margin: 0; padding: 0; }
+
+.md-footer .md-social__link {
+    display: inline-grid;
+    place-items: center;
+    width: var(--gg-btn-s);
+    height: var(--gg-btn-s);
+    border-radius: 50%;
+    --gg-fill: var(--gg-secondary-container);
+    background-color: var(--gg-fill);
+    color: var(--gg-on-secondary-container);
+    transition: background-color var(--gg-motion-fast);
+}
+
+.md-footer .md-social__link:is(:hover, :focus-visible) { background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); }
+
+.md-footer .md-social__link svg { width: 1rem; height: 1rem; max-height: none; fill: currentcolor; }

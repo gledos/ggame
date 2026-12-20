@@ -7,30 +7,12 @@
 }
 
 
-.md-typeset .rule {
-    --quote-rgb: 255, 23, 68;
-    --quote-icon: var(--md-admonition-icon--rule);
-}
-
-.md-typeset .email {
-    --quote-rgb: 102, 204, 255;
-    --quote-icon: var(--md-admonition-icon--email);
-}
-
-.md-typeset .calendar {
-    --quote-rgb: 68, 138, 255;
-    --quote-icon: var(--md-admonition-icon--calendar);
-}
-
-.md-typeset :is(details, .admonition):is(.rule, .email, .calendar) {
-    background-color: rgba(var(--quote-rgb), .1);
-}
+/* 颜色由 md3.css 的「提示框」统一管：rule 是玫红色系，email、calendar 是默认的蓝色系。这里只换图标。 */
+.md-typeset .rule { --quote-icon: var(--md-admonition-icon--rule); }
+.md-typeset .email { --quote-icon: var(--md-admonition-icon--email); }
+.md-typeset .calendar { --quote-icon: var(--md-admonition-icon--calendar); }
 
 .md-typeset :is(.rule, .email, .calendar) > :is(summary, .admonition-title)::before {
-    background-color: rgb(var(--quote-rgb));
     mask-image: var(--quote-icon);
-}
-
-.md-typeset :is(.rule, .email, .calendar) > :is(summary, .admonition-title)::after {
-    color: rgb(var(--quote-rgb));
+    -webkit-mask-image: var(--quote-icon);
 }

@@ -1,0 +1,48 @@
+// 「随便看一篇」：点带 data-gg-random 的链接时，从站点地图（sitemap.xml，构建时生成）里随机挑一篇条目打开。
+// 只算各板块里的条目：去掉根目录的页面（主页、标签页等）、各板块首页和建站笔记 mkdocs/，
+// 与首页「搜索 N 个条目」的计数（extensions/category_listing.py 的 entry_pages）一致。
+// 页面加载时什么都不做，点击时才去读站点地图；读不到就照链接原来的地址走（游戏板块首页）。
+(() => {
+  "use strict";
+
+  const config = JSON.parse(document.getElementById("__config")?.textContent || "{}");
+  const base = new URL((config.base || ".") + "/", location.href);
+
+  let pages;                   // Promise<string[]>：条目在站内的路径，例如 game/锋芒录.html
+  function load() {
+    pages ??= fetch(new URL("sitemap.xml", base))
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(text => {
+        const doc = new DOMParser().parseFromString(text, "application/xml");
+        return [...doc.querySelectorAll("loc")]
+          .map(loc => decodeURI(new URL(loc.textContent.trim()).pathname).replace(/^\//, ""))
+          // 板块首页是「game/index.html」这一层；更深的 index.html（如 company/Apple/index.html）是条目
+          .filter(path => path.includes("/") && !/^[^/]+\/index\.html$/.test(path) && !path.startsWith("mkdocs/"));
+      });
+    pages.catch(() => { pages = undefined; });
+    return pages;
+  }
+
+  document.addEventListener("click", async e => {
+    const link = e.target.closest("[data-gg-random]");
+    if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    // 在捕获阶段拦下，不让主题的换页脚本先按链接原来的地址换页
+    e.preventDefault();
+    e.stopPropagation();
+    let url;
+    try {
+      const here = decodeURI(new URL(location.href).pathname);
+      const list = (await load()).filter(path => !here.endsWith("/" + path));
+      url = new URL(encodeURI(list[Math.floor(Math.random() * list.length)]), base);
+    } catch {
+      url = new URL(link.href);
+    }
+    // 点一个普通链接，交给主题的局部换页（navigation.instant）处理，地址栏和历史记录也会跟着更新
+    const go = document.createElement("a");
+    go.href = url.href;
+    go.hidden = true;
+    link.after(go);
+    go.click();
+    go.remove();
+  }, true);
+})();
