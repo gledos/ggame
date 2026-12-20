@@ -15,6 +15,8 @@
       if (!number) return;
       var link = document.createElement("a");
       link.className = "gg-lightbox-note";
+      if (img.matches(".only-dark, .only-light")) link.dataset.logoTheme = "";
+      if (img.dataset.logoBg) link.dataset.logoBg = img.dataset.logoBg;
       link.href = "#" + encodeURIComponent(id).replace("%3A", ":");
       link.textContent = "[" + number + "]";
       link.setAttribute("aria-label", "查看图片来源，脚注 " + number);

@@ -7,7 +7,7 @@
   "use strict";
   if (document.documentElement.hasAttribute("data-gg-archive")) return;
 
-  var SELECTOR = ".md-typeset a.glightbox > img:not([src$='.svg'])";
+  var SELECTOR = ".md-typeset a.glightbox > img:not([src$='.svg'], [src*='.svg#'])";
   var KEY = "gg-image-alpha";
   var MAX_ENTRIES = 2000;
   var cache = {};

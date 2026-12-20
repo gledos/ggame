@@ -151,16 +151,16 @@ def archive_links(children: list[dict]) -> list[str]:
     return out
 
 
-def unavailable(url: str) -> tuple[bool, bool] | None:
-    """返回 (Internet Archive 存不了, Archive Today 存不了)；网站不在清单里时返回 None。"""
+def archive_policy(url: str) -> tuple[str, str]:
+    """返回 Internet Archive、Archive Today 的存档策略（可、否、略）。"""
     host = urllib.parse.urlsplit(url).hostname or ""
     for line in UNAVAILABLE.read_text(encoding="utf-8").splitlines():
         if not line.strip() or line.startswith("#"):
             continue
         domain, ia, at, *_ = line.split("\t") + ["", "", ""]
         if host == domain or host.endswith("." + domain):
-            return ia.strip() == "否", at.strip() == "否"
-    return None
+            return ia.strip(), at.strip()
+    return "可", "可"
 
 
 def label_source(url: str) -> str:
@@ -247,10 +247,10 @@ def footnote(key: str, attach: list[str], page: Path | None, related: bool = Fal
         line += "附件：" + ("".join("<br>" + part for part in parts) if len(parts) > 1 else parts[0])
 
     if not links:
-        status = unavailable(url)
-        if status == (True, True):
+        status = archive_policy(url)
+        if status == ("否", "否"):
             line += "附言：无法保存到 Internet Archive 或 Archive Today。"
-        else:
+        elif "可" in status:
             warn("这个来源还没有网络存档；存好后把地址作为链接附件加进 Zotero 条目，再重新生成。")
     return line
 

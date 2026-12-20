@@ -899,7 +899,7 @@ article details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-onl
 
 /* 带透明通道的图（标志、图标）不切圆角：四角可能有图形，切掉就缺了一块。
    SVG 按扩展名判断；位图由 js/image-alpha.js 加载后抽查像素，有透明像素就加 gg-alpha。 */
-.md-typeset a.glightbox > :is(img[src$=".svg"], img.gg-alpha) { border-radius: 0; }
+.md-typeset a.glightbox > :is(img[src$=".svg"], img[src*=".svg#"], img.gg-alpha) { border-radius: 0; }
 
 /* -------------------- 页底的创建、更新时间（overrides/partials/content.html） --------------------
    两个带图标的小标签；下面一行小字说明更新时间是手动写的。 */
@@ -933,6 +933,27 @@ article details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-onl
    主题自带 GLightbox，点图片时才从 jsDelivr 加载它的样式，那份样式排在本文件之后，
    所以这里的选择器都加 html body 提高优先级。只改外观，不动脚本和设置。
    深色遮罩；宽屏时图片和说明合成一张大圆角卡片；关闭、上一张、下一张是 MD3 的圆形色调按钮。 */
+
+/* 灯箱里的透明标志与说明区共用主题色。 */
+html body .glightbox-clean .gslide-image img:is([src$="#only-light"], [src$="#only-dark"]),
+html body .glightbox-clean .gslide:has(.gg-lightbox-note[data-logo-theme]) .gslide-image img {
+    background-color: var(--gg-surface-container);
+}
+
+/* 单色透明标志。灯箱会重新创建图片，按来源链接保留同样的底色。 */
+.md-typeset img[data-logo-bg="light"],
+.gslide:has(.gg-lightbox-note[data-logo-bg="light"]) .gslide-image img {
+    background-color: #fff;
+}
+.md-typeset img[data-logo-bg="dark"],
+.gslide:has(.gg-lightbox-note[data-logo-bg="dark"]) .gslide-image img {
+    background-color: #212632;
+}
+.md-typeset img[data-logo-bg],
+.gslide:has(.gg-lightbox-note[data-logo-bg]) .gslide-image img {
+    box-sizing: border-box;
+    padding: .55rem;
+}
 
 html body .goverlay { background: rgb(0 0 0 / .85); }
 
