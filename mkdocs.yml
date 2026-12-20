@@ -133,6 +133,8 @@ plugins:
     - "kanban.md"
 - redirects:              # 重定向插件                https://github.com/datarobot/mkdocs-redirects
     redirect_maps:
+      "game/摩尔庄园(手游).md": "game/摩尔庄园（手游）.md"
+
       # 实名制相关
       "catch_the_wind/KOL_前台实名.md": "censorship/实名制.md#kol-前台实名显示"
       "catch_the_wind/KOL-前台实名.md": "censorship/实名制.md#kol-前台实名显示"
