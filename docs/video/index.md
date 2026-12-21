@@ -1,7 +1,7 @@
 ---
 title: 视频
 description: "按片名或活动查阅电影、电视剧、动画和颁奖典礼的播映、剪辑与下架记录，也收录尚未单独成篇的影像作品个案。"
-date: "2025-09-22T23:26:37"
+date: "2026-12-21T21:40:32"
 tags:
 - diy
 dateCreated: "2021-08-12T21:09:29"
@@ -28,6 +28,17 @@ icon: material/file-video
 
 [^30248]: 《[电视剧专题《虹猫蓝兔七侠传》](https://web.archive.org/web/20071210230248/http://ent.sina.com.cn:80/v/m/f/hmlt/index.html)》, 新浪网, 2007-12-10. (参照 2025-01-15).
 
+### 夜萝莉
+
+2012 年，精英影视筹拍的儿童舞台剧叫《夜萝莉》。[^67337] 据「迷恋动漫的爱子公主」回顾，动画先导片也叫《夜萝莉》，小范围试映后下架修改，2013 年推出的正式版改名为《叶罗丽》。[^DuN4B]
+精英动漫的《公开转让说明书》将两个名字写在了一起，2014年3月7日 登记的美术作品就叫「夜萝莉（叶罗丽）图形」。[^4B9A6]
+
+[^67337]: 《[魔幻舞台剧〈夜萝莉〉六一与小朋友见面(图)](https://roll.sohu.com/20120517/n343367337.shtml)》, 搜狐／燕赵都市报, 2012-05-17.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20210602084010/https://roll.sohu.com/20120517/n343367337.shtml)）
+
+[^DuN4B]: 迷恋动漫的爱子公主, 《[从〈夜萝莉〉到〈叶罗丽〉，美了王默，毁了思思，苦了冰公主](https://twgreatdaily.com/zh-cn/gdLgMGwB8g2yegNDuN4B.html)》, 今天头条, 2019-05-26.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20210602082306/https://twgreatdaily.com/zh-cn/gdLgMGwB8g2yegNDuN4B.html)）
+
+[^4B9A6]: 河北精英动漫文化传播股份有限公司, 《[河北精英动漫文化传播股份有限公司公开转让说明书](https://spdf.askci.com/837012-股转书.pdf)》, 2016-03.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20261221125937/https://spdf.askci.com/837012-股转书.pdf)）
+
 ### 水形物语
 
 2018年3月，《水形物语》即将在大陆影院放映，观众发现时长与外国版本没有差异，于是传出了「一刀未剪」的说法。[^33097]
@@ -40,28 +51,7 @@ icon: material/file-video
 
 ### 夺冠
 
-2020年1月2日，传出了女排教练陈忠和对电影《中国女排》预告片不满，向导演陈可辛提出修改建议的流言。[^t4129]
-导演以这样拍才有看点，拒绝了修改，随后陈忠给体育总局写信，要求《中国女排》电影删除所有关于自己的镜头。[^23420][^00110]
-
-[^t4129]: 皮皮, 《[影帝黄渤也“翻车”了？电影《中国女排》或无缘春节档](https://web.archive.org/web/20200122093819/http://www.businesstimeschina.com/articles-401203-20200102-w1164e1122t4129.htm)》, 财经时报, 2020-01-02. (参照 2025-03-15).
-
-[^23420]: 清水无声, 《[电影中陈忠和形象为何引不满 贺岁片碰了谁的底线](https://web.archive.org/web/20241008120758/https://sports.sina.com.cn/others/volleyball/2020-01-10/doc-iihnzahk3223420.shtml)》, 新浪体育, 2020-01-10. (参照 2025-03-15).
-
-[^00110]: 法广, 《[电影《中国女排》引争议 前主教练要求删镜头](https://web.archive.org/web/20200111024126/http://www.rfi.fr/cn/中国/20200110-电影中国女排引争议-前主教练要求删镜头)》, RFI - 法国国际广播电台, 2020-01-10. (参照 2025-03-15).
-
-2020年1月 下旬，电影《中国女排》宣布更名为《夺冠》，并将定档于大年初一上映。[^7BUUB] 随后因为 Sars-CoV-2 病毒带来的疫情，
-《夺冠》等 7 部电影撤档。[^98593] 直到 2020年8月17日，才定档到 9月30日，随后完成放映。[^10283]
-
-[^7BUUB]: 么么么么么么牛, 《[〈中国女排〉改名为何？改名后的〈夺冠〉更有表现张力](https://web.archive.org/web/20250315080535/https://www.163.com/dy/article/F3BU4VPO0517BUUB.html)》, 网易新闻／网易号, 2020-01-20. (参照 2025-03-15).
-
-[^98593]: 重庆晨报, 《[7部电影撤档、无条件退款 可能会五一或暑期档上映](https://web.archive.org/web/20200807153550/http://www.xinhuanet.com/fortune/2020-01/24/c_1125498593.htm)》, 新华网, 2020-01-24. (参照 2025-03-15).
-
-[^10283]: 苗春, 《[〈夺冠〉：再现中国女排拼搏之路](http://paper.people.com.cn/rmrbhwb/html/2020-09/23/content_2010283.htm)》, 人民日报海外版, 2020-09-23. (参照 2025-03-15).
-
-电影上映后，观众发现除了主角，其他角色都没有名字。队员全以球服号码称呼，教练也仅有「教练」这一称呼。
-考虑到电影从《中国女排》更名为《夺冠》，背后应该发生了复杂的争议。[^01014]
-
-[^01014]: 紅眼, 《[〈奪冠〉：愛拼不會贏，愛國才會](https://web.archive.org/web/20250223132041/https://theinitium.com/article/20201014-culture-film-leap-in-china)》, 端傳媒 Initium Media, 2020-10-13. (参照 2025-03-15).
+电影《[夺冠](夺冠.md)》原名《中国女排》。预告片发布后，陈忠和要求片方删去涉及自己的戏份。
 
 ### 鹿鼎记（1998 年陈小春版）
 
@@ -74,6 +64,55 @@ icon: material/file-video
 2020年12月，有豆瓣用户表示自己重看（流媒体平台上的）陈小春版鹿鼎记时，发现「好几个地方都删减了」。[^80417]
 
 [^80417]: 辣条吃吗, 《[鹿鼎记有没有未删减版（陈小春版）](https://web.archive.org/web/20210503104826/https://www.douban.com/group/topic/203180417/)》, 豆瓣网, 2020-12-02. (参照 2025-03-10).
+
+### 打了300年的史莱姆，不知不觉就练到了满级 {#打了300年的史莱姆}
+
+2021年5月30日，哔哩哔哩用户「兔兔她又大又圆」上传了哔哩哔哩购买的动画《打了300年的史莱姆，不知不觉就练到了满级》里，各集删减的片段组成的合集。观众热烈吐槽。[^1d74t][^33911]
+
+[^1d74t]: 兔兔她又大又圆, 《[删减片段〈 打了300年的史莱姆，不知不觉就练到了满级〉](https://www.bilibili.com/video/BV1964y1d74t/)》, 哔哩哔哩, 2021-05-30.（参照 2026-12-21, [Archive Today](https://archive.today/2021.05.31-132321/https://www.bilibili.com/video/BV1964y1d74t/ "https://archive.ph/nLGjB")）
+
+[^33911]: 《[打了300年的史莱姆，不知不觉就练到了满级](https://www.bilibili.com/bangumi/media/md28233911)》, 哔哩哔哩, 2021-04-10.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20261221130310/https://www.bilibili.com/bangumi/media/md28233911)）
+
+### 战争之王
+
+2021年6月2日，豆瓣用户 Jack-Captain 发帖说，腾讯视频版《战争之王》少了半个多小时。[^13983]
+7月3日，豆瓣和知乎上又有观众发现结局也改了。[^38180][^65983]
+
+原片长 122 分钟，军火商尤里被捕后获释，重操旧业。腾讯视频版长 92 分钟，片尾用字幕交代尤里认罪，被判终身监禁。[^67860][^6FP3N]
+
+[^13983]: Jack-Captain, 「[腾讯视频删除了半个多小时……](https://movie.douban.com/subject/1419936/discussion/617013983/)」, 豆瓣电影, 2021-06-02.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20210802231557/https://movie.douban.com/subject/1419936/discussion/617013983/)）
+
+[^38180]: 小小瓶盖, 「[腾讯视频把战争之王的结局给改了，结局尼古拉斯凯奇竟然坐牢了](https://movie.douban.com/subject/1419936/discussion/617038180/)」, 豆瓣电影, 2021-07-03.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20210802231635/https://movie.douban.com/subject/1419936/discussion/617038180/)）
+
+[^65983]: 「[如何看待腾讯视频修改《战争之王》结局?](https://www.zhihu.com/question/469865983)」, 知乎, 2021-07-03.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20210802224632/https://www.zhihu.com/question/469865983)）
+
+[^67860]: limu, 《[【网络民议】腾讯视频把〈战争之王〉的结局给改了](https://chinadigitaltimes.net/chinese/667860.html)》, 中国数字时代, 2021-07-03.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20210801142731/https://chinadigitaltimes.net/chinese/667860.html)）
+
+[^6FP3N]: 加盐, 《[〈最后生还者〉美剧已开拍 腾讯视频修改〈战争之王〉结局 | 每日B报](https://www.163.com/dy/article/GE242NPL0526FP3N.html)》, 网易订阅／BB姬, 2021-07-04.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20210802224636/https://www.163.com/dy/article/GE242NPL0526FP3N.html)）
+
+### 歌剧少女
+
+《歌剧少女！！》第七集里，奈良田爱跟着渡边更纱回到浅草老家，见到了更纱的男朋友白川晓也。[^07-2][^34655]
+2021年8月，观众在 Stage1st 和 NGA 上吐槽，哔哩哔哩版的字幕把更纱的「男朋友」译成了「朋友」。[^64011][^90633]
+
+[^64011]: 遍体精淋af, 「[b站把歌剧少女里面的“男朋友”和谐成了“朋友”](https://bbs.saraba1st.com/2b/thread-2019640-1-1.html)」, Stage1st, 2021-08-08.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20210903153530/https://bbs.saraba1st.com/2b/thread-2019640-1-1.html)）
+
+[^90633]: 「[如何看待b站在新番\[歌剧少女\]中字幕自欺欺人将"男朋友"翻译成"好朋友"](https://yues.org/read.php?tid=28190633)」, NGA 玩家社区, 2021-08-23.（参照 2026-12-21, [Archive Today](https://archive.today/2021.09.11-013851/https://yues.org/read.php?tid=28190633&rand=965 "https://archive.is/cQdGt")）
+
+[^07-2]: 「[第七幕 花道と銀橋](https://kageki-anime.com/story/07.html)」, TVアニメ「かげきしょうじょ!!」公式サイト.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20261221125957/https://kageki-anime.com/story/07.html)）
+
+[^34655]: 《[歌剧少女！！](https://www.bilibili.com/bangumi/media/md28234655)》, 哔哩哔哩, 2021-07-04.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20261221130309/https://www.bilibili.com/bangumi/media/md28234655)）
+
+### 刺客伍六七
+
+2021年9月24日 前后，《刺客伍六七》第一季和《[迪迦奥特曼](奥特曼.md)》等作品从大陆视频网站下架。[^77799]
+10月26日，第一季改名为《伍六七》重新上线。[^81894][^d6360] 知乎用户 IanBastin 发现，正篇由 10 集减为 9 集，删去的是讲述内裤收藏者故事的第四集。[^81894]
+
+[^77799]: 关聪, 《[〈迪迦奥特曼〉等下架 广电总局称暴力、低俗动画不上网](https://companies.caixin.com/2021-09-26/101777799.html)》, 财新网, 2021-09-26.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20261221130050/https://companies.caixin.com/2021-09-26/101777799.html)）
+
+[^81894]: 「[如何看待国产动画《刺客伍六七》改名《伍六七》后于 10 月 26 日重新上线？](https://www.zhihu.com/question/494681894)」, 知乎, 2021-10-26.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20211102061327/https://www.zhihu.com/question/494681894)）
+
+[^d6360]: 《[伍六七](https://www.bilibili.com/bangumi/media/md6360)》, 哔哩哔哩, 2018-04-25.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20261221130307/https://www.bilibili.com/bangumi/media/md6360)）
 
 ### 复仇者联盟 4
 

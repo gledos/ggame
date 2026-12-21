@@ -232,7 +232,7 @@ Google 之后的 app 或服务，似乎就没有明显限制大陆用户的情�
 
 [^93054]: 黃小山、程文, 《[封殺谷歌致人機圍棋大賽成敏感事件](https://web.archive.org/web/20210117225019/https://www.rfa.org/cantonese/features/hottopic/Alphago-05242017093054.html)》, Radio Free Asia, 2017-05-24. (参照 2023-12-10).
 
-所以一些媒体被 [有关部门](/censorship/有关部门.md) 要求，禁止提及、讨论 Google 或展示标志，结果是这次比赛，
+所以一些媒体被 [有关部门](/censorship/index.md#有关部门) 要求，禁止提及、讨论 Google 或展示标志，结果是这次比赛，
 似乎直播受到一些阻碍，只能谈论棋谱相关的话题。原因可能是防止更多人注意到大陆无法使用 Google，从而不增加「翻墙」用户。
 
 ## 2022年大规模封锁

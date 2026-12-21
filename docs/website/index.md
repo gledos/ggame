@@ -1,7 +1,7 @@
 ---
 title: 网站
 description: "网站板块整理论坛、博客、社交平台及其他网站的内容管理、访问限制和运营变迁，收录月光博客、AcFun、CSDN 等条目。"
-date: "2025-01-03T11:40:10"
+date: "2026-12-21T21:26:03"
 dateCreated: "2021-08-12T21:09:29"
 exclude_from_blog: true
 icon: material/web
@@ -14,6 +14,15 @@ website 即网站，一些网站相关的内容会被收录到此版块（文件
 可以在 [下方](#条目清单) 查看最近更新的页面，或者到左边的树状列表，进行查看条目。
 
 ## 简易内容
+
+### 搜狐社区
+
+2017年3月23日，运营了 18 年的搜狐社区宣布将于 4月20日 关闭，提醒用户自行保存主帖和礼物箱等资料。
+关停前登录社区、浏览公告帖的用户还能领到一枚「搜狐社区纪念勋章」。[^36161] 4月20日，[月光博客](月光博客.md) 在 [Twitter](Twitter.md) 上记录了搜狐社区的关停。[^38720]
+
+[^36161]: 《[搜狐社区发布停止服务公告](https://www.36kr.com/newsflashes/3277567836161)》, 36氪, 2017-03-23.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20261221122406/https://www.36kr.com/newsflashes/3277567836161)）
+
+[^38720]: 月光博客, 「[运营18年的搜狐社区今日关停，搜狐社区建立于1999年……](https://twitter.com/williamlong/status/855240487179038720)」, Twitter, 2017-04-20.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20210805052102/https://twitter.com/williamlong/status/855240487179038720)）
 
 ### DogeDoge 搜索引擎
 
@@ -92,7 +101,7 @@ website 即网站，一些网站相关的内容会被收录到此版块（文件
 ### 航天爱好者网
 
 2021年9月3日，<ruby>航天爱好者网<rt>`www.spaceflightfans.cn`</rt></ruby>发布了停止更新公告，
-原因是 [有关部门](/censorship/有关部门.md) 的要求，需要整改 15 天，具体整改内容有：
+原因是 [有关部门](/censorship/index.md#有关部门) 的要求，需要整改 15 天，具体整改内容有：
 
 1.  下架全部中国航天发射预报及历史数据。
 2.  全面关闭评论区。

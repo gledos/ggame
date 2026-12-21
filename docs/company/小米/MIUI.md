@@ -389,7 +389,7 @@ lock」，即可成功互刷。[^115904] 当然，上文提到的 EDL 模式也�
 [^99586]: harlfIndoorsy, 《[MIUI 国际站屏蔽了大陆访问？](https://www.v2ex.com/t/899586)》, V2EX, 2022-12-02. (参照 2024-09-05). 附言：该帖子有登录墙，未登录会被重定向到 V2EX 主页。
 
 2024年7月28日，MIUI 社区全球版再次被观察到屏蔽大陆用户。[^60608] 尚不明确该屏蔽是否持续近两年，因为缺乏资料。
-同样是大陆手机厂商的 OnePlus，其国际社区也屏蔽了大陆用户，但有做页面提示：「应[相关部门](/censorship/有关部门.md)要求，
+同样是大陆手机厂商的 OnePlus，其国际社区也屏蔽了大陆用户，但有做页面提示：「应[相关部门](/censorship/index.md#有关部门)要求，
 自 2024 年 5 月 31 日起，中国大陆用户将无法访问海外社区……」[^24466]
 
 [^60608]: Skymnana, 《[小米全球社区屏蔽中国 DNS](https://web.archive.org/web/20240728044200/https://www.v2ex.com/t/1060608)》, V2EX, 2024-07-28. (参照 2024-09-05).
@@ -637,7 +637,7 @@ MIUI 13 版本的宣传的新增系统级全链路反诈，自称与国家反诈
 
 [^64441]: ingbrzy, [MIUI 13 - MIUI 13 STABLE RELEASE](https://web.archive.org/web/20240703170542/https://xiaomi.eu/community/threads/miui-13-stable-release.64441/), Unofficial Xiaomi European Community | MIUI ROM Since 2010, 2022-01-02. (参照 2024-07-08).
 
-2022年1月5日，有人发现部分软件无法安装，会显示「[相关法律](/censorship/相关法律.md)法规要求，禁止安装」。[^2298720242]
+2022年1月5日，有人发现部分软件无法安装，会显示「[相关法律](/censorship/index.md#相关法律)法规要求，禁止安装」。[^2298720242]
 
 [^2298720242]: 知乎用户2jT2Ug, 《[如何评价 MIUI 13 可能内置反诈系统，有什么影响？](https://web.archive.org/web/20220816085614/https://www.zhihu.com/question/509458835/answer/2298720242)》, 知乎, 2022-01-05. (参照 2022-08-16).
 
@@ -813,7 +813,7 @@ String dnsv6 = System.isInCnRegion() ? "240c::6666" : "2001:4860:4860::8888";
 
 > [!danger]+ 发现恶意应用
 >
-> 根据[相关法律](/censorship/相关法律.md)法规及监管要求，禁止安装该应用！
+> 根据[相关法律](/censorship/index.md#相关法律)法规及监管要求，禁止安装该应用！
 >
 > 风险详情：
 >

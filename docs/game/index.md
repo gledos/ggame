@@ -1,7 +1,7 @@
 ---
 title: 游戏
 description: "按游戏查找不同发行版本的内容修改、平台下架和运营限制，收录《我的世界》《蔚蓝档案》等条目，也保留尚未单独成篇的个案。"
-date: "2025-06-26T00:09:48"
+date: "2026-12-21T21:26:03"
 dateCreated: "2021-08-12T21:08:44"
 exclude_from_blog: true
 icon: material/gamepad
@@ -25,6 +25,15 @@ game 即游戏，一些游戏被收录到此版块（文件夹）。
 {: #she_will_punish_them }
 
 [^SWPT]: [最近国区大火的惩戒魅魔被锁区了](https://archive.is/gOwkU "https://keylol.com/t733421-1-1"), 其乐 Keylol.
+
+### 淨體
+
+2021年6月28日，巴哈姆特报道，香港开发者 Navi 独自制作的侦探冒险游戏《淨體》将于 7月1日 开始募资。
+玩家在成为废墟的香港寻找城市毁灭前的记忆。[^17220] 2026年12月21日，[Steam](数字分发平台/Steam.md) 商店页仍显示「即将推出」。[^rgans]
+
+[^17220]: Jessica, 《[由香港開發者一人打造新作〈淨體〉7 月展開募資 重審城市淪亡的經過](https://gnn.gamer.com.tw/detail.php?sn=217220)》, 巴哈姆特, 2021-06-28.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20210629030347/https://gnn.gamer.com.tw/detail.php?sn=217220)）
+
+[^rgans]: *[Man Without Organs](https://store.steampowered.com/app/1935340/Man_Without_Organs/)*, Steam.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20261221122451/https://store.steampowered.com/app/1935340/Man_Without_Organs/)）
 
 ### 逆统战
 

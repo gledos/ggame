@@ -436,7 +436,7 @@ Apple News 具有严格的地区认证，会从 IP 地址和移动运营商信�
 将香港也列入了腾讯的安全浏览服务，也就是说默认设置情况下，香港用户的 Safari 防诈骗功能，提供商是腾讯。
 
 2022年12月30日，位于香港的前前苹果员工，发现 GitLab 的网站被拦截，这件事才被大众了解，腾讯给出的危险描述是「
-改网站发布了违反国家 [相关法律](/censorship/相关法律.md) 规定的内容，已为您拦截」。[^06083][^905897]
+改网站发布了违反国家 [相关法律](/censorship/index.md#相关法律) 规定的内容，已为您拦截」。[^06083][^905897]
 
 [^06083]: Chu Ka-cheong, 「[Safari blocked @gitlab  http://gitlab.com with a safe browsing warning……](https://web.archive.org/web/20230102100301/https://twitter.com/kachuxyz/status/1608804763097006083)」, Twitter, 2022-12-30. (参照 2023-01-03).
 

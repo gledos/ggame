@@ -207,6 +207,18 @@ plugins:
       "people/张煜.md": "people/index.md#张煜"
       "people/钟秀勇.md": "people/index.md#钟秀勇"
 
+      # 收入分类首页的短条目
+      "video/打了300年的史莱姆.md": "video/index.md#打了300年的史莱姆"
+      "video/战争之王.md": "video/index.md#战争之王"
+      "video/歌剧少女.md": "video/index.md#歌剧少女"
+      "video/刺客伍六七.md": "video/index.md#刺客伍六七"
+      "video/夜萝莉.md": "video/index.md#夜萝莉"
+      "game/Man_Without_Organs.md": "game/index.md#淨體"
+      "website/搜狐社区.md": "website/index.md#搜狐社区"
+      "censorship/有关部门.md": "censorship/index.md#有关部门"
+      "censorship/相关人员.md": "censorship/index.md#相关人员"
+      "censorship/相关法律.md": "censorship/index.md#相关法律"
+
       # 合并视频（video）
       "video/鹿鼎记(1998).md": "video/index.md#鹿鼎记1998-年陈小春版"
 

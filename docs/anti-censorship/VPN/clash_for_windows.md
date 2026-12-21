@@ -104,7 +104,7 @@ Fndroid 随后在 Telegram 频道和 X（Twitter），发布了说明：「停�
 
 ## 流言
 
-关于 Clash for Windows 删库的原因，有人猜测作者在推特分享了许多个人资料，比如汽车照片、网购截图等，暴露了自己。然后遭到 [有关部门](/censorship/有关部门.md) 施压，最终导致删库事件。[^01751][^70194]
+关于 Clash for Windows 删库的原因，有人猜测作者在推特分享了许多个人资料，比如汽车照片、网购截图等，暴露了自己。然后遭到 [有关部门](/censorship/index.md#有关部门) 施压，最终导致删库事件。[^01751][^70194]
 
 [^01751]: 新时代草泥马, 《[【网络民议】知名翻墙客户端Clash for Windows删库停更](https://web.archive.org/web/20231225140104/https://chinadigitaltimes.net/chinese/701751.html)》, 中国数字时代, 2023-11-02. (参照 2024-03-02).
 

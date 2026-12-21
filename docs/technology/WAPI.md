@@ -317,7 +317,7 @@ Wireless IP Standard group，缩写为 ChinaBWIPS，后文简称为 BWIPS）成�
 
 [^34385]: Reuters, _[Forbes.com: US supplier threatens China Wi-Fi chip boycott](https://web.archive.org/web/20040213032221/http://www.forbes.com/technology/newswire/2004/01/29/rtr1234385.html)_, Forbes.com, 2004-01-29. (参照 2024-02-26).
 
-2004年2月4日，国家标准委副主任宿忠民称，[有关部门](/censorship/有关部门.md) 最开始计划直接禁止含有 Wi-Fi 商品，
+2004年2月4日，国家标准委副主任宿忠民称，[有关部门](/censorship/index.md#有关部门) 最开始计划直接禁止含有 Wi-Fi 商品，
 但后来中方作出了让步，同意了 6 个月的宽限期。所以国家标准委对 Wi-Fi 联盟的要求，不会作出任何让步。[^87828]
 {: .tl }
 
