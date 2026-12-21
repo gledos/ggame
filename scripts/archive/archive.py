@@ -228,6 +228,41 @@ def ia_existing(url: str, today: str = "") -> list[str]:
     return [f"https://web.archive.org/web/{t}/{o}" for t, o in reversed(rows) if not (today and t.startswith(today))]
 
 
+# 2023年6月30日 起 Twitter 要求登录才能看推文，此后 Internet Archive 基本存不到推文正文。
+TWEET_ARCHIVABLE_BEFORE = 1688083200  # 2023-06-30 00:00 UTC
+TWEET_URL = re.compile(r"https?://(?:www\.|mobile\.)?(?:twitter|x)\.com/([^/?#]+)/status(?:es)?/(\d+)")
+
+
+def tweet_time(tweet_id: int) -> int:
+    """推文 ID（Snowflake）里的发布时间，Unix 秒。"""
+    return ((tweet_id >> 22) + 1288834974657) // 1000
+
+
+def tweet_snapshots(url: str) -> list[str]:
+    """登录墙之前发布的推文：到 Internet Archive 找 twitter.com、x.com 等几种地址的已有快照。
+    账号改过名时，旧用户名下的快照找不到，需要手动查。"""
+    match = TWEET_URL.match(url)
+    if not match or tweet_time(int(match.group(2))) >= TWEET_ARCHIVABLE_BEFORE:
+        return []
+    user, tweet = match.groups()
+    found: list[str] = []
+    for host in ("twitter.com", "mobile.twitter.com", "x.com"):
+        found += [s for s in ia_existing(f"https://{host}/{user}/status/{tweet}") if s not in found]
+    return found[:8]
+
+
+def fetch_new_snapshot(archive_url: str, tries: int = 6, wait: int = 20) -> tuple[bytes, str]:
+    """刚存好的快照常常要过一会儿才能取到；在那之前 Wayback 返回它自己的提示页，不要拿去核对。"""
+    for attempt in range(tries):
+        snapshot, snap_type = fetch(ia_raw(archive_url))
+        if b"<title>Wayback Machine</title>" not in snapshot[:3000]:
+            return snapshot, snap_type
+        if attempt < tries - 1:
+            log(f"  快照还没就绪，{wait} 秒后重取")
+            time.sleep(wait)
+    return snapshot, snap_type
+
+
 def ia_raw(archive_url: str) -> str:
     return re.sub(r"(/web/\d+)/", r"\1id_/", archive_url, count=1)
 
@@ -522,11 +557,24 @@ def process(source: Source, keys: dict, qwen: Qwen, skip_at: bool) -> None:
 
     if ia_blocked:
         source.notes.append("Internet Archive 存不了这个网站（见 archive_unavailable.txt），跳过")
+        for existing in tweet_snapshots(source.url):
+            try:
+                snapshot, snap_type = fetch(ia_raw(existing), tries=2)
+            except OSError:
+                continue
+            verdict = verify(source.body, snapshot, snap_type or source.content_type, qwen)
+            if verdict.status == "incomplete":
+                continue
+            source.ia, source.verdict = existing, Verdict(verdict.status, "推文发布时 Internet Archive 还能存 Twitter，沿用旧快照；" + verdict.reason)
+            source.notes.append(f"沿用推文的旧快照：{existing}")
+            if source.body is None:
+                source.body, source.content_type = snapshot, snap_type
+            break
     else:
         try:
             log(f"Internet Archive：{source.url}")
             source.ia = ia_save(source.url, keys)
-            snapshot, snap_type = fetch(ia_raw(source.ia))
+            snapshot, snap_type = fetch_new_snapshot(source.ia)
             source.verdict = verify(source.body, snapshot, snap_type or source.content_type, qwen)
             if source.body is None and source.verdict.status == "ok":
                 source.body, source.content_type = snapshot, snap_type

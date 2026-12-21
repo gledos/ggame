@@ -131,8 +131,38 @@ def md_text(text: str) -> str:
     return text.replace("[", r"\[").replace("]", r"\]")
 
 
+def readable_url(url: str) -> str:
+    """还原百分号编码（中文等），保留会改变网址含义的保留字符（/ ? # & = % + 等）的编码。"""
+    def decode(match: re.Match) -> str:
+        raw = bytes.fromhex(match.group(0).replace("%", ""))
+        try:
+            text = raw.decode("utf-8")
+        except UnicodeDecodeError:
+            return match.group(0)
+        return "".join(c if ord(c) > 127 or c.isalnum() or c in "-._~()!*'," else f"%{ord(c):02X}" for c in text)
+    return re.sub(r"(?:%[0-9A-Fa-f]{2})+", decode, url)
+
+
+# 2023年7月23日 Twitter 改名为 X。此前发布的推文写成 twitter.com 网址（仍会跳转到 x.com），
+# 外链图标显示小鸟，网站名写 Twitter。
+TWITTER_RENAMED = 1690070400  # 2023-07-23 00:00 UTC
+TWEET_URL = re.compile(r"https?://(?:www\.|mobile\.)?(?:twitter|x)\.com/([^/?#]+)/status(?:es)?/(\d+)(.*)")
+
+
+def old_tweet(url: str) -> str:
+    """改名前的推文返回 twitter.com 网址，其余返回空。"""
+    match = TWEET_URL.match(url)
+    if not match or ((int(match.group(2)) >> 22) + 1288834974657) // 1000 >= TWITTER_RENAMED:
+        return ""
+    return f"https://twitter.com/{match.group(1)}/status/{match.group(2)}{match.group(3)}"
+
+
 def md_url(url: str) -> str:
-    return url.replace(" ", "%20").replace("(", "%28").replace(")", "%29")
+    """Markdown 链接里的网址：可读形式；只转义空格、尖括号和不成对的括号。"""
+    url = readable_url(url).replace(" ", "%20").replace("<", "%3C").replace(">", "%3E")
+    if url.count("(") != url.count(")"):
+        url = url.replace("(", "%28").replace(")", "%29")
+    return url
 
 
 def archive_links(children: list[dict]) -> list[str]:
@@ -231,6 +261,8 @@ def footnote(key: str, attach: list[str], page: Path | None, related: bool = Fal
     opening, title, closing = bracket(data.get("title", ""), data.get("itemType") in UNTITLED_TYPES, data.get("itemType", ""),
                                      data.get("language", ""))
     site = next((data[f] for f in SITE_FIELDS if data.get(f)), "")
+    if old_tweet(url):
+        url, site = old_tweet(url), "Twitter"
     date = iso_date(meta.get("parsedDate") or data.get("date", ""))
     accessed = (data.get("accessDate") or "")[:10]
     if not accessed:
