@@ -16,20 +16,12 @@
     white-space: nowrap;
     margin-right: 0.2em;
     text-decoration: none;
-}
-
-.md-typeset a.gfw-blocked::before,
-.md-typeset a.gfw-ok::before,
-.md-typeset a.gfw-partial::before,
-.md-typeset a.gfw-unknown::before {
-    content: "";
-    display: inline-block;
-    width: 0.55em;
-    height: 0.55em;
-    margin-left: 0.25em;
-    border-radius: 50%;
-    vertical-align: 0.08em;
-    background-color: var(--gfw-color);
+    /* 外链样式用 ::before 显示站点图标，用 ::after 控制箭头。圆点画在链接右侧的留白里。 */
+    padding-right: 0.55em;
+    background-image: radial-gradient(circle closest-side, var(--gfw-color) 85%, transparent 100%);
+    background-size: 0.55em 0.55em;
+    background-position: right center;
+    background-repeat: no-repeat;
 }
 
 /* 不再显示外链箭头，图标本身已说明是外链 */
