@@ -10,3 +10,4 @@ twitter.com	否	否	需要登录
 facebook.com	否	否	需要登录
 mp.weixin.qq.com	否	可	Internet Archive 只存到微信的验证页（2026-12-17）
 steamgriddb.com	否	略	Internet Archive 的三张标志详情页缺少正文；素材来源无需另存 Archive Today（2026-12-20）
+ds.163.com	否	否	网易大神动态，Lia 实测 Internet Archive 和 Archive Today 都存不了（2026-12-21）

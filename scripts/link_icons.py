@@ -37,7 +37,8 @@ SITES = [
     ("维基共享资源", "simple/wikimediacommons", ["commons.wikimedia.org"]),
     ("哔哩哔哩", "simple/bilibili", ["bilibili.com", "b23.tv"]),
     ("YouTube", "simple/youtube", ["youtube.com", "youtu.be"]),
-    ("X（Twitter）", "simple/x", ["x.com", "twitter.com", "t.co"]),
+    ("X", "simple/x", ["x.com"]),
+    ("Twitter（改名为 X 之前的推文用 twitter.com 网址）", "material/twitter", ["twitter.com", "t.co"]),
     ("新浪微博", "simple/sinaweibo", ["weibo.com", "weibo.cn"]),
     ("知乎", "simple/zhihu", ["zhihu.com"]),
     ("QQ / 腾讯", "simple/qq", ["qq.com"]),  # 写在微信公众号前面：mp.weixin.qq.com 要显示微信
