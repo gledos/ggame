@@ -112,7 +112,7 @@ PlayStation 是 [索尼](/company/Sony/index.md) 的游戏机。〔待续〕
 
 [^KH0VE]: Kazunori Takada, _[Sony to delay sale of PlayStation 4 in China](https://web.archive.org/web/20240512073059/https://jp.reuters.com/article/idUSKBN0KH0VE/)_, Reuters, 2015-01-08. 参照: 2024-05-12. [Online].
 
-2015年1月9日，索尼游戏部门主管称，该公司 PS4 在中国市场的销售是因为 [有关部门](/censorship/有关部门.md)，要求该公司对商业计划做出调整。[^01444]
+2015年1月9日，索尼游戏部门主管称，该公司 PS4 在中国市场的销售是因为 [有关部门](/censorship/index.md#有关部门)，要求该公司对商业计划做出调整。[^01444]
 
 [^01444]: Eric Pfanner, 《[索尼：推迟PS4在华上市因中国政府有要求](https://web.archive.org/web/20150113120916/http://cn.wsj.com/gb/20150110/tec101444.asp)》, 华尔街日报, 2015-01-10. (参照 2024-05-12). 附言：文中的时间是周五，而相近的时间就是 1月9日。
 
