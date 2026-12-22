@@ -1,7 +1,7 @@
 ---
 title: 视频
 description: "按片名或活动查阅电影、电视剧、动画和颁奖典礼的播映、剪辑与下架记录，也收录尚未单独成篇的影像作品个案。"
-date: "2026-12-22T17:52:48"
+date: "2026-12-22T20:26:57"
 tags:
 - diy
 dateCreated: "2021-08-12T21:09:29"
@@ -36,11 +36,22 @@ video 即视频，一些影视作品会被收录到此版块（文件夹）。
 
 ### 水形物语
 
-2018年3月，《水形物语》即将在大陆影院放映，观众发现时长与外国版本没有差异，于是传出了「一刀未剪」的说法。[^33097]
-但在 3月16日，电影实际上映后，观众才发现电影做了大量修改。包括但不限于将亮度调暗的「<ruby>暗幕<rt>暗牧</rt></ruby>」，
-裁切敏感画面的「局部放大」，为裸露角色穿上衣服的「PS 技术」。[^15112]
+2018年3月 初，《水形物语》定于 3月16日 在大陆上映，公布的片长是 123 分钟，与北美版一致。[^33097] 它在香港被定为三级片，因此有网友把大陆版的「一刀未剪」看作审查放宽的信号。[^wq]
+
+上映后，观众发现影片其实经过修改：[^wq][^wb]
+
++   删去女主角在浴缸里自慰、与鱼人在水中交合等镜头；
++   女主角裸体走向浴室的背影，被用数码技术加上一条抹胸黑裙；
++   中景裁成特写，避开胸部以下的画面，全景镜头调暗；
++   运动镜头改成固定画面，并消除部分声音。
+
+网友称它为「中国特供版」。[^wb] 上映当天，还有影评公众号戏拟了一份「修改方案」，设想用「暂时黑屏」「局部放大」「穿比基尼」等办法让影片过审。[^15112]
 
 [^33097]: 时光网, 《[奥斯卡最佳〈水形物语〉内地无删减？与美版时长一致](https://web.archive.org/web/20240824013554/https://ient.ifeng.com/43033097/news.shtml)》, 凤凰网, 2018-03-07. (参照 2024-08-24).
+
+[^wq]: 传媒内参, 《[《水形物语》所谓的“一刀未剪”，让人见识了中国式剪辑的神奇](https://k.sina.cn/article_2368187283_8d27ab93001007i8h.html)》, 新浪看点.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210712081739/https://k.sina.cn/article_2368187283_8d27ab93001007i8h.html)）
+
+[^wb]: 《[从《水形物语》到《银翼杀手2049》 奥斯卡大片的“中国特供”](http://www.bbc.com/zhongwen/simp/chinese-news-43688017)》, BBC News 中文.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20180412223957/http://www.bbc.com/zhongwen/simp/chinese-news-43688017)）
 
 [^15112]: 壹读, 《[很黄很暴力的三级片，怎样才能通过审查在国内上映？](https://web.archive.org/web/20240822082048/https://www.sohu.com/a/225719962_115112)》, 搜狐网, 2018-03-16. (参照 2024-08-24).
 
@@ -331,3 +342,26 @@ video 即视频，一些影视作品会被收录到此版块（文件夹）。
 哔哩哔哩上线的动画第二季中，罗兹瓦尔与艾姬多娜接吻的镜头被删除。[^kjbkh]
 
 [^kjbkh]: 果厨果厨果, 「[\#从零开始的异世界生活# 多娜跟骡子哇路kiss舌吻拉丝（实际是治疗），好猛啊](https://archive.is/kjbkh "https://weibo.com/1679854890/K2orphwwk")」, 新浪微博（[动图](https://archive.is/kjbkh/3e10132014c50b3cb165e1f03628918427a8f5ea.gif)）. (参照 2021-02-27).
+
+### 电锯人 {: data-search-aliases="鏈鋸人, 链锯人, チェンソーマン, Chainsaw Man" }
+
+2022年10月，藤本树的漫画《电锯人》改编的动画开播。有大陆网友指出，片头动画里有一间会议室，墙上世界地图的中国领土少了藏南地区。
+哔哩哔哩随后把有争议的地图和相关片段作了模糊处理。[^unwire]
+
+有 Bangumi 用户留言：「这分辨率西藏都分不清你跟我说藏南」。[^unwire] 据编者当时的记录，境内没有留下相关讨论。
+
+[^unwire]: Man, 《[《鏈鋸人》片頭被指「辱華」 bilibili 將相關片段模糊化](https://unwire.hk/2022/10/13/chensoman/fun-tech/)》, unwire.hk, 2022-10-13.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20221014023951/https://unwire.hk/2022/10/13/chensoman/fun-tech/)）
+
+### 尚气与十环传奇 {: data-search-aliases="尚气, 上气, 尚氣與十環傳奇, 尚氣與十環幫傳奇, Shang-Chi and the Legend of the Ten Rings" }
+
+[漫威电影宇宙](漫威电影宇宙.md)的《尚气与十环传奇》2021年9月 在全球上映，但没有在大陆上映。迪士尼没有得到监管机构的批准，原因不明。[^nytsq]
+
+影片没有上映，在大陆网络上仍有争议。《环球时报》公众号发文说，原作漫画的反派「傅满洲」是对中国人的丑化，并问：「那中国人又怎么可能一边被这么侮辱，一边还让你们赚我们的钱呢？」[^hqsq]
+
+也有人翻出主演刘思慕的旧言论：他在一次访谈里说，父母离开的是「第三世界」的中国，那里的人「死于饥饿」；2016 年，他又发推文说，审查和掩盖异议的国家与现实脱节，并回复网友说，自己指的是中国政府的审查。[^nytsq][^lsm]
+
+[^nytsq]: 《[《尚气》全球大热，但中国也许不欢迎它](https://cn.nytimes.com/culture/20210923/shang-chi-china-marvel/)》, 纽约时报中文网, 2021-09-23.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20211105141916/https://cn.nytimes.com/culture/20210923/shang-chi-china-marvel/)）
+
+[^hqsq]: 环球时报, 《[美媒：这部美国电影若无法在中国上映，影响会很大！](https://mp.weixin.qq.com/s/8FPGvFX2nYZB6M9tVVu-4g)》, 微信公众号.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20211006024240/https://mp.weixin.qq.com/s/8FPGvFX2nYZB6M9tVVu-4g)）
+
+[^lsm]: Simu Liu, 「[I think countries that try to censor and cover up dissenting ideas rather than face them and deal with them are out of touch with reality.](https://twitter.com/SimuLiu/status/708399965463302145)」, Twitter, 2016.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20211008054233/https://twitter.com/SimuLiu/status/708399965463302145)）
