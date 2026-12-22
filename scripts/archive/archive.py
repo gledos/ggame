@@ -25,6 +25,7 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime as dt
 import gzip
 import hashlib
@@ -46,6 +47,7 @@ import trafilatura
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import footnote as footnote_mod  # noqa: E402
 import zotero_local as zot  # noqa: E402
+from machine_lock import machine_lock  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -102,9 +104,23 @@ def notify(message: str) -> None:
 # ---------------------------------------------------------------- 下载
 
 
+def ascii_url(url: str) -> str:
+    """把网址里的中文等字符按 UTF-8 百分号编码（域名用 IDNA）；已经编码的部分不动。"""
+    if url.isascii() and " " not in url:
+        return url
+    parts = urllib.parse.urlsplit(url)
+    netloc = parts.netloc
+    if not netloc.isascii():
+        netloc = netloc.encode("idna").decode()
+    safe = "%/:=&?~#+!$,;'@()*[]"
+    path, query, fragment = (urllib.parse.quote(part, safe=safe) for part in (parts.path, parts.query, parts.fragment))
+    return urllib.parse.urlunsplit((parts.scheme, netloc, path, query, fragment))
+
+
 def fetch(url: str, headers: dict | None = None, tries: int = 3, timeout: int = 60) -> tuple[bytes, str]:
     """下载网址（走环境变量里的代理），返回 (内容, Content-Type)。"""
     last = None
+    url = ascii_url(url)
     for attempt in range(tries):
         request = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip", **(headers or {})})
         try:
@@ -129,12 +145,78 @@ def looks_blocked(body: bytes) -> bool:
     return len(normalize(text)) < 2000 and any(m in text for m in BLOCK_MARKERS)
 
 
-def ab_open(url: str) -> None:
-    """在有窗口的 agent-browser 里打开网址（第一次启动时加载扩展和登录状态）。"""
+# ---------------------------------------------------------------- agent-browser 窗口
+
+
+def launch_options() -> list[str]:
+    """第一次启动 ggame-archive 窗口时用的参数：显示窗口，加载登录状态和扩展。"""
     AB_PROFILE.mkdir(parents=True, exist_ok=True)
     extensions = [arg for path in AB_EXTENSIONS if (path / "manifest.json").exists() for arg in ("--extension", str(path))]
-    subprocess.run(["agent-browser", "--session", AB_SESSION, "--headed", "--profile", str(AB_PROFILE), *extensions,
-                    "open", url], capture_output=True, text=True, timeout=120)
+    return ["--headed", "--profile", str(AB_PROFILE), *extensions]
+
+
+class BrowserTab:
+    """ggame-archive 窗口里自己的一个标签页。
+
+    窗口只有一个，「当前标签页」也只有一个：几个进程同时用，就会读到别人的网页。所以整个使用期间占着
+    machine_lock，只在自己新开的标签页里操作，用完关掉，再切回原来的标签页。
+    """
+
+    def __enter__(self) -> BrowserTab:
+        self._lock = machine_lock("browser")
+        self._lock.__enter__()
+        try:
+            self.previous = next((t["tabId"] for t in self._tabs() if t.get("active")), "")
+            self.label = f"ggame-{os.getpid()}-{time.time_ns() % 10**9}"
+            self._command("tab", "new", "--label", self.label, "about:blank", options=launch_options(), timeout=120)
+            if not any(t.get("label") == self.label for t in self._tabs()):
+                raise RuntimeError("agent-browser 没能打开新标签页")
+        except BaseException:
+            self._lock.__exit__(None, None, None)
+            raise
+        return self
+
+    def __exit__(self, *_exc) -> None:
+        try:
+            with contextlib.suppress(OSError, RuntimeError, subprocess.TimeoutExpired):
+                self._command("tab", "close", self.label)
+            if self.previous:
+                with contextlib.suppress(OSError, RuntimeError, subprocess.TimeoutExpired):
+                    self._command("tab", self.previous)
+        finally:
+            self._lock.__exit__(None, None, None)
+
+    def _command(self, *args: str, options: list[str] | None = None, stdin: str | None = None, timeout: int = 90):
+        result = subprocess.run(["agent-browser", "--session", AB_SESSION, "--json", *(options or []), *args],
+                                input=stdin, capture_output=True, text=True, timeout=timeout)
+        try:
+            answer = json.loads(result.stdout)
+        except ValueError:
+            answer = {}
+        if not answer.get("success"):
+            raise RuntimeError(f"agent-browser {args[0]} 失败：{str(answer.get('error') or result.stderr or result.stdout)[:200]}")
+        return answer.get("data") or {}
+
+    def _tabs(self) -> list[dict]:
+        # 窗口没开时不要为了列标签页去启动它（那样会缺启动参数）
+        listed = subprocess.run(["agent-browser", "session", "list"], capture_output=True, text=True, timeout=30).stdout
+        if AB_SESSION not in listed.split():
+            return []
+        return self._command("tab", "list").get("tabs") or []
+
+    def command(self, *args: str, **kwargs):
+        """先切到自己的标签页再执行：别人可能不排队，手动切走了当前标签页。"""
+        self._command("tab", self.label)
+        return self._command(*args, **kwargs)
+
+    def open(self, url: str) -> None:
+        self.command("open", ascii_url(url), timeout=120)
+
+    def url(self) -> str:
+        return self.command("get", "url").get("url", "")
+
+    def eval(self, js: str, timeout: int = 90):
+        return self.command("eval", "--stdin", stdin=js, timeout=timeout).get("result")
 
 
 SINGLEFILE_OPTIONS = {
@@ -145,32 +227,30 @@ SINGLEFILE_OPTIONS = {
 }
 
 
-def singlefile_snapshot() -> bytes:
-    """把 agent-browser 当前页面用 SingleFile 存成单个 HTML 文件；做不到时返回空。"""
+def singlefile_snapshot(tab: BrowserTab) -> bytes:
+    """把标签页里的网页用 SingleFile 存成单个 HTML 文件；做不到时返回空。"""
     library = AB_EXTENSIONS[1] / "lib" / "single-file.js"
     if not library.exists():
         return b""
     script = (library.read_text(encoding="utf-8") + "\n;(async () => (await singlefile.getPageData("
               + json.dumps(SINGLEFILE_OPTIONS) + ")).content)()")
     try:
-        result = subprocess.run(["agent-browser", "--session", AB_SESSION, "--json", "eval", "--stdin"], input=script,
-                                capture_output=True, text=True, timeout=300)
-        data = json.loads(result.stdout).get("data")
-    except (OSError, ValueError, subprocess.TimeoutExpired):
+        content = tab.eval(script, timeout=300)
+    except (OSError, RuntimeError, subprocess.TimeoutExpired):
         return b""
-    content = data.get("result") if isinstance(data, dict) else data
     return content.encode() if isinstance(content, str) and content.startswith("<!DOCTYPE") else b""
 
 
 def browser_fetch(url: str) -> bytes:
     """用 agent-browser 的窗口打开网页，存成单个 HTML 文件（给拦截脚本下载、或要登录才能看的网站用）。"""
-    ab_open(url)
-    time.sleep(4)
-    snapshot = singlefile_snapshot()
-    if snapshot:
-        return snapshot
-    html = ab_eval("document.documentElement.outerHTML")
-    return f"<!DOCTYPE html>\n{html}".encode() if html else b""
+    with BrowserTab() as tab:
+        tab.open(url)
+        time.sleep(4)
+        snapshot = singlefile_snapshot(tab)
+        if snapshot:
+            return snapshot
+        html = tab.eval("document.documentElement.outerHTML")
+        return f"<!DOCTYPE html>\n{html}".encode() if html else b""
 
 
 def is_pdf(body: bytes, content_type: str) -> bool:
@@ -210,7 +290,7 @@ def ia_save(url: str, keys: dict) -> str:
             continue
         status = json.loads(body)
         if status.get("status") == "success":
-            return f"https://web.archive.org/web/{status['timestamp']}/{status.get('original_url') or url}"
+            return f"https://web.archive.org/web/{status['timestamp']}/{ascii_url(status.get('original_url') or url)}"
         if status.get("status") == "error":
             raise RuntimeError(f"Internet Archive 存档出错：{status.get('message') or status.get('status_ext')}")
     raise RuntimeError("Internet Archive 存档超时（10 分钟）。")
@@ -225,7 +305,7 @@ def ia_existing(url: str, today: str = "") -> list[str]:
         rows = json.loads(body or b"[]")[1:]
     except (OSError, ValueError):
         return []
-    return [f"https://web.archive.org/web/{t}/{o}" for t, o in reversed(rows) if not (today and t.startswith(today))]
+    return [f"https://web.archive.org/web/{t}/{ascii_url(o)}" for t, o in reversed(rows) if not (today and t.startswith(today))]
 
 
 # 2023年6月30日 起 Twitter 要求登录才能看推文，此后 Internet Archive 基本存不到推文正文。
@@ -380,51 +460,79 @@ def verify(original: bytes | None, snapshot: bytes, content_type: str, qwen: Qwe
 # ---------------------------------------------------------------- archive.today（agent-browser）
 
 
-def ab(*args: str, timeout: int = 90) -> str:
-    result = subprocess.run(["agent-browser", "--session", AB_SESSION, *args], capture_output=True, text=True, timeout=timeout)
-    return result.stdout.strip().splitlines()[-1] if result.stdout.strip() else ""
+class ArchiveMismatch(RuntimeError):
+    """archive.today 给出的快照不是请求的网址。"""
 
 
-def ab_eval(js: str) -> str:
-    raw = ab("eval", js)
-    try:
-        return json.loads(raw)
-    except ValueError:
-        return raw
+def comparable_url(url: str) -> str:
+    """比较两个网址是否指同一个网页：不管协议、www.、编码写法、结尾的斜杠和 # 后面的部分。"""
+    parts = urllib.parse.urlsplit(ascii_url(url.strip()))
+    host = (parts.hostname or "").removeprefix("www.")
+    port = f":{parts.port}" if parts.port not in (None, 80, 443) else ""
+    query = f"?{urllib.parse.unquote(parts.query)}" if parts.query else ""
+    return host + port + urllib.parse.unquote(parts.path).rstrip("/") + query
+
+
+def check_at_original(url: str, long_link: str, saved_from: list[str]) -> None:
+    """快照的原网址（写在完整地址里，或快照页顶部「Saved from」「Redirected from」）要和请求的一致，否则报错。"""
+    match = re.match(r"https?://archive\.[a-z]+/[\d.\-]+/(.+)", long_link)
+    originals = [o for o in [match.group(1) if match else "", *saved_from] if o]
+    if comparable_url(url) not in {comparable_url(o) for o in originals}:
+        raise ArchiveMismatch(f"快照对不上：请求的是 {url}，得到的是 {originals[0] if originals else long_link}，没有采用")
+
+
+AT_HOME = "https://archive.ph/"
+AT_PAGE = """JSON.stringify({
+  text: document.body ? document.body.innerText.slice(0, 400) : '',
+  form: !!(document.querySelector('#url') && document.querySelector('#submiturl')),
+  s: (document.querySelector('#SHARE_SHORTLINK') || {}).value || '',
+  l: (document.querySelector('#SHARE_LONGLINK') || {}).value || '',
+  from: [...document.querySelectorAll('#HEADER input[type=text], #HEADER input[name=q]')].map(i => i.value)
+    .filter(v => /^https?:/.test(v)),
+  old: [...document.querySelectorAll('a[href]')].map(a => a.href)
+    .filter(h => /^https?:\\/\\/archive\\.[a-z]+\\/[A-Za-z0-9]{4,6}$/.test(h))
+})"""
 
 
 def at_save(url: str) -> tuple[str, str]:
     """在 agent-browser 的窗口里提交到 archive.today，返回 (完整地址, 短地址)。"""
-    ab_open("https://archive.ph/")
-    ab_eval(f"document.querySelector('#url').value = {json.dumps(url)}; document.querySelector('#submiturl').submit(); 1")
-    notified = False
-    deadline = time.time() + 900
-    while time.time() < deadline:
-        time.sleep(5)
-        current = ab("get", "url")
-        text = str(ab_eval("document.body ? document.body.innerText.slice(0, 400) : ''"))
-        if any(m in text for m in ("One more step", "security check", "Just a moment")):
-            if not notified:
-                notify("请在 agent-browser 的窗口里完成 archive.today 的人机验证")
-                log("archive.today 要求人机验证，等你在 agent-browser 的窗口里完成……")
-                notified = True
-            continue
-        if "/wip/" in current:
-            continue
-        links = ab_eval(
-            "JSON.stringify({s:(document.querySelector('#SHARE_SHORTLINK')||{}).value||'',"
-            "l:(document.querySelector('#SHARE_LONGLINK')||{}).value||'',"
-            "old:[...document.querySelectorAll('a[href]')].map(a=>a.href)"
-            ".filter(h=>/^https?:\\/\\/archive\\.[a-z]+\\/[A-Za-z0-9]{4,6}$/.test(h))})"
-        )
-        links = json.loads(links) if isinstance(links, str) and links.startswith("{") else links
-        if isinstance(links, dict) and links.get("s") and links.get("l"):
-            fix = lambda u: re.sub(r"^https?://archive\.[a-z]+/", "https://archive.today/", u)  # noqa: E731
-            return fix(links["l"]), fix(links["s"])
-        if isinstance(links, dict) and links.get("old") and "/submit" in current:
-            # 已经有人存过：打开最新的那份存档读取地址。
-            ab("open", links["old"][0])
-    raise RuntimeError("archive.today 存档超时（15 分钟）。")
+    with BrowserTab() as tab:
+        tab.open(AT_HOME)
+        notified = submitted = False
+        failures = 0
+        deadline = time.time() + 900
+        while time.time() < deadline:
+            time.sleep(5)
+            try:
+                current = tab.url()
+                page = json.loads(tab.eval(AT_PAGE) or "{}")
+                failures = 0
+            except (RuntimeError, ValueError, subprocess.TimeoutExpired):
+                # 网页正在跳转时读取会失败，下一轮再读；一直失败说明窗口被关了
+                failures += 1
+                if failures >= 6:
+                    raise
+                continue
+            if any(m in page.get("text", "") for m in ("One more step", "security check", "Just a moment")):
+                if not notified:
+                    notify("请在 agent-browser 的窗口里完成 archive.today 的人机验证")
+                    log("archive.today 要求人机验证，等你在 agent-browser 的窗口里完成……")
+                    notified = True
+                continue
+            if "/wip/" in current:
+                continue
+            if page.get("s") and page.get("l"):
+                check_at_original(url, page["l"], page.get("from") or [])
+                fix = lambda u: re.sub(r"^https?://archive\.[a-z]+/", "https://archive.today/", u)  # noqa: E731
+                return fix(page["l"]), fix(page["s"])
+            if page.get("form") and not submitted:
+                # 首页可能先出现人机验证，所以等看到表单再提交
+                tab.eval(f"document.querySelector('#url').value = {json.dumps(url)}; document.querySelector('#submiturl').submit(); 1")
+                submitted = True
+            elif page.get("old") and "/submit" in current:
+                # 已经有人存过：打开最新的那份存档读取地址。
+                tab.open(page["old"][0])
+        raise RuntimeError("archive.today 存档超时（15 分钟）。")
 
 
 # ---------------------------------------------------------------- 元数据与 Zotero
@@ -443,6 +551,7 @@ class Source:
     at: tuple[str, str] | None = None
     verdict: Verdict | None = None
     notes: list[str] = field(default_factory=list)
+    mismatch: bool = False
     key: str = ""
 
 
@@ -460,15 +569,40 @@ def site_metadata(source: Source, html: str) -> None:
         source.title = source.title or (title.group(1) if title else "")
 
 
+def date_in_page(date: str, url: str, html: str) -> bool:
+    """网页或网址里确实写着这个日期。识别库找不到日期时会猜一个（例如 2018-01-01），不能直接用。"""
+    try:
+        day = dt.date.fromisoformat(date[:10])
+    except ValueError:
+        return False
+    y, m, d = day.year, day.month, day.day
+    if re.search(rf"(?<!\d){y}\s?(?:[-/.]|年)\s?0?{m}\s?(?:[-/.]|月)\s?0?{d}(?!\d)|(?<!\d){y}{m:02}{d:02}(?!\d)", url + "\n" + html):
+        return True
+    if re.search(rf"/{y}/?{m:02}[-/]?{d:02}(?!\d)", url):
+        return True
+    month = rf"{day:%b}[a-z]*\.?"
+    if re.search(rf"(?<!\d){d}(?:st|nd|rd|th)?\s+{month},?\s+{y}|{month}\s+0?{d}(?:st|nd|rd|th)?,?\s+{y}", html, re.I):
+        return True
+    # 隐藏的发布时间常写成 Unix 时间戳（秒或毫秒），按北京时间和 UTC 都算
+    for stamp in set(re.findall(r"(?<![\d.])(1\d{9})(?:\d{3})?(?![\d.])", html)):
+        for zone in (0, 8):
+            if dt.datetime.fromtimestamp(int(stamp), dt.timezone(dt.timedelta(hours=zone))).date() == day:
+                return True
+    return False
+
+
 def guess_metadata(source: Source, qwen: Qwen | None) -> None:
     if source.body and not is_pdf(source.body, source.content_type):
-        site_metadata(source, source.body.decode("utf-8", errors="replace"))
-        meta = trafilatura.extract_metadata(source.body.decode("utf-8", errors="replace"))
+        html = source.body.decode("utf-8", errors="replace")
+        site_metadata(source, html)
+        known_date = source.date  # 手动指定的，或网站专门规则读到的，不用再核对
+        meta = trafilatura.extract_metadata(html)
         if meta:
             source.title = source.title or (meta.title or "")
             source.author = source.author or (meta.author or "")
             source.site = source.site or (meta.sitename or "")
-            source.date = source.date or (meta.date or "")
+            if not source.date and meta.date and date_in_page(meta.date, source.url, html):
+                source.date = meta.date
         if qwen and not (source.author and source.site and source.date) and qwen.available():
             try:
                 answer = qwen.ask(
@@ -477,12 +611,17 @@ def guess_metadata(source: Source, qwen: Qwen | None) -> None:
                     f"网址：{source.url}\n已知：标题={source.title}；作者={source.author}；网站={source.site}；日期={source.date}\n\n"
                     + page_text(source.body)[:3000],
                 )
-                source.title = source.title or answer.get("title", "")
-                source.author = source.author or answer.get("author", "")
-                source.site = source.site or answer.get("site", "")
-                source.date = source.date or answer.get("date", "")
+                source.title = source.title or str(answer.get("title") or "")
+                source.author = source.author or str(answer.get("author") or "")
+                source.site = source.site or str(answer.get("site") or "")
+                source.date = source.date or str(answer.get("date") or "")
             except (OSError, ValueError, KeyError) as error:
                 source.notes.append(f"Qwen 提取元数据失败：{error}")
+        if source.date and source.date != known_date and not date_in_page(source.date, source.url, html):
+            source.notes.append(f"识别到的日期 {source.date} 在网页里找不到依据，没有采用")
+            source.date = ""
+        if not source.date:
+            source.notes.append("没有识别到可靠的发布日期，日期留空；网页上有日期的话用 --date 指定")
     source.title = re.sub(r"\s+(?=[（《「〈])|(?<=[）》」〉])\s+", "", source.title.strip())
     if not source.title:
         source.title = urllib.parse.unquote(urllib.parse.urlsplit(source.url).path.rsplit("/", 1)[-1]) or source.url
@@ -548,7 +687,8 @@ def process(source: Source, keys: dict, qwen: Qwen, skip_at: bool) -> None:
         try:
             rendered = browser_fetch(source.url)
             source.body = rendered if rendered and not looks_blocked(rendered) else None
-        except (OSError, subprocess.TimeoutExpired):
+        except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:
+            log(f"  浏览器打开失败：{error}")
             source.body = None
         if source.body is None:
             source.notes.append("原网页在浏览器里也打不开正文；Zotero 里没有本地快照，需要手动补")
@@ -605,6 +745,9 @@ def process(source: Source, keys: dict, qwen: Qwen, skip_at: bool) -> None:
         try:
             log(f"archive.today：{source.url}")
             source.at = at_save(source.url)
+        except ArchiveMismatch as error:
+            source.mismatch = True
+            source.notes.append(f"archive.today {error}")
         except (RuntimeError, OSError, subprocess.TimeoutExpired) as error:
             source.notes.append(f"archive.today 失败：{error}")
     if not source.ia and not source.at:
@@ -653,9 +796,10 @@ def main() -> None:
 
     folder = zotero_folder(args.page, args.zotero_folder)
     if not args.no_zotero:
-        collection = zot.ensure_collection(folder)
-        for source in [main_source, *attachments]:
-            source.key = save_to_zotero(source, collection, accessed)
+        with machine_lock("zotero"):
+            collection = zot.ensure_collection(folder)
+            for source in [main_source, *attachments]:
+                source.key = save_to_zotero(source, collection, accessed)
 
     print(f"Zotero 文件夹：{folder}")
     for source in [main_source, *attachments]:
@@ -669,6 +813,8 @@ def main() -> None:
     if not args.no_zotero:
         print("\n相关链接：" if args.related else "\n脚注：")
         print(footnote_mod.footnote(main_source.key, [s.key for s in attachments], args.page, args.related))
+    if any(source.mismatch for source in [main_source, *attachments]):
+        sys.exit("archive.py: archive.today 的快照和请求的网址对不上，见上面的「注意」。")
 
 
 if __name__ == "__main__":
