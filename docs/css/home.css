@@ -9,7 +9,6 @@ body:has(.gg-hero) :is(.gg-search, .gg-search-toggle) {
 
 .md-typeset .gg-hero {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: 1.6rem;
     padding: 2.4rem;
@@ -19,7 +18,7 @@ body:has(.gg-hero) :is(.gg-search, .gg-search-toggle) {
 }
 
 .md-typeset .gg-hero__text {
-    flex: 999 1 22rem;
+    flex: 1 1 0;
     min-width: 0;
 }
 
@@ -51,12 +50,8 @@ body:has(.gg-hero) :is(.gg-search, .gg-search-toggle) {
     margin-top: 1rem;
 }
 
-/* 右边的站点标志：放在 MD3 Expressive 风格的波浪圆形里 */
-.md-typeset .gg-hero__art {
-    flex: 1 1 8rem;
-    max-width: 11rem;
-    margin: 0 auto;
-}
+/* 右边的站点标志：放在 MD3 Expressive 风格的波浪圆形里。宽度固定、整块不换行，标志不会掉到文字下面 */
+.md-typeset .gg-hero__art { flex: 0 0 8rem; }
 
 .md-typeset .gg-hero__art > svg { display: block; width: 100%; height: auto; }
 
