@@ -56,7 +56,7 @@
     return 4;
   }
 
-  // 同义词（search-synonyms.txt）：把搜索词里的写法逐个换成同组的其它写法，合并各次的结果，
+  // 同义词（scripts/search-synonyms.txt）：把搜索词里的写法逐个换成同组的其它写法，合并各次的结果，
   // 再只留下构建时核对过、确实含有其中一种写法的页面。
   async function searchAll({ pagefind, pages, synonyms }, query, filters) {
     let queries = [query];
