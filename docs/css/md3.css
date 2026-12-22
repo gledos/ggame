@@ -350,6 +350,7 @@
    组的两端是圆头，中间的角是小圆角；选中的那个整个变圆，换成主色。 */
 .md-typeset .gg-button-group {
     display: flex;
+    flex-wrap: wrap;  /* 翻译成外文后按钮变宽，放不下就换行 */
     gap: .1rem;
 }
 
