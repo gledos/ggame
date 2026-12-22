@@ -277,6 +277,8 @@ ggame/censorship/内容分级/电视/電視節目分級處理辦法/旧版_輔.s
 ggame/censorship/内容分级/电视/電視節目分級處理辦法/旧版_限.svg,155,140
 ggame/censorship/内容分级/网络/電腦網路內容分級處理辦法/限2.jxl,400,646
 ggame/company/Adobe/Behance/Behance_logo.svg,1233,229
+ggame/company/Amazon/Kindle/logo-white.svg,264,152
+ggame/company/Amazon/Kindle/logo.svg,264,152
 ggame/company/Apple/available-iPhone-Xs-and-Xs-Max.jxl,1920,1080
 ggame/company/Google/Google_2015_logo.svg,1000,329
 ggame/company/Google/Google翻译/Google_Translate_logo.svg,998,998
@@ -288,7 +290,10 @@ ggame/company/玛氏食品/Mars_Incorporated_2019_logo.svg,1024,302
 ggame/company/玛氏食品/snickers-5.svg,2500,606
 ggame/company/百度/百度搜索/Baidu.svg,231,79
 ggame/company/百度/百度软件中心/logo.svg,1450,367
+ggame/company/百度/贴吧/logo.jxl,256,256
+ggame/company/百度/贴吧/post-unavailable.jxl,580,424
 ggame/company/网易/网易云音乐/NetEase_Music_icon.jxl,230,230
+ggame/company/网易/网易云音乐/ip-location.jxl,471,389
 ggame/company/腾讯/QQ/qq-3.jxl,209,96
 ggame/company/雅虎/logo.svg,1000,277
 ggame/cp28/flag.webp,625,409
@@ -677,11 +682,17 @@ ggame/punish/银川翻墙/1.webp,1080,608
 ggame/punish/银川翻墙/2.webp,1080,608
 ggame/research/WC640.webp,978,568
 ggame/rule/行业规范/关于规范使用汉字的倡议/百家号.jxl,1080,2218
+ggame/serviceprovider/Cloudflare/logo-white.svg,101,34
+ggame/serviceprovider/Cloudflare/logo.svg,101,34
+ggame/serviceprovider/jsDelivr/logo-white.svg,180,50
+ggame/serviceprovider/jsDelivr/logo.svg,180,50
 ggame/serviceprovider/汉化组/脸肿汉化组/logo.jxl,184,184
 ggame/software/Duolingo.webp,304,600
 ggame/software/Feedly/logo.svg,400,360
 ggame/software/Signal/logo.svg,160,160
 ggame/software/inoreader/logo.jxl,512,512
+ggame/software/notepad_plus_plus/logo-white.svg,607,525
+ggame/software/notepad_plus_plus/logo.svg,607,525
 ggame/software/脑洞键盘/420-logo.webp,420,420
 ggame/sound/閃靈(乐团)/photo.jxl,1200,799
 ggame/ssss_dynazenon/无纹身.webp,580,363
@@ -721,6 +732,7 @@ ggame/video/虹猫蓝兔/poster.jxl,448,672
 ggame/video/鬼灭之刃/2872134-PH.webp,800,450
 ggame/video/鬼灭之刃/2872135-PH.webp,800,450
 ggame/video/鬼灭之刃/poster.jxl,640,892
+ggame/website/Gitee/logo.svg,72,72
 ggame/website/NGA/logo.jxl,256,256
 ggame/website/Pinterest/pinterest-5.svg,2500,617
 ggame/website/Reddit/logo-white.svg,599,167
@@ -733,6 +745,8 @@ ggame/website/vpixiv/logo.jxl,300,100
 ggame/website/哔哩哔哩弹幕网/Bilibili_Logo_Blue.svg,374,171
 ggame/website/哔哩哔哩弹幕网/bilibili.jxl,480,640
 ggame/website/哔哩哔哩弹幕网/original_w480.jxl,480,672
+ggame/website/好奇心日报/logo-white.svg,1024,1024
+ggame/website/好奇心日报/logo.svg,1024,1024
 ggame/website/知乎/Zhihu_logo.svg,640,300
 ggame/website/萌娘百科/ZhMoegirl15.2.jxl,150,150
 ggame/website/豆瓣网/Douban_logo.svg,548,116
