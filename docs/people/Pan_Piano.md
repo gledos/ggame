@@ -1,7 +1,7 @@
 ---
 title: Pan Piano
 description: "台湾 YouTuber Pan Piano 以 Cosplay 弹奏动漫音乐走红。她因演奏《我的英雄学院》、自称台湾人和推特上的「台日友好」而被哔哩哔哩用户指「辱华」，2020年9月 她在该平台的视频全部消失。"
-date: "2026-12-22T17:51:22"
+date: "2026-12-22T17:52:48"
 search_aliases: [PanPiano, 小p, 小潘]
 tags:
 - youtuber
@@ -12,6 +12,8 @@ dateCreated: "2020-10-02T13:29:52"
 ## 简介
 
 > [!summary inline end]+ Pan Piano
+>
+> ![Pan Piano](https://media.gledos.science/ggame/people/Pan_Piano/photo.jxl){ id="fnref:pphoto" data-footnote="pphoto" }
 >
 > <div markdown=1 class="infobox">
 >
@@ -65,6 +67,8 @@ PTT 上的一篇帖子说，她还发过写着「爆豪真可愛」的动态，�
 > +   [【情報】對岸開燒「Pan Piano」辱華 舉報者卻被Bilibili網友嗆爆：想看奶就閉嘴 @場外休憩區 哈啦板 - 巴哈姆特](https://web.archive.org/web/20201002141529/https://forum.gamer.com.tw/C.php?bsn=60076&snA=5732889)
 > +   [Pan Piano 粉丝言论收集 一](https://web.archive.org/web/20201002140546/http://peco-img.uc.cn/image/humor/unk/ugc/Y2NDA4NgMTA5OTc/fb1db03c27410ccdaf5df370a42bf6ad?uid=humor&ts=1596354947294&sign=00d9f85748902b015d0d412f1a39e231)
 > +   [Pan Piano 粉丝言论收集 二](https://web.archive.org/web/20201002140543/http://peco-img.uc.cn/image/humor/unk/ugc/Y2NDA4NgMTA5OTc/982c63d0c4a0128767f50101914dd7cf?uid=humor&ts=1598512831439&sign=d1412b3f0013d7b4b65b8167249de899)
+
+[^pphoto]: 《[Pan Piano](https://zh.wikipedia.org/wiki/File:Pan_Piano.png)》, 维基百科.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20260108022040/https://zh.wikipedia.org/wiki/File:Pan_Piano.png)）
 
 [^pwiki]: 《[Pan Piano](https://zh.wikipedia.org/w/index.php?title=Pan_Piano&oldid=93618216)》, 维基百科.（参照 2026-12-22）
 
