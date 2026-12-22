@@ -1,7 +1,7 @@
 ---
 title: 文字
 description: "文字板块整理书籍和其他文字作品的出版、内容修改与流通记录，并为篇幅较短的作品保留集中查阅的入口。"
-date: "2025-05-22T23:39:15"
+date: "2026-12-22T17:51:22"
 dateCreated: "2021-08-21T19:10:08"
 exclude_from_blog: true
 icon: material/text
@@ -281,3 +281,20 @@ text 即文字，一些书籍、文章等文字类型的内容，会被收录到
 2025年5月21日，有人观察到豆瓣上的《看见》书籍页面被删除。[^92102]
 
 [^92102]: 李老师不是你老师, 「[5月21日，知名记者、主持人柴静的自传《看见》的豆瓣页面已被删除……](https://x.com/whyyoutouzhele/status/1925486933855392102)」, X (formerly Twitter), 2025-05-22. (参照 2025-05-22).
+
+### 新编学生字典
+
+人民教育出版社的《新编学生字典》在「自」字下收了「自慰」，却没有收「自由」，2015 年就有媒体报道。出版社负责人当时回应，「自我安慰也是自慰」，字典不可能列出所有词语。[^zcd]
+
+2019年4月，这件事再次引起讨论。自由亚洲电台的记者下载电子版查证，「自」字下有「自卑」「自豪」「自尊」等词，仍然没有「自由」。[^rfa]
+同月有家长反映，孩子学校发的 2018年12月 印刷的第 2 版里仍有「自慰」。[^zcd]
+
+没有收「自由」的原因不明，受访学者认为，可能是编辑疏忽，也可能是官方要求。[^rfa]
+
+> [!abstract]+ 相关链接
+>
+> +   [中国有没有官方编撰的，权威的网络字典或词典？](https://web.archive.org/web/20210728131053/https://www.zhihu.com/question/37704418), 知乎.
+
+[^zcd]: 高杨, 《[学生字典现惹争议词语 性教育何时能走在阳光下？](https://cn.chinadaily.com.cn/a/201904/20/WS5cba5797a310e7f8b1577c24.html)》, 中国日报网, 2019-04-20.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222093854/https://cn.chinadaily.com.cn/a/201904/20/WS5cba5797a310e7f8b1577c24.html)）
+
+[^rfa]: 乔龙, 《[中国《新编学生字典》有“自慰”无“自由”](https://www.rfa.org/mandarin/yataibaodao/renquanfazhi/ql2-04122019100915.html)》, 自由亚洲电台, 2019-04-12.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201108003717/https://www.rfa.org/mandarin/yataibaodao/renquanfazhi/ql2-04122019100915.html)）

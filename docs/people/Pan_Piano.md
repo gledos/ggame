@@ -1,70 +1,97 @@
 ---
 title: Pan Piano
-description: "Pan Piano 是 YouTuber 小p的频道，以 Cosplay 动画角色并弹奏对应钢琴曲为特色。页面记录其《我的英雄学院》演奏视频删除、因直称「日台友好」引发争议、B站封面审核双重标准，以及最终视频与动态全部消失的事件。"
-date: "2022-10-03T16:42:52"
+description: "台湾 YouTuber Pan Piano 以 Cosplay 弹奏动漫音乐走红。她因演奏《我的英雄学院》、自称台湾人和推特上的「台日友好」而被哔哩哔哩用户指「辱华」，2020年9月 她在该平台的视频全部消失。"
+date: "2026-12-22T17:51:22"
+search_aliases: [PanPiano, 小p, 小潘]
 tags:
 - youtuber
+- 哔哩哔哩
 dateCreated: "2020-10-02T13:29:52"
 ---
 
 ## 简介
 
-Pan Piano 是由 YouTuber 小p经营的频道。小p是钢琴家与 Cosplayer，以 Cosplay 成动画角色并用钢琴弹奏该作品的动画音乐为特色。 [^wiki]
+> [!summary inline end]+ Pan Piano
+>
+> <div markdown=1 class="infobox">
+>
+> | 名称 | Pan Piano（小p） |
+> | --- | --- |
+> | 地区 | 台湾 |
+> | 内容 | Cosplay、钢琴演奏 |
+> | 哔哩哔哩 | 2020年9月 视频全部消失 |
+>
+> </div>
 
-[^wiki]: 《[Pan Piano](https://zh.wikipedia.org/wiki/Pan_Piano)》, 维基百科，自由的百科全书. 2022-08-21. 参照: 2022-10-03. [Online].
+Pan Piano 是台湾 YouTuber 小p经营的频道，她扮演动漫、游戏角色，并弹奏相应作品的音乐。频道注册于 2016年7月，2020年4月 开始在演奏时 Cosplay 后走红。[^pwiki]
+2021年5月，她在 YouTube 有 237 万多人订阅。[^set]
 
 ## 我的英雄学院
 
-2020年3月左右，Pan Piano 上传了动画我的英雄学院的钢琴演奏音乐，视频简介里似乎还有「爆豪好可爱」这样的文字，[^pFwPe][^peCTQ] 不过遇上了2020年2月3日开始在韩国以及大陆流行起来的反对我的英雄学院运动，结果是这个视频在随后一段时间删除了，尚不清楚这是拥有者或是平台方做的。
+2020年3月，Pan Piano 上传了动画《我的英雄学院》歌曲的演奏视频。当时大陆网友正在抵制这部作品。
+视频受到围攻后，她很快删除了视频。[^et1] 一篇指责她的哔哩哔哩专栏说，视频简介写了「爆豪真可爱。」（爆豪是作品中的角色），视频在哔哩哔哩很快下架，在 YouTube 上还在。[^pFwPe] 另一篇专栏指责她「大量拉黑删评」。[^peCTQ]
+PTT 上的一篇帖子说，她还发过写着「爆豪真可愛」的动态，那条动态很快就不见了，不清楚是她自己删的，还是被举报后删除的。[^ptt1]
 
-[^pFwPe]: [panpiano:爆豪真可爱](https://archive.vn/pFwPe "https://www.bilibili.com/read/cv5353312/"), 哔哩哔哩.
+## 「我是住在台湾的台湾人」
 
-[^peCTQ]: [b站油管胎毒up，panpiano ，ri台友好，小英雄辱华，大量拉黑删评](https://archive.vn/peCTQ "https://www.bilibili.com/read/cv6478708/"), 哔哩哔哩.
+2020年5月，哔哩哔哩专栏文章《panpiano:我一直都不是中国人啊》指责她是「TD分子」（TD 即「台独」）。文章列出的证据是她在推特上写过「我是住在台灣的台灣人」和「台日友好」，还感谢过「中國粉絲」，说明她把中国和台湾「区分开」。[^et1][^VfUy7]
+文章下面有不少哔哩哔哩用户反驳：「她只说她自己是台湾人了，哪里说自己不是中国人」「想看奶就闭嘴」。[^et1]
+6月，又有网友发现一个名为「陈睿」的账号关注了她。陈睿是哔哩哔哩的董事长，不过没有证实这是他本人的账号。[^et2]
 
-## 日台友好
-
-2019年3月，Pan Piano 在推特上发表了推文，可能数次提到了日台友好。[^79997]
-
-[^79997]: Dean, 《[業配手遊！Pan Piano喊「台日友好」陸玩家氣炸 網：翻牆罵辱華](https://web.archive.org/web/20210621185413/https://www.ttshow.tw/article/79997)》, 台灣達人秀TTshow, 2021-05-14. (参照 2022-10-03).
-
-随后在 2021年5月，一部分热情的网友不能接受 Pan Piano 直称台湾，即使 Pan Piano 没有发表任何主张台湾独立的话语。也让许多大陆的 [天下布魔](/game/天下布魔.md) 玩家在游戏中发布反对台湾独立的政治言论，以及出现了退坑热潮，[^20163] 因为天下布魔游戏厂商与 Pan Piano 合作推出了游戏音乐。[^936942]
-
-[^20163]: gm79227922 (mr.r), 《[[辱華] 天下布魔支持TD引發大佬退坑潮？](https://web.archive.org/web/20210730224557/https://www.ptt.cc/bbs/C_Chat/M.1620520163.A.4F4.html)》, Ptt 批踢踢實業坊, 2021-05-09. (参照 2022-10-03).
-
-[^936942]: 陳又瑞, 《[和小Pan合作！台灣手遊被罵辱華 陸網友「翻牆玩」氣炸](https://web.archive.org/web/20220713214228/https://www.setn.com/News.aspx?NewsID=936942)》, 三立新聞網, 2021-05-10. (参照 2022-10-03).
-
-## 同一张图片的双重标准
-
-哔哩哔哩用户りすか发布的专栏文章，表示 Pan Piano 已经通过审核的视频封面，在保持原样的情况下，无法通过哔哩哔哩的审核，[^VfUy7] 这篇文章也在随后一段时间删除了，尚不清楚这是拥有者或是平台方做的。
-
-[^VfUy7]: [panpiano:我一直都不是中国人啊](https://archive.vn/VfUy7 "https://www.bilibili.com/read/cv6197010"), 哔哩哔哩.
+这篇专栏还抱怨哔哩哔哩的审核：同一张图片别人可以通过，作者自己提交就成了「低俗内容」。[^VfUy7] 这篇专栏后来也被删除，不清楚是作者还是平台删的。
 
 ## 视频与动态消失
 
-尚不清楚到底发生了什么，目前看来 Pan Piano 所有的视频以及动态消息都消失了。
+2020年9月，Pan Piano 在哔哩哔哩的视频全部消失。知乎用户说，她的认证也被撤销，但账号没有被封禁。[^zh1]
+当时她在哔哩哔哩有 70 多万粉丝。是她自己删的，还是平台下架的，说法不一。腾讯新闻的一篇自媒体文章说，她「涉及了不当言论」，删光视频退站，但没有写明是什么言论。[^qq1] 另一篇则说是哔哩哔哩下架的。[^qq2]
+据本页编者 2020年10月 的记录，她的动态也没有了，相簿还在，但都禁止评论。[^Wtjsp][^0WGzx]
 
-相册虽然还在，但都禁止评论。
+## 与天下布魔合作
 
-> [!abstract]+ 相关链接
+2021年5月，Pan Piano 为台湾手机游戏 [天下布魔](/game/天下布魔.md) 扮演角色并演奏游戏歌曲。大陆玩家因为她在推特上写过或点赞过「台日友好」，认定她是「台独」。[^tts][^set] 三立新闻网说，她从未就此表明政治立场。[^set]
+一些玩家把自己在游戏里的名字改成「原則問題絕不妥協」「抵制TD」，充值冲上排行榜后宣布退坑。[^set][^tts][^ptt2]
+这款游戏没有在大陆运营，他们要翻墙才能玩。[^set]
+
+## 相关内容
+
+> [!abstract]- 当时的讨论和报道（9）
 >
-> +   [青眼白龙好吃\(-ㅂ-)/ panpiano](https://archive.vn/Wtjsp "https://h.bilibili.com/81458699"), 哔哩哔哩相簿.
-> +   [【贺】小p的十万奖牌到家了!!!!好感动~~ 感谢所有的小伙伴们(｡>▽<｡)♡ panpiano](https://archive.vn/0WGzx "https://h.bilibili.com/21546631"), 哔哩哔哩相簿.
-> +   [如何看待B站up主panpiano所有视频下架？](https://web.archive.org/web/20201002135512/https://www.zhihu.com/question/420314777), 知乎.
-> +   [Panpiano视频被删除，网友拍手称：终于被删除了！](https://web.archive.org/web/20201002124907/https://new.qq.com/omn/20200913/20200913A00LK300.html), 腾讯新闻.
-> +   [因涉嫌不当言论，B站钢琴区70万粉Up主删光稿件退站！](https://web.archive.org/web/20201002125013/https://new.qq.com/rain/a/20200911A0I4UN00), 腾讯新闻.
+> +   [Pan Piano](https://zh.wikipedia.org/wiki/Pan_Piano)
+> +   [Re: [閒聊] panpiano對岸開燒？ - C_Chat | PTT Web](https://web.archive.org/web/20201002140033/https://pttweb.tw/s/gi79U)
+> +   [如何看待up主panpiano大火后所引发的关于支持《我的英雄学院》的争议？是否为水军有意为之？ - 知乎](https://web.archive.org/web/20201002135441/https://www.zhihu.com/question/397805036)
+> +   [如何看待up主panpiano大火后所引发的关于支持《我的英雄学院》的争议？是否为水军有意为之？ - 知乎](https://archive.is/HcLhc)
+> +   [超 "兇" 鋼琴 Youtuber 遭批台獨！竟引發中國鄉民倒戈相挺、直呼「眾所皆知，衣服越少防禦越高」！ - COOL-STYLE 潮流生活網](https://web.archive.org/web/20201002134117/https://www.cool-style.com.tw/wd2/archives/526235)
+> +   [如何评价B站up panpiano？ - 知乎](https://web.archive.org/web/20201002142326/https://www.zhihu.com/question/382596290)
+> +   [【情報】對岸開燒「Pan Piano」辱華 舉報者卻被Bilibili網友嗆爆：想看奶就閉嘴 @場外休憩區 哈啦板 - 巴哈姆特](https://web.archive.org/web/20201002141529/https://forum.gamer.com.tw/C.php?bsn=60076&snA=5732889)
+> +   [Pan Piano 粉丝言论收集 一](https://web.archive.org/web/20201002140546/http://peco-img.uc.cn/image/humor/unk/ugc/Y2NDA4NgMTA5OTc/fb1db03c27410ccdaf5df370a42bf6ad?uid=humor&ts=1596354947294&sign=00d9f85748902b015d0d412f1a39e231)
+> +   [Pan Piano 粉丝言论收集 二](https://web.archive.org/web/20201002140543/http://peco-img.uc.cn/image/humor/unk/ugc/Y2NDA4NgMTA5OTc/982c63d0c4a0128767f50101914dd7cf?uid=humor&ts=1598512831439&sign=d1412b3f0013d7b4b65b8167249de899)
 
-<!--
-[Re: [閒聊] panpiano對岸開燒？ - c_chat | PTT動漫區](https://web.archive.org/web/20201002140033/https://pttcomic.com/c_chat/M.1590521275.A.460.html)
-[Re: [閒聊] panpiano對岸開燒？ - C_Chat | PTT Web](https://web.archive.org/web/20201002140033/https://pttweb.tw/s/gi79U)
-[如何看待up主panpiano大火后所引发的关于支持《我的英雄学院》的争议？是否为水军有意为之？ - 知乎](https://web.archive.org/web/20201002135441/https://www.zhihu.com/question/397805036)
-[如何看待up主panpiano大火后所引发的关于支持《我的英雄学院》的争议？是否为水军有意为之？ - 知乎](https://archive.is/HcLhc)
-[超 "兇" 鋼琴 Youtuber 遭批台獨！竟引發中國鄉民倒戈相挺、直呼「眾所皆知，衣服越少防禦越高」！ - COOL-STYLE 潮流生活網](https://web.archive.org/web/20201002134117/https://www.cool-style.com.tw/wd2/archives/526235)
-[如何评价B站up panpiano？ - 知乎](https://web.archive.org/web/20201002142326/https://www.zhihu.com/question/382596290)
-[【情報】對岸開燒「Pan Piano」辱華　舉報者卻被Bilibili網友嗆爆：想看奶就閉嘴 @場外休憩區 哈啦板 - 巴哈姆特](https://web.archive.org/web/20201002141529/https://forum.gamer.com.tw/C.php?bsn=60076&snA=5732889)
-[本想大聲斥責Pan Piano　Bilibili董事長「忍不住訂閱她」　網笑：辱華變乳滑 | 胖丁呷麵 | 鍵盤大檸檬 | ETtoday新聞雲](https://web.archive.org/web/20200620160534/https://www.ettoday.net/dalemon/post/50614)
-[對岸開燒「Pan Piano」辱華　舉報者卻被Bilibili網友嗆爆：想看奶就閉嘴 | 胖丁呷麵 | 鍵盤大檸檬 | ETtoday新聞雲](https://web.archive.org/web/20200826022235/https://www.ettoday.net/dalemon/post/50458)
+[^pwiki]: 《[Pan Piano](https://zh.wikipedia.org/w/index.php?title=Pan_Piano&oldid=93618216)》, 维基百科.（参照 2026-12-22）
 
-[Pan Piano 粉丝言论收集 一](https://web.archive.org/web/20201002140546/http://peco-img.uc.cn/image/humor/unk/ugc/Y2NDA4NgMTA5OTc/fb1db03c27410ccdaf5df370a42bf6ad?uid=humor&ts=1596354947294&sign=00d9f85748902b015d0d412f1a39e231)
-[Pan Piano 粉丝言论收集 二](https://web.archive.org/web/20201002140543/http://peco-img.uc.cn/image/humor/unk/ugc/Y2NDA4NgMTA5OTc/982c63d0c4a0128767f50101914dd7cf?uid=humor&ts=1598512831439&sign=d1412b3f0013d7b4b65b8167249de899)
+[^set]: 陳又瑞, 《[和小Pan合作！台灣手遊被罵辱華 陸網友「翻牆玩」氣炸](https://www.setn.com/News.aspx?NewsID=936942)》, 三立新聞網, 2021-05-10.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220713214228/https://www.setn.com/News.aspx?NewsID=936942)）
 
--->
+[^et1]: 《[對岸開燒「Pan Piano」辱華 舉報者卻被Bilibili網友嗆爆：想看奶就閉嘴](https://www.ettoday.net/dalemon/post/50458)》, ETtoday新聞雲, 2020-05-27.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20200826022235/https://www.ettoday.net/dalemon/post/50458)）
+
+[^pFwPe]: 《[panpiano:爆豪真可爱](https://archive.is/pFwPe "https://www.bilibili.com/read/cv5353312/")》, 哔哩哔哩.（参照 2026-12-22）
+
+[^peCTQ]: 《[b站油管胎毒up，panpiano ，ri台友好，小英雄辱华，大量拉黑删评](https://archive.is/peCTQ "https://www.bilibili.com/read/cv6478708/")》, 哔哩哔哩.（参照 2026-12-22）
+
+[^ptt1]: Yuiwa1996, 《[Re: [閒聊] panpiano對岸開燒？](https://pttcomic.com/c_chat/M.1590521275.A.460.html)》, PTT 動漫區, 2020-05-27.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201002140033/https://pttcomic.com/c_chat/M.1590521275.A.460.html)）
+
+[^VfUy7]: りすか, 《[panpiano:我一直都不是中国人啊](https://archive.is/VfUy7 "https://www.bilibili.com/read/cv6197010")》, 哔哩哔哩.（参照 2026-12-22）
+
+[^et2]: 《[本想大聲斥責Pan Piano Bilibili董事長「忍不住訂閱她」 網笑：辱華變乳滑](https://www.ettoday.net/dalemon/post/50614)》, ETtoday新聞雲, 2020-06-05.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20200620160534/https://www.ettoday.net/dalemon/post/50614)）
+
+[^zh1]: 《[如何看待B站up主panpiano所有视频下架？](https://www.zhihu.com/question/420314777)》, 知乎.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201002135512/https://www.zhihu.com/question/420314777)）
+
+[^qq1]: 《[因涉嫌不当言论，B站钢琴区70万粉Up主删光稿件退站！](https://new.qq.com/rain/a/20200911A0I4UN00)》, 腾讯新闻, 2020-09-11.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201002125013/https://new.qq.com/rain/a/20200911A0I4UN00)）
+
+[^qq2]: 《[Panpiano视频被删除，网友拍手称：终于被删除了！](https://new.qq.com/omn/20200913/20200913A00LK300.html)》, 腾讯新闻, 2020-09-13.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201002124907/https://new.qq.com/omn/20200913/20200913A00LK300.html)）
+
+[^Wtjsp]: 《[青眼白龙好吃\(-ㅂ-)/ panpiano](https://archive.is/Wtjsp "https://h.bilibili.com/81458699")》, 哔哩哔哩相簿.（参照 2026-12-22）
+
+[^0WGzx]: 《[【贺】小p的十万奖牌到家了!!!!好感动~~ 感谢所有的小伙伴们(｡>▽<｡)♡ panpiano](https://archive.is/0WGzx "https://h.bilibili.com/21546631")》, 哔哩哔哩相簿.（参照 2026-12-22）
+
+[^tts]: Dean, 《[業配手遊！Pan Piano喊「台日友好」陸玩家氣炸 網：翻牆罵辱華](https://www.ttshow.tw/article/79997)》, 台灣達人秀TTshow, 2021-05-14.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210621185413/https://www.ttshow.tw/article/79997)）
+
+[^ptt2]: gm79227922, 《[[辱華] 天下布魔支持TD引發大佬退坑潮？](https://www.ptt.cc/bbs/C_Chat/M.1620520163.A.4F4.html)》, PTT, 2021-05-09.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210730224557/https://www.ptt.cc/bbs/C_Chat/M.1620520163.A.4F4.html)）
