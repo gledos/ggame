@@ -1,7 +1,7 @@
 ---
 title: 公司
 description: "按公司与组织查找游戏机、商店、软件和媒体服务的地区差异、内容变动与政策记录，包括微软、索尼和任天堂等专题。"
-date: "2025-10-04T17:31:20"
+date: "2026-12-22T20:32:59"
 dateCreated: "2021-08-12T21:08:56"
 exclude_from_blog: true
 icon: material/office-building
@@ -21,6 +21,19 @@ company 即公司，一些公司相关的内容会被收录到此版块（文件
 百事可乐公司对此表示：图像是在呼应迪拜的天际线，任何造成的冒犯都是意外。[^90311]
 
 [^90311]: BEN HARTMAN, 《[Pepsi scraps can after some say it evokes 9/11](https://web.archive.org/web/20230531090311/https://www.jpost.com/Features/In-Thespotlight/Pepsi-scraps-can-after-some-say-it-evokes-911)》, The Jerusalem Post | JPost.com, 2011-12-20. (参照 2025-01-12).
+
+### 屈臣氏「香港真係好靚」蒸馏水 {: data-search-aliases="Watsons, 百佳, 香港真係好靚" }
+
+2021年6月5日，屈臣氏蒸馏水推出「香港真係好靚」系列包装，一套四款，瓶身印有狮子山等香港风景，还有「不管散聚根在這裡」「有種精神叫堅持」等语句。[^apple]
+6月15日，有人在屈臣氏蒸馏水的脸书留言，说这些标语有暗语。屈臣氏否认，解释标语反映的是他们坚持环保的决心。[^apple]
+
+6月19日，香港和澳门的百佳超市突然把这个系列全部下架，便利店仍正常出售。员工收到的电邮要求立即收起，没有说明原因。[^apple]
+不少网民认为这是对政治敏感反应过度，「#香港真係好靚」成了热门标签。[^hkfpw]
+屈臣氏称，这是因应市场需求调整营销策略，没有直接回答下架的原因。[^hkfpw]
+
+[^apple]: 《[屈臣氏「香港真係好靚」蒸餾水 疑字句敏感 百佳突全線下架](https://hk.appledaily.com/breaking/20210619/NKFZMAHLIZFIXBDDLPF2CDGOYI/)》, 蘋果日報, 2021-06-19.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210623110621/https://hk.appledaily.com/breaking/20210619/NKFZMAHLIZFIXBDDLPF2CDGOYI/)）
+
+[^hkfpw]: Selina Cheng, *[‘#Hong Kong is very beautiful’ hashtag trends online after Watsons Water bottles taken off shelves](https://hongkongfp.com/2021/06/21/hong-kong-is-very-beautiful-hashtag-trends-online-after-watsons-water-bottles-taken-off-shelves/)*, Hong Kong Free Press, 2021-06-21.（参照 2026-12-22）
 
 ### 卫龙辣条擦边低俗
 
