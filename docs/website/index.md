@@ -1,7 +1,7 @@
 ---
 title: 网站
 description: "网站板块整理论坛、博客、社交平台及其他网站的内容管理、访问限制和运营变迁，收录月光博客、AcFun、CSDN 等条目。"
-date: "2026-12-22T10:19:12"
+date: "2026-12-22T10:31:18"
 dateCreated: "2021-08-12T21:09:29"
 exclude_from_blog: true
 icon: material/web
@@ -14,6 +14,22 @@ website 即网站，一些网站相关的内容会被收录到此版块（文件
 可以在 [下方](#条目清单) 查看最近更新的页面，或者到左边的树状列表，进行查看条目。
 
 ## 简易内容
+
+### 知性社区
+
+知性社区原名果壳性情，是果壳网旗下讨论性话题的社区，网址是 `sex.guokr.com`。2016年1月3日，首页还能打开。[^com80]
+1月6日，有用户发现网页返回 404，知性的其他页面也是如此，[^80210] 有人说手机 App 当时仍能使用。[^48521]
+同年 3月，百度也搜不到这个社区了。[^18512]
+
+有用户猜测是受到审查，也有人认为是果壳的技术故障或主动关闭，[^48521][^80210] 目前没有找到果壳的公开说明。
+
+[^com80]: 《[知性 最专业的情趣社区（原果壳性情）](http://sex.guokr.com:80/)》, 知性, 2016-01-03.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20160103162249/http://sex.guokr.com:80/)）
+
+[^80210]: 《[为什么果壳的「知性社区」今天访问出现 404 Not Found？](https://www.zhihu.com/question/39180210)》, 知乎, 2016-01-06.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20170206062458/https://www.zhihu.com/question/39180210)）
+
+[^48521]: 《[果壳的「知性社区」404 not found](http://v2ex.com/t/248521)》, V2EX, 2016-01-06.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20160308152607/http://v2ex.com/t/248521)）
+
+[^18512]: 《[怎么看待果壳关闭知性社区？](https://www.zhihu.com/question/40918512)》, 知乎, 2016-03-01.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20170206062228/https://www.zhihu.com/question/40918512)）
 
 ### 搜狐社区
 
