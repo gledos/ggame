@@ -12,7 +12,7 @@ uv run scripts/check_site.py
 python3 scripts/serve-preview.py
 ```
 
-构建脚本使用 uv 创建隔离环境，并为本地 Markdown 扩展 `extensions/category_listing.py`、`extensions/inline_callouts.py` 设置导入路径。静态文件生成于 `site/`。预览地址是 <http://127.0.0.1:8765/>。用一个不存在的深层地址可以测试自定义 404；预览服务应返回 HTTP 404 并显示 `overrides/404.html` 的内容。修改源文件后重新构建，再刷新预览。
+构建脚本使用 uv 创建隔离环境，并为本地 Markdown 扩展 `extensions/category_listing.py`、`extensions/inline_callouts.py` 设置导入路径。静态文件生成于 `site/`。预览地址是 <http://127.0.0.1:8765/>，要换端口就写在命令后面，例如 `python3 scripts/serve-preview.py 8766`。用一个不存在的深层地址可以测试自定义 404；预览服务应返回 HTTP 404 并显示 `overrides/404.html` 的内容。修改源文件后重新构建，再刷新预览。
 
 `mkdocs.yml` 末尾的「试过但没有采用的设置」注释记着以前试用过的插件和扩展，不参与构建。停用某个设置时，把它移到那里并写明原因，不要留在正文中间注释掉。
 
@@ -82,19 +82,34 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 
 构建时，`overrides/partials/content.html` 按名字取图标，未指定时使用 `theme.icon.logo`，把图形定义放进正文的 `#gg-controller`。页眉、手机抽屉和首页横幅都用 SVG 的 `xlink:href` 引用这一份图形，即时换页时图形随正文替换。不要改成普通 `href`，主题的即时导航会尝试给只读的 SVG 链接赋值。验证时从 Xbox 切到 Bing，再后退，确认站标随页面变化。
 
-浏览器标签页统一用 `docs/favicon-ggame.svg`，浅蓝底和深色手柄一起绘制。修改时同步更新 `docs/favicon.png` 和 `docs/favicon.ico`。
+浏览器标签页统一用 `docs/favicon-ggame.svg`，浅蓝底和深色手柄一起绘制。修改时同步更新 `docs/favicon.png`（192×192）和 `docs/favicon.ico`（16、32、48）。Google 搜索支持的图标格式里没有 SVG，并建议图标大于 48×48，所以 `mkdocs.yml` 的 `theme.favicon` 指向 PNG，SVG 由 `overrides/partials/favicon-svg.html` 另外声明，浏览器优先用它。图标地址不要常改。换图标后 Google 要几天到几周才会重新抓取，可以在 Search Console 对首页「请求编入索引」。
 
 ### 站内搜索
 
 站内搜索用 [Pagefind](https://pagefind.app/)，Zensical 自带的搜索在 `mkdocs.yml` 里关掉了（`search: enabled: false`）。原生搜索每个页面都要先下载 8 MB 的 `search.json`；Pagefind 把索引切成小块，一次搜索只下载几十到一两百 KB。构建脚本在 Zensical 之后依次运行：
 
 1.  `scripts/mark_pagefind_body.py` 给每页的 `<article>` 加 `data-pagefind-body`，Pagefind 只索引正文。重定向页、404 和条目索引页没有这个标记，不进索引。不在模板里包一层 div，是因为包裹层会让主题里 `.md-content__inner>pre` 这类直接子元素样式失效。
-2.  Pagefind 按 `pagefind.yml` 生成 `site/pagefind/`（约 16 MB，随网站一起发布），约 2 秒。Pagefind 是 Rust 写的预编译程序，用 uv 从 PyPI 装固定版本（`pagefind[extended]`，extended 版带中文分词），不需要 Node；升级时改 `build-preview.sh` 里的版本号。正文全部收录，只排除标签、日期、标题旁的 `#` 这类界面元素。旧的 `data-search-exclude` 标记（长法规提示框、`{data-search-exclude}` 小节）是原生搜索用的，Pagefind 不理会。审批名单页在 `overrides/partials/content.html` 里降权到 0.1，免得名单里的游戏名把条目页挤到后面。
-3.  `scripts/pagefind_titles.py` 生成 `pagefind/titles.json`（结果 id → 页面标题）。Pagefind 按词频排序，标题命中加分偏弱，搜索框用这张表把标题命中的结果排到前面。
+2.  Pagefind 按 `pagefind.yml` 生成 `site/pagefind/`（约 16 MB，随网站一起发布），约 2 秒。Pagefind 是 Rust 写的预编译程序，用 uv 从 PyPI 装固定版本（`pagefind[extended]`，extended 版带中文分词），不需要 Node；升级时改 `build-preview.sh` 里的版本号。正文全部收录，只排除标签、日期、标题旁的 `#` 这类界面元素，以及最近更新和条目清单（`.category-listing`，内容都是别的条目的标题和摘要）。旧的 `data-search-exclude` 标记（长法规提示框、`{data-search-exclude}` 小节）是原生搜索用的，Pagefind 不理会。审批名单页在 `overrides/partials/content.html` 里降权到 0.1，免得名单里的游戏名把条目页挤到后面。
+3.  `scripts/pagefind_titles.py` 生成 `pagefind/titles.json`（结果 id → 页面标题和别名）。Pagefind 按词频排序，标题命中加分偏弱，搜索框用这张表把标题命中的结果排到前面。别名写在 front matter 的 `search_aliases`，例如 WAPI 写了 `[Wi-Fi]`：搜索词和别名相同时，这一页排在最前（标题完全相同的页面仍在它前面）。比较时忽略大小写、空格和连字符。别名只影响排序，正文里没有的词仍然搜不到。
 
 搜索框在 `docs/js/search.js`，外观仿照原生：DOM 结构和类名照搬，样式 `docs/css/search-dialog.css` 是原生那份的副本，放在 Shadow DOM 里，颜色取自主题变量，跟着亮色、暗色切换。页头按钮在 `overrides/partials/header.html`（复制自 Zensical，只改了搜索按钮），样式在 `docs/css/search.css`。筛选栏的标签来自 `overrides/partials/tags.html` 的 `data-pagefind-filter="tag"`，结果下面的路径来自 `overrides/partials/path.html` 的 `data-pagefind-meta="path"`。快捷键：Ctrl/⌘+K、`/`、`s`、`f`。升级 Zensical 后对照新版的 `partials/header.html`、`partials/tags.html` 同步这两个副本。
 
+彩蛋写在 `search.js` 的 `EGGS`：搜索词去掉首尾空格后和键完全相等时，不查索引，结果区中央只显示对应的一句话，可以带站内链接。再加一条就多写一行。
+
 单键 s、f、/ 只在对话框关闭且未编辑文字时打开搜索。外层监听器拿到的目标可能是 Shadow DOM 宿主，要用 `composedPath()` 判断编辑状态。升级后逐字输入 `Steam`、`Minecraft` 和 `s/f`，再检查输入法选字、Esc、方向键和回车。
+
+### 浏览器自动翻译
+
+浏览器翻译会把正文的文字节点换成 `<font>`，也会改掉标题和按钮上的字。脚本不要靠页面上的文字判断状态或核对数据，用 `data-*` 属性、链接或 `aria-*`。`nav-lazy.js` 就是按链接核对侧栏的。按钮和标签的宽度要能随译文变长，放不下时换行。Google 翻译自己会跳过 `code` 和 `pre`。搜索对话框在 Shadow DOM 里，用 Google 翻译组件测试时没有被翻译。
+
+检查时可以在本地页面载入 Google 翻译组件，在 360px 宽下看有没有横向滚动，再试侧栏展开、换页、标签筛选和时间线筛选。
+
+### 键盘和读屏软件
+
++   `scripts/a11y_markup.py` 在构建后补标记：图标加 `aria-hidden`，标题旁的 `#` 不进 Tab 顺序，脚注编号念作「脚注 3」，「跳到正文」和进度条改成清楚的中文。
++   `docs/js/a11y.js` 管运行时的部分：窄屏抽屉的焦点和 `inert`，把 `label` 当按钮用时的空格键和展开状态，灯箱的名称、Tab 顺序和关闭后的焦点，以及换页播报。其它脚本要播报时调用 `window.ggAnnounce?.(文字)`，不要另建播报区。
++   升级 Zensical 或 GLightbox 后，只用键盘走一遍：抽屉、侧栏展开、设置、搜索、灯箱、黑幕、标签筛选、条目清单翻页。
++   2026-12 只用 Chromium 的无障碍树和键盘操作检查过，没有用真实的读屏软件测试。
 
 ### 网页存档与无脚本阅读
 
@@ -134,7 +149,7 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 
 改了 `requirements.txt` 里 Zensical 或 zensical-ui 的版本后，先跑 `./build-preview.sh` 和 `uv run scripts/check_site.py`，再在预览里逐项检查。下面这些都依赖主题的内部结构，升级可能悄悄弄坏它们：
 
-1.  **复制过来的模板**：用新版的同名文件对比 `overrides/partials/` 下的 `header.html`、`tags.html`、`nav-item.html`，把新版的改动合进来，保留标了「gg：」或注释说明的改动。`nav-data.html` 输出的数据结构要和 `nav-item.html` 的遍历方式一致（编号 `__nav_3_2_5` 按 `loop.index`，包括文件夹首页）。
+1.  **复制过来的模板**：用新版的同名文件对比 `overrides/partials/` 下的 `header.html`、`tags.html`、`nav-item.html`、`path.html`，把新版的改动合进来，保留标了「gg：」或注释说明的改动。`nav-data.html` 输出的数据结构要和 `nav-item.html` 的遍历方式一致（编号 `__nav_3_2_5` 按 `loop.index`，包括文件夹首页）。
 2.  **搜索**：`docs/css/search-dialog.css` 是从主题脚本里提取的原生搜索样式，按文件头的说明重新提取，只替换复制来的那一行，保留末尾 ggame 自己加的 MD3 部分。打开搜索框（⌘K）、输入、用上下键和回车跳转、按标签筛选，亮色和暗色都看一下。
 3.  **换页**：点几个站内链接，确认没有整页重载（页面不闪白、侧栏不跳）；浏览器前进、后退；点搜索结果。主题提供的 `window.document$`、`window.location$` 如果改名或去掉，`transition.js`、`nav-lazy.js` 等脚本会静默失效。
 4.  **转场**：在浏览器开发者工具里把网速调慢（Network → Slow 3G），点链接，应看到当前页面被黑条逐行涂掉，新页面到了再淡入；亮色、暗色都看一下。
