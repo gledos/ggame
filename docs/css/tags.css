@@ -35,7 +35,7 @@
     display: inline-block;   /* 让 scripts/tags_page.py 写的 min-width 生效 */
     margin-left: .3rem;
     font-size: var(--gg-font-label-m);
-    color: var(--gg-on-surface-variant);
+    color: color-mix(in srgb, currentcolor 75%, transparent);
     font-variant-numeric: tabular-nums;
 }
 

@@ -286,6 +286,8 @@
     font-weight: var(--gg-weight-label);
     line-height: 1;
 }
+/* 按钮和标签上的文字不能拖动选中 */
+.md-typeset :is(button, .gg-btn, .gg-text-btn, .gg-icon-btn, .gg-chip, a.gg-tag-chip), .md-typeset .tabbed-labels { -webkit-user-select: none; user-select: none; }
 /* 按下时从胶囊形（圆形）变成圆角方形，松手弹回，和连接按钮组一样。
    「标签」筛选按钮（category-listing.css）也在这里；标签页的「展开其余」在 tags.css，设置面板的在 settings.css，搜索对话框的在 search-dialog.css */
 .md-typeset :is(.gg-btn, .gg-text-btn, .gg-icon-btn, .gg-listing__filter-btn):active,
@@ -419,7 +421,7 @@
 .md-typeset .gg-tag-chip::before {
     content: "#";
     margin-right: .12em;
-    color: var(--gg-on-surface-variant);
+    color: color-mix(in srgb, currentcolor 75%, transparent);  /* 跟着文字变色，比文字浅一点 */
     font-weight: 400;
 }
 
