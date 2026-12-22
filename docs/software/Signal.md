@@ -1,7 +1,7 @@
 ---
 title: Signal
 description: "Signal 是端到端加密的即时通讯软件。2021 年 3 月起在大陆需要翻墙才能使用，2024 年 4 月又从 App Store 大陆区下架。"
-date: "2026-12-22T10:19:12"
+date: "2026-12-22T11:28:44"
 tags:
 - 即时通讯
 - gfw
@@ -85,6 +85,10 @@ Apple 称，公司因国家安全方面的关切被要求下架某些应用，�
 > +   《[不讓人民言論太自由？加密通訊軟體Signal疑似遭中國禁用](https://newtalk.tw/news/view/2021-03-16/549774)》, 新頭殼 Newtalk, 2021-03-16.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210316092346/https://newtalk.tw/news/view/2021-03-16/549774)）
 > +   Bang Xiao 萧邦, 「[Multiple contacts in mainand China just confirmed difficulties using #Signal app from Monday evening.](https://twitter.com/BangXiao_/status/1371681976638267400)」, Twitter, 2021-03-16.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210316085651/https://twitter.com/BangXiao_/status/1371681976638267400)）
 > +   GTAHarry, 《[Signal用戶報告在中國使用該聊天軟件出現困難](https://old.reddit.com/r/China_irl/comments/m625ii/signal用戶報告在中國使用該聊天軟件出現困難/)》, Reddit, 2021-03-16.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210318084119/https://old.reddit.com/r/China_irl/comments/m625ii/signal用戶報告在中國使用該聊天軟件出現困難/)）
+> +   Kevin Collier, *[As Trump bans WeChat, some in China turn to encrypted messaging app Signal](https://news.yahoo.com/trump-bans-wechat-china-turn-191700145.html)*, Yahoo News, 2020-08-07.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201007015708/https://news.yahoo.com/trump-bans-wechat-china-turn-191700145.html?guccounter=1&guce_referrer=aHR0cHM6Ly9ndWNlLnlhaG9vLmNvbS8&guce_referrer_sig=AQAAAHohZ1v0ev45IGwmGrJ-YlKsMBqX6fX7BPsxwUJnssJefPzCAuYHNb3Cq1SVaOQ1An7nhlJIwA3SLh_Lbt08kTHZYmNJZWJByJ5Ih_RSFWjIMYmqmJytb4SgDiIq2Mlqwh-va3-f7dqE_-bRGEta98D-MVQwJmPXNU1ed4HKIQCb)）
+> +   《[【Signal】外電：Signal疑似被中國禁用　需「翻牆」才可使用](https://inews.hket.com/article/2902488/【Signal】外電：Signal疑似被中國禁用　需「翻牆」才可使用?mtc=20023)》, 香港經濟日報, 2021-03-16.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210318084139/https://inews.hket.com/article/2902488/【Signal】外電：Signal疑似被中國禁用　需「翻牆」才可使用?mtc=20023)）
+> +   Dylan Hill, 《[尋找高度安全的通訊方式？放棄Telegram投奔Signal！](https://medium.com/@hahaquadrad/尋找高度安全的通訊方式-放棄telegram投奔signal-f5ee473bb179)》, Medium, 2019-06-26.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20200307040653/https://medium.com/@hahaquadrad/尋找高度安全的通訊方式-放棄telegram投奔signal-f5ee473bb179)）
+> +   《[Signal | 实在是不得不推荐的一款聊天软件](https://zhuanlan.zhihu.com/p/85935088)》, 知乎.（参照 2026-12-22, [Archive Today](https://archive.today/2020.10.07-013927/https://zhuanlan.zhihu.com/p/85935088 "https://archive.today/BK02M")）
 
 [^88953]: sisterphoebe, 《[Signal ios App 收不到手机验证码，为什么呢？短信和电话验证方式都试过，都收不到，这样就注册不了了。](https://www.v2ex.com/t/688953)》, V2EX, 2020-07-10.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201007015113/https://www.v2ex.com/t/688953)）
 

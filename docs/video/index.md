@@ -57,6 +57,10 @@ icon: material/file-video
 下架当天，网上流传一份聊天记录，其中有人称自己举报了这部动画，原因是某一集墙上挂的世界地图没有画对大陆的边界。[^40740]
 据说举报人只有 14 岁。有知乎用户认为，动画下架极可能与这次举报无关。[^33760]
 
+> [!abstract]+ 相关链接
+>
+> +   《[〈天使降临到我身边〉曾遭到举报下架，不是家长，而是14岁少年](http://www.cunman.com/new/5eea26cb489a48758a3f2aa03af9d21f)》, 存满娱乐网, 2020-04-30.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210322054148/http://www.cunman.com/new/5eea26cb489a48758a3f2aa03af9d21f)）
+
 [^0f8zd]: 艾看漫画, 《[B站一个月下架自查三百部动漫，这次大会员真该退了](https://k.sina.com.cn/article_6637725846_18ba3a89600100f8zd.html)》, 新浪看点, 2019-06-10.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210322054232/https://k.sina.com.cn/article_6637725846_18ba3a89600100f8zd.html)）
 
 [^moegi]: 《[天使降临到了我身边!](https://zh.moegirl.org.cn/zh-hans/天使降临到了我身边!#cite_note-1)》, 萌娘百科, 2020-11-12.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201116072249/https://zh.moegirl.org.cn/zh-hans/天使降临到了我身边!#cite_note-1)）
@@ -73,6 +77,10 @@ icon: material/file-video
 
 有观众认为删减的尺度难以理解，明显的性暗示台词原样保留，一些正常的片段却被删掉。[^05417] 评论里多次有人提到，优酷播出的版本没有删减。[^71188]
 也有观众为平台辩护，认为不删减就可能因为举报而整部下架，并批评满屏讨论删减的弹幕影响观看。[^55863]
+
+> [!abstract]+ 相关链接
+>
+> +   大帅比大雄, 《[关于对于B站深夜食堂鬼畜删减的一些心里话](https://www.bilibili.com/read/cv3875258/)》, 哔哩哔哩, 2019-10-31.（参照 2026-12-22, [Archive Today](https://archive.today/2021.02.22-020213/https://www.bilibili.com/read/cv3875258/ "https://archive.today/4i1vi")）
 
 [^05417]: 魔术狗MSG, 《[对不起，老板，我以后不会来这里吃饭了](https://www.bilibili.com/read/cv3905417/)》, 哔哩哔哩, 2019-11-05.（参照 2026-12-22, [Archive Today](https://archive.today/2021.02.22-021420/https://www.bilibili.com/read/cv3905417/ "https://archive.today/YMZnt")）
 

@@ -1,7 +1,7 @@
 ---
 title: Inoreader
 description: "RSS 阅读器 Inoreader 在 2017 年 10 月从 App Store 大陆区下架，2020 年 4 月起又无法在大陆直接访问，官方称这是继 2014 年后第二次被完全封锁。"
-date: "2026-12-22T11:16:15"
+date: "2026-12-22T11:28:44"
 tags:
 - rss
 - gfw
@@ -11,6 +11,8 @@ dateCreated: "2020-10-06T15:23:57"
 ## 简介
 
 > [!summary inline end]+ Inoreader
+>
+> ![Inoreader 标志](https://media.gledos.science/ggame/software/inoreader/logo.jxl){ id="fnref:logo" data-footnote="logo" }
 >
 > <div markdown=1 class="infobox">
 >
@@ -58,6 +60,13 @@ Inoreader 是一款 RSS 阅读器，可以在网页和手机上订阅、同步�
 
 2020年6月，有知乎用户写信询问后，官方提供了备用域名 `innoreader.com`，比原域名多一个字母 n。[^58831]
 
+## 相关内容
+
+> [!abstract]+ 相关链接
+>
+> +   《[如何看待最近多款RSS阅读器从国区App Store 下架？](https://www.zhihu.com/question/67349651)》, 知乎, 2017-10-30.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006135334/https://www.zhihu.com/question/67349651)）
+> +   《[358. inoreader打不开了](http://www.winature.com/?p=2534)》, 一介大叔.（参照 2026-12-22, [Archive Today](https://archive.today/2020.10.06-152335/http://www.winature.com/?p=2534 "https://archive.today/g8TJB")）
+
 [^33057]: Inoreader, 「[We received notice from @Apple that our app is removed from the Chinese @AppStore. …](https://twitter.com/Inoreader/status/922363626329133057)」, Twitter, 2017-10-23.（参照 2026-12-22, [Archive Today](https://archive.today/2017.10.24-145403/https://twitter.com/Inoreader/status/922363626329133057 "https://archive.today/vJ7ea")）
 
 [^54239]: 《[苹果从中国区应用商店下架 RSS 类应用](https://www.solidot.org/story?sid=54239)》, Solidot, 2017-10-24.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20171212000434/https://www.solidot.org/story?sid=54239)）
@@ -69,3 +78,5 @@ Inoreader 是一款 RSS 阅读器，可以在网页和手机上订阅、同步�
 [^38209]: Inoreader, 「[We are seeing our second complete chinese great firewall block since 2014. …](https://twitter.com/Inoreader/status/1245659240326238209)」, Twitter, 2020-04-02.（参照 2026-12-22, [Archive Today](https://archive.today/2020.10.06-135625/https://twitter.com/Inoreader/status/1245659240326238209 "https://archive.today/EYUmo")）
 
 [^58831]: 《[inoreader突然登录不上了，怎么办？](https://www.zhihu.com/question/384758831)》, 知乎, 2020-06-02.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006151734/https://www.zhihu.com/question/384758831)）
+
+[^logo]: *[File:Inoreader icon.png](https://commons.wikimedia.org/wiki/File:Inoreader_icon.png)*, Wikimedia Commons.（参照 2026-12-22）
