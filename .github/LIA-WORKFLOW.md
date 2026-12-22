@@ -67,7 +67,7 @@
 4.  在 Zotero 建文件夹和条目，加本地快照（网页或 PDF）和存档链接。
 5.  打印脚注。
 
-几个会话可以同时运行 `archive.py`。浏览器窗口和 Zotero 只有一份，脚本用 `scripts/archive/machine_lock.py` 自动排队，在自己新开的标签页里操作，用完关掉，不会盖掉已经打开的网页。archive.today 的快照会核对原网址，对不上时不采用，并以错误退出。在脚本以外手动操作 `ggame-archive` 窗口时也要排队，把要执行的命令写进一个脚本再运行：
+几个会话可以同时运行 `archive.py`。浏览器窗口和 Zotero 只有一份，脚本用 `scripts/archive/machine_lock.py` 自动排队，始终在同一个专用标签页（`ggame-archive-tab`）里跳转，不会盖掉别的标签页，也不会每次都把窗口抢到前台。archive.today 的快照会核对原网址，对不上时不采用，并以错误退出。在脚本以外手动操作 `ggame-archive` 窗口时也要排队，把要执行的命令写进一个脚本再运行：
 
 ```sh
 python3 scripts/archive/machine_lock.py browser -- 命令 参数…

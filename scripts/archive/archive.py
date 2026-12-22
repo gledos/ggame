@@ -156,21 +156,24 @@ def launch_options() -> list[str]:
 
 
 class BrowserTab:
-    """ggame-archive 窗口里自己的一个标签页。
+    """ggame-archive 窗口里存档专用的一个标签页。
 
     窗口只有一个，「当前标签页」也只有一个：几个进程同时用，就会读到别人的网页。所以整个使用期间占着
-    machine_lock，只在自己新开的标签页里操作，用完关掉，再切回原来的标签页。
+    machine_lock，只在专用标签页里操作，不动别的标签页。新开、关闭、切换标签页都会把窗口抢到前台，
+    所以这个标签页一直留着，每次在里面跳转，用完换成空白页；它被关掉了才重新开一个。
     """
+
+    label = "ggame-archive-tab"
 
     def __enter__(self) -> BrowserTab:
         self._lock = machine_lock("browser")
         self._lock.__enter__()
         try:
-            self.previous = next((t["tabId"] for t in self._tabs() if t.get("active")), "")
-            self.label = f"ggame-{os.getpid()}-{time.time_ns() % 10**9}"
-            self._command("tab", "new", "--label", self.label, "about:blank", options=launch_options(), timeout=120)
             if not any(t.get("label") == self.label for t in self._tabs()):
-                raise RuntimeError("agent-browser 没能打开新标签页")
+                self._command("tab", "new", "--label", self.label, "about:blank", options=launch_options(), timeout=120)
+                if not any(t.get("label") == self.label for t in self._tabs()):
+                    raise RuntimeError("agent-browser 没能打开新标签页")
+            self.open("about:blank")  # 上次可能中途退出，别把留下的网页当成这次的
         except BaseException:
             self._lock.__exit__(None, None, None)
             raise
@@ -179,10 +182,7 @@ class BrowserTab:
     def __exit__(self, *_exc) -> None:
         try:
             with contextlib.suppress(OSError, RuntimeError, subprocess.TimeoutExpired):
-                self._command("tab", "close", self.label)
-            if self.previous:
-                with contextlib.suppress(OSError, RuntimeError, subprocess.TimeoutExpired):
-                    self._switch(self.previous)
+                self.open("about:blank")
         finally:
             self._lock.__exit__(None, None, None)
 
