@@ -121,7 +121,8 @@ html:has(#gg-settings[open]) { overflow: hidden; }
 }
 .gg-settings-head strong { font-size: 1rem; font-weight: var(--gg-weight-title); }
 #gg-settings button, #gg-settings label { cursor: pointer; }
-#gg-settings button { border-radius: 2rem; min-height: var(--gg-btn-s); padding: 0 .8rem; color: var(--gg-primary); }
+#gg-settings button { border-radius: calc(var(--gg-btn-s) / 2); min-height: var(--gg-btn-s); padding: 0 .8rem; color: var(--gg-primary); transition: border-radius var(--gg-motion-shape); }
+#gg-settings button:active { border-radius: var(--gg-radius-s); }
 #gg-settings .md-icon { width: var(--gg-btn-s); padding: .45rem; color: var(--gg-on-surface-variant); }
 #gg-settings .md-icon svg { height: 1.1rem; width: 1.1rem; }
 #gg-settings fieldset { border: 0; min-width: 0; margin: .65rem 0; padding: 0; }
