@@ -1,7 +1,7 @@
 ---
 title: 人物
 description: "人物板块按人名整理作品、账号及公共言论受到限制的记录。除独立人物条目外，也收录篇幅较短的个案与原始出处。"
-date: "2026-12-22T17:52:48"
+date: "2026-12-22T20:33:07"
 tags:
 - 新浪微博
 - youtuber
@@ -521,3 +521,23 @@ people 即人物，一些人物、昵称或者一些组织。会被收录到此�
 [^GAHJ]: 夏晓茜, 《[被封630年的殷世航，是小丑还是商人](https://www.163.com/dy/article/GAHJI3JP05371CMM.html)》, 网易订阅.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210917023124/https://www.163.com/dy/article/GAHJI3JP05371CMM.html)）
 
 [^nbd]: 《[直播订婚变卖货！5小时吸金近半亿，800万粉丝网红被投诉23万次，账号被封](https://www.nbd.com.cn/articles/2021-05-18/1751400.html)》, 每日经济新闻, 2021-05-18.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210518082033/http://www.nbd.com.cn/articles/2021-05-18/1751400.html)）
+
+### PDD
+
+2021年4月 初，「新疆棉」风波期间，斗鱼主播 PDD 直播时，观众用弹幕提醒他：身上的巴黎世家 T 恤涉嫌辱华。他先后换上纪梵希和 Philipp Plein 的 T 恤，弹幕仍说「辱华」。[^pddcdt][^pddgc]
+PDD 怀疑观众在开玩笑，用搜索引擎一查，果然有 Philipp Plein 的辱华新闻，于是换上一件没有商标的睡衣，还要自证不是 H&M 或优衣库的衣服。[^pddcdt]
+
+据网易订阅的文章，之后又有观众说他穿的范思哲 T 恤「辱华」，他换上一件深 V 领上衣，结果被平台的超级管理员警告。[^pddv]
+
+> [!abstract]- PDD 相关网页（4）
+>
+> +   [PDD斗鱼直播穿了辱华品牌衣服，被水友提醒，换了三... - 豆瓣](https://web.archive.org/web/20210406114947/https://www.douban.com/group/topic/219200787/)
+> +   [PDD正玩游戏，观众一句“你衣服辱华了”，吓得PDD连换3次衣服！ - 网易订阅](https://archive.is/Hh3Ip "https://www.163.com/dy/article/G6TFMBHM054676SG.html")
+> +   [当PDD得知衣服牌子辱华，5分钟连换4件要裂开了！【主播安排下】0401 - 哔哩哔哩](https://archive.is/ccfRf "https://www.bilibili.com/video/BV1BB4y1P7Mf")
+> +   [当pdd得知自己穿的衣服辱华之后 立马换掉！ - 哔哩哔哩](https://archive.is/OEfth "https://www.bilibili.com/video/BV1Wi4y1P7SB")
+
+[^pddcdt]: 《[【麻辣总局】当“辱华”成为日常 游戏主播PDD当场换三件衣服](https://chinadigitaltimes.net/chinese/664441.html)》, 中国数字时代.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210404171348/https://chinadigitaltimes.net/chinese/664441.html)）
+
+[^pddgc]: 《[被指身穿涉嫌辱华品牌上衣，游戏主播PDD直播当场三换衣服](https://archive.is/IoG6B "https://user.guancha.cn/main/content?id=489512")》, 风闻.（参照 2026-12-22）
+
+[^pddv]: 爱玩游戏的冰子, 《[PDD继衣服“辱华”后，身穿深V装遭超管警告，PDD怒了：我男的啊](https://archive.is/GfoHI "https://www.163.com/dy/article/G6TK0HLJ054676SG.html")》, 网易订阅, 2021-04-06.（参照 2026-12-22）
