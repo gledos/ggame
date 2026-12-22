@@ -318,7 +318,7 @@ dateCreated: "2022-11-14T21:57:06"
 >
 > <img-comparison-slider markdown=1>
 > ![简中服 PV 00:05.876](https://media.gledos.science/ggame/ShareX/【蔚蓝档案】首曝PV——欢迎来到基沃托斯！.mp4_snapshot_00.05.876.jxl){: .off-glb slot="first" }
-> ![日服 PV 00:54.138](https://s3.tebi.io/ggame/ShareX/【ブルーアーカイブ%20-Blue%20Archive-】ティザーPV%20[0KFPtliRn_4].mkv_snapshot_00.54.138.jpg){: .off-glb slot="second" }
+> ![日服 PV 00:54.138](https://media.gledos.science/ggame/ShareX/【ブルーアーカイブ%20-Blue%20Archive-】ティザーPV%20[0KFPtliRn_4].mkv_snapshot_00.54.138.jxl){: .off-glb slot="second" }
 > </img-comparison-slider>
 
 公路地面上的日语「止まれ」变成了汉字「停车」，即使这是装饰性文字。
@@ -334,7 +334,7 @@ dateCreated: "2022-11-14T21:57:06"
 >
 > <img-comparison-slider markdown=1>
 > ![简中服 PV 00:15.933](https://media.gledos.science/ggame/ShareX/【蔚蓝档案】首曝PV——欢迎来到基沃托斯！.mp4_snapshot_00.15.933.jxl){: .off-glb slot="first" }
-> ![日服 PV 00:09.566](https://s3.tebi.io/ggame/ShareX/【蔚藍檔案】首支PV搶先曝光%20[Y0Dm7AF36-k].mkv_snapshot_00.09.566.jpg){: .off-glb slot="second" }
+> ![日服 PV 00:09.566](https://media.gledos.science/ggame/ShareX/【蔚藍檔案】首支PV搶先曝光%20[Y0Dm7AF36-k].mkv_snapshot_00.09.566.jxl){: .off-glb slot="second" }
 > </img-comparison-slider>
 
 左边的差异可以看出飞艇的归属 CRONOS SCHOOL OF JOURNALISM 被翻译为了「克罗诺斯新闻部」，
@@ -347,7 +347,7 @@ dateCreated: "2022-11-14T21:57:06"
 >
 > <img-comparison-slider markdown=1>
 > ![简中服 PV 00:26.097](https://media.gledos.science/ggame/ShareX/【蔚蓝档案】首曝PV——欢迎来到基沃托斯！.mp4_snapshot_00.26.097.jxl){: .off-glb slot="first" }
-> ![日服 PV 00:24.849](https://s3.tebi.io/ggame/ShareX/【蔚藍檔案】首支PV搶先曝光%20[Y0Dm7AF36-k].mkv_snapshot_00.24.849.jpg){: .off-glb slot="second" }
+> ![日服 PV 00:24.849](https://media.gledos.science/ggame/ShareX/【蔚藍檔案】首支PV搶先曝光%20[Y0Dm7AF36-k].mkv_snapshot_00.24.849.jxl){: .off-glb slot="second" }
 > </img-comparison-slider>
 
 车厢顶部的广告牌被修改，从原本的「百鬼夜行聯合學院」「夏日慶典」广告被修改为「基沃托斯」
@@ -361,7 +361,7 @@ dateCreated: "2022-11-14T21:57:06"
 >
 > <img-comparison-slider markdown=1>
 > ![简中服 PV 01:16.474](https://media.gledos.science/ggame/ShareX/【蔚蓝档案】首曝PV——欢迎来到基沃托斯！.mp4_snapshot_01.16.474.jxl){: .off-glb slot="first" }
-> ![日服 PV 00:15.182](https://s3.tebi.io/ggame/ShareX/【蔚藍檔案】首支PV搶先曝光%20[Y0Dm7AF36-k].mkv_snapshot_00.15.182.jpg){: .off-glb slot="second" }
+> ![日服 PV 00:15.182](https://media.gledos.science/ggame/ShareX/【蔚藍檔案】首支PV搶先曝光%20[Y0Dm7AF36-k].mkv_snapshot_00.15.182.jxl){: .off-glb slot="second" }
 > </img-comparison-slider>
 
 左侧学生信息里，简中服没有填写年龄，而国际服和日服都有。
