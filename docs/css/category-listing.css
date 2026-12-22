@@ -1,5 +1,5 @@
 /* 条目列表（extensions/category_listing.py 生成）：首页的「最近更新」和各板块首页的条目列表共用。
-   MD3 列表：整行可点，行末有 › 箭头；标题是链接色；宽屏两栏、窄屏一栏。 */
+   MD3 列表：整行可点，行末有 › 箭头；标题是链接色；手机一列，平板和电脑两列。 */
 
 /* 和下面的内容（脚注等）隔开；切页时滚到列表顶部，留出页头的高度 */
 .md-typeset .category-listing {
@@ -10,17 +10,15 @@
 /* 每一页是一块浅色大圆角面板（首页的「最近更新」只有一页） */
 .category-listing [data-blog-page]:not([hidden]) {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--gg-list-gap) var(--gg-list-pad);
     padding: var(--gg-list-pad);
     border-radius: var(--gg-radius-xl);
     background: var(--gg-surface-container-low);
 }
 
-/* 首页的「最近更新」按屏幕定列数：手机一列，平板和电脑两列。板块清单仍按自己的宽度排 */
-.recent-updates [data-blog-page]:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media screen and (max-width: 44.984375em) {
-    .recent-updates [data-blog-page]:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+    .category-listing [data-blog-page]:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* 没有脚本时把所有页都显示出来：写在列表 HTML 里的 <noscript><style> 中（extensions/category_listing.py）。
