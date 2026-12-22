@@ -13,6 +13,10 @@ website 即网站，一些网站相关的内容会被收录到此版块（文件
 
 可以在 [下方](#条目清单) 查看最近更新的页面，或者到左边的树状列表，进行查看条目。
 
+## 条目清单
+
+{{ blog_content website }}
+
 ## 简易内容
 
 ### 知性社区 {: data-search-aliases="果壳性情" }
@@ -306,7 +310,3 @@ website 即网站，一些网站相关的内容会被收录到此版块（文件
 > 请从受支持的服务位置登录 GitLab.com。如需更多信息或支持，请随时联系 saasmigration@gitlab.cn。
 
 [^99280]: notifier, 《[GitLab 60 天后会将位于中国大陆、香港和澳门地区的帐号进行自动删号操作](https://web.archive.org/web/20241222124127/https://v2ex.com/t/1099280)》, V2EX, 2024-12-21. (参照 2024-12-22). 附言：有调整标题空格。
-
-## 条目清单
-
-{{ blog_content website }}
