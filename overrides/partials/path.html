@@ -28,5 +28,7 @@
     </ol>
     {#- 搜索框（docs/js/search.js）在结果标题下显示的路径 -#}
     <span hidden data-pagefind-meta="path">{{ trail.names | join(" › ") }}</span>
+    {#- front matter 的 search_aliases：搜这些词时本页排在最前 -#}
+    {% if page.meta.search_aliases %}<span hidden data-pagefind-meta="aliases">{{ page.meta.search_aliases | join("|") | e }}</span>{% endif %}
   </nav>
 {% endif %}
