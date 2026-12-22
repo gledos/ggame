@@ -223,7 +223,8 @@ def main():
         relative = re.findall(r'\s(?:href|src|poster)="(?![a-z][a-z0-9+.-]*:|//|#)([^"]+)"', text, re.I)
         if relative:
             errors.append(f"{feed.name}：有 {len(relative)} 个相对地址（如 {relative[0]}），scripts/feed_fulltext.py 没有运行或漏改。")
-        if "utm_" in text:
+        # 只看条目的网址；正文是全文输出，条目里可能本来就在讲 utm_ 参数（如知乎）
+        if re.search(r"<(?:link|guid)\b[^>]*>[^<]*utm_", feed.read_text(encoding="utf-8")):
             errors.append(f"{feed.name}：链接里还有 utm_ 参数，检查 mkdocs.yml 的 rss 设置。")
 
     if errors:
