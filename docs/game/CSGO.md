@@ -11,9 +11,9 @@ dateCreated: "2021-09-28T23:09:13"
 
 > [!summary inline end]+ 反恐精英：全球攻势
 >
-> ![CSGO白色logo](https://s3.tebi.io/ggame/game/csgo/csgo_logo_white.webp#only-dark "https://www.steamgriddb.com/logo/56047")
+> ![CSGO白色logo](https://media.gledos.science/ggame/game/csgo/csgo_logo_white.jxl#only-dark "https://www.steamgriddb.com/logo/56047")
 >
-> ![CSGO黑色logo](https://s3.tebi.io/ggame/game/csgo/csgo_logo_black.webp#only-light "https://www.steamgriddb.com/logo/56046")
+> ![CSGO黑色logo](https://media.gledos.science/ggame/game/csgo/csgo_logo_black.jxl#only-light "https://www.steamgriddb.com/logo/56046")
 >
 > <div markdown=1 class="infobox">
 >

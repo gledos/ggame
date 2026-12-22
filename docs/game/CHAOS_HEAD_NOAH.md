@@ -9,7 +9,7 @@ dateCreated: "2022-10-24T17:47:41"
 
 > [!summary inline end]+ CHAOS;HEAD NOAH
 >
-> ![标志](https://s3.tebi.io/ggame/game/CHAOS_HEAD_NOAH/Cakekaku.webp)[^logo]
+> ![标志](https://media.gledos.science/ggame/game/CHAOS_HEAD_NOAH/Cakekaku.jxl)[^logo]
 >
 > <div markdown=1 class="infobox">
 >
