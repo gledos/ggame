@@ -38,10 +38,10 @@ Reddit 是美国的社交新闻和讨论平台。[^57534] 用户可以在不同�
 
 8月24日，`r/Bilibili` 讨论区也有用户说昨天还能访问，当天就打不开了。另一名用户回帖称，Reddit 的应用也从 App Store 下架了。[^9wedn]
 
-[^itcom]: whad1, 「[现在被墙了？](https://old.reddit.com/r/saraba1st/comments/965szz/现在被墙了/)」, Reddit, 2018-08-10.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210105132216/https://old.reddit.com/r/saraba1st/comments/965szz/现在被墙了/)）
+[^itcom]: whad1, 《[现在被墙了？](https://old.reddit.com/r/saraba1st/comments/965szz/现在被墙了/)》, Reddit, 2018-08-10.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210105132216/https://old.reddit.com/r/saraba1st/comments/965szz/现在被墙了/)）
 
-[^eddit]: itsalr, 「[China blocked Reddit.](https://old.reddit.com/r/China/comments/9699tj/china_blocked_reddit/)」, Reddit, 2018-08-10.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210105141611/https://old.reddit.com/r/China/comments/9699tj/china_blocked_reddit/)）
+[^eddit]: itsalr, 《[China blocked Reddit.](https://old.reddit.com/r/China/comments/9699tj/china_blocked_reddit/)》, Reddit, 2018-08-10.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210105141611/https://old.reddit.com/r/China/comments/9699tj/china_blocked_reddit/)）
 
-[^9wedn]: MEOWXOB, 「[reddit好像被墙了，是不是](https://old.reddit.com/r/Bilibili/comments/99wedn/reddit好像被墙了是不是/)」, Reddit, 2018-08-24.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210105141044/https://old.reddit.com/r/Bilibili/comments/99wedn/reddit好像被墙了是不是/)）
+[^9wedn]: MEOWXOB, 《[reddit好像被墙了，是不是](https://old.reddit.com/r/Bilibili/comments/99wedn/reddit好像被墙了是不是/)》, Reddit, 2018-08-24.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210105141044/https://old.reddit.com/r/Bilibili/comments/99wedn/reddit好像被墙了是不是/)）
 
 [^57534]: pigsrollaroundinthem, 《[Reddit 被屏蔽](https://www.solidot.org/story?sid=57534)》, Solidot, 2018-08-11.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20180812114511/https://www.solidot.org/story?sid=57534)）

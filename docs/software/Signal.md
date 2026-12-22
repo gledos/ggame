@@ -82,7 +82,7 @@ Apple 称，公司因国家安全方面的关切被要求下架某些应用，�
 > +   吕熙, 《[Signal“被墙了”](https://www.rfa.org/mandarin/Xinwen/wul0316c-03162021052806.html)》, 自由亚洲电台, 2021-03-16.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210318084148/https://www.rfa.org/mandarin/Xinwen/wul0316c-03162021052806.html)）
 > +   《[不讓人民言論太自由？加密通訊軟體Signal疑似遭中國禁用](https://newtalk.tw/news/view/2021-03-16/549774)》, 新頭殼 Newtalk, 2021-03-16.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210316092346/https://newtalk.tw/news/view/2021-03-16/549774)）
 > +   Bang Xiao 萧邦, 「[Multiple contacts in mainand China just confirmed difficulties using #Signal app from Monday evening.](https://twitter.com/BangXiao_/status/1371681976638267400)」, Twitter, 2021-03-16.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210316085651/https://twitter.com/BangXiao_/status/1371681976638267400)）
-> +   GTAHarry, 「[Signal用戶報告在中國使用該聊天軟件出現困難](https://old.reddit.com/r/China_irl/comments/m625ii/signal用戶報告在中國使用該聊天軟件出現困難/)」, Reddit, 2021-03-16.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210318084119/https://old.reddit.com/r/China_irl/comments/m625ii/signal用戶報告在中國使用該聊天軟件出現困難/)）
+> +   GTAHarry, 《[Signal用戶報告在中國使用該聊天軟件出現困難](https://old.reddit.com/r/China_irl/comments/m625ii/signal用戶報告在中國使用該聊天軟件出現困難/)》, Reddit, 2021-03-16.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210318084119/https://old.reddit.com/r/China_irl/comments/m625ii/signal用戶報告在中國使用該聊天軟件出現困難/)）
 
 [^88953]: sisterphoebe, 《[Signal ios App 收不到手机验证码，为什么呢？短信和电话验证方式都试过，都收不到，这样就注册不了了。](https://www.v2ex.com/t/688953)》, V2EX, 2020-07-10.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201007015113/https://www.v2ex.com/t/688953)）
 
