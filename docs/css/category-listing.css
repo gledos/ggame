@@ -17,6 +17,12 @@
     background: var(--gg-surface-container-low);
 }
 
+/* 首页的「最近更新」按屏幕定列数：手机一列，平板和电脑两列。板块清单仍按自己的宽度排 */
+.recent-updates [data-blog-page]:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media screen and (max-width: 44.984375em) {
+    .recent-updates [data-blog-page]:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* 没有脚本时把所有页都显示出来：写在列表 HTML 里的 <noscript><style> 中（extensions/category_listing.py）。
    不能用 html.no-js：主题脚本在页面末尾才去掉 no-js，加载时会先显示全部分页再收起，看起来像闪了一下。 */
 
