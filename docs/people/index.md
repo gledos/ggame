@@ -70,7 +70,7 @@ people 即人物，一些人物、昵称或者一些组织。会被收录到此�
 
 [^21551]: 赚钱养沈周, 《[说T1战队上单canna辱华有点无妄之灾了吧(你们都不看图片就硬开团呗)](https://www.douban.com/group/topic/177821551)》, 豆瓣, 2020-05-29.（参照 2026-12-22, [Archive Today](https://archive.today/2021.09.11-021019/https://webcache.googleusercontent.com/search?q=cache:9pRGygqfvWsJ:https://www.douban.com/group/topic/177821551/%3Fauthor%3D1+&cd=10&hl=zh-CN&ct=clnk&gl=ca "https://archive.today/StnIV")）
 
-### 神楽七奈
+### 神楽七奈 {: data-search-aliases="Kagura Nana, 神乐七奈" }
 
 2020年7月7日 凌晨，虚拟主播神楽七奈在哔哩哔哩发布动态，用娱乐化的说法称呼当天。7月7日 是七七事变的纪念日，评论区随即出现大量批评，
 大约 55 分钟后动态被删除。3 时 40 分左右，她发布了道歉动态。[^69460]
@@ -125,7 +125,7 @@ people 即人物，一些人物、昵称或者一些组织。会被收录到此�
 
 [^84WMg]: 目瓜, 《[曝光“癌症治疗黑幕”的医生被停诊！张煜医生：我不后悔发文！](https://web.archive.org/web/20230628191137/https://mp.weixin.qq.com/s/Fywr6x45OguSsz66884WMg)》, 2021-04-28 19:24, 微信公众号.
 
-### John Cena
+### John Cena {: data-search-aliases="约翰·塞纳, 約翰希南, 赵喜娜" }
 
 2021年5月，美国演员、职业摔角手 John Cena 为电影《速度与激情9》宣传，接受台湾 TVBS 采访时用中文说「台湾是第一个国家，看到《速度与激情9》」，[^ology]
 引起大陆网友不满。5月25日，John Cena 在微博上传中文道歉视频，没有说明犯了什么错误，也没有提到台湾。[^50074]
@@ -178,7 +178,7 @@ people 即人物，一些人物、昵称或者一些组织。会被收录到此�
 
 2021年6月19日 之前，罗翔的新浪微博设置了近半年内展示，2021年6月25日，无法在主页浏览任何消息，看起来就像是被清空了。
 
-### 花园Serena
+### 花园Serena {: data-search-aliases="花園セレナ, Hanazono Serena" }
 
 2021年7月5日，虚拟主播花园Serena 在哔哩哔哩直播时，正在看中国料理的介绍和图片，画面里突然出现了一张有错误的中国地图，
 直播随后被管理员中断。[^50406] 有观众看过截图后说，藏南和阿克赛钦在图中都用虚线标出。[^45810]

@@ -15,7 +15,7 @@ website 即网站，一些网站相关的内容会被收录到此版块（文件
 
 ## 简易内容
 
-### 知性社区
+### 知性社区 {: data-search-aliases="果壳性情" }
 
 知性社区原名果壳性情，是果壳网旗下讨论性话题的社区，网址是 `sex.guokr.com`。2016年1月3日，首页还能打开。[^com80]
 1月6日，有用户发现网页返回 404，知性的其他页面也是如此，[^80210] 有人说手机 App 当时仍能使用。[^48521]
@@ -114,7 +114,7 @@ website 即网站，一些网站相关的内容会被收录到此版块（文件
     （八的）平方：「[六四事件](https://zh.wikipedia.org/zh-hans/六四事件)」和
     「[法轮功](https://zh.wikipedia.org/zh-hans/法轮功)」。
 
-### orknow社区
+### orknow社区 {: data-search-aliases="orknow" }
 
 2021年7月23日 左右，问答社区 orknow 的站长发文说，网站「因未知原因被墙屏蔽」，用户只能翻墙访问。
 主域名 `orknow.com` 被屏蔽后，站长给出了 `weknow.top`、`orknow.top` 和 `orknow.cn` 三个仍能打开的域名，
