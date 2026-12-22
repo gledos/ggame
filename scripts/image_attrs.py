@@ -3,10 +3,11 @@
 - 没写 loading 的 <img> 加 loading="lazy" decoding="async"，<iframe> 加 loading="lazy"：
   屏幕外的图片先不下载。浏览器自己决定提前多远开始下载；有 JS 时 media-polyfill.js
   会在图片离屏幕还有两屏时就让它开始下载，滚动时不用等。
-- 宽高都没写的 media.gledos.science 图片，按 media/image-sizes.csv 补上 width、height
+- 没写高的 media.gledos.science 图片，按 media/image-sizes.csv 补上 width、height
   （scripts/update_image_sizes.py 生成）。主题的 CSS 是 max-width: 100%; height: auto，
   所以图片照样按栏宽缩放，只是浏览器能提前按比例留出位置，图片加载时页面不会跳动。
-  作者自己写了宽或高的（如 {width="50%"}）不动。
+  作者只写了宽（如 {width="600"}）时，宽不动，按原图比例补上 height。
+  写了高的、宽是百分比的（如 {width="50%"}）不动。
 只改 <article> 正文里的标签。
 """
 
@@ -44,9 +45,14 @@ def main() -> None:
             extra += ' loading="lazy"' + (' decoding="async"' if name == "img" else "")
             lazy += 1
         src = attr(tag, "src") or ""
-        if name == "img" and src.startswith(MEDIA) and attr(tag, "width") is None and attr(tag, "height") is None:
+        width = attr(tag, "width")
+        fixed = re.fullmatch(r"(\d+(?:\.\d+)?)(?:px)?", (width or "").strip())
+        if name == "img" and src.startswith(MEDIA) and (width is None or fixed) and attr(tag, "height") is None:
             size = sizes.get(unquote(src[len(MEDIA):].split("#")[0].split("?")[0]))
-            if size:
+            if size and fixed:
+                extra += f' height="{max(1, round(float(fixed[1]) * int(size[1]) / int(size[0])))}"'
+                sized += 1
+            elif size:
                 extra += f' width="{size[0]}" height="{size[1]}"'
                 sized += 1
         if not extra:
