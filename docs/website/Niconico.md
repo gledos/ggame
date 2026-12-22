@@ -11,9 +11,9 @@ dateCreated: "2022-08-01T23:11:05"
 
 > [!summary inline end]+ Niconico動畫
 >
-> ![Niconico動畫标志](https://s3.tebi.io/ggame/website/Niconico/Niconico%28Re%29_2.svg#only-light)
+> ![Niconico動畫标志](https://media.gledos.science/ggame/website/Niconico/Niconico(Re)_2.svg#only-light)
 >
-> ![Niconico動畫标志（亮色）](https://s3.tebi.io/ggame/website/Niconico/Niconico(Re)_2_b.svg#only-dark)[^logo]
+> ![Niconico動畫标志（亮色）](https://media.gledos.science/ggame/website/Niconico/Niconico(Re)_2_b.svg#only-dark)[^logo]
 >
 > ```YAML
 > 名称: ニコニコ動画
