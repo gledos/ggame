@@ -335,6 +335,8 @@ plugins:
       "website/新浪微博.md": "company/新浪/新浪微博.md"
       "website/KoolShare.md": "website/index.md#koolshare"
       "website/OpenStreetMap.md": "website/index.md#openstreetmap"
+      "company/屈臣氏.md": "company/index.md#屈臣氏香港真係好靚蒸馏水"
+      "serviceprovider/APA酒店.md": "serviceprovider/index.md#apa酒店"
       "website/Amazon.md": "company/Amazon/index.md"
       "website/remove.bg.md": "company/小米/MIUI.md#remove-bg"
 
