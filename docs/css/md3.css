@@ -693,6 +693,10 @@ article details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-onl
 .gg-code-emoji > span { display: inline-block; transform-origin: left center; }
 
 .md-typeset pre > code { border-radius: var(--gg-radius-block); }
+/* 直接写在 <pre> 里的字符画、日历没有 <code>，主题不给它加滚动条，手机上会撑宽整页 */
+.md-typeset pre:not(:has(> code)) { overflow-x: auto; }
+/* Cookie 提示的「同意」：深色时主色是浅色，主题的白字看不清 */
+.md-typeset .md-button--primary { color: var(--gg-on-primary); }
 
 /* -------------------- 表格 --------------------
    圆角外框，表头用浅灰底，行之间只留细线。 */
