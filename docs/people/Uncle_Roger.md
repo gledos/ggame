@@ -12,6 +12,8 @@ dateCreated: "2021-01-19T15:22:09"
 
 > [!summary inline end]+ 罗杰叔叔
 >
+> ![扮演者黄瑾瑜，2020 年](https://media.gledos.science/ggame/people/Uncle_Roger/photo.jxl){ id="fnref:photo" data-footnote="photo" }
+>
 > <div markdown=1 class="infobox">
 >
 > | 名称 | Uncle Roger<br>罗杰叔叔 |
@@ -47,6 +49,8 @@ dateCreated: "2021-01-19T15:22:09"
 > +   [膝蓋比蛋炒飯還軟！羅傑叔叔急刪爭議合作影片致歉 - 電競 - 新頭殼 Newtalk](https://web.archive.org/web/20210115211134/https://newtalk.tw/news/view/2021-01-13/522678)
 > +   [为“辱华”道歉惹争议 Uncle Roger遭网民谩骂评论灌爆 - 娱乐 - 東方網 馬來西亞東方日報](https://archive.is/iuFfS "https://www.orientaldaily.com.my/news/entertainment/2021/01/17/387376")
 > +   [百万级华人油管大V，因为人民币互殴。这期节目把我给做吐了（坐澳观天第262期 20210118） - YouTube](https://archive.is/F7Cvh)
+
+[^photo]: 《[Nigel Ng, 2020-11-14 A](https://commons.wikimedia.org/wiki/File:Nigel_Ng,_2020-11-14_A.jpg)》, Wikimedia Commons, 2020-11-14, CC BY-SA 4.0.（参照 2026-12-22）
 
 [^hk]: 《[網紅Uncle Roger與曾批評中國者拍片　迅速刪片兼道歉](https://www.hk01.com/即時國際/574026/與批評中國者合拍影片-網紅uncle-roger迅速刪片道歉)》, 香港01.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210119032625/https://www.hk01.com/即時國際/574026/與批評中國者合拍影片-網紅uncle-roger迅速刪片道歉)）
 

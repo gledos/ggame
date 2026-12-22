@@ -9,6 +9,8 @@ dateCreated: "2021-04-09T15:41:59"
 
 > [!summary inline end]+ 第93届奥斯卡金像奖
 >
+> ![第 93 届奥斯卡金像奖的宣传海报，写着「LIVE SUNDAY APRIL 25」](https://media.gledos.science/ggame/video/93rd_Academy_Awards/poster.jxl){ id="fnref:poster" data-footnote="poster" }
+>
 > <div markdown=1 class="infobox">
 >
 > | 名称 | 93rd Academy Awards<br>第93届奥斯卡金像奖 |
@@ -43,6 +45,8 @@ dateCreated: "2021-04-09T15:41:59"
 > [!abstract]- 相关网页（1）
 >
 > +   [2021年第93届奥斯卡金像奖提名名单正式公布 - 机核 GCORES](https://web.archive.org/web/20210409153137/https://www.gcores.com/articles/135020)
+
+[^poster]: *[The Oscars (2021)](https://www.imdb.com/title/tt10471902/)*, IMDb.（参照 2026-12-22）
 
 [^bbc]: 《[奥斯卡中的香港话题：《少年的你》《不割席》获提名引发的讨论](https://www.bbc.com/zhongwen/simp/world-56411631)》, BBC News 中文.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210407140504/https://www.bbc.com/zhongwen/simp/world-56411631)）
 
