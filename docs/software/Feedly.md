@@ -1,26 +1,53 @@
 ---
 title: Feedly
-description: "Feedly 是 RSS 聚合器应用，约从2013年起在中国大陆出现访问问题，2014年7月左右443端口被屏蔽，导致无法通过 HTTPS 方式访问。"
-date: "2020-10-06T15:03:32"
+description: "RSS 阅读器 Feedly 从 2013 年起有大陆用户反映无法访问，2014 年 7 月 443 端口被屏蔽，2017 年 10 月应用从 App Store 大陆区下架。"
+date: "2026-12-22T11:16:15"
 tags:
 - rss
 - gfw
 dateCreated: "2020-10-06T14:59:10"
 ---
 
-## 未知的DNS污染时间
+## 简介
 
-可能是从2013年开始
+> [!summary inline end]+ Feedly
+>
+> <div markdown=1 class="infobox">
+>
+> | 名称 | Feedly |
+> | ---- | ---- |
+> | 类型 | RSS 阅读器 |
+> | 平台 | 网页<br>:material-apple-ios: iOS<br>:material-android: Android |
+> | 官网 | [feedly.com](https://feedly.com) |
+> | 国内上架状态 | 2017-10 从 App Store 大陆区下架 |
+> | GFW 状态 | [](https://en.greatfire.org/https/feedly.com "GreatFire，2026-12-22 查询"){.gfw-blocked} blocked |
+>
+> </div>
 
-+ [为什么在家中打开 Feedly 是一片空白，什么都没有，而且 ping 不通？ - 知乎](https://web.archive.org/web/20201006143757/https://www.zhihu.com/question/21461652)
-+ [Feedly 有可能被墙 · Issue #117 · dongxie/autoproxy-gfwlist · GitHub](https://web.archive.org/web/20201006143824/https://github.com/dongxie/autoproxy-gfwlist/issues/117)
-+ [feedly 已被墙 · Issue #132 · h2y/Shadowrocket-ADBlock-Rules · GitHub](https://web.archive.org/web/20201006144036/https://github.com/h2y/Shadowrocket-ADBlock-Rules/issues/132)
-+ [Feedly今天好像被墙了…… - 豆瓣小组](https://web.archive.org/web/20201006143826/https://www.douban.com/group/topic/40743868/)
-+ [Reeder2貌似被墙了， 有解决办法吗？用reeder2添加feedly帐号，无法登录了 - 知乎](https://web.archive.org/web/20201006144012/https://www.zhihu.com/question/24402398)
-+ [https://www.feedly.com is 100% blocked in China | GreatFire Analyzer](https://archive.is/wLKwC "https://en.greatfire.org/https/www.feedly.com")
+Feedly 是一款 RSS 阅读器，Google Reader 在 2013 年关闭后，成为它的替代品之一。[^19332]
 
-## 2014年7月左右屏蔽了443端口
+## 无法访问
 
-> 使其无法通过https的方式进行访问了。[^1933]
+2013年6月26日，有豆瓣用户说 Feedly 昨天还能打开，当天就要翻墙了。[^43868]
 
-[^1933]: [阅读器Feedly被屏蔽-月光微博客](https://web.archive.org/web/20201006145949/https://www.williamlong.info/weibo/archives/1933.html)
+2014年7月，月光博客测试发现，Feedly 的 443 端口被屏蔽，无法通过 HTTPS 访问。[^19332]
+同月，也有 GitHub 用户说访问 Feedly 时连接超时，另一人测试后认为受干扰的是 `s3.feedly.com`，时断时续。[^11702]
+有知乎用户在 hosts 文件里指定了这个域名的 IP 地址，7月8日 测试时可以正常打开。[^61652]
+
+2018年11月，有 GitHub 用户说，Feedly 的主页还能直接打开，其他子域名却已无法访问，用 [Reeder](index.md#reeder-和-fiery-feeds) 也不能同步内容。[^13202]
+
+## 从 App Store 下架
+
+2017年10月24日，Solidot 报道，Apple 正在从 App Store 大陆区下架 RSS 应用，Feedly 与 [Inoreader](inoreader.md)、Pocket 等都在其中。[^54239]
+
+[^19332]: 月光博客, 《[阅读器Feedly被屏蔽](https://www.williamlong.info/weibo/archives/1933.html)》, 月光微博客, 2014-07.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006145949/https://www.williamlong.info/weibo/archives/1933.html)）
+
+[^43868]: 阿郎笑, 《[Feedly今天好像被墙了……](https://www.douban.com/group/topic/40743868/)》, 豆瓣小组, 2013-06-26.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006143826/https://www.douban.com/group/topic/40743868/)）
+
+[^11702]: 《[Feedly 有可能被墙 · Issue #117](https://github.com/dongxie/autoproxy-gfwlist/issues/117)》, GitHub, 2014-07-05.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006143824/https://github.com/dongxie/autoproxy-gfwlist/issues/117)）
+
+[^61652]: 《[为什么在家中打开 Feedly 是一片空白，什么都没有，而且 ping 不通？](https://www.zhihu.com/question/21461652)》, 知乎, 2014-07-08.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006143757/https://www.zhihu.com/question/21461652)）
+
+[^13202]: 《[feedly 已被墙 · Issue #132](https://github.com/h2y/Shadowrocket-ADBlock-Rules/issues/132)》, GitHub, 2018-11-23.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006144036/https://github.com/h2y/Shadowrocket-ADBlock-Rules/issues/132)）
+
+[^54239]: 《[苹果从中国区应用商店下架 RSS 类应用](https://www.solidot.org/story?sid=54239)》, Solidot, 2017-10-24.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20171212000434/https://www.solidot.org/story?sid=54239)）
