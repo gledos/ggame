@@ -14,7 +14,7 @@ draft_docs: |                # 草稿：文件名以 _ 开头的页面、mkdocs/
   mkdocs/测试/
 
 theme:
-  favicon: favicon-ggame.svg
+  favicon: favicon.png   # Google 搜索不认 SVG；浏览器优先用 overrides/partials/favicon-svg.html 声明的 SVG
   icon:
     logo: custom/ggame-off
     admonition:
