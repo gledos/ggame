@@ -12,6 +12,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from machine_lock import machine_lock
+
 API = "http://127.0.0.1:23119/api"
 USER = API + "/users/0"
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -95,7 +97,14 @@ def collections() -> list[dict]:
 
 
 def ensure_collection(path: str) -> str:
-    """按「ggame_mac/game/Steam」这样的路径找文件夹，缺的逐级建立，返回最后一级的 KEY。"""
+    """按「ggame_mac/game/Steam」这样的路径找文件夹，缺的逐级建立，返回最后一级的 KEY。
+
+    查找和建立之间占着锁，免得两个进程同时建出两个同名文件夹。"""
+    with machine_lock("zotero"):
+        return _ensure_collection(path)
+
+
+def _ensure_collection(path: str) -> str:
     existing = collections()
     parent: str | bool = False
     for name in [part for part in path.split("/") if part]:
@@ -110,10 +119,15 @@ def ensure_collection(path: str) -> str:
 
 
 def find_item(collection: str, url: str) -> dict | None:
-    for item in get(f"/collections/{collection}/items/top?limit=100"):
-        if item["data"].get("url") == url:
-            return item["data"]
-    return None
+    start = 0
+    while True:
+        page = get(f"/collections/{collection}/items/top?limit=100&start={start}")
+        for item in page:
+            if item["data"].get("url") == url:
+                return item["data"]
+        if len(page) < 100:
+            return None
+        start += 100
 
 
 def create_item(fields: dict) -> str:
