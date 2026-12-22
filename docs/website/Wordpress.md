@@ -12,6 +12,8 @@ dateCreated: "2021-08-09T09:49:34"
 
 > [!summary inline end]+ WordPress.com
 >
+> ![标志](https://media.gledos.science/ggame/website/Wordpress/logo.svg){ id="fnref:logo" data-footnote="logo" }
+>
 > <div markdown=1 class="infobox">
 >
 > | 名称 | WordPress.com |
@@ -53,6 +55,8 @@ WordPress.com 是美国公司 Automattic 运营的博客和网站托管服务。
 
 6月3日 凌晨，罗冠聪等人的《2021 香港约章》网站也被以色列公司 Wix 下架。罗冠聪公开了香港警方以国安法为由，要求 72 小时内下架的信件。当晚网站恢复，Wix 称下架是误删，并道歉。[^stand]
 HKLC 的网站没有恢复。本页编者在 2021年8月9日 查看时，它仍被封禁，[^wpbna] 2026年12月22日 再看，依然无法打开。
+
+[^logo]: *[WordPress blue logo.svg](https://commons.wikimedia.org/wiki/File:WordPress_blue_logo.svg)*, Wikimedia Commons.（参照 2026-12-22）
 
 [^hkfp]: Selina Cheng, *[Wordpress denies Hong Kong police pressured it to censor pro-democracy exil group’s website](https://hongkongfp.com/2021/06/05/pro-democrat-exile-group-claims-pressure-from-hong-kong-police-forced-wordpress-to-censor-website/)*, Hong Kong Free Press HKFP, 2021-06-05.（参照 2026-12-22, [Archive Today](https://archive.is/qKa2a)）
 
