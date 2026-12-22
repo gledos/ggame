@@ -1,7 +1,7 @@
 ---
 title: 视频
 description: "按片名或活动查阅电影、电视剧、动画和颁奖典礼的播映、剪辑与下架记录，也收录尚未单独成篇的影像作品个案。"
-date: "2026-12-21T21:40:32"
+date: "2026-12-22T10:25:16"
 tags:
 - diy
 dateCreated: "2021-08-12T21:09:29"
@@ -48,6 +48,39 @@ icon: material/file-video
 [^33097]: 时光网, 《[奥斯卡最佳〈水形物语〉内地无删减？与美版时长一致](https://web.archive.org/web/20240824013554/https://ient.ifeng.com/43033097/news.shtml)》, 凤凰网, 2018-03-07. (参照 2024-08-24).
 
 [^15112]: 壹读, 《[很黄很暴力的三级片，怎样才能通过审查在国内上映？](https://web.archive.org/web/20240822082048/https://www.sohu.com/a/225719962_115112)》, 搜狐网, 2018-03-16. (参照 2024-08-24).
+
+### 天使降临到我身边！
+
+《天使降临到我身边！》改编自椋木七津的漫画，动画在 2019年1月 开播。2019年6月9日，哔哩哔哩一次下架了两百多部动画，
+这部动画也在其中。艾看漫画统计，平台的追番总数从 3068 部减少到 2816 部，搜索「百合」也没有任何结果。[^0f8zd] 6月16日，动画恢复上架。[^moegi]
+
+下架当天，网上流传一份聊天记录，其中有人称自己举报了这部动画，原因是某一集墙上挂的世界地图没有画对大陆的边界。[^40740]
+据说举报人只有 14 岁。有知乎用户认为，动画下架极可能与这次举报无关。[^33760]
+
+[^0f8zd]: 艾看漫画, 《[B站一个月下架自查三百部动漫，这次大会员真该退了](https://k.sina.com.cn/article_6637725846_18ba3a89600100f8zd.html)》, 新浪看点, 2019-06-10.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210322054232/https://k.sina.com.cn/article_6637725846_18ba3a89600100f8zd.html)）
+
+[^moegi]: 《[天使降临到了我身边!](https://zh.moegirl.org.cn/zh-hans/天使降临到了我身边!#cite_note-1)》, 萌娘百科, 2020-11-12.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201116072249/https://zh.moegirl.org.cn/zh-hans/天使降临到了我身边!#cite_note-1)）
+
+[^40740]: 此生永爱屑魔女伊蕾娜, 《[天使降临到我身边](https://www.bilibili.com/read/cv2840740/)》, 哔哩哔哩, 2019-06-09.（参照 2026-12-22, [Archive Today](https://archive.today/2021.03.22-054118/https://www.bilibili.com/read/cv2840740/ "https://archive.today/4sE5e")）
+
+[^33760]: 《[如何看待〈天使降临到了我身边〉中世界地图被举报？](https://www.zhihu.com/question/328933760)》, 知乎, 2019-06-12.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210301081720/https://www.zhihu.com/question/328933760), [Archive Today](https://archive.today/2021.03.21-143616/https://www.zhihu.com/question/328933760 "https://archive.today/sRewB")）
+
+### 深夜食堂
+
+2019年10月至11月，多名观众发文批评哔哩哔哩上的日剧《深夜食堂》删减过多。删得最多的是小寿寿的戏份，
+这个角色是同性恋者，他与小龙之间的剧情也被一并删去。[^05417][^75985] 有观众说，第五季有一集只剩 16 分钟，这一季的评分是 6.8 分。[^75985]
+还有观众说，讲述老太太当过脱衣舞女的一集，剪完后已经看不懂了。[^71188]
+
+有观众认为删减的尺度难以理解，明显的性暗示台词原样保留，一些正常的片段却被删掉。[^05417] 评论里多次有人提到，优酷播出的版本没有删减。[^71188]
+也有观众为平台辩护，认为不删减就可能因为举报而整部下架，并批评满屏讨论删减的弹幕影响观看。[^55863]
+
+[^05417]: 魔术狗MSG, 《[对不起，老板，我以后不会来这里吃饭了](https://www.bilibili.com/read/cv3905417/)》, 哔哩哔哩, 2019-11-05.（参照 2026-12-22, [Archive Today](https://archive.today/2021.02.22-021420/https://www.bilibili.com/read/cv3905417/ "https://archive.today/YMZnt")）
+
+[^75985]: 唯酱赛高, 《[删减的是内容，不变的是诚心——〈深夜食堂〉第五季](https://www.bilibili.com/read/cv3875985/)》, 哔哩哔哩, 2019-10-31.（参照 2026-12-22, [Archive Today](https://archive.today/2021.02.22-020506/https://www.bilibili.com/read/cv3875985/ "https://archive.today/Sw1jj")）
+
+[^71188]: 明月楼外守云开归去来, 《[没有任何理由能为删减辩护](https://www.bilibili.com/read/cv3771188/)》, 哔哩哔哩, 2019-10-14.（参照 2026-12-22, [Archive Today](https://archive.today/2021.02.22-020810/https://www.bilibili.com/read/cv3771188/ "https://archive.today/GK07k")）
+
+[^55863]: 立华天莘, 《[喷人专贴，实在受不了！！！！](https://www.bilibili.com/read/cv3755863/)》, 哔哩哔哩, 2019-10-11.（参照 2026-12-22, [Archive Today](https://archive.today/2021.02.22-021122/https://www.bilibili.com/read/cv3755863/ "https://archive.today/nnEL8")）
 
 ### 夺冠
 
