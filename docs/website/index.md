@@ -1,7 +1,7 @@
 ---
 title: 网站
 description: "网站板块整理论坛、博客、社交平台及其他网站的内容管理、访问限制和运营变迁，收录月光博客、AcFun、CSDN 等条目。"
-date: "2026-12-21T21:26:03"
+date: "2026-12-22T10:19:12"
 dateCreated: "2021-08-12T21:09:29"
 exclude_from_blog: true
 icon: material/web
@@ -97,6 +97,14 @@ website 即网站，一些网站相关的内容会被收录到此版块（文件
     「[十年文化大革命](https://zh.wikipedia.org/zh-hans/文化大革命)」，
     （八的）平方：「[六四事件](https://zh.wikipedia.org/zh-hans/六四事件)」和
     「[法轮功](https://zh.wikipedia.org/zh-hans/法轮功)」。
+
+### orknow社区
+
+2021年7月23日 左右，问答社区 orknow 的站长发文说，网站「因未知原因被墙屏蔽」，用户只能翻墙访问。
+主域名 `orknow.com` 被屏蔽后，站长给出了 `weknow.top`、`orknow.top` 和 `orknow.cn` 三个仍能打开的域名，
+但页面里的图片加载不正常。[^rk93]
+
+[^rk93]: admin, 《[很遗憾，本站因未知原因被墙屏蔽，大家只能翻墙访问了](https://orknow.com/article/93)》, orknow社区, 2021-07-23.（参照 2026-12-22, [Archive Today](https://archive.today/2021.07.27-124324/https://orknow.com/article/93 "https://archive.today/8nURX")）
 
 ### 航天爱好者网
 
