@@ -23,6 +23,15 @@ Apple 在通知里称，下架是因为应用含有「在中国不合法的内�
 
 9月30日，有 [V2EX](../website/V2EX.md) 用户发现，Reeder 4 从 App Store 的已购列表里也消失了，不过美区仍能下载。[^11754]
 
+> [!abstract]+ 相关链接
+>
+> +   骑士, 《[苹果中国区 App Store 应用商店下架两款 RSS Feed 阅读器](https://www.ithome.com/0/511/865.htm)》, IT之家, 2020-10-01.（参照 2026-12-22, [Archive Today](https://archive.today/2020.10.06-134102/https://www.ithome.com/0/511/865.htm "https://archive.today/kU803")）
+> +   《[苹果中国区 App Store 应用商店下架 RSS Feed 阅读器](https://www.sohu.com/a/422046909_114760)》, 搜狐／IT之家, 2020-10-01.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006134524/https://www.sohu.com/a/422046909_114760)）
+> +   刘文轩, 《[又有两款知名 RSS 阅读器从中国 App Store 下架](https://3g.donews.com/News/donews_detail/3115723.html)》, DoNews, 2020-09-30.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006134518/https://3g.donews.com/News/donews_detail/3115723.html)）
+> +   《[又有两款知名 RSS 阅读器从中国 App Store 下架](https://www.nanmuxuan.com/science/hhkfjloipuv.html)》, 楠木轩.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006134058/https://www.nanmuxuan.com/science/hhkfjloipuv.html)）
+> +   《[联想将发布折叠屏 PC、iOS 14.2 测试版文案调整、Reeder 下架国区 App Store等](https://sspai.com/post/62991)》, 少数派, 2020-09-30.（参照 2026-12-22, [Archive Today](https://archive.today/2020.10.06-134250/https://sspai.com/post/62991 "https://archive.today/NnJn8")）
+> +   《[Reeder、Fiery Feeds 下架国区 App Store](https://www.v2ex.com/t/711825)》, V2EX, 2020-09-30.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006134301/https://www.v2ex.com/t/711825)）
+
 [^58369]: Fiery Feeds, 「[I received the same message today. …](https://twitter.com/FieryFeeds/status/1310553289545658369)」, Twitter, 2020-09-28.（参照 2026-12-22, [Archive Today](https://archive.today/2020.10.06-131754/https://twitter.com/FieryFeeds/status/1310553289545658369 "https://archive.today/cXSo9")）
 
 [^09952]: Reeder, 「[Same here. Reeder 4 (iOS) was also removed from the Chinese App Store.](https://twitter.com/reederapp/status/1310963891539709952)」, Twitter, 2020-09-29.（参照 2026-12-22, [Archive Today](https://archive.today/2020.10.06-131902/https://twitter.com/reederapp/status/1310963891539709952 "https://archive.today/sUwDU")）

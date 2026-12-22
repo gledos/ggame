@@ -1,13 +1,15 @@
 ---
 title: 回形针PAPERCLIP
 description: "科普视频频道回形针在 2020 年因砍伐森林的视频和地图问题受到批评，2021 年 6 月因前员工的言论停更，7 月 14 日在多个平台的账号被封。"
-date: "2026-12-22T11:16:15"
+date: "2026-12-22T11:28:44"
 dateCreated: "2021-07-16T16:15:29"
 ---
 
 ## 简介
 
 > [!summary inline end]+ 回形针PAPERCLIP
+>
+> ![回形针PAPERCLIP 标志](https://media.gledos.science/ggame/people/回形针PAPERCLIP/logo.jxl){ id="fnref:logo" data-footnote="logo" }
 >
 > <div markdown=1 class="infobox">
 >
@@ -59,6 +61,7 @@ dateCreated: "2021-07-16T16:15:29"
 > [!abstract]+ 相关链接
 >
 > +   [Probe](Probe.md)：在回形针被封后，决定删除自己在大陆社交媒体上的账号和内容
+> +   午后狂睡, 「[回形针微博没了，知乎停用，B站也没了。黄章晋，大象公会都没了。](https://www.weibo.com/1253846303/KoJ0vvj3Y)」, 新浪微博, 2021-07-14.（参照 2023-09-28, [Archive Today](http://archive.today/2021.07.14-140702/https://www.weibo.com/1253846303/KoJ0vvj3Y?type=comment%23_rnd1626271639409)）
 
 [^82043]: 澎湃新闻, 《[视频新浪潮｜吴松磊：粪便处理、双眼皮手术你关注过吗](https://news.sina.com.cn/o/2018-12-13/doc-ihqackac1782043.shtml)》, 新浪新闻, 2018-12-13.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222031052/https://news.sina.com.cn/o/2018-12-13/doc-ihqackac1782043.shtml)）
 
@@ -73,3 +76,5 @@ dateCreated: "2021-07-16T16:15:29"
 [^85612]: 吳亦桐, 《[【網絡文革】多個科普公號遭封殺 分析指「反智時代」已到來](https://www.rfa.org/cantonese/news/paperclip-07152021085612.html)》, Radio Free Asia, 2021-07-15.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222031151/https://www.rfa.org/cantonese/news/paperclip-07152021085612.html)）
 
 [^85342]: 《[B站疑似并没完全封杀回形针 视频仍可看到](https://finance.sina.com.cn/tech/2021-08-18/doc-ikqcfncc3485342.shtml)》, 新浪科技, 2021-08-18.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20211225142308/https://finance.sina.com.cn/tech/2021-08-18/doc-ikqcfncc3485342.shtml)）
+
+[^logo]: 《[File:PaperClip logo.jpg](https://zh.wikipedia.org/wiki/File:PaperClip_logo.jpg)》, 维基百科.（参照 2026-12-22, [固定版本](https://zh.wikipedia.org/w/index.php?title=File:PaperClip_logo.jpg&oldid=87894114)）
