@@ -5,7 +5,7 @@
   {% set hidden = "hidden" if "tags" in page.meta.hide %}
 {% endif %}
 {% if tags %}
-  <nav class="md-tags" {{ hidden }}>
+  <nav class="md-tags" aria-label="标签" {{ hidden }}>
     {% for tag in tags %}
       {% set class = "md-tag gg-tag-chip" %}
       {% if tag.hidden %}

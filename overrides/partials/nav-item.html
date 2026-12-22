@@ -1,10 +1,11 @@
 {#-
-  复制自 Zensical（zensical-ui 0.0.44）的 partials/nav-item.html。改动有三处，都标了「gg：」：
+  复制自 Zensical（zensical-ui 0.0.44）的 partials/nav-item.html。改动有四处，都标了「gg：」：
   0. 图标改用 css/nav-icons.css 的遮罩图，不内嵌 SVG。
   1. 收起（pruned）的文件夹加 data-gg-path、data-gg-level，js/nav-lazy.js 点它时就地展开，不再跳到文件夹首页。
   2. 当前所在的大文件夹（有首页、超过 GG_LIMIT 项）只输出当前页前后 GG_RADIUS 项，
      两头各放一个「还有 N 项」的链接指向文件夹首页（首页的条目清单列着全部条目）；
      js/nav-lazy.js 再从 site/nav/*.json 把省掉的条目补回来。没有 JS 的访客和爬虫照样能用这些链接。
+  3. 读屏软件：展开下一层的 label 当按钮用，写明名称和展开状态（js/a11y.js 更新）；当前页的链接加 aria-current。
   升级 Zensical 后要和新版的同名文件对比，见 MAINTAINING.md 的「升级 Zensical」。
 -#}
 
@@ -110,19 +111,19 @@
         <input class="md-nav__toggle md-toggle {{ indeterminate }}" type="checkbox" id="{{ path }}" {{ checked }}>
         {% if not index %}
           {% set tabindex = "0" if not is_section %}
-          <label class="md-nav__link" for="{{ path }}" id="{{ path }}_label" tabindex="{{ tabindex }}">
+          <label class="md-nav__link" for="{{ path }}" id="{{ path }}_label" tabindex="{{ tabindex }}" role="button" aria-expanded="{{ nav_item.active | tojson }}">
             {{ render_content(nav_item) }}
             <span class="md-nav__icon md-icon"></span>
           </label>
         {% else %}
           {% set class = "md-nav__link--active" if index.active %}
           <div class="md-nav__link md-nav__container">
-            <a href="{{ index.url | url }}" class="md-nav__link {{ class }}">
+            <a href="{{ index.url | url }}" class="md-nav__link {{ class }}"{% if index.active %} aria-current="page"{% endif %}>
               {{ render_content(index, nav_item) }}
             </a>
             {% if nav_item.children | length > 1 %}
               {% set tabindex = "0" if not is_section %}
-              <label class="md-nav__link {{ class }}" for="{{ path }}" id="{{ path }}_label" tabindex="{{ tabindex }}">
+              <label class="md-nav__link {{ class }}" for="{{ path }}" id="{{ path }}_label" tabindex="{{ tabindex }}" role="button" aria-label="{{ nav_item.title | striptags | e }}的下级条目" aria-expanded="{{ nav_item.active | tojson }}">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             {% endif %}
@@ -186,7 +187,7 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       {% endif %}
-      <a href="{{ nav_item.url | url }}" class="md-nav__link md-nav__link--active">
+      <a href="{{ nav_item.url | url }}" class="md-nav__link md-nav__link--active" aria-current="page">
         {{ render_content(nav_item) }}
       </a>
       {% if toc %}

@@ -1,5 +1,5 @@
 {#-
-  复制自 Zensical 的 partials/header.html；gg：阅读设置、搜索按钮
+  复制自 Zensical 的 partials/header.html；gg：阅读设置、搜索按钮、菜单按钮的键盘操作（js/a11y.js）
 -#}
 {% set class = "md-header" %}
 {% if "navigation.tabs.sticky" in features %}
@@ -14,7 +14,7 @@
     <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-header__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
       {% include "partials/logo.html" %}
     </a>
-    <label class="md-header__button md-icon" for="__drawer">
+    <label class="md-header__button md-icon" for="__drawer" role="button" tabindex="0" aria-expanded="false">
       {% set icon = config.theme.icon.menu or "material/menu" %}
       {% include ".icons/" ~ icon ~ ".svg" %}
       <span class="md-visually-hidden">{{ lang.t('nav') }}</span>

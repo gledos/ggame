@@ -15,6 +15,7 @@ fi
 uv run --isolated --python 3.12 --with-requirements requirements.txt zensical build --clean -f "$CONFIG"
 python3 scripts/compact_llms_index.py
 python3 scripts/tags_page.py          # 标签页：把 Zensical 的标签列表改写成筛选标签 + 分组列表
+python3 scripts/a11y_markup.py        # 读屏软件需要的标记：图标、标题链接、脚注编号等
 # 侧栏：拆出目录数据 site/nav/*.json，生成图标样式 site/css/nav-icons.css（要读 Zensical 的图标库）
 uv run --isolated --python 3.12 --with-requirements requirements.txt python scripts/nav_data.py
 python3 scripts/mark_pagefind_body.py
