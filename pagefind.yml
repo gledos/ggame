@@ -6,5 +6,6 @@ exclude_selectors:
   - ".md-tags"                            # 标签（仍作为筛选项，见 overrides/partials/tags.html）
   - ".md-source-file"                     # 更新时间、创建时间
   - "article.md-content__inner > small"   # 「由于更新时间是手动更新的……」
+  - ".category-listing"                 # 首页的「最近更新」、板块首页的条目清单：内容都是别的条目的标题和摘要
   - ".headerlink"                         # 标题后的 #
   - ".footnote-backref"                   # 脚注里的 ↩
