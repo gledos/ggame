@@ -82,7 +82,11 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 
 构建时，`overrides/partials/content.html` 按名字取图标，未指定时使用 `theme.icon.logo`，把图形定义放进正文的 `#gg-controller`。页眉、手机抽屉和首页横幅都用 SVG 的 `xlink:href` 引用这一份图形，即时换页时图形随正文替换。不要改成普通 `href`，主题的即时导航会尝试给只读的 SVG 链接赋值。验证时从 Xbox 切到 Bing，再后退，确认站标随页面变化。
 
-浏览器标签页统一用 `docs/favicon-ggame.svg`，浅蓝底和深色手柄一起绘制。修改时同步更新 `docs/favicon.png`（192×192）和 `docs/favicon.ico`（16、32、48）。Google 搜索支持的图标格式里没有 SVG，并建议图标大于 48×48，所以 `mkdocs.yml` 的 `theme.favicon` 指向 PNG，SVG 由 `overrides/partials/favicons.html` 另外声明，浏览器优先用它。Safari 从 26 起支持 SVG 图标，更早的版本用 PNG。iPhone、iPad 添加到主屏幕时用 `docs/apple-touch-icon.png`（180×180，不能透明，圆角由系统裁），改图标时一起更新。图标地址不要常改。换图标后 Google 要几天到几周才会重新抓取，可以在 Search Console 对首页「请求编入索引」。
+浏览器标签页统一用 `docs/favicon-ggame.svg`，浅蓝底和深色手柄一起绘制。修改时同步更新 `docs/favicon.png`（192×192）和 `docs/favicon.ico`（16、32、48）。Google 搜索支持的图标格式里没有 SVG，并建议图标大于 48×48，所以 `mkdocs.yml` 的 `theme.favicon` 指向 PNG，SVG 由 `overrides/partials/favicons.html` 另外声明，浏览器优先用它。Safari 从 26 起支持 SVG 图标，更早的版本用 PNG。iPhone、iPad 添加到主屏幕时用 `docs/apple-touch-icon.png`（180×180，不能透明，圆角由系统裁）；Chrome 和 Firefox 用 `docs/icon-512.png` 和 `docs/icon-maskable-512.png`（安卓会裁成圆形等形状，图案要留在中间直径 80% 的圆内）。改图标时一起更新。
+
+把首页添加到主屏幕时，名称是 ggame：iPhone、iPad 读 `overrides/main.html` 里的 `apple-mobile-web-app-title`，Chrome、Firefox 读 `docs/manifest.webmanifest` 的 `short_name`。两处都只写在首页，添加条目时仍用条目标题。清单里的 `display` 是 `browser`，从主屏幕打开时仍用普通浏览器标签页。
+
+图标地址不要常改。换图标后 Google 要几天到几周才会重新抓取，可以在 Search Console 对首页「请求编入索引」。
 
 ### 站内搜索
 
