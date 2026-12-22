@@ -1,7 +1,8 @@
 // 黑幕（.heimu）：点一下揭开，再点一下盖上；样式和动画在 css/transition.css 的「黑幕」一节。
 // 键盘：每个黑幕可以用 Tab 选中，回车或空格揭开、盖上。
-// 黑幕里有链接时，盖着的时候点它只揭开、不跳转；揭开后链接照常能点。
-// 读屏软件：盖着时只念「黑幕」，不直接念出内容；揭开后念文字，里面的链接也能用。
+// 黑幕里有链接时，盖着的时候用鼠标或手指点它只揭开、不跳转；揭开后链接照常能点。
+// 用键盘或读屏软件打开链接（click 事件的 detail 是 0）时直接跳转。
+// 读屏软件：黑幕只是视觉上的遮挡，所以一直照常念出文字，再说明这里是黑幕，不要求先揭开。
 // 正在用鼠标选中黑幕里的文字时不切换（选中本身就能看到文字）。
 (function () {
   "use strict";
@@ -10,14 +11,7 @@
 
   function set(el, open) {
     el.classList.toggle("gg-revealed", open);
-    // role=button 会把里面的链接藏起来，揭开后有链接的改成 group
-    var group = open && el.querySelector("a[href]");
-    el.setAttribute("role", group ? "group" : "button");
-    if (group) el.removeAttribute("aria-pressed");
-    else el.setAttribute("aria-pressed", String(open));
-    if (open) el.removeAttribute("aria-label");
-    else el.setAttribute("aria-label", "黑幕");
-    el.querySelectorAll("a[href]").forEach(function (a) { a.tabIndex = open ? 0 : -1; });
+    if (el.getAttribute("role") === "button") el.setAttribute("aria-pressed", String(open));
   }
 
   function applyDefault(el) {
@@ -27,6 +21,9 @@
   function prepare() {
     document.querySelectorAll(SELECTOR + ":not([tabindex])").forEach(function (el) {
       el.tabIndex = 0;
+      // role=button 会让读屏软件读不到里面的链接，有链接的用 group
+      el.setAttribute("role", el.querySelector("a[href]") ? "group" : "button");
+      el.setAttribute("aria-description", "黑幕");
       applyDefault(el);
     });
   }
@@ -36,9 +33,7 @@
   });
 
   function toggle(el) {
-    var open = !el.classList.contains("gg-revealed");
-    set(el, open);
-    if (open) window.ggAnnounce?.(el.textContent);
+    set(el, !el.classList.contains("gg-revealed"));
   }
 
   document.addEventListener("click", function (e) {
@@ -48,7 +43,7 @@
     if (selection && !selection.isCollapsed && el.contains(selection.anchorNode)) return;
     var link = e.target.closest("a");
     if (link && el.contains(link)) {
-      if (el.classList.contains("gg-revealed")) return;
+      if (el.classList.contains("gg-revealed") || e.detail === 0) return;
       e.preventDefault();
     }
     toggle(el);
