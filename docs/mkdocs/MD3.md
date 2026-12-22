@@ -367,7 +367,7 @@ Zensical 原生的按钮是 `.md-button`，本站已不再使用。
 
 ### 内容选项卡
 
-选中的选项卡是主色文字，下面一条带圆头的指示条。
+选中的选项卡是主色文字，下面一条带圆头的指示条。标签一行放不下时，两端出现圆形的滚动按钮，按下时变成圆角方形，标签在按钮旁边渐隐；也可以直接横向拖动。
 
 <div class="gg-compare" markdown>
 <div class="gg-compare__side" markdown>

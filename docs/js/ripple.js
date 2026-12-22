@@ -14,7 +14,7 @@
     "a.gg-tag-chip", "button.gg-tag-chip", ".gg-chip",
     ".wiki-directory li a", ".credits li > a", ".gg-tag li a",
     ".category-listing .blog-post", ".gg-listing__filter-btn", "li.gg-link-only > a",
-    ".md-path__link", ".tabbed-labels > label",
+    ".md-path__link", ".tabbed-labels > label", ".tabbed-button",
     ".md-nav a.md-nav__link", ".md-nav label.md-nav__link", ".md-header__button", ".md-header .md-source",
     ".md-typeset .heimu", ".md-top", ".md-sidebar-button", ".md-footer .md-social__link", ".gg-search .md-search__button",
     ".glightbox-clean .gclose", ".glightbox-clean .gnext", ".glightbox-clean .gprev",
