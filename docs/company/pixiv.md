@@ -1,7 +1,7 @@
 ---
 title: "pixiv"
 description: "pixiv 是日本插画与创作社区网站，记录其 2022 年因信用卡公司要求对商业服务施加内容限制引发争议，以及镜像站 vpixiv 上线后自带 R18 屏蔽和关键词审查的情况。"
-date: "2023-10-30T09:21:13"
+date: "2026-12-22T21:38:16"
 tags:
 - 信用卡
 dateCreated: "2022-11-15T23:56:37"
@@ -26,7 +26,7 @@ pixiv 股份有限公司运营了 pixiv 网站，此网站主要由日本艺术�
 
 ## 商业限制
 
-2022年10月15日，pixiv 发布了公告，表示旗下的商业性服务 BOOTH、pixivFANBOX 和 <ruby>pixivリクエスト機能<rp>(</rp><rt>pixiv Requests feature</rt><rp>)</rp></ruby> 将禁止一系列的作品：[^8788]
+2022年11月15日，pixiv 发布了公告，表示旗下的商业性服务 BOOTH、pixivFANBOX 和 <ruby>pixivリクエスト機能<rp>(</rp><rt>pixiv Requests feature</rt><rp>)</rp></ruby> 将禁止一系列的作品：[^8788]
 
 [^8788]: 《[決済を伴う取引に関するサービス共通利用規約改定の事前のお知らせとお願い](https://web.archive.org/web/20221115135511/https://www.pixiv.net/info.php?id=8788)》, pixiv, 2022-11-15. (参照 2022-11-16).
 
