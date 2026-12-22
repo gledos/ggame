@@ -1,22 +1,135 @@
 ---
 title: App Store
-description: "概述App Store作为苹果设备唯一应用发行平台的地位，记录封禁自由门开发者账号、版号要求、移除VPN应用、下架阅读和社交软件等事件。"
-date: "2024-04-21T14:21:26"
-dateCreated: "2021-12-17T23:11:34"
+description: "苹果公司的应用商店。本页记录大陆区下架纽约时报、VPN、无版号游戏、宗教应用、ChatGPT 类应用和 WhatsApp 等社交软件，以及 ICP 备案号要求和自由门开发者账号被终止。"
+date: "2026-12-23T02:40:38"
 icon: simple/appstore
+search_aliases: [苹果应用商店, 苹果商店]
+dateCreated: "2021-12-17T23:11:34"
 ---
 
 ## 简介
 
-App Store 是苹果公司为 iPhone, iPod Touch 和 iPad 等产品提供的 App 发行平台，也是这些平台唯一的 App 发行平台。
+> [!summary inline end]+ App Store
+>
+> ![App Store 的应用图标](https://media.gledos.science/ggame/company/Apple/App_Store/logo.svg){ id="fnref:logo" width="120" data-footnote="logo" }
+> {: align=center }
+>
+> <div markdown=1 class="infobox">
+>
+> | 名称 | App Store |
+> | --- | --- |
+> | 类型 | 应用商店 |
+> | 平台 | iOS、iPadOS |
+> | 运营者 | [Apple](/company/Apple/index.md) |
+> | 上线时间 | 2008-07 |
+> | 官网 | [apple.com/app-store](https://www.apple.com/app-store/) |
+>
+> </div>
 
-## 封禁开发者账号
+App Store 是苹果公司为 iPhone、iPad 和 iPod touch 提供的应用商店，在 2008年7月 上线。[^ap08]
+它曾长期是这些设备安装应用的唯一官方渠道。2024年1月，苹果公司宣布，因应欧盟的《数字市场法》，2024年3月 起欧盟用户可以从其他应用商店安装 iOS 应用。[^apeu]
 
-2021年12月11日，苹果公司将自由门的开发者账号封禁，以下是邮件全文。[^31137]
+苹果公司按国家和地区分别管理商店里的应用。本条目记录大陆区下架的应用和上架要求的变化。
+在大陆区下架的应用，其他地区可能仍可下载。[^rva_fml]
 
-[^31137]: [自由门iOS 版开发帐号被苹果公司关闭，ios版无法再下载使用](https://web.archive.org/web/20211217151847/https://forums.internetfreedom.org/index.php?topic=31137.0)
+## 游戏版号要求 { #版号要求 }
 
-> [!email]+ 邮件全文
+### 2016年的公告
+
+2016年6月30日，苹果公司向大陆游戏开发者发布公告说，根据国家新闻出版广电总局的《[关于移动游戏出版服务管理的通知](/rule/国家新闻出版广电总局/关于移动游戏出版服务管理的通知.md)》，移动游戏需要通过总局审批才可发布。[^9035]
+开发者还要在审核信息的备注里填写批准号码和日期。[^9035]
+
+这项要求当时没有严格执行。大陆的主要 Android 应用商店从 2016 年开始执行版号规定，而未经批准的游戏在 iPhone 上仍然很多。[^iirczymk8387164][^20201119085815]
+
+### 2020年的集中下架
+
+2020年2月24日，苹果公司修改了 App Store 后台的提示，要求付费游戏和含内购的游戏在 6月30日 之前提供批准文号。[^21188]
+
+6月22日，彭博社援引知情人士的话报道，大陆的开发商和发行商已被告知，iOS 游戏从 7 月开始需要许可证才能继续运营。[^20201119085815][^iirczymk8387164]
+进口游戏此前可以利用苹果没有及时执行规定的漏洞进入大陆市场。[^iirczymk8387164]
+
+7月8日 起，陆续有开发者收到苹果公司的邮件，要求在 7月31日 之前提供版号。[^21188]
+8月1日，App Store 大陆区一天下架了超过 3 万款应用，其中游戏约 2.7 万款。[^95964][^3xxol][^oRp9g]
+
+12月2日，又有许多开发者收到邮件，信中说 12月31日 之后，未按要求提交版号的付费、内购游戏将无法上架。[^21021]
+
+12月31日，大陆区再次集中下架应用。七麦数据的统计是 45959 款，其中游戏 39129 款。[^21188]
+本条目早先依据 IT之家 的报道记为 47692 款，[^71Y73] 可能是统计时间不同。
+路透社称，这是 App Store 大陆区单日下架数量最多的一次。[^idUSKBN2950P1]
+
+被下架的大多是没有版号的游戏，包括：
+
++   《NBA 2K20》《刺客信条：本色》《侠盗猎车手：罪恶都市》《仙剑奇侠传》《水果忍者》《鳄鱼小顽皮爱洗澡》《涂鸦跳跃》；[^313745]
++   《QQ梦想城》《迷失岛》系列、《南瓜先生》系列、《黑暗料理王》《饥荒》《最终幻想》系列和《GTA》系列；[^21188]
++   《地狱边境》和开罗公司的像素经营游戏。[^71Y73]
+
+七麦数据说，付费榜前 1500 名的游戏中只有 74 款留了下来。[^idUSKBN2950P1]
+NGA 用户的统计则是付费游戏榜仅剩 84 款。[^ce5JD]
+
+AppInChina 是帮助海外公司在大陆发行应用的公司。它的营销经理 Todd Kuhns 认为，付费游戏必须有版号，当年获批的海外游戏又极少，可能会使更多开发商把大陆版改为靠广告盈利。[^idUSKBN2950P1][^101846212]
+
+> [!abstract]+ 相关链接
+>
+> +   [无版号游戏](/censorship/无版号游戏.md)
+> +   *[Apple’s China App Store Sheds Videogames as Beijing Tightens Internet Control](https://www.wsj.com/articles/apples-china-app-store-sheds-games-under-pressure-11608719400?mod=djemalertNEWS)*, WSJ, 2020-12-23.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20201224044103/https://www.wsj.com/articles/apples-china-app-store-sheds-games-under-pressure-11608719400?mod=djemalertNEWS)）
+
+## 下架纽约时报 { #纽约时报 }
+
+2016年12月23日，App Store 大陆区下架了纽约时报的英文版和中文版应用。[^nytap]
+苹果公司发言人说，他们被告知该应用「违反了当地法规」，因此必须下架。[^nytap]
+他拒绝说明违反了哪项法规、是谁联系了苹果公司，国家互联网信息办公室也没有回复纽约时报的提问。[^nytap]
+
+## 移除 VPN { #移除-vpn }
+
+2017年7月29日，多家 VPN 服务商收到苹果公司的通知，称其应用含有「在中国违法的内容」，已从大陆区下架。[^rva_fml]
+苹果公司发言人解释说，工业和信息化部要求提供 VPN 的开发者取得政府许可，公司必须移除不符合新规的应用。[^rva_fml]
+更多经过可以阅读维基百科的条目 [中国大陆区App Store下架VPN应用事件](https://zh.wikipedia.org/wiki/中国大陆区App_Store下架VPN应用事件)。
+
+> [!abstract]+ 被下架的 VPN
+>
+> +   [Star VPN](/anti-censorship/VPN/Star_VPN.md)
+> +   [ExpressVPN](/anti-censorship/VPN/ExpressVPN.md)
+
+2023年2月9日，Twitter 用户「越南大叔」称，大陆区「开放所有VPN翻墙软件上架」。[^34112]
+这名用户随后补充说，实测仍然找不到相应的 VPN，但 VPN 的数量突然增加，「有可能是钓鱼」。[^34112]
+
+当时被下架的多是知名软件，例如 Surge、Shadowrocket、Brook、Potatso 2、VyprVPN、ExpressVPN 和 Star VPN，留下的是一些不知名的软件，看起来像蜜罐。
+除非有证据表明之前被下架的软件重新上架，否则不能说大陆区已经放开 VPN。
+
+## 科技透明项目的调查 { #一些事件 }
+
+2020年12月23日，监督组织「<ruby>问责运动<rt>Campaign for Accountability</rt></ruby>」下属的「<ruby>科技透明项目<rt>Tech Transparency Project</rt></ruby>」发布报告，质疑苹果公司主动从大陆区下架政治敏感的应用。[^5712479][^20201231123904]
+
+报告找到 3257 个在其他地区普遍存在、大陆区却没有的应用。其中 964 个与宗教、香港、台湾、西藏、加密通信、VPN 和同性恋等话题有关，接近三分之一；涉及色情和赌博的只有 157 个，不到 5%。[^5712479][^20201231094050]
+苹果公司此前说，应政府要求下架的应用大多涉及色情和赌博。[^20201231094050]
+
+苹果公司的透明度报告显示，2018年7月～2019年6月，它应大陆政府要求删除了 805 个应用。[^5712479][^mdPCH]
+科技透明项目也承认，有些应用是开发者自己没有在大陆区上架，很难得知每个应用缺失的原因。[^5712479]
+
+## 下架 Gmail 和虎牙直播 { #下架-gmail-和虎牙直播 }
+
+2020年6月6日，IT之家 报道，大陆区已经搜索不到 Gmail，但仍可以从已购项目中找到；美国区可以正常下载，下架原因不明。[^iircuyvi7014036]
+
+2023年4月23日，有网友发现大陆区搜索不到 [虎牙直播](/website/虎牙.md)。[^it_318]
+虎牙客服回应说，4月21日 起针对 iOS 系统「进行产品升级优化」，完成后会第一时间上架。[^it_318]
+小米、华为等 Android 应用商店当时仍可下载。[^it_318]
+
+## 下架阅读和宗教应用 { #下架部分阅读软件 }
+
+2021年10月 中旬，媒体报道，亚马逊的有声读物应用 Audible，以及一些阅读《古兰经》《圣经》的应用从大陆区消失。[^813][^229][^dw]
+Audible 说，由于许可证要求，它在 9 月移除了自己的应用。[^813]
+宗教应用的开发商则说，应用是应大陆政府要求被移除的。[^813]
+
+其中一款是巴基斯坦公司开发的「Quran Majeed」，开发商称它在大陆有近 100 万用户。[^dw]
+圣经应用的开发商「橄榄树圣经软件公司」说，它从审核程序中得知，发布书籍、杂志内容需要特殊许可。[^dw]
+
+## 封禁自由门开发者账号 { #封禁开发者账号 }
+
+2021年12月12日，苹果公司终止了翻墙软件自由门的开发者账号。[^31137]
+开发者说，苹果公司没有提供细节，也没有提供申诉渠道，测试版的 TestFlight 链接也无法再用。[^31137]
+邮件给出的理由是账号有「欺诈行为」的迹象，没有写明具体是什么行为。[^31137]
+
+> [!email]- 苹果公司的终止通知[^31137]
 >
 > Subject: Notice of Termination\
 > Date: Sun, 12 Dec 2021 01:52:56 +0000 (GMT)\
@@ -43,135 +156,28 @@ App Store 是苹果公司为 iPhone, iPod Touch 和 iPad 等产品提供的 App 
 > One Apple Park Way, MS 301-1TEV, Cupertino, CA 95014.\
 > All Rights Reserved / Privacy Policy / Account / Support
 
-## App Store 大陆区
+## 下架 AIGC App { #下架-aigc-app }
 
-### 纽约时报
+2023年7月28日，网页翻译扩展 <ruby>沉浸式翻译<rt>Immersive Translate</rt></ruby> 从大陆区下架。[^it772][^960656]
+V2EX 用户转述了苹果公司给开发者的邮件：应用与 ChatGPT 相关联，而 ChatGPT 没有在大陆运营的必要许可。[^960656]
 
-2016年12月23日，App Store 大陆区下架了英文版和中文版纽约时报 App，不过 Apple 和中国政府都不愿透露相关细节，苹果发言人仅声称：「该应用程序违反了当地法规」。[^nytap]
+7月31日，新浪微博用户「互联网的那点事」说：「消息称，苹果官方通知，中国区APP商店所有应用不允许提供 ChatGPT 相关的服务，
+有提供的应用需要下架整改，整改完毕上架，原因不详！」[^ScsAo][^cnml]
 
-[^nytap]: Katie Benner, Sui-Lee Wee, 《[Apple Removes New York Times Apps From Its Store in China](https://web.archive.org/web/20170104222834/http://www.nytimes.com/2017/01/04/business/media/new-york-times-apps-apple-china.html)》, The New York Times, 2017-01-04. 参照: 2024-04-23. [Online].
+8月1日，大量提供大型语言模型服务的应用被下架。「互联网的那点事」发布了下架列表的截图：[^Hs7o6]
 
-### 版号要求
-
-2016年6月30日，苹果官方今日针对大陆游戏开发者发布了一则公告，表示因为 2016年5月24日 国家新闻出版广电总局颁布的《[关于移动游戏出版服务管理的通知](/rule/国家新闻出版广电总局/关于移动游戏出版服务管理的通知.md)》，移动游戏需要通过国家新闻出版广电总局的审批才可发布。[^9035]
-
-[^9035]: 龙之心, 《[苹果官方致中国区开发者：游戏需提供版号才可上架App Store](https://web.archive.org/web/20230429093507/https://youxiputao.com/article/9035)》, 游戏葡萄, 2016-06-30. (参照 2023-04-29).
-
-不过最后这件事被推迟了。
-
-2020年6月22日，知情人士称，中国的开发商和发行商已被告知，其 iOS 游戏从 7 月开始需要许可证才能继续运营。利用「进口游戏」较容易上架的漏洞也将会被新的规则限制。[^iirczymk8387164][^20201119085815]
-
-[^20201119085815]: [Apple to Remove IPhone Games Not Approved by China Government - Bloomberg](https://web.archive.org/web/20201119085815/https://www.bloomberg.com/news/articles/2020-06-22/apple-set-to-nix-thousands-of-unlicensed-iphone-games-in-china)
-
-[^iirczymk8387164]: [苹果将在中国下架数千款未获批准的iPhone游戏 - 新浪网](https://web.archive.org/web/20201026053039/https://tech.sina.com.cn/i/2020-06-22/doc-iirczymk8387164.shtml)
-
-2020年8月1日，App Store 大陆区下架应用数量超过 3 万款，其中游戏类 2.7 万款。[^95964][^3xxol][^oRp9g]
-
-[^95964]: GameLook, 《[苹果版号新政成“纸老虎”？马甲包正威胁IAA游戏生存权](https://web.archive.org/web/20220630233942/http://www.gamelook.com.cn/2020/09/395964)》, 游戏大观 | GameLook.com.cn, 2020-09-04. (参照 2023-04-23).
-
-[^3xxol]: 陈宇曦, 《[苹果应用商店被曝一天下架App超3万款，游戏类占比近九成](https://archive.is/3xxol "https://www.thepaper.cn/newsDetail_forward_8541839")》, 澎湃新闻, 2020-08-01. (参照 2023-08-09).
-
-[^oRp9g]: 法律犀牛, 《[游戏行业巨震：苹果中国为何突然下架2.6万款游戏？](https://archive.is/oRp9g "https://www.thepaper.cn/newsDetail_forward_8579088")》, 澎湃新闻·澎湃号, 2020-08-05. (参照 2023-08-09).
-
-2020年12月2日，有许多游戏开发者表示收到了苹果官方邮件，信中称：12月31日之后未按要求提交游戏版号的付费、内购游戏，将无法在 App Store 上架。[^21021]
-
-[^21021]: [苹果整治力度加大：12月31日起，无版号游戏将无法上架 - 游戏葡萄](https://web.archive.org/web/20210101164033/http://youxiputao.com/articles/21021)
-
-### 移除 VPN
-
-2017 年开始，App Store 大陆区 开始移除了许多常见的 VPN APP，[^rva_fml] 详情可以阅读维基百科的条目：[中国大陆区App Store下架VPN应用事件][]。
-
-[^rva_fml]: [Apple removes VPN apps in China App Store](https://web.archive.org/web/20210815110437/https://www.cnbc.com/2017/07/31/apple-removes-vpn-apps-in-china-app-store.html)
-
-[中国大陆区App Store下架VPN应用事件]: https://zh.wikipedia.org/wiki/中国大陆区App_Store下架VPN应用事件
-
-> [!abstract]+ 被下架的 VPN 们
+> [!abstract]- 被下架的软件清单[^Hs7o6]
 >
-> +   [Star VPN](/anti-censorship/VPN/Star_VPN.md)
-> +   [ExpressVPN](/anti-censorship/VPN/ExpressVPN.md)
-
-2023年2月，有人发布推特消息，表示大陆区开放所有 VPN 翻墙软件上架，[^34112] 但本来当时被下架的也是知名软件，比如 Surge, Shadowrocket, Brook, Potatso 2, VyprVPN, ExpressVPN 和 Star VPN 等，留下了一些不知名的，看起来像蜜罐的软件。除非有证据表明之前被下架的网络工具，在近期突然上架。
-
-[^34112]: 越南大叔, 「[突发：苹果大陆区app store 开放所有VPN翻墙软件上架](https://web.archive.org/web/20230210023221/https://twitter.com/seanzhao518/status/1623608928390234112)」, Twitter, 2023-02-09. (参照 2023-02-10).
-
-### 一些事件
-
-2020年6月6日，App Store 大陆区的 Gmail 被下架。[^iircuyvi7014036]
-
-[^iircuyvi7014036]: [国区 App Store 谷歌 Gmail 或已下架|谷歌|Gmail_新浪科技_新浪网](https://web.archive.org/web/20210101114449/https://tech.sina.com.cn/digi/2020-06-06/doc-iircuyvi7014036.shtml)
-
-2020年12月23日，非营利监督组织“问责运动”(CfA)下属的“科技透明项目”(TTP)12月23日发布了一份调查报告，[^5712479] 报告指出苹果对于中华人民共和国政府对于 App Store 大陆区的 APP 删除申请几乎无阻拦，[^mdPCH] 且删除的软件大部分都是政治敏感，并非苹果公司所声称的色情赌博违法内容。[^20201231123904][^20201231094050]
-
-[^5712479]: [“问责运动”调查报告：苹果公司主动下架其中国应用商城中的政治敏感APP](https://web.archive.org/web/20201224222209/https://www.voachinese.com/a/cfa-ttp-investigation-apple-is-censoring-political-apps-in-its-china-app-store-20201224/5712479.html)
-
-[^mdPCH]: [Privacy - China mainland Government Information Requests - Apple (CN)](https://archive.is/mdPCH "https://www.apple.com/legal/transparency/cn.html")
-
-[^20201231123904]: [TTP Investigation: Apple is Censoring Political Apps in its China App Store - Campaign for Accountability](https://web.archive.org/web/20201231123904/https://campaignforaccountability.org/ttp-investigation-apple-is-censoring-political-apps-in-its-china-app-store/#webpage%22,%22url%22:%22https://campaignforaccountability.org/ttp-investigation-apple-is-censoring-political-apps-in-its-china-app-store/%22,%22name%22:%22TTP)
-
-[^20201231094050]: [Apple Is Censoring its App Store for China - Tech Transparency Project](https://web.archive.org/web/20201231094050/https://www.techtransparencyproject.org/articles/apple-censoring-its-app-store-china)
-
-2020年 的最后一天《NBA 2K20》《刺客信条：本色》《饥荒：口袋版》《地狱边境》《GTA系列》《仙剑奇侠传》《水果忍者》《鳄鱼小顽皮爱洗澡》《涂鸦跳跃》《QQ梦想城》《迷失岛系列》《南瓜先生系列》《黑暗料理王》《最终幻想系列》开罗公司的像素经营游戏 等47692款应用均已在 App Store 大陆区下架，大多下架的都是无版号的游戏应用，[^71Y73][^313745][^21188] 目前付费游戏排行榜仅剩下84个付费游戏。[^ce5JD]
-
-[^71Y73]: [苹果 App Store 中国区今日下架 4 万余款游戏：包括《NBA 2K20》《刺客信条：本色》等](https://archive.is/71Y73 "https://www.ithome.com/0/527/655.htm"), IT之家.
-
-[^313745]: [苹果App Store下架上万款无版号手游，GTA、仙剑、刺客信条等在列](https://web.archive.org/web/20210101164602/https://www.sohu.com/a/441689690_313745), 搜狐网.
-
-[^21188]: [App Store单日下架近 4 万款游戏，腾讯、莉莉丝旗下产品均在列](https://web.archive.org/web/20210101165309/http://youxiputao.com/articles/21188), 游戏葡萄.
-
-[^ce5JD]: [今日之后国区 App Store 仅剩84个付费游戏](https://archive.is/ce5JD "https://bbs.nga.cn/read.php?tid=24912517"), NGA玩家社区.
-
-帮助海外公司在中国发行应用程式的销售主管 Todd Kuhns 表示，中国要求付费游戏必须取得官方许可证，再加上今年中国政府仅开放少数海外手机游戏上架，这些因素将迫使游戏开发商把中国版的app改为由广告盈利的商业模式，而非要求用户付费。[^101846212][^idUSKBN2950P1]
-
-[^101846212]: [中國嚴格審查網路活動！蘋果一天移除4.6萬款app](https://web.archive.org/web/20210101114343/https://tw.news.yahoo.com/中國嚴格審查網路活動-蘋果-天移除4-6萬款app-101846212.html)
-
-[^idUSKBN2950P1]: [Apple removes 39,000 game apps from China store to meet deadline - Reuters](https://web.archive.org/web/20210101064852/https://www.reuters.com/article/us-apple-china-games-idUSKBN2950P1)
-
-> [!abstract]+ 相关报道
->
-> +   [Apple’s China App Store Sheds Videogames as Beijing Tightens Internet Control - WSJ](https://web.archive.org/web/20201224044103/https://www.wsj.com/articles/apples-china-app-store-sheds-games-under-pressure-11608719400?mod=djemalertNEWS)
-
-2023年4月23日，虎牙直播遭到下架，对此客服表示：「4 月 21 日起，虎牙为了提供更好的直播体验，针对 iOS 系统会进行产品升级优化，目前 App Store 无法下载虎牙直播，在升级优化完成后，会第一时间进行上架」。[^it_318]
-
-[^it_318]: 远洋, 《[虎牙直播 App 在苹果应用商店下架，客服回应称进行产品升级优化](https://web.archive.org/web/20230423151723/https://www.ithome.com/0/688/318.htm)》, IT之家, 2023-04-23. (参照 2023-04-23).
-
-### 下架部分阅读软件
-
-2021年10月 中旬，《古兰经》以及《圣经》从 App Store 大陆区被下架，亚马逊的有声读物软件 Audible 也一同下架，理由是缺少许可证。[^813][^229]
-
-[^813]: [China crackdown on Apple store hits holy book apps and Audible - CBS News](https://web.archive.org/web/20211019171813/https://www.cbsnews.com/news/china-apple-store-crackdown-bible-quran-holy-book-apps-audible/)
-
-[^229]: [China crackdown on Apple store hits holy book apps and Audible - South China Morning Post](https://web.archive.org/web/20211023043229/https://www.scmp.com/news/world/united-states-canada/article/3152571/china-crackdown-apple-store-hits-holy-book-apps-and)
-
-被下架的《古兰经》软件名为「Quran Majeed」，是巴基斯坦的开发商所制作的软件，该开发商表示中国有 100 万用户使用这款软件。[^10-16]
-
-[^10-16]: [中国App Store下架亚马逊有声书和古兰经等应用 - DW](https://web.archive.org/web/20211021134614/https://www.dw.com/zh/中国app-store下架亚马逊有声书和古兰经等应用/a-59525667)
-
-### 下架 AIGC App
-
-2023年7月31日，新浪微博用户「互联网的那点事」表示：「消息称，苹果官方通知，中国区APP商店所有应用不允许提供 ChatGPT 相关的服务，有提供的应用需要下架整改，整改完毕上架，原因不详！」[^ScsAo][^cnml]
-
-[^ScsAo]: 互联网的那点事, 「[消息称，苹果官方通知，中国区APP商店所有应用不允许提供 ChatGPT 相关的服务……](https://archive.is/ScsAo "https://weibo.com/1627825392/NcrTNmKkc")」, 新浪微博, 2023-07-31. (参照 2023-08-01).
-
-[^cnml]: 文中的「中国区 App 商店」指的是大陆区，并不包含港台区。
-
-随后在 2023年8月1日 大量的大型语言模型软件被下架，互联网的那点事提供的截图有以下软件：[^Hs7o6]
-
-[^Hs7o6]: 互联网的那点事, 「[证实了我昨天的消息，全部下架了😓 一个不留 ​​ 可能是涉及到数据安全问题](https://archive.is/Hs7o6 "https://weibo.com/1627825392/Ncxcg68Sm")」, 新浪微博, 2023-08-01. (参照 2023-08-01).
-
-> [!abstract]- 被下架的软件清单
->
-> ![被下架的软件1](https://media.gledos.science/ggame/ShareX/company_Apple_App_Store_LLM_d1.jxl){: loading=lazy }
-> ![被下架的软件2](https://media.gledos.science/ggame/ShareX/company_Apple_App_Store_LLM_d2.jxl){: loading=lazy }
-> ![被下架的软件3](https://media.gledos.science/ggame/ShareX/company_Apple_App_Store_LLM_d3.jxl){: loading=lazy }
-> ![被下架的软件4](https://media.gledos.science/ggame/ShareX/company_Apple_App_Store_LLM_d4.jxl){: loading=lazy }
+> ![「互联网的那点事」发布的下架软件列表截图，第一张](https://media.gledos.science/ggame/ShareX/company_Apple_App_Store_LLM_d1.jxl){ loading=lazy data-footnote="Hs7o6" }
+> ![「互联网的那点事」发布的下架软件列表截图，第二张](https://media.gledos.science/ggame/ShareX/company_Apple_App_Store_LLM_d2.jxl){ loading=lazy data-footnote="Hs7o6" }
+> ![「互联网的那点事」发布的下架软件列表截图，第三张](https://media.gledos.science/ggame/ShareX/company_Apple_App_Store_LLM_d3.jxl){ loading=lazy data-footnote="Hs7o6" }
+> ![「互联网的那点事」发布的下架软件列表截图，第四张](https://media.gledos.science/ggame/ShareX/company_Apple_App_Store_LLM_d4.jxl){ loading=lazy data-footnote="Hs7o6" }
 >
 > 可以看出下架时间集中在 02:00 ~ 06:00。
 
-其中 OpenCat 的作者 Baye 在推特上发布了苹果公司发来的下架通知邮件：[^38144]
+同一天，OpenCat 的作者 Baye 在 Twitter 上说，「因政策问题」，OpenCat 已无法在大陆区下载，[^38144] 并公开了苹果公司的通知：
 
-[^38144]: Baye aka 威力狈, 「[很抱歉的通知大家，因政策问题 OpenCat 已无法在国区下载……](https://web.archive.org/web/20230801031146/https://twitter.com/waylybaye/status/1686210506418438144)」, Twitter, 2023-08-01. (参照 2023-08-01).
-
-> [!email]+ App 审核
+> [!email]+ 苹果公司的下架通知[^38144]
 >
 > hello,
 >
@@ -206,31 +212,17 @@ App Store 是苹果公司为 iPhone, iPod Touch 和 iPad 等产品提供的 App 
 > also be unavailable for external and internal
 > ……
 
-简单来说信件提到了要遵守《[互联网信息服务深度合成管理规定](/rule/多部门/互联网信息服务深度合成管理规定.md)》，而 ChatGPT 没有在中国运营所需的许可证，所以使用了 ChatGPT 的软件 OpenCat 将从 App Store 大陆区下架。
+通知要求遵守《[互联网信息服务深度合成管理规定](/rule/多部门/互联网信息服务深度合成管理规定.md)》，并说 ChatGPT 没有在大陆运营所需的许可证，所以与它相关联的 OpenCat 要从大陆区下架。
 
-而在此之前的 2023年7月28日，含有 ChatGPT 等功能的软件，<ruby>沉浸式翻译<rp>(</rp><rt>immersive translate</rt><rp>)</rp></ruby>（沉浸式双语网页翻译扩展）就被下架，相关讨论里有一张苹果公司的 App 审核消息，尚不明确是否属于沉浸式翻译。[^it772][^960656]
+《科创板日报》记者从接近监管部门的人士处了解到，下架的主因是 8月15日 即将施行的《[生成式人工智能服务管理暂行办法](/rule/多部门/生成式人工智能服务管理暂行办法.md)》，被下架的应用「在数据采集和使用环节等还不够规范」。[^20513]
 
-[^it772]: Jagerx, 《[MAC AppStore下架啦？？？ · Issue #772 · immersive-translate/immersive-translate](https://web.archive.org/web/20230801064132/https://github.com/immersive-translate/immersive-translate/issues/772)》, GitHub, 2023-07-28. (参照 2023-08-01).
+科大讯飞的讯飞星火也在 8月1日 凌晨下架，公司工作人员说原因还不清楚。[^40936]
+当时在 Android 应用商店「应用宝」仍能下载讯飞星火。[^ispark]
 
-[^960656]: ArrogantGentry, 《[浏览器插件”沉浸式翻译”在 App Store 国区下架](https://web.archive.org/web/20230729165213/https://www.v2ex.com/t/960656)》, V2EX, 2023-07-28. (参照 2023-08-01).
+## 要求 ICP 备案号 { #强制要求-icp-许可证 }
 
-科创板日报的记者监管部门的权威人士处了解到，相关 App 下架主因是 8月15日 即将施行的《[生成式人工智能服务管理暂行办法](/rule/多部门/生成式人工智能服务管理暂行办法.md)》。[^20513]
-
-[^20513]: 张洋洋, 《[独家|多个AIGC应用在苹果应用商店下架 接近监管人士：包含数据采集和使用不够规范等问题](https://web.archive.org/web/20230801073540/https://www.chinastarmarket.cn/detail/1420513)》, 科创板日报, 2023-08-01. (参照 2023-08-01).
-
-除了因为 ChatGPT 服务而下架的 App，科大讯飞旗下的讯飞星火也在 2023年8月1日 遭到了 App Store 大陆区下架，记者以投资者的身份咨询讯飞星火下架情况，工作人员的回答是尚不明确。[^40936] 而 Android 应用商店中的讯飞星火似乎没有遭到下架。[^ispark]
-
-[^40936]: 第一财经, 《[苹果应用商店下架讯飞星火APP 科大讯飞回应：不清楚下架原因 其他APP情况都正常](https://web.archive.org/web/20230801081436/https://www.nbd.com.cn/articles/2023-08-01/2940936.html)》, 每经网, 2023-08-01. (参照 2023-08-01).
-
-[^ispark]: 科大讯飞, 《[讯飞星火官方新版本](https://web.archive.org/web/20230801081638/https://sj.qq.com/appdetail/com.iflytek.spark)》, 腾讯应用宝. (参照 2023-08-01).
-
-### 强制要求 ICP 许可证
-
-2023年9月29日，Apple 的开发者页面中，〈App 信息〉被发现添加了一段文字（加号后被高亮显示的文字）：[^91036][^03146]
-
-[^91036]: 《[帮助 - App 信息 - 参考 - App Store Connect](https://web.archive.org/web/20230511091036/https://developer.apple.com/cn/help/app-store-connect/reference/app-information/)》, Apple Developer, 2023-05-11. (参照 2023-09-30).
-
-[^03146]: 《[帮助 - App 信息 - 参考 - App Store Connect](https://web.archive.org/web/20230930003146/https://developer.apple.com/cn/help/app-store-connect/reference/app-information/)》, Apple Developer, 2023-09-30. (参照 2023-09-30).
+2023年9月29日 左右，苹果开发者网站的〈App 信息〉页面添加了对 ICP 备案号的要求。
+比较 5月11日 和 9月30日 的快照，新增的是下面以加号开头的文字：[^91036][^03146]
 
 ```diff
   根据中国法律，特定类型的 App 需要提供额外的信息和文件，才能在中国大陆的 App Store 中上架。
@@ -242,18 +234,109 @@ App Store 是苹果公司为 iPhone, iPod Touch 和 iPad 等产品提供的 App 
   为方便 Apple 验证你的网络游戏出版物号，请上传游戏的 ISBN（国际标准书号）核发单或批复文件，以及最新营业执照的副本。此外，你还可以上传相应运营单位的授权协议。为方便 Apple 验证你的出版许可，请上传《网络出版服务许可证》或中国国家新闻出版署颁发的其他相关许可、授权方提供的出版许可授权书、营业执照、ICP 许可证或类似的证明文件。为方便 Apple 验证你的互联网宗教信息服务许可，请上传《互联网宗教信息服务许可证》、授权方提供的许可授权书、营业执照、ICP 许可证或类似的证明文件。为方便 Apple 验证你的互联网新闻信息服务许可，请上传《互联网新闻信息服务许可证》、授权方提供的许可授权书、营业执照、ICP 许可证或类似的证明文件。
 ```
 
+此前页面只对游戏、图书和报刊、宗教、新闻等几类应用提出要求，修改后所有应用都要有备案号。
 详情可以查看〈[备案及许可证主题](/theme/备案及许可证主题.md#时间线)〉条目的〈时间线〉部分。
 
-### 下架多款社交软件
+## 下架多款社交软件 { #下架多款社交软件 }
 
-2024年4月19日，App Store 大陆区下架了多款社交软件。[^3c4c4][^02815][^70463][^coats]
+2024年4月19日，App Store 大陆区下架了 WhatsApp、Threads、[Telegram](/software/Telegram.md) 和 [Signal](/software/Signal.md)。[^3c4c4][^coats]
+WhatsApp 和 Threads 属于 Meta 公司，Telegram 和 Signal 是以安全性著称的即时通讯软件。
 
-[^3c4c4]: Aaron Tilley, Liza Lin, Jeff Horwitz, 《[苹果从中国应用商店下架WhatsApp和Threads](https://web.archive.org/web/20240419235250/https://cn.wsj.com/articles/苹果从中国应用商店下架whatsapp和threads-a883c4c4)》, WSJ, 2024-04-19. (参照 2024-04-21).
+苹果公司说，国家互联网信息办公室出于国家安全考虑，下令将 WhatsApp 和 Threads 下架，「即使我们不同意，我们也有义务遵守业务所在国家的法律」。[^02815]
+一些业内专家认为，这可能与应用必须备案的规定有关：已上线的应用须在当年 3 月底前完成备案。[^70463]
 
-[^02815]: Mickle Tripp, Isaac Mike, 《[苹果从中国区应用商店下架WhatsApp和Threads](https://web.archive.org/web/20240420202815/https://cn.nytimes.com/technology/20240419/apple-whatsapp-china-app-store/)》, 纽约时报中文网, 2024-04-19. (参照 2024-04-21).
+## 相关内容
 
-[^70463]: 《[蘋果中國應用商店下架WhatsApp和Threads](https://web.archive.org/web/20240420174647/https://www.zaobao.com.sg/finance/china/story20240419-3470463)》, 聯合早報, 2024-04-19. (参照 2024-04-21).
+> [!abstract]+ 相关链接
+>
+> +   [Apple](/company/Apple/index.md)
+> +   [LLM](/software/llm.md)
+> +   [备案主题](/theme/备案及许可证主题.md)
+
+[^ap08]: Apple, *[iPhone App Store Downloads Top 10 Million in First Weekend](https://www.apple.com/newsroom/2008/07/14iPhone-App-Store-Downloads-Top-10-Million-in-First-Weekend/)*, Apple Newsroom, 2008-07-14.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261222183738/https://www.apple.com/newsroom/2008/07/14iPhone-App-Store-Downloads-Top-10-Million-in-First-Weekend/)）
+
+[^apeu]: Apple Newsroom, *[Apple announces changes to iOS, Safari, and the App Store in the European Union](https://www.apple.com/newsroom/2024/01/apple-announces-changes-to-ios-safari-and-the-app-store-in-the-european-union/)*, Apple Newsroom, 2024-01-25.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261222183622/https://www.apple.com/newsroom/2024/01/apple-announces-changes-to-ios-safari-and-the-app-store-in-the-european-union/)）
+
+[^rva_fml]: Saheli Roy Choudhury, *[Apple removes VPN apps in China App Store](https://www.cnbc.com/2017/07/31/apple-removes-vpn-apps-in-china-app-store.html)*, CNBC, 2017-07-31.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20210815110437/https://www.cnbc.com/2017/07/31/apple-removes-vpn-apps-in-china-app-store.html)）
+
+[^9035]: 龙之心, 《[苹果官方致中国区开发者：游戏需提供版号才可上架App Store](https://youxiputao.com/article/9035)》, 游戏葡萄, 2016-06-30.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20230429093507/https://youxiputao.com/article/9035)）
+
+[^iirczymk8387164]: 《[苹果将在中国下架数千款未获批准的iPhone游戏](https://tech.sina.com.cn/i/2020-06-22/doc-iirczymk8387164.shtml)》, 新浪科技, 2020-06-22.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20201026053039/https://tech.sina.com.cn/i/2020-06-22/doc-iirczymk8387164.shtml)）
+
+[^20201119085815]: Zheping Huang, *[Apple Will Remove Thousands of Unlicensed iPhone Games in China](https://www.bloomberg.com/news/articles/2020-06-22/apple-set-to-nix-thousands-of-unlicensed-iphone-games-in-china)*, Bloomberg, 2020-06-22.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20201119085815/https://www.bloomberg.com/news/articles/2020-06-22/apple-set-to-nix-thousands-of-unlicensed-iphone-games-in-china)）
+
+[^21188]: 钙片犬, 《[App Store单日下架近 4 万款游戏，腾讯、莉莉丝旗下产品均在列](http://youxiputao.com/articles/21188)》, 游戏葡萄, 2020-12-31.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20210101165309/http://youxiputao.com/articles/21188)）
+
+[^95964]: GameLook, 《[苹果版号新政成“纸老虎”？马甲包正威胁IAA游戏生存权](http://www.gamelook.com.cn/2020/09/395964)》, 游戏大观, 2020-09-04.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20220630233942/http://www.gamelook.com.cn/2020/09/395964)）
+
+[^3xxol]: 陈宇曦, 《[苹果应用商店被曝一天下架App超3万款，游戏类占比近九成](https://www.thepaper.cn/newsDetail_forward_8541839)》, 澎湃新闻, 2020-08-01.（参照 2026-12-23, [Archive Today](https://archive.is/3xxol)）
+
+[^oRp9g]: 法律犀牛, 《[游戏行业巨震：苹果中国为何突然下架2.6万款游戏？](https://www.thepaper.cn/newsDetail_forward_8579088)》, 澎湃新闻·澎湃号, 2020-08-05.（参照 2026-12-23, [Archive Today](https://archive.is/oRp9g)）
+
+[^21021]: 以撒, 《[苹果整治力度加大：12月31日起，无版号游戏将无法上架](http://youxiputao.com/articles/21021)》, 游戏葡萄, 2020-12-02.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20210101164033/http://youxiputao.com/articles/21021)）
+
+[^71Y73]: 《[苹果 App Store 中国区今日下架 4 万余款游戏：包括《NBA 2K20》《刺客信条：本色》等](https://www.ithome.com/0/527/655.htm)》, IT之家.（参照 2026-12-23, [Archive Today](https://archive.is/71Y73)）
+
+[^idUSKBN2950P1]: Pei Li, *[Apple removes 39,000 game apps from China store to meet deadline](https://www.reuters.com/article/us-apple-china-games-idUSKBN2950P1)*, Reuters, 2020-12-31.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20210101064852/https://www.reuters.com/article/us-apple-china-games-idUSKBN2950P1)）
+
+[^313745]: 彭新, 《[苹果App Store下架上万款无版号手游，GTA、仙剑、刺客信条等在列](https://www.sohu.com/a/441689690_313745)》, 界面新闻（搜狐号）, 2020-12-31.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20210101164602/https://www.sohu.com/a/441689690_313745)）
+
+[^ce5JD]: 《[今日之后国区 App Store 仅剩84个付费游戏](https://bbs.nga.cn/read.php?tid=24912517)》, NGA玩家社区.（参照 2026-12-23, [Archive Today](https://archive.is/ce5JD)）
+
+[^101846212]: 《[中國嚴格審查網路活動！蘋果一天移除4.6萬款app](https://tw.news.yahoo.com/中國嚴格審查網路活動-蘋果-天移除4-6萬款app-101846212.html)》, 新頭殼（Yahoo奇摩新聞）, 2020-12-31.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20210101114343/https://tw.news.yahoo.com/中國嚴格審查網路活動-蘋果-天移除4-6萬款app-101846212.html)）
+
+[^nytap]: Katie Benner, Sui-Lee Wee, *[Apple Removes New York Times Apps From Its Store in China](http://www.nytimes.com/2017/01/04/business/media/new-york-times-apps-apple-china.html)*, The New York Times, 2017-01-04.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20170104222834/http://www.nytimes.com/2017/01/04/business/media/new-york-times-apps-apple-china.html)）
+
+[^34112]: 越南大叔, 「[突发：苹果大陆区app store 开放所有VPN翻墙软件上架](https://twitter.com/seanzhao518/status/1623608928390234112)」, Twitter, 2023-02-09.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20230210023221/https://twitter.com/seanzhao518/status/1623608928390234112)）
+
+[^5712479]: 《[“问责运动”调查报告：苹果公司主动下架其中国应用商城中的政治敏感APP](https://www.voachinese.com/a/cfa-ttp-investigation-apple-is-censoring-political-apps-in-its-china-app-store-20201224/5712479.html)》, 美国之音, 2020-12-25.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20201224222209/https://www.voachinese.com/a/cfa-ttp-investigation-apple-is-censoring-political-apps-in-its-china-app-store-20201224/5712479.html)）
+
+[^20201231123904]: *[TTP Investigation: Apple is Censoring Political Apps in its China App Store](https://campaignforaccountability.org/ttp-investigation-apple-is-censoring-political-apps-in-its-china-app-store/)*, Campaign for Accountability, 2020-12-23.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20201231123904/https://campaignforaccountability.org/ttp-investigation-apple-is-censoring-political-apps-in-its-china-app-store/)）
+
+[^20201231094050]: *[Apple Is Censoring its App Store for China](https://www.techtransparencyproject.org/articles/apple-censoring-its-app-store-china)*, Tech Transparency Project, 2020-12-23.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20201231094050/https://www.techtransparencyproject.org/articles/apple-censoring-its-app-store-china)）
+
+[^mdPCH]: *[Privacy - China mainland Government Information Requests](https://www.apple.com/legal/transparency/cn.html)*, Apple.（参照 2026-12-23, [Archive Today](https://archive.is/mdPCH)）
+
+[^iircuyvi7014036]: IT之家, 《[国区 App Store 谷歌 Gmail 或已下架](https://tech.sina.com.cn/digi/2020-06-06/doc-iircuyvi7014036.shtml)》, 新浪科技, 2020-06-06.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20210101114449/https://tech.sina.com.cn/digi/2020-06-06/doc-iircuyvi7014036.shtml)）
+
+[^it_318]: 远洋, 《[虎牙直播 App 在苹果应用商店下架，客服回应称进行产品升级优化](https://www.ithome.com/0/688/318.htm)》, IT之家, 2023-04-23.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20230423151723/https://www.ithome.com/0/688/318.htm)）
+
+[^813]: *[China crackdown on Apple store hits holy book apps and Audible](https://www.cbsnews.com/news/china-apple-store-crackdown-bible-quran-holy-book-apps-audible/)*, CBS News.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20211019171813/https://www.cbsnews.com/news/china-apple-store-crackdown-bible-quran-holy-book-apps-audible/)）
+
+[^229]: Associated Press, *[China crackdown on Apple store hits holy book apps and Audible](https://www.scmp.com/news/world/united-states-canada/article/3152571/china-crackdown-apple-store-hits-holy-book-apps-and)*, South China Morning Post, 2021-10-16.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20211023043229/https://www.scmp.com/news/world/united-states-canada/article/3152571/china-crackdown-apple-store-hits-holy-book-apps-and)）
+
+[^dw]: 《[中国App Store下架亚马逊有声书和古兰经等应用](https://www.dw.com/zh/中国app-store下架亚马逊有声书和古兰经等应用/a-59525667)》, 德国之声, 2021-10-16.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20211021134614/https://www.dw.com/zh/中国app-store下架亚马逊有声书和古兰经等应用/a-59525667)）
+
+[^31137]: dweb, 《[自由门iOS 版开发帐号被苹果公司关闭，ios版无法再下载使用](https://forums.internetfreedom.org/index.php?topic=31137.0)》, 动态网技术支持论坛, 2021-12-11.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20211217151847/https://forums.internetfreedom.org/index.php?topic=31137.0)）
+
+[^it772]: Jagerx, 《[MAC AppStore下架啦？？？ · Issue #772](https://github.com/immersive-translate/immersive-translate/issues/772)》, GitHub, 2023-07-28.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20230801064132/https://github.com/immersive-translate/immersive-translate/issues/772)）
+
+[^960656]: ArrogantGentry, 《[浏览器插件”沉浸式翻译”在 App Store 国区下架](https://www.v2ex.com/t/960656)》, V2EX, 2023-07-28.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20230729165213/https://www.v2ex.com/t/960656)）
+
+[^ScsAo]: 互联网的那点事, 「[消息称，苹果官方通知，中国区APP商店所有应用不允许提供 ChatGPT 相关的服务……](https://weibo.com/1627825392/NcrTNmKkc)」, 新浪微博, 2023-07-31.（参照 2026-12-23, [Archive Today](https://archive.is/ScsAo)）
+
+[^cnml]: 文中的「中国区 App 商店」指的是大陆区，并不包含港台区。
+
+[^Hs7o6]: 互联网的那点事, 「[证实了我昨天的消息，全部下架了😓 一个不留 可能是涉及到数据安全问题](https://weibo.com/1627825392/Ncxcg68Sm)」, 新浪微博, 2023-08-01.（参照 2026-12-23, [Archive Today](https://archive.is/Hs7o6)）
+
+[^38144]: Baye aka 威力狈, 「[很抱歉的通知大家，因政策问题 OpenCat 已无法在国区下载……](https://twitter.com/waylybaye/status/1686210506418438144)」, Twitter, 2023-08-01.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20230801031146/https://twitter.com/waylybaye/status/1686210506418438144)）
+
+[^20513]: 张洋洋, 《[独家｜多个AIGC应用在苹果应用商店下架 接近监管人士：包含数据采集和使用不够规范等问题](https://www.chinastarmarket.cn/detail/1420513)》, 科创板日报, 2023-08-01.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20230801073540/https://www.chinastarmarket.cn/detail/1420513)）
+
+[^40936]: 第一财经, 《[苹果应用商店下架讯飞星火APP 科大讯飞回应：不清楚下架原因 其他APP情况都正常](https://www.nbd.com.cn/articles/2023-08-01/2940936.html)》, 每经网, 2023-08-01.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20230801081436/https://www.nbd.com.cn/articles/2023-08-01/2940936.html)）
+
+[^ispark]: 科大讯飞, 《[讯飞星火官方新版本](https://sj.qq.com/appdetail/com.iflytek.spark)》, 腾讯应用宝.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20230801081638/https://sj.qq.com/appdetail/com.iflytek.spark)）
+
+[^91036]: 《[App 信息 - 参考 - App Store Connect - 帮助](https://developer.apple.com/cn/help/app-store-connect/reference/app-information/)》, Apple Developer.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20230511091036/https://developer.apple.com/cn/help/app-store-connect/reference/app-information/)）
+
+[^03146]: 《[App 信息 - 参考 - App Store Connect - 帮助](https://developer.apple.com/cn/help/app-store-connect/reference/app-information/)》, Apple Developer.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20230930003146/https://developer.apple.com/cn/help/app-store-connect/reference/app-information/)）
+
+[^3c4c4]: Aaron Tilley, Liza Lin, Jeff Horwitz, 《[苹果从中国应用商店下架WhatsApp和Threads](https://cn.wsj.com/articles/苹果从中国应用商店下架whatsapp和threads-a883c4c4)》, 华尔街日报中文网, 2024-04-19.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20240419235250/https://cn.wsj.com/articles/苹果从中国应用商店下架whatsapp和threads-a883c4c4)）
 
 [^coats]: _[Apple Pulls WhatsApp From China App Store on Beijing Request](https://www.bloomberg.com/news/articles/2024-04-19/china-orders-apple-to-scrub-whatsapp-from-mobile-store-wsj-says)_, Bloomberg.com, 2024-04-19. 参照: 2024-04-21. [Online].
 
-包括 WhatsApp、Threads、Telegram 和 Signal，前两个是属于 Meta 公司的社交软件，后两个是以安全性著称的即时通讯软件。
+[^02815]: Tripp Mickle, Mike Isaac, 《[苹果从中国区应用商店下架WhatsApp和Threads](https://cn.nytimes.com/technology/20240419/apple-whatsapp-china-app-store/)》, 纽约时报中文网, 2024-04-19.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20240420202815/https://cn.nytimes.com/technology/20240419/apple-whatsapp-china-app-store/)）
+
+[^70463]: 《[苹果中国应用商店下架WhatsApp和Threads](https://www.zaobao.com.sg/finance/china/story20240419-3470463)》, 联合早报, 2024-04-19.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20240420174647/https://www.zaobao.com.sg/finance/china/story20240419-3470463)）
+
+[^logo]: Apple, *[App Store (iOS).svg](https://commons.wikimedia.org/wiki/File:App_Store_(iOS).svg)*, Wikimedia Commons.（参照 2026-12-23）
