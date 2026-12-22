@@ -131,7 +131,7 @@ PC Gamer 试过以后确认，这两个词会被屏蔽，「Putin」「Hitler」
 
 [^pcg]: Shaun Prescott, *[Genshin Impact's chat filter removes 'Taiwan' and 'Hong Kong,' but also 'Putin,' 'Hitler,' and 'words'](https://www.pcgamer.com/genshin-impacts-chat-filter-removes-taiwan-and-hong-kong-but-also-putin-hitler-and-words)*, PC Gamer.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222062323/https://www.pcgamer.com/genshin-impacts-chat-filter-removes-taiwan-and-hong-kong-but-also-putin-hitler-and-words/)）
 
-[^7329192]: 麼那古 manaku, 《[【閒聊】\*\*](https://forum.gamer.com.tw/C.php?page=1&bsn=60076&snA=7329192)》, 巴哈姆特電玩資訊站, 2022-09-08.（参照 2022-09-10）
+[^7329192]: 麼那古 manaku, 《[【閒聊】\*\*](https://forum.gamer.com.tw/C.php?page=1&bsn=60076&snA=7329192)》, 巴哈姆特電玩資訊站, 2022-09-08.（参照 2022-09-10） 附言：永久失效链接。
 
 [^87869]: Sayoko Narita, 《[『原神』女性キャラ4人の“肌隠し”系衣装発表。日本では追加扱いも、中国では強制差し替え濃厚でお詫び](https://automaton-media.com/articles/newsjp/20220105-187869/)》, AUTOMATON, 2022-01-05.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222062008/https://automaton-media.com/articles/newsjp/20220105-187869/)）
 
