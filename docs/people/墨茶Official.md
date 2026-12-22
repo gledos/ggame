@@ -1,17 +1,31 @@
 ---
 title: 墨茶Official
-description: "哔哩哔哩UP主墨茶Official此前另有一账号TEA黑茶，约在2019年12月被封禁，可能原因是宣扬左派及毛主义思想。"
-date: "2021-01-23T15:21:11"
+description: "哔哩哔哩 UP 主墨茶Official 的旧账号「TEA黑茶」约在 2019年12月 被封禁。2021年1月他因病去世，消息登上微博热搜，网络传言与媒体后来的报道有出入。"
+date: "2026-12-22T20:59:48"
 tags:
 - vtuber
 dateCreated: "2021-01-23T15:21:11"
 ---
 
-<!-- 2026-12-07 SEO：本页正文没有任何标题，原模板因此不输出 h1。已改 overrides/partials/content.html，自动用 front matter 的 title 生成 h1，正文未改动。 -->
+墨茶Official 是哔哩哔哩的 UP 主，2021年1月10日 被发现在四川会理县的出租屋内去世，警方勘查后确定为因病死亡。[^cg]
 
-墨茶在哔哩哔哩之前还有一个账号，叫TEA黑茶，在2019年12月左右被封禁，可能原因是宣扬左派以及毛主义思想。[^bt_teabm]
+## 旧账号被封禁
 
-[^bt_teabm]: [TEA黑茶的个人空间 - 哔哩哔哩](https://archive.is/vxgqq "https://space.bilibili.com/367407897/dynamic")
+墨茶之前在哔哩哔哩还有一个账号，叫「TEA黑茶」，2019年12月 左右被封禁。据编者当时的记录，原因可能是宣扬左派和毛主义思想。[^bt_teabm]
+
+## 去世后的关注
+
+2021年1月19日，另一名 UP 主发布讣告，说墨茶因贫病交加去世，消息随后登上微博热搜。[^pp][^jm] 1月22日 凌晨，哔哩哔哩回应说正在核实情况。[^pp]
+
+一些自媒体把他的遭遇写成「活活饿死」。川观新闻和界面新闻随后报道说，他的家庭并非贫困户，身世与网络传言不同。[^cg][^jm]
+
+[^cg]: 《[记者直击 | 探访墨茶official生前居住的家](https://cbgc.scol.com.cn/news/724026)》, 川观新闻.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261129132507/https://cbgc.scol.com.cn/news/724026)）
+
+[^bt_teabm]: [TEA黑茶的个人空间](https://archive.is/vxgqq "https://space.bilibili.com/367407897/dynamic"), 哔哩哔哩.
+
+[^pp]: 吕新文, 《[B站一UP主去世引关注：西昌当地证实其死讯，其他情况在核实](https://www.thepaper.cn/newsDetail_forward_10900660)》, 澎湃新闻, 2021-01-22.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222124838/https://www.thepaper.cn/newsDetail_forward_10900660)）
+
+[^jm]: 《[独家｜“饿死的B站UP主”人生另一面：家境尚可，因违法多次被拘留](https://www.jiemian.com/article/5589994.html)》, 界面新闻.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20250916071807/https://www.jiemian.com/article/5589994.html)）
 
 <!--
 + [全网热议:B站最惨UP主活活饿死，让网友彻底破防痛哭！ www.wenxuecity.com](https://web.archive.org/web/20210123134549/https://www.wenxuecity.com/news/2021/01/22/10260436.html)
