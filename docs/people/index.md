@@ -1,7 +1,7 @@
 ---
 title: 人物
 description: "人物板块按人名整理作品、账号及公共言论受到限制的记录。除独立人物条目外，也收录篇幅较短的个案与原始出处。"
-date: "2026-12-22T20:33:07"
+date: "2026-12-22T21:11:55"
 tags:
 - 新浪微博
 - youtuber
@@ -541,3 +541,25 @@ PDD 怀疑观众在开玩笑，用搜索引擎一查，果然有 Philipp Plein �
 [^pddgc]: 《[被指身穿涉嫌辱华品牌上衣，游戏主播PDD直播当场三换衣服](https://archive.is/IoG6B "https://user.guancha.cn/main/content?id=489512")》, 风闻.（参照 2026-12-22）
 
 [^pddv]: 爱玩游戏的冰子, 《[PDD继衣服“辱华”后，身穿深V装遭超管警告，PDD怒了：我男的啊](https://archive.is/GfoHI "https://www.163.com/dy/article/G6TK0HLJ054676SG.html")》, 网易订阅, 2021-04-06.（参照 2026-12-22）
+
+### 新垣结衣 {: data-search-aliases="Gakki, H&M" }
+
+2021年4月，H&M 因拒用新疆棉花在大陆受到抵制，多名大陆艺人和它解约。4月下旬，日本 H&M 宣布，日本演员新垣结衣担任黄金周宣传活动的大使。[^g_zb][^g_hm]
+
+新垣结衣在大陆被粉丝叫作「老婆」。消息传来，有人说「国家面前无偶像」，要「换老婆」；也有人认为她是日本明星，不在大陆发展，不必苛求；还有不少人说「请我老婆也不买」。[^g_sh][^g_zb]
+
+> [!abstract]- 新垣结衣相关网页（7）
+>
+> +   [H&Mの2021GWキャンペーン・アンバサダーに新垣結衣さんが決定！ - H&Mのプレスリリース](https://web.archive.org/web/20210505150208/https://prtimes.jp/main/html/rd/p/000000475.000011958.html)
+> +   [H&M Japan on Twitter: "2021年GWキャンペーンのアンバサダーに、新垣結衣さんが就任！ Let's change. さぁ、変わろう。 よりサステナブルな素材を使用したコレクションを着て、これから来る新しい日々の変化を楽しみませんか？ 未来のために、一緒にはじめよう。 \#HM \#HMサステナ"](https://archive.is/zIgUp "https://twitter.com/hmjapan/status/1384658140126355460")
+> +   [H&M Japan Twitterissä: "2021年GWキャンペーンのアンバサダーに、新垣結衣さんが就任！ Let's change. さぁ、変わろう。 よりサステナブルな素材を使用したコレクションを着て、これから来る新しい日々の変化を楽しみませんか？ 未来のために、一緒にはじめよう。 \#HM \#HMサステナ"](https://web.archive.org/web/20210421000046/https://twitter.com/hmjapan/status/1384658140126355460)
+> +   [新垣结衣就任「H＆M」代言人 - 哔哩哔哩](https://archive.is/2Mjqc "https://www.bilibili.com/read/cv10960300")
+> +   [新垣结衣代言H&M登上热搜！“这份工作很有意义”？网友回应亮了 - 搜狐](https://web.archive.org/web/20210808084359/https://www.sohu.com/a/463303101_361945)
+> +   [如何看待新垣结衣2021年4月21日宣布代言H&M? - 知乎](https://web.archive.org/web/20210615132710/https://www.zhihu.com/question/455728535)
+> +   [新垣结衣代言H＆M，中国网友：请我“老婆”也不买 - 腾讯新闻](https://web.archive.org/web/20210808084305/https://new.qq.com/omn/20210423/20210423A0G6J100.html)
+
+[^g_zb]: 《[新垣结衣代言H&M 中国网友：可换“老婆”了](https://www.zaobao.com.sg/entertainment/story20210423-1141525)》, 早报.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210426214332/https://www.zaobao.com.sg/entertainment/story20210423-1141525)）
+
+[^g_hm]: 《[2021GWキャンペーン・アンバサダーに新垣結衣さんが決定！](https://www2.hm.com/ja_jp/life/culture/inside-h-m/gwjp-announcement.html)》, H&M JP.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210421001642/https://www2.hm.com/ja_jp/life/culture/inside-h-m/gwjp-announcement.html)）
+
+[^g_sh]: 《[新垣结衣代言H&M，中国网友：请我"老婆"也不买](https://www.sohu.com/a/462594704_115479)》, 搜狐.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210808084314/https://www.sohu.com/a/462594704_115479)）
