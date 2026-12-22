@@ -8,9 +8,11 @@
 //   t 标签按钮（h 已选）  q 标签名  A 数量  y 筛选按钮上的角标
 //
 // 排序：Pagefind 按词频排序，标题命中的加分偏弱。构建时 scripts/pagefind_titles.py 生成
-// pagefind/titles.json（结果 id → [页面标题, 别名, 标签]，以及同义词组），这里按标题分档重排：
+// pagefind/titles.json（结果 id → [页面标题, 别名, 标签]，同义词组，以及可以直达的小标题），这里按标题分档重排：
 // 标题等于搜索词 > 以搜索词开头 > 包含搜索词 > 包含全部词 > 其余；同档内保持 Pagefind 的顺序。
 // 别名（front matter 的 search_aliases）按同样的办法分档，排在同档的标题后面。
+// 搜索词等于板块首页的小标题，或等于小标题的别名（data-search-aliases）时，这一节排在最前，
+// 只让位给标题或别名相同的页面。
 (() => {
   "use strict";
 
@@ -27,16 +29,16 @@
 
   // ---------- Pagefind ----------
 
-  let engine;                  // Promise<{ pagefind, pages, synonyms }>
+  let engine;                  // Promise<{ pagefind, pages, synonyms, sections }>
   function load() {
     engine ??= (async () => {
       const pagefind = await import(asset("pagefind/pagefind.js"));
       await pagefind.options({ excerptLength: 40 });
-      const [{ pages = {}, synonyms = [] }] = await Promise.all([
+      const [{ pages = {}, synonyms = [], sections = {} }] = await Promise.all([
         fetch(asset("pagefind/titles.json")).then(r => r.ok ? r.json() : {}).catch(() => ({})),
         pagefind.init(),
       ]);
-      return { pagefind, pages, synonyms };
+      return { pagefind, pages, synonyms, sections };
     })();
     engine.catch(() => { engine = undefined; });
     return engine;
@@ -56,9 +58,22 @@
     return 4;
   }
 
+  // 和搜索词相同的小标题：[{ id 页面, text, anchor }]，文字相同的排在别名相同的前面
+  function matchSections(sections, query) {
+    const n = norm(query), hits = [];
+    if (!n) return hits;
+    for (const [id, items] of Object.entries(sections)) {
+      for (const [text, anchor, ...aliases] of items) {
+        const exact = norm(text) === n;
+        if (exact || aliases.some(a => norm(a) === n)) hits.push({ id, text, anchor, exact });
+      }
+    }
+    return hits.sort((a, b) => b.exact - a.exact);
+  }
+
   // 同义词（scripts/search-synonyms.txt）：把搜索词里的写法逐个换成同组的其它写法，合并各次的结果，
   // 再只留下构建时核对过、确实含有其中一种写法的页面。
-  async function searchAll({ pagefind, pages, synonyms }, query, filters) {
+  async function searchAll({ pagefind, pages, synonyms }, query, filters, sectionHits) {
     let queries = [query];
     const contains = [];       // 每个命中的同义词组：含有它的页面
     for (const [terms, ids] of synonyms) {
@@ -75,9 +90,10 @@
         if (contains.every(ids => ids.has(result.id)) && !(found.get(result.id)?.score >= result.score)) found.set(result.id, result);
       }
     }
-    // 别名命中、正文里却没有这个词的页面：用标题把它找出来
+    // 别名（页面的或小标题的）命中、正文里却没有这个词的页面：用标题把它找出来
+    const wanted = new Set(sectionHits.map(hit => hit.id));
     const missing = norm(query).length < 2 ? [] : Object.entries(pages)
-      .filter(([id, [, aliases]]) => aliases.length && !found.has(id) && aliases.some(a => tier(a, query) < 4)).slice(0, 10);
+      .filter(([id, [, aliases]]) => !found.has(id) && (wanted.has(id) || aliases.some(a => tier(a, query) < 4))).slice(0, 10);
     await Promise.all(missing.map(async ([id, [title]]) => {
       const result = (await pagefind.search(title, { filters })).results.find(r => r.id === id);
       if (result) found.set(id, result);
@@ -134,7 +150,7 @@
   // ---------- 界面 ----------
 
   let ui;                      // 懒建立：第一次打开时
-  const state = { query: "", marks: [], tags: new Set(), results: [], shown: 0, seq: 0, active: -1 };
+  const state = { query: "", marks: [], direct: new Set(), tags: new Set(), results: [], shown: 0, seq: 0, active: -1 };
 
   function build() {
     const host = document.createElement("div");
@@ -331,21 +347,30 @@
     const index = await load(), { pagefind, pages } = index;
     if (seq !== state.seq) return;
     const filters = state.tags.size ? { tag: [...state.tags] } : {};
+    const sectionHits = matchSections(index.sections, state.query);
     let response;
-    if (state.query) response = await searchAll(index, state.query, filters);
+    if (state.query) response = await searchAll(index, state.query, filters, sectionHits);
     else if (state.tags.size) response = await pagefind.search(null, { filters });
     const totals = response ? null : await pagefind.filters();
     if (seq !== state.seq) return;      // 输入已经变了
 
     const results = response?.results || [];
     state.marks = response?.marks || [];
-    state.results = results
+    const ranked = results
       .map((result, index) => {
         const [title = "", aliases] = pages[result.id] || [];
         return { result, index, tier: tier(title, state.query, aliases) };
       })
-      .sort((a, b) => a.tier - b.tier || a.index - b.index)
-      .map(entry => entry.result);
+      .sort((a, b) => a.tier - b.tier || a.index - b.index);
+    // 直达的小标题排在标题或别名相同的页面（0、0.5 档）后面、其它页面前面
+    const direct = sectionHits.flatMap(section => {
+      const result = results.find(r => r.id === section.id);
+      return result ? [{ section, data: () => result.data() }] : [];
+    });
+    const same = ranked.filter(entry => entry.tier <= .5).length;
+    state.results = ranked.map(entry => entry.result);
+    state.results.splice(same, 0, ...direct);
+    state.direct = new Set(direct.map(({ section }) => `${section.id}#${section.anchor}`));
     state.shown = 0;
     state.active = -1;
     ui.input.removeAttribute("aria-activedescendant");
@@ -374,7 +399,7 @@
     if (seq !== state.seq) return;
     rendering = undefined;
     state.shown += batch.length;
-    const html = pages.map(renderPage).join("");
+    const html = pages.map((page, i) => batch[i].section ? renderSection(page, batch[i].section) : renderPage(page, batch[i].id)).join("");
     ui.list.insertAdjacentHTML("beforeend", html);
     ui.input.setAttribute("aria-expanded", "true");
     if (state.active === -1 && ui.list.querySelector("a")) setActive(0);
@@ -382,9 +407,22 @@
     if (ui.scroller.scrollHeight <= ui.scroller.clientHeight + 200) renderMore();
   }
 
-  function renderPage(page) {
+  const pathOf = page => clean(page.meta.path || "").split(" › ").filter(Boolean);
+  const anchorOf = url => decodeURIComponent(url.split("#")[1] || "");
+
+  // 直达的小标题。这一节里没有命中词时（只命中别名），摘要取这一节的开头
+  function renderSection(page, { text, anchor }) {
+    const hit = page.sub_results.find(s => anchorOf(s.url) === anchor && s.locations?.length);
+    const start = page.anchors?.find(a => a.id === anchor)?.location;
+    const words = page.raw_content?.split("\u200b") || [];
+    const excerpt = hit ? hit.excerpt : start === undefined ? "" : esc(words.slice(start, start + 40).join(""));
+    const url = `${page.url.split("#")[0]}#${encodeURIComponent(anchor)}`;
+    return item(url, markTitle(text, state.query), [...pathOf(page), clean(page.meta.title), text], excerpt);
+  }
+
+  function renderPage(page, id) {
     const title = clean(page.meta.title || page.url);
-    const path = clean(page.meta.path || "").split(" › ").filter(Boolean);
+    const path = pathOf(page);
     const q = state.query;
     // 页面本身：摘要取正文第一个小节（标题之前那段）的命中，没有就用整页摘要
     const top = page.sub_results.find(s => !s.url.includes("#"));
@@ -393,7 +431,7 @@
     const items = [item(page.url, markTitle(title, q), [...path, title], excerpt)];
     // 页面里的小节：标题含搜索词的优先，其次按命中次数
     const sections = page.sub_results
-      .filter(s => s.url.includes("#") && s.locations?.length)
+      .filter(s => s.url.includes("#") && s.locations?.length && !state.direct.has(`${id}#${anchorOf(s.url)}`))
       .map((s, i) => ({ s, i, score: tier(clean(s.title), q) < 4 ? 1000 : s.locations.length }))
       .sort((a, b) => b.score - a.score || a.i - b.i)
       .slice(0, SUB_RESULTS)
