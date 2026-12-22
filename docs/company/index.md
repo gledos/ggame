@@ -33,7 +33,7 @@ company 即公司，一些公司相关的内容会被收录到此版块（文件
 
 [^apple]: 《[屈臣氏「香港真係好靚」蒸餾水 疑字句敏感 百佳突全線下架](https://hk.appledaily.com/breaking/20210619/NKFZMAHLIZFIXBDDLPF2CDGOYI/)》, 蘋果日報, 2021-06-19.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210623110621/https://hk.appledaily.com/breaking/20210619/NKFZMAHLIZFIXBDDLPF2CDGOYI/)）
 
-[^hkfpw]: Selina Cheng, *[‘#Hong Kong is very beautiful’ hashtag trends online after Watsons Water bottles taken off shelves](https://hongkongfp.com/2021/06/21/hong-kong-is-very-beautiful-hashtag-trends-online-after-watsons-water-bottles-taken-off-shelves/)*, Hong Kong Free Press, 2021-06-21.（参照 2026-12-22）
+[^hkfpw]: Selina Cheng, *[‘#Hong Kong is very beautiful’ hashtag trends online after Watsons Water bottles taken off shelves](https://hongkongfp.com/2021/06/21/hong-kong-is-very-beautiful-hashtag-trends-online-after-watsons-water-bottles-taken-off-shelves/)*, Hong Kong Free Press, 2021-06-21.（参照 2026-12-22, [Archive Today](https://archive.today/2021.07.13-025551/https://hongkongfp.com/2021/06/21/hong-kong-is-very-beautiful-hashtag-trends-online-after-watsons-water-bottles-taken-off-shelves/)）
 
 ### 卫龙辣条擦边低俗
 
