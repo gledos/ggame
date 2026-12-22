@@ -15,7 +15,7 @@ icon: material/apps
 
 此章节仅收录信息量少的资讯，信息量大的资讯则单独列为条目。
 
-### Reeder 和 Fiery Feeds
+### Reeder 和 Fiery Feeds {: data-search-aliases="Reeder, Reeder 4, Fiery Feeds" }
 
 2020年9月28日，RSS 阅读器 Fiery Feeds 在 Twitter 上转发了 [Inoreader](inoreader.md) 三年前的下架通知，说自己也收到了同样的消息，
 应用已从 App Store 大陆区下架。[^58369] 次日，另一款 RSS 阅读器 Reeder 说，iOS 版的 Reeder 4 也被下架了。[^09952]
