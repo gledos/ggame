@@ -41,7 +41,7 @@
     });
   }
 
-  // 先用缓存的数据；标题对不上就强制重新下载一次
+  // 先用缓存的数据；链接对不上就强制重新下载一次
   function findChecked(path, check) {
     return find(path).then(function (node) {
       if (node && check(node)) return node;
@@ -108,9 +108,10 @@
       + '<input class="md-nav__toggle md-toggle" type="checkbox" id="' + path + '" checked>' + head + list + "</li>";
   }
 
-  function titleOf(el) {
-    var span = el.querySelector(".md-ellipsis");
-    return span ? span.textContent.trim() : "";
+  // 按链接核对页面和数据：浏览器自动翻译会改掉标题文字，链接不变
+  function linksTo(el, node) {
+    var a = el.matches("a[href]") ? el : el.querySelector("a[href]");
+    return !!a && decodeURI(a.pathname) === decodeURI(new URL(firstUrl(node), base).pathname);
   }
 
   // ── 1. 补全截断的大文件夹 ──────────────────────────────────────────────
@@ -129,13 +130,12 @@
     var lo = Math.max(1, Number(list.dataset.ggLo)), hi = Number(list.dataset.ggHi);
     var shown = Array.prototype.filter.call(list.children, function (li) { return !li.classList.contains("gg-nav-more"); });
     if (!shown.length) return;
-    var first = titleOf(shown[0]), last = titleOf(shown[shown.length - 1]);
     findChecked(path, function (node) {
       if (!node.c || node.c.length < hi) return false;
       hi = Math.min(hi, node.c.length);
-      var index = indexOf(node), titles = [];
-      for (var i = lo; i <= hi && i <= node.c.length; i++) if (node.c[i - 1] !== index) titles.push(node.c[i - 1].t);
-      return titles[0] === first && titles[titles.length - 1] === last;
+      var index = indexOf(node);
+      var items = node.c.slice(lo - 1, hi).filter(function (item) { return item !== index; });
+      return items.length === shown.length && linksTo(shown[0], items[0]) && linksTo(shown[shown.length - 1], items[items.length - 1]);
     }).then(function (node) {
       if (!node || !list.isConnected) return;
       keepPosition(list, function () {
@@ -160,8 +160,8 @@
     var li = link.parentElement;
     e.preventDefault();
     e.stopPropagation();  // 别让 navigation.instant 再去跳转
-    var path = li.dataset.ggPath, level = Number(li.dataset.ggLevel), title = titleOf(link);
-    findChecked(path, function (node) { return !!node.c && node.t === title; }).then(function (node) {
+    var path = li.dataset.ggPath, level = Number(li.dataset.ggLevel);
+    findChecked(path, function (node) { return !!node.c && linksTo(link, node); }).then(function (node) {
       if (!node) throw new Error("目录数据对不上");
       li.insertAdjacentHTML("afterend", expanded(node, path, level));
       var added = li.nextElementSibling;

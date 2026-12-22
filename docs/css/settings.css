@@ -231,6 +231,8 @@ html:has(#gg-settings[open]) { overflow: hidden; }
     .gg-typesetting .gg-options { gap: .12rem; }
     .gg-typesetting .gg-font-fields { clear: both; }
     .gg-switches label { padding-inline: .45rem; }
+    /* 浏览器翻译成外文后标题变长，和控件并排会折成几行：放回控件上方（翻译时浏览器会改 html 的 lang） */
+    html:not(:lang(zh)) #gg-settings .gg-typesetting legend { float: none; width: auto; line-height: 1.6; }
 }
 @media (max-width: 23em) {
     .gg-options svg { display: none; }
