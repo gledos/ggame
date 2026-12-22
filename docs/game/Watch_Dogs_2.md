@@ -1,29 +1,55 @@
 ---
 title: 看门狗2
-description: "育碧第三人称开放世界黑客题材游戏。记录2020年9月Epic商城赠送《看门狗2》时大陆区无法领取一事，包括Epic三条微博原文、回收已领取游戏的情况及育碧中国的解释。"
-date: "2020-10-10T08:40:28"
+description: "2020年7月，育碧承诺免费赠送《看门狗2》，大陆区玩家收到的却是《光之子》，育碧中国为此道歉。9月，Epic 商城赠送这款游戏，大陆区无法领取，利用漏洞领到的也被回收。"
+date: "2026-12-22T21:17:28"
+search_aliases: [Watch Dogs 2, 看門狗2, 光之子, Ubisoft Forward]
 dateCreated: "2020-09-28T02:57:15"
 ---
 
 ## 简介
 
-〔待续〕
+> [!summary inline end]+ 看门狗2
+>
+> ![《看门狗2》的英文标志 WATCH_DOGS 2](https://media.gledos.science/ggame/game/Watch_Dogs_2/logo.jxl){ id="fnref:logo" data-footnote="logo" data-logo-bg="dark" }
+>
+> <div markdown=1 class="infobox">
+>
+> | 名称 | Watch Dogs 2<br>看门狗2 |
+> | --- | --- |
+> | 类型 | 动作冒险 |
+> | 平台 | :simple-playstation4: PlayStation 4<br>:material-microsoft-xbox: Xbox One<br>:material-microsoft-windows: Microsoft Windows |
+> | 开发 | 育碧蒙特利尔 |
+> | 发行 | 育碧 |
+> | 发行时间 | 2016-11-15（游戏机）<br>2016-11-29（Windows） |
+>
+> </div>
 
-## 看门狗2变光之子事件
+《看门狗2》是育碧 2016年 发行的开放世界游戏，玩家扮演黑客，对抗旧金山的城市监控系统。[^wiki]
+它没有在 Epic 游戏商城的大陆区发行。[^98141]
+2020年 的两次免费赠送，大陆玩家都没有顺利拿到这款游戏。
 
-〔待续〕
+## 免费赠送变成《光之子》
 
-## Epic上赠送看门狗2的问题
+2020年7月，育碧宣布，在线上发布会 Ubisoft Forward 期间登录，就能免费领取《看门狗2》。当天很多人无法登录，育碧于是改为向所有玩家赠送。[^gc][^dm]
+大陆区玩家等了几天，有人收到的却是《光之子》。他们指责育碧「区别对待」「歧视中国人」，还有人早已买过《光之子》。[^dm]
+日本区赠送的原本也是《光之子》，但机核报道说，育碧之后也会把《看门狗2》发给日本区玩家。[^gc]
 
-2020年9月17日 到 24 日的这一周，Epic Games Store (Epic游戏商城) 继续进行每周免费游戏赠送活动，[^30520] 这周赠送的游戏就有看门狗2，但因为没有相关人员解释的原因，只有大陆地区的《看门狗2》无法领取，带来了一些少量的讨论热度，因为玩家已经习惯了近期育碧在大陆地区几乎不宣传看门狗系列，对这一系列的无视。[^6pEJT]
+7月22日，育碧中国在微博为「沟通失误」道歉，但说活动页面提示过，赠送内容「可能会有变化」。声明没有解释更换的原因，也没有说会补发，只答应带来「更多专属活动和福利」。[^sn]
 
-[^30520]: [2020 年 Epic Games Store每週免費遊戲！](https://web.archive.org/web/20200928030520/https://www.epicgames.com/store/zh-Hant/news/epic-games-store-weekly-free-games-in-2020)
+## Epic 游戏商城赠送与回收
 
-[^6pEJT]: [育碧中国Ubisoft的个人空间 关于看门狗的视频投稿列表 2020年就没有新的宣传视频](https://archive.is/6pEJT "https://space.bilibili.com/16836724"), 哔哩哔哩.
+据本页编者当时的记录，2020年9月17日 至 24日，Epic 游戏商城的每周免费游戏里有《看门狗2》，只有大陆区不能领取。[^30520]
+育碧中国的哔哩哔哩账号当年也没有发布过《看门狗》系列的新宣传视频。[^6pEJT]
+Epic 在微博上没有写出游戏名，只说「某游戏未选择在国区发行，请各位见谅」。[^epic17]
 
-这一时期一些玩家选择了修改商店地区，以规避双重审查(首先是Epic会对大陆地区特意审查，然后是游戏厂商也会考虑自己的游戏是不是和大陆)，不过有网页前端技术擅长的玩家发现这个禁止大陆玩家领取的规则可以轻易绕过，具体方式是在慢速网络的情况下，趁js没有加载完成，领取按钮还没消失之前点击。
+一些玩家改用其他地区的账号领取。还有玩家发现，趁网页脚本没有加载完、领取按钮还没消失时点击，就能领到，微博网友称为「手速大法」。[^epic17]
+9月23日，Epic 宣布陆续回收大陆区账号「利用漏洞领取」的《看门狗2》，海外账号不受影响。[^98141][^epic23]
+Epic 说，自己「没有权利将本作赠送给国区玩家」，漏洞给发行商造成了困扰。[^98141]
 
-### 三条Epic游戏商城关于看门狗2的微博
+9月27日，育碧在促销公告的末尾说，第三方平台的赠送和后续行为「并非育碧发起」。[^mIyZc][^1PUP5]
+NGA 的网友不太相信，有人反问：「谁把看门狗2锁区导致epic不能送的」。[^1PUP5]
+
+### 公告原文
 
 > [!quote]+ Epic游戏商城的微博[^epic17]
 >
@@ -31,9 +57,7 @@ dateCreated: "2020-09-28T02:57:15"
 >
 > 下周免费将是《RollerCoaster Tycoon 3（过山车大亨3） Complete Edition》，某游戏未选择在国区发行，请各位见谅。
 
-[^epic17]: Epic游戏商城, [一点小惊喜，足球经理2020已经免费，还……](https://archive.is/sKsMe "https://weibo.com/7287111107/Jl6ivB2Yq"), 新浪微博.
-
-> [!quote]+ Epic游戏商城于微博给出关于已购买游戏的玩家转区问题的统一回复[^epic22]
+> [!quote]- Epic游戏商城于微博给出关于已购买游戏的玩家转区问题的统一回复[^epic22]
 >
 > 各位亲爱的小伙伴们：
 >
@@ -48,9 +72,7 @@ dateCreated: "2020-09-28T02:57:15"
 >
 > 希望将来国内玩家都可以玩到自己心仪的游戏，希望这一天不会太远。
 
-[^epic22]: Epic游戏商城, [各位亲爱的小伙伴们： 最近我们客服收到大……](https://archive.vn/0ABtv "https://weibo.com/7287111107/JlMSCAtJz"), 新浪微博.
-
-> [!quote]+ 亲爱的小伙伴们：[^epic23]
+> [!quote]+ Epic游戏商城关于回收《看门狗2》的微博[^epic23]
 >
 > 在经过一系列沟通之后，我们非常遗憾地通知大家，我们将不得不陆续回收国区账号中利用漏洞领取的《看门狗2》。由于本作没有在国区发行，所以Epic没有权利将本作赠送给国区玩家。因漏洞给发行商造成的困扰我们深表歉意。同时我们感到非常遗憾，国区玩家无法享受到这一福利。海外账户的领取将不会受到影响。
 >
@@ -60,17 +82,7 @@ dateCreated: "2020-09-28T02:57:15"
 >
 > \[微博表情_失望\]
 
-[^epic23]: Epic游戏商城, [亲爱的小伙伴们： 在经过一系列沟通之后，……](https://archive.is/Fidtr "https://weibo.com/7287111107/Jm07Mmyha"), 新浪微博.
-
-### 回收游戏的相关情况
-
-利用漏洞领取的《看门狗2》，之后被回收了。[^98141]
-
-[^98141]: [Epic回收国区账号利用漏洞领取的《看门狗2》 国内无缘《火线联盟》活动](https://archive.is/1GrSx "https://www.3dmgame.com/news/202009/3798141.html"), 3DM.
-
-### 育碧中国对这件事的解释
-
-> [!quote]+ 大陆区 Uplay 内建新闻[^1PUP5][^mIyZc]
+> [!quote]- 大陆区 Uplay 内建新闻[^1PUP5][^mIyZc]
 >
 > 中秋、国庆同日而至，这样的“双节同日”奇景在本世纪仅仅只会出现4次，下一次则要再等11年！而育碧的精彩游戏无需漫长等待，从深入人心的游戏角色到真实壮美的开放世界，只要按下“开始”键就能开启一段不一样的旅程。
 >
@@ -80,6 +92,28 @@ dateCreated: "2020-09-28T02:57:15"
 >
 > 另外，我们近期注意到，玩家在第三方平台参与育碧游戏相关的优惠或免费领取活动时遇到了问题，并因此感到困扰。请注意，任何在其他第三方进行的育碧游戏特价促销、赠送及其它后续的行为，均由平台方自行要求、发起与执行，并非育碧发起。
 
-[^1PUP5]: [育碧回应回收《看门狗2》：赠送及后续行为并非育碧发起](https://archive.is/1PUP5 "https://bbs.nga.cn/read.php?tid=23510949"), NGA玩家社区.
+[^wiki]: *[Watch Dogs 2](https://en.wikipedia.org/wiki/Watch_Dogs_2)*, Wikipedia.（参照 2026-12-22）
 
-[^mIyZc]: [育碧澄清：第三方赠送及后续行为非我方发起](https://archive.is/mIyZc "https://www.gamersky.com/news/202009/1325024.shtml"), 游民星空.
+[^98141]: 《[Epic回收国区账号利用漏洞领取的〈看门狗2〉 国内无缘〈火线联盟〉活动](https://www.3dmgame.com/news/202009/3798141.html)》, 3DM, 2020-09-23.（参照 2026-12-22, [Archive Today](https://archive.today/1GrSx)）
+
+[^gc]: YT17, 《[育碧：鉴于发布会期间登录困难，〈看门狗2〉将向所有玩家发放](https://www.gcores.com/articles/126411)》, 机核, 2020-07-13.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20241004063258/https://www.gcores.com/articles/126411)）
+
+[^dm]: skylark, 《[免费游戏换成〈光之子〉 国内玩家怒批育碧搞区别对待](https://www.3dmgame.com/news/202007/3793498.html)》, 3DM, 2020-07-21.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20250723073321/https://www.3dmgame.com/news/202007/3793498.html)）
+
+[^sn]: IT之家, 《[国区玩家免费领〈看门狗 2〉被鸽，育碧发布致歉声明](https://tech.sina.com.cn/digi/2020-07-22/doc-iivhvpwx6891783.shtml)》, 新浪科技, 2020-07-22.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20260824140620/https://tech.sina.com.cn/digi/2020-07-22/doc-iivhvpwx6891783.shtml)）
+
+[^30520]: 《[2020 年 Epic Games Store每週免費遊戲！](https://www.epicgames.com/store/zh-Hant/news/epic-games-store-weekly-free-games-in-2020)》, Epic 遊戲商城, 2020-01-14.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20200928030520/https://www.epicgames.com/store/zh-Hant/news/epic-games-store-weekly-free-games-in-2020)）附言：快照里没有显示游戏列表。
+
+[^6pEJT]: 《[育碧中国Ubisoft的个人空间](https://space.bilibili.com/16836724)》, 哔哩哔哩.（参照 2026-12-22, [Archive Today](https://archive.today/6pEJT)）附言：账号里关于「看门狗」的投稿列表。
+
+[^epic17]: Epic游戏商城, 「[一点小惊喜，足球经理2020已经免费，还……](https://weibo.com/7287111107/Jl6ivB2Yq)」, 新浪微博, 2020-09-17.（参照 2026-12-22, [Archive Today](https://archive.today/sKsMe)）
+
+[^epic23]: Epic游戏商城, 「[亲爱的小伙伴们： 在经过一系列沟通之后，……](https://weibo.com/7287111107/Jm07Mmyha)」, 新浪微博, 2020-09-23.（参照 2026-12-22, [Archive Today](https://archive.today/Fidtr)）
+
+[^mIyZc]: 《[育碧澄清：第三方赠送及后续行为非我方发起](https://www.gamersky.com/news/202009/1325024.shtml)》, 游民星空, 2020-09-27.（参照 2026-12-22, [Archive Today](https://archive.today/mIyZc)）
+
+[^1PUP5]: 《[育碧回应回收〈看门狗2〉：赠送及后续行为并非育碧发起](https://bbs.nga.cn/read.php?tid=23510949)》, NGA玩家社区, 2020-09-27.（参照 2026-12-22, [Archive Today](https://archive.today/1PUP5)）
+
+[^epic22]: Epic游戏商城, 「[各位亲爱的小伙伴们： 最近我们客服收到大……](https://weibo.com/7287111107/JlMSCAtJz)」, 新浪微博, 2020-09-22.（参照 2026-12-22, [Archive Today](https://archive.today/0ABtv)）
+
+[^logo]: *[Logo 41091](https://www.steamgriddb.com/logo/41091)*, SteamGridDB.（参照 2026-12-22）
