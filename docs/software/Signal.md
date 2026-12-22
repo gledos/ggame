@@ -12,6 +12,8 @@ dateCreated: "2021-03-18T10:40:04"
 
 > [!summary inline end]+ Signal
 >
+> ![Signal 标志](https://media.gledos.science/ggame/software/Signal/logo.svg){ id="fnref:logo" data-footnote="logo" }
+>
 > <div markdown=1 class="infobox">
 >
 > | 名称         | Signal |
@@ -105,3 +107,5 @@ Apple 称，公司因国家安全方面的关切被要求下架某些应用，�
 [^3c4c4]: Aaron Tilley、Liza Lin、Jeff Horwitz, 《[苹果从中国应用商店下架WhatsApp和Threads](https://cn.wsj.com/articles/苹果从中国应用商店下架whatsapp和threads-a883c4c4)》, 华尔街日报中文网, 2024-04-19.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20240419235250/https://cn.wsj.com/articles/苹果从中国应用商店下架whatsapp和threads-a883c4c4)）
 
 [^40316]: 林兰, 《[又一款安全网络聊天应用Signal在中国被封](https://www.rfi.fr/cn/中国/20210316-又一款安全网络聊天应用signal在中国被封)》, RFI - 法国国际广播电台, 2021-03-16.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210316121038/https://www.rfi.fr/cn/中国/20210316-又一款安全网络聊天应用signal在中国被封)）
+
+[^logo]: Signal Technology Foundation, *[File:Signal-Logo-Ultramarine (2024).svg](https://commons.wikimedia.org/wiki/File:Signal-Logo-Ultramarine_%282024%29.svg)*, Wikimedia Commons.（参照 2026-12-22, [固定版本](https://commons.wikimedia.org/w/index.php?title=File:Signal-Logo-Ultramarine_%282024%29.svg&oldid=1196220581)）
