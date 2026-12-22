@@ -5,7 +5,8 @@
 {% set first = page.toc | first %}
 {#- 正文没有任何标题（toc 为空）时也要补 h1，否则页面没有 <h1>（2026-12-07 修正） -#}
 {% if not first or first.level != 1 %}
-  <h1>{{ page.title | d(config.site_name, true)}}</h1>
+  {#- 板块首页（front matter 有 icon 和 exclude_from_blog）：标题前面加板块图标，配色见 css/category-listing.css -#}
+  <h1>{% if page.meta.icon and page.meta.exclude_from_blog %}<span class="gg-entry__icon gg-section-icon" aria-hidden="true"><span class="gg-nav-icon gg-i-{{ page.meta.icon | replace("/", "-") }}"></span></span>{% endif %}{{ page.title | d(config.site_name, true)}}</h1>
 {% endif %}
 {#- gg：标签放在标题下面（主题原本放在标题上方、紧贴面包屑导航）。
     正文自己写了一级标题的页面，标签仍在正文之前 -#}

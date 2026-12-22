@@ -237,7 +237,7 @@ HEADING = re.compile(r"^## +(.+?)(?:\s*\{:?[^}]*\})?\s*$")
 
 
 def render_section_top(category, lines):
-    """板块首页第一屏：只搜本板块的搜索栏；清单后面还有别的小节时，给出跳过去的按钮。"""
+    """板块首页的两块：只搜本板块的搜索栏；清单后面还有别的小节时，跳过去的按钮（没有就是空的）。"""
     info = sections().get(category, {})
     name = escape(info.get("title") or category)
     jumps = []
@@ -254,17 +254,33 @@ def render_section_top(category, lines):
                              f'{escape(text)}{ARROW}</a>')
         if "-->" in line:
             comment = False
-    nav = f'<nav class="gg-section-top__jumps" aria-label="跳到清单后面的内容">{"".join(jumps)}</nav>' if jumps else ""
-    return (f'<div class="gg-section-top"><a href="../catalog.html#catalog-{escape(category)}" class="gg-searchbar" data-gg-search-open '
-            f'data-gg-search-section="{escape(category)}" data-gg-search-name="{name}">{SEARCH_ICON}'
-            f'<span>搜索{name}板块的 {len(listed_entries(category))} 个条目</span></a>{nav}</div>')
+    top = (f'<div class="gg-section-top" data-group="{escape(info.get("group", "other"))}">'
+           f'<a href="../catalog.html#catalog-{escape(category)}" class="gg-searchbar" data-gg-search-open '
+           f'data-gg-search-section="{escape(category)}" data-gg-search-name="{name}">{SEARCH_ICON}'
+           f'<span>搜索{name}板块的 {len(listed_entries(category))} 个条目</span></a></div>')
+    nav = f'<nav class="gg-section-jumps" aria-label="跳到清单后面的内容">{"".join(jumps)}</nav>' if jumps else ""
+    return top, nav
+
+
+def lay_out_section(category, lines, store):
+    """板块首页的排版：介绍（第一个 ## 之前的段落）→ 搜索栏 → 清单标题，右边是跳转按钮 → 清单。"""
+    top, nav = render_section_top(category, lines)
+    headings = [index for index, line in enumerate(lines) if line.startswith("## ")]
+    marker = next(index for index, line in enumerate(lines) if MARKER.fullmatch(line))
+    lines = list(lines)
+    if nav:
+        title = max(index for index in headings if index < marker)
+        lines[title:title + 1] = ['<div class="gg-section-head" markdown="1">', "", lines[title], "", store(nav), "", "</div>"]
+    first = headings[0] if headings else marker
+    return [*lines[:first], store(top), "", *lines[first:]]
 
 
 class CategoryListings(Preprocessor):
     def run(self, lines):
         # 板块首页（docs/<板块>/index.md，含有本板块的条目清单）的第一屏
         own = next((found[2] for line in lines if (found := MARKER.fullmatch(line)) and not found[1]), None)
-        top = self.md.htmlStash.store(render_section_top(own, lines)) if own else None
+        if own:
+            lines = lay_out_section(own, lines, self.md.htmlStash.store)
         for index, line in enumerate(lines):
             if "{{ " in line and COUNTS.search(line):
                 line = lines[index] = COUNTS.sub(lambda found: count(found[1]), line)
@@ -282,7 +298,7 @@ class CategoryListings(Preprocessor):
             if match:
                 html = render_listing(match[2])
                 lines[index] = (match[1] or "") + self.md.htmlStash.store(html)
-        return [top, "", *lines] if top else lines
+        return lines
 
 
 class ListingExtension(Extension):

@@ -118,12 +118,34 @@
 
 /* -------------------- 板块首页（.gg-listing）：第一屏、排序、标签筛选、显示更多 -------------------- */
 
-/* 第一屏的搜索栏（只搜本板块，见 js/search.js），下面是跳到清单后面各小节的按钮 */
-.md-typeset .gg-section-top { margin: 1rem 0 1.2rem; }
-.md-typeset .gg-section-top .gg-searchbar { --gg-search-surface: var(--gg-surface-container-highest); }
-.md-typeset .gg-section-top__jumps { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+/* 标题：前面是和主页同款的板块图标。没有 .gg-section-top 的页面不显示 */
+.md-typeset .gg-section-icon { display: none; }
+article:has(> .gg-section-top) > h1 {
+    --gg-list-icon: 1.6em;
+    --gg-list-icon-glyph: .9em;
+    display: flex;
+    align-items: center;
+    gap: .4em;
+    margin-bottom: .8rem;
+}
+article:has(> .gg-section-top) > h1 > .gg-section-icon { display: grid; }
+
+/* 板块首页的标签只对应里面个别小节，放在标题下没有帮助，不显示。仍留在 HTML 里：标签页和搜索的标签筛选要用 */
+.md-content article:has(> .gg-section-top) > .md-tags { display: none; }
+
+/* 介绍：标题和搜索栏之间的段落 */
+article:has(> .gg-section-top) > p:has(~ .gg-section-top) { margin: 0 0 .5rem; color: var(--gg-on-surface-variant); }
+
+/* 搜索栏，只搜本板块（js/search.js） */
+.md-typeset .gg-section-top { margin: 1.2rem 0 0; }
+.md-typeset .gg-section-top .gg-searchbar { --gg-search-surface: var(--gg-surface-container-highest); max-width: none; }
+
+/* 跳到清单后面各小节的按钮，在「条目清单」标题的右边（.gg-section-head 在 home.css） */
+.md-typeset .gg-section-jumps { display: flex; flex-wrap: wrap; gap: .4rem; }
 .md-typeset .gg-jump { padding: 0 .6rem 0 .8rem; }
 .md-typeset .gg-jump .gg-sort-arrow { margin-left: 0; }
+.md-typeset .gg-section-top ~ .gg-section-head { margin-inline: 0; }
+.md-typeset .gg-section-top + h2 { margin-top: var(--gg-space-section); margin-bottom: .6rem; }
 
 /* 第 20 篇之后先藏起来，点「显示更多」再出现。脚本第一次改动清单时去掉 data-gg-initial，改用 hidden。
    存档里没有脚本可用，全部显示。 */
@@ -151,6 +173,13 @@ html:not([data-gg-archive]) .gg-listing[data-gg-initial] .blog-post:nth-child(n 
     color: var(--gg-on-surface-variant);
     font-size: var(--gg-font-body-m);
     font-variant-numeric: tabular-nums;
+}
+
+/* 手机上收紧一点，篇数能和按钮排在一行 */
+@media screen and (max-width: 44.984375em) {
+    .md-typeset .gg-listing__tools { gap: .4rem .3rem; }
+    .md-typeset .gg-listing__tools .gg-button-group button { padding: 0 .6rem; }
+    .md-typeset .gg-listing__tools .gg-listing__filter-btn { padding: 0 .6rem 0 .5rem; }
 }
 
 /* 「标签」按钮：点了展开下面的筛选标签；选了标签后显示选了几个 */

@@ -7,8 +7,6 @@ exclude_from_blog: true
 icon: material/file-document
 ---
 
-## 简介
-
 这里收录本站的写作规范、建站笔记和早期使用 MkDocs 时的记录。目前网站由 Zensical 生成。
 
 编写条目前请先看 [写作规范](写作规范.md) 和 [元数据侧边栏](元数据侧边栏.md)。

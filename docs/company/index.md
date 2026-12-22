@@ -7,15 +7,9 @@ exclude_from_blog: true
 icon: material/office-building
 ---
 
-## 前言
-
 company 即公司，一些公司相关的内容会被收录到此版块（文件夹）。
-
-可以在 [下方](#条目清单) 查看最近更新的页面，或者到左边的树状列表，进行查看条目。
 
 ## 条目清单
-
-company 即公司，一些公司相关的内容会被收录到此版块（文件夹）。
 
 {{ blog_content company }}
 

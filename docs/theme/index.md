@@ -7,8 +7,6 @@ exclude_from_blog: true
 icon: material/tag-text
 ---
 
-## 简介
-
 theme 即主题，ggame 含有大量分散的内容，所以主题条目就能连接起来，这比<ruby>标签<rt>Tag</rt></ruby>的效果更直观。
 
 ## 主题
