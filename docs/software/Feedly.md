@@ -1,7 +1,7 @@
 ---
 title: Feedly
 description: "RSS 阅读器 Feedly 从 2013 年起有大陆用户反映无法访问，2014 年 7 月 443 端口被屏蔽，2017 年 10 月应用从 App Store 大陆区下架。"
-date: "2026-12-22T11:28:44"
+date: "2026-12-22T11:49:41"
 tags:
 - rss
 - gfw
@@ -38,6 +38,8 @@ Feedly 是一款 RSS 阅读器，Google Reader 在 2013 年关闭后，成为它
 
 2018年11月，有 GitHub 用户说，Feedly 的主页还能直接打开，其他子域名却已无法访问，用 [Reeder](index.md#reeder-和-fiery-feeds) 也不能同步内容。[^13202]
 
+2020年10月6日，GreatFire 的检测页面显示，`https://www.feedly.com` 在大陆「100% 被封锁」。[^eedly]
+
 ## 从 App Store 下架
 
 2017年10月24日，Solidot 报道，Apple 正在从 App Store 大陆区下架 RSS 应用，Feedly 与 [Inoreader](inoreader.md)、Pocket 等都在其中。[^54239]
@@ -57,6 +59,8 @@ Feedly 是一款 RSS 阅读器，Google Reader 在 2013 年关闭后，成为它
 [^61652]: 《[为什么在家中打开 Feedly 是一片空白，什么都没有，而且 ping 不通？](https://www.zhihu.com/question/21461652)》, 知乎, 2014-07-08.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006143757/https://www.zhihu.com/question/21461652)）
 
 [^13202]: 《[feedly 已被墙 · Issue #132](https://github.com/h2y/Shadowrocket-ADBlock-Rules/issues/132)》, GitHub, 2018-11-23.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006144036/https://github.com/h2y/Shadowrocket-ADBlock-Rules/issues/132)）
+
+[^eedly]: *[https://www.feedly.com is 100% blocked in China](https://en.greatfire.org/https/www.feedly.com)*, GreatFire, 2020-10-06.（参照 2026-12-22, [Archive Today](https://archive.today/2020.10.06-142718/https://en.greatfire.org/https/www.feedly.com "https://archive.today/wLKwC")）
 
 [^54239]: 《[苹果从中国区应用商店下架 RSS 类应用](https://www.solidot.org/story?sid=54239)》, Solidot, 2017-10-24.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20171212000434/https://www.solidot.org/story?sid=54239)）
 
