@@ -22,6 +22,11 @@
   <meta name="robots" content="noindex, follow">
   {% endif %}
   {% include "partials/favicons.html" %}
+  {#- 添加到主屏幕时的名称 ggame，只写在首页，条目仍用自己的标题。iPhone、iPad 读 meta，Chrome、Firefox 读清单 -#}
+  {% if page.url == "index.html" %}
+  <meta name="apple-mobile-web-app-title" content="ggame">
+  <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
+  {% endif %}
   {% include "partials/settings-init.html" %}
   {%- set name = page.meta.title if page.meta and page.meta.title else page.title | striptags -%}
   {%- set og_title = page.meta.seo_title if page.meta and page.meta.seo_title else name -%}

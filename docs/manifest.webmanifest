@@ -1,0 +1,16 @@
+{
+  "name": "游戏和谐 Wiki",
+  "short_name": "ggame",
+  "description": "记录游戏的和谐与修改，也收录相关的规则、网站和新闻。",
+  "lang": "zh-CN",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#d6e3ff",
+  "icons": [
+    { "src": "favicon.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
