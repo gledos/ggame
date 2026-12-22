@@ -113,7 +113,7 @@
             <div class="k">
               <button type="button" class="e" data-close aria-label="关闭搜索">${ICON_BACK}</button>
               <div class="c"><input type="text" name="search" role="combobox" aria-label="搜索" aria-autocomplete="list"
-                aria-controls="gg-results" aria-expanded="true" autocapitalize="off" autocomplete="off" autocorrect="off"
+                aria-controls="gg-results" aria-expanded="false" autocapitalize="off" autocomplete="off" autocorrect="off"
                 spellcheck="false" placeholder="搜索" dir="auto"></div>
               <button type="button" class="e" data-filters aria-label="筛选" aria-controls="gg-filters" aria-expanded="false">${ICON_FILTER}</button>
             </div>
@@ -125,7 +125,7 @@
                 <button type="button">英雄联盟</button>
                 <button type="button">游戏版号</button>
               </div>
-              <ol class="f" id="gg-results" role="listbox"></ol>
+              <ol class="f" id="gg-results" role="listbox" aria-label="搜索结果"></ol>
               <div class="z"></div>
             </div>
           </div>
@@ -278,6 +278,7 @@
   async function runSearch(query, seq) {
     state.results = [];
     state.query = query.trim();
+    ui.input.setAttribute("aria-expanded", "false");
     ui.examples.hidden = Boolean(state.query || state.tags.size);
     const egg = EGGS.get(state.query);
     ui.scroller.classList.toggle("egg", Boolean(egg));
@@ -337,6 +338,7 @@
     state.shown += batch.length;
     const html = pages.map(renderPage).join("");
     ui.list.insertAdjacentHTML("beforeend", html);
+    ui.input.setAttribute("aria-expanded", "true");
     if (state.active === -1 && ui.list.querySelector("a")) setActive(0);
     // 结果太少、没撑满滚动区时，哨兵一直可见，IntersectionObserver 不会再触发
     if (ui.scroller.scrollHeight <= ui.scroller.clientHeight + 200) renderMore();
@@ -365,9 +367,9 @@
   function item(url, titleHtml, path, excerpt) {
     const id = `gg-result-${++itemId}`;
     return `<li role="presentation"><a id="${id}" class="i" role="option" tabindex="-1" aria-selected="false"
-      aria-labelledby="${id}-title" href="${esc(new URL(url, location.origin).href)}"><div class="C">
+      aria-labelledby="${id}-title" aria-describedby="${id}-path" href="${esc(new URL(url, location.origin).href)}"><div class="C">
       <h2 id="${id}-title" class="v">${titleHtml}</h2>
-      <menu class="l">${path.map(p => `<li>${esc(p)}</li>`).join("")}</menu>
+      <menu class="l" id="${id}-path">${path.map(p => `<li>${esc(p)}</li>`).join("")}</menu>
       <div class="p">${state.query ? markExcerpt(excerpt) : ""}</div></div></a></li>`;
   }
 
@@ -398,6 +400,7 @@
     }));
     if (focused?.isConnected) focused.focus({ preventScroll: true });
     ui.filterButton.querySelector(".y")?.remove();
+    ui.filterButton.setAttribute("aria-label", state.tags.size ? `筛选，已选 ${state.tags.size} 个标签` : "筛选");
     if (state.tags.size) ui.filterButton.insertAdjacentHTML("beforeend", `<span class="y">${state.tags.size}</span>`);
   }
 

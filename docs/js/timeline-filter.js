@@ -46,6 +46,8 @@
     if (status) {
       status.hidden = group === "all";
       status.textContent = `显示 ${shown} / ${items.length} 段`;
+      status.removeAttribute("aria-live");  // 刚显示出来的播报区不会被念，改用全站共用的那个
+      window.ggAnnounce?.(group === "all" ? `显示全部 ${items.length} 段` : status.textContent);
     }
   }
 

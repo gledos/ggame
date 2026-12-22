@@ -50,7 +50,8 @@ markdown_extensions:
 - md_in_html                # HTML 内书写 Markdown
 - attr_list                 # 增加 css-html 样式，例如按钮，比如图片定义大小，caption    https://python-markdown.github.io/extensions/attr_list/
 - admonition                # 突出显示一些东西，比如 !!!info|bug|tips之类
-- footnotes                 # 支持脚注[^1]
+- footnotes:                # 支持脚注[^1]
+    BACKLINK_TITLE: 跳回正文中的脚注 {}
 - def_list                  # 支持有序、无序、任务列表
 - sane_lists                # 允许从任意数字开始的有序列表    https://python-markdown.github.io/extensions/sane_lists/
 - pymdownx.superfences:     # 代码块相关
@@ -60,6 +61,7 @@ markdown_extensions:
       format: !!python/name:pymdownx.superfences.fence_code_format
 - toc:
     permalink: "#"          # heading anchor
+    permalink_title: 本节链接
     slugify: !!python/object/apply:pymdownx.slugs.slugify
       kwds: {case: lower}     # 解决中文标题解析问题
 - codehilite:
@@ -323,6 +325,7 @@ extra:
     link: https://t.me/gledos_microblogging
   - icon: material/email
     link: mailto:gledos.lia@gmail.com
+    name: 发邮件
   - icon: fontawesome/brands/x-twitter
     link: https://x.com/gledos_green
     name: gledos Lia green · X
@@ -389,6 +392,7 @@ extra_javascript:
 - js/details-toggle.js         # 「全部展开 / 全部收起」：一次开合一节里的提示框，写法见 MAINTAINING.md
 - js/media-polyfill.js         # JPEG XL、AV1 视频的回退（jxl-rs-polyfill、ogv.js，放在 media.gledos.science/lib/）
 - js/lightbox-footnotes.js    # 灯箱说明里的图片来源脚注
+- js/a11y.js                  # 键盘和读屏软件：抽屉、灯箱的焦点，换页和筛选结果的播报
 - js/image-alpha.js           # 带透明通道的图片（标志、图标）不切圆角
 
 copyright: >
