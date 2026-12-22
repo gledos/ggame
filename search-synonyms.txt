@@ -1,0 +1,4 @@
+# 站内搜索的同义词：一行一组，用逗号隔开。搜其中任何一个，都会找出含有同组任何一个写法的页面。
+# 改完重新构建生效（scripts/pagefind_titles.py 读取）。
+# 只属于某一个条目的别名、译名、俗称，写在那个条目 front matter 的 search_aliases 里，不写在这里。
+WiFi, Wi-Fi
