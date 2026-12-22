@@ -1,7 +1,7 @@
 ---
 title: mrnigelng罗杰叔叔
 description: "2021年1月，喜剧演员黄瑾瑜扮演的罗杰叔叔和批评中共的博主合拍视频，被大陆网友举报后删片道歉。2023年5月，他在预告片里调侃中国的监控和台湾问题，微博和哔哩哔哩账号被封。"
-date: "2026-12-22T21:11:55"
+date: "2026-12-22T21:24:37"
 search_aliases: [Uncle Roger, Nigel Ng, 黄瑾瑜]
 tags:
 - youtuber
@@ -9,6 +9,17 @@ dateCreated: "2021-01-19T15:22:09"
 ---
 
 ## 简介
+
+> [!summary inline end]+ 罗杰叔叔
+>
+> <div markdown=1 class="infobox">
+>
+> | 名称 | Uncle Roger<br>罗杰叔叔 |
+> | --- | --- |
+> | 扮演者 | Nigel Ng<br>黄瑾瑜 |
+> | 职业 | 喜剧演员 |
+>
+> </div>
 
 罗杰叔叔（Uncle Roger）是马来西亚华裔喜剧演员黄瑾瑜（Nigel Ng）扮演的角色。2020年7月，他在 YouTube 发布视频，吐槽 BBC 美食节目里的蛋炒饭做法，因此走红。[^hk][^bbc]
 
