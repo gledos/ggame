@@ -1,9 +1,10 @@
 ---
 title: "cnBeta"
-description: "中文 IT 资讯网站 cnBeta 的评论功能设有保质期，从 2010 年起逐步缩短至仅显示 24 小时，用户为此开发了月光宝盒等扩展程序以恢复查看历史评论。"
-date: "2023-02-08T21:26:42"
+description: "cnBeta 是 2003 年上线的中文 IT 资讯网站。2010 年起评论只保留两三天，后来缩短到 24 小时。2022年10月域名停止在大陆解析，站方没有说明原因，11 月换用 cnbeta.com.tw。"
+date: "2026-12-22T14:14:06"
 tags:
-- 回审
+  - 回审
+search_aliases: [cβ, cnbeta.com.tw, ugmbbc]
 dateCreated: "2023-02-08T13:08:04"
 ---
 
@@ -15,43 +16,34 @@ dateCreated: "2023-02-08T13:08:04"
 >
 > <div markdown=1 class="infobox">
 >
-> | 域名 | cnbeta.com<br>cnbeta.com.tw |
-> | ---- | --------------------------- |
+> | 名称 | cnBeta.COM |
+> | --- | --- |
+> | 类型 | IT 资讯网站 |
+> | 创始人 | 张越（ugmbbc） |
+> | 上线时间 | 2003-08-01 |
+> | 网址 | <https://www.cnbeta.com.tw/> |
+> | 状态 | 在线<br>cnbeta.com 停止解析（2022-10） |
+> | GFW 状态 | [](https://en.greatfire.org/https/cnbeta.com.tw "GreatFire，2026-12-22 查询"){.gfw-ok} not blocked |
 >
 > </div>
 
-cnBeta 是提供 IT 相关新闻资讯、技术文章和评论的中文网站。
+cnBeta 是中文 IT 资讯网站，站长是张越（ugmbbc），2003年7月20日 试运行，8月1日 正式运营。早期以发布各类软件的更新消息闻名，特色是游客的匿名评论。[^wiki]
 
 ## 审查评论
 
-2010年6月4日 左右，cnBeta 禁用了网站的评论功能，用户无法查看以及留下评论。[^kchx480]
+2010年6月4日，cnBeta 关闭了所有新闻的评论。有博主写道，这是因为当天是个「非常特殊的日子」。[^kchx480]
 
-[^kchx480]: kchx, 《[没有评论的cnbeta，一点都不吸引人](https://web.archive.org/web/20100611152036/http://kchx.net/archives/480)》, kchx的博客, 2010-06-04. (参照 2023-02-08).
+维基百科记载，从 2010 年年中开始，评论只显示 3 天，后来缩短到 2 天，至少从 2012年6月21日 起只显示约 24 小时；2017年2月23日 改版测试时，又延长到 3 天。[^wiki]
+cnBeta 自己也在 2011 年的新年贺词里承认，评论「不知何时都有了48小时的保质期」，说这是「艰难的决定」，并向访客致歉。[^131191]
 
-2010 年的未知具体时间，cnBeta 给评论功能设立了保质期，新闻的评论区只有 3 天的保质期，时效超过后该新闻的评论区就会关闭，无法查看和添加评论。[^rldf]
+用户做过几种工具，用来查看过期的评论：
 
-[^rldf]:
-    这个消息没有明确来源，[维基百科](https://zh.wikipedia.org/wiki/CnBeta.COM) 的原文是：
-
-    「2010 年年中开始，所有评论仅显示 3 天，后更进一步缩减为仅显示 2 天，现在（至少自 2012年6月21 起）评论仅显示 1 天，约 24 小时。」
-
-2011年1月1日，这时的评论区保质期只有 48 小时。[^131191]
-
-[^131191]: chrisQ, 《[cnBeta2011新年贺词](https://web.archive.org/web/20110107114618/http://www.cnbeta.com/articles/131191.htm)》, cnBeta.COM, 2011-01-01. (参照 2023-02-08).
-
-2011年4月，有用户开发了 Chrome 扩展「cnBeta月光宝盒」，能够重新显示 2011年4月1日 之后的评论，原理应该是爬虫，复制了一份评论。[^x1989][^efcje]
-
-[^x1989]: 小谢, 《[老婆，快出来见上帝：cnBeta月光宝盒](https://web.archive.org/web/20111019005703/http://x1989.com/a/375.html)》, 写意生活（小谢的Blog）, 2011-04-28. (参照 2023-02-08).
-
-[^efcje]: x1989.com, 《[cnBeta月光宝盒](https://web.archive.org/web/20111118104153/https://chrome.google.com/webstore/detail/nkgjnkanhkhlallldojlbekikmeefcje)》, Chrome Web Store, 2011-11-18. (参照 2023-02-08).
-
-2012年8月24日，又有用户根据 cnBeta 手机版网页能看到评论的特性，制作了「cnBeta评论查看器」，又是一个能让 cnBeta 评论显示的服务。[^5istar]
-
-[^5istar]: jacy, 《[cnBeta评论查看器(已修复)](https://web.archive.org/web/20121111020535/http://blog.5istar.net/?paged=2)》, 脱颖而出 | 记录 分享, 2012-08-24. (参照 2023-02-08).
++   2011年4月，Chrome 扩展「cnBeta月光宝盒」可以重新显示评论，能查的新闻大约从 2011年4月1日 开始。[^x1989][^efcje]
++   2012年8月，有人写了「cnBeta评论查看器」，利用手机版网页仍能看到旧评论的特点。cnBeta 随后处理了手机版网页，作者又找到了另一种方法。[^5istar]
 
 ## 新年献词
 
-cnBeta 从 2006 年开始连续多年，发布新年献词，下面是各年份的新年献词。
+cnBeta 从 2006 年起，几乎每年都发表新年献词。
 
 > [!abstract]+ 新年献词清单
 >
@@ -71,58 +63,60 @@ cnBeta 从 2006 年开始连续多年，发布新年献词，下面是各年份�
 > 14. 《[cnBeta.COM 2018 年新年献词](https://web.archive.org/web/20181231135417/https://www.cnbeta.com/articles/tech/684917.htm)》, 2017-12-31.
 > 15. 《[cnBeta.COM 2019年新年献词](https://web.archive.org/web/20181231135725/https://www.cnbeta.com/articles/tech/803761.htm)》, 2018-12-31.
 
-但是 2019 年的新年献词出现了问题，文章发布时间是 18:35，但在 22:50 就被观察到删除，[^522776] 之后的年份也没有新年献词了，「cnBeta 团队新闻」也于 2019年6月 停止更新，最后的「cnBeta 团队新闻」是《cnBeta.COM 2019 高考寄语：世界那么大，你要去看看》。[^tpc291]
+最后一篇是 2019 年的新年献词，2018年12月31日 发表，当晚就有 V2EX 用户发现它被删除了。[^522776]
+专题「cnBeta 团队新闻」的最后一篇是《cnBeta.COM 2019 高考寄语：世界那么大，你要去看看》，专题里没有 2019 年的新年献词。[^tpc291]
+本页编者当时记录，2008 年的新年献词也已移除，原因不明。
+
+## 域名取消解析
+
+2022年10月24日，V2EX 用户发现 cnBeta 疑似被取消了 ICP 备案，停止了大陆境内的解析，境外访问正常。[^889487]
+同一天，有人在工信部网站上已经查不到它的备案记录。[^zbUXp]
+本页编者当时记录，10月27日，境外也无法解析，域名的 whois 里多了 clientUpdateProhibited、clientTransferProhibited 等状态，但修改 hosts 仍能进入网站。[^889946]
+
+11月1日，cnBeta 换用 cnbeta.com.tw 重新开放。[^891754] 这个域名并非新注册，2007 年就能打开。[^07tw]
+
+### 取消解析的原因
+
+站方没有说明原因。博主「老殁」提到，网上传闻有两种：一是个人备案，二是政治属性广告。[^70555]
+
+「政治属性广告」指 cnBeta 页面里 Taboola 广告联盟投放的内容。
+取消解析当天，有人在推特贴出截图：cnBeta 前一天的一篇新闻[^1330025]下方，出现了<ruby>《经济学人》<rp>(</rp><rt>The Economist</rt><rp>)</rp></ruby>的播客广告。跟帖有人说「居然被经济学人干掉了」。[^zbUXp]
+本页编者当时记录，截图里是播客 *The Prince* 的两期节目 [*Redder than red*](https://www.economist.com/podcasts/2022/09/28/1-redder-than-red) 和 *Hide and bide*，并认为这比个人备案更可能是导火索。
+
+Taboola 的广告至少在 2021年3月 就有了，[^3RmdT] 换域名后的 2022年11月6日 仍在，[^UsFav] 到 2023年1月26日 的存档里已经看不到了。[^MfjZv]
+
+[^wiki]: 《[cnBeta.COM](https://zh.wikipedia.org/wiki/CnBeta.COM)》, 维基百科.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20260821004524/https://zh.wikipedia.org/wiki/CnBeta.COM)）
+
+[^kchx480]: kchx, 《[没有评论的cnbeta，一点都不吸引人](https://web.archive.org/web/20100611152036/http://kchx.net/archives/480)》, kchx的博客, 2010-06-04. (参照 2023-02-08).
+
+[^131191]: chrisQ, 《[cnBeta2011新年贺词](https://web.archive.org/web/20110107114618/http://www.cnbeta.com/articles/131191.htm)》, cnBeta.COM, 2011-01-01. (参照 2023-02-08).
+
+[^x1989]: 小谢, 《[老婆，快出来见上帝：cnBeta月光宝盒](https://web.archive.org/web/20111019005703/http://x1989.com/a/375.html)》, 写意生活（小谢的Blog）, 2011-04-28. (参照 2023-02-08).
+
+[^efcje]: x1989.com, 《[cnBeta月光宝盒](https://web.archive.org/web/20111118104153/https://chrome.google.com/webstore/detail/nkgjnkanhkhlallldojlbekikmeefcje)》, Chrome Web Store, 2011-11-18. (参照 2023-02-08).
+
+[^5istar]: jacy, 《[cnBeta评论查看器(已修复)](https://web.archive.org/web/20121111020535/http://blog.5istar.net/?paged=2)》, 脱颖而出 | 记录 分享, 2012-08-24. (参照 2023-02-08).
 
 [^522776]: orzzyd, 《[cnBeta.COM 2019 年新年献词](https://web.archive.org/web/20230209080157/https://www.v2ex.com/t/522776)》, V2EX, 2018-12-31. (参照 2023-02-09).
 
 [^tpc291]: 《[cnBeta 团队新闻](https://web.archive.org/web/20220817075513/https://www.cnbeta.com/topics/291.htm)》, cnBeta.COM, 2022-08-17. (参照 2023-02-09).
 
-其中的 2008 年的新年献词也被移除，原因不明。
-
-## 域名取消解析
-
-2021年3月，此时能从 Archive Today 存档里看到 cnBeta 使用了广告联盟 Taboola feed 的广告。[^3RmdT]
-
-[^3RmdT]: 雷锋网, 《[蔚来，真的很像“当年”的魅族](https://archive.is/3RmdT "https://www.cnbeta.com/articles/tech/1098573.htm")》, cnBeta.COM, 2021-03-07. (参照 2023-02-08).
-
-2022年10月23日，cnBeta 发布了新闻《安装Windows 11 KB5019509功能更新之前需要注意的已知问题》，[^1330025] 但有人发布了这个页面出现的来自 Taboola feed 的<ruby>经济学人<rp>(</rp><rt>The Economist</rt><rp>)</rp></ruby>播客广告的截图。[^zbUXp]
-
-[^1330025]: ugmbbc, 《[安装Windows 11 KB5019509功能更新之前需要注意的已知问题](https://web.archive.org/web/20221026093122/https://www.cnbeta.com/articles/tech/1330025.htm)》, cnBeta.COM, 2022-10-23. (参照 2023-02-08).
+[^889487]: simon633, 《[cnbeta 疑似国内备案被取消 停止国内解析](https://web.archive.org/web/20221024123112/https://www.v2ex.com/t/889487)》, V2EX／[水深火热](/website/V2EX.md#水深火热), 2022-10-24. (参照 2023-02-08).
 
 [^zbUXp]: Karuboniruet al., 「[截图](https://archive.is/zbUXp "https://twitter.com/Karuboniru/status/1584471979142574083")」, Twitter, 2022-10-24. (参照 2023-02-08).
 
-截图中出现了经济学人的 The Prince 的两期播客节目，分别是 Redder than red 以及 Hide and bide。
-
-<!--
-    https://www.economist.com/podcasts/2022/09/28/1-redder-than-red
--->
-
-2022年10月24日，cnBeta 被发现 ICP 备案已注销，而在国内是空解析，只有境外能够进入网站。[^889487]
-
-[^889487]: simon633, 《[cnbeta 疑似国内备案被取消 停止国内解析](https://web.archive.org/web/20221024123112/https://www.v2ex.com/t/889487)》, V2EX／[水深火热](/website/V2EX.md#水深火热), 2022-10-24. (参照 2023-02-08).
-
-2022年10月27日，cnBeta 域名在境外也无法解析了，有人检查了域名的 whois，发现域名被添加了 clientUpdateProhibited, clientTransferProhibited 等状态，意味着 cnBeta.com 域名的拥有者无法转出或者修改解析。[^889946] 但在此期间，还可以修改 hosts，来进入网站。
-
 [^889946]: mancoffee, 《[国外无法访问 cnbeta](https://www.v2ex.com/t/889946)》, V2EX, 2022-10-26. (参照 2023-02-08). 备注：此页面有登录墙
-
-2022年11月1日，cnBeta 被发现启用了新的域名: cnbeta.com.tw ，[^891754] 不过期间站长一直没有发布相关细节。
 
 [^891754]: LSvKing, 《[cnbeta 活了，换了个域名](https://web.archive.org/web/20221101082621/https://www.v2ex.com/t/891754)》, V2EX, 2022-11-01. (参照 2023-02-08).
 
-2022年11月6日，这时的 cnBeta 仍在使用 Taboola feed 这个广告提供商的广告。[^UsFav]
+[^07tw]: 《[cnBeta.COM 网友媒体与言论平台](https://web.archive.org/web/20070517091320/http://cnbeta.com.tw/)》, 2007-05-17. (参照 2023-02-08).
+
+[^70555]: 殁漂遥, 《[cnBeta网站备案被取消，停止国内解析](https://web.archive.org/web/20221026101614/https://mpyit.com/70555.html)》, 殁漂遥, 2022-10-25. (参照 2023-02-09).
+
+[^1330025]: ugmbbc, 《[安装Windows 11 KB5019509功能更新之前需要注意的已知问题](https://web.archive.org/web/20221026093122/https://www.cnbeta.com/articles/tech/1330025.htm)》, cnBeta.COM, 2022-10-23. (参照 2023-02-08).
+
+[^3RmdT]: 雷锋网, 《[蔚来，真的很像“当年”的魅族](https://archive.is/3RmdT "https://www.cnbeta.com/articles/tech/1098573.htm")》, cnBeta.COM, 2021-03-07. (参照 2023-02-08).
 
 [^UsFav]: ugmbbc, 《[台积电员工发帖嘲笑前来培训的美国工程师是"巨婴"](https://archive.is/UsFav "https://www.cnbeta.com.tw/articles/tech/1331951.htm")》, cnBeta.COM, 2022-11-06. (参照 2023-02-08).
 
-2023年1月16日，Taboola feed 从 cnBeta 移除，但具体移除时间不明。[^MfjZv]
-
 [^MfjZv]: 快科技, 《[中国香港航天科技集团投资10亿美元在非洲建设火箭发射基地](https://archive.is/MfjZv "https://www.cnbeta.com.tw/articles/tech/1339341.htm")》, cnBeta.COM, 2023-01-16. (参照 2023-02-08).
-
-> [!note]+ 备注
->
-> cnbeta.com.tw 并不是站长新注册的域名，而是站长早已拥有的域名，最早在 2007 年观察到启用。[^07tw]
-
-[^07tw]: 《[cnBeta.COM 网友媒体与言论平台](https://web.archive.org/web/20070517091320/http://cnbeta.com.tw/)》, 2007-05-17. (参照 2023-02-08).
-
-虽然 cnBeta 被取消解析还有一个潜在原因，即 cnBeta 的 ICP 备案是个人的，而个人备案禁止商业行为，[^70555] 但从时间的情况来看，导致取消解析的导火索，更有可能的还是经济学人的 The Prince 的两期播客节目。
-
-[^70555]: 殁漂遥, 《[cnBeta网站备案被取消，停止国内解析](https://web.archive.org/web/20221026101614/https://mpyit.com/70555.html)》, 殁漂遥, 2022-10-25. (参照 2023-02-09).

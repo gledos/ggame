@@ -1,7 +1,7 @@
 ---
 title: 网站
 description: "网站板块整理论坛、博客、社交平台及其他网站的内容管理、访问限制和运营变迁，收录月光博客、AcFun、CSDN 等条目。"
-date: "2026-12-22T10:31:18"
+date: "2026-12-22T14:14:06"
 dateCreated: "2021-08-12T21:09:29"
 exclude_from_blog: true
 icon: material/web
@@ -306,3 +306,21 @@ website 即网站，一些网站相关的内容会被收录到此版块（文件
 > 请从受支持的服务位置登录 GitLab.com。如需更多信息或支持，请随时联系 saasmigration@gitlab.cn。
 
 [^99280]: notifier, 《[GitLab 60 天后会将位于中国大陆、香港和澳门地区的帐号进行自动删号操作](https://web.archive.org/web/20241222124127/https://v2ex.com/t/1099280)》, V2EX, 2024-12-21. (参照 2024-12-22). 附言：有调整标题空格。
+
+### KoolShare {: data-search-aliases="KoolCenter, 酷友社" }
+
+KoolShare 是讨论软路由、改版固件和插件的论坛，2015年1月 创建。
+站方公告，因「技术升级和架构调整」，论坛会在 2021年10月1日 之前关闭，固件下载、教程和评测转到新站 koolcenter.com。[^kools]
+
+[^kools]: 《[各位KoolShare的玩家：](https://web.archive.org/web/20211003010331/https://koolshare.cn/portal.php)》, KoolShare.（参照 2026-12-22）
+
+### OpenStreetMap {: data-search-aliases="OSM, 开放街图" }
+
+OpenStreetMap 是由志愿者编辑的开源地图。
+2021年3月，Rest of World 报道，一个账号在大陆的边境和争议地区做了许多编辑，包括南沙群岛、中印实际控制线，以及大陆在不丹争议边界建的村庄，而且画出村庄的时间早于《纽约时报》的报道。[^favor]
+账号简介写着：「维护国家主权、统一和领土完整，是包括港澳台同胞在内的全体中国人民的共同义务」。[^411]
+账号主人对记者说，自己尊重地图上的事实，只是把自己知道的事实画进争议地区。[^favor]
+
+[^favor]: Vittoria Elliott; Nilesh Christopher, *[The mysterious user editing a global open-source map in China’s favor](https://restofworld.org/2021/the-mysterious-user-editing-a-global-open-source-map-in-chinas-favor/)*, Rest of World, 2021-03-29.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261112165845/https://restofworld.org/2021/the-mysterious-user-editing-a-global-open-source-map-in-chinas-favor/)）
+
+[^411]: 《[神秘用户以中国青睐的方式重新编辑了全球开源地图](https://web.archive.org/web/20210707043509/https://iyouport.substack.com/p/411)》, iYouPort.（参照 2026-12-22）
