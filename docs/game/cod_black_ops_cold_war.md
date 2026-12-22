@@ -1,7 +1,7 @@
 ---
 title: 使命召唤:黑色行动 冷战
 description: "2020年8月，《使命召唤：黑色行动 冷战》的预告片出现约一秒六四画面，在大陆被删除。两天后，动视把全球官方频道的预告片都换成去掉该画面的一分钟版本，没有说明原因。"
-date: "2026-12-22T13:20:47"
+date: "2026-12-22T13:45:25"
 tags:
 - steam
 - 地图
@@ -11,7 +11,23 @@ dateCreated: "2020-11-19T14:36:44"
 
 ## 简介
 
-《使命召唤：黑色行动 冷战》是《使命召唤》系列的第 17 部正作，动视 2020 年发行，沿用了《黑色行动》的大部分设定。
+> [!summary inline end]+ 使命召唤：黑色行动 冷战
+>
+> <div markdown=1 class="infobox">
+>
+> | 名称 | Call of Duty: Black Ops Cold War<br>使命召唤：黑色行动 冷战<br>決勝時刻：黑色行動冷戰 |
+> | ---- | ---- |
+> | 类型 | 第一人称射击 |
+> | 桌面平台 | :material-microsoft-windows: Microsoft Windows |
+> | 主机平台 | :simple-playstation4: PlayStation 4<br>:simple-playstation5: PlayStation 5<br>:material-microsoft-xbox: Xbox One<br>:material-microsoft-xbox: Xbox Series X/S |
+> | 开发 | Treyarch<br>Raven Software |
+> | 发行 | 动视 |
+> | 发行时间 | 2020-11-13<br>2023-03-08（Steam） |
+> | Steam ID | 1985810 |
+>
+> </div>
+
+《使命召唤：黑色行动 冷战》是《使命召唤》系列的第 17 部正作，由 Treyarch 和 Raven Software 开发，动视 2020年11月13日 发行，[^atvi] 2023年3月8日 登陆 Steam。[^steam] 它沿用了《黑色行动》的大部分设定。
 
 ## 预告片里的六四画面
 
@@ -157,6 +173,10 @@ GamesIndustry.biz 提到，腾讯持有动视暴雪 5% 的股份。[^gib]
 >
 > +   [submarineoldfuck的个人空间主页 - 哔哩哔哩](https://archive.is/1ItoQ)
 > +   [——梁惠王的云梦之泽(tingzhangxiaowu) 微信公众号文章对该视频的一种解读](https://archive.is/zxcaS/964d05e2e5780ad19771244ae737f8b20f956638.jpg)
+
+[^atvi]: *[Announcing Call of Duty®: Black Ops Cold War](https://blog.activision.com/uk/en/call-of-duty/2020-08/Announcing-Call-of-Duty-Black-Ops-Cold-War)*, Activision Publishing, 2020-08-26.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222054408/https://blog.activision.com/uk/en/call-of-duty/2020-08/Announcing-Call-of-Duty-Black-Ops-Cold-War)）
+
+[^steam]: *[Call of Duty®: Black Ops Cold War](https://store.steampowered.com/app/1985810/Call_of_Duty_Black_Ops_Cold_War/)*, Steam, 2023-03-08.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261208111918/https://store.steampowered.com/app/1985810/Call_of_Duty_Black_Ops_Cold_War/)）
 
 [^Y2Jus]: Call of Duty, *[Know Your History](https://www.youtube.com/watch?v=zVSP9BM1o5Q)*, YouTube, 2020-08-19.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20200819204429if_/https://www.youtube.com/watch?v=zVSP9BM1o5Q), [Archive Today](https://archive.is/Y2Jus)）
 
