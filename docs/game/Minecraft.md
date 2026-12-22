@@ -305,7 +305,9 @@ Minecraft（《我的世界》）是 Mojang Studios 开发的沙盒游戏，玩�
 utf-block-sign-art 把 7 px 的 [寒蝉点阵字体][] 拆成 2 × 2 的小格，每格换成对应的块元素。
 这些字符过去用来绘制 [文本用户界面][TUI]，字符之间没有空隙，Minecraft 自带的字体也刚好合适。
 
-![utf-block-sign-art 的网页，左侧输入文字，右侧生成由方块组成的大字](https://media.gledos.science/ggame/game/Minecraft/block-sign-art.jxl){ width="600" data-footnote="art" }
+> [!info]+ utf-block-sign-art 的网页
+>
+> ![utf-block-sign-art 的网页，左侧输入文字，右侧生成由方块组成的大字](https://media.gledos.science/ggame/game/Minecraft/block-sign-art.jxl){ width="600" data-footnote="art" }
 
 [寒蝉点阵字体]: https://github.com/Warren2060/ChillBitmap_7px
 
