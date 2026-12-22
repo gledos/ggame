@@ -275,6 +275,17 @@
 .md-typeset .gg-icon-btn:is(:hover, :focus-visible) { color: var(--gg-on-secondary-container); background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); }
 .md-typeset .gg-icon-btn .twemoji { display: contents; }
 .md-typeset .gg-icon-btn svg { width: 1rem; height: 1rem; max-height: none; fill: currentcolor; }
+/* 带文字的图标按钮（首页「板块分类」旁的「全部标签」）：同样的高度和底色，拉长成胶囊形 */
+.md-typeset .gg-icon-btn--label {
+    grid-auto-flow: column;
+    gap: .3rem;
+    width: auto;
+    padding: 0 .8rem 0 .6rem;
+    border-radius: calc(var(--gg-btn-s) / 2);
+    font-size: var(--gg-font-body-m);
+    font-weight: var(--gg-weight-label);
+    line-height: 1;
+}
 /* RSS 图标的分量偏在左下角，往右上挪一点，看起来才居中 */
 .md-typeset .gg-icon-btn--rss svg { transform: translate(6%, -6%); }
 
