@@ -105,12 +105,9 @@ body:has(.gg-hero) :is(.gg-search, .gg-search-toggle) {
     gap: .6rem;
 }
 
-@media screen and (max-width: 59.984375em) {
-    .md-typeset .gg-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media screen and (max-width: 29.984375em) {
-    .md-typeset .gg-groups { grid-template-columns: minmax(0, 1fr); }
+/* 手机两列，平板竖屏起四列 */
+@media screen and (max-width: 44.984375em) {
+    .md-typeset .gg-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
 }
 
 /* 列表的尺寸都取自 md3.css 的 --gg-list-*，和最近更新、板块清单、标签页、致谢页一致 */
@@ -159,6 +156,23 @@ body:has(.gg-hero) :is(.gg-search, .gg-search-toggle) {
 .md-typeset .wiki-directory li a:is(:hover, :focus-visible) {
     background-color: var(--gg-state-hover);
     color: var(--gg-on-surface);
+}
+
+/* 一列很窄时（手机两列、平板竖屏四列）收紧行内间距，图标、四个字的板块名和箭头仍在一行 */
+.md-typeset .gg-groups > .wiki-directory { container-type: inline-size; }
+
+@container (max-width: 10rem) {
+    .md-typeset .wiki-directory :is(h3, .gg-directory__title) { padding-inline: .3rem; }
+    .md-typeset .wiki-directory li a {
+        --gg-list-icon: 1.5rem;
+        --gg-list-icon-glyph: .9rem;
+        --gg-list-chevron: right .15rem center / .8rem;
+        gap: .35rem;
+        min-height: 2.4rem;
+        padding: 0 1rem 0 .3rem;
+        font-size: var(--gg-font-body-m);
+        line-height: 1.3;
+    }
 }
 
 /* -------------------- 联系方式、关于本站、源文件、游客计数 --------------------
