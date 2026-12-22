@@ -1,7 +1,7 @@
 ---
 title: Feedly
 description: "RSS 阅读器 Feedly 从 2013 年起有大陆用户反映无法访问，2014 年 7 月 443 端口被屏蔽，2017 年 10 月应用从 App Store 大陆区下架。"
-date: "2026-12-22T11:16:15"
+date: "2026-12-22T11:28:44"
 tags:
 - rss
 - gfw
@@ -11,6 +11,8 @@ dateCreated: "2020-10-06T14:59:10"
 ## 简介
 
 > [!summary inline end]+ Feedly
+>
+> ![Feedly 标志](https://media.gledos.science/ggame/software/Feedly/logo.svg){ id="fnref:logo" data-footnote="logo" }
 >
 > <div markdown=1 class="infobox">
 >
@@ -40,6 +42,12 @@ Feedly 是一款 RSS 阅读器，Google Reader 在 2013 年关闭后，成为它
 
 2017年10月24日，Solidot 报道，Apple 正在从 App Store 大陆区下架 RSS 应用，Feedly 与 [Inoreader](inoreader.md)、Pocket 等都在其中。[^54239]
 
+## 相关内容
+
+> [!abstract]+ 相关链接
+>
+> +   《[Reeder2貌似被墙了， 有解决办法吗？](https://www.zhihu.com/question/24402398)》, 知乎.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006144012/https://www.zhihu.com/question/24402398)）
+
 [^19332]: 月光博客, 《[阅读器Feedly被屏蔽](https://www.williamlong.info/weibo/archives/1933.html)》, 月光微博客, 2014-07.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006145949/https://www.williamlong.info/weibo/archives/1933.html)）
 
 [^43868]: 阿郎笑, 《[Feedly今天好像被墙了……](https://www.douban.com/group/topic/40743868/)》, 豆瓣小组, 2013-06-26.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006143826/https://www.douban.com/group/topic/40743868/)）
@@ -51,3 +59,5 @@ Feedly 是一款 RSS 阅读器，Google Reader 在 2013 年关闭后，成为它
 [^13202]: 《[feedly 已被墙 · Issue #132](https://github.com/h2y/Shadowrocket-ADBlock-Rules/issues/132)》, GitHub, 2018-11-23.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006144036/https://github.com/h2y/Shadowrocket-ADBlock-Rules/issues/132)）
 
 [^54239]: 《[苹果从中国区应用商店下架 RSS 类应用](https://www.solidot.org/story?sid=54239)》, Solidot, 2017-10-24.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20171212000434/https://www.solidot.org/story?sid=54239)）
+
+[^logo]: *[File:Feedly Logo.svg](https://commons.wikimedia.org/wiki/File:Feedly_Logo.svg)*, Wikimedia Commons.（参照 2026-12-22）

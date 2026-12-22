@@ -58,6 +58,12 @@ people 即人物，一些人物、昵称或者一些组织。会被收录到此�
 这个动作没有网上猜测的含义。一些网友不接受这个解释，要求公开选人阶段的语音。[^witch]
 也有豆瓣用户认为辱华的指责是「无妄之灾」，韩服客户端只显示「图奇」这个名字，很少有人用到称号。[^21551]
 
+> [!abstract]+ 相关链接
+>
+> +   囧王者, 《[英雄联盟：SKT亮老鼠事件，是故意还是无意，我们过分解读了吗？](https://zhuanlan.zhihu.com/p/144597135)》, 知乎专栏, 2020-05-29.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210911020615/https://zhuanlan.zhihu.com/p/144597135)）
+> +   王征炜, 《[电竞辱华：SKT T1上单Canna在英雄选择环节亮出七秒的【瘟疫之源】被认定为辱华行为](https://www.bilibili.com/read/cv6250672)》, 哔哩哔哩, 2020-05-30.（参照 2026-12-22, [Archive Today](https://archive.today/2021.09.11-020744/https://www.bilibili.com/read/cv6250672 "https://archive.today/5Tu4j")）
+> +   《[〈英雄聯盟〉小心易碎！T1緊急澄清Canna選老鼠絕無辱華目的](https://newtalk.tw/news/view/2020-05-30/414282)》, 新頭殼 Newtalk, 2020-05-30.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201127204203/https://newtalk.tw/news/view/2020-05-30/414282)）
+
 [^01com]: 陳錦洪, 《[〈英雄聯盟〉比賽爆出疑似辱華事件？中國玩家：為什麼選瘟疫之源](https://www.hk01.com/數碼生活/479444/英雄聯盟-比賽爆出疑似辱華事件-中國玩家-為什麼選瘟疫之源)》, 香港01, 2020-05-30.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210718014542/https://www.hk01.com/數碼生活/479444/英雄聯盟-比賽爆出疑似辱華事件-中國玩家-為什麼選瘟疫之源)）
 
 [^witch]: Panda, 《[〈英雄聯盟〉T1官方回應瘟疫事件，中國網友不買單要求交出B/P語音](https://www.4gamers.com.tw/news/detail/43320/t1-ceo-joe-marsh-explained-why-canna-chose-twitch)》, 4Gamers, 2020-05-29.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220706031752/https://www.4gamers.com.tw/news/detail/43320/t1-ceo-joe-marsh-explained-why-canna-chose-twitch)）
@@ -77,6 +83,14 @@ people 即人物，一些人物、昵称或者一些组织。会被收录到此�
 > 虽然没有恶意，但是没有注意到今天是这样敏感的日子，引起了大家的不快。真的非常抱歉！
 
 她的字幕组在评论里说，视频改到 7月8日 早上发布，并为没有及时说明这一天的历史意义道歉。[^95943]
+
+> [!abstract]+ 相关链接
+>
+> +   《[狗妈道歉了](https://tieba.baidu.com/p/6795542711)》, 百度贴吧／vtuber吧, 2020-07-07.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210708020047/https://tieba.baidu.com/p/6795542711)）
+> +   《[如何评价神乐七奈在B站动态关于“nana之日”的声明？以及神乐七奈对于中国和中国人的态度？](https://www.zhihu.com/question/405635854)》, 知乎, 2020-07-11.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210708010131/https://www.zhihu.com/question/405635854)）
+> +   开始做海豹, 《[【被删重发】关于我被神乐七奈转变成乐子人这件事](https://tieba.baidu.com/p/6681207092)》, 百度贴吧／vtuber吧, 2020-05-14.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20200519045300/https://tieba.baidu.com/p/6681207092)）
+> +   小浅桜, 《[泥哥怎么现在才开猎狗妈啊](https://tieba.baidu.com/p/7431123656)》, 百度贴吧／v吧, 2021-07-02.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210706232340/https://tieba.baidu.com/p/7431123656)）
+> +   神州, 《[一边乳着🌸，一边嗯卖手办是怎么回事呢](https://tieba.baidu.com/p/7436331512)》, 百度贴吧／v吧, 2021-07-05.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210706232253/https://tieba.baidu.com/p/7436331512)）
 
 [^69460]: Starry, 《[7.7 神楽七奈动态事件](https://tieba.baidu.com/p/6795545145?red_tag=0867469460)》, 百度贴吧／vtuber自由讨论吧, 2020-07-07.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210708011429/https://tieba.baidu.com/p/6795545145?red_tag=0867469460)）
 
