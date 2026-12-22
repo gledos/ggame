@@ -35,7 +35,7 @@ hide:
 
 ## 板块分类
 
-[:material-tag:](tags.md){ .gg-icon-btn title="全部标签" aria-label="全部标签" }
+[:material-tag: 全部标签](tags.md){ .gg-icon-btn .gg-icon-btn--label }
 
 </div>
 
