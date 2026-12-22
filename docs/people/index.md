@@ -1,7 +1,7 @@
 ---
 title: 人物
 description: "人物板块按人名整理作品、账号及公共言论受到限制的记录。除独立人物条目外，也收录篇幅较短的个案与原始出处。"
-date: "2026-12-22T10:25:16"
+date: "2026-12-22T11:40:16"
 tags:
 - 新浪微博
 - youtuber
@@ -125,6 +125,39 @@ people 即人物，一些人物、昵称或者一些组织。会被收录到此�
 
 [^84WMg]: 目瓜, 《[曝光“癌症治疗黑幕”的医生被停诊！张煜医生：我不后悔发文！](https://web.archive.org/web/20230628191137/https://mp.weixin.qq.com/s/Fywr6x45OguSsz66884WMg)》, 2021-04-28 19:24, 微信公众号.
 
+### John Cena
+
+2021年5月，美国演员、职业摔角手 John Cena 为电影《速度与激情9》宣传，接受台湾 TVBS 采访时用中文说「台湾是第一个国家，看到《速度与激情9》」，[^ology]
+引起大陆网友不满。5月25日，John Cena 在微博上传中文道歉视频，没有说明犯了什么错误，也没有提到台湾。[^50074]
+
+> [!quote]+ John Cena 的微博[^jcr]
+>
+> 你好中国，我是赵喜娜<br>
+> 我必须说现在<br>
+> 在《速度与激情9》<br>
+> 我做很多很多采访...我有一个错误<br>
+> 对我的错误，我很很抱歉<br>
+> 我必须说现在<br>
+> 很很很很很重要<br>
+> 我爱更尊重中国和中国人
+
+有网友在评论里要求 John Cena 用中文说「台湾是中国的一部分」，也有人表示可以原谅。[^41053] 《魔兽世界》开发者 Mark Kern 随后在 Twitter 上说：「台湾是国家，是我出生的地方。」[^47682]
+
+> [!abstract]+ 相关链接
+>
+> +   《[「我是趙喜娜，我很愛中國！」稱台灣是國家　John Cena微博火速認錯道歉](https://www.storm.mg/article/3703292)》, 風傳媒, 2021-05-25.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210530224222/https://www.storm.mg/article/3703292)）
+> +   *[Taiwan Was a Covid Haven for Performers. Then Cases Flared.](https://www.nytimes.com/2021/05/25/arts/music/taiwan-covid-shutdown-music.html)*, The New York Times, 2021-05-25.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210531173504/https://www.nytimes.com/2021/05/25/arts/music/taiwan-covid-shutdown-music.html)）
+
+[^ology]: Daniel Victor, 《[称台湾为国家，〈速度与激情9〉主演道歉](https://cn.nytimes.com/china/20210526/john-cena-taiwan-apology/)》, 纽约时报中文网, 2021-05-26.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210531042519/https://cn.nytimes.com/china/20210526/john-cena-taiwan-apology/)）
+
+[^50074]: 葉冠吟, 《[John Cena宣傳玩命關頭9稱台灣是國家 引中國網友不滿後道歉](https://www.cna.com.tw/news/amov/202105250074.aspx)》, 中央社, 2021-05-25.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210527210817/https://www.cna.com.tw/news/amov/202105250074.aspx)）
+
+[^41053]: *[John Cena: Fast and Furious star sorry over Taiwan remark backlash](https://www.bbc.com/news/world-asia-57241053)*, BBC News, 2021-05-25.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20211006092942/https://www.bbc.com/news/world-asia-57241053)）
+
+[^47682]: 《[John Cena向中國道歉 〈魔獸世界〉開發元老：台灣是國家](https://news.ltn.com.tw/news/politics/breakingnews/3547682)》, 自由時報, 2021-05-26.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210526175855/https://news.ltn.com.tw/news/politics/breakingnews/3547682)）
+
+[^jcr]: RealWWEJohnCena, 「[你好中国，我是赵喜娜](https://weibo.com/3477696732/Kh0DJbh7C)」, 新浪微博, 2021-05-25.（参照 2026-12-22, [Archive Today](https://archive.today/2021.05.26-001127/https://weibo.com/3477696732/Kh0DJbh7C?type=comment "https://archive.today/gWToB")）
+
 ### 莫文蔚
 
 <!--
@@ -218,6 +251,23 @@ people 即人物，一些人物、昵称或者一些组织。会被收录到此�
 
 同一时间，2021年10月，可能有人试图封禁蔡依林，详情请参考《[KTV 下架艺人歌曲](/blocklist/KTV_下架艺人歌曲.md)》条目，
 但该禁令似乎没有全面实时。
+
+### 李云迪
+
+2021年10月21日，芒果TV 综艺《披荆斩棘的哥哥》播出新一期，有网友发现钢琴家李云迪的画面被打上马赛克，不少镜头也被删去。[^23826]
+当天中午，李云迪还在微博上为节目宣传。[^92607]
+
+当晚，北京朝阳警方通报，李某迪因嫖娼被行政拘留。[^14165] 随后：
+
++   《披荆斩棘的哥哥》前七期全部下架，[^14165]在芒果TV 搜索「李云迪」没有任何结果。[^92607]
++   李云迪的微博账号被禁言。[^92607]
++   中国音乐家协会取消了李云迪的会员资格。10月22日，中国演出行业协会要求会员单位抵制李云迪。[^92607]
+
+[^23826]: 《[李云迪涉及违法行为？〈披荆斩棘的哥哥〉被打马赛克](https://entlife.8world.com/e-news/call-me-by-fire-li-yundi-1623826)》, 8world, 2021-10-21.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20211021152601/https://entlife.8world.com/e-news/call-me-by-fire-li-yundi-1623826)）
+
+[^92607]: 任思雨, 《[李云迪嫖娼被拘后续来了，这些代言、演出凉凉！](https://www.chinanews.com.cn/yl/2021/10-22/9592607.shtml)》, 中新网, 2021-10-22.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222033759/https://www.chinanews.com.cn/yl/2021/10-22/9592607.shtml)）
+
+[^14165]: 席莉莉、宋美璐, 《[嫖娼被拘！李云迪的商业进击：商务合作超10个，跌落名人榜多年](https://www.bjnews.com.cn/detail/163486374614165.html)》, 新京报, 2021-10-22.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222033521/https://www.bjnews.com.cn/detail/163486374614165.html)）
 
 ### 严歌苓
 
