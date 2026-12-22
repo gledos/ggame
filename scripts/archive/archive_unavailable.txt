@@ -11,3 +11,6 @@ facebook.com	否	否	需要登录
 mp.weixin.qq.com	否	可	Internet Archive 只存到微信的验证页（2026-12-17）
 steamgriddb.com	否	略	Internet Archive 的三张标志详情页缺少正文；素材来源无需另存 Archive Today（2026-12-20）
 ds.163.com	否	否	网易大神动态，Lia 实测 Internet Archive 和 Archive Today 都存不了（2026-12-21）
+wikipedia.org	略	略	维基百科，页面有历史版本，通常不需要存档（2026-12-22）
+wikisource.org	略	略	维基文库，页面有历史版本，通常不需要存档（2026-12-22）
+commons.wikimedia.org	略	略	维基共享资源，页面有历史版本，通常不需要存档（2026-12-22）

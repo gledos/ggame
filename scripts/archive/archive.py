@@ -182,7 +182,7 @@ class BrowserTab:
                 self._command("tab", "close", self.label)
             if self.previous:
                 with contextlib.suppress(OSError, RuntimeError, subprocess.TimeoutExpired):
-                    self._command("tab", self.previous)
+                    self._switch(self.previous)
         finally:
             self._lock.__exit__(None, None, None)
 
@@ -204,9 +204,18 @@ class BrowserTab:
             return []
         return self._command("tab", "list").get("tabs") or []
 
+    def _switch(self, tab: str) -> None:
+        """切换到指定的标签页（编号或标签）；已经是当前标签页时什么都不做。"""
+        current = next((t for t in self._command("tab", "list").get("tabs") or [] if t.get("active")), {})
+        if tab not in (current.get("tabId"), current.get("label")):
+            self._command("tab", tab)
+
     def command(self, *args: str, **kwargs):
-        """先切到自己的标签页再执行：别人可能不排队，手动切走了当前标签页。"""
-        self._command("tab", self.label)
+        """在自己的标签页里执行；当前标签页被别人切走时才切回来。
+
+        每次切换标签页都会把窗口抢到前台，等人机验证时又要反复读取网页，所以已经在自己的标签页就不切换。
+        """
+        self._switch(self.label)
         return self._command(*args, **kwargs)
 
     def open(self, url: str) -> None:
