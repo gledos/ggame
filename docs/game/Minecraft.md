@@ -1,193 +1,368 @@
 ---
 title: Minecraft
-description: "Minecraft 大陆版相关记录，涵盖国际版下架、Minecraft Live 2020 地图问题、19w13a 移除 Notch 标语、锁区、敏感词与皮肤审查等事件。"
-date: "2025-08-02T19:43:12"
+description: "Mojang 开发的沙盒游戏，大陆由网易代理。网易版 2019 年因联机房间涉黄被罚，2020 年禁止告示牌和书显示文字，后来又屏蔽「64」；国际版则遇到下架、官网锁区和直播地图争议。"
+date: "2026-12-22T15:28:10"
 tags:
 - 地图
 - restraint
+search_aliases: [我的世界, 当个创世神, 麦块, 网易我的世界, 我的世界中国版, 网易版, MCBBS, PCL2, 籽岷, 19w13a]
 dateCreated: "2020-10-10T09:00:29"
 ---
 
 ## 简介
 
-〔待续〕
+> [!summary inline end]+ Minecraft
+>
+> === "Java"
+>
+>     === "现行"
+>
+>         ![Java 版与基岩版合售的封面，Steve 和 Alex 站在鲜艳的方块世界里](https://media.gledos.science/ggame/game/Minecraft/java-pc.jxl){ id="fnref:covers" data-footnote="covers" }
+>
+>     === "旧封面"
+>
+>         ![Java 版旧封面，Steve 和 Alex 在矿洞里被怪物包围](https://media.gledos.science/ggame/game/Minecraft/java.jxl){ data-footnote="covers" }
+>
+>     === "1.0"
+>
+>         ![Java 版 1.0.0 的标题画面，标语是「Yes, sir!」](https://media.gledos.science/ggame/game/Minecraft/java-1.0.jxl){ data-footnote="covers" }
+>
+>     === "Beta"
+>
+>         ![Beta 1.8.1 的标题画面，标语是「Happy birthday, Notch!」](https://media.gledos.science/ggame/game/Minecraft/java-beta.jxl){ data-footnote="covers" }
+>
+>     === "Alpha"
+>
+>         ![Alpha v1.2.6 的标题画面，标语是「Alpha version!」](https://media.gledos.science/ggame/game/Minecraft/java-alpha.png){ data-footnote="covers" }
+>
+>     === "Classic"
+>
+>         ![Classic 版的游戏画面，海边的草地和沙滩](https://media.gledos.science/ggame/game/Minecraft/java-classic.jxl){ data-footnote="covers" }
+>
+>     <div markdown=1 class="infobox">
+>
+>     | 版本 | 发售／上架[^ed] |
+>     | --- | --- |
+>     | Classic | 2009-05-17 |
+>     | Alpha | 2010-06-30 |
+>     | Beta | 2010-12-20 |
+>     | 正式版 | 2011-11-18 |
+>
+>     </div>
+>
+> === "基岩"
+>
+>     === "现行"
+>
+>         ![基岩版封面，Steve、Alex 和生物们站在方块世界里](https://media.gledos.science/ggame/game/Minecraft/bedrock.jxl){ data-footnote="covers" }
+>
+>     === "Win10"
+>
+>         ![Windows 10 版测试期的宣传图，夕阳前的游戏标志](https://media.gledos.science/ggame/game/Minecraft/windows-10.jxl){ data-footnote="covers" }
+>
+>     === "携带版"
+>
+>         ![携带版的启动图，黑暗的洞穴里透出天空](https://media.gledos.science/ggame/game/Minecraft/pocket.jxl){ data-footnote="covers" }
+>
+>     === "教育版"
+>
+>         ![教育版封面，Steve 和 Alex 身边有相连的方块图标](https://media.gledos.science/ggame/game/Minecraft/education.jxl){ data-footnote="covers" }
+>
+>     === "网易版"
+>
+>         ![网易版手机应用图标，Steve 骑马举着铲子，下方写着「我的世界」](https://media.gledos.science/ggame/game/Minecraft/netease.jxl){ data-footnote="covers" }
+>
+>     <div markdown=1 class="infobox">
+>
+>     | 版本 | 发售／上架[^ed][^wzh] |
+>     | --- | --- |
+>     | Xperia Play | 2011-08-16 |
+>     | Android | 2011-10-07 |
+>     | iOS | 2011-11-17 |
+>     | 树莓派 | 2013-02-11 |
+>     | Windows Phone | 2014-12-10 |
+>     | Windows 10 | 2015-07-29 |
+>     | Gear VR | 2016-04-27 |
+>     | 教育版 | 2016-11-01 |
+>     | Apple TV | 2016-12-19 |
+>     | 统一为基岩版 | 2017-09-20 |
+>     | 网易版电脑 | 2017-08-08 |
+>     | 网易版 iOS | 2017-09-15 |
+>     | 网易版 Android | 2017-10-12 |
+>     | 网易版基岩互通 | 2025-12-23 |
+>
+>     </div>
+>
+> === "Xbox"
+>
+>     === "One"
+>
+>         ![Xbox One 版封面，Steve 带着狼举镐前进，身后有苦力怕](https://media.gledos.science/ggame/game/Minecraft/xbox-one.jxl){ data-footnote="covers" }
+>
+>     === "360"
+>
+>         ![Xbox 360 版实体盒封面，Steve 举镐前进](https://media.gledos.science/ggame/game/Minecraft/xbox-360.jxl){ data-footnote="covers" }
+>
+>     <div markdown=1 class="infobox">
+>
+>     | 版本 | 发售／上架[^ed] |
+>     | --- | --- |
+>     | 360 下载 | 2012-05-09 |
+>     | 360 实体 | 2013-06-04 |
+>     | One 下载 | 2014-09-05 |
+>     | One 实体 | 2014-11-18 |
+>     | One 基岩版 | 2017-09-20 |
+>     | Series X/S | 2025-06-17 |
+>
+>     </div>
+>
+> === "PS"
+>
+>     === "PS4"
+>
+>         ![PlayStation 4 版封面，Steve 举着火把走进满是怪物的洞穴](https://media.gledos.science/ggame/game/Minecraft/ps4.jxl){ data-footnote="covers" }
+>
+>     === "Vita"
+>
+>         ![PlayStation Vita 版封面，画面与 PlayStation 4 版相同](https://media.gledos.science/ggame/game/Minecraft/vita.jxl){ data-footnote="covers" }
+>
+>     === "PS3"
+>
+>         ![PlayStation 3 版封面，画面与 PlayStation 4 版相同](https://media.gledos.science/ggame/game/Minecraft/ps3.jxl){ data-footnote="covers" }
+>
+>     <div markdown=1 class="infobox">
+>
+>     | 版本 | 发售／上架[^ed] |
+>     | --- | --- |
+>     | PS3 北美下载 | 2013-12-17 |
+>     | PS3 欧洲实体 | 2014-05-14 |
+>     | PS4 下载 | 2014-09-04 |
+>     | PS4 实体 | 2014-10-03 |
+>     | Vita 北美下载 | 2014-10-14 |
+>     | Vita 北美实体 | 2014-11-11 |
+>     | PS4 基岩版 | 2019-12-10 |
+>     | PS5 | 2024-10-22 |
+>
+>     </div>
+>
+> === "任天堂"
+>
+>     === "Switch"
+>
+>         ![Switch 版封面，Steve 和 Alex 手持铁剑，前面有一只猪](https://media.gledos.science/ggame/game/Minecraft/switch.jxl){ data-footnote="covers" }
+>
+>     === "3DS"
+>
+>         ![New 3DS 版封面，画面与 Switch 版相近，注明附带 7 个内容包](https://media.gledos.science/ggame/game/Minecraft/new-3ds.jxl){ data-footnote="covers" }
+>
+>     === "Wii U"
+>
+>         ![Wii U 版封面，注明附带超级马力欧混搭包](https://media.gledos.science/ggame/game/Minecraft/wii-u.jxl){ data-footnote="covers" }
+>
+>     <div markdown=1 class="infobox">
+>
+>     | 版本 | 发售／上架[^ed] |
+>     | --- | --- |
+>     | Wii U 下载 | 2015-12-17 |
+>     | Wii U 实体 | 2016-06-17 |
+>     | Switch | 2017-05-11 |
+>     | 3DS 北美下载 | 2017-09-13 |
+>     | 3DS 北美实体 | 2017-11-10 |
+>     | Switch 基岩版 | 2018-06-21 |
+>     | Switch 2 | 2026-10-27 |
+>
+>     </div>
+>
+> <div markdown=1 class="infobox">
+>
+> | 名称 | Minecraft<br>我的世界 |
+> | --- | --- |
+> | 类型 | 沙盒 |
+> | 桌面平台 | :material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS<br>:material-linux: Linux |
+> | 移动平台 | :material-android: Android<br>:material-apple-ios: iOS |
+> | 主机平台 | :material-microsoft-xbox: Xbox<br>:simple-playstation: PlayStation<br>:material-nintendo-switch: Nintendo |
+> | 开发 | Mojang Studios |
+> | 国内代理 | 网易 |
+> | 首次公开 | 2009-05-17（Classic） |
+> | 正式版 | 2011-11-18（1.0.0） |
+>
+> </div>
+
+Minecraft（《我的世界》）是 Mojang Studios 开发的沙盒游戏，玩家可以在方块组成的世界里自由建造。[^wpzh]
+2014年，微软以 25 亿美元收购了 Mojang。[^fort]
+
+外国公司要在大陆发行游戏，必须与本地发行商合作。2016年5月20日，网易宣布代理这款游戏。[^wzh][^fort]
+网易运营的版本叫「《我的世界》中国版」，玩家俗称「网易版」，2017年8月8日 开始公测，代理权已延长到 2028年。[^wzh]
+网易版免费，靠内购收费；玩家要用实名认证过的网易账号登录。[^wpzh][^wzh]
+与它相对，Mojang 自己发行的版本被称为「国际版」。
 
 ## 国际版
 
-### 语言选项
+### 2017年 从大陆商店下架
 
-+ [\[MC-133873\] Taiwan is a part of China! - Jira](https://web.archive.org/web/20201005125722/https://bugs.mojang.com/browse/MC-133873)
+2017年8月，网易版公测前后，知乎上有人提问，说网易让 Windows 10 版停止更新并下架，而提问者刚刚买了这款游戏。[^64111647]
+本页编者当时记录，iOS 大陆区和 Microsoft Store 大陆区都下架了国际版。
 
-### 国际版的消失
+此后，国际版官网曾向大陆玩家弹窗，说网易是官方合作伙伴，请玩家去网易的官网免费下载。2023年5月，有作者发现弹窗消失了，官方没有说明原因。[^pop]
 
-IOS 大陆区以及 Microsoft Store 大陆区均下架了国际版的 Minecraft
+![国际版官网的英文弹窗，建议大陆玩家去网易免费下载，右侧是《我的世界》标志](https://media.gledos.science/ggame/game/Minecraft/china-popup.jxl){ width="340" data-footnote="popup" }
 
-[如何看待网易对Minecraft Windows 10 版停止更新并下架？ - 知乎](https://web.archive.org/web/20201004155309/https://www.zhihu.com/question/64111647)
+### 2023年 官网锁区
+
+2023年4月24日，哔哩哔哩 UP 主「蛮KK」发布视频，说国际版官网已经锁区，并介绍怎样从 Xbox 网站购买。[^tdCY3]
+几天后，贴吧里的说法不一：有人说微软商店还能买，也有人怀疑并没有锁区。[^02085]
+4月30日，视频评论区有人说「已经恢复了」。[^tdCY3]
+本页没有找到官方的说明，锁区的原因和后来的情况都不明确。
+
+同年10月1日，Minecraft 的域名在部分地区遭到 DNS 污染，见 [GFW](/censorship/技术/GFW.md) 条目。
 
 ### Minecraft Live 2020 地图问题
 
-视频中1小时39分20秒时出现的地图问题，事件为中华人民共和国缺少藏南与台湾。
+北京时间 2020年10月4日 凌晨，Mojang 举办线上活动 Minecraft Live，网易在哔哩哔哩等平台同步转播。[^mc163]
+直播介绍开发者时，画面上的世界地图会把相应的地区标红。讲到中国时，台湾没有标红。[^31781][^WEB3170]
 
-然后相关讨论被限制，贴吧里出现的讨论帖大多被百度工作人员删除[^133919] 没有媒体进行报道。
+![YouTube 直播画面：世界地图上大陆标成红色，旁边写着 CHINA，台湾没有标红](https://media.gledos.science/ggame/game/Minecraft/live-2020-map.jxl){ width="600" data-footnote="3dZMn" }
 
-[^133919]: [回复：有关地图事件我之所见_minecraft吧_百度贴吧](https://web.archive.org/web/20201207133919/https://tieba.baidu.com/p/6997026671?pn=2)
+有网友列出这张地图的 13 处错误，除了台湾和藏南，还有「阿拉斯加并入加拿大」「丹麦首都沉入大海」等。[^BXpKg]
 
-负责转播的大陆代理商，网易在哔哩哔哩的直播间在播放完毕后可能被封禁。[^sTYVi]
+有玩家到 Mojang 的问题追踪网站反馈，两份反馈都以「Invalid」（无效）关闭。[^WEB3170][^WEB3171]
+直播当天，YouTube 上的官方录播长 2:21:09，简介里加了一句说明：[^5jjNL]
 
-[^sTYVi]: [被重定向到哔哩哔哩直播首页的网易我的世界直播间](https://archive.is/sTYVi "https://live.bilibili.com/1310115")
+> [!quote]+ 官方录播的说明[^5jjNL]
+>
+> Due to technical limitations, the map shown during Minecraft Live doesn’t accurately portray the real world.
+>
+> （由于技术限制，Minecraft Live 中展示的地图不能准确反映真实世界。）
 
-官方处理为删除YouTube录播中争议的一段，然后没有了。
+后来录播被剪短。2026年12月 查看时，它只有 2:13:55，介绍开发者的那一段已经没有地图，简介里的说明也不见了。[^yt]
 
-+ 相关网页
-    + [Minecraft Live 2020: Full Show - YouTube](https://archive.is/5jjNL "https://www.youtube.com/watch?v=DWZIfsaIgtE")
-    + [我的世界1.17新版本深度解读 - 哔哩哔哩](https://archive.is/BXpKg "https://www.bilibili.com/video/av414772657")
-    + [洞穴更新成了！Minecraft 1.17 更新特性汇总！洞穴与峭壁更新！ - 哔哩哔哩](https://archive.is/oJkSw "https://www.bilibili.com/video/BV1Fv411k7Zg")
-    + [2020年《我的世界》全球嘉年华Minecraft Live即将来临！ - 哔哩哔哩](https://archive.is/JyLTt "https://www.bilibili.com/video/av712221197")
-    + [【生肉】Minecraft Live 2020- Full Show - 哔哩哔哩](https://archive.is/S4vHD "https://www.bilibili.com/video/av842365730")
-    + [有关地图事件我之所见_minecraft吧_百度贴吧](https://archive.is/TOrDY "https://tieba.baidu.com/p/6997026671")
-    + 已删除 [Minecraft Live 中出现错误中国地图 - 矿工茶馆 - Minecraft(我的世界)中文论坛 -](https://archive.is/UVmqo "https://www.mcbbs.net/thread-1124398-1-1.html")
-    + 已删除 [昨天minecraft live发生了什么 - 矿工茶馆 - Minecraft(我的世界)中文论坛 -](https://web.archive.org/web/20201005124410/https://www.mcbbs.net/thread-1124427-1-1.html)
-    + [《我的世界》全球嘉年华Minecraft Live火热开启 _ 我的世界Minecraft中国版官方网站——你想玩的，这里都有](https://web.archive.org/web/20201005124905/https://mc.163.com/news/20200929/29175_907631.html)
-    + [收看《我的世界》全球嘉年华直播 - 我的世界Minecraft中国版官方网站](https://web.archive.org/web/20201005124823/https://mc.163.com/2020/minecon/)
-    + [[WEB-3170] Minecrat Live - Jira](https://web.archive.org/web/20201005130207/https://bugs.mojang.com/browse/WEB-3170)
-    + [[WEB-3171] Minecraft Live showed Taiwan as a separate country to the People's Republic of China - Jira](https://web.archive.org/web/20201005125308/https://bugs.mojang.com/browse/WEB-3171)
-    + [同样是台湾问题，为什么hololive被粉红干烂，但Minecraft却什么事都没有？ - 新·品葱](https://web.archive.org/web/20201005125529/https://pincong.rocks/question/31781)
+大陆平台上的情况：
 
-<!--
++   网易在哔哩哔哩的直播间被封。[^mcbbs]10月5日 打开直播间，会跳转到直播首页；[^sTYVi]到 12月，直播间已经恢复。[^lTdgw]
++   有搬运录播的 UP 主说，自己的视频「因为TW没了」。[^5mSl9]另一名 UP 主把有地图的片段剪掉再发布。[^S4vHD]
++   百度 minecraft 吧的相关帖子也被删除，吧务说「全是系统删的」。[^133919]
 
-结论 —— 没有出征
+### 语言选项
 
-如果出征不自由，则出征无意义
-
-一些其他的网址
-
-+ [Minecraft Live 2020 直播录像（附中文传译） - 哔哩哔哩](https://archive.is/5mSl9)
-+ [.....🛠 on Twitter: "1小时39分20秒起"](https://archive.is/v5Jt8 "https://twitter.com/Vop19530615/status/1312637242473549824")
-+ [.... on Twitter: "昨天的Minecraft Live 2020......](https://archive.is/3dZMn "https://twitter.com/realEmperorPooh/status/1312640474033786880")
-+ [推特... on Twitter: "10月4日消息 据网友反馈......"](https://archive.is/hkd3H "https://twitter.com/Xhnsoc__Redflag/status/1312658532055937026")
-
-已恢复的我的世界Minecraft官方直播间
-
-[我的世界Minecraft官方直播间 哔哩哔哩直播，二次元弹幕直播平台](https://archive.vn/lTdgw "https://live.bilibili.com/1310115")
--->
-
-### 19w13a
-
-2019年3月27日的 MC Java 版本快照 19w13a，悄悄的移除了关于 Notch 的闪烁标语，[^19w13a_MW] 官网的更新笔记里没有提及这件事。[^19w13a_MP]
-
-[^19w13a_MW]: [Java Edition 19w13a – Official Minecraft Wiki](https://web.archive.org/web/20210812175036/https://minecraft.fandom.com/wiki/Java_Edition_19w13a)
-
-[^19w13a_MP]: [Minecraft Snapshot 19w13a - Minecraft](https://archive.is/DeS0f "https://www.minecraft.net/nb-no/article/minecraft-snapshot-19w13a")
-
-+   Made by Notch![^19w13a_dwm]
-+   The Work of Notch!
-+   110813!
-
-[^19w13a_dwm]: [Notch成历史《我的世界》最新版快照删除Notch信息](https://web.archive.org/web/20190502054349/http://www.dianwanmi.com/game/2746.html), 电玩迷.
-
-### 大陆锁区
-
-2023年4月24日，「蛮KK」发现官网无法购买 Mineraft，原因不明。[^tdCY3][^02085]
-
-[^tdCY3]: 蛮KK, 《[我的世界国际官网已锁区，我们又该如何购买国际正版](https://archive.is/tdCY3 "https://www.bilibili.com/video/BV1vo4y1b7J2/")》, 哔哩哔哩, 2023-04-24. (参照 2023-05-01).
-
-[^02085]: 我的世界永远的神, 《[各位怎么评价这次minecraft锁国区](https://web.archive.org/web/20230430160437/https://tieba.baidu.com/p/8388302085)》, 百度贴吧/minecraft, 2023-04-30. (参照 2023-05-01).
-
-截至 2023年5月1日，微软的 Xbox 页面还能购买 Minecraft PC 版本，目前尚未锁区，尚不明确未来会不会锁区。
+有人在 Mojang 的问题追踪网站提出，语言列表里应该把繁体中文写成「中國臺灣」。这份反馈与已有的反馈重复，因而关闭。[^133873]
 
 ## 网易版
 
-### 禁止事项
+### 2019年 联机房间涉黄被罚
 
-+ [我的世界中国版遭遇严格限制 地图作者和普通玩家如何应对 - 哔哩哔哩](https://archive.vn/X4LnI "https://www.bilibili.com/video/av540524788/")
-+ [为什么我的世界和迷你世界 在这一个月将迎来重大考验 - 哔哩哔哩](https://archive.is/lA0iA "https://www.bilibili.com/video/av925518412/")
-+ [我的世界中国版遭遇严格限制 地图作者和普... 来自籽岷 - 微博](https://archive.vn/f6JDR "https://www.weibo.com/3159686244/J04BByPcd")
-+ [書上不能寫字？！Minecraft中國版的現狀！(MC網易版審查加強) - YouTube](https://archive.is/F2M7z "https://www.youtube.com/watch?v=JwEJocioFY0")
+2019年4月12日，央视新闻报道，《我的世界》里充斥着色情交友信息，有的直接注明找未成年人裸聊，而游戏标注适合全年龄段玩家。报道还说，家长想举报，却找不到举报键。（上海市网信办的通报把报道日期写作 4月13日。）[^93146][^whb]
+当晚，网易版的运营团队道歉，说有人用谐音、字母和暗语绕过审核，把不良信息写进自定义的房间名。整改措施有：[^93146]
 
-<!--
-+ [【 好奇七七 】極權政府管不到的禁書天堂？開箱 Minecraft 虛擬圖書館！《 好奇七七探索日記 》EP 008 - YouTube](https://archive.is/OE2On "https://www.youtube.com/watch?v=JwEJocioFY0")
--->
++   联机大厅、本地联机和租赁服不再允许自定义房间名；
++   排查并整改已有的房间名；
++   把举报功能放到更醒目的位置；
++   加强审核聊天信息和游戏内容。
+
+4月15日，上海市网信办联合「扫黄打非」办等部门约谈运营公司，市文化市场行政执法总队立案调查。[^whb]
+5月6日，上海文化执法部门依据《网络出版服务管理规定》罚款 5 万元，认定「联机大厅」和「租赁服游戏」含有妨害未成年人身心健康的内容。[^pap5]
+
+### 2020年 告示牌和书不能写字
+
+2020年4月29日 晚，网易版更新，玩家发现许多能写字、发言的功能被关闭。有人在评论区列出了清单：[^X4LnI]
+
++   告示牌和书不显示文字，命名牌和自定义音乐不能用，单人游戏也一样；
++   不能发表「新鲜事」，不能更换头像，也不能评论网络游戏和资源中心的内容；
++   聊天不能发图片，不能用语音；
++   论坛不能发帖和回复。
+
+许多玩家用告示牌记坐标、给箱子分类，用书写故事，这些记录一下子都看不到了。[^sign]
+也有玩家发现，外部存档不能再导入。[^sign]
+文字其实没有删除，只是隐藏：有作者把存档移到国际版，告示牌和箱子的名字又出现了。[^txt]
+
+![两块告示牌对比：左边的没有文字，右边的写着「通向地狱」](https://media.gledos.science/ggame/game/Minecraft/sign-text-hidden.jxl){ width="480" data-footnote="txt" }
+
+限制也扩大到了地图。UP 主籽岷在 5月2日 的视频里谈到这些限制，据评论区整理，宣扬自杀、跳楼的地图不能发布，「星跳水立方」这类从高处跳下的地图也受影响。游戏里的「你死了！」改成了「你失败了！」，「重生」改成了「再次挑战」。[^X4LnI]
+
+籽岷视频的评论区里，有人认为这与同类游戏《迷你世界》因涉黄被下架有关。[^X4LnI]
+一个网易版的开发团队说，他们咨询过官方，这些功能「只是暂时关闭」。[^f6JDR]
+本页没有找到网易的公告，也没有查到各项功能恢复的时间。
+
+籽岷 5月3日 的另一段视频谈论这两款游戏面临的考验。籽岷在评论里说，视频原本有十分钟，剪成四分钟才过审。[^lA0iA]
 
 ### 敏感词与反制
 
-〔敏感词。待续〕
+据维基百科，网易版的房间名、用户名、聊天框、告示牌、激活码和旗帜都会过滤敏感词，只要出现敏感词，整段话就变成「\*\*\*」。[^wpzh]
+2020年5月，有作者发现「草」字也被屏蔽，于是聊天时打不出「草方块」。[^txt]
 
-反制措施有直接使用方块搭建点阵的文字，也有使用块元素的字符拼凑文字的方案：[utf-block-sign-art][]。
+玩家想出了各种绕过的办法：
+
++   把物品放进铁砧改名，再放到展示框里，名字就会显示出来，不过只有手机版可用；[^txt]
++   用 `/tellraw`、`/title` 等命令输出文字；[^txt]
++   用方块搭出点阵文字；
++   用「▛」「▟」这样的块元素字符拼出文字，例如 [utf-block-sign-art][]。
+
+| 展示框 | `/tellraw` 命令 |
+| :---: | :---: |
+| ![箱子放进展示框，上方浮现名字「食品箱」](https://media.gledos.science/ggame/game/Minecraft/item-frame.jxl){ width="320" data-footnote="txt" } | ![聊天栏里，普通发言变成星号，用命令输出的「草方块」正常显示](https://media.gledos.science/ggame/game/Minecraft/tellraw.jxl){ width="320" data-footnote="txt" } |
 
 [utf-block-sign-art]: https://github.com/kqakqakqa/utf-block-sign-art
 
-〔方块搭建点阵的文字。待续〕
+utf-block-sign-art 把 7 px 的 [寒蝉点阵字体][] 拆成 2 × 2 的小格，每格换成对应的块元素。
+这些字符过去用来绘制 [文本用户界面][TUI]，字符之间没有空隙，Minecraft 自带的字体也刚好合适。
 
-utf-block-sign-art 的原理，是将 7 px 的 [寒蝉点阵字体][]，拆解成 2 × 2 的区域，然后用对应的块元素来「绘制」。
-过去的块元素被用来绘制 [TUI][]，所以块元素字符没有字间距，可以很好的绘制复杂图形。不过需要合适的字体，
-好在 Minecraft 的字体就很合适。
+![utf-block-sign-art 的网页，左侧输入文字，右侧生成由方块组成的大字](https://media.gledos.science/ggame/game/Minecraft/block-sign-art.jxl){ width="600" data-footnote="art" }
 
 [寒蝉点阵字体]: https://github.com/Warren2060/ChillBitmap_7px
 
 [TUI]: https://en.wikipedia.org/wiki/Text-based_user_interface
 
-<!--
+> [!abstract]- 块元素与 2 × 2 小格的对应关系
+>
+> | 字符  | 描述       | 二进制 |
+> | ----- | ---------- | ------ |
+> | &nbsp;| 无         | 0000   |
+> | ▘     | 左上       | 0001   |
+> | ▝     | 右上       | 0010   |
+> | ▀     | 上半       | 0011   |
+> | ▖     | 左下       | 0100   |
+> | ▌     | 左半       | 0101   |
+> | ▞     | 右上、左下 | 0110   |
+> | ▛     | 缺右下     | 0111   |
+> | ▗     | 右下       | 1000   |
+> | ▚     | 左上、右下 | 1001   |
+> | ▐     | 右半       | 1010   |
+> | ▜     | 缺左下     | 1011   |
+> | ▄     | 下半       | 1100   |
+> | ▙     | 缺右上     | 1101   |
+> | ▟     | 缺左上     | 1110   |
+> | █     | 全         | 1111   |
 
-| 字符  | 描述       | 二进制 |
-| ----- | ---------- | ------ |
-| &nbsp | 无         | 0000   |
-| ▘     | 左上       | 0001   |
-| ▝     | 右上       | 0010   |
-| ▀     | 上半       | 0011   |
-| ▖     | 左下       | 0100   |
-| ▌     | 左半       | 0101   |
-| ▞     | 右上、左下 | 0110   |
-| ▛     | 缺右下     | 0111   |
-| ▗     | 右下       | 1000   |
-| ▚     | 左上、右下 | 1001   |
-| ▐     | 右半       | 1010   |
-| ▜     | 缺左下     | 1011   |
-| ▄     | 下半       | 1100   |
-| ▙     | 缺右上     | 1101   |
-| ▟     | 缺左上     | 1110   |
-| █     | 全         | 1111   |
+### 「64」成为敏感词
 
--->
+2024年12月21日，有人在 [哔哩哔哩弹幕网](/website/哔哩哔哩弹幕网.md) 发布视频《不吐不快——冈易新增屏蔽词！我的世界从此再无64？》，说网易版新增了敏感词「64」。[^66348]
+视频很快被下架，发布者「米閣瑞芬」的账号也被封禁。[^03200]
+网友普遍认为，屏蔽这个数字与六四事件有关。64 恰好也是游戏里一格物品的最大数量，有人调侃是不是得改成 63 或 65。[^03200]
+也有玩家说，早在 2018年，「64」就已经是禁词。[^03200]
 
-### 移除标志的英文部分
+### 标志去掉英文
 
-2021年11月 左右，网易低调更新了《我的世界》中文 LOGO，从原本顶部 "Minecraft" 加上底部「我的世界」的版本，
-变成了单纯的「我的世界」。[^1t7tj] 这可能与限制游戏中，出现外语有关。
-详情可阅读〈[语言规范主题](/theme/语言规范主题.md)〉条目。
+2021年11月 左右，网易更新了中文标志，从上方「Minecraft」、下方「我的世界」的组合，变成只有「我的世界」。[^1t7tj]
+这可能与限制游戏中出现外语有关，详见 [语言规范主题](/theme/语言规范主题.md)。
 
-[^1t7tj]: WuGuangYao, 《[Minecraft 我的世界 中文 LOGO 进化史，你都见过哪几个？](https://www.bilibili.com/video/BV1jz4y1t7tj/)》, 哔哩哔哩, 2023-07-21. (参照 2024-10-16).
-
-### 新增敏感词
-
-2024年12月21日，有人在 [哔哩哔哩弹幕网](/website/哔哩哔哩弹幕网.md) 发布了个视频:
-《不吐不快——冈易新增屏蔽词！我的世界从此再无64？》。[^66348]
-发布者表示网易版本新增了敏感词「64」，不过很快该视频被下架，发布者的哔哩哔哩帐号也被封禁。（显示为「该帐号封禁中」）
-但也有人表示，这个敏感词早就有了。[^03200]
-
-[^66348]: 李老师不是你老师, 「[12月21日，一B站网友发视频称，网易“我的世界”游戏新增敏感词”64”。 目前该视频已被删除，该网友账号已被封禁。](https://x.com/whyyoutouzhele/status/1870791085875966348)」, X (formerly Twitter), 2024-12-22. (参照 2024-12-23).
-
-[^03200]: MrSun, 《[〈Minecraft〉中國玩家反應「64」成禁字遭BAN，網吐槽：一組方塊是幾個？](https://web.archive.org/web/20241223074254/https://tw.news.yahoo.com/《minecraft》中國玩家反應「64」成禁字遭ban，網吐槽：一組方塊是幾個？-052003200.html)》, Yahoo News, 2024-12-23. (参照 2024-12-23).
+| 旧标志 | 新标志 |
+| :---: | :---: |
+| ![旧标志，上方是 MINECRAFT，下方是「我的世界」](https://media.gledos.science/ggame/game/Minecraft/logo-with-english.jxl){ width="300" data-footnote="logos" } | ![新标志，只有「我的世界」](https://media.gledos.science/ggame/game/Minecraft/logo-chinese-only.jxl){ width="300" data-footnote="logos" } |
 
 ### 皮肤审查
 
-网易运营的 Minecraft，比起国际版（原版）有许多缺点。对此，网易有做许多优化，其中就有降低了上传到市场的门槛，
-皮肤创作者能够方便的获取收益，但网易的审查十分离谱。
+网易版的创作者可以上传角色皮肤出售，但要先通过审核。
 
-2021年5月 的月初，脖子往下只让露一格身体，因此需提高领口位置。
+据一篇抗议文章和本页编者当时的记录，对裸露的限制越来越严：
 
-2021年5月 中旬，肤色贴图不可高于膝盖位置，因此露出膝盖及其以上部分的超短裙就无法画了。[^74550] （此规则在之后似乎有放宽）
++   2021年5月初，领口必须提高，脖子以下只能露出一格；[^20202]
++   2021年5月中旬，肤色不能高于膝盖，短裙因此没法画，后来似乎有所放宽；[^20202]
++   时间不明，不能露出肚子和后背，超过 3 格高就会退回；
++   2025年7月中旬，[腿部由上至下 5 格像素内请勿含有肤色色块](https://www.bilibili.com/video/BV1XfudzXE56/)。
 
-[^74550]: 《[网易皮肤过审太过严格](https://web.archive.org/web/20250802101026/https://mc.netease.com/thread-874550-1-1.html)》, 网易我的世界论坛, 2025-08-02. (参照 2025-08-02).
+2021年7月，有创作者在网易的官方论坛抱怨审核标准混乱：同时提交多款皮肤，常以「过于简单」为由一起退回，逐个提交却能通过。有人说，自己的皮肤第一次因「透明部分过多」被退回，第二次则因为露膝。[^74550]
 
-未知时间，不能露肚子、后背，超过 3 格高就会退回。
-
-2025年7月 中旬，[腿部由上至下 5 格像素内请勿含有肤色色块](https://www.bilibili.com/video/BV1XfudzXE56/)。
-网易又开始严格审查皮肤，可能是这段时间，[有人](https://www.bilibili.com/video/BV1VggAzzEdd/) 利用皮肤的双层可隐藏特性，
-制作了表面正常，但隐藏外层就能显示出裸露的皮肤……
-
----
-
-部分资料来自以下文章片段快照：
+2025年7月21日，网易公告说，因「响应相关政策」加强管理皮肤区，暂时限制用快捷验证登录的用户上传皮肤。[^dev1]
+本页编者当时推测，这可能是因为 [有人](https://www.bilibili.com/video/BV1VggAzzEdd/) 利用双层皮肤：外层看起来正常，隐藏外层后就露出裸露的内层。
 
 > [!quote]- 抗议网易皮肤不公平审核!!抗议网易审核不合理尺度!!抗议网易官方...[^20202]
 >
@@ -204,4 +379,160 @@ utf-block-sign-art 的原理，是将 7 px 的 [寒蝉点阵字体][]，拆解�
 > 现在的审核尺度简直可以用扼杀创作来形容 (以上图片文案均转自 b 站 up 主 ChisakaCE 侵删) 因为我也做皮肤，明白精心制作，
 > 设计一个皮肤有多么的耗费精力，但网易这种……
 
-[^20202]: 《[抗议网易皮肤不公平审核!!抗议网易审核不合理尺度!! 2021年5月](https://www.baidu.com/s?wd=抗议网易皮肤不公平审核!!抗议网易审核不合理尺度!!%202021年5月)》, 百度搜索, 2025-08-02. (参照 2025-08-02).
+### 停服
+
+2022年12月6日，网易版停服一天，公告见 [灰度色调日](/activities/灰度色调日.md)。
+
+## 玩家社区
+
+### MCBBS 关闭
+
+MCBBS（Minecraft 中文论坛）是大陆玩家的交流论坛，曾在 [互联网维护日](/activities/互联网维护日.md) 期间暂停访问。
+
+2024年1月17日，MCBBS 暂停注册新账号，次日起全站发帖都要审核。1月22日，论坛关站「维护」，管理员只说是「因一些因素影响」。[^mcb]
+
+![MCBBS 网页上写着「论坛正在关站维护中」](https://media.gledos.science/ggame/game/Minecraft/mcbbs-maintenance.jxl){ width="600" data-footnote="mcb" }
+
+论坛此后没有恢复，官方也没有公布原因。[^mcb]
+同年6月，Sheep-realms 发文说，关闭是长期危机的结果，网络攻击是导火索。[^mcb]
+
+同一时期，另一个论坛 MineBBS 也短暂关停，公告说既是「配合相关工作」，也是「自我调整和反省」。[^mcb]
+2025年1月31日，MCBBS 的后继网站「红石中继站」公布。[^mcb]
+
+### 启动器关闭下载功能
+
+PCL 是玩家自制的《我的世界》启动器。2026年10月，PCL 的作者龙腾猫跃宣布，为遵守相关法律法规，不再提供游戏下载功能。[^gsky]
+起因是未成年玩家在私服充值，家长举报服务器，PCL 因为能用来下载、游玩私服而受牵连。作者说，这件事「与网易、微软、Mojang无关」。[^gsky]
+
+## 其他
+
+### 无国界图书馆
+
+2020年3月12日 是「世界反网络审查日」，无国界记者在 Minecraft 里开放了一座「无国界图书馆」（The Uncensored Library），把五个国家被封锁的报道做成游戏里的书。这些国家没有封锁 Minecraft，玩家因此能读到这些文章。[^pcglib]
+
+![从空中看无国界图书馆，白色的古典建筑坐落在海岛上](https://media.gledos.science/ggame/game/Minecraft/uncensored-library.jxl){ width="600" data-footnote="lib" }
+
+### 移除 Notch 的标语
+
+Notch 是 Minecraft 的创作者，微软收购 Mojang 后离开。[^19w13a_dwm]
+2019年3月27日，Java 版快照 19w13a 从标题画面随机显示的标语里，删去了三条与 Notch 有关的：[^19w13a_MW]
+
++   Made by Notch!
++   The Work of Notch!
++   110813!（指 Notch 结婚）[^19w13a_dwm]
+
+官网的更新说明没有提到这件事。[^19w13a_MP]
+Notch 在推特上对粉丝说，这款游戏「是你的，而不是他们」。[^19w13a_dwm]
+
+## 相关内容
+
+> [!abstract]- Minecraft Live 2020 的相关网页（7）
+>
+> +   [洞穴更新成了！Minecraft 1.17 更新特性汇总！洞穴与峭壁更新！ - 哔哩哔哩](https://archive.is/oJkSw "https://www.bilibili.com/video/BV1Fv411k7Zg")
+> +   [2020年《我的世界》全球嘉年华Minecraft Live即将来临！ - 哔哩哔哩](https://archive.is/JyLTt "https://www.bilibili.com/video/av712221197")
+> +   [有关地图事件我之所见_minecraft吧_百度贴吧](https://archive.is/TOrDY "https://tieba.baidu.com/p/6997026671")
+> +   已删除 [Minecraft Live 中出现错误中国地图 - 矿工茶馆 - Minecraft(我的世界)中文论坛 -](https://archive.is/UVmqo "https://www.mcbbs.net/thread-1124398-1-1.html")
+> +   [收看《我的世界》全球嘉年华直播 - 我的世界Minecraft中国版官方网站](https://web.archive.org/web/20201005124823/https://mc.163.com/2020/minecon/)
+> +   [.....🛠 on Twitter: "1小时39分20秒起"](https://archive.is/v5Jt8 "https://twitter.com/Vop19530615/status/1312637242473549824")
+> +   [推特... on Twitter: "10月4日消息 据网友反馈......"](https://archive.is/hkd3H "https://twitter.com/Xhnsoc__Redflag/status/1312658532055937026")
+
+> [!abstract]- 网易版的相关网页（2）
+>
+> +   [書上不能寫字？！Minecraft中國版的現狀！(MC網易版審查加強) - YouTube](https://archive.is/F2M7z "https://www.youtube.com/watch?v=JwEJocioFY0")
+> +   [【 好奇七七 】極權政府管不到的禁書天堂？開箱 Minecraft 虛擬圖書館！《 好奇七七探索日記 》EP 008 - YouTube](https://archive.is/OE2On "https://www.youtube.com/watch?v=JwEJocioFY0")
+
+[^ed]: 各版本发售日期据 Minecraft Wiki：[Java 版](https://minecraft.wiki/w/Java_Edition)（[Internet Archive](https://web.archive.org/web/20261222072713/https://minecraft.wiki/w/Java_Edition)）、[基岩版](https://minecraft.wiki/w/Bedrock_Edition)、[携带版](https://minecraft.wiki/w/Pocket_Edition)、[Xbox 360 版](https://minecraft.wiki/w/Xbox_360_Edition)、[Xbox One 版](https://minecraft.wiki/w/Xbox_One_Edition)、[PlayStation 3 版](https://minecraft.wiki/w/PlayStation_3_Edition)、[PlayStation 4 版](https://minecraft.wiki/w/PlayStation_4_Edition)、[PlayStation Vita 版](https://minecraft.wiki/w/PlayStation_Vita_Edition)、[Wii U 版](https://minecraft.wiki/w/Wii_U_Edition)、[Switch 版](https://minecraft.wiki/w/Nintendo_Switch_Edition)、[New 3DS 版](https://minecraft.wiki/w/New_Nintendo_3DS_Edition)、[树莓派版](https://minecraft.wiki/w/Pi_Edition)、[Apple TV 版](https://minecraft.wiki/w/Apple_TV_Edition)、[Gear VR 版](https://minecraft.wiki/w/Gear_VR_Edition)、[教育版](https://minecraft.wiki/w/Minecraft_Education).（参照 2026-12-22）
+
+[^wzh]: 《[中国版](https://zh.minecraft.wiki/w/%E4%B8%AD%E5%9B%BD%E7%89%88)》, 中文 Minecraft Wiki.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222071541/https://zh.minecraft.wiki/w/%E4%B8%AD%E5%9B%BD%E7%89%88)）
+
+[^wpzh]: 《[我的世界](https://zh.wikipedia.org/wiki/%E6%88%91%E7%9A%84%E4%B8%96%E7%95%8C)》, 维基百科.（参照 2026-12-22）
+
+[^fort]: *[Minecraft’s China Release Highlights Regulatory Hurdles](https://fortune.com/2016/05/22/minecraft-china-regulatory-hurdles/)*, Fortune, 2016-05-22.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222071425/https://fortune.com/2016/05/22/minecraft-china-regulatory-hurdles/)）
+
+[^64111647]: 《[如何看待网易对Minecraft Windows 10 版停止更新并下架？](https://www.zhihu.com/question/64111647)》, 知乎, 2017-08.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201004155309/https://www.zhihu.com/question/64111647)）
+
+[^pop]: 《[mc本周资讯：Minecraft国际版官网“下架”中国版弹窗！](https://new.qq.com/rain/a/20230507A000GY00)》, 腾讯新闻, 2023-05-07.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222070902/https://news.qq.com/rain/a/20230507A000GY00)）
+
+[^tdCY3]: 蛮KK, 《[我的世界国际官网已锁区，我们又该如何购买国际正版](https://www.bilibili.com/video/BV1vo4y1b7J2/)》, 哔哩哔哩, 2023-04-24.（参照 2026-12-22, [Archive Today](https://archive.is/tdCY3)）
+
+[^02085]: 我的世界永远的神, 《[各位怎么评价这次minecraft锁国区](https://tieba.baidu.com/p/8388302085)》, 百度贴吧／minecraft, 2023-04-30.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20230430160437/https://tieba.baidu.com/p/8388302085)）
+
+[^mc163]: 《[《我的世界》全球嘉年华Minecraft Live火热开启](https://mc.163.com/news/20200929/29175_907631.html)》, 我的世界中国版官网, 2020-09-29.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201005124905/https://mc.163.com/news/20200929/29175_907631.html)）
+
+[^31781]: 《[同样是台湾问题，为什么hololive被粉红干烂，但Minecraft却什么事都没有？](https://pincong.rocks/question/31781)》, 新·品葱, 2020-10.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201005125529/https://pincong.rocks/question/31781)）
+
+[^WEB3170]: 《[\[WEB-3170\] Minecrat Live](https://bugs.mojang.com/browse/WEB-3170)》, Mojang Jira.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201005130207/https://bugs.mojang.com/browse/WEB-3170)）
+
+[^BXpKg]: 《[我的世界1.17新版本深度解读](https://www.bilibili.com/video/av414772657)》, 哔哩哔哩, 2020-10-04.（参照 2026-12-22, [Archive Today](https://archive.is/BXpKg)）
+
+[^WEB3171]: 《[\[WEB-3171\] Minecraft Live showed Taiwan as a separate country to the People's Republic of China](https://bugs.mojang.com/browse/WEB-3171)》, Mojang Jira.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201005125308/https://bugs.mojang.com/browse/WEB-3171)）
+
+[^5jjNL]: 《[Minecraft Live 2020: Full Show](https://www.youtube.com/watch?v=DWZIfsaIgtE)》, YouTube, 2020-10-04.（参照 2026-12-22, [Archive Today](https://archive.is/5jjNL)）
+
+[^yt]: 《[Minecraft Live 2020: Full Show](https://www.youtube.com/watch?v=DWZIfsaIgtE)》, YouTube.（参照 2026-12-22）
+
+[^mcbbs]: 《[昨天minecraft live发生了什么](https://www.mcbbs.net/thread-1124427-1-1.html)》, Minecraft（我的世界）中文论坛, 2020-10-04.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201005124410/https://www.mcbbs.net/thread-1124427-1-1.html)）
+
+[^sTYVi]: 《[被重定向到哔哩哔哩直播首页的网易我的世界直播间](https://archive.is/sTYVi "https://live.bilibili.com/1310115")》, 哔哩哔哩直播, 2020-10-05.（参照 2026-12-22）
+
+[^lTdgw]: 《[我的世界Minecraft官方直播间](https://archive.vn/lTdgw "https://live.bilibili.com/1310115")》, 哔哩哔哩直播, 2020-12.（参照 2026-12-22）
+
+[^5mSl9]: Minecraft, 《[Minecraft Live 2020 直播录像（附中文传译）](https://archive.is/5mSl9)》及评论区, 哔哩哔哩, 2020-10-04.（参照 2026-12-22）
+
+[^S4vHD]: 御坂15565号, 《[【生肉】Minecraft Live 2020- Full Show](https://www.bilibili.com/video/av842365730)》, 哔哩哔哩, 2020-10-04.（参照 2026-12-22, [Archive Today](https://archive.is/S4vHD)）
+
+[^133919]: 《[回复：有关地图事件我之所见](https://tieba.baidu.com/p/6997026671?pn=2)》, 百度贴吧／minecraft, 2020-10.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201207133919/https://tieba.baidu.com/p/6997026671?pn=2)）
+
+[^133873]: 《[\[MC-133873\] Taiwan is a part of China!](https://bugs.mojang.com/browse/MC-133873)》, Mojang Jira.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201005125722/https://bugs.mojang.com/browse/MC-133873)）
+
+[^93146]: 《[〈我的世界〉运营方致歉：不良信息审核被绕过，第一时间整改](https://m.thepaper.cn/newsDetail_forward_3293146)》, 澎湃新闻, 2019-04-12.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222065240/https://m.thepaper.cn/newsDetail_forward_3293146)）
+
+[^whb]: 《[〈我的世界〉游戏运营方网之易被依法处罚，因传播违禁内容](https://wenhui.whb.cn/third/yidian/201905/07/261011.html)》, 文汇（转载网信上海）, 2019-05-07.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222070308/https://wenhui.whb.cn/third/yidian/201905/07/261011.html)）
+
+[^pap5]: 《[扫黄打非办：〈我的世界〉内容妨害未成年人健康运营公司被罚](https://www.thepaper.cn/newsDetail_forward_3444642)》, 澎湃新闻, 2019-05.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222070218/https://www.thepaper.cn/newsDetail_forward_3444642)）
+
+[^X4LnI]: 籽岷, 《[我的世界中国版遭遇严格限制 地图作者和普通玩家如何应对](https://archive.vn/X4LnI "https://www.bilibili.com/video/av540524788/")》及评论区, 哔哩哔哩, 2020-05-02.（参照 2026-12-22）
+
+[^sign]: 《[我的世界：mc告示牌文字，神秘“消失”之谜！如何做浮空文字？](https://k.sina.cn/article_6891420939_19ac2bd0b00101uqsl.html)》, 新浪看点.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222070638/https://k.sina.cn/article_6891420939_19ac2bd0b00101uqsl.html)）
+
+[^txt]: 《[网易禁止文字？我的世界：文字消失“不可逆”的6种解决办法！](https://news.qq.com/rain/a/20200518A0CS6100)》, 腾讯新闻, 2020-05-18.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222070547/https://news.qq.com/rain/a/20200518A0CS6100)）
+
+[^f6JDR]: 籽岷, 《[我的世界中国版遭遇严格限制 地图作者和普通玩家如何应对](https://archive.vn/f6JDR "https://www.weibo.com/3159686244/J04BByPcd")》及评论区, 新浪微博, 2020-05-02.（参照 2026-12-22）
+
+[^lA0iA]: 籽岷, 《[为什么我的世界和迷你世界 在这一个月将迎来重大考验](https://www.bilibili.com/video/av925518412/)》, 哔哩哔哩, 2020-05-03.（参照 2026-12-22, [Archive Today](https://archive.is/lA0iA)）
+
+[^66348]: 李老师不是你老师, 「[12月21日，一B站网友发视频称，网易“我的世界”游戏新增敏感词”64”。 目前该视频已被删除，该网友账号已被封禁。](https://x.com/whyyoutouzhele/status/1870791085875966348)」, X（Twitter）, 2024-12-22.（参照 2024-12-23）
+
+[^03200]: MrSun, 《[〈Minecraft〉中國玩家反應「64」成禁字遭BAN，網吐槽：一組方塊是幾個？](https://tw.news.yahoo.com/《minecraft》中國玩家反應「64」成禁字遭ban，網吐槽：一組方塊是幾個？-052003200.html)》, Yahoo 新聞, 2024-12-23.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20241223074254/https://tw.news.yahoo.com/《minecraft》中國玩家反應「64」成禁字遭ban，網吐槽：一組方塊是幾個？-052003200.html)）
+
+[^1t7tj]: WuGuangYao, 《[Minecraft 我的世界 中文 LOGO 进化史，你都见过哪几个？](https://www.bilibili.com/video/BV1jz4y1t7tj/)》, 哔哩哔哩, 2023-07-21.（参照 2024-10-16）
+
+[^20202]: 《[抗议网易皮肤不公平审核!!抗议网易审核不合理尺度!! 2021年5月](https://www.baidu.com/s?wd=抗议网易皮肤不公平审核!!抗议网易审核不合理尺度!!%202021年5月)》, 百度搜索, 2025-08-02.（参照 2025-08-02）
+
+[^74550]: 《[网易皮肤过审太过严格](https://mc.netease.com/thread-874550-1-1.html)》, 网易我的世界论坛, 2021-07.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20250802101026/https://mc.netease.com/thread-874550-1-1.html)）
+
+[^dev1]: 《[开发者公告](https://mc.163.com/dev/developer_cn/news/renew/20250721/37047_1248637.html)》, 我的世界开发者官网, 2025-07-21.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222070802/https://mc.163.com/dev/developer_cn/news/renew/20250721/37047_1248637.html)）
+
+[^mcb]: 《[1·22论坛闭站维护事件](https://mcbbs.wiki/wiki/1%C2%B722%E8%AE%BA%E5%9D%9B%E9%97%AD%E7%AB%99%E7%BB%B4%E6%8A%A4%E4%BA%8B%E4%BB%B6)》, MCBBS Wiki.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20260412225305/https://mcbbs.wiki/wiki/1%C2%B722%E8%AE%BA%E5%9D%9B%E9%97%AD%E7%AB%99%E7%BB%B4%E6%8A%A4%E4%BA%8B%E4%BB%B6)）
+
+[^gsky]: 猛鲨男鱼王, 《[未成年私服充值被家长举报！启动器无奈关闭游戏下载](https://www.gamersky.com/news/202610/2232175.shtml)》, 游民星空, 2026-10-21.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222070426/https://www.gamersky.com/news/202610/2232175.shtml)）
+
+[^pcglib]: *[New Minecraft library is clever loophole and safe haven for censored journalism](https://www.pcgamer.com/new-minecraft-library-is-clever-loophole-and-safe-haven-for-censored-journalism/)*, PC Gamer, 2020-03.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222071317/https://www.pcgamer.com/new-minecraft-library-is-clever-loophole-and-safe-haven-for-censored-journalism/)）
+
+[^19w13a_dwm]: 《[Notch成历史《我的世界》最新版快照删除Notch信息](http://www.dianwanmi.com/game/2746.html)》, 电玩迷.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20190502054349/http://www.dianwanmi.com/game/2746.html)）
+
+[^19w13a_MW]: 《[Java Edition 19w13a](https://minecraft.fandom.com/wiki/Java_Edition_19w13a)》, Minecraft Wiki.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210812175036/https://minecraft.fandom.com/wiki/Java_Edition_19w13a)）
+
+[^19w13a_MP]: 《[Minecraft Snapshot 19w13b](https://www.minecraft.net/nb-no/article/minecraft-snapshot-19w13a)》, Minecraft, 2019-03.（参照 2026-12-22, [Archive Today](https://archive.is/DeS0f)）
+
+[^covers]: Minecraft Wiki 的图片：[Minecraft Java & Bedrock Edition for PC vertical key art](https://minecraft.wiki/w/File:Minecraft_Java_%26_Bedrock_Edition_for_PC_vertical_key_art.jpg)、[MCJE key art](https://minecraft.wiki/w/File:MCJE_key_art.jpg)、[Java Edition 1.0.0 menu](https://minecraft.wiki/w/File:Java_Edition_1.0.0_menu.png)、[Beta 1.8.1 menu](https://minecraft.wiki/w/File:Beta_1.8.1_menu.png)、[Alpha v1.2.6 menu](https://minecraft.wiki/w/File:Alpha_v1.2.6_menu.png)、[Classic](https://minecraft.wiki/w/File:Classic.png)、[MC vertical key art 2024](https://minecraft.wiki/w/File:MC_vertical_key_art_2024.jpg)、[Windows 10 Edition Beta key art](https://minecraft.wiki/w/File:Windows_10_Edition_Beta_key_art.png)、[MCPE Cave Art](https://minecraft.wiki/w/File:MCPE_Cave_Art.jpeg)、[MCEE key art](https://minecraft.wiki/w/File:MCEE_key_art.jpg)、[MCCN Mobile icon](https://minecraft.wiki/w/File:MCCN_Mobile_icon.png)、[Xbox One Edition Cover](https://minecraft.wiki/w/File:Xbox_One_Edition_Cover.png)、[Minecraft xbox360 retail cover](https://minecraft.wiki/w/File:Minecraft_xbox360_retail_cover.jpg)、[Minecraft PS4 Cover](https://minecraft.wiki/w/File:Minecraft_PS4_Cover.png)、[PlayStation Vita Edition](https://minecraft.wiki/w/File:PlayStation_Vita_Edition.jpg)、[Minecraft PS3 Cover](https://minecraft.wiki/w/File:Minecraft_PS3_Cover.png)、[Nintendo Switch Edition](https://minecraft.wiki/w/File:Nintendo_Switch_Edition.png)、[NewNintendo3DSBoxArt](https://minecraft.wiki/w/File:NewNintendo3DSBoxArt.png)、[WiiUEditionBoxArt](https://minecraft.wiki/w/File:WiiUEditionBoxArt.png).（参照 2026-12-22）
+
+[^popup]: 《[MCCN Website Popup.jpg](https://minecraft.wiki/w/File:MCCN_Website_Popup.jpg)》, Minecraft Wiki.（参照 2026-12-22）
+
+[^3dZMn]: 维尼大帝, 「[昨天的Minecraft Live 2020，在两小时直播进行到各国地图显示的情节时，轮到CN，TW的颜色可不一样呢](https://twitter.com/realEmperorPooh/status/1312640474033786880)」, Twitter, 2020-10-04.（参照 2026-12-22, [Archive Today](https://archive.is/3dZMn)）
+
+[^art]: kqakqakqa, 《[utf-block-sign-art](https://github.com/kqakqakqa/utf-block-sign-art)》, GitHub.（参照 2026-12-22）
+
+[^logos]: Minecraft Wiki 的图片：[China Version](https://minecraft.wiki/w/File:China_Version.png)、[China Edition 3](https://minecraft.wiki/w/File:China_Edition_3.png).（参照 2026-12-22）
+
+[^lib]: 《[Uncensored Library island2.jpg](https://minecraft.wiki/w/File:Uncensored_Library_island2.jpg)》, Minecraft Wiki.（参照 2026-12-22）
