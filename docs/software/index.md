@@ -5,6 +5,7 @@ date: "2026-12-22T11:16:15"
 dateCreated: "2021-08-12T21:09:06"
 exclude_from_blog: true
 icon: material/apps
+search_aliases: [Reeder, Reeder 4, Fiery Feeds]
 ---
 
 ## 前言
