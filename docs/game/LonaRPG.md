@@ -1,7 +1,7 @@
 ---
 title: LonaRPG
 description: "LonaRPG 是台湾作者制作的成人角色扮演游戏，启动画面写着玩此游戏等同接受台独。它没能上架 Steam，2021年又因「过度的政治思想表现内容」被 DLsite 下架。"
-date: "2026-12-22T13:06:38"
+date: "2026-12-22T13:45:25"
 tags:
 - diy
 - steam
@@ -36,7 +36,8 @@ LonaRPG 是 eccma417 制作的成人角色扮演游戏，强调硬核生存和�
 ## 启动画面
 
 游戏启动时会显示中华民国国旗的图案，并写着「本遊戲由台獨份子製作 玩此遊戲等同接受台獨」，按 Z 键同意后才能继续。
-有人破解游戏后，在开始界面加上了反过来的说明：「本游戏已被破解，游玩本游戏视为支持统一」。这句话出自 2021年11月 的论坛帖子转述。[^rpgblue]
+有人破解游戏后，在这个画面上加了一行反过来的说明：「玩破解游戏等于支持统一。」2021年6月2日，有推文贴出截图，破解组的名称已打码。[^80993]
+同年 11月，Project1 论坛也有人提到类似的说明：「本游戏已被破解，游玩本游戏视为支持统一」。[^rpgblue]
 
 === "ENG"
 
@@ -135,5 +136,7 @@ SteamDB 收录了这款游戏的应用编号 1507030，商店图片在 2021年2�
 [^31629]: 《[搜索 LonaRPG](https://search.bilibili.com/all?keyword=LonaRPG)》, 哔哩哔哩, 2024-11-26.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20241126131629/https://search.bilibili.com/all?keyword=LonaRPG)）
 
 [^pol]: 这里的「政治不正确」，指的是大陆语境下的「政治不正确」，而不是美国的。
+
+[^80993]: realEmperorPooh, 「[破解（盗版）并加料……](https://twitter.com/realEmperorPooh/status/1400102023085780993)」, Twitter, 2021-06-02.（参照 2026-12-22）附言：无法保存到 Internet Archive 或 Archive Today。
 
 [^rpgblue]: chd114, 《[关于lonaRPG的脚本加密问题](https://rpg.blue/thread-487851-1-1.html)》, Project1, 2021-11-23.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222045647/https://rpg.blue/thread-487851-1-1.html)）
