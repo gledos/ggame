@@ -94,11 +94,11 @@
   // 展开的文件夹
   function expanded(node, path, level) {
     var index = indexOf(node);
-    var label = ' for="' + path + '" id="' + path + '_label" tabindex="0" data-gg-label';
+    var label = ' for="' + path + '" id="' + path + '_label" tabindex="0" role="button" aria-expanded="true" data-gg-label';
     var head = !index
       ? '<label class="md-nav__link"' + label + ">" + content(node) + ARROW + "</label>"
       : '<div class="md-nav__link md-nav__container"><a href="' + href(index.u) + '" class="md-nav__link">' + content(node) + "</a>"
-        + (node.c.length > 1 ? '<label class="md-nav__link"' + label + ">" + ARROW + "</label>" : "") + "</div>";
+        + (node.c.length > 1 ? '<label class="md-nav__link" aria-label="' + esc(node.t) + '的下级条目"' + label + ">" + ARROW + "</label>" : "") + "</div>";
     var list = !index || node.c.length > 1
       ? '<nav class="md-nav" data-md-level="' + level + '" aria-labelledby="' + path + '_label" aria-expanded="true">'
         + '<label class="md-nav__title" for="' + path + '">' + ARROW + esc(node.t) + "</label>"
@@ -163,11 +163,11 @@
     var path = li.dataset.ggPath, level = Number(li.dataset.ggLevel);
     findChecked(path, function (node) { return !!node.c && linksTo(link, node); }).then(function (node) {
       if (!node) throw new Error("目录数据对不上");
+      var focused = document.activeElement === link;  // 要在移除之前看，移除后焦点就丢了
       li.insertAdjacentHTML("afterend", expanded(node, path, level));
       var added = li.nextElementSibling;
       li.remove();
-      var focus = added.querySelector("[data-gg-label], a");
-      if (focus && document.activeElement === link) focus.focus();
+      if (focused) added.querySelector("[data-gg-label], a")?.focus();
     }).catch(function () {
       location.href = link.href;
     });

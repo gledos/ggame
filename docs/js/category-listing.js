@@ -36,7 +36,11 @@
     e.stopPropagation();
     const number = Number(link.hash.slice("#blog-p".length));
     if (location.hash !== link.hash) history.pushState(history.state, "", link.hash);
-    show(link.closest(".category-listing"), number, true);
+    const listing = link.closest(".category-listing");
+    show(listing, number, true);
+    window.ggAnnounce?.(`第 ${number} 页`);
+    // 用键盘翻页时，焦点跟到这一页的第一条
+    if (!e.detail) listing.querySelector("[data-blog-page]:not([hidden]) h3 a")?.focus({ preventScroll: true });
   }, true);
 
   window.addEventListener("popstate", sync);

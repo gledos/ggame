@@ -99,6 +99,8 @@
     }
     showResult(tags, chosen, result);
     tags.querySelector("[data-gg-tag-clear]").hidden = !chosen.length;
+    window.ggAnnounce?.(result ? `筛选出 ${result.size} 篇条目`
+      : `显示 ${tags.querySelectorAll(".gg-tags__chips li:not([hidden])").length} 个标签`);
   }
 
   function toggle(tags, chip) {
@@ -146,6 +148,21 @@
       apply(tags);
     }
   }, true);
+
+  // 有脚本时标签是筛选按钮：告诉读屏软件它的角色和是否选中，并支持空格
+  const prepare = () => {
+    for (const chip of root()?.querySelectorAll(".gg-filter-chip:not([role])") || []) {
+      chip.setAttribute("role", "button");
+      chip.setAttribute("aria-pressed", "false");
+    }
+  };
+  if (window.document$) window.document$.subscribe(prepare);
+  else prepare();
+  document.addEventListener("keydown", e => {
+    if (e.key !== " " || !e.target.matches?.(".gg-tags .gg-filter-chip")) return;
+    e.preventDefault();
+    if (!e.repeat) e.target.click();
+  });
 
   document.addEventListener("input", e => {
     const tags = root();
