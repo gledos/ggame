@@ -224,7 +224,7 @@
     line-height: 1;
     background-color: var(--gg-fill);
     text-decoration: none;
-    transition: background-color var(--gg-motion-fast), box-shadow var(--gg-motion-fast);
+    transition: background-color var(--gg-motion-fast), box-shadow var(--gg-motion-fast), border-radius var(--gg-motion-shape);
 }
 
 .md-typeset .gg-btn svg { width: 1.1rem; height: 1.1rem; flex: none; }
@@ -251,7 +251,7 @@
     font-weight: var(--gg-weight-label);
     text-decoration: none;
     cursor: pointer;
-    transition: background-color var(--gg-motion-fast);
+    transition: background-color var(--gg-motion-fast), border-radius var(--gg-motion-shape);
 }
 
 .md-typeset .gg-text-btn:is(:hover, :focus-visible) { background-color: var(--gg-state-hover); color: var(--gg-primary); }
@@ -264,12 +264,12 @@
     place-items: center;
     width: var(--gg-btn-s);
     height: var(--gg-btn-s);
-    border-radius: 50%;
+    border-radius: calc(var(--gg-btn-s) / 2);
     --gg-fill: var(--gg-secondary-container);
     background-color: var(--gg-fill);
     color: var(--gg-on-secondary-container);
     text-decoration: none;
-    transition: background-color var(--gg-motion-fast);
+    transition: background-color var(--gg-motion-fast), border-radius var(--gg-motion-shape);
 }
 
 .md-typeset .gg-icon-btn:is(:hover, :focus-visible) { color: var(--gg-on-secondary-container); background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); }
@@ -286,6 +286,10 @@
     font-weight: var(--gg-weight-label);
     line-height: 1;
 }
+/* 按下时从胶囊形（圆形）变成圆角方形，松手弹回，和连接按钮组一样。
+   「标签」筛选按钮（category-listing.css）也在这里；标签页的「展开其余」在 tags.css，设置面板的在 settings.css，搜索对话框的在 search-dialog.css */
+.md-typeset :is(.gg-btn, .gg-text-btn, .gg-icon-btn, .gg-listing__filter-btn):active,
+.md-footer .md-social .md-social__link:active { border-radius: var(--gg-radius-s); }
 /* RSS 图标的分量偏在左下角，往右上挪一点，看起来才居中 */
 .md-typeset .gg-icon-btn--rss svg { transform: translate(6%, -6%); }
 
@@ -1275,6 +1279,62 @@ img-comparison-slider.rendered [slot=second] { display: unset; }
 .md-typeset .tabbed-labels { --md-default-fg-color: var(--gg-primary); }
 .js .md-typeset .tabbed-labels::before { height: 3px; border-radius: 3px 3px 0 0; background: var(--gg-primary); }
 
+/* 选项卡里面再套的选项卡：改用小号的连接按钮组（和上面的 .gg-button-group 同一种样子），
+   两层长得不一样，看得出谁包着谁。选中的是主色胶囊，按下时变方。 */
+.md-typeset .tabbed-block .tabbed-set > .tabbed-labels { gap: .1rem; box-shadow: none; scroll-padding-inline: 1rem; }
+.js .md-typeset .tabbed-block .tabbed-labels::before { display: none; }
+.md-typeset .tabbed-block > .tabbed-set { margin: .5rem 0; }
+.md-typeset .tabbed-block .tabbed-labels > label {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 1.6rem;
+    padding: 0 .65rem;
+    border: 0;
+    border-radius: var(--gg-radius-s);
+    --gg-fill: var(--gg-surface-container-highest);
+    background-color: var(--gg-fill);
+    color: var(--gg-on-surface-variant);
+    line-height: 1;
+    transition: border-radius var(--gg-motion-shape), background-color var(--gg-motion-fast), color var(--gg-motion-fast);
+}
+/* 有 JS 时主题把标签文字换成链接，内边距也移到链接上 */
+.md-typeset .tabbed-block .tabbed-labels--linked > label { padding: 0; }
+.md-typeset .tabbed-block .tabbed-labels--linked > label > a { display: flex; align-items: center; height: 100%; padding: 0 .65rem; }
+.md-typeset .tabbed-block .tabbed-labels > label:first-child { border-radius: .8rem var(--gg-radius-s) var(--gg-radius-s) .8rem; }
+.md-typeset .tabbed-block .tabbed-labels > label:last-child { border-radius: var(--gg-radius-s) .8rem .8rem var(--gg-radius-s); }
+.md-typeset .tabbed-block .tabbed-labels > label:hover { background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); color: var(--gg-on-surface-variant); }
+/* 单选框和标签不是父子关系，只能按序号对应；主题自己也写到第 20 个 */
+.md-typeset .tabbed-block .tabbed-set:has(> input:nth-child(1):checked) > .tabbed-labels > label:nth-child(1),
+.md-typeset .tabbed-block .tabbed-set:has(> input:nth-child(2):checked) > .tabbed-labels > label:nth-child(2),
+.md-typeset .tabbed-block .tabbed-set:has(> input:nth-child(3):checked) > .tabbed-labels > label:nth-child(3),
+.md-typeset .tabbed-block .tabbed-set:has(> input:nth-child(4):checked) > .tabbed-labels > label:nth-child(4),
+.md-typeset .tabbed-block .tabbed-set:has(> input:nth-child(5):checked) > .tabbed-labels > label:nth-child(5),
+.md-typeset .tabbed-block .tabbed-set:has(> input:nth-child(6):checked) > .tabbed-labels > label:nth-child(6),
+.md-typeset .tabbed-block .tabbed-set:has(> input:nth-child(7):checked) > .tabbed-labels > label:nth-child(7),
+.md-typeset .tabbed-block .tabbed-set:has(> input:nth-child(8):checked) > .tabbed-labels > label:nth-child(8),
+.md-typeset .tabbed-block .tabbed-set:has(> input:nth-child(9):checked) > .tabbed-labels > label:nth-child(9),
+.md-typeset .tabbed-block .tabbed-set:has(> input:nth-child(10):checked) > .tabbed-labels > label:nth-child(10),
+.md-typeset .tabbed-block .tabbed-set:has(> input:nth-child(11):checked) > .tabbed-labels > label:nth-child(11),
+.md-typeset .tabbed-block .tabbed-set:has(> input:nth-child(12):checked) > .tabbed-labels > label:nth-child(12),
+.md-typeset .tabbed-block .tabbed-set:has(> input:nth-child(13):checked) > .tabbed-labels > label:nth-child(13),
+.md-typeset .tabbed-block .tabbed-set:has(> input:nth-child(14):checked) > .tabbed-labels > label:nth-child(14),
+.md-typeset .tabbed-block .tabbed-set:has(> input:nth-child(15):checked) > .tabbed-labels > label:nth-child(15),
+.md-typeset .tabbed-block .tabbed-set:has(> input:nth-child(16):checked) > .tabbed-labels > label:nth-child(16),
+.md-typeset .tabbed-block .tabbed-set:has(> input:nth-child(17):checked) > .tabbed-labels > label:nth-child(17),
+.md-typeset .tabbed-block .tabbed-set:has(> input:nth-child(18):checked) > .tabbed-labels > label:nth-child(18),
+.md-typeset .tabbed-block .tabbed-set:has(> input:nth-child(19):checked) > .tabbed-labels > label:nth-child(19),
+.md-typeset .tabbed-block .tabbed-set:has(> input:nth-child(20):checked) > .tabbed-labels > label:nth-child(20) {
+    border-radius: .8rem;
+    --gg-fill: var(--gg-primary);
+    color: var(--gg-on-primary);
+    box-shadow: var(--gg-tab-focus, none);
+}
+/* 焦点框画在按钮里面：标签行会横向滚动，画在外面会被裁掉 */
+.md-typeset .tabbed-block .tabbed-set:has(> input.focus-visible) > .tabbed-labels { --gg-tab-focus: inset 0 0 0 2px var(--gg-primary), inset 0 0 0 4px var(--gg-on-primary); }
+.md-typeset .tabbed-block .tabbed-set.tabbed-set > .tabbed-labels.tabbed-labels > label:nth-child(n):active { border-radius: var(--gg-radius-s); }
+.md-typeset .tabbed-block .tabbed-control { height: 1.6rem; }
+
 /* 标签一行放不下时，主题在两端加的滚动按钮（.tabbed-control，不能再滚时带 hidden）。
    MD3 Expressive 的小号色调图标按钮：圆形，按下时变成圆角方形。
    标签在按钮下面渐隐：用遮罩而不是盖一层底色，放在正文、信息框、提示框里都合适。 */
@@ -1529,11 +1589,11 @@ img-comparison-slider.rendered [slot=second] { display: unset; }
     place-items: center;
     width: var(--gg-btn-s);
     height: var(--gg-btn-s);
-    border-radius: 50%;
+    border-radius: calc(var(--gg-btn-s) / 2);
     --gg-fill: var(--gg-secondary-container);
     background-color: var(--gg-fill);
     color: var(--gg-on-secondary-container);
-    transition: background-color var(--gg-motion-fast);
+    transition: background-color var(--gg-motion-fast), border-radius var(--gg-motion-shape);
 }
 
 .md-footer .md-social__link:is(:hover, :focus-visible) { background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); }
