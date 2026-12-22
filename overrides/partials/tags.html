@@ -1,5 +1,5 @@
 {#-
-  复制自 Zensical 的 partials/tags.html；改动：标签加了 data-pagefind-filter="tag"，供搜索框按标签筛选；加了 gg-tag-chip 类（样式在 css/md3.css）
+  复制自 Zensical 的 partials/tags.html；改动：用本站的 gg-tag-chip 类（样式在 css/md3.css）代替 md-tag，主题给 md-tag 的悬停样式（深色底、白字）优先级更高，会盖过本站的；标签加了 data-pagefind-filter="tag"，供搜索框按标签筛选
 -#}
 {% if page.meta and page.meta.hide %}
   {% set hidden = "hidden" if "tags" in page.meta.hide %}
@@ -7,7 +7,7 @@
 {% if tags %}
   <nav class="md-tags" aria-label="标签" {{ hidden }}>
     {% for tag in tags %}
-      {% set class = "md-tag gg-tag-chip" %}
+      {% set class = "gg-tag-chip" %}
       {% if tag.hidden %}
         {% set class = class ~ " md-tag-shadow" %}
       {% endif %}

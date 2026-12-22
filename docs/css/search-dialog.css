@@ -28,6 +28,9 @@
 .t.h:before{background-color:var(--gg-secondary-container)}
 .y{background:var(--gg-primary);color:var(--gg-on-primary)}
 
+/* 胶囊、筛选标签和按钮上的文字不能拖动选中；搜索结果照样可以选 */
+button { -webkit-user-select: none; user-select: none; }
+
 /* 搜索示例与命中词。选中行仍用冷色，命中词用暖色。 */
 .examples:not([hidden]) {
   display: flex;
