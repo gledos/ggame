@@ -1,26 +1,75 @@
 ---
 title: 回形针PAPERCLIP
-description: "科普视频频道回形针PAPERCLIP于2021年7月14日在哔哩哔哩、微博、知乎等多平台账号被下架，此后哔哩哔哩上的视频也彻底无法观看。"
-date: "2022-06-13T15:11:02"
+description: "科普视频频道回形针在 2020 年因砍伐森林的视频和地图问题受到批评，2021 年 6 月因前员工的言论停更，7 月 14 日在多个平台的账号被封。"
+date: "2026-12-22T11:16:15"
 dateCreated: "2021-07-16T16:15:29"
 ---
 
 ## 简介
 
-〔待续〕
+> [!summary inline end]+ 回形针PAPERCLIP
+>
+> <div markdown=1 class="infobox">
+>
+> | 名称 | 回形针PaperClip |
+> | ---- | ---- |
+> | 类型 | 科普视频 |
+> | 创始人 | 吴松磊 |
+> | 首期节目 | 2017-11-30 |
+> | 前身 | [混乱博物馆](混乱博物馆.md) |
+> | 账号状态 | 2021-07-14 在多个平台被封禁或停用 |
+>
+> </div>
 
-## 全网封禁
+回形针是吴松磊创办的科普视频频道，自称「当代生活说明书」，用动画讲解机票定价、列车调度这类日常事物背后的原理。[^82043]
 
-2021年7月14日，「回形针PAPERCLIP」在哔哩哔哩、微博、知乎、西瓜视频等网站的账号被下架，[^1][^YKxfo] 无法查阅该账号之前发送的信息，但哔哩哔哩仍然可以通过 URL 观看之前上传的视频。[^2]
+吴松磊原是 [大象公会](大象公会.md) 的作者，2017年3月 起与刘大可一起制作 [混乱博物馆](混乱博物馆.md)。回形针由这个项目衍生而来，
+2017年11月30日 发布第一期节目，2018年3月 成立新公司独立运营。[^82043]
 
-[^YKxfo]: 午后狂睡, 「[回形针微博没了，知乎停用，B站也没了。黄章晋，大象公会都没了。 ​​​​](http://archive.today/2021.07.14-140702/https://www.weibo.com/1253846303/KoJ0vvj3Y?type=comment%23_rnd1626271639409)」, 新浪微博, 2021-07-14. (参照 2023-09-28).
+2020年2月，回形针制作的新冠病毒科普视频播放量超过 1 亿次。[^lists]
 
-[^1]: 之所以使用下架一词，是因为回形针的主页无法显示任何内容，包括但不限于头像、名称、封禁说明等等，像是直接做了一个 404 页面一样。
+## 森林视频与地图争议
 
-[^2]: [B站疑似并没完全封杀回形针 视频仍可看到](https://web.archive.org/web/20211225142308/https://finance.sina.com.cn/tech/2021-08-18/doc-ikqcfncc3485342.shtml), 新浪网.
+2020年3月21日，回形针发布了与世界自然基金会合作的视频，讲述肉蛋奶消费对巴西森林的影响。片中称中国是巴西大豆的最大买家，
+一些观众指责视频「辱华」。次日，回形针从哔哩哔哩删除了这期视频，并回应说以中国举例，是因为观众大多是中国人。[^lists]
 
-随后的某个时间，回形针PAPERCLIP 在哔哩哔哩的视频彻底无法观看了。
+批评者随后翻查旧视频，发现 2018年6月 的《自来水从哪来》在 YouTube 上的版本里，有一处地图看不到台湾，哔哩哔哩上的版本则有，
+由此指责回形针为境外观众另做了一版。[^lists][^2rE4V]
+
+3月22日，吴松磊在微博致歉，解释说地图素材里原本有台湾，叠加背景视频后看不清楚；2019 年视频因此在哔哩哔哩下架，
+团队才发现问题，但只替换了哔哩哔哩的版本，漏掉了微博和 YouTube。回形针为此停更一个月，回查所有涉及地图的视频。[^2rE4V]
+
+## 前员工言论与停更
+
+2021年6月18日，哔哩哔哩用户「赛雷话金」发布视频，称回形针的一名前编辑在美国陆军研究实验室工作，另一名编辑在境外社交媒体发表「反华言论」。[^68234]
+
+次日凌晨，回形针回应说两人都已离职，承认对他们的言论失察是「严重失职」。团队计划邀请主流媒体的资深专家担任内容主编，
+对员工加强思想教育和管理，在此之前停更所有内容。哔哩哔哩给回形针的账号加上了「该用户存在较大争议，请谨慎甄别其内容」的标签。[^JCL00]
+
+## 多平台封禁
+
+2021年7月14日，回形针在哔哩哔哩、微博、知乎等平台的账号被封禁或停用，搜索时显示没有相关用户。大象公会、黄章晋的账号同日被封，[^68234]
+混乱博物馆也被关闭。[^85612]
+
+同年 8月，有媒体发现，回形针在哔哩哔哩的主页虽然显示 404，直接打开视频网址却仍能播放，只有从搜索引擎点进去时才提示视频不见了。[^85342]
+在此之后，这些视频也无法观看了，具体时间未知。
+
+## 相关内容
 
 > [!abstract]+ 相关链接
 >
-> +   [【立此存照】回形针、大象公会的微博、微信等多个平台账号被封禁 - 中国数字时代](https://web.archive.org/web/20210714175749/https://chinadigitaltimes.net/chinese/668234.html)
+> +   [Probe](Probe.md)：在回形针被封后，决定删除自己在大陆社交媒体上的账号和内容
+
+[^82043]: 澎湃新闻, 《[视频新浪潮｜吴松磊：粪便处理、双眼皮手术你关注过吗](https://news.sina.com.cn/o/2018-12-13/doc-ihqackac1782043.shtml)》, 新浪新闻, 2018-12-13.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222031052/https://news.sina.com.cn/o/2018-12-13/doc-ihqackac1782043.shtml)）
+
+[^lists]: Tianyu M Fang, *[Popular Chinese science channel, praised for COVID-19 video, falls victim to nationalists](https://supchina.com/2020/03/24/paperclip-praised-for-covid-19-video-falls-victim-to-nationalists/)*, SupChina, 2020-03-24.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220830085154/https://supchina.com/2020/03/24/paperclip-praised-for-covid-19-video-falls-victim-to-nationalists/)）
+
+[^2rE4V]: 《[回形针制作人回应“YouTube平台视频中国地图中没台湾”：向所有观众致歉，是我们的错](https://china.huanqiu.com/article/3xWdMV2rE4V)》, 环球网, 2020-03-22.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222031052/https://china.huanqiu.com/article/3xWdMV2rE4V)）
+
+[^68234]: 《[【立此存照】回形针、大象公会的微博、微信等多个平台账号被封禁](https://chinadigitaltimes.net/chinese/668234.html)》, 中国数字时代／观察者网, 2021-07-14.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210714175749/https://chinadigitaltimes.net/chinese/668234.html)）
+
+[^JCL00]: 三言科技, 《[回形针停更：前员工供职美方机构、发不当言论，将邀请主流媒体专家担任主编](https://news.qq.com/rain/a/20210619A03JCL00)》, 腾讯新闻, 2021-06-19.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222031138/https://news.qq.com/rain/a/20210619A03JCL00)）
+
+[^85612]: 吳亦桐, 《[【網絡文革】多個科普公號遭封殺 分析指「反智時代」已到來](https://www.rfa.org/cantonese/news/paperclip-07152021085612.html)》, Radio Free Asia, 2021-07-15.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222031151/https://www.rfa.org/cantonese/news/paperclip-07152021085612.html)）
+
+[^85342]: 《[B站疑似并没完全封杀回形针 视频仍可看到](https://finance.sina.com.cn/tech/2021-08-18/doc-ikqcfncc3485342.shtml)》, 新浪科技, 2021-08-18.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20211225142308/https://finance.sina.com.cn/tech/2021-08-18/doc-ikqcfncc3485342.shtml)）
