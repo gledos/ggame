@@ -1,7 +1,7 @@
 ---
 title: Björk
 description: "冰岛歌手 Björk 2008 年在上海演唱会上高喊「Tibet」，中国驻冰岛大使馆谴责她，文化部宣布加强管理外国艺人演出。2020年9月，QQ音乐下架了她的全部作品，网易云音乐也搜不到。"
-date: "2026-12-22T17:51:22"
+date: "2026-12-22T17:52:48"
 search_aliases: [比约克, 碧玉, 比約克, Bjork]
 dateCreated: "2021-10-13T14:45:07"
 ---
@@ -9,6 +9,8 @@ dateCreated: "2021-10-13T14:45:07"
 ## 简介
 
 > [!summary inline end]+ Björk
+>
+> ![Björk 在巴黎演出](https://media.gledos.science/ggame/people/Björk/photo.jxl){ id="fnref:photo" data-footnote="photo" }
 >
 > <div markdown=1 class="infobox">
 >
@@ -36,6 +38,8 @@ Björk 是冰岛歌手，常把歌曲《Declare Independence》（宣布独立�
 2021年7月 的快照里，她在 QQ音乐的主页网址打开后，显示「没有找到相关内容」。[^bqq] 没有找到平台对原因的说明。
 
 2021年10月，[門唱片](/company/門唱片.md) 的工作人员自述，店铺因为免费送出「某冰岛女歌手」的 CD，被举报后查封。
+
+[^photo]: Frédéric Vicomte, 《[Bjork Orkestral Paris (cropped)](https://commons.wikimedia.org/wiki/File:Bjork_Orkestral_Paris_(cropped).png)》, Wikimedia Commons, 2022-06-21, CC BY-SA 4.0.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261122200624/https://commons.wikimedia.org/wiki/File%3ABjork_Orkestral_Paris_(cropped).png)）
 
 [^bafp]: 《[公演で「チベット独立」叫んだビョークに、中国政府が非難声明](https://www.afpbb.com/articles/-/2360926)》, AFPBB News, 2008-03-07.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222094312/https://www.afpbb.com/articles/-/2360926)）
 
