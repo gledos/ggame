@@ -12,6 +12,8 @@ dateCreated: "2021-04-17T03:59:36"
 
 > [!summary inline end]+ 凯迪社区
 >
+> ![标志](https://media.gledos.science/ggame/website/kdnet/logo.jxl){ id="fnref:logo" data-footnote="logo" }
+>
 > <div markdown=1 class="infobox">
 >
 > | 名称 | 凯迪社区<br>凯迪网 |
@@ -54,6 +56,8 @@ dateCreated: "2021-04-17T03:59:36"
 > +   [凯迪网关闭“猫眼看人”等栏目 与公知划清界限-月光博客](https://archive.is/8gh3z "https://www.williamlong.info/archives/6406.html")
 > +   [凯迪网关闭多个版面 声明与公知“划清界限” — 普通话主页](https://archive.is/VaFfD "https://www.rfa.org/mandarin/Xinwen/5-04162021105251.html")
 > +   [凯迪社区公告：“猫眼看人”等五个栏目关闭_中国政库_澎湃新闻-The Paper](https://archive.is/81Zs0 "https://www.thepaper.cn/newsDetail_forward_11984198")
+
+[^logo]: 《[Kdnet logo.png](https://zh.wikipedia.org/wiki/File:Kdnet_logo.png)》, 维基百科.（参照 2026-12-22）
 
 [^wiki]: 《[凯迪社区](https://zh.wikipedia.org/wiki/%E5%87%AF%E8%BF%AA%E7%A4%BE%E5%8C%BA)》, 维基百科.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20241219202632/https://zh.wikipedia.org/wiki/%E5%87%AF%E8%BF%AA%E7%A4%BE%E5%8C%BA)）
 
