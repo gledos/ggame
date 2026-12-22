@@ -13,6 +13,10 @@ icon: material/book-lock
 
 censorship 即审查，一些审查的手段会被收录到此版块（文件夹）。
 
+## 条目清单
+
+{{ blog_content censorship }}
+
 ## 常用说法
 
 ### 相关人员
@@ -40,7 +44,3 @@ censorship 即审查，一些审查的手段会被收录到此版块（文件夹
 「微博管理员」说是「根据相关法律要求」，同一天的「微博安全中心」则点出了《[网络安全法](../rule/普通法律/中华人民共和国网络安全法.md)》。[^67641]
 
 [^67641]: Sandra Severdia, 《[新浪微博要求所有用户于9月15日前完成实名验证](https://chinadigitaltimes.net/chinese/567641.html)》, 中国数字时代, 2017-09-08.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20220523163158/https://chinadigitaltimes.net/chinese/567641.html)）
-
-## 条目清单
-
-{{ blog_content censorship }}

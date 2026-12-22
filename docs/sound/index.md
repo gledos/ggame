@@ -11,6 +11,12 @@ icon: material/voicemail
 
 可以在 [下方](#条目清单) 查看最近更新的页面，或者到左边的树状列表，进行查看条目。
 
+## 条目清单
+
+sound 即声音，一些音乐会被收录到此版块（文件夹），其中也包括 <ruby>播客<rp>(</rp><rt>Podcast</rt><rp>)</rp></ruby>
+
+{{ blog_content sound }}
+
 ## 简易内容
 
 此章节仅收录信息量少的资讯，信息量大的资讯则单独列为条目。如无特别说明，下面的歌曲均是「于大陆流媒体等平台下架、封禁」。
@@ -171,9 +177,3 @@ icon: material/voicemail
 但也可能单纯是版权原因，快手并未获得这两首歌的网络直播权。
 
 [^SZh9c]: 《[【LIVE】MIKU WITH YOU 2024 - 初音未来 未来有你2024 北京场【4K60FPS】](https://www.youtube.com/watch?v=bX9ih_SZh9c)》, YouTube, (2024-07-21). 参照: 2024-09-12. [Online Video].
-
-## 条目清单
-
-sound 即声音，一些音乐会被收录到此版块（文件夹），其中也包括 <ruby>播客<rp>(</rp><rt>Podcast</rt><rp>)</rp></ruby>
-
-{{ blog_content sound }}

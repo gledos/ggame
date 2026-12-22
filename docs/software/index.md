@@ -11,6 +11,12 @@ icon: material/apps
 
 可以在 [下方](#条目清单) 查看最近更新的页面，或者到左边的树状列表，进行查看条目。
 
+## 条目清单
+
+software 即软件，一些软件会被收录到此版块（文件夹）。
+
+{{ blog_content software }}
+
 ## 简易内容
 
 此章节仅收录信息量少的资讯，信息量大的资讯则单独列为条目。
@@ -51,9 +57,3 @@ Apple 在通知里称，下架是因为应用含有「在中国不合法的内�
 2024年5月21日，中新经纬报导了小天才电话手表 App 的敏感词问题。「我是你妈」「一天3次」「晚上做」等常用话语都被屏蔽了。[^93018]
 
 [^93018]: 闫淑鑫, 《[“我是你妈”不能发，小天才回应！](https://web.archive.org/web/20240521093119/https://www.jwview.com/jingwei/html/05-21/593018.shtml)》, 中新经纬, 2024-05-21. (参照 2024-05-24). [中国数字时代](https://web.archive.org/web/20240523170716/https://chinadigitaltimes.net/chinese/708158.html).
-
-## 条目清单
-
-software 即软件，一些软件会被收录到此版块（文件夹）。
-
-{{ blog_content software }}

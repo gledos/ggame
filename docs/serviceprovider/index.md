@@ -13,6 +13,10 @@ serviceprovider 即服务，通常指软件或者实体的服务业，比如邮�
 
 可以在 [下方](#条目清单) 查看最近更新的页面，或者到左边的树状列表，进行查看条目。
 
+## 条目清单
+
+{{ blog_content serviceprovider }}
+
 ## 简易内容
 
 ### RSSHub
@@ -39,7 +43,3 @@ RSSHub 是 [DIYgod](../website/DIYgod.md) 发起的开源项目，可以把不�
 [^21438]: guanghui.qu, 《[为了符合国家要求，本论坛准备迁移到国外，在此之前，只能浏览不能回复和发帖。](https://web.archive.org/web/20230225172027/https://emacs-china.org/t/topic/21438)》, Emacs China, 2022-06-20. (参照 2024-04-29).
 
 [^21439]: guanghui.qu, 《[本论坛成功迁移到国外](https://web.archive.org/web/20220817074131/https://emacs-china.org/t/topic/21439)》, Emacs China, 2022-06-26. (参照 2024-04-29).
-
-## 条目清单
-
-{{ blog_content serviceprovider }}
