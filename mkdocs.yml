@@ -389,7 +389,8 @@ extra_css:
 extra_javascript:
 - js/transition.js             # 换页时涂黑当前页、新页淡入
 - js/settings.js               # 阅读设置对话框
-- js/category-listing.js
+- js/tag-facets.js            # 标签的分面筛选，标签页和板块首页的条目清单共用
+- js/category-listing.js       # 板块首页的条目清单：排序、标签筛选、显示更多
 - js/consent.js
 - js/sidebar-wrap.js
 - js/nav-lazy.js               # 侧栏导航按需补全、就地展开文件夹（数据在 site/nav/）

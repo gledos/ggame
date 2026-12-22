@@ -102,6 +102,7 @@ body:has(.gg-hero) :is(.gg-search, .gg-search-toggle) {
 .md-typeset .gg-groups {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;  /* 各组按自己的板块数决定高度，不拉到一样高 */
     gap: .6rem;
 }
 

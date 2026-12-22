@@ -7,7 +7,7 @@
     scroll-margin-top: 3.6rem;
 }
 
-/* 每一页是一块浅色大圆角面板（首页的「最近更新」只有一页） */
+/* 条目放在一块浅色大圆角面板里 */
 .category-listing [data-blog-page]:not([hidden]) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -20,9 +20,6 @@
 @media screen and (max-width: 44.984375em) {
     .category-listing [data-blog-page]:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
 }
-
-/* 没有脚本时把所有页都显示出来：写在列表 HTML 里的 <noscript><style> 中（extensions/category_listing.py）。
-   不能用 html.no-js：主题脚本在页面末尾才去掉 no-js，加载时会先显示全部分页再收起，看起来像闪了一下。 */
 
 .category-listing .blog-post {
     min-width: 0;
@@ -119,29 +116,80 @@
     text-decoration: none;
 }
 
-/* 分页：MD3 的胶囊按钮 */
-.category-listing nav {
+/* -------------------- 板块首页（.gg-listing）：第一屏、排序、标签筛选、显示更多 -------------------- */
+
+/* 第一屏的搜索栏（只搜本板块，见 js/search.js），下面是跳到清单后面各小节的按钮 */
+.md-typeset .gg-section-top { margin: 1rem 0 1.2rem; }
+.md-typeset .gg-section-top .gg-searchbar { --gg-search-surface: var(--gg-surface-container-highest); }
+.md-typeset .gg-section-top__jumps { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+.md-typeset .gg-jump { padding: 0 .6rem 0 .8rem; }
+.md-typeset .gg-jump .gg-sort-arrow { margin-left: 0; }
+
+/* 第 20 篇之后先藏起来，点「显示更多」再出现。脚本第一次改动清单时去掉 data-gg-initial，改用 hidden。
+   存档里没有脚本可用，全部显示。 */
+html:not([data-gg-archive]) .gg-listing[data-gg-initial] .blog-post:nth-child(n + 21),
+.category-listing .blog-post[hidden] { display: none; }
+
+/* 禁用脚本时：显示全部条目，藏起不起作用的按钮。不能写成 <noscript><style>：主题换页时用 DOMParser 解析新页面，
+   里面的样式会变成真的样式；也不能用 html.no-js：它在页面末尾才去掉，加载时会先显示全部再收起。 */
+@media (scripting: none) {
+    html .gg-listing[data-gg-initial] .blog-post:nth-child(n) { display: flex !important; }
+    .md-typeset .gg-listing :is(.gg-listing__tools, .gg-listing__more) { display: none; }
+}
+
+.md-typeset .gg-listing__tools {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: .3rem;
-    margin: .8rem 0;
+    align-items: center;
+    gap: .4rem .6rem;
+    margin-bottom: .6rem;
 }
 
-.category-listing nav a {
-    display: inline-grid;
-    place-items: center;
-    min-width: var(--gg-btn-s);
+.md-typeset .gg-listing__count {
+    margin-left: auto;
+    padding-right: .4rem;
+    color: var(--gg-on-surface-variant);
+    font-size: var(--gg-font-body-m);
+    font-variant-numeric: tabular-nums;
+}
+
+/* 「标签」按钮：点了展开下面的筛选标签；选了标签后显示选了几个 */
+.md-typeset .gg-listing__filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
     height: var(--gg-btn-s);
-    box-sizing: border-box;
-    padding: 0 .6rem;
+    padding: 0 .9rem 0 .7rem;
+    border: 0;
     border-radius: calc(var(--gg-btn-s) / 2);
+    --gg-fill: var(--gg-surface-container-highest);
+    background-color: var(--gg-fill);
+    color: var(--gg-on-surface-variant);
+    font: inherit;
     font-size: var(--gg-font-body-m);
     font-weight: var(--gg-weight-label);
-    color: var(--gg-on-surface);
-    text-decoration: none;
-    transition: background-color var(--gg-motion-fast);
+    cursor: pointer;
+    transition: background-color var(--gg-motion-fast), color var(--gg-motion-fast);
 }
 
-.category-listing nav a:is(:hover, :focus-visible) { background-color: var(--gg-state-hover); }
-.category-listing nav [aria-current] { background: var(--gg-secondary-container); color: var(--gg-on-secondary-container); font-weight: var(--gg-weight-label); }
+.md-typeset .gg-listing__filter-btn svg { width: 1rem; height: 1rem; fill: currentcolor; }
+.md-typeset .gg-listing__filter-btn:hover { background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); }
+.md-typeset .gg-listing__filter-btn[aria-expanded=true] { --gg-fill: var(--gg-secondary-container); color: var(--gg-on-secondary-container); }
+
+.md-typeset .gg-listing__chosen:not([hidden]) {
+    min-width: 1rem;
+    padding: 0 .25rem;
+    box-sizing: border-box;
+    border-radius: .5rem;
+    background: var(--gg-primary);
+    color: var(--gg-on-primary);
+    font-size: var(--gg-font-label-m);
+    line-height: 1rem;
+    text-align: center;
+}
+
+/* 展开动画是 settings.css 的 .gg-expand；间距放在里面，收起时不占地方 */
+.md-typeset .gg-listing__filter .gg-tags__chips { margin: 0; padding: .2rem .2rem .8rem; }
+.md-typeset .gg-listing__filter .gg-text-btn { margin-bottom: .6rem; }
+
+.md-typeset .gg-listing__more:not([hidden]) { display: flex; margin: .8rem auto 0; padding: 0 1.4rem; border: 0; font-family: inherit; cursor: pointer; }
