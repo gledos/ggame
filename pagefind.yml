@@ -7,7 +7,8 @@ exclude_selectors:
   - ".gg-dates"                           # 页底的创建、更新时间
   - ".gg-dates__note"                     # 「由于更新时间是手动更新的……」
   - ".gg-searchbar"                       # 首页横幅里的搜索栏
-  - ".gg-section-top"                     # 板块首页第一屏的搜索栏和跳转按钮
+  - ".gg-section-top"                     # 板块首页的搜索栏
+  - ".gg-section-jumps"                   # 板块首页「条目清单」旁的跳转按钮
   - ".gg-hero__actions"                   # 首页横幅里的按钮
   - ".gg-groups"                          # 首页的板块分类
   - ".gg-timeline-filter"                 # 时间线的筛选按钮

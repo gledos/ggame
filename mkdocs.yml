@@ -398,6 +398,7 @@ extra_javascript:
 - js/search.js                 # 站内搜索（Pagefind），说明见 MAINTAINING.md
 - js/random.js                 # 首页「随便看一篇」：从 sitemap.xml 随机挑一篇条目
 - js/back-top.js               # 回到顶部的滚动动效
+- js/same-anchor.js          # 再点一次同一个页内链接时也滚过去
 - js/toc.js                    # 窄屏与阅读模式的浮动目录
 - js/code-emoji.js             # 等宽区域里每组 Emoji 占一个汉字宽
 - js/tags.js                   # 标签页的排序和筛选（只在点击时动，页面内容构建时已生成好）

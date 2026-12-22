@@ -7,12 +7,6 @@ exclude_from_blog: true
 icon: material/lock-open-variant
 ---
 
-## 前言
-
-可以在 [下方](#清单) 查看最近更新的页面，或者到左边的树状列表，进行查看条目。
-
-## 清单
-
 anti-censorship 即反审查，一些破除网络审查的工具就会被收录到此版块（文件夹）。
 
 ## 条目清单
