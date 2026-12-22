@@ -5,6 +5,7 @@ date: "2026-12-22T10:19:12"
 dateCreated: "2021-08-21T19:08:21"
 exclude_from_blog: true
 icon: material/room-service
+search_aliases: [RSSHub]
 ---
 
 ## 前言

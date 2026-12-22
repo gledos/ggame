@@ -7,6 +7,7 @@ tags:
 dateCreated: "2021-08-12T21:09:29"
 exclude_from_blog: true
 icon: material/file-video
+search_aliases: [天使降临到我身边！, 私に天使が舞い降りた！, Watashi ni Tenshi ga Maiorita, 深夜食堂]
 ---
 
 ## 前言

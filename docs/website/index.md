@@ -5,6 +5,7 @@ date: "2026-12-22T10:31:18"
 dateCreated: "2021-08-12T21:09:29"
 exclude_from_blog: true
 icon: material/web
+search_aliases: [知性社区, 果壳性情, orknow, orknow社区]
 ---
 
 ## 前言
