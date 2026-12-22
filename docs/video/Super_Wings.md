@@ -13,6 +13,8 @@ dateCreated: "2021-03-18T11:33:07"
 
 > [!summary inline end]+ 超级飞侠
 >
+> ![《超级飞侠》海报](https://media.gledos.science/ggame/video/Super_Wings/poster.jxl){ id="fnref:poster" data-footnote="poster" }
+>
 > <div markdown=1 class="infobox">
 >
 > | 名称 | 超级飞侠<br>Super Wings<br>출동! 슈퍼윙스 |
@@ -88,3 +90,5 @@ dateCreated: "2021-03-18T11:33:07"
 [^w4DSn]: 金惠真, 《[错误传播中国领土知识和传统文化，韩国动画《超级飞侠》在华下架](https://archive.is/w4DSn "https://world.huanqiu.com/article/42HiHeCLQWL")》, 环球时报, 2021-03-13.（参照 2026-12-22）
 
 [^mcj]: 《[超级飞侠](https://zh.moegirl.org.cn/%E8%B6%85%E7%BA%A7%E9%A3%9E%E4%BE%A0)》, 萌娘百科.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20251216093851/https://zh.moegirl.org.cn/%E8%B6%85%E7%BA%A7%E9%A3%9E%E4%BE%A0)）
+
+[^poster]: 《[超级飞侠 第一季](https://movie.douban.com/subject/26383511/)》, 豆瓣电影.（参照 2026-12-22）
