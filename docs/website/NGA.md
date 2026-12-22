@@ -12,6 +12,8 @@ dateCreated: "2020-10-10T09:08:45"
 
 > [!summary inline end]+ NGA
 >
+> ![标志](https://media.gledos.science/ggame/website/NGA/logo.jxl){ id="fnref:logo" data-footnote="logo" }
+>
 > <div markdown=1 class="infobox">
 >
 > | 名称 | NGA玩家社区<br>艾泽拉斯国家地理 |
@@ -133,6 +135,8 @@ NUKE 是 NGA 的用语，指删除用户的账号。[^wiki]
 > +   + [未按要求完成整改，工信部下架 23 款侵害用户权益 App：含蛋壳公寓等应用 - APP - IT之家](https://archive.is/GqIUa)
 > +   + [23款APP被工信部下架-新华网](https://web.archive.org/web/20200919045455/http://www.xinhuanet.com/finance/2020-09/15/c_1126493389.htm)
 > +   + [工信部下架23款侵害用户权益APP 曾已警告](https://web.archive.org/web/20200919045641/http://js.people.com.cn/n2/2020/0915/c359574-34293680.html)
+
+[^logo]: 《[National Geography of Azeroth Logo.png](https://zh.wikipedia.org/wiki/File:National_Geography_of_Azeroth_Logo.png)》, 维基百科.（参照 2026-12-22）
 
 [^wiki]: 《[艾泽拉斯国家地理](https://zh.wikipedia.org/wiki/%E8%89%BE%E6%B3%BD%E6%8B%89%E6%96%AF%E5%9B%BD%E5%AE%B6%E5%9C%B0%E7%90%86)》, 维基百科.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20260708040136/https://zh.wikipedia.org/wiki/%E8%89%BE%E6%B3%BD%E6%8B%89%E6%96%AF%E5%9B%BD%E5%AE%B6%E5%9C%B0%E7%90%86)）
 
