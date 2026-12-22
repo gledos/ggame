@@ -147,28 +147,28 @@
     --md-typeset-a-color: var(--gg-link);
 }
 
-/* 主页板块目录、最近更新、标签页共用板块图标。只改变底板的轮廓，图标保持正立。 */
-[data-group=works], .wiki-group-works {
+/* 主页板块目录、最近更新、标签页、板块首页的标题共用板块图标。只改变底板的轮廓，图标保持正立。 */
+[data-group=works], .wiki-group-works, article:has(> .gg-section-top[data-group=works]) > h1 {
     --gg-container: var(--gg-works-container);
     --gg-ink: var(--gg-works-ink);
     --gg-shape: url("shapes/works.svg");
 }
-[data-group=actors], .wiki-group-actors {
+[data-group=actors], .wiki-group-actors, article:has(> .gg-section-top[data-group=actors]) > h1 {
     --gg-container: var(--gg-actors-container);
     --gg-ink: var(--gg-actors-ink);
     --gg-shape-radius: 30%;
 }
-[data-group=control], .wiki-group-control {
+[data-group=control], .wiki-group-control, article:has(> .gg-section-top[data-group=control]) > h1 {
     --gg-container: var(--gg-control-container);
     --gg-ink: var(--gg-control-ink);
     --gg-shape: url("shapes/control.svg");
 }
-[data-group=sources], .wiki-group-sources {
+[data-group=sources], .wiki-group-sources, article:has(> .gg-section-top[data-group=sources]) > h1 {
     --gg-container: var(--gg-sources-container);
     --gg-ink: var(--gg-sources-ink);
     --gg-shape: url("shapes/sources.svg");
 }
-[data-group=other] { --gg-container: var(--gg-other-container); --gg-ink: var(--gg-other-ink); }
+[data-group=other], article:has(> .gg-section-top[data-group=other]) > h1 { --gg-container: var(--gg-other-container); --gg-ink: var(--gg-other-ink); }
 
 /* Markdown 生成 .twemoji，列表生成 .gg-entry__icon。致谢页没有板块分组，保留圆形。 */
 .md-typeset :is(.wiki-directory li a > .twemoji, .gg-entry__icon, .credits li > a > .twemoji) {
@@ -184,7 +184,7 @@
     color: var(--gg-ink);
 }
 
-.credits, [data-group=other] { --gg-shape-radius: 50%; }
+.credits, [data-group=other], article:has(> .gg-section-top[data-group=other]) > h1 { --gg-shape-radius: 50%; }
 
 .md-typeset :is(.wiki-directory li a > .twemoji, .gg-entry__icon, .credits li > a > .twemoji) > :is(svg, .gg-nav-icon) {
     width: var(--gg-list-icon-glyph);

@@ -69,14 +69,14 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 +   条目里少量专用样式也收进了 `md3.css`，不要再在条目里写 `<style>`：讲座幻灯片转写 `.gg-slide`（第一段是页眉），法规来源的红色天平图标 `:material-scale-balance:{ .gg-law }`（颜色是 `--gg-error`，和危险类提示框同色），透明图垫底色 `.off-glb`（在 `base.css`）。
 +   致谢页（`docs/mkdocs/致谢.md`）的列表样式在 `docs/css/credits.css`：每节一块面板，图标放在该节颜色的圆形里。
 +   最近更新和板块列表的样式在 `docs/css/category-listing.css`，板块图标沿用 `css/nav-icons.css` 的 `.gg-nav-icon`。板块首页在 `## 条目清单` 下面直接写 `{{ blog_content 文件夹名 }}`，不再套提示框，构建时生成下面这些：
-    +   第一屏（`.gg-section-top`，自动放在正文最前面，不用写进 Markdown）：只搜本板块的搜索栏；清单后面还有别的 `##` 小节时，每节一个跳转按钮，例如「简易内容 ↓」。
+    +   第一屏：标题前的板块图标（`overrides/partials/content.html`），介绍（`index.md` 里第一个 `##` 之前的段落），只搜本板块的搜索栏 `.gg-section-top`；「条目清单」标题右边是跳到后面各个 `##` 小节的按钮，例如「简易内容 ↓」。搜索栏和按钮自动生成，不用写进 Markdown。板块首页 front matter 的标签不显示在标题下（只对应里面个别小节），但标签页和搜索的标签筛选仍会用到。
     +   清单：按更新时间或创建时间排序（再点一次倒过来）、标签筛选、「显示更多」，逻辑在 `docs/js/category-listing.js`。全部条目都在 HTML 里，第 20 篇之后由 CSS 藏起来，打开页面时脚本什么都不改；改篇数时，脚本、CSS 的 `nth-child` 和 `category_listing.py` 的 `LISTING_SHOWN` 三处一起改。从条目后退时恢复排序、筛选、篇数和滚动位置（`sessionStorage`）。旧的分页网址 `#blog-pN` 仍能滚到对应的条目。
     +   标签筛选只在至少有两个标签各用在两篇以上时出现。算法在 `docs/js/tag-facets.js`，和标签页共用。
     +   没有脚本或在存档里时显示全部条目、藏起按钮。这类样式不要写成 `<noscript><style>`：主题换页时用 DOMParser 解析新页面，里面的样式会真的生效。用 `@media (scripting: none)`。
 
 不要在页面加载后用脚本改动版面：能在构建时生成的就在构建时生成。
 
-左侧导航由 awesome-nav 根据 `docs/.nav.yml` 生成：文件夹显示为其 `index.md` 的 `title`，顶层顺序与首页「板块分类」的分组一致。新增顶层板块文件夹时要同时加入 `.nav.yml` 和首页的板块卡片，板块的 `index.md` 按写作规范的「页面结构」在前言后面写 `## 条目清单` 和 `{{ blog_content 文件夹名 }}`。
+左侧导航由 awesome-nav 根据 `docs/.nav.yml` 生成：文件夹显示为其 `index.md` 的 `title`，顶层顺序与首页「板块分类」的分组一致。新增顶层板块文件夹时要同时加入 `.nav.yml` 和首页的板块卡片，板块的 `index.md` 按写作规范的「页面结构」在介绍后面写 `## 条目清单` 和 `{{ blog_content 文件夹名 }}`。
 
 ### 站标彩蛋
 
@@ -100,7 +100,7 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 2.  Pagefind 按 `pagefind.yml` 生成 `site/pagefind/`（约 16 MB，随网站一起发布），约 2 秒。Pagefind 是 Rust 写的预编译程序，用 uv 从 PyPI 装固定版本（`pagefind[extended]`，extended 版带中文分词），不需要 Node；升级时改 `build-preview.sh` 里的版本号。正文全部收录，只排除标签、页底日期、标题旁的 `#`、首页的搜索栏、按钮和板块分类、时间线筛选按钮这类界面元素，以及最近更新和条目清单（`.category-listing`，内容都是别的条目的标题和摘要）。模板改了类名时要同步改 `pagefind.yml`：日期的类名改过一次，排除规则失效，每页的「创建」「更新」日期都进了索引（2026-12 修正）。旧的 `data-search-exclude` 标记（长法规提示框、`{data-search-exclude}` 小节）是原生搜索用的，Pagefind 不理会。审批名单页在 `overrides/partials/content.html` 里降权到 0.1，免得名单里的游戏名把条目页挤到后面。
 3.  `scripts/pagefind_titles.py` 生成 `pagefind/titles.json`（结果 id → 页面标题、别名和标签，以及同义词组和可以直达的小标题）。Pagefind 按词频排序，标题命中加分偏弱，搜索框用这张表把标题命中的结果排到前面。别名写在 front matter 的 `search_aliases`，例如 WAPI 写了 `[Wi-Fi]`：搜索词和别名相同时，这一页排在最前（标题完全相同的页面仍在它前面）。比较时忽略大小写、空格和连字符。正文里没有这个词，也能靠别名找到这一页。条目有外文名、译名、简称、俗称时都可以写进去，例如 `search_aliases: [外文名, 简称]`；标题里已有的写法不用重复。
 4.  同义词写在 `scripts/search-synonyms.txt`，一行一组，例如 `WiFi, Wi-Fi`。搜其中一个，会找出含有任何一种写法的页面。构建时直接在正文里核对，所以搜 Wi-Fi 不会再混进分别含有 wi 和 fi 的页面。只属于一个条目的叫法写 `search_aliases`，很多条目都会用到的不同写法才写进这个文件。
-5.  搜索词和板块首页（第一层文件夹的 `index.md`）里的小标题相同时，这一节排在第一条，按回车直接到那里；标题或别名相同的独立条目仍排在它前面。多个板块首页都有的小标题（简介、条目清单）不参与。小标题的别名写成 `### 神楽七奈 {: data-search-aliases="Kagura Nana, 另一个别名" }`，用半角逗号隔开，锚点和显示的文字不变，正文里没有这个别名也能找到。普通条目里的小标题只有写了别名才能这样直达。板块首页不要写 `search_aliases`，那样只会到页面顶部。
+5.  搜索词和板块首页（第一层文件夹的 `index.md`）里的小标题相同时，这一节排在第一条，按回车直接到那里；标题或别名相同的独立条目仍排在它前面。多个板块首页都有的小标题（条目清单、简易内容）不参与。小标题的别名写成 `### 神楽七奈 {: data-search-aliases="Kagura Nana, 另一个别名" }`，用半角逗号隔开，锚点和显示的文字不变，正文里没有这个别名也能找到。普通条目里的小标题只有写了别名才能这样直达。板块首页不要写 `search_aliases`，那样只会到页面顶部。
 6.  板块内搜索：入口链接带 `data-gg-search-section`（文件夹名）和 `data-gg-search-name`（显示的板块名）时，搜索框里出现「人物 ×」，只搜这个板块；点掉、或在空输入框里按退格，就改搜全站。
 7.  加载反馈：150 毫秒内有结果就直接显示；更慢时输入框下面出现进度条，知道数量后先显示数量和最多三行骨架；加载下一批时进度条在列表底部。网络出错时保留搜索词，给出「重试」和条目索引链接。Pagefind 下载索引分片失败时不报错，只当作没有结果，所以没有结果时脚本会先请求一次 `pagefind-entry.json` 确认网络是通的，再搜一次。浏览器会记住加载失败的模块，重试时给 `pagefind.js` 换一个 `?retry=N`。
 
@@ -138,7 +138,7 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 
 `mkdocs.yml` 开了 `navigation.instant`：点站内链接时只下载新页面的 HTML，替换正文、侧栏和页头标题，CSS、JS 和搜索都不重新加载。只有 `sitemap.xml` 里的地址走这条路（主题在访客打开第一页时下载它；构建后 `scripts/split_sitemap.py` 把完整版移到 `sitemap-full.xml` 给搜索引擎，`robots.txt` 指向它，`sitemap.xml` 只留地址，gzip 后从 30 KB 减到 20 KB），其它链接（重定向页、`/index.html` 这种写法）照常整页加载。`navigation.instant.prefetch` 在鼠标移到链接上时预先下载，`navigation.instant.progress` 在加载慢时显示页顶的细进度条。
 
-自定义脚本只在整页加载时运行一次，换页后要重新处理新正文的，都订阅主题的 `document$`（每次换页后触发，首次加载也触发一次）：`category-listing.js`、`sidebar-wrap.js`、`media-polyfill.js`、`nav-lazy.js`、`heimu.js`、`image-alpha.js`。新写的脚本也要这样做。搜索结果在 Shadow DOM 里，主题认不出来，`search.js` 代为点一个页面里的链接，让它也走局部更新。
+自定义脚本只在整页加载时运行一次，换页后要重新处理新正文的，都订阅主题的 `document$`（每次换页后触发，首次加载也触发一次）：`category-listing.js`、`sidebar-wrap.js`、`media-polyfill.js`、`nav-lazy.js`、`heimu.js`、`image-alpha.js`。网址里已经是同一个 #锚点时，主题不再滚动，由 `same-anchor.js` 补上。新写的脚本也要这样做。搜索结果在 Shadow DOM 里，主题认不出来，`search.js` 代为点一个页面里的链接，让它也走局部更新。
 
 转场在 `docs/js/transition.js` 和 `docs/css/transition.css`：点下链接后 80 毫秒新页面还没到，就在当前页面屏幕里随机挑一部分词和图片视频，用黑条从左到右涂掉（暗色主题涂成浅灰），从上往下扫过去；新页面到了，涂黑的旧正文被换掉，新正文淡入。挑词用浏览器的 `Intl.Segmenter` 分词，中日英都按整词涂，不会只涂半个词；不支持的旧浏览器按英文单词、中文每两字一段。每个词有 `START_CHANCE`（20%）的机会开始涂，涂了以后下一个词有 `GO_ON_CHANCE`（55%）的机会接着涂，遇到标点停；图片视频按 `MEDIA_CHANCE`（50%）整块涂，三个比例都在脚本开头。新页面来得更快（网速快、或鼠标悬停时已经预先下载）就直接换上，没有动画。黑条的位置是脚本量出来的，只量屏幕里的部分，最多 800 条。正在涂黑的旧正文带 `gg-redacting`，淡入的样式不能套到它身上，否则旧正文会先透明再淡入，看起来闪一下。系统或阅读设置开启「减少动效」时跳过涂黑和淡入。
 

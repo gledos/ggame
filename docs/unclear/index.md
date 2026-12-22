@@ -7,10 +7,6 @@ exclude_from_blog: true
 icon: material/file-question
 ---
 
-请到下方查看最近更新的页面，或者到左边的树状列表，进行查看条目。
-
-## 简介
-
 unclear 即尚不明确，一些尚不明确的内容会被收录到此版块（文件夹）。
 
 ## 条目清单
