@@ -187,6 +187,7 @@ article .gg-tag li a::after { display: none !important; }
 }
 
 .md-typeset details.gg-tag__more > summary.gg-text-btn:is(:hover, :focus-visible) { background-color: var(--gg-state-hover); }
+.md-typeset details.gg-tag__more > summary.gg-text-btn:active { border-radius: var(--gg-radius-s); }
 
 .md-typeset details.gg-tag__more > summary::before,
 .md-typeset details.gg-tag__more > summary::after { display: none; }

@@ -198,7 +198,7 @@ html:not([data-gg-archive]) .gg-listing[data-gg-initial] .blog-post:nth-child(n 
     font-size: var(--gg-font-body-m);
     font-weight: var(--gg-weight-label);
     cursor: pointer;
-    transition: background-color var(--gg-motion-fast), color var(--gg-motion-fast);
+    transition: background-color var(--gg-motion-fast), color var(--gg-motion-fast), border-radius var(--gg-motion-shape);
 }
 
 .md-typeset .gg-listing__filter-btn svg { width: 1rem; height: 1rem; fill: currentcolor; }

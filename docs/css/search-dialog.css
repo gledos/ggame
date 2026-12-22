@@ -42,12 +42,14 @@
   padding: 0 14px;
   min-height: 40px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 20px;
   background: var(--gg-secondary-container);
   color: var(--gg-on-secondary-container);
   font: inherit;
   cursor: pointer;
+  transition: border-radius var(--gg-motion-shape);
 }
+.examples button:active { border-radius: var(--gg-radius-s); }
 .examples button:is(:hover, :focus-visible) { background: color-mix(in srgb, currentcolor 8%, var(--gg-secondary-container)); }
 .r button:focus-visible { outline: var(--gg-focus-ring); outline-offset: 2px; }
 .i mark { background: var(--gg-tertiary-container); color: var(--gg-on-tertiary-container); border-radius: 3px; }
