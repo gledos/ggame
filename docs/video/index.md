@@ -1,7 +1,7 @@
 ---
 title: 视频
 description: "按片名或活动查阅电影、电视剧、动画和颁奖典礼的播映、剪辑与下架记录，也收录尚未单独成篇的影像作品个案。"
-date: "2026-12-22T10:25:16"
+date: "2026-12-22T12:14:50"
 tags:
 - diy
 dateCreated: "2021-08-12T21:09:29"
@@ -19,14 +19,7 @@ icon: material/file-video
 
 ### 虹猫蓝兔七侠传
 
-2007年2月26日，《虹猫蓝兔七侠传》原本播出 90 集的时候，观众发现并没有播出。[^63074]
-期间没有公布停播原因，但有家长指责动画含有暴力等不良元素，直到 3月28日 才恢复播出。[^01145][^30248]
-
-[^63074]: 四川新闻网-成都商报, 《[央视紧急停播百集大型武侠动画片《虹猫蓝兔》](https://web.archive.org/web/20111226080202/http://ent.sina.com.cn/v/m/2007-03-01/06191463074.html)》, 新浪网, 2007-03-01. (参照 2025-01-15).
-
-[^01145]: 新闻晨报, 《[《虹猫蓝兔七侠传》复播 打破“夭折”传言(图)](https://web.archive.org/web/20250115124508/http://ent.sina.com.cn/v/m/2007-04-02/02161501145.html)》, 新浪网, 2007-04-02. (参照 2025-01-15).
-
-[^30248]: 《[电视剧专题《虹猫蓝兔七侠传》](https://web.archive.org/web/20071210230248/http://ent.sina.com.cn:80/v/m/f/hmlt/index.html)》, 新浪网, 2007-12-10. (参照 2025-01-15).
+2007年2月26日，央视少儿频道停播《[虹猫蓝兔七侠传](虹猫蓝兔.md)》，3月28日 恢复播出。
 
 ### 夜萝莉
 
@@ -113,6 +106,16 @@ icon: material/file-video
 [^1d74t]: 兔兔她又大又圆, 《[删减片段〈 打了300年的史莱姆，不知不觉就练到了满级〉](https://www.bilibili.com/video/BV1964y1d74t/)》, 哔哩哔哩, 2021-05-30.（参照 2026-12-21, [Archive Today](https://archive.today/2021.05.31-132321/https://www.bilibili.com/video/BV1964y1d74t/ "https://archive.ph/nLGjB")）
 
 [^33911]: 《[打了300年的史莱姆，不知不觉就练到了满级](https://www.bilibili.com/bangumi/media/md28233911)》, 哔哩哔哩, 2021-04-10.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20261221130310/https://www.bilibili.com/bangumi/media/md28233911)）
+
+### 普罗米亚（PROMARE） {#普罗米亚}
+
+《普罗米亚》是 TRIGGER 制作的动画电影，2021年6月5日 在大陆上映。[^orgcn]
+上映前，有豆瓣用户发帖问「会删减吗？」。5月30日，有人看完点映后回复「没删，人工呼吸还在」。
+6月5日，也有人说「一点没删」，在大银幕上看到了男男接吻。[^09864]
+
+[^orgcn]: 《[普罗米亚](https://zh.moegirl.org.cn/普罗米亚)》, 萌娘百科.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220331203536/https://zh.moegirl.org.cn/普罗米亚)）
+
+[^09864]: Glen, 《[会删减吗？](https://movie.douban.com/subject/27080656/discussion/617009864/)》, 豆瓣／普罗米亚, 2021-05-27.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20211010105509/https://movie.douban.com/subject/27080656/discussion/617009864/)）
 
 ### 战争之王
 
