@@ -13,6 +13,10 @@ dateCreated: "2020-11-19T14:36:44"
 
 > [!summary inline end]+ 使命召唤：黑色行动 冷战
 >
+> ![标志](https://media.gledos.science/ggame/game/cod_black_ops_cold_war/logo_black.jxl){ .only-light data-footnote="logo" }
+> ![标志](https://media.gledos.science/ggame/game/cod_black_ops_cold_war/logo_white.jxl){ .only-dark data-footnote="logo" }
+> {: id="fnref:logo" }
+>
 > <div markdown=1 class="infobox">
 >
 > | 名称 | Call of Duty: Black Ops Cold War<br>使命召唤：黑色行动 冷战<br>決勝時刻：黑色行動冷戰 |
@@ -173,6 +177,8 @@ GamesIndustry.biz 提到，腾讯持有动视暴雪 5% 的股份。[^gib]
 >
 > +   [submarineoldfuck的个人空间主页 - 哔哩哔哩](https://archive.is/1ItoQ)
 > +   [——梁惠王的云梦之泽(tingzhangxiaowu) 微信公众号文章对该视频的一种解读](https://archive.is/zxcaS/964d05e2e5780ad19771244ae737f8b20f956638.jpg)
+
+[^logo]: JF0117, *[Call of Duty: Black Ops Cold War](https://www.steamgriddb.com/logo/181057)*, SteamGridDB.（参照 2026-12-22）附言：浅色主题用的黑色版由本站改色。
 
 [^atvi]: *[Announcing Call of Duty®: Black Ops Cold War](https://blog.activision.com/uk/en/call-of-duty/2020-08/Announcing-Call-of-Duty-Black-Ops-Cold-War)*, Activision Publishing, 2020-08-26.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222054408/https://blog.activision.com/uk/en/call-of-duty/2020-08/Announcing-Call-of-Duty-Black-Ops-Cold-War)）
 

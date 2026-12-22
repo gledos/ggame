@@ -59,6 +59,10 @@ LonaRPG 是 eccma417 制作的成人角色扮演游戏，强调硬核生存和�
 
     ![CHT](https://media.gledos.science/ggame/ShareX/game_LonaRPG_WarningCHT.jxl)
 
+=== "破解版"
+
+    ![破解版启动画面，加了一行「玩破解游戏等于支持统一。」](https://media.gledos.science/ggame/game/LonaRPG/破解版启动画面.jxl)
+
 ## 未能上架 Steam
 
 SteamDB 收录了这款游戏的应用编号 1507030，商店图片在 2021年2月10日 更新过。[^07030]

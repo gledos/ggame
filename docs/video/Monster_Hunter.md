@@ -18,6 +18,8 @@ dateCreated: "2020-12-04T17:46:38"
 
 > [!summary inline end]+ 怪物猎人：世界
 >
+> ![《怪物猎人：世界》标志](https://media.gledos.science/ggame/video/Monster_Hunter/world_logo.jxl){ id="fnref:logo" data-footnote="logo" }
+>
 > <div markdown=1 class="infobox">
 >
 > | 名称 | Monster Hunter: World<br>怪物猎人：世界<br>魔物獵人 世界 |
@@ -95,6 +97,8 @@ dateCreated: "2020-12-04T17:46:38"
 ## 电影上映一天后下架
 
 > [!summary inline end]+ 怪物猎人（电影）
+>
+> ![《怪物猎人》海报](https://media.gledos.science/ggame/video/Monster_Hunter/poster.jxl){ id="fnref:poster" data-footnote="poster" }
 >
 > <div markdown=1 class="infobox">
 >
@@ -174,6 +178,8 @@ Deadline 指出，在大陆上映的电影都要经过严格审查，这句台�
 > +   [[电影] 干货来了，怪物猎人电影喂屎辱华确定 NGA玩家社区](https://archive.is/mAiix)
 > +   [怪物猎人（电影） - 知乎](https://web.archive.org/web/20201207150438/https://www.zhihu.com/topic/20681654/hot)
 
+[^logo]: IRONRAN, *[Monster Hunter: World](https://www.steamgriddb.com/logo/38147)*, SteamGridDB.（参照 2026-12-22）
+
 [^87196]: 陈静, 《[中国游戏举报大事件](http://www.chuapp.com/?c=Article&a=index&id=287196)》, 触乐, 2020-05-11.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210916163248/http://www.chuapp.com/?c=Article&a=index&id=287196)）
 
 [^20394]: 搞趣网, 《[《怪物猎人世界》WeGame版被下架内幕：看来是腾讯游戏自己作死？](https://www.sohu.com/a/253247772_220394)》, 搜狐号, 2018-09-11.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20230909020152/https://www.sohu.com/a/253247772_220394)）
@@ -181,6 +187,8 @@ Deadline 指出，在大陆上映的电影都要经过严格审查，这句台�
 [^08471]: id怪, 《[大家注意了 根本没有现在网上所说送审版本与上线版本不同需要重新审核 大家来看看怪物猎人写着违反了第9条](https://tieba.baidu.com/p/6888908471)》, 百度贴吧/dnf手游吧, 2020-08-18.（参照 2023-09-09, [Internet Archive](https://web.archive.org/web/20230909102243/https://tieba.baidu.com/p/6888908471)）
 
 [^eastday]: 王珂然, 《[“中国人脏膝盖？”电影《怪物猎人》上映首日被指台词涉嫌辱华](https://www.sohu.com/a/436285296_120823584)》, 搜狐／东方网, 2020-12-04.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201204125554/https://www.sohu.com/a/436285296_120823584)）
+
+[^poster]: 《[Monster Hunter](https://bgm.tv/subject/215201)》, Bangumi 番组计划.（参照 2026-12-22）
 
 [^bgm]: 《[Monster Hunter](https://bgm.tv/subject/215201)》, Bangumi 番组计划.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222054210/https://bgm.tv/subject/215201)）
 
