@@ -1,80 +1,109 @@
 ---
 title: H萌娘
-description: "H萌娘是以ACG、色情与政治为主题的MediaWiki百科，2016年建立以安置敏感条目，记录其2022年9月因管理员被调查而关闭及后续两次分叉复活。"
-date: "2023-01-09T17:17:59"
+description: "H萌娘是以 ACG、色情和政治文化为主题的百科，收录萌娘百科容不下的条目。2022年9月网站关闭，多名站务人员自述被警方调查，此后有人用备份恢复了网站。"
+date: "2026-12-22T12:46:58"
+search_aliases: [hmoegirl, H萌]
 dateCreated: "2022-10-09T12:26:55"
 ---
 
 ## 简介
 
-H萌娘，简称H萌，是一个使用 MediaWiki 软件开发的以 ACG、色情与政治相关文化为主题的在线百科全书。[^wiki]
+> [!summary inline end]+ H萌娘
+>
+> <div markdown=1 class="infobox">
+>
+> | 名称     | H萌娘<br>H萌                      |
+> | -------- | --------------------------------- |
+> | 类型     | 百科                              |
+> | 技术     | MediaWiki                         |
+> | 上线时间 | 2016-05-31                        |
+> | 网址     | <https://hmoegirl.com/>           |
+> | 状态     | 2022-09 关闭<br>后由他人恢复      |
+>
+> </div>
 
-[^wiki]: 《[H萌娘](https://web.archive.org/web/20220918055008/https://zh.wikipedia.org/wiki/H萌娘)》, 维基百科, 2022-09-18. (参照 2022-10-09).
-
-2016年5月31日 建立，目的是用于安置萌娘百科过去收录的涉及色情和政治敏感题材的条目，以应对萌娘百科转移到中国大陆后的网络审查，尽管网站创建初期被视为萌娘百科的「里站」，但现时萌娘百科和H萌娘互不承认其关联性。
+H萌娘是以 ACG、色情和政治文化为主题的百科，使用 MediaWiki 搭建，2016年5月31日 建立。
+[萌娘百科](萌娘百科.md) 迁到大陆后，要接受网络审查。H萌娘用来安置那里容不下的色情和政治条目，早期被看作萌娘百科的「里站」，后来两站互不承认关联。[^wiki]
 
 ## 网站关闭
 
-2022年9月1日，こはるびより 在 F-Droid 的 GitLab issues 上请求移除 HMoegirl (koharubiyori.hmoegirl) APP，理由是出于某种原因 (For some reason)。[^2757]
+2022年9月1日，大量用户发现 H萌娘无法访问，官方 App 的下载页[^hmad] 也显示「Site not found」。[^wiki]
+管理员 850710247liu 的 GitHub 账号被删除，[^yDKV0] 账号下的 [TCPioneer](../anti-censorship/VPN/TCPioneer.md) 分支也随之消失。
 
-[^2757]: こはるびより, 《[Please delete HMoegirl(koharubiyori.hmoegirl) (#2757) · Issues · F-Droid / Data](https://web.archive.org/web/20221024012615/https://gitlab.com/fdroid/fdroiddata/-/issues/2757)》, GitLab, 2022-09-01. (参照 2022-10-25).
+同一天，安卓 App 的作者こはるびより请求 F-Droid 下架 App，说「出于某种原因」，不想再公开 App 和源代码。[^2757]
 
-2022年9月1日 左右，[H萌娘无法访问](/website/萌娘百科.md#相关网站h萌娘无法访问) 事件发生了，一并发生的还有「H萌娘」管理员 850710247liu（悠远的苍穹）删除了 GitHub 帐号；「H萌娘」的即时通讯讨论组被关闭。
+9月3日，有用户到维基百科，向一名相关人员询问 H萌娘的情况。次日，对方隐藏了这个话题，理由是「无可奉告」。[^mukvgj02]
 
-所以 850710247liu Fork 的 TCPioneer 版本也被删除了，不过 macronut/ghostcp 暂时未受到影响，尚不明确这是针对 850710247liu 个人，还是「H萌娘」，又或者是 TCPioneer 的审查。
+9月8日 晚，最后一个 H萌娘 Telegram 群组解散。解散前，管理员说「H萌娘管理和巡查涉嫌传播淫秽物品罪」，自己当天也被警察叫去喝茶，站长的情况不清楚。[^tgm]
 
-未知时间，H萌娘的官方 APP 的 GitHub 页面被删除，此页面的拥有者是 850710247liu。[^hmad]
+9月10日，有人以关注度不足为由，提议删除维基百科的 H萌娘条目。[^wikich]
+9月19日，条目被删除。[^yDKV0]
 
-[^hmad]: 《[H萌娘官方安卓APP](https://web.archive.org/web/20220708222143/https://850710247liu.github.io/HMoegirlAppDistribution/)》, 2022-07-08. (参照 2022-09-27).
+## 站务人员被调查
 
-2022年9月3日，有H萌娘用户，向相关人员的维基百科提问，之后得到了「无可奉告」的回复。[^mukvgj02]
+前巡查员 Cuthead 联系了多名用户和站务人员，把他们的说法整理成《Hmoegirl Recovery》。[^yDKV0] 以下都是当事人自述，没有官方通报可以对照。
 
-[^mukvgj02]: Maj 7, 《[User talk:Hehua/Flow上的H萌娘无法访问](https://web.archive.org/web/20220904143609/https:/zh.wikipedia.org/wiki/Topic:X2ga1n1wmukvgj02)》, 维基百科, 2022-09-03. (参照 2022-09-27).
++   2022年7月初，普通用户 M.S. 被派出所叫去问话，警方问为什么注册 H萌娘、认不认识其他用户。M.S. 看到的材料称，H萌娘「向境外宣传政治内容、传播淫秽色情内容」。
++   8月18日，巡查员 H 第一次被「国安」找到，设备也被带走。
++   9月8日，巡查员 Win22ter 被「从上海来的」人员带去做笔录，理由是涉嫌传播淫秽物品。
+据 Win22ter 说，所有管理员、巡查员和一百多人都在名单上。
++   同一天，用户 F 也被找上门。F 说「搞黄色的都放了」，并认为这次行动针对的主要不是色情内容。
 
-2022年9月8日 晚，最后的H萌娘 Telegram 群组被解散，解散前管理员表示「H萌娘管理和巡查涉嫌传播淫秽物品罪」，并且自己也在今天被警察叫去喝茶了，站长的情况不清楚。[^tgm]
+10月9日，稀神サグメ转述了站长被捕的传言，同时说明「尚无法核实该消息的真实性」。[^46112]
 
-[^tgm]: <https://t.me/gledos_microblogging/753>
+## 恢复与分叉
 
-2022年9月10日，因为有人提出了关注度的问题，使用 [雪球法则][] 打算删除H萌娘的维基百科条目，最后于 2022年9月19日 被正式删除。[^wikich]
+### hmoegirl.info 与 hmoegirl.com
 
-[雪球法则]: https://zh.wikipedia.org/wiki/Wikipedia:雪球法则
+2022年11月19日，redayano 在 Telegram 讨论群公布新站 hmoegirl.info，已经恢复了大部分数据。[^yDKV0]
 
-[^wikich]: 《[维基百科:頁面存廢討論/記錄/2022/09/10](https://web.archive.org/web/20220926125127/https://zh.wikipedia.org/wiki/Wikipedia:頁面存廢討論/記錄/2022/09/10#H萌娘)》, 维基百科, 2022-09-10. (参照 2022-09-27).
-
-## 相关研究
-
-《Hmoegirl Recovery》这篇由前站务人员编写的时间线以及后续发布的聊天截图揭示了具体的情况。[^yDKV0][^46112]
-
-[^yDKV0]: Cuthead, 《[Hmoegirl Recovery](https://archive.ph/yDKV0 "https://yogas.eu.org/views/hmoegirl_recovery.html")》, yogas.eu.org, 2022-10-09. (参照 2022-10-09).
-
-[^46112]: 稀神サグメ🇺🇦, 《[更新：根据Telegram频道Hmoegirl recovery的更新消息……](https://web.archive.org/web/20221009040408/https://twitter.com/kishinsagi/status/1578801838022746112)》, Twitter, 2022-10-09. (参照 2022-10-09).
-
-《[H萌娘消失事件](https://zh.wikipedia.org/wiki/User:星幻丶碎梦/H萌娘消失事件)》是由星幻丶碎梦收集的资料。
-
-## 网站复活
-
-### hmoegirl.info
-
-2022年11月15日 左右，redayano 在表示导入备份后，已经完成了新的 H萌娘站点 hmoegirl.info，这个网站基本与原本的 H萌娘相同，包含色情和政治内容，算是萌娘百科的补集。
+原域名 hmoegirl.com 在 2023年7月4日 显示已经过期，[^expired] 8月24日 又能打开 H萌娘的首页。[^main2023]
+2026年12月22日 查看时，hmoegirl.info 会跳转到 hmoegirl.com。[^info]
+同月 15日，这个网站有 1717 篇条目，8231 张图片。[^main2026]
 
 ### hmoegirl.cyou
 
-2023年1月3日，「???????」在 Hmoegirl recovery Chat 里表示「因为对发展方向（如政治内容的处理）上的共识难以施行，建立新的共识不太可行，我们进行了分叉，建立一个站如其名的H萌娘」。[^hmoegl_195] 域名是：
+2023年1月3日，Telegram 讨论群里有人宣布分叉，另建「一个站如其名的H萌娘」，因为对政治内容的处理等发展方向无法达成共识。[^hmoegl_195]
+新站使用 hmoegirl.cyou 和 hmoegirl.eu.org 两个域名。
 
-[^hmoegl_195]: ???????, 「[因为对发展方向（如政治内容的处理）上的共识难以施行……](https://web.archive.org/web/20230108042422/https://t.me/hmoegirllegacy/195?embed=1&mode=tme)」, Telegram/Hmoegirl recovery Chat, 2023-01-03. (参照 2023-01-08).
+新站试行的标准是，条目和图片要「属于H&萌」，并且「显式排除政治内容」。[^nhmoegl_182]
+2026年12月22日 查看时，hmoegirl.eu.org 会跳转到 hmoegirl.net，首页写着「我们正在删除政治内容页面，还您一个干净的H萌娘」。[^net]
+hmoegirl.cyou 则显示域名可能出售。
 
-+   hmoegirl.cyou
-+   hmoegirl.eu.org
+## 相关内容
 
-目前 hmoegirl.cyou 的试行内容判断标准是：[^nhmoegl_182]
+> [!abstract]+ 相关链接
+>
+> +   [萌娘百科：相关网站H萌娘无法访问](萌娘百科.md#相关网站h萌娘无法访问)
+> +   《[H萌娘消失事件](https://zh.wikipedia.org/wiki/User:星幻丶碎梦/H萌娘消失事件)》：维基百科用户星幻丶碎梦收集的资料
+> +   [维基百科：雪球法则](https://zh.wikipedia.org/wiki/Wikipedia:雪球法则)：删除讨论中引用的规则
 
-[^nhmoegl_182]: ???????, 《[试行内容判断标准](https://web.archive.org/web/20230108044509/https://t.me/newhmoegirl/182?embed=1&mode=tme)》, Telegram/H萌娘, 2023-01-04. (参照 2023-01-08).
+[^wiki]: 《[H萌娘](https://zh.wikipedia.org/wiki/H萌娘)》, 维基百科, 2022-09-18.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220918055008/https://zh.wikipedia.org/wiki/H萌娘)）
 
-+   按照条目所指事物及媒体文件是否属于H&萌来判断（所以如果你想保留某个条目可以上传色图，例如`[[新科动漫娘]]`）
-+   同时显式排除政治内容（例如`[[品葱娘]]`满足上条但不满足条款和规则）
+[^hmad]: 《[H萌娘官方安卓APP](https://850710247liu.github.io/HMoegirlAppDistribution/)》, GitHub Pages, 2022-07-08.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220708222143/https://850710247liu.github.io/HMoegirlAppDistribution/)）
 
-2023年1月9日，两个域名被保留一个，另一个被移除，剩下的是 hmoegirl.cyou。
+[^yDKV0]: Cuthead, *[Hmoegirl Recovery](https://yogas.eu.org/views/hmoegirl_recovery.html)*, yogas.eu.org, 2022-10-09.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20260926094930/https://yogas.eu.org/views/hmoegirl_recovery.html), [Archive Today](https://archive.ph/yDKV0)）
 
-### 细节
+[^2757]: こはるびより, *[Please delete HMoegirl(koharubiyori.hmoegirl) (#2757) · Issues · F-Droid / Data](https://gitlab.com/fdroid/fdroiddata/-/issues/2757)*, GitLab, 2022-09-01.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20221024012615/https://gitlab.com/fdroid/fdroiddata/-/issues/2757)）
 
-hmoegirl.info 与 hmoegirl.cyou 在名称、icon 以及界面主题都相同（或者说都与原本的 H萌娘相同），所以区分起来可能不便，主页文字之外主要区别还是 hmoegirl.cyou 有 live2d 看板娘。
+[^mukvgj02]: Maj 7, 《[User talk:Hehua/Flow上的H萌娘无法访问](https://zh.wikipedia.org/wiki/Topic:X2ga1n1wmukvgj02)》, 维基百科, 2022-09-03.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220904143609/https://zh.wikipedia.org/wiki/Topic:X2ga1n1wmukvgj02)）
+
+[^tgm]: [Gledos 微博客](https://t.me/gledos_microblogging/753), Telegram.（参照 2022-10-02, [Internet Archive](https://web.archive.org/web/20221002203554/https://t.me/gledos_microblogging/753)）
+
+[^wikich]: 《[維基百科:頁面存廢討論/記錄/2022/09/10](https://zh.wikipedia.org/wiki/Wikipedia:頁面存廢討論/記錄/2022/09/10#H萌娘)》, 维基百科, 2022-09-10.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220926125127/https://zh.wikipedia.org/wiki/Wikipedia:頁面存廢討論/記錄/2022/09/10#H萌娘)）
+
+[^46112]: 稀神サグメ, 《[更新：根据Telegram频道Hmoegirl recovery的更新消息……](https://twitter.com/kishinsagi/status/1578801838022746112)》, Twitter, 2022-10-09.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20221009040408/https://twitter.com/kishinsagi/status/1578801838022746112)）
+
+[^expired]: *[This domain has expired](https://hmoegirl.com/)*, Cloudflare, 2023-07-04.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20230704183403/https://hmoegirl.com/)）
+
+[^main2023]: *[Mainpage](https://hmoegirl.com/Mainpage)*, H萌娘, 2023-08-24.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20230824153158/https://hmoegirl.com/Mainpage)）
+
+[^info]: 《[H萌娘（info 域名）](https://hmoegirl.info/)》, H萌娘.（参照 2026-12-22, [Archive Today](https://archive.today/2023.05.14-072523/https://hmoegirl.info/Mainpage "https://archive.today/vRBdW")）
+
+[^main2026]: *[Mainpage](https://hmoegirl.com/Mainpage#2026)*, H萌娘, 2026-12-15.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261215112404/https://hmoegirl.com/Mainpage)）
+
+[^hmoegl_195]: ???????, 《[因为对发展方向（如政治内容的处理）上的共识难以施行……](https://t.me/hmoegirllegacy/195?embed=1&mode=tme)》, Telegram/Hmoegirl recovery Chat, 2023-01-03.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20230108042422/https://t.me/hmoegirllegacy/195?embed=1&mode=tme)）
+
+[^nhmoegl_182]: ???????, 《[试行内容判断标准](https://t.me/newhmoegirl/182?embed=1&mode=tme)》, Telegram/H萌娘, 2023-01-04.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20230108044509/https://t.me/newhmoegirl/182?embed=1&mode=tme)）
+
+[^net]: 《[H萌娘（net 域名）](https://hmoegirl.net/Mainpage)》, H萌娘.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222044450/https://hmoegirl.net/Mainpage)）

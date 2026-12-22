@@ -1,11 +1,12 @@
 ---
 title: LonaRPG
-description: "RPG游戏《LonaRPG》2020年准备上架Steam未通过审核，2021年DLsite以「过度政治思想表现内容」为由下架该游戏，开发者公布相关邮件通知。"
-date: "2024-11-26T21:28:09"
+description: "LonaRPG 是台湾作者制作的成人角色扮演游戏，启动画面写着玩此游戏等同接受台独。它没能上架 Steam，2021年又因「过度的政治思想表现内容」被 DLsite 下架。"
+date: "2026-12-22T12:46:58"
 tags:
 - diy
 - steam
 - roc_flag
+search_aliases: [洛娜的世界]
 dateCreated: "2022-01-14T13:47:44"
 ---
 
@@ -19,41 +20,57 @@ dateCreated: "2022-01-14T13:47:44"
 >
 > | 名称      | 🗽 LonaRPG<br>‼️ 洛娜的世界                    |
 > | --------- | ---------------------------------------------- |
-> | 平台      | :material-microsoft-windows: Microsoft Windows |
+> | 平台      | :material-microsoft-windows: Microsoft Windows<br>:material-linux: Linux |
 > | 开发      | 417-中華民國光束炮（eccma417）                 |
 > | 发行时间  | 2020 年                                        |
-> | 引擎      | Rpg Maker VX Ace                               |
+> | 引擎      | RPG Maker VX Ace                               |
 > | itch 链接 | <https://eccma417.itch.io/lonarpg>             |
-> | Steam ID  | 1507030                                        |
-> | DLsite ID | RJ317211                                       |
+> | Steam ID  | 1507030（未上架）                              |
+> | DLsite ID | RJ317211（已下架）                             |
 >
 > </div>
 
-LonaRPG 是一款以色情为主要内容之一的 RPG 游戏，但游戏十分硬核，有人称其为 2D 版的《上古卷轴》，
-非官方译名叫做「洛娜的世界」。
+LonaRPG 是 eccma417 制作的成人角色扮演游戏，强调硬核生存和即时战斗。玩家要帮助洛娜逃离诺尔岛。[^itch1]
+「洛娜的世界」是非官方译名。
 
-> [!tip] 提示
->
-> 这里不是攻略 Wiki，LonaRPG 似乎没有中文攻略 Wiki，只有但有其他语言的攻略 Wiki 站：
->
-> +   英文：[LonaRPG Wiki](https://lonarpg.miraheze.org/wiki/LonaRPG_Wiki)
-> +   韩文：[LonaRPG - 나무위키](https://namu.wiki/w/LonaRPG)
-> +   俄文：[LonaRPG Вики](https://lona.fandom.com/ru/wiki/LonaRPG_Вики)
+## 启动画面
 
-## 被平台下架
+游戏启动时会显示中华民国国旗的图案，并写着「本遊戲由台獨份子製作 玩此遊戲等同接受台獨」，按 Z 键同意后才能继续。
+部分盗版移除了这个画面。
 
-2020年12月22日，此游戏准备上架至 Steam，[^07030] 不过没有通过审核，原因可能是儿童色情，[^49993]
-目前作者没有上架 Steam 的计划了。[^15567]
+=== "ENG"
 
-[^07030]: [SteamDB Unknown App 1507030 · AppID: 1507030](https://steamdb.info/app/1507030/info/), SteamDB.
+    ![ENG](https://media.gledos.science/ggame/ShareX/game_LonaRPG_WarningENG.jxl)
 
-[^49993]: [[RPGM] - LonaRPG [v0.6.4.0 Beta] [EccmA417]](https://web.archive.org/web/20220114155804/https://f95zone.to/threads/lonarpg-v0-6-4-0-beta-eccma417.49993/page-407), F95zone.
+=== "ESP"
 
-[^15567]: [Steam release](https://itch.io/t/1815567/steam-release), itch.io/LonaRPG community. 附言：[Internet Archive](https://web.archive.org/web/20240204075442/https://itch.io/t/1815567/steam-release) 保存的页面无法点击「已满 18 岁」的按钮，需要用工具移除 `##.base_widget.content_warning_widget`，才能看到内容。
+    ![ESP](https://media.gledos.science/ggame/ShareX/game_LonaRPG_WarningESP.jxl)
 
-2021年6月1日，开发者在 pixiv FANBOX 公布了 Dliste 下架 LonaRPG 的情况，并附上了电子邮件：[^sEIKc]
+=== "RUS"
 
-[^sEIKc]: 417-中華民國光束炮, [things u should know](https://archive.is/sEIKc "https://eccma417.fanbox.cc/posts/2313294"), pixivFANBOX.
+    ![RUS](https://media.gledos.science/ggame/ShareX/game_LonaRPG_WarningRUS.jxl)
+
+=== "KOR"
+
+    ![KOR](https://media.gledos.science/ggame/ShareX/game_LonaRPG_WarningKOR.jxl)
+
+=== "CHT"
+
+    ![CHT](https://media.gledos.science/ggame/ShareX/game_LonaRPG_WarningCHT.jxl)
+
+## 未能上架 Steam
+
+SteamDB 收录了这款游戏的应用编号 1507030，商店图片在 2021年2月10日 更新过。[^07030]
+游戏最终没有上架。
+
+2021年12月14日，有玩家在 itch.io 的社区问以后会不会上 Steam，作者回答「不会，永远不会」。另一名用户说，是 Steam 拒绝了作者的申请。[^15567]
+
+没有找到 Steam 说明的理由。F95zone 的用户猜测，是因为游戏里有外貌年幼的角色。[^49993]
+
+## 被 DLsite 下架
+
+2021年6月1日，作者在 pixivFANBOX 发帖说，DLsite 因为政治原因封禁了游戏，并附上 DLsite 的邮件。
+邮件说，有客户举报这部作品，经调查确实「有過度的政治思想表現內容」，因此停止了作品的预告登录。[^sEIKc]
 
 > [!email]+ DLsite中文支援[^sEIKc]
 >
@@ -79,41 +96,42 @@ LonaRPG 是一款以色情为主要内容之一的 RPG 游戏，但游戏十分�
 > https://www.dlsite.com/home/faq/=/type/circle
 > ```
 
+有用户评论说，DLsite 是想赚大陆的钱。作者在评论区说：「我旗子是青天白日旗 我不信任日本人」。[^sEIKc]
+
+## 从 itch.io 停售
+
+2025年12月，游戏的 itch.io 页面提示，由于和中国类似的西方政治问题，游戏随时会被 itch.io 移除。当时仍可以购买。[^itch1]
+
+到了 2026年1月31日，页面改为「本遊戲因西方取消文化，已無法在 itch.io 購買」，并列出了其它购买方式。[^itch2]
+作者没有说明具体是谁要求停售。
+
+## 大陆仍能搜到
+
+2024年11月26日，在哔哩哔哩仍能搜到这款游戏的视频。[^31629]
+不像 [還願](Devotion.md) 等出现「政治不正确」[^pol] 元素的游戏那样，被抹去了痕迹。
+
+## 相关内容
+
 > [!abstract]+ 相关链接
 >
-> +   [[綜合]LonaRPG](https://web.archive.org/web/20220114054132/https://komicolle.org/c/153603)
-> +   iamleo123, [有人知道這款美式高自由度成人RPG？作者附註玩了就台獨＞＜](https://web.archive.org/web/20220114140604/https://home.gamer.com.tw/artwork.php?sn=5244968), 巴哈姆特.
+> +   《[\[綜合\]LonaRPG](https://komicolle.org/c/153603)》, komicolle, 2021-06-01.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220114054132/https://komicolle.org/c/153603)）
+> +   iamleo123, 《[有人知道這款美式高自由度成人RPG？作者附註玩了就台獨＞＜](https://home.gamer.com.tw/artwork.php?sn=5244968)》, 巴哈姆特, 2021-08-22.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220114140604/https://home.gamer.com.tw/artwork.php?sn=5244968)）
+> +   [LonaRPG Wiki](https://lonarpg.miraheze.org/wiki/LonaRPG_Wiki)：英文攻略
+> +   [LonaRPG - 나무위키](https://namu.wiki/w/LonaRPG)：韩文攻略
+> +   [LonaRPG Вики](https://lona.fandom.com/ru/wiki/LonaRPG_Вики)：俄文攻略
 
-## 梗
+[^itch1]: eccma417, *[LonaRPG](https://eccma417.itch.io/lonarpg)*, itch.io, 2025-12-16.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20251216182839/https://eccma417.itch.io/lonarpg)）
 
-游戏启动后会出现一个提示：
+[^07030]: *[SteamDB Unknown App 1507030 · AppID: 1507030](https://steamdb.info/app/1507030/info/)*, SteamDB.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210627131420/https://steamdb.info/app/1507030/)）
 
-=== "ENG"
+[^15567]: *[Steam release](https://itch.io/t/1815567/steam-release)*, itch.io/LonaRPG community, 2021-12-14.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20240204075442/https://itch.io/t/1815567/steam-release)）附言：Internet Archive 保存的页面无法点击「已满 18 岁」的按钮，需要用工具移除 `##.base_widget.content_warning_widget`，才能看到内容。
 
-    ![ENG](https://media.gledos.science/ggame/ShareX/game_LonaRPG_WarningENG.jxl)
+[^49993]: 「[\[RPGM\] - LonaRPG \[v0.6.4.0 Beta\] \[EccmA417\]](https://f95zone.to/threads/lonarpg-v0-6-4-0-beta-eccma417.49993/page-407)」, F95zone.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220114155804/https://f95zone.to/threads/lonarpg-v0-6-4-0-beta-eccma417.49993/page-407)）
 
-=== "ESP"
+[^sEIKc]: 417-中華民國光束炮, *[things u should know](https://eccma417.fanbox.cc/posts/2313294)*, pixivFANBOX, 2021-06-01.（参照 2026-12-22, [Archive Today](https://archive.is/sEIKc)）
 
-    ![ESP](https://media.gledos.science/ggame/ShareX/game_LonaRPG_WarningESP.jxl)
+[^itch2]: eccma417, *[LonaRPG](https://eccma417.itch.io/lonarpg#2026-01-31)*, itch.io, 2026-01-31.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20260131001627/https://eccma417.itch.io/lonarpg)）
 
-=== "RUS"
-
-    ![RUS](https://media.gledos.science/ggame/ShareX/game_LonaRPG_WarningRUS.jxl)
-
-=== "KOR"
-
-    ![KOR](https://media.gledos.science/ggame/ShareX/game_LonaRPG_WarningKOR.jxl)
-
-=== "CHT"
-
-    ![CHT](https://media.gledos.science/ggame/ShareX/game_LonaRPG_WarningCHT.jxl)
-
-不过哔哩哔哩等地依然能搜索到此游戏的游玩视频，[^31629] 不像其他其他出现政治不正确元素的游戏，[^pol]
-比如<ruby>[還願](/game/Devotion.md)<rt>Devotion</rt></ruby>那样，完全被抹去了痕迹。
-
-[^31629]: 「[搜索 LonaRPG](https://web.archive.org/web/20241126131629/https://search.bilibili.com/all?keyword=LonaRPG)」, 哔哩哔哩, 2024-11-26. (参照 2024-11-26).
+[^31629]: 《[搜索 LonaRPG](https://search.bilibili.com/all?keyword=LonaRPG)》, 哔哩哔哩, 2024-11-26.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20241126131629/https://search.bilibili.com/all?keyword=LonaRPG)）
 
 [^pol]: 这里的「政治不正确」，指的是大陆语境下的「政治不正确」，而不是美国的。
-
-附言：部分盗版移除了启动画面。
-{: .light }
