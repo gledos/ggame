@@ -9,11 +9,19 @@
 - synonyms: groups from scripts/search-synonyms.txt -> [[terms], [ids of pages that contain
   any of them]]. Pagefind splits "Wi-Fi" into "wi" and "fi" and also returns pages
   that merely contain both; the id list lets the search box drop those.
+- sections: result id -> [[heading text, anchor id, aliases…]]. A query equal to one
+  of these goes straight to that section. Holds the headings of top-level section index
+  pages (short entries are merged there), and any heading elsewhere with a
+  `data-search-aliases` attribute. In an ordinary article the page itself is the
+  subject, so its other headings are left out; that also keeps the table small.
 """
+from collections import Counter
 import gzip
+import html
 import json
 from pathlib import Path
 import re
+from urllib.parse import unquote
 
 root = Path(__file__).resolve().parents[1]
 site = root / "site"
@@ -27,7 +35,30 @@ for line in (Path(__file__).with_name("search-synonyms.txt")).read_text(encoding
         pattern = "|".join(("(?<![a-z0-9])" if term[0].isascii() else "") + re.escape(term.lower()) for term in terms)
         groups.append((terms, re.compile(pattern), []))
 
+HEADING = re.compile(r"<h([2-4])\b([^>]*)>(.*?)</h\1>", re.S)
+
+
+def attribute(attributes, name):
+    match = re.search(rf'\b{name}="([^"]*)"', attributes)
+    return html.unescape(match[1]) if match else ""
+
+
+def headings(url):
+    """[text, anchor id, aliases…] of the headings that a query may jump to."""
+    path = unquote(url).lstrip("/")
+    source = (site / (path + "index.html" if not path or path.endswith("/") else path)).read_text(encoding="utf-8")
+    article = source.split("data-pagefind-body", 1)[1].split("</article>", 1)[0]
+    is_index = path.count("/") == 1 and path.endswith("/")   # 只算第一层的板块首页；更深的（如 company/Apple/）本身就是条目
+    for _, attributes, inner in HEADING.findall(article):
+        inner = re.sub(r'<a\b[^>]*headerlink.*?</a>|<sup\b.*?</sup>|<[^>]+>', "", inner, flags=re.S)
+        aliases = [alias.strip() for alias in attribute(attributes, "data-search-aliases").split(",") if alias.strip()]
+        anchor = attribute(attributes, "id")
+        if anchor and (is_index or aliases):
+            yield [" ".join(html.unescape(inner).split()), anchor, *aliases]
+
+
 pages = {}
+sections = {}
 for fragment in sorted((site / "pagefind" / "fragment").glob("*.pf_fragment")):
     data = gzip.decompress(fragment.read_bytes())
     if not data.startswith(HEADER):
@@ -36,13 +67,18 @@ for fragment in sorted((site / "pagefind" / "fragment").glob("*.pf_fragment")):
     title = page["meta"].get("title", "")
     aliases = [alias for alias in page["meta"].get("aliases", "").split("|") if alias]
     pages[fragment.stem] = [title, aliases, page["filters"].get("tag", [])]
+    sections[fragment.stem] = list(headings(page["url"]))
     text = f"{title}\n{page['content']}".replace("\u200b", "").lower()   # Pagefind 在中文词之间插了零宽空格
     for _, pattern, ids in groups:
         if pattern.search(text):
             ids.append(fragment.stem)
 if not pages:
     raise SystemExit("pagefind_titles: no fragments found; did Pagefind run?")
+# 「简介」「条目清单」这类多个板块首页都有的小标题不收，除非写了别名
+shared = Counter(text for items in sections.values() for text in {item[0] for item in items})
+sections = {stem: kept for stem, items in sections.items()
+            if (kept := [item for item in items if len(item) > 2 or shared[item[0]] == 1])}
 (site / "pagefind" / "titles.json").write_text(
-    json.dumps({"pages": pages, "synonyms": [[terms, ids] for terms, _, ids in groups]},
+    json.dumps({"pages": pages, "synonyms": [[terms, ids] for terms, _, ids in groups], "sections": sections},
                ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-print(f"pagefind_titles: {len(pages)} titles, " + ", ".join(f"{'/'.join(t)} {len(i)} pages" for t, _, i in groups))
+print(f"pagefind_titles: {len(pages)} titles, {sum(map(len, sections.values()))} sections, " + ", ".join(f"{'/'.join(t)} {len(i)} pages" for t, _, i in groups))
