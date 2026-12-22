@@ -477,7 +477,15 @@ article a:is(.gg-btn, .gg-chip, .gg-icon-btn, .gg-text-btn)::after {
 /* -------------------- 面包屑导航（overrides/partials/path.html） --------------------
    每一级是一个带图标的胶囊形文字按钮，悬停时出现底色；当前页是普通文字。 */
 
-.md-path__list { gap: .1rem; }
+/* 一行放不下时整级换到下一行，每一级的名称不拆行；当前页标题只占这一行剩下的宽度，放不下就省略 */
+.md-path { overflow: visible; }
+.md-path__list { flex-wrap: wrap; gap: .1rem; }
+.md-path__item { min-width: 0; max-width: 100%; white-space: nowrap; }
+.md-path__item:not(:first-child)::before { flex: none; }
+.md-path__item:has([aria-current=page]) { flex: 1 1 4.5rem; }
+.md-path__link { min-width: 0; }
+.md-path__link .gg-nav-icon { flex: none; }
+.md-path__link [itemprop=name] { overflow: hidden; text-overflow: ellipsis; }
 
 .md-path__link {
     display: inline-flex;
