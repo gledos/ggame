@@ -8,8 +8,9 @@
 //   t 标签按钮（h 已选）  q 标签名  A 数量  y 筛选按钮上的角标
 //
 // 排序：Pagefind 按词频排序，标题命中的加分偏弱。构建时 scripts/pagefind_titles.py 生成
-// pagefind/titles.json（结果 id → [页面标题, 别名…]），这里按标题分档重排：
-// 标题等于搜索词 > 别名（front matter 的 search_aliases）等于搜索词 > 以搜索词开头 > 包含搜索词 > 包含全部词 > 其余；同档内保持 Pagefind 的顺序。
+// pagefind/titles.json（结果 id → [页面标题, 别名, 标签]，以及同义词组），这里按标题分档重排：
+// 标题等于搜索词 > 以搜索词开头 > 包含搜索词 > 包含全部词 > 其余；同档内保持 Pagefind 的顺序。
+// 别名（front matter 的 search_aliases）按同样的办法分档，排在同档的标题后面。
 (() => {
   "use strict";
 
@@ -26,16 +27,16 @@
 
   // ---------- Pagefind ----------
 
-  let engine;                  // Promise<{ pagefind, titles }>
+  let engine;                  // Promise<{ pagefind, pages, synonyms }>
   function load() {
     engine ??= (async () => {
       const pagefind = await import(asset("pagefind/pagefind.js"));
       await pagefind.options({ excerptLength: 40 });
-      const [titles] = await Promise.all([
+      const [{ pages = {}, synonyms = [] }] = await Promise.all([
         fetch(asset("pagefind/titles.json")).then(r => r.ok ? r.json() : {}).catch(() => ({})),
         pagefind.init(),
       ]);
-      return { pagefind, titles };
+      return { pagefind, pages, synonyms };
     })();
     engine.catch(() => { engine = undefined; });
     return engine;
@@ -47,19 +48,55 @@
   function tier(title, query, aliases = []) {
     const t = norm(title), n = norm(query), terms = termsOf(query);
     if (!n) return 4;
+    if (aliases.length) return Math.min(tier(title, query), ...aliases.map(a => tier(a, query) + .5));
     if (t === n) return 0;
-    if (aliases.some(a => norm(a) === n)) return .5;
     if (t.startsWith(n)) return 1;
     if (t.includes(n)) return 2;
     if (terms.length > 1 && terms.every(w => t.includes(w))) return 3;
     return 4;
   }
 
+  // 同义词（search-synonyms.txt）：把搜索词里的写法逐个换成同组的其它写法，合并各次的结果，
+  // 再只留下构建时核对过、确实含有其中一种写法的页面。
+  async function searchAll({ pagefind, pages, synonyms }, query, filters) {
+    let queries = [query];
+    const contains = [];       // 每个命中的同义词组：含有它的页面
+    for (const [terms, ids] of synonyms) {
+      const known = new Set(terms.map(norm));
+      const swap = q => known.has(norm(q)) ? terms
+        : terms.map(term => q.split(/\s+/).map(word => known.has(norm(word)) ? term : word).join(" "));
+      if (![query, ...query.split(/\s+/)].some(word => known.has(norm(word)))) continue;
+      queries = [...new Set(queries.flatMap(swap))];
+      contains.push(new Set(ids));
+    }
+    const found = new Map();   // id → 得分最高的那条结果
+    for (const { results } of await Promise.all(queries.map(q => pagefind.search(q, { filters })))) {
+      for (const result of results) {
+        if (contains.every(ids => ids.has(result.id)) && !(found.get(result.id)?.score >= result.score)) found.set(result.id, result);
+      }
+    }
+    // 别名命中、正文里却没有这个词的页面：用标题把它找出来
+    const missing = norm(query).length < 2 ? [] : Object.entries(pages)
+      .filter(([id, [, aliases]]) => aliases.length && !found.has(id) && aliases.some(a => tier(a, query) < 4)).slice(0, 10);
+    await Promise.all(missing.map(async ([id, [title]]) => {
+      const result = (await pagefind.search(title, { filters })).results.find(r => r.id === id);
+      if (result) found.set(id, result);
+    }));
+    return { results: [...found.values()].sort((a, b) => b.score - a.score), marks: contains.length ? queries : [] };
+  }
+
+  // 各标签在这批结果里出现几次
+  function countTags(results, pages) {
+    const counts = {};
+    for (const { id } of results) for (const tag of pages[id]?.[2] || []) counts[tag] = (counts[tag] || 0) + 1;
+    return counts;
+  }
+
   // ---------- 彩蛋 ----------
   // 搜索词去掉首尾空格后和键完全相等时，不查索引，结果区只显示这句话。
   // 值是节点列表：字符串，或 [文字, 站内路径] 表示链接。再加一条就多写一行。
   const EGGS = new Map([
-    ["92a054", ["根据", ["相关法律法规", "censorship/index.html#相关法律"], "该内容不予显示"]],
+    ["92a054", ["根据 ", ["相关法律法规", "censorship/index.html#相关法律"], " 该内容不予显示"]],
   ]);
   const eggNodes = parts => parts.map(part => typeof part === "string" ? part :
     Object.assign(document.createElement("a"), { textContent: part[0], href: asset(part[1]) }));
@@ -78,7 +115,7 @@
     .replace(/<mark>(.*?)<\/mark>/g, "<mark><u>$1</u></mark>");
   const plain = html => clean(html).replace(/<[^>]+>/g, "").replace(/[.\s]+$/, "").trim();
   function markTitle(title, query) {
-    const terms = [...new Set(termsOf(query))].sort((a, b) => b.length - a.length);
+    const terms = [...new Set([query, ...state.marks].flatMap(termsOf))].sort((a, b) => b.length - a.length);
     if (!terms.length) return esc(title);
     const lower = title.toLowerCase(), hit = new Array(title.length).fill(false);
     for (const term of terms) {
@@ -97,7 +134,7 @@
   // ---------- 界面 ----------
 
   let ui;                      // 懒建立：第一次打开时
-  const state = { query: "", tags: new Set(), results: [], shown: 0, seq: 0, active: -1 };
+  const state = { query: "", marks: [], tags: new Set(), results: [], shown: 0, seq: 0, active: -1 };
 
   function build() {
     const host = document.createElement("div");
@@ -291,19 +328,20 @@
       renderTags();
       return;
     }
-    const { pagefind, titles } = await load();
+    const index = await load(), { pagefind, pages } = index;
     if (seq !== state.seq) return;
     const filters = state.tags.size ? { tag: [...state.tags] } : {};
     let response;
-    if (state.query) response = await pagefind.search(state.query, { filters });
+    if (state.query) response = await searchAll(index, state.query, filters);
     else if (state.tags.size) response = await pagefind.search(null, { filters });
     const totals = response ? null : await pagefind.filters();
     if (seq !== state.seq) return;      // 输入已经变了
 
     const results = response?.results || [];
+    state.marks = response?.marks || [];
     state.results = results
       .map((result, index) => {
-        const [title = "", ...aliases] = titles[result.id] || [];
+        const [title = "", aliases] = pages[result.id] || [];
         return { result, index, tier: tier(title, state.query, aliases) };
       })
       .sort((a, b) => a.tier - b.tier || a.index - b.index)
@@ -316,7 +354,7 @@
     ui.status.textContent = response
       ? (results.length ? `找到 ${results.length} 个页面` : "没有找到符合条件的页面")
       : "";
-    renderTags(response ? response.filters?.tag : totals?.tag);
+    renderTags(response ? countTags(results, pages) : totals?.tag);
     await renderMore();
   }
 
