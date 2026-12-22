@@ -51,7 +51,7 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 +   主页板块目录、最近更新和标签页复用 `docs/css/md3.css` 的板块图标规则。分组决定底色、图标色和轮廓，SVG 遮罩在 `docs/css/shapes/`。面包屑的图标颜色由 `scripts/nav_data.py` 读取首页分组生成，侧栏不使用这些底板。主页最近更新在截取条数前排除 `mkdocs/`。
 +   首页：`docs/index.md` 用 HTML 写了开头的大块、搜索按钮（`data-gg-search-open`，打开站内搜索）和「随便看一篇」（`data-gg-random`，`docs/js/random.js` 点击时才读 `sitemap.xml` 挑一篇，跳过板块首页和 `mkdocs/`）；首页用 `:has(.gg-hero)` 藏起页头的搜索框。样式在 `docs/css/home.css`。
 +   条目数和标签数：Markdown 里写 `{{ entry_count }}`、`{{ tag_count }}`，由 `extensions/category_listing.py` 构建时算好（条目不含顶层板块首页、草稿和 `mkdocs/`）。
-+   标签页：`docs/tags.md` 里的 `{{ section_map }}` 输出各板块的标题、图标和分组；构建后 `scripts/tags_page.py` 把 Zensical 生成的标签列表改写成筛选标签加分组列表，每个标签先显示 5 篇，其余放进 `<details>`。内容都在 HTML 里，页面打开时不会跳动；`docs/js/tags.js` 只在点击、输入时排序和筛选。筛选是分面筛选（取交集）：选中标签后，和已选标签有共同条目的标签照常显示，数字换成「再选它还剩几篇」，没有共同条目的加上 `gg-filter-chip--dim` 变暗；点亮着的标签是加进筛选，点变暗的标签是改成只选它，点已选的标签是取消；选一个标签时显示它自己的列表，两个以上时脚本在列表最前面生成一个合并列表 `.gg-tag--result`。每个标签有哪些条目，是第一次点击时从页面里的链接读出来的，不另存数据。样式在 `docs/css/tags.css`。
++   标签页：`docs/tags.md` 里的 `{{ section_map }}` 输出各板块的标题、图标和分组；构建后 `scripts/tags_page.py` 把 Zensical 生成的标签列表改写成筛选标签加分组列表，每个标签先显示 5 篇，其余放进 `<details>`。内容都在 HTML 里，页面打开时不会跳动；`docs/js/tags.js` 只在点击、输入时排序和筛选。筛选是分面筛选（取交集）：算法在 `docs/js/tag-facets.js`（和板块首页共用）：选中标签后，和已选标签有共同条目的标签照常显示，数字换成「再选它还剩几篇」，没有共同条目的加上 `gg-filter-chip--dim` 变暗；点亮着的标签是加进筛选，点变暗的标签是改成只选它，点已选的标签是取消；选一个标签时显示它自己的列表，两个以上时脚本在列表最前面生成一个合并列表 `.gg-tag--result`。每个标签有哪些条目，是第一次点击时从页面里的链接读出来的，不另存数据。样式在 `docs/css/tags.css`。放得下两栏时是瀑布流：网格切成 .1rem 的细行，每块占的行数按条目数算，改了标题、行高或间距要照那里的注释重新算。
 +   时间线筛选（`docs/js/timeline-filter.js`，样式在 `md3.css` 的「时间线筛选」，目前用在 `docs/technology/WAPI.md`）：时间线的每一段写 `{: .tl .专题 .专题 }`（没有专题的只写 `.tl`，只在「全部」里显示）；只在选中某个专题时才显示的说明写 `{: .tl-note .专题 }`。筛选栏是一段 HTML：`[data-gg-timeline]` 里一个连接按钮组 `button[data-gg-tl-group]`（`all` 是全部），每组一串专题标签 `ul[data-gg-tl-group] > li > button[data-gg-tl-topic]`（`.gg-tag-chip .gg-filter-chip .gg-filter-chip--plain`，没有 #）。选一组显示这一组任一专题的段落，再选一个专题只显示它，再点一次回到整组。照抄 WAPI.md 的那段 HTML 改专题名即可，脚本对所有页面生效。
 +   「全部展开 / 全部收起」（`docs/js/details-toggle.js`，样式在 `md3.css`，目前用在 `docs/censorship/游戏审查要求笔记/网络游戏出版合规讲座.md`）：照抄那一页的 `<p class="gg-details-toggle">…</p>` 即可。按钮只开合它所在那一节（前一个二级、三级标题到下一个之间）的可折叠提示框；一节里可以放几个，它们一起变，手动开合提示框时字也跟着变。
 +   搜索、侧栏和随机条目共用主题的 `__md_scope` 作为站点根地址。404 页的根路径已经是 `/`，再拼一个斜杠会让浏览器把它当成缺少主机名的网址。
@@ -68,11 +68,15 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 +   图像比较滑块（`docs/js/image-compare.js`，样式在 `md3.css`）：页面里有 `<img-comparison-slider>` 时才加载 img-comparison-slider，条目里不再写 `<script>` 和 `<link>`。库放在 `media.gledos.science/lib/img-comparison-slider@8.0.7/`（和 media-polyfill.js 的库一样按版本分目录，升级时上传新目录再改脚本里的地址）。库自带的 styles.css 只有「渲染好之前先隐藏」几行，已抄进 `md3.css`。脚本加载库之前给每个滑块塞一个 `slot="handle"` 的竖条把手。写法见 `docs/mkdocs/图像比较滑块.md`。
 +   条目里少量专用样式也收进了 `md3.css`，不要再在条目里写 `<style>`：讲座幻灯片转写 `.gg-slide`（第一段是页眉），法规来源的红色天平图标 `:material-scale-balance:{ .gg-law }`（颜色是 `--gg-error`，和危险类提示框同色），透明图垫底色 `.off-glb`（在 `base.css`）。
 +   致谢页（`docs/mkdocs/致谢.md`）的列表样式在 `docs/css/credits.css`：每节一块面板，图标放在该节颜色的圆形里。
-+   最近更新和板块列表的样式在 `docs/css/category-listing.css`，板块图标沿用 `css/nav-icons.css` 的 `.gg-nav-icon`。板块首页在 `## 条目清单` 下面直接写 `{{ blog_content 文件夹名 }}`，不再套提示框；超过 50 篇时分页，第一页以外在 HTML 里就是 `hidden`，`docs/js/category-listing.js` 只在点页码时切换（在捕获阶段处理点击：主题的局部换页会接管页内锚点，不触发 `hashchange`），没有脚本时全部显示。
++   最近更新和板块列表的样式在 `docs/css/category-listing.css`，板块图标沿用 `css/nav-icons.css` 的 `.gg-nav-icon`。板块首页在 `## 条目清单` 下面直接写 `{{ blog_content 文件夹名 }}`，不再套提示框，构建时生成下面这些：
+    +   第一屏（`.gg-section-top`，自动放在正文最前面，不用写进 Markdown）：只搜本板块的搜索栏；清单后面还有别的 `##` 小节时，每节一个跳转按钮，例如「简易内容 ↓」。
+    +   清单：按更新时间或创建时间排序（再点一次倒过来）、标签筛选、「显示更多」，逻辑在 `docs/js/category-listing.js`。全部条目都在 HTML 里，第 20 篇之后由 CSS 藏起来，打开页面时脚本什么都不改；改篇数时，脚本、CSS 的 `nth-child` 和 `category_listing.py` 的 `LISTING_SHOWN` 三处一起改。从条目后退时恢复排序、筛选、篇数和滚动位置（`sessionStorage`）。旧的分页网址 `#blog-pN` 仍能滚到对应的条目。
+    +   标签筛选只在至少有两个标签各用在两篇以上时出现。算法在 `docs/js/tag-facets.js`，和标签页共用。
+    +   没有脚本或在存档里时显示全部条目、藏起按钮。这类样式不要写成 `<noscript><style>`：主题换页时用 DOMParser 解析新页面，里面的样式会真的生效。用 `@media (scripting: none)`。
 
 不要在页面加载后用脚本改动版面：能在构建时生成的就在构建时生成。
 
-左侧导航由 awesome-nav 根据 `docs/.nav.yml` 生成：文件夹显示为其 `index.md` 的 `title`，顶层顺序与首页「板块分类」的分组一致。新增顶层板块文件夹时要同时加入 `.nav.yml` 和首页的板块卡片，板块的 `index.md` 按写作规范的「页面结构」在最后写 `## 条目清单` 和 `{{ blog_content 文件夹名 }}`。
+左侧导航由 awesome-nav 根据 `docs/.nav.yml` 生成：文件夹显示为其 `index.md` 的 `title`，顶层顺序与首页「板块分类」的分组一致。新增顶层板块文件夹时要同时加入 `.nav.yml` 和首页的板块卡片，板块的 `index.md` 按写作规范的「页面结构」在前言后面写 `## 条目清单` 和 `{{ blog_content 文件夹名 }}`。
 
 ### 站标彩蛋
 
@@ -92,11 +96,13 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 
 站内搜索用 [Pagefind](https://pagefind.app/)，Zensical 自带的搜索在 `mkdocs.yml` 里关掉了（`search: enabled: false`）。原生搜索每个页面都要先下载 8 MB 的 `search.json`；Pagefind 把索引切成小块，一次搜索只下载几十到一两百 KB。构建脚本在 Zensical 之后依次运行：
 
-1.  `scripts/mark_pagefind_body.py` 给每页的 `<article>` 加 `data-pagefind-body`，Pagefind 只索引正文。重定向页、404、条目索引页和标签页没有这个标记，不进索引。不在模板里包一层 div，是因为包裹层会让主题里 `.md-content__inner>pre` 这类直接子元素样式失效。
+1.  `scripts/mark_pagefind_body.py` 给每页的 `<article>` 加 `data-pagefind-body`，Pagefind 只索引正文。重定向页、404、条目索引页和标签页没有这个标记，不进索引。同时写入筛选项 `section`（第一层文件夹名），给板块内搜索用。不在模板里包一层 div，是因为包裹层会让主题里 `.md-content__inner>pre` 这类直接子元素样式失效。
 2.  Pagefind 按 `pagefind.yml` 生成 `site/pagefind/`（约 16 MB，随网站一起发布），约 2 秒。Pagefind 是 Rust 写的预编译程序，用 uv 从 PyPI 装固定版本（`pagefind[extended]`，extended 版带中文分词），不需要 Node；升级时改 `build-preview.sh` 里的版本号。正文全部收录，只排除标签、页底日期、标题旁的 `#`、首页的搜索栏、按钮和板块分类、时间线筛选按钮这类界面元素，以及最近更新和条目清单（`.category-listing`，内容都是别的条目的标题和摘要）。模板改了类名时要同步改 `pagefind.yml`：日期的类名改过一次，排除规则失效，每页的「创建」「更新」日期都进了索引（2026-12 修正）。旧的 `data-search-exclude` 标记（长法规提示框、`{data-search-exclude}` 小节）是原生搜索用的，Pagefind 不理会。审批名单页在 `overrides/partials/content.html` 里降权到 0.1，免得名单里的游戏名把条目页挤到后面。
 3.  `scripts/pagefind_titles.py` 生成 `pagefind/titles.json`（结果 id → 页面标题、别名和标签，以及同义词组和可以直达的小标题）。Pagefind 按词频排序，标题命中加分偏弱，搜索框用这张表把标题命中的结果排到前面。别名写在 front matter 的 `search_aliases`，例如 WAPI 写了 `[Wi-Fi]`：搜索词和别名相同时，这一页排在最前（标题完全相同的页面仍在它前面）。比较时忽略大小写、空格和连字符。正文里没有这个词，也能靠别名找到这一页。条目有外文名、译名、简称、俗称时都可以写进去，例如 `search_aliases: [外文名, 简称]`；标题里已有的写法不用重复。
 4.  同义词写在 `scripts/search-synonyms.txt`，一行一组，例如 `WiFi, Wi-Fi`。搜其中一个，会找出含有任何一种写法的页面。构建时直接在正文里核对，所以搜 Wi-Fi 不会再混进分别含有 wi 和 fi 的页面。只属于一个条目的叫法写 `search_aliases`，很多条目都会用到的不同写法才写进这个文件。
 5.  搜索词和板块首页（第一层文件夹的 `index.md`）里的小标题相同时，这一节排在第一条，按回车直接到那里；标题或别名相同的独立条目仍排在它前面。多个板块首页都有的小标题（简介、条目清单）不参与。小标题的别名写成 `### 神楽七奈 {: data-search-aliases="Kagura Nana, 另一个别名" }`，用半角逗号隔开，锚点和显示的文字不变，正文里没有这个别名也能找到。普通条目里的小标题只有写了别名才能这样直达。板块首页不要写 `search_aliases`，那样只会到页面顶部。
+6.  板块内搜索：入口链接带 `data-gg-search-section`（文件夹名）和 `data-gg-search-name`（显示的板块名）时，搜索框里出现「人物 ×」，只搜这个板块；点掉、或在空输入框里按退格，就改搜全站。
+7.  加载反馈：150 毫秒内有结果就直接显示；更慢时输入框下面出现进度条，知道数量后先显示数量和最多三行骨架；加载下一批时进度条在列表底部。网络出错时保留搜索词，给出「重试」和条目索引链接。Pagefind 下载索引分片失败时不报错，只当作没有结果，所以没有结果时脚本会先请求一次 `pagefind-entry.json` 确认网络是通的，再搜一次。浏览器会记住加载失败的模块，重试时给 `pagefind.js` 换一个 `?retry=N`。
 
 搜索框在 `docs/js/search.js`，外观仿照原生：DOM 结构和类名照搬，样式 `docs/css/search-dialog.css` 是原生那份的副本，放在 Shadow DOM 里，颜色取自主题变量，跟着亮色、暗色切换。页头按钮在 `overrides/partials/header.html`（复制自 Zensical，只改了搜索按钮），样式在 `docs/css/search.css`。筛选栏的标签来自 `overrides/partials/tags.html` 的 `data-pagefind-filter="tag"`，结果下面的路径来自 `overrides/partials/path.html` 的 `data-pagefind-meta="path"`。快捷键：Ctrl/⌘+K、`/`、`s`、`f`。升级 Zensical 后对照新版的 `partials/header.html`、`partials/tags.html` 同步这两个副本。
 
@@ -161,8 +167,8 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 3.  **换页**：点几个站内链接，确认没有整页重载（页面不闪白、侧栏不跳）；浏览器前进、后退；点搜索结果。主题提供的 `window.document$`、`window.location$` 如果改名或去掉，`transition.js`、`nav-lazy.js` 等脚本会静默失效。
 4.  **转场**：在浏览器开发者工具里把网速调慢（Network → Slow 3G），点链接，应看到当前页面被黑条逐行涂掉，新页面到了再淡入；亮色、暗色都看一下。
 5.  **侧栏**：`check_site.py` 先会逐页核对模板和目录数据。然后在浏览器里：打开一篇大文件夹里的条目（如 `game/防沉迷系统.html`），侧栏应列出整个文件夹，当前项在侧栏中间；点一个收起的文件夹（如「公司」），应就地展开而不跳转，再点它的箭头能收起；在手机宽度下打开菜单重复一遍。侧栏图标要显示出来（`css/nav-icons.css` 照搬了主题 `.md-nav__link svg` 的尺寸和透明度，主题改了要跟着改）。
-6.  **标签页**：`scripts/tags_page.py` 认的是主题标签列表的 HTML（带 `id` 的标题、里面一个 `span.md-tag`，后面跟一个链接列表）。结构变了它会让构建失败，按报错调整脚本里的正则。之后打开 `tags.html`，点几个标签筛选、切换排序、展开「其余 N 篇」。
-7.  **其它脚本**：分类列表的分页、侧栏旁提示框的排版（`sidebar-wrap.js`）、JPEG XL 图片和 AV1 视频的回退、Mermaid 图，换页之后都要正常。
+6.  **标签页**：看一下瀑布流的块有没有叠在一起、间距是否均匀。`scripts/tags_page.py` 认的是主题标签列表的 HTML（带 `id` 的标题、里面一个 `span.md-tag`，后面跟一个链接列表）。结构变了它会让构建失败，按报错调整脚本里的正则。之后打开 `tags.html`，点几个标签筛选、切换排序、展开「其余 N 篇」。
+7.  **其它脚本**：板块首页条目清单的排序、标签筛选、显示更多和后退恢复，侧栏旁提示框的排版（`sidebar-wrap.js`）、JPEG XL 图片和 AV1 视频的回退、Mermaid 图，换页之后都要正常。
 8.  **改了外观的主题部件**：`md3.css` 按主题的类名改了回到顶部（`.md-top`）、窄窗口右下角的目录按钮（`.md-sidebar--secondary .md-sidebar-button`）、页脚（`.md-footer`、`.md-footer-meta__inner`、`.md-social__link`）、提示框、脚注、表格、灯箱。类名变了，这些部件会悄悄变回主题原样（不会报错）。主题选择器的优先级变高也会盖掉这里的样式，目录按钮就是因为主题写的是 `.md-sidebar--secondary .md-sidebar-button` 才跟着写成两级。升级后用 `./build-preview.sh --drafts` 打开 `mkdocs/测试/` 的四个测试页，右下角的自动检查全部通过；再看一眼页脚和窄窗口的目录按钮，亮色、暗色各一次。
 
 ## SEO 和元数据侧边栏

@@ -64,6 +64,25 @@
     margin-top: var(--gg-space-section);
 }
 
+/* 瀑布流：放得下两栏时，每块按自己的高度接着往上靠（浏览器自带的 grid-lanes 目前只有 Safari 支持）。
+   把网格切成 .1rem 高的细行，每块占的行数按条目数算（--rows、--more 由 scripts/tags_page.py 写在标签上）：
+   每个条目 28 + 1 行；标题、内边距和块间距共 33 行，有「展开其余 N 篇」按钮时 55 行，展开后 44 行。
+   行高写 auto 是保险：算少了行会被撑高，不会叠在一起。改了上面这些尺寸要重新算。 */
+.md-typeset .gg-tags { container-type: inline-size; }
+
+@container (min-width: 40.6rem) {
+    .md-typeset .gg-tags__lists {
+        grid-auto-rows: minmax(.1rem, auto);
+        grid-auto-flow: dense;
+        align-content: start;
+        row-gap: 0;
+    }
+
+    .md-typeset .gg-tag:not(.gg-tag--result) { grid-row: span calc(var(--rows) * 29 + 33); }
+    .md-typeset .gg-tag:has(> .gg-tag__more) { grid-row: span calc(var(--rows) * 29 + 55); }
+    .md-typeset .gg-tag:has(> .gg-tag__more[open]) { grid-row: span calc((var(--rows) + var(--more)) * 29 + 44); }
+}
+
 /* 列表的尺寸都取自 md3.css 的 --gg-list-*，和主页目录、板块清单、致谢页一致 */
 /* 选了两个以上标签时的合并列表（js/tags.js 生成），占满一行 */
 .md-typeset .gg-tag--result { grid-column: 1 / -1; }

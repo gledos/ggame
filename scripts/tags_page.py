@@ -79,7 +79,9 @@ def main():
             more = (f'<details class="gg-tag__more"><summary class="gg-text-btn">展开其余 {len(rows) - SHOWN} 篇</summary>'
                     f'<ul>{"".join(rows[SHOWN:])}</ul></details>')
         lists.append(
-            f'<section class="gg-tag" data-tag="{tag_id}" data-name="{name}" data-count="{len(items)}">'
+            f'<section class="gg-tag" data-tag="{tag_id}" data-name="{name}" data-count="{len(items)}"'
+            # css/tags.css 的瀑布流按条目数算高度
+            f' style="--rows: {min(len(rows), SHOWN)}; --more: {max(len(rows) - SHOWN, 0)}">'
             f'<h2 id="{tag_id}"><span class="gg-tag__hash" aria-hidden="true">#</span>{name}'
             f'<span class="gg-tag__count">{len(items)} 篇</span></h2>'
             f'<ul>{"".join(rows[:SHOWN])}</ul>{more}</section>')

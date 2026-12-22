@@ -60,3 +60,65 @@
 .a.egg { display: grid; place-items: center; }
 .a.egg > :not(.u) { display: none; }
 .a.egg .u { margin: 0; padding: 18px; color: var(--gg-on-surface-variant); font-size: 16px; text-align: center; }
+
+/* 只搜某个板块：输入框前面的「人物 ×」，点一下改搜全站 */
+.c { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.c input { flex: 1; min-width: 0; }
+.scope:not([hidden]) {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px 0 12px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--gg-secondary-container);
+  color: var(--gg-on-secondary-container);
+  font: inherit;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.scope::after { content: "×" / ""; font-size: 18px; line-height: 1; }
+.scope:hover { background: color-mix(in srgb, currentcolor 8%, var(--gg-secondary-container)); }
+
+/* 加载反馈：不定进度条（MD3 linear progress indicator）、骨架行、出错时的按钮 */
+.k { position: relative; }
+.bar { position: relative; height: 4px; border-radius: 2px; overflow: hidden; background: var(--gg-secondary-container); }
+.k > .bar { position: absolute; inset: auto 0 -1px; border-radius: 0; }
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  border-radius: 2px;
+  background: var(--gg-primary);
+  animation: gg-bar 1.4s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+.bar[hidden] { display: none; }
+@keyframes gg-bar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.f.busy { opacity: .5; transition: opacity .15s; }
+.skeleton { display: flex; flex-direction: column; gap: 8px; padding: 12px 10px; }
+.skeleton i { height: 14px; border-radius: 7px; background: var(--gg-surface-container-highest); animation: gg-pulse 1.4s ease-in-out infinite; }
+.skeleton i:nth-child(1) { width: 40%; }
+.skeleton i:nth-child(2) { width: 25%; height: 10px; }
+.skeleton i:nth-child(3) { width: 90%; }
+@keyframes gg-pulse { 50% { opacity: .45; } }
+.next:not([hidden]) { padding: 8px 18px; color: var(--gg-on-surface-variant); font-size: 12px; }
+:is(.u, .next) button {
+  margin: 0 8px;
+  padding: 0 14px;
+  min-height: 32px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--gg-secondary-container);
+  color: var(--gg-on-secondary-container);
+  font: inherit;
+  cursor: pointer;
+}
+:is(.u, .next) button:hover { background: color-mix(in srgb, currentcolor 8%, var(--gg-secondary-container)); }
+/* 减少动态效果：进度条不来回跑，改成整条亮着 */
+[data-gg-reduce] :is(.bar::before, .skeleton i) { animation: none; }
+[data-gg-reduce] .bar::before { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .bar::before { width: 100%; } }

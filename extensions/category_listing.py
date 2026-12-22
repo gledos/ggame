@@ -1,4 +1,5 @@
 """Render the wiki's category indexes from page front matter during a Zensical build."""
+from collections import Counter
 from html import escape
 import json
 from pathlib import Path
@@ -151,51 +152,119 @@ def render_catalog():
             '<nav aria-label="跳到板块">' + "".join(jumps) + '</nav>' + "".join(blocks) + '</div>')
 
 
-def render_listing(category):
-    folder = DOCS / category
+def tag_slug(tag):
+    return quote(slugify(case="lower")(str(tag), "-"))
+
+
+def listed_entries(category):
+    """板块清单里的条目：(路径, front matter)，按更新时间从新到旧。"""
     entries = []
-    for path in sorted(folder.rglob("*.md")):
+    for path in sorted((DOCS / category).rglob("*.md")):
         if is_draft(path):
             continue
         meta = read_meta(path)
-        if meta is None:
+        if meta is None or meta.get("exclude_from_blog") or not meta.get("date"):
             continue
-        if meta.get("exclude_from_blog") or not meta.get("date"):
-            continue
-        date = str(meta["date"]).replace("T", " ")
+        entries.append((path, meta))
+    entries.sort(key=lambda entry: timestamp(entry[1]["date"]), reverse=True)
+    return entries
+
+
+def timestamp(value):
+    return str(value).replace("T", " ")
+
+
+LISTING_SHOWN = 20   # 清单一开始显示几篇，其余点「显示更多」（css/category-listing.css 的 nth-child 要一起改）
+ARROW = ('<svg class="gg-sort-arrow" aria-hidden="true" viewBox="0 0 24 24">'
+         '<path d="M11 4h2v12.2l5.6-5.6L20 12l-8 8-8-8 1.4-1.4 5.6 5.6z"/></svg>')
+FILTER_ICON = ('<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5.5 7A1.5 1.5 0 0 1 4 5.5 1.5 1.5 0 0 1 5.5 4 '
+               '1.5 1.5 0 0 1 7 5.5 1.5 1.5 0 0 1 5.5 7m15.9 4.6-9-9C12.05 2.24 11.55 2 11 2H4c-1.11 0-2 .89-2 2v7c0 .55.22 1.05.59 1.41l9 9'
+               'c.36.36.86.59 1.41.59s1.05-.23 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.56-.23-1.06-.59-1.42"/></svg>')
+SEARCH_ICON = '<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+
+
+def render_filter(entries):
+    """标签筛选（与标签页共用 js/tag-facets.js 和 .gg-filter-chip）。
+    至少两个标签各用在两篇以上时才有意义，否则不输出。"""
+    counts = Counter(str(tag) for _, meta in entries for tag in dict.fromkeys(meta.get("tags") or []))
+    if sum(1 for number in counts.values() if number > 1) < 2:
+        return "", ""
+    chips = "".join(
+        f'<li><button type="button" class="gg-tag-chip gg-filter-chip" aria-pressed="false" data-tag="{tag_slug(tag)}">{escape(tag)}'
+        f'<span class="gg-filter-chip__count" style="min-width: {len(str(number))}ch">{number}</span></button></li>'
+        for tag, number in sorted(counts.items(), key=lambda item: (-item[1], item[0].casefold())))
+    button = (f'<button type="button" class="gg-listing__filter-btn" aria-expanded="false" data-gg-listing-filter>'
+              f'{FILTER_ICON}标签<span class="gg-listing__chosen" hidden></span></button>')
+    panel = (f'<div class="gg-expand gg-listing__filter"><div><ul class="gg-tags__chips">{chips}</ul>'
+             '<button type="button" class="gg-text-btn" data-gg-tag-clear hidden>清除筛选</button></div></div>')
+    return button, panel
+
+
+def render_listing(category):
+    """板块首页的条目清单。全部条目都在 HTML 里；第 20 篇之后先由 CSS 藏起来，
+    排序、筛选、显示更多在 js/category-listing.js。"""
+    folder = DOCS / category
+    entries = listed_entries(category)
+    cards = []
+    for path, meta in entries:
+        date = timestamp(meta["date"])
+        created = timestamp(meta.get("dateCreated") or meta["date"])
         title = escape(str(meta.get("title_full") or meta.get("title") or path.stem))
         url = quote(path.relative_to(folder).with_suffix(".html").as_posix())
         tags = "".join(
-            f'<a class="gg-tag-chip gg-tag-chip--dense" href="../tags.html#{quote(slugify(case="lower")(str(tag), "-"))}">'
+            f'<a class="gg-tag-chip gg-tag-chip--dense" href="../tags.html#{tag_slug(tag)}">'
             f'{escape(str(tag))}</a>' for tag in meta.get("tags") or []
         )
         desc = escape(str(meta.get("description") or ""))
-        entries.append((date, f'<div class="blog-post"><div class="gg-entry__body">'
-                              f'<small class="post-section"><time datetime="{escape(date)}">{escape(date.partition(" ")[0])}</time></small>'
-                              f'<h3><a href="{url}">{title}</a></h3><p>{desc}</p>'
-                              f'<div class="post-tags">{tags}</div></div></div>'))
-    entries.sort(key=lambda entry: entry[0], reverse=True)
-    groups = []
-    links = []
-    for start in range(0, len(entries), 50):
-        number = start // 50 + 1
-        cards = "".join(card for _, card in entries[start:start + 50])
-        # 第一页之外先藏起来、第一页的页码标成当前页：分页脚本只在点页码时才改，打开页面时不跳动
-        hidden = " hidden" if number > 1 else ""
-        current = ' aria-current="page"' if number == 1 else ""
-        groups.append(f'<div data-blog-page="{number}"{hidden}>{cards}</div>')
-        links.append(f'<a href="#blog-p{number}"{current}>{number}</a>')
-    nav = ''
-    if len(links) > 1:
-        # 没有脚本时分页不起作用：把所有页都显示出来，页码藏起来（只在禁用脚本时生效，不会闪）
-        nav = ('<nav aria-label="条目分页">' + " ".join(links) + '</nav>'
-               '<noscript><style>.category-listing [data-blog-page][hidden]{display:grid;margin-top:.4rem}'
-               '.category-listing nav{display:none}</style></noscript>')
-    return '<div class="category-listing">' + "".join(groups) + nav + '</div>'
+        cards.append(f'<div class="blog-post" data-date="{escape(date)}" data-created="{escape(created)}"><div class="gg-entry__body">'
+                     f'<small class="post-section"><time datetime="{escape(date)}">{escape(date.partition(" ")[0])}</time></small>'
+                     f'<h3><a href="{url}">{title}</a></h3><p>{desc}</p>'
+                     f'<div class="post-tags">{tags}</div></div></div>')
+    button, panel = render_filter(entries)
+    tools = ('<div class="gg-listing__tools"><div class="gg-button-group gg-button-group--s" role="group" aria-label="排序">'
+             f'<button type="button" aria-pressed="true" data-gg-order="date">最近更新{ARROW}</button>'
+             f'<button type="button" aria-pressed="false" data-gg-order="created">创建时间{ARROW}</button></div>'
+             f'{button}<span class="gg-listing__count">{len(cards)} 篇</span></div>{panel}')
+    more = ""
+    if len(cards) > LISTING_SHOWN:
+        more = (f'<button type="button" class="gg-btn gg-btn--tonal gg-listing__more" data-gg-listing-more>'
+                f'显示更多（还有 {len(cards) - LISTING_SHOWN} 篇）</button>')
+    return (f'<div class="category-listing gg-listing" data-gg-initial>{tools}'
+            f'<div class="gg-listing__list" data-blog-page="1">{"".join(cards)}</div>{more}</div>')
+
+
+HEADING = re.compile(r"^## +(.+?)(?:\s*\{:?[^}]*\})?\s*$")
+
+
+def render_section_top(category, lines):
+    """板块首页第一屏：只搜本板块的搜索栏；清单后面还有别的小节时，给出跳过去的按钮。"""
+    info = sections().get(category, {})
+    name = escape(info.get("title") or category)
+    jumps = []
+    after = comment = False
+    for line in lines:
+        if "<!--" in line:
+            comment = True
+        if not comment:
+            if MARKER.fullmatch(line):
+                after = True
+            elif after and (heading := HEADING.match(line)):
+                text = heading[1].strip()
+                jumps.append(f'<a class="gg-icon-btn gg-icon-btn--label gg-jump" href="#{slugify(case="lower")(text, "-")}">'
+                             f'{escape(text)}{ARROW}</a>')
+        if "-->" in line:
+            comment = False
+    nav = f'<nav class="gg-section-top__jumps" aria-label="跳到清单后面的内容">{"".join(jumps)}</nav>' if jumps else ""
+    return (f'<div class="gg-section-top"><a href="../catalog.html#catalog-{escape(category)}" class="gg-searchbar" data-gg-search-open '
+            f'data-gg-search-section="{escape(category)}" data-gg-search-name="{name}">{SEARCH_ICON}'
+            f'<span>搜索{name}板块的 {len(listed_entries(category))} 个条目</span></a>{nav}</div>')
 
 
 class CategoryListings(Preprocessor):
     def run(self, lines):
+        # 板块首页（docs/<板块>/index.md，含有本板块的条目清单）的第一屏
+        own = next((found[2] for line in lines if (found := MARKER.fullmatch(line)) and not found[1]), None)
+        top = self.md.htmlStash.store(render_section_top(own, lines)) if own else None
         for index, line in enumerate(lines):
             if "{{ " in line and COUNTS.search(line):
                 line = lines[index] = COUNTS.sub(lambda found: count(found[1]), line)
@@ -213,7 +282,7 @@ class CategoryListings(Preprocessor):
             if match:
                 html = render_listing(match[2])
                 lines[index] = (match[1] or "") + self.md.htmlStash.store(html)
-        return lines
+        return [top, "", *lines] if top else lines
 
 
 class ListingExtension(Extension):

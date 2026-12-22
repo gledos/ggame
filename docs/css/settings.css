@@ -286,7 +286,8 @@ html:has(#gg-settings[open]) { overflow: hidden; }
 }
 .gg-expand > div { min-height: 0; overflow: hidden; }
 [data-gg-theme=custom] .gg-color-fields,
-[data-gg-font=custom] .gg-font-fields {
+[data-gg-font=custom] .gg-font-fields,
+.gg-expand--open {   /* 板块首页的标签筛选（js/category-listing.js） */
     grid-template-rows: 1fr;
     opacity: 1;
     visibility: visible;
@@ -295,7 +296,7 @@ html:has(#gg-settings[open]) { overflow: hidden; }
     .gg-expand {
         transition: grid-template-rows .22s cubic-bezier(.4, 0, .2, 1), opacity .14s ease-in, visibility .22s;
     }
-    [data-gg-theme=custom] .gg-color-fields, [data-gg-font=custom] .gg-font-fields {
+    [data-gg-theme=custom] .gg-color-fields, [data-gg-font=custom] .gg-font-fields, .gg-expand--open {
         transition: grid-template-rows .32s cubic-bezier(.2, 0, 0, 1), opacity .2s .05s ease-out;
     }
 }
