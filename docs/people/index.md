@@ -9,7 +9,6 @@ tags:
 dateCreated: "2021-08-12T21:09:51"
 exclude_from_blog: true
 icon: material/human
-search_aliases: [Canna, 神楽七奈, 神乐七奈, Kagura Nana, 花园Serena, 花園セレナ, John Cena, 约翰·塞纳, 約翰希南, 赵喜娜, 李云迪]
 ---
 
 ## 前言
