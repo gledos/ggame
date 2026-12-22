@@ -55,6 +55,15 @@
     return 4;
   }
 
+  // ---------- 彩蛋 ----------
+  // 搜索词去掉首尾空格后和键完全相等时，不查索引，结果区只显示这句话。
+  // 值是节点列表：字符串，或 [文字, 站内路径] 表示链接。再加一条就多写一行。
+  const EGGS = new Map([
+    ["92a054", ["根据", ["相关法律法规", "censorship/index.html#相关法律"], "该内容不予显示"]],
+  ]);
+  const eggNodes = parts => parts.map(part => typeof part === "string" ? part :
+    Object.assign(document.createElement("a"), { textContent: part[0], href: asset(part[1]) }));
+
   // ---------- 文本处理 ----------
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -159,7 +168,7 @@
 
     // 结果链接在 Shadow DOM 里，Zensical 的 navigation.instant 认不出来，会整页重载。
     // 普通点击时关掉对话框，换成在页面里点一个同地址的链接，让它走局部更新。
-    ui.list.addEventListener("click", e => {
+    ui.scroller.addEventListener("click", e => {
       const a = e.target.closest("a[href]");
       if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
@@ -270,6 +279,17 @@
     state.results = [];
     state.query = query.trim();
     ui.examples.hidden = Boolean(state.query || state.tags.size);
+    const egg = EGGS.get(state.query);
+    ui.scroller.classList.toggle("egg", Boolean(egg));
+    if (egg) {
+      state.active = -1;
+      ui.input.removeAttribute("aria-activedescendant");
+      ui.list.replaceChildren();
+      ui.scroller.scrollTop = 0;
+      ui.status.replaceChildren(...eggNodes(egg));
+      renderTags();
+      return;
+    }
     const { pagefind, titles } = await load();
     if (seq !== state.seq) return;
     const filters = state.tags.size ? { tag: [...state.tags] } : {};
