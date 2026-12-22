@@ -1,5 +1,6 @@
 /*
- * 让不支持 JPEG XL 或 AV1 的浏览器也能看本站的图片和视频；正文图片提前两屏开始下载。
+ * 让不支持 JPEG XL 或 AV1 的浏览器也能看本站的图片和视频；正文图片提前两屏开始下载，
+ * 内容选项卡里还没显示的图片也提前加载。
  *
  * - JPEG XL：页面上有 .jxl 图片时加载 jxl-rs-polyfill。浏览器能原生解码时它什么也不做，
  *   也不会下载 WASM；不能时用 WASM 解码成 PNG 显示。
@@ -160,7 +161,50 @@
     });
   }
 
-  function start() { preloadImages(); startJxl(); startVideos(); }
+  // ── 选项卡里的图片 ─────────────────────────────────────────────────────
+  // 没选中的选项卡是 display: none，里面的图片要等切过去才开始加载，切换时会空一下、版面跟着跳。
+  // 所以选项卡快到屏幕里时，先把点一下就会看到的图片加载好；鼠标移到标签上、手指按下、键盘聚焦时再补一次。
+  // 嵌套的选项卡只加载每个子选项卡的第一张，切过去后它自己进入屏幕，再加载其余的。
+  // decoding 改成 sync：异步解码时，已经下载好的图片刚显示出来也会先空一帧。
+  function preloadTab(block) {
+    if (!block) return;
+    block.querySelectorAll("img").forEach(function (img) {
+      for (var inner = img.closest(".tabbed-block"); inner && inner !== block; inner = inner.parentElement.closest(".tabbed-block")) {
+        if (inner.previousElementSibling) return;
+      }
+      img.decoding = "sync";
+      img.loading = "eager";
+    });
+  }
+
+  function tabBlock(target) {
+    var label = target.closest && target.closest(".tabbed-labels > label");
+    if (!label) return null;
+    var index = Array.prototype.indexOf.call(label.parentElement.children, label);
+    return label.closest(".tabbed-set").querySelector(":scope > .tabbed-content").children[index];
+  }
+  ["pointerover", "pointerdown", "focusin"].forEach(function (type) {
+    document.addEventListener(type, function (e) { preloadTab(tabBlock(e.target)); }, { passive: true });
+  });
+
+  var tabWatcher = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      tabWatcher.unobserve(entry.target);
+      entry.target.querySelectorAll(":scope > .tabbed-content > .tabbed-block").forEach(preloadTab);
+    });
+  }, { rootMargin: "50% 0px" }) : null;
+
+  function watchTabs() {
+    if (!tabWatcher) return;
+    tabWatcher.disconnect();
+    if (navigator.connection && navigator.connection.saveData) return;  // 开了省流量：只在碰到标签时加载
+    document.querySelectorAll(".md-content .tabbed-set").forEach(function (set) {
+      if (set.querySelector("img")) tabWatcher.observe(set);
+    });
+  }
+
+  function start() { preloadImages(); watchTabs(); startJxl(); startVideos(); }
   // 开了 navigation.instant 后，点站内链接只替换正文，要在每次换页后重新处理新页面的媒体
   if (window.document$) window.document$.subscribe(start);
   else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
