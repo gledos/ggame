@@ -6,7 +6,7 @@
   which holds the page title; reading them here lets the search box rank without
   downloading a fragment per result. Aliases come from the page's `search_aliases`
   front matter (overrides/partials/path.html).
-- synonyms: groups from search-synonyms.txt -> [[terms], [ids of pages that contain
+- synonyms: groups from scripts/search-synonyms.txt -> [[terms], [ids of pages that contain
   any of them]]. Pagefind splits "Wi-Fi" into "wi" and "fi" and also returns pages
   that merely contain both; the id list lets the search box drop those.
 """
@@ -20,7 +20,7 @@ site = root / "site"
 HEADER = b"pagefind_dcd"   # Pagefind's marker before the JSON in each fragment
 
 groups = []
-for line in (root / "search-synonyms.txt").read_text(encoding="utf-8").splitlines():
+for line in (Path(__file__).with_name("search-synonyms.txt")).read_text(encoding="utf-8").splitlines():
     terms = [term.strip() for term in line.split("#")[0].split(",") if term.strip()]
     if len(terms) > 1:
         # 英文写法要从词首开始：car 不算在 oscar 里
