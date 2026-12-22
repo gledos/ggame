@@ -13,6 +13,12 @@
 // 别名（front matter 的 search_aliases）按同样的办法分档，排在同档的标题后面。
 // 搜索词等于板块首页的小标题，或等于小标题的别名（data-search-aliases）时，这一节排在最前，
 // 只让位给标题或别名相同的页面。
+//
+// 板块内搜索：入口带 data-gg-search-section="文件夹" 和 data-gg-search-name="板块名" 时，输入框前面出现
+// 「板块名 ×」，只搜这个板块（Pagefind 的筛选项 section，由 scripts/mark_pagefind_body.py 写入）；点掉就改搜全站。
+//
+// 加载反馈：150 毫秒内有结果就直接显示；更慢时输入框下面出现进度条，知道数量后先显示数量和骨架行；
+// 往下滚加载下一批时进度条在列表底部；网络出错时保留搜索词，给出重试按钮。
 (() => {
   "use strict";
 
@@ -21,6 +27,8 @@
 
   const PAGE_SIZE = 10;        // 每次渲染的页面数
   const SUB_RESULTS = 2;       // 每个页面下面最多列出几个小节
+  const SLOW_MS = 150;         // 超过这么久还没有结果，才显示加载反馈（太早显示会一闪而过）
+  const SKELETONS = 3;         // 骨架行最多几行
   const base = __md_scope;  // 主题已处理各级目录和 404 页的根路径
   const asset = path => new URL(path, base).href;
 
@@ -30,19 +38,25 @@
   // ---------- Pagefind ----------
 
   let engine;                  // Promise<{ pagefind, pages, synonyms, sections }>
+  let failures = 0;
   function load() {
     engine ??= (async () => {
-      const pagefind = await import(asset("pagefind/pagefind.js"));
+      // 浏览器会记住加载失败的模块，同一个地址再试还是失败；失败过就换个参数，重新加载一份
+      const pagefind = await import(asset("pagefind/pagefind.js" + (failures ? `?retry=${failures}` : "")));
       await pagefind.options({ excerptLength: 40 });
       const [{ pages = {}, synonyms = [], sections = {} }] = await Promise.all([
-        fetch(asset("pagefind/titles.json")).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+        fetch(asset("pagefind/titles.json")).then(r => r.ok ? r.json() : {}),
         pagefind.init(),
       ]);
       return { pagefind, pages, synonyms, sections };
     })();
-    engine.catch(() => { engine = undefined; });
-    return engine;
+    const attempt = engine;
+    attempt.catch(() => { if (engine === attempt) { engine = undefined; failures++; } });
+    return attempt;
   }
+  // 索引分片下载失败时，Pagefind 不报错，只当作没有结果。所以没有结果时先确认网络是通的（不通就抛出错误）
+  const checkNetwork = () => fetch(asset("pagefind/pagefind-entry.json"), { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); });
 
   // 忽略大小写、空格和连字符：Wi-Fi、WiFi、wi fi 算同一个词
   const norm = s => s.toLowerCase().replace(/[\s\-‐‑]+/g, "");
@@ -150,7 +164,7 @@
   // ---------- 界面 ----------
 
   let ui;                      // 懒建立：第一次打开时
-  const state = { query: "", marks: [], direct: new Set(), tags: new Set(), results: [], shown: 0, seq: 0, active: -1 };
+  const state = { query: "", marks: [], direct: new Set(), tags: new Set(), section: null, results: [], shown: 0, seq: 0, active: -1 };
 
   function build() {
     const host = document.createElement("div");
@@ -165,10 +179,11 @@
           <div class="w">
             <div class="k">
               <button type="button" class="e" data-close aria-label="关闭搜索">${ICON_BACK}</button>
-              <div class="c"><input type="text" name="search" role="combobox" aria-label="搜索" aria-autocomplete="list"
+              <div class="c"><button type="button" class="scope" data-scope hidden></button><input type="text" name="search" role="combobox" aria-label="搜索" aria-autocomplete="list"
                 aria-controls="gg-results" aria-expanded="false" autocapitalize="off" autocomplete="off" autocorrect="off"
                 spellcheck="false" placeholder="搜索" dir="auto"></div>
               <button type="button" class="e" data-filters aria-label="筛选" aria-controls="gg-filters" aria-expanded="false">${ICON_FILTER}</button>
+              <div class="bar" data-bar aria-hidden="true" hidden></div>
             </div>
             <div class="a" tabindex="-1">
               <div class="u" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -179,6 +194,7 @@
                 <button type="button">游戏版号</button>
               </div>
               <ol class="f" id="gg-results" role="listbox" aria-label="搜索结果"></ol>
+              <div class="next" data-next hidden></div>
               <div class="z"></div>
             </div>
           </div>
@@ -208,6 +224,7 @@
       dialog: $("dialog"), backdrop: $(".s"), panel: $(".n"), input: $("input"),
       examples: $(".examples"), status: $(".u"), list: $(".f"), scroller: $(".a"), sentinel: $(".z"),
       filters: $(".o"), tagList: $(".F"), filterButton: $("[data-filters]"),
+      scope: $("[data-scope]"), bar: $("[data-bar]"), next: $("[data-next]"),
       isStyled: () => styled, whenStyled,
     };
 
@@ -232,17 +249,29 @@
       proxy.remove();
     });
 
-    let timer;
+    ui.scope.addEventListener("click", () => {
+      setSection(null);
+      ui.input.focus();
+      search(ui.input.value);
+    });
+    ui.scroller.addEventListener("click", e => {
+      const action = e.target.closest("button[data-action]")?.dataset.action;
+      if (!action) return;
+      if (action === "everywhere") setSection(null);
+      ui.input.focus();
+      action === "more" ? renderMore() : search(ui.input.value);
+    });
+
     ui.examples.addEventListener("click", e => {
       const button = e.target.closest("button");
       if (!button) return;
-      clearTimeout(timer);
       ui.input.value = button.textContent;
       ui.input.focus();
       search(ui.input.value);
     });
     ui.input.addEventListener("input", () => {
       clearTimeout(timer);
+      state.enter = false;
       timer = setTimeout(() => search(ui.input.value), 120);
     });
     ui.input.addEventListener("keydown", onKey);
@@ -263,8 +292,17 @@
     });
 
     new IntersectionObserver(entries => {
-      if (entries.some(e => e.isIntersecting)) renderMore();
+      if (entries.some(e => e.isIntersecting) && state.stalled !== state.seq && !isBusy()) renderMore();
     }, { root: ui.scroller, rootMargin: "200px" }).observe(ui.sentinel);
+  }
+
+  // 只搜某个板块：{ folder, name }，null 是全站
+  function setSection(section) {
+    state.section = section;
+    ui.scope.hidden = !section;
+    ui.scope.textContent = section?.name || "";
+    ui.scope.setAttribute("aria-label", section ? `只搜「${section.name}」板块，按下改搜全站` : "");
+    ui.input.placeholder = section ? `搜索${section.name}板块` : "搜索";
   }
 
   function setFiltersOpen(open) {
@@ -283,8 +321,10 @@
     load();
   }
 
-  function open() {
+  function open(section = null) {
     prepare();
+    const moved = section?.folder !== state.section?.folder;
+    setSection(section);
     clearTimeout(closeTimer);
     closeTimer = null;
     ui.dialog.toggleAttribute("data-gg-reduce", document.documentElement.hasAttribute("data-gg-reduce"));
@@ -300,7 +340,7 @@
     }
     ui.input.focus();
     ui.input.select();
-    if (!state.results.length) search(ui.input.value);
+    if (moved || !state.results.length) search(ui.input.value);
   }
 
   function close() {
@@ -313,29 +353,76 @@
 
   // ---------- 搜索 ----------
 
+  let timer;                   // 停止输入 120 毫秒后才搜
+  let slowTimer = null;        // 正在等结果（已显示或将要显示加载反馈）
+  const isBusy = () => slowTimer !== null;
+
+  // 连续输入时不重新计时：网络慢时每个字都会重新搜，重新计时的话就一直看不到反馈
+  function startBusy() {
+    if (isBusy()) return;
+    slowTimer = setTimeout(() => {
+      ui.bar.hidden = false;
+      ui.list.classList.add("busy");
+      ui.status.textContent = state.ready ? "正在搜索…" : "正在加载搜索索引…";
+      showCount();
+    }, SLOW_MS);
+  }
+  function stopBusy() {
+    clearTimeout(slowTimer);
+    slowTimer = null;
+    ui.bar.hidden = true;
+    ui.list.classList.remove("busy");
+  }
+
+  // 已经知道数量、内容还没到：显示数量和骨架行。没到 150 毫秒就先不动，内容很快会到
+  function showCount() {
+    if (!state.pending || ui.bar.hidden) return;
+    ui.examples.hidden = true;
+    ui.status.textContent = state.summary;
+    ui.list.classList.remove("busy");
+    ui.list.innerHTML = '<li class="skeleton" role="presentation" aria-hidden="true"><i></i><i></i><i></i></li>'
+      .repeat(Math.min(SKELETONS, state.results.length));
+    ui.scroller.scrollTop = 0;
+  }
+
+  const actionButton = (action, text) => {
+    const button = Object.assign(document.createElement("button"), { type: "button", textContent: text });
+    button.dataset.action = action;
+    return button;
+  };
+
   function unavailable(seq) {
     if (seq !== state.seq) return;
+    stopBusy();
+    state.enter = false;
+    state.pending = false;
     state.results = [];
+    ui.examples.hidden = true;
     ui.list.replaceChildren();
     const link = document.createElement("a");
     link.href = document.querySelector("a[data-gg-search-open]").href;
     link.textContent = "浏览条目索引";
-    ui.status.replaceChildren("全文搜索暂时不可用。", link);
+    ui.status.replaceChildren("搜索没有加载出来，可能是网络不通。", actionButton("retry", "重试"), link);
   }
 
   function search(query) {
+    clearTimeout(timer);
     const seq = ++state.seq;
     runSearch(query, seq).catch(() => unavailable(seq));
   }
 
   async function runSearch(query, seq) {
     state.results = [];
+    state.pending = false;
     state.query = query.trim();
+    ui.next.hidden = true;
     ui.input.setAttribute("aria-expanded", "false");
-    ui.examples.hidden = Boolean(state.query || state.tags.size);
+    ui.examples.hidden = Boolean(state.query || state.tags.size || state.section);
     const egg = EGGS.get(state.query);
     ui.scroller.classList.toggle("egg", Boolean(egg));
     if (egg) {
+      stopBusy();
+      state.enter = false;
       state.active = -1;
       ui.input.removeAttribute("aria-activedescendant");
       ui.list.replaceChildren();
@@ -344,14 +431,25 @@
       renderTags();
       return;
     }
+    startBusy();
     const index = await load(), { pagefind, pages } = index;
+    state.ready = true;
     if (seq !== state.seq) return;
-    const filters = state.tags.size ? { tag: [...state.tags] } : {};
+    const filters = {};
+    if (state.tags.size) filters.tag = [...state.tags];
+    if (state.section) filters.section = state.section.folder;
     const sectionHits = matchSections(index.sections, state.query);
     let response;
-    if (state.query) response = await searchAll(index, state.query, filters, sectionHits);
-    else if (state.tags.size) response = await pagefind.search(null, { filters });
-    const totals = response ? null : await pagefind.filters();
+    let totals;                         // 没有搜索词时，筛选栏里各标签的数量
+    if (state.query) {
+      response = await searchAll(index, state.query, filters, sectionHits);
+      if (!response.results.length && seq === state.seq) {
+        await checkNetwork();
+        response = await searchAll(index, state.query, filters, sectionHits);   // 刚才没下载到的分片会重新下载
+      }
+    } else if (state.tags.size) response = await pagefind.search(null, { filters });
+    else if (state.section) totals = countTags((await pagefind.search(null, { filters })).results, pages);
+    else totals = (await pagefind.filters()).tag;
     if (seq !== state.seq) return;      // 输入已经变了
 
     const results = response?.results || [];
@@ -374,35 +472,70 @@
     state.shown = 0;
     state.active = -1;
     ui.input.removeAttribute("aria-activedescendant");
+    renderTags(response ? countTags(results, pages) : totals);
+    const where = state.section ? `在「${state.section.name}」里` : "";
+    state.summary = `${where}找到 ${results.length} 个页面`;
+    if (results.length) {
+      state.pending = true;
+      showCount();
+      await renderMore();
+      return;
+    }
+    stopBusy();
+    state.enter = false;
     ui.list.replaceChildren();
     ui.scroller.scrollTop = 0;
-    ui.status.textContent = response
-      ? (results.length ? `找到 ${results.length} 个页面` : "没有找到符合条件的页面")
-      : "";
-    renderTags(response ? countTags(results, pages) : totals?.tag);
-    await renderMore();
+    ui.status.replaceChildren(...!response ? (where ? [`输入关键词，只${where}搜索`] : [])
+      : [`${where}没有找到符合条件的页面`, ...(where ? [actionButton("everywhere", "搜索全站")] : [])]);
   }
 
   let rendering;  // 旧查询仍在加载时，新查询也要能开始渲染
   async function renderMore() {
     if (rendering === state.seq || state.shown >= state.results.length) return;
     rendering = state.seq;
-    const seq = state.seq;
+    const seq = state.seq, first = state.shown === 0;
+    // 第一批的反馈在 startBusy()；后面几批的进度条在列表底部
+    const nextTimer = first ? null : setTimeout(() => {
+      if (seq !== state.seq) return;
+      ui.next.replaceChildren(Object.assign(document.createElement("div"), { className: "bar" }));
+      ui.next.hidden = false;
+    }, SLOW_MS);
     const batch = state.results.slice(state.shown, state.shown + PAGE_SIZE);
     let pages;
     try {
       pages = await Promise.all(batch.map(r => r.data()));
     } catch {
-      unavailable(seq);
+      clearTimeout(nextTimer);
+      if (rendering === seq) rendering = undefined;
+      if (first) unavailable(seq);
+      else if (seq === state.seq) {
+        ui.next.replaceChildren("后面的结果没有加载出来。", actionButton("more", "重试"));
+        ui.next.hidden = false;
+        state.stalled = seq;            // 等点「重试」，不要一滚动就反复请求
+      }
       return;
     }
+    clearTimeout(nextTimer);
     if (seq !== state.seq) return;
     rendering = undefined;
+    ui.next.hidden = true;
+    if (first) {
+      stopBusy();
+      state.pending = false;
+      ui.list.replaceChildren();
+      ui.scroller.scrollTop = 0;
+      ui.status.textContent = state.summary;
+    }
     state.shown += batch.length;
     const html = pages.map((page, i) => batch[i].section ? renderSection(page, batch[i].section) : renderPage(page, batch[i].id)).join("");
     ui.list.insertAdjacentHTML("beforeend", html);
     ui.input.setAttribute("aria-expanded", "true");
     if (state.active === -1 && ui.list.querySelector("a")) setActive(0);
+    if (state.enter) {                  // 结果出来之前就按了回车
+      state.enter = false;
+      links()[0]?.click();
+      return;
+    }
     // 结果太少、没撑满滚动区时，哨兵一直可见，IntersectionObserver 不会再触发
     if (ui.scroller.scrollHeight <= ui.scroller.clientHeight + 200) renderMore();
   }
@@ -498,6 +631,17 @@
     if (e.isComposing) return;           // 输入法正在选字
     if (e.key === "ArrowDown") { setActive(state.active + 1); e.preventDefault(); }
     else if (e.key === "ArrowUp") { setActive(state.active - 1); e.preventDefault(); }
+    else if (e.key === "Backspace" && state.section && !ui.input.value) {
+      e.preventDefault();
+      setSection(null);
+      search("");
+    }
+    else if (e.key === "Enter" && ui.input.value.trim() && (isBusy() || ui.input.value.trim() !== state.query)) {
+      // 列表还是上一个词的结果：等新结果出来再打开第一条
+      e.preventDefault();
+      if (ui.input.value.trim() !== state.query) search(ui.input.value);
+      state.enter = true;
+    }
     else if (e.key === "Enter") {
       const a = links()[state.active];
       if (a) { e.preventDefault(); a.click(); }
@@ -511,7 +655,8 @@
     if (!opener || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     e.stopPropagation();  // 在即时导航接管索引链接之前打开搜索
-    open();
+    const { ggSearchSection: folder, ggSearchName: name } = opener.dataset;
+    open(folder ? { folder, name } : null);
   }, true);
   for (const button of document.querySelectorAll("[data-gg-search-open]")) {
     button.addEventListener("pointerenter", prepare, { once: true });

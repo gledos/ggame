@@ -378,6 +378,15 @@
 /* 按下时角变方一点 */
 .md-typeset .gg-button-group button:active { border-radius: var(--gg-radius-s); }
 
+/* 小一号的按钮组（板块首页条目清单的排序），和一般按钮同高。--gg-btn-m 在这里改小，上面的圆角跟着变 */
+.md-typeset .gg-button-group--s { --gg-btn-m: var(--gg-btn-s); }
+.md-typeset .gg-button-group--s button { padding: 0 .9rem; }
+
+/* 排序方向的箭头：只在选中的按钮上出现；向下是从新到旧，倒序时转成向上 */
+.md-typeset .gg-sort-arrow { flex: none; width: .9rem; height: .9rem; margin-left: .25rem; fill: currentcolor; transition: transform var(--gg-motion-shape); }
+.md-typeset .gg-button-group button:not([aria-pressed=true]) .gg-sort-arrow { display: none; }
+.md-typeset .gg-button-group button[data-ascending] .gg-sort-arrow { transform: rotate(180deg); }
+
 /* -------------------- 标签（.gg-tag-chip） --------------------
    全站的标签都用这一种：条目标题下（overrides/partials/tags.html）、标签页的筛选标签（scripts/tags_page.py）、
    板块清单每一行里（extensions/category_listing.py）。MD3 的带边框小标签：小圆角、浅色边框，前面一个浅色的 #，

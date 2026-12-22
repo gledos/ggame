@@ -409,5 +409,5 @@ rt {
 
 /* 存档和无脚本页面仅显示能直接使用的入口。 */
 html:is(.no-js, [data-gg-archive]) :is(.gg-consent-link, .gg-counter, [data-gg-random]),
-html[data-gg-archive] .category-listing nav,
+html[data-gg-archive] :is(.gg-listing__tools, .gg-listing__more),
 html.no-js :is(.gg-settings-open, .gg-tags__tools) { display: none !important; }
