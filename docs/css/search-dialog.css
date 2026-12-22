@@ -53,3 +53,10 @@
 .i mark { background: var(--gg-tertiary-container); color: var(--gg-on-tertiary-container); border-radius: 3px; }
 .i mark u { text-decoration: none; }
 [data-gg-reduce].r, [data-gg-reduce].r * { transition: none !important; }
+
+/* 彩蛋（search.js 的 EGGS）：结果区中央只有一句话。结果不足时的「浏览条目索引」链接共用链接样式。 */
+.u a { color: var(--gg-link); text-decoration: underline; text-underline-offset: .2em; border-radius: 4px; }
+.u a:focus-visible { outline: var(--gg-focus-ring); outline-offset: 2px; }
+.a.egg { display: grid; place-items: center; }
+.a.egg > :not(.u) { display: none; }
+.a.egg .u { margin: 0; padding: 18px; color: var(--gg-on-surface-variant); font-size: 16px; text-align: center; }
