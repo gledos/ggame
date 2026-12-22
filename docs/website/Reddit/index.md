@@ -12,6 +12,10 @@ dateCreated: "2021-01-05T14:17:15"
 
 > [!summary inline end]+ Reddit
 >
+> ![Reddit 标志](https://media.gledos.science/ggame/website/Reddit/logo.svg#only-light){ data-footnote="logo" }
+> ![Reddit 标志](https://media.gledos.science/ggame/website/Reddit/logo-white.svg#only-dark){ data-footnote="logo" }
+> {: id="fnref:logo" }
+>
 > <div markdown=1 class="infobox">
 >
 > | 名称     | Reddit |
@@ -45,3 +49,5 @@ Reddit 是美国的社交新闻和讨论平台。[^57534] 用户可以在不同�
 [^9wedn]: MEOWXOB, 《[reddit好像被墙了，是不是](https://old.reddit.com/r/Bilibili/comments/99wedn/reddit好像被墙了是不是/)》, Reddit, 2018-08-24.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210105141044/https://old.reddit.com/r/Bilibili/comments/99wedn/reddit好像被墙了是不是/)）
 
 [^57534]: pigsrollaroundinthem, 《[Reddit 被屏蔽](https://www.solidot.org/story?sid=57534)》, Solidot, 2018-08-11.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20180812114511/https://www.solidot.org/story?sid=57534)）
+
+[^logo]: *[File:Reddit logo 2023.svg](https://en.wikipedia.org/wiki/File:Reddit_logo_2023.svg)*, Wikipedia.（参照 2026-12-22, [浅色固定版本](https://en.wikipedia.org/w/index.php?title=File:Reddit_logo_2023.svg&oldid=1381313382)、[深色固定版本](https://en.wikipedia.org/w/index.php?title=File:Reddit_logo_2023_%28Dark_Mode%29.svg&oldid=1392288068)）
