@@ -1271,7 +1271,47 @@ img-comparison-slider.rendered [slot=second] { display: unset; }
 
 .md-typeset .tabbed-labels > label { font-weight: var(--gg-weight-label); border-radius: var(--gg-radius-s) var(--gg-radius-s) 0 0; transition: background-color var(--gg-motion-fast), color var(--gg-motion-fast); }
 .md-typeset .tabbed-labels > label:hover { background: var(--gg-state-hover); color: var(--gg-on-surface); }
-.md-typeset .tabbed-labels::before { height: 3px; border-radius: 3px 3px 0 0; background: var(--gg-primary); }
+/* 主题的选中文字和指示条都取 --md-default-fg-color，在标签行里换成主色 */
+.md-typeset .tabbed-labels { --md-default-fg-color: var(--gg-primary); }
+.js .md-typeset .tabbed-labels::before { height: 3px; border-radius: 3px 3px 0 0; background: var(--gg-primary); }
+
+/* 标签一行放不下时，主题在两端加的滚动按钮（.tabbed-control，不能再滚时带 hidden）。
+   MD3 Expressive 的小号色调图标按钮：圆形，按下时变成圆角方形。
+   标签在按钮下面渐隐：用遮罩而不是盖一层底色，放在正文、信息框、提示框里都合适。 */
+.md-typeset .tabbed-set > .tabbed-labels {
+    --gg-fade-prev: 0rem;
+    --gg-fade-next: 0rem;
+}
+.md-typeset .tabbed-set:has(> .tabbed-control--prev:not([hidden])) > .tabbed-labels { --gg-fade-prev: 1.6rem; }
+.md-typeset .tabbed-set:has(> .tabbed-control--next:not([hidden])) > .tabbed-labels { --gg-fade-next: 1.6rem; }
+.md-typeset .tabbed-set:has(> .tabbed-control:not([hidden])) > .tabbed-labels {
+    -webkit-mask: linear-gradient(to right, #0000 var(--gg-fade-prev), #000 calc(var(--gg-fade-prev) * 1.6), #000 calc(100% - var(--gg-fade-next) * 1.6), #0000 calc(100% - var(--gg-fade-next)));
+    mask: linear-gradient(to right, #0000 var(--gg-fade-prev), #000 calc(var(--gg-fade-prev) * 1.6), #000 calc(100% - var(--gg-fade-next) * 1.6), #0000 calc(100% - var(--gg-fade-next)));
+}
+
+.md-typeset .tabbed-control { z-index: 1; height: 2.25rem; /* 和标签行同高（不含下边框） */ align-items: center; }
+.md-typeset .tabbed-control[hidden] .tabbed-button { pointer-events: none; }
+.md-typeset .tabbed-button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.4rem;
+    height: 1.4rem;
+    margin: 0;
+    border-radius: .7rem;
+    --gg-fill: var(--gg-secondary-container);
+    background-color: var(--gg-fill);
+    color: var(--gg-on-secondary-container);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transition: background-color var(--gg-motion-fast), border-radius var(--gg-motion-shape);
+}
+.md-typeset .tabbed-button:hover { transform: none; background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); color: var(--gg-on-secondary-container); }
+.md-typeset .tabbed-button:active { border-radius: var(--gg-radius-s); }
+.md-typeset .tabbed-button::after { width: 1rem; height: 1rem; }
+.md-typeset .tabbed-button::before { content: ""; position: absolute; inset: -.3rem; } /* 手指好点一些 */
 
 /* -------------------- 页头的搜索按钮 --------------------
    胶囊形，和首页的搜索栏同一种底色。放大镜和 ⌘K 是主题用绝对定位画的，跟着调位置。 */
