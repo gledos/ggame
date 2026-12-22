@@ -106,9 +106,15 @@ body:has(.gg-hero) :is(.gg-search, .gg-search-toggle) {
     gap: .6rem;
 }
 
-/* 手机两列，平板竖屏起四列 */
+/* 手机两列，平板竖屏起四列。
+   两列时上下两组互相卡住，不等同一行里较高的那组：左列作品、审查与规则，右列平台与对象、资料与线索。
+   第 1、3 行分别按「作品」「资料与线索」的高度，中间的 1fr 行补上两列错开的部分。 */
 @media screen and (max-width: 44.984375em) {
-    .md-typeset .gg-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+    .md-typeset .gg-groups { grid-template: auto 1fr auto / repeat(2, minmax(0, 1fr)); gap: .4rem; }
+    .md-typeset .gg-groups > .wiki-group-works { grid-area: 1 / 1; }
+    .md-typeset .gg-groups > .wiki-group-actors { grid-area: 1 / 2 / span 2; }
+    .md-typeset .gg-groups > .wiki-group-control { grid-area: 2 / 1 / span 2; }
+    .md-typeset .gg-groups > .wiki-group-sources { grid-area: 3 / 2; }
 }
 
 /* 列表的尺寸都取自 md3.css 的 --gg-list-*，和最近更新、板块清单、标签页、致谢页一致 */
