@@ -13,6 +13,10 @@ icon: material/file-video
 
 可以在 [下方](#条目清单) 查看最近更新的页面，或者到左边的树状列表，进行查看条目。
 
+## 条目清单
+
+{{ blog_content video }}
+
 ## 简易内容
 
 此章节仅收录信息量少的资讯，信息量大的资讯则单独列为条目。
@@ -323,7 +327,3 @@ icon: material/file-video
 被标题与「圣光」遮挡。[^37109]
 
 [^37109]: 四十二目目, 《[败犬简中版遭遇史诗级和谐 (讨论:败犬女主太多了！ / 負けヒロインが多すぎる！)](https://web.archive.org/web/20250922145201/https://bangumi.tv/subject/topic/37109)》, bangumi, 2025-09-21. (参照 2025-09-22).
-
-## 条目清单
-
-{{ blog_content video }}

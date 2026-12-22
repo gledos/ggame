@@ -11,6 +11,14 @@ icon: material/lock-open-variant
 
 可以在 [下方](#清单) 查看最近更新的页面，或者到左边的树状列表，进行查看条目。
 
+## 清单
+
+anti-censorship 即反审查，一些破除网络审查的工具就会被收录到此版块（文件夹）。
+
+## 条目清单
+
+{{ blog_content anti-censorship }}
+
 ## 反审查概述
 
 反审查的历史悠久，曾经常见的审查是论坛的敏感词系统，绕过方法就是不说这些敏感词，比如使用拼音、首字母、谐音等方法绕过。
@@ -71,11 +79,3 @@ icon: material/lock-open-variant
 [NitroRCr/Words-away][] 是一套含有上述大部分功能的工具，能够处理各种文字。
 
 [NitroRCr/Words-away]: https://github.com/NitroRCr/Words-away
-
-## 清单
-
-anti-censorship 即反审查，一些破除网络审查的工具就会被收录到此版块（文件夹）。
-
-## 条目清单
-
-{{ blog_content anti-censorship }}

@@ -13,6 +13,10 @@ catch the wind 即捕风捉影，一些捕风捉影的事件会被收录到此�
 
 可以在 [下方](#条目清单) 查看最近更新的页面，或者到左边的树状列表，进行查看条目。
 
+## 条目清单
+
+{{ blog_content catch_the_wind }}
+
 ## 简易内容
 
 ### 香港警队的中式步操
@@ -23,7 +27,3 @@ catch the wind 即捕风捉影，一些捕风捉影的事件会被收录到此�
 [^73015]: 《[全民國家安全教育日 - 2021年度活動](https://web.archive.org/web/20220701073015/https://www.nsed.gov.hk/event/)》, 全民國家安全教育日, 2021-. (参照 2025-10-04).
 
 [^VIDEK]: 央视网, 《[[庆祝香港回归祖国25周年]香港警队今起全面采用中式步操 警务督察潘子安：每次踢正步都心情激昂](https://web.archive.org/web/20220701080404/https://tv.cctv.cn/2022/07/01/VIDEKVyJe5OZd0dWaZsjLrhS220701.shtml)》, CCTV13, 2022-07-01. (参照 2025-10-04).
-
-## 条目清单
-
-{{ blog_content catch_the_wind }}
