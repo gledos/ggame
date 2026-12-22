@@ -1,7 +1,7 @@
 ---
 title: 還願
 description: "台湾赤烛游戏的恐怖游戏《還願》，2019年2月 因一张符咒引发大陆玩家不满，从 Steam 下架，大陆发行商被吊销营业执照。2020年12月，GOG 宣布上架后数小时又取消。"
-date: "2026-12-22T20:16:02"
+date: "2026-12-22T20:16:21"
 search_aliases: [还愿, Devotion, 赤烛游戏, 赤燭遊戲, Red Candle Games, GOG]
 tags:
 - steam
@@ -12,6 +12,8 @@ dateCreated: "2021-04-22T12:22:03"
 ## 简介
 
 > [!summary inline end]+ 還願
+>
+> ![《還願》的英文标志 DEVOTION，字母上方有一缕白烟](https://media.gledos.science/ggame/game/Devotion/logo.jxl){ id="fnref:logo" data-footnote="logo" data-logo-bg="dark" }
 >
 > <div markdown=1 class="infobox">
 >
@@ -106,6 +108,8 @@ GOG 在微博和推特上宣布取消上架：
 > +   [Daniel on Twitter: "what gamers? is the gamer a leader of a country in asia?… "](https://archive.is/MiTs5 "https://twitter.com/C418/status/1339266712160653312")
 > +   [Megan Fox on Twitter: "Earlier today, it was assumed that the game SkateBIRD was coming to @GOGcom. After receiving one message from them that undercut a fellow indie dev, we have decided not to list our game in their store."](https://archive.vn/oJpGe "https://twitter.com/glassbottommeg/status/1339236952692850688")
 > +   [《還願》宣布再上市引爆小粉紅反彈 6小時後迅速「被取消」](https://web.archive.org/web/20201217064812if_/https://www.mirrormedia.mg/story/20201217insight001/)
+
+[^logo]: 《[Devotion](https://www.steamgriddb.com/logo/2236)》, SteamGridDB.（参照 2026-12-22）
 
 [^bgm]: 《[還願](https://bangumi.tv/subject/268562)》, Bangumi 番组计划.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210422065916/https://bangumi.tv/subject/268562)）
 

@@ -1,7 +1,7 @@
 ---
 title: 斯科特·约翰·莫里森
 description: "时任澳大利亚总理莫里森 2020年12月1日 在微信公众号发文回应「漫画事件」，次日被微信删除。2022年1月，这个公众号被转给福建一家公司并改名，腾讯称是账号所有权纠纷。"
-date: "2026-12-22T20:16:02"
+date: "2026-12-22T20:16:21"
 search_aliases: [莫里森, Scott Morrison, 漫画事件]
 tags:
 - 微信公众号
@@ -11,6 +11,8 @@ dateCreated: "2020-12-02T15:15:38"
 ## 简介
 
 > [!summary inline end]+ 莫里森
+>
+> ![莫里森的官方肖像，2021 年](https://media.gledos.science/ggame/people/Scott_John_Morrison/photo.jxl){ id="fnref:photo" data-footnote="photo" }
 >
 > <div markdown=1 class="infobox">
 >
@@ -65,6 +67,8 @@ dateCreated: "2020-12-02T15:15:38"
 > +   [WeChat blocks Australian PM's post | The Irrigator | Leeton, NSW](https://web.archive.org/web/20201202153544/https://www.irrigator.com.au/story/7038939/wechat-blocks-australian-pms-post/)
 > +   [WeChat blocks Australian PM's post | The Singleton Argus | Singleton, NSW](https://web.archive.org/web/20201202153549/https://www.singletonargus.com.au/story/7038939/wechat-blocks-australian-pms-post/?cs=7407)
 > +   [Australian Prime Minister Scott Morrison WeChat message to the Chinese community amid spat with Beijing](https://web.archive.org/web/20201202153534/https://gossipmantri.com/australian-prime-minister-scott-morrison-wechat-message-to-the-chinese-community-amid-spat-with-beijing/)
+
+[^photo]: Department of the Prime Minister and Cabinet, 《[Scott Morrison portrait](https://commons.wikimedia.org/wiki/File:Scott_Morrison_portrait.jpg)》, Wikimedia Commons, 2021-10-19, CC BY 3.0 AU.（参照 2026-12-22）
 
 [^abc]: *[Social media platform WeChat censors Scott Morrison's post directed at Chinese community](https://www.abc.net.au/news/2020-12-02/scott-morrison-post-censored-by-wechat-china/12944796)*, ABC News, 2020-12-02.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201202153005/https://www.abc.net.au/news/2020-12-02/scott-morrison-post-censored-by-wechat-china/12944796)）
 
