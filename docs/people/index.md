@@ -1,7 +1,7 @@
 ---
 title: 人物
 description: "人物板块按人名整理作品、账号及公共言论受到限制的记录。除独立人物条目外，也收录篇幅较短的个案与原始出处。"
-date: "2026-12-22T17:44:40"
+date: "2026-12-22T17:52:10"
 tags:
 - 新浪微博
 - youtuber
@@ -505,3 +505,19 @@ people 即人物，一些人物、昵称或者一些组织。会被收录到此�
 [^2T2A]: 《[吴亦凡被刑拘遭全网封杀，管虎连夜清空微博，曾赞吴亦凡干净单纯](https://www.163.com/dy/article/GGCVLV8S05169T2A.html)》, 网易订阅, 2021-08-02.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210805073354/https://www.163.com/dy/article/GGCVLV8S05169T2A.html)）
 
 [^0F44v]: 《[管虎的微博](https://archive.is/0F44v "https://weibo.com/u/2687868021")》, 新浪微博.（参照 2026-12-22）
+
+### 殷世航
+
+2021年5月15日，快手主播殷世航直播向女友求婚，随后带货，全程约五小时，销售额超过 4600 万元。[^GAHJ][^nbd]
+5月17日，快手说收到 23 万多条举报，指他「炒作卖货」「低俗演戏」「虚假宣传」，封禁了他的带货和直播功能。抖音随后也以违反平台规则为由，永久封禁了他的账号。[^nbd]
+据称，有快手员工在脉脉上说，封禁期是 23 万天，约合 630 年。[^GAHJ][^16213] 媒体转述的快手公告里没有写期限。[^nbd]
+
+> [!abstract]+ 相关链接
+>
+> +   [如何看待网红殷世航被封禁 23 万天，等于 630 年？为什么要封这么久？](https://web.archive.org/web/20210917022620/https://www.zhihu.com/question/459925437), 知乎.
+
+[^16213]: 张丰, 《[被封23万天，殷世航“事业”的顶峰也成为终点](https://www.bjnews.com.cn/detail/162133670914125.html)》, 新京报.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210518182953/https://www.bjnews.com.cn/detail/162133670914125.html)）
+
+[^GAHJ]: 夏晓茜, 《[被封630年的殷世航，是小丑还是商人](https://www.163.com/dy/article/GAHJI3JP05371CMM.html)》, 网易订阅.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210917023124/https://www.163.com/dy/article/GAHJI3JP05371CMM.html)）
+
+[^nbd]: 《[直播订婚变卖货！5小时吸金近半亿，800万粉丝网红被投诉23万次，账号被封](https://www.nbd.com.cn/articles/2021-05-18/1751400.html)》, 每日经济新闻, 2021-05-18.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210518082033/http://www.nbd.com.cn/articles/2021-05-18/1751400.html)）
