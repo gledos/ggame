@@ -8,8 +8,8 @@
 //   t 标签按钮（h 已选）  q 标签名  A 数量  y 筛选按钮上的角标
 //
 // 排序：Pagefind 按词频排序，标题命中的加分偏弱。构建时 scripts/pagefind_titles.py 生成
-// pagefind/titles.json（结果 id → 页面标题），这里按标题分档重排：
-// 标题等于搜索词 > 以搜索词开头 > 包含搜索词 > 包含全部词 > 其余；同档内保持 Pagefind 的顺序。
+// pagefind/titles.json（结果 id → [页面标题, 别名…]），这里按标题分档重排：
+// 标题等于搜索词 > 别名（front matter 的 search_aliases）等于搜索词 > 以搜索词开头 > 包含搜索词 > 包含全部词 > 其余；同档内保持 Pagefind 的顺序。
 (() => {
   "use strict";
 
@@ -41,12 +41,14 @@
     return engine;
   }
 
-  const norm = s => s.toLowerCase().replace(/\s+/g, "");
+  // 忽略大小写、空格和连字符：Wi-Fi、WiFi、wi fi 算同一个词
+  const norm = s => s.toLowerCase().replace(/[\s\-‐‑]+/g, "");
   const termsOf = q => q.toLowerCase().split(/\s+/).filter(Boolean);
-  function tier(title, query) {
+  function tier(title, query, aliases = []) {
     const t = norm(title), n = norm(query), terms = termsOf(query);
     if (!n) return 4;
     if (t === n) return 0;
+    if (aliases.some(a => norm(a) === n)) return .5;
     if (t.startsWith(n)) return 1;
     if (t.includes(n)) return 2;
     if (terms.length > 1 && terms.every(w => t.includes(w))) return 3;
@@ -279,7 +281,10 @@
 
     const results = response?.results || [];
     state.results = results
-      .map((result, index) => ({ result, index, tier: tier(titles[result.id] || "", state.query) }))
+      .map((result, index) => {
+        const [title = "", ...aliases] = titles[result.id] || [];
+        return { result, index, tier: tier(title, state.query, aliases) };
+      })
       .sort((a, b) => a.tier - b.tier || a.index - b.index)
       .map(entry => entry.result);
     state.shown = 0;
