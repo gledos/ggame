@@ -21,7 +21,7 @@
   {% if page.url == "catalog.html" %}
   <meta name="robots" content="noindex, follow">
   {% endif %}
-  {% include "partials/favicon-svg.html" %}
+  {% include "partials/favicons.html" %}
   {% include "partials/settings-init.html" %}
   {%- set name = page.meta.title if page.meta and page.meta.title else page.title | striptags -%}
   {%- set og_title = page.meta.seo_title if page.meta and page.meta.seo_title else name -%}
