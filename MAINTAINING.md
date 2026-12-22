@@ -88,10 +88,10 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 
 站内搜索用 [Pagefind](https://pagefind.app/)，Zensical 自带的搜索在 `mkdocs.yml` 里关掉了（`search: enabled: false`）。原生搜索每个页面都要先下载 8 MB 的 `search.json`；Pagefind 把索引切成小块，一次搜索只下载几十到一两百 KB。构建脚本在 Zensical 之后依次运行：
 
-1.  `scripts/mark_pagefind_body.py` 给每页的 `<article>` 加 `data-pagefind-body`，Pagefind 只索引正文。重定向页、404 和条目索引页没有这个标记，不进索引。不在模板里包一层 div，是因为包裹层会让主题里 `.md-content__inner>pre` 这类直接子元素样式失效。
-2.  Pagefind 按 `pagefind.yml` 生成 `site/pagefind/`（约 16 MB，随网站一起发布），约 2 秒。Pagefind 是 Rust 写的预编译程序，用 uv 从 PyPI 装固定版本（`pagefind[extended]`，extended 版带中文分词），不需要 Node；升级时改 `build-preview.sh` 里的版本号。正文全部收录，只排除标签、日期、标题旁的 `#` 这类界面元素，以及最近更新和条目清单（`.category-listing`，内容都是别的条目的标题和摘要）。旧的 `data-search-exclude` 标记（长法规提示框、`{data-search-exclude}` 小节）是原生搜索用的，Pagefind 不理会。审批名单页在 `overrides/partials/content.html` 里降权到 0.1，免得名单里的游戏名把条目页挤到后面。
+1.  `scripts/mark_pagefind_body.py` 给每页的 `<article>` 加 `data-pagefind-body`，Pagefind 只索引正文。重定向页、404、条目索引页和标签页没有这个标记，不进索引。不在模板里包一层 div，是因为包裹层会让主题里 `.md-content__inner>pre` 这类直接子元素样式失效。
+2.  Pagefind 按 `pagefind.yml` 生成 `site/pagefind/`（约 16 MB，随网站一起发布），约 2 秒。Pagefind 是 Rust 写的预编译程序，用 uv 从 PyPI 装固定版本（`pagefind[extended]`，extended 版带中文分词），不需要 Node；升级时改 `build-preview.sh` 里的版本号。正文全部收录，只排除标签、页底日期、标题旁的 `#`、首页的搜索栏、按钮和板块分类、时间线筛选按钮这类界面元素，以及最近更新和条目清单（`.category-listing`，内容都是别的条目的标题和摘要）。模板改了类名时要同步改 `pagefind.yml`：日期的类名改过一次，排除规则失效，每页的「创建」「更新」日期都进了索引（2026-12 修正）。旧的 `data-search-exclude` 标记（长法规提示框、`{data-search-exclude}` 小节）是原生搜索用的，Pagefind 不理会。审批名单页在 `overrides/partials/content.html` 里降权到 0.1，免得名单里的游戏名把条目页挤到后面。
 3.  `scripts/pagefind_titles.py` 生成 `pagefind/titles.json`（结果 id → 页面标题、别名和标签，以及同义词组）。Pagefind 按词频排序，标题命中加分偏弱，搜索框用这张表把标题命中的结果排到前面。别名写在 front matter 的 `search_aliases`，例如 WAPI 写了 `[Wi-Fi]`：搜索词和别名相同时，这一页排在最前（标题完全相同的页面仍在它前面）。比较时忽略大小写、空格和连字符。正文里没有这个词，也能靠别名找到这一页。条目有外文名、译名、简称、俗称时都可以写进去，例如 `search_aliases: [外文名, 简称]`；标题里已有的写法不用重复。
-4.  同义词写在仓库根目录的 `search-synonyms.txt`，一行一组，例如 `WiFi, Wi-Fi`。搜其中一个，会找出含有任何一种写法的页面。构建时直接在正文里核对，所以搜 Wi-Fi 不会再混进分别含有 wi 和 fi 的页面。只属于一个条目的叫法写 `search_aliases`，很多条目都会用到的不同写法才写进这个文件。
+4.  同义词写在 `scripts/search-synonyms.txt`，一行一组，例如 `WiFi, Wi-Fi`。搜其中一个，会找出含有任何一种写法的页面。构建时直接在正文里核对，所以搜 Wi-Fi 不会再混进分别含有 wi 和 fi 的页面。只属于一个条目的叫法写 `search_aliases`，很多条目都会用到的不同写法才写进这个文件。
 
 搜索框在 `docs/js/search.js`，外观仿照原生：DOM 结构和类名照搬，样式 `docs/css/search-dialog.css` 是原生那份的副本，放在 Shadow DOM 里，颜色取自主题变量，跟着亮色、暗色切换。页头按钮在 `overrides/partials/header.html`（复制自 Zensical，只改了搜索按钮），样式在 `docs/css/search.css`。筛选栏的标签来自 `overrides/partials/tags.html` 的 `data-pagefind-filter="tag"`，结果下面的路径来自 `overrides/partials/path.html` 的 `data-pagefind-meta="path"`。快捷键：Ctrl/⌘+K、`/`、`s`、`f`。升级 Zensical 后对照新版的 `partials/header.html`、`partials/tags.html` 同步这两个副本。
 
@@ -112,7 +112,6 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 +   升级 Zensical 或 GLightbox 后，只用键盘走一遍：抽屉、侧栏展开、设置、搜索、灯箱、黑幕、标签筛选、条目清单翻页。
 +   2026-12 只用 Chromium 的无障碍树和键盘操作检查过，没有用真实的读屏软件测试。
 +   黑幕只是视觉上的遮挡：读屏软件一直能直接念出里面的文字，附带说明「黑幕」，不要求先揭开。
-+   **待办**：用真实的读屏软件走一遍，至少 macOS 和 iOS 的旁白（VoiceOver），有条件再测 Windows 的 NVDA。重点听黑幕、抽屉、搜索结果、标签筛选、换页播报和图片灯箱。
 
 ### 网页存档与无脚本阅读
 
