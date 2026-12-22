@@ -1,9 +1,10 @@
 ---
 title: Niconico動畫
-description: "Niconico动画是日本多玩国公司运营的弹幕视频网站，2006年上线，首创弹幕功能。页面记录其被YouTube停止视频引用、封禁「全自动马力欧」视频及被GFW封锁等事件，并涉及超级马力欧世界自制地图的法律风险与IPS补丁规避方式。"
-date: "2022-08-01T23:11:05"
+description: "Niconico 动画是日本的弹幕视频网站。条目记录它在 2007 年被 YouTube 切断引用、2008 年大量删除「全自动马力欧」视频，以及 2010 年以来多次被 GFW 封锁和解封的经过。"
+date: "2026-12-23T01:44:04"
+search_aliases: [ニコニコ動画, niconico, N站]
 tags:
-- gfw
+  - gfw
 dateCreated: "2022-08-01T23:11:05"
 ---
 
@@ -11,80 +12,99 @@ dateCreated: "2022-08-01T23:11:05"
 
 > [!summary inline end]+ Niconico動畫
 >
-> ![Niconico動畫标志](https://media.gledos.science/ggame/website/Niconico/Niconico(Re)_2.svg#only-light)
+> ![Niconico 标志](https://media.gledos.science/ggame/website/Niconico/Niconico(Re)_2.svg#only-light){ data-footnote="logo" }
+> ![Niconico 标志](https://media.gledos.science/ggame/website/Niconico/Niconico(Re)_2_b.svg#only-dark){ data-footnote="logo" }
+> {: id="fnref:logo" align=center }
 >
-> ![Niconico動畫标志（亮色）](https://media.gledos.science/ggame/website/Niconico/Niconico(Re)_2_b.svg#only-dark)[^logo]
+> <div markdown=1 class="infobox">
 >
-> ```YAML
-> 名称: ニコニコ動画
-> 域名: nicovideo.jp
-> ```
+> | 名称 | ニコニコ動画<br>Niconico動畫 |
+> | --- | --- |
+> | 类型 | 弹幕视频网站 |
+> | 网址 | [nicovideo.jp](https://www.nicovideo.jp) |
+> | 运营者 | 多玩国（DWANGO） |
+> | 上线时间 | 2006-12-12 |
+> | GFW 状态 | [](https://en.greatfire.org/https/www.nicovideo.jp "GreatFire，2026-12-23 查询"){.gfw-blocked} blocked |
 >
-> 相似的网站：[哔哩哔哩弹幕网](/website/哔哩哔哩弹幕网.md)
+> </div>
 
-[^logo]: <https://zh.wikipedia.org/wiki/File:Niconico(Re).svg>
-
-Niconico 动画是日本多玩国公司营运的线上弹幕影片分享网站，在 2006年12月12日 推出。与 YouTube 等影片共享网站相似，但 Niconico 动画是首个提供观看者可在影片上留言并以弹幕的形式出现在影片上的功能。[^wiki_nico]
-
-[^wiki_nico]: 《[Niconico動畫](https://web.archive.org/web/20220709150319/https://zh.wikipedia.org/wiki/Niconico動畫)》, 维基百科，自由的百科全书. 2022-06-27. 参照: 2022-08-01. [Online].
+Niconico 动画是日本多玩国公司运营的视频网站，2006年12月12日 推出试验版。
+观众可以在视频上留言，留言会以弹幕的形式从画面上飘过。[^wiki_nico]
+大陆的 AcFun 和 [哔哩哔哩](哔哩哔哩弹幕网.md) 都是受它影响出现的弹幕网站。
 
 ## 被 YouTube 停止引用
 
-2007 年，原本 Niconico 动画使用的是 YouTube 的视频，[^20363081] 而 Niconico 只是一个外壳，用来同步加载弹幕，但在被 DDoS 攻击之后，YouTube 方面就不再支持 Niconico 了。[^MMITba]
-
-[^20363081]: 永井美智子, 《[ニコニコ動画に学ぶ、人気サービス開発の極意](https://web.archive.org/web/20210517204245/https://japan.cnet.com/article/20363081/)》, CNET Japan, 2007-12-12. (参照 2022-08-01).
-
-[^MMITba]: 《[ニワンゴ、動画投稿サイト開始へ・１週間内に](https://web.archive.org/web/20070228094429/http://it.nikkei.co.jp/internet/news/index.aspx?n=MMITba003026022007)》, IT-PLUS, 2007-02-26. (参照 2022-08-01).
+Niconico 起初没有自己的视频，只是在 YouTube、AmebaVision 等网站的视频上叠加评论。[^20363081]
+2007年2月，它的日浏览量达到 3000 万，因为受到网络攻击，并被 YouTube 切断连接，只好停止服务。
+2月24日，运营方 Niwango 公布了连接被切断的事，猜测原因是经由 Niconico 的访问太多。[^MMITba]
+3月，Niconico 用一周时间建成了自己的视频上传服务「SMILEVIDEO」。[^20363081]
 
 ## 封禁「全自动马力欧」的视频
 
-> [!note]+ 超级马力欧世界自制地图
->
-> NES/FC 时代的玩家已经开始反编译游戏，制作各种修改版的马力欧。来到 SNES/SFC 时代，<ruby>超级马力欧世界<rp>(</rp><rt>SMW</rt><rp>)</rp></ruby>增加了许多新的特性，并且有玩家开发了图形化的关卡编辑器 —— [Lunar Magic](https://fusoya.eludevisibility.org/lm/)，所以 SMW 成为了众多创作者活跃的游戏。
->
-> 由于 Lunar Magic 能够自定义游戏的底层逻辑，可以分别定义瓷砖与性质，大概一些比较折磨人的版本给了『<ruby>人生オワタの大冒険<rp>(</rp><rt>猫里奥</rt><rp>)</rp></ruby>』灵感吧。
->
-> 在此期间，Niconico 动画开始流行「全自动马力欧」的视频，如果是音乐，则叫做「自動マリオシーケンサ」，但受限于 SMW 的音效系统，所以通常都是需要与原曲一同播放，还可能录制多段视频一起播放，就像 [Red Zone](https://www.youtube.com/watch?v=9J89q3Lfm7M)，这是因为 SMW 的声音播放数量有限，所以多段视频就能增加同时出现的声音。[^01][^02][^03]
+「全自动马力欧」是玩家用修改过的《超级马力欧世界》制作的视频：玩家不用按键，马力欧就会被机关一路送到终点。
+有的关卡还让音效与歌曲同步，这类作品叫做「自動マリオシーケンサ」。[^01][^02]
 
-[^01]: 《[自動マリオシーケンサとは (ジドウマリオシーケンサとは) [単語記事]](https://dic.nicovideo.jp/id/190315)》, ニコニコ大百科, 2015-10-27. (参照 2022-08-01).
-[^02]: 《[全自動マリオとは (ゼンジドウマリオとは) [単語記事]](https://dic.nicovideo.jp/id/165906)》, ニコニコ大百科, 2019-05-19. (参照 2022-08-01).
+2008年5月13日，Niconico 上的大量全自动马力欧视频被同时删除。[^03]
+同年 10月，日本新闻网站 GIGAZINE 把这件事列为任天堂严格维护著作权的近例。[^giga]
 
-> [!note]+ 马力欧自制地图的法律风险与规避
+> [!note]+ 自制地图和 IPS 补丁
 >
-> SMW 的自制地图，其本质是对游戏进行反编译并修改部分内容，所以完成编辑后得到的游戏软件（ROM 文件）是存在法律风险的，直接分发的风险较高，于是分发的是 IPS 修补文件，用来给原游戏软件打上补丁。
+> 《<ruby>超级马力欧世界<rt>SMW</rt></ruby>》有玩家开发的图形化关卡编辑器 [Lunar Magic](https://fusoya.eludevisibility.org/lm/)，可以修改关卡和图块的性质，许多自制地图由此而来。
+> 『<ruby>人生オワタの大冒険<rt>猫里奥</rt></ruby>』可能也受过这类高难度地图的启发。
 >
-> IPS 被一些人认为表示的是 <ruby>International Patching System<rp>(</rp><rt>国际补丁系统</rt><rp>)</rp></ruby>，之所以没有确定，是因为这个文件格式的开发者不明……由于其存在设计上的问题，导致 16 MB 以上的文件可能不被支持，所以现在的用途很局限。[^archiveteam][^term_patch]
+> SMW 能同时播放的音效数量有限，所以音乐类视频通常与原曲一同播放，或把几段录像叠在一起，例如 [Red Zone](https://www.youtube.com/watch?v=9J89q3Lfm7M)。[^01][^03]
 >
-> 因为修补文件通常不包含原始游戏的 ROM，所以传播起来没有法律风险，不过视频就不同了，2008年5月13日，Niconico 动画上面的大量全自动马力欧被下架，这就没法规避了。[^03]
-
-[^archiveteam]: 《[IPS (binary patch format)](https://web.archive.org/web/20190212100905/http://fileformats.archiveteam.org/wiki/IPS_(binary_patch_format))》, Just Solve the File Format Problem. (参照 2022-08-01).
-
-[^term_patch]: 《[パッチ - ゲーム用語集](https://web.archive.org/web/20210302110839/http://emu.web-g-p.com/info/term/term_patch.html)》, エミュレータ情報局. (参照 2022-08-01).
-
-[^03]: 《[マリオ系一斉削除事件とは (マリオケイイッセイサクジョジケンとは) [単語記事]](https://dic.nicovideo.jp/id/3880095)》, ニコニコ大百科, 2019-12-08. (参照 2022-08-01).
+> 修改后的游戏文件（ROM）含有原游戏的内容，直接分发有侵权风险，所以作者一般只分发记录改动部分的 IPS 补丁，由玩家自己打到原游戏上。[^term_patch]
+> IPS 一般认为是 International Patching System 的缩写，格式的作者不明，也不适合用于 16 MB 以上的文件。[^archiveteam]
+> 补丁可以避开 ROM 的问题，录成视频上传后却没有类似的办法。
 
 ## 被 GFW 封禁
 
-2010年12月9日，Niconico 被 GFW 封锁，[^42232] 封锁方法是 IP 地址、域名与域名关键词过滤，时间恰好是 [2010 年诺贝尔和平奖][] 颁布时间 2010年12月10日 的前一天，所以有人认为存在相关性。
+2010年12月9日，Niconico 被 GFW 封锁，方式是封锁服务器的 IP 地址，并过滤域名关键词。[^wiki_nico]
+第二天就是 [2010 年诺贝尔和平奖](https://zh.wikipedia.org/wiki/2010年诺贝尔和平奖) 的颁奖典礼，因此有人认为封锁与获奖者刘晓波有关，也有人认为问题出在 Niconico 的直播上。[^42232]
 
-[^42232]: KAMUI, 『[中国、ニコニコ動画へのアクセスを遮断](https://web.archive.org/web/20181229075654/https://www.excite.co.jp/news/article/Slashdot_10_12_11_0342232/)』, エキサイトニュース, 2010-12-11. (参照 2023-10-13).
+2013年2月7日，大陆用户发现不用代理就能访问 Niconico，史称「二七拆墙」。
+当时正值寒假，大批用户涌入，留下大量「壮哉我大○○」、钓鱼岛之类的中文弹幕，引起争吵。[^65438]
+Niconico 英文站在 Facebook 上说，来自大陆的用户激增，英文站、日文站和台湾站都出现了中文评论，正在讨论对策，会尽量让英文站保持英文环境。[^80293]
+2月8日，Niconico 让使用简体中文系统的用户只能进入日文页面，不能切换语言，也不能发送简体中文弹幕。
+这项限制在 Niconico 再次被封锁后取消。[^65438]
 
-[2010 年诺贝尔和平奖]: https://zh.wikipedia.org/wiki/2010年诺贝尔和平奖
+2013年9月18日 起，Niconico 的视频播放页再次被封锁。[^84483]
+此后几年，网站的部分页面时通时断。2018年10月，Niconico 改用 HTTPS 域名，除直播外都能在大陆正常浏览。[^wiki_nico]
 
-2013年2月7日，Niconico 动画逐渐被 GFW 解封，史称「二七拆墙」，不过造成了 Niconico 的混乱，大量中文弹幕出现在网站中，影响了网站的正常秩序。[^65438]
+2019年3月27日，Niconico 又被全站封锁。[^wiki_nico] GreatFire 在 2026年12月 的检测结果仍是「blocked」。
 
-[^65438]: 4O74Y7, 《[二七拆墙](https://web.archive.org/web/20230902065438/https://moegirl.uk/二七拆墙)》, 萌娘百科（镜像站）, 2023-08-01. (参照 2023-10-14).
+## 相关内容
 
-2013年2月8日，Niconico 动画方面临时限制了简中用户，使其不能进入 Niconico 英文站。[^80293]
+> [!abstract]+ 相关链接
+>
+> +   [哔哩哔哩弹幕网](哔哩哔哩弹幕网.md)
+> +   [信用卡公司](/company/信用卡公司.md#niconico)：2023年11月，Niconico 暂停部分 Mastercard 付款
 
-[^80293]: Niconico, [You've probably noticed that China has officially lifted their ban on nicovideo.jp…](https://web.archive.org/web/20190217101226/https://www.facebook.com/niconicocom/posts/452875894780293), Facebook, 2013-02-07. (参照 2023-10-14).
+[^wiki_nico]: 《[Niconico動畫](https://zh.wikipedia.org/wiki/Niconico動畫)》, 维基百科, 2022-06-27.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20220709150319/https://zh.wikipedia.org/wiki/Niconico動畫)）
 
-2013年9月18日，Niconico 再次被 GFW 封锁。[^84483]
+[^20363081]: 永井美智子, 「[ニコニコ動画に学ぶ、人気サービス開発の極意](https://japan.cnet.com/article/20363081/)」, CNET Japan, 2007-12-12.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20210517204245/https://japan.cnet.com/article/20363081/)）
+
+[^MMITba]: 「[ニワンゴ、動画投稿サイト開始へ・１週間内に](http://it.nikkei.co.jp/internet/news/index.aspx?n=MMITba003026022007)」, IT-PLUS, 2007-02-26.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20070228094429/http://it.nikkei.co.jp/internet/news/index.aspx?n=MMITba003026022007)）
+
+[^01]: 《[自動マリオシーケンサとは (ジドウマリオシーケンサとは) [単語記事]](https://dic.nicovideo.jp/id/190315)》, ニコニコ大百科, 2015-10-27. (参照 2022-08-01).
+
+[^02]: 《[全自動マリオとは (ゼンジドウマリオとは) [単語記事]](https://dic.nicovideo.jp/id/165906)》, ニコニコ大百科, 2019-05-19. (参照 2022-08-01).
+
+[^03]: 《[マリオ系一斉削除事件とは (マリオケイイッセイサクジョジケンとは) [単語記事]](https://dic.nicovideo.jp/id/3880095)》, ニコニコ大百科, 2019-12-08. (参照 2022-08-01).
+
+[^giga]: 「[任天堂の著作権を侵害するとこのような『警告書』が送られてくるらしい](https://gigazine.net/news/20081017_nintendo_keikoku/)」, GIGAZINE, 2008-10-17.（参照 2026-12-23）附言：未能保存到 Internet Archive。
+
+[^term_patch]: 「[パッチ - ゲーム用語集](http://emu.web-g-p.com/info/term/term_patch.html)」, エミュレータ情報局.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20210302110839/http://emu.web-g-p.com/info/term/term_patch.html)）
+
+[^archiveteam]: *[IPS (binary patch format)](http://fileformats.archiveteam.org/wiki/IPS_%28binary_patch_format%29)*, Just Solve the File Format Problem.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20190212100905/http://fileformats.archiveteam.org/wiki/IPS_%28binary_patch_format%29)）
+
+[^42232]: KAMUI, 「[中国、ニコニコ動画へのアクセスを遮断](https://www.excite.co.jp/news/article/Slashdot_10_12_11_0342232/)」, エキサイトニュース, 2010-12-11.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20181229075654/https://www.excite.co.jp/news/article/Slashdot_10_12_11_0342232/)）
+
+[^65438]: 4O74Y7, 《[二七拆墙](https://moegirl.uk/二七拆墙)》, 萌娘百科（镜像站）, 2023-08-01.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20230902065438/https://moegirl.uk/二七拆墙)）
+
+[^80293]: Niconico, *[You’ve probably noticed that China has officially lifted their ban on nicovideo.jp…](https://www.facebook.com/niconicocom/posts/452875894780293)*, Facebook, 2013-02-07.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20190217101226/https://www.facebook.com/niconicocom/posts/452875894780293)）
 
 [^84483]: 《[Niconico動畫](https://zh.wikipedia.org/w/index.php?title=Niconico動畫&oldid=78484483#中国大陆的屏蔽)》, 维基百科，自由的百科全书. 2023-08-12. 参照: 2023-10-14. [Online].
 
-期间的某时，也许能正常使用部分功能。
-
-2018年10月，Niconico 动画开启了全站 HTTPS，所以能够正常使用。
-
-2019年3月27日，Niconico 再次被 GFW 封锁。
+[^logo]: 《[File:Niconico(Re).svg](https://zh.wikipedia.org/wiki/File:Niconico(Re).svg)》, 维基百科.（参照 2026-12-23）
