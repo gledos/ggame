@@ -1,7 +1,7 @@
 ---
 title: 游戏
 description: "按游戏查找不同发行版本的内容修改、平台下架和运营限制，收录《我的世界》《蔚蓝档案》等条目，也保留尚未单独成篇的个案。"
-date: "2026-12-21T21:26:03"
+date: "2026-12-22T20:33:07"
 dateCreated: "2021-08-12T21:08:44"
 exclude_from_blog: true
 icon: material/gamepad
@@ -149,3 +149,23 @@ app《<ruby>逆统战：烽火<rt>逆統戰：烽火</rt></ruby>》。并表示�
 2025年6月23日，北京青年报发布了赞扬该游戏的新闻，新华网也转发了此新闻。[^89cc1]
 
 [^89cc1]: 北京青年报, 《[〈情感反诈模拟器〉：以创新形式筑牢青年婚恋安全防线](https://web.archive.org/web/20250625155847/http://www.xinhuanet.com/tech/20250623/5e181eb3501041c7a4db12a729689cc1/c.html)》, 新华网, 2025-06-23. (参照 2025-06-29).
+
+### 女神异闻录5 {: data-search-aliases="Persona 5, P5R, Persona 5 Royal, 女神异闻录5皇家版" }
+
+《女神异闻录5》里有两名男同性恋配角，在新宿纠缠主角的同学坂本龙司，后来在夏威夷的海滩又出现一次。剧情涉及对高中生的拐带和性侵威胁，发售后受到批评。[^p5kt][^p5an]
+
+2020年2月，Atlus 的本地化负责人 Yu Namba 说，增强版《女神异闻录5 皇家版》的英文版修改了这些对白。原来的写法「更像掠食者」，本地化团队翻译时就觉得别扭。[^p5gs][^p5an]
+新版对白里，两人以为龙司对变装感兴趣，提出帮他找裙子；场景仍以龙司的惨叫结束。[^p5ng] 有玩家认为改得更好，也有玩家认为这只是换了一种刻板印象。[^p5ng]
+
+> [!abstract]+ 相关链接
+>
+> +   [Total War: Three Kingdoms Writer Pete Stewart: Persona 5 "RIDDLED With Outdated Thinking And Offensive Stereotypes"](https://archive.md/ZcV70 "https://boundingintocomics.com/2020/02/18/total-war-three-kingdoms-writer-pete-stewart-persona-5-riddled-with-outdated-thinking-and-offensive-stereotypes/"), Bounding Into Comics.
+> +   [Western Release Of Persona 5 Royal To Censor Scenes Featuring Two Gay Men](https://archive.md/la3ot "https://boundingintocomics.com/2020/02/18/western-release-of-persona-5-royal-to-censor-scenes-featuring-two-gay-men/"), Bounding Into Comics.
+
+[^p5kt]: *[Persona 5 Royal Is Editing Two Homophobic Scenes](https://kotaku.com/persona-5-royal-is-editing-two-homophobic-scenes-1841751118)*, Kotaku.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20260514113636/https://kotaku.com/persona-5-royal-is-editing-two-homophobic-scenes-1841751118)）
+
+[^p5an]: Lynzee Loveridge, *[Persona 5 Royal's Western Release Changes Gay Characters' Depiction](https://www.animenewsnetwork.com/interest/2020-02-17/persona-5-royal-western-release-changes-gay-characters-depiction/.156546)*, Anime News Network, 2020-02-17.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20241008053139/https://www.animenewsnetwork.com/interest/2020-02-17/persona-5-royal-western-release-changes-gay-characters-depiction/.156546)）
+
+[^p5gs]: *[Persona 5 Royal Changes Problematic Scenes, Localization Veteran Explains How](https://www.gamespot.com/articles/persona-5-royal-changes-problematic-scenes-localiz/1100-6473784/)*, GameSpot.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20241219102337/https://www.gamespot.com/articles/persona-5-royal-changes-problematic-scenes-localiz/1100-6473784/)）
+
+[^p5ng]: *[Persona 5 Royal Gay NPC Scene Alteration Revealed](https://nichegamer.com/persona-5-royal-gay-npc-scene-alteration-revealed/)*, Niche Gamer.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20250209014604/https://nichegamer.com/persona-5-royal-gay-npc-scene-alteration-revealed/)）
