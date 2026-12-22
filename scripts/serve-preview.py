@@ -1,4 +1,8 @@
-"""Serve the built Wiki locally, including its custom GitHub Pages 404 page."""
+"""Serve the built Wiki locally, including its custom 404 page.
+
+python3 scripts/serve-preview.py [端口]，默认 8765。
+"""
+import argparse
 from functools import partial
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -36,6 +40,9 @@ class PreviewHandler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="在本机预览 site/")
+    parser.add_argument("port", nargs="?", type=int, default=8765, help="端口，默认 8765")
+    port = parser.parse_args().port
     handler = partial(PreviewHandler, directory=SITE)
-    with ThreadingHTTPServer(("127.0.0.1", 8765), handler) as server:
+    with ThreadingHTTPServer(("127.0.0.1", port), handler) as server:
         server.serve_forever()
