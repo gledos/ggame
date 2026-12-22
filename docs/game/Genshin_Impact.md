@@ -10,6 +10,8 @@ dateCreated: "2020-10-10T09:06:36"
 
 > [!summary inline end]+ 原神
 >
+> ![《原神》图标](https://media.gledos.science/ggame/game/Genshin_Impact/cover.jxl){ id="fnref:poster" data-footnote="poster" }
+>
 > <div markdown=1 class="infobox">
 >
 > | 名称 | 原神<br>Genshin Impact |
@@ -146,3 +148,5 @@ PC Gamer 试过以后确认，这两个词会被屏蔽，「Putin」「Hitler」
 [^pck]: Steven Messner, *[Genshin Impact's kernel-level anti-cheat no longer runs after you close the game](https://www.pcgamer.com/genshin-impacts-kernel-level-anti-cheat-no-longer-runs-after-you-close-the-game)*, PC Gamer.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222062507/https://www.pcgamer.com/genshin-impacts-kernel-level-anti-cheat-no-longer-runs-after-you-close-the-game/)）
 
 [^trend]: *[Ransomware abuses Genshin Impact's kernel mode anti-cheat to bypass antivirus protection](https://pcgamer.com/ransomware-abuses-genshin-impacts-kernel-mode-anti-cheat-to-bypass-antivirus-protection)*, PC Gamer, 2022-08.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222062558/https://www.pcgamer.com/ransomware-abuses-genshin-impacts-kernel-mode-anti-cheat-to-bypass-antivirus-protection/)）
+
+[^poster]: 《[原神](https://bgm.tv/subject/284157)》, Bangumi 番组计划.（参照 2026-12-22）
