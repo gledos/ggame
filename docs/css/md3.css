@@ -465,6 +465,11 @@ article a:is(.gg-btn, .gg-chip, .gg-icon-btn, .gg-text-btn)::after {
 
 /* 条目的标签：在标题下面（overrides/partials/content.html），样式见上面的 .gg-tag-chip。
    标签像标题下的一段文字：贴近上面的标题，和下面的标题之间是普通段落的距离 */
+/* 手机上缩小标题，长标题少占几行；不截断，也不按字数改字号 */
+@media screen and (max-width: 44.984375em) {
+    .md-typeset h1 { margin-bottom: .8em; font-size: 1.6em; line-height: 1.25; }
+}
+
 .md-typeset h1:has(+ .md-tags) { margin-bottom: .5rem; }
 
 /* 主题给 .md-tags 另有上外边距和上内边距（为放在标题上方准备的），这里一并清掉 */
