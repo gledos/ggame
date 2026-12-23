@@ -30,32 +30,9 @@ jobs:
           path: site
           include-hidden-files: true  # site/.assetsignore
           retention-days: 7
-      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: site
-
-  deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
-    needs: build
-    runs-on: ubuntu-latest
-    concurrency:
-      group: github-pages
-      cancel-in-progress: false
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
 
   # 部署到 Cloudflare Workers 静态资源（wrangler.jsonc）。令牌存在仓库的 cloudflare 环境里，
   # 环境设成只有 master 能用：PR（包括 fork 来的）的构建读不到它，合并后才部署。
-  # 还没建这个环境或令牌时，这一步失败，不影响上面的 GitHub Pages 部署。
   deploy-cloudflare:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
     needs: build

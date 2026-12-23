@@ -228,4 +228,4 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 - 域名：`ggame.gledos.science` 在 Cloudflare 后台挂在 Worker `ggame` 上（Workers → ggame → 设置 → 域名和路由），DNS 记录由 Cloudflare 自动管理。不写进 `wrangler.jsonc`，所以令牌不需要区域权限。
 - `workers.dev` 测试地址和预览地址都关掉了（`wrangler.jsonc` 的 `workers_dev`、`preview_urls`），地址里有账户子域；CI 日志里也会把 workers.dev 地址遮掉。
 - 区域 gledos.science 开了「始终使用 HTTPS」、最低 TLS 1.2 和 0-RTT（老访客重连少等一个来回；Cloudflare 只让不改数据的请求走 0-RTT，静态网站不怕重放），对整个区域生效，包括 media.gledos.science。压缩规则见上。没开 HSTS：网站不传账号密码，http 已经会跳到 https，HSTS 开了以后很难撤回，收益不抵风险。
-- GitHub Pages 的构建和部署还留在 `ci.yml` 里，作为备用。要退回：在 Cloudflare 后台删掉 Worker 的自定义域名，再加回 `ggame` → `gledos.github.io` 的 CNAME（仅 DNS）。观察一段时间没问题后，删掉 `ci.yml` 里 GitHub Pages 的上传和部署，关掉仓库的 Pages。
+- GitHub Pages 的备用部署在 2026-12-23 删掉了，现在只发布到 Cloudflare。上线后发现问题：在 GitHub 上 revert 那个 PR，合并后会重新部署；或者在 Cloudflare 后台把 Worker 回滚到上一个版本（Workers → ggame → 部署）。`docs/CNAME` 是 Pages 时期的文件，留着给 `scripts/check_site.py` 核对域名，不会上传到 Cloudflare。

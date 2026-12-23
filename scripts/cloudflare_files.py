@@ -8,8 +8,8 @@
   text/markdown、text/plain，不写编码，浏览器会按 Latin-1 之类猜，中文就成了乱码。
 - site/_redirects：wrangler.jsonc 关掉了 html_handling（否则 /xxx.html 会被重定向到 /xxx，
   和本站所有链接、canonical、站点地图都对不上），所以首页 / 要显式指到 index.html，
-  文件夹地址（/game/）重定向到 /game/index.html，和 GitHub Pages 的行为一致。
-- site/.assetsignore：不上传的文件（macOS 的 .DS_Store、GitHub Pages 用的 CNAME）。
+  文件夹地址（/game/）重定向到 /game/index.html，和以前在 GitHub Pages 上的行为一致。
+- site/.assetsignore：不上传的文件（macOS 的 .DS_Store、只给 check_site.py 核对域名用的 CNAME）。
 """
 
 from pathlib import Path
