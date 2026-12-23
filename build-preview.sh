@@ -31,5 +31,7 @@ python3 scripts/homepage_canonical.py
 python3 scripts/split_sitemap.py      # 完整版给搜索引擎（sitemap-full.xml），sitemap.xml 只留地址给主题用
 python3 scripts/feed_fulltext.py
 python3 scripts/contributors.py
+# 发布的 CSS、JS 去掉注释和多余空白；源文件在 docs/css/、docs/js/，不受影响
+uv run --isolated --python 3.12 --with "rjsmin==1.2.5" python scripts/strip_comments.py
 python3 scripts/asset_versions.py     # 本站 css/、js/ 的引用加 ?v=内容哈希，换版本时不和旧缓存混用
 python3 scripts/cloudflare_files.py   # Cloudflare 部署用的 _headers、_redirects、.assetsignore
