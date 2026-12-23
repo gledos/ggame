@@ -7,6 +7,7 @@ tags:
 - restraint
 search_aliases: [我的世界, 当个创世神, 麦块, 网易我的世界, 我的世界中国版, 网易版, MCBBS, PCL2, 籽岷, 19w13a]
 dateCreated: "2020-10-10T09:00:29"
+page_assets: [mc-book]
 ---
 
 ## 简介
@@ -523,6 +524,12 @@ PCL 是玩家自制的《我的世界》启动器。2026年10月，PCL 的作者
 
 香港的书籍名为 Hong Kong，排名从 2020 年地图里的第 73 名跌到 2026 年的第 140 名。新版提到了《国安法》，以及《苹果日报》和《立场新闻》停刊。[^ulmap20][^ulmap26]
 
+以下是无国界记者写的原文，可以翻页：[^ulmap20][^ulmap26][^mcbook]
+
+<div class="gg-mc-book" data-src="https://media.gledos.science/ggame/game/Minecraft/library-books.json">
+<p>四本书的原文在 <a href="https://www.reporter-ohne-grenzen.de/was-wir-tun/kampagnen/the-uncensored-library/map">地图文件</a> 里。</p>
+</div>
+
 ### 从大陆访问
 
 能连上国际版的大陆玩家，也不能直接进入图书馆。国际版的域名是[时通时断](#连接受干扰)，图书馆的域名则被封锁：
@@ -715,3 +722,5 @@ Notch 在推特上对粉丝说，这款游戏「是你的，而不是他们」�
 [^gfmc]: *[minecraft.net in mainland China: mixed](https://en.greatfire.org/domain/minecraft.net)*, GreatFire.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223105238/https://en.greatfire.org/domain/minecraft.net)）
 
 [^gfmj]: *[mojang.com in mainland China: mixed](https://en.greatfire.org/domain/mojang.com)*, GreatFire.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223105239/https://en.greatfire.org/domain/mojang.com)）
+
+[^mcbook]: 书本、箭头贴图和字体字形来自 Minecraft Java 版 1.21.4，版权属于 Mojang Studios，取自 *[Extracted Minecraft Assets](https://github.com/InventivetalentDev/minecraft-assets/tree/1.21.4/assets/minecraft/textures)*, GitHub.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223103922/https://github.com/InventivetalentDev/minecraft-assets/tree/1.21.4/assets/minecraft/textures)）书里涂黑的三处是 ggame 的自我审查。
