@@ -51,7 +51,7 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 +   主页板块目录、最近更新和标签页复用 `docs/css/md3.css` 的板块图标规则。分组决定底色、图标色和轮廓，SVG 遮罩在 `docs/css/shapes/`。面包屑的图标颜色由 `scripts/nav_data.py` 读取首页分组生成，侧栏不使用这些底板。主页最近更新在截取条数前排除 `mkdocs/`。
 +   首页：`docs/index.md` 用 HTML 写了开头的大块、搜索按钮（`data-gg-search-open`，打开站内搜索）和「随便看一篇」（`data-gg-random`，`docs/js/random.js` 点击时才读 `sitemap.xml` 挑一篇，跳过板块首页和 `mkdocs/`）；首页用 `:has(.gg-hero)` 藏起页头的搜索框。样式在 `docs/css/home.css`。
 +   条目数和标签数：Markdown 里写 `{{ entry_count }}`、`{{ tag_count }}`，由 `extensions/category_listing.py` 构建时算好（条目不含顶层板块首页、草稿和 `mkdocs/`）。
-+   标签页：`docs/tags.md` 里的 `{{ section_map }}` 输出各板块的标题、图标和分组；构建后 `scripts/tags_page.py` 把 Zensical 生成的标签列表改写成筛选标签加分组列表，每个标签先显示 5 篇，其余放进 `<details>`。内容都在 HTML 里，页面打开时不会跳动；`docs/js/tags.js` 只在点击、输入时排序和筛选。筛选是分面筛选（取交集）：算法在 `docs/js/tag-facets.js`（和板块首页共用）：选中标签后，和已选标签有共同条目的标签照常显示，数字换成「再选它还剩几篇」，没有共同条目的加上 `gg-filter-chip--dim` 变暗；点亮着的标签是加进筛选，点变暗的标签是改成只选它，点已选的标签是取消；选一个标签时显示它自己的列表，两个以上时脚本在列表最前面生成一个合并列表 `.gg-tag--result`。每个标签有哪些条目，是第一次点击时从页面里的链接读出来的，不另存数据。样式在 `docs/css/tags.css`。放得下两栏时是瀑布流：网格切成 .1rem 的细行，每块占的行数按条目数算，改了标题、行高或间距要照那里的注释重新算。
++   标签页：`docs/tags.md` 里的 `{{ section_map }}` 输出各板块的标题、图标和分组；构建后 `scripts/tags_page.py` 把 Zensical 生成的标签列表改写成筛选标签加分组列表，每个标签先显示 5 篇，其余放进 `<details>`。内容都在 HTML 里，页面打开时不会跳动；`docs/js/tags.js` 只在点击、输入时排序和筛选；网址带 `#标签` 时给那一块和对应的筛选标签换底色（`:target` 在即时换页后退、前进时不更新，只在没有脚本时用）。筛选是分面筛选（取交集）：算法在 `docs/js/tag-facets.js`（和板块首页共用）：选中标签后，和已选标签有共同条目的标签照常显示，数字换成「再选它还剩几篇」，没有共同条目的加上 `gg-filter-chip--dim` 变暗；点亮着的标签是加进筛选，点变暗的标签是改成只选它，点已选的标签是取消；选一个标签时显示它自己的列表，两个以上时脚本在列表最前面生成一个合并列表 `.gg-tag--result`。每个标签有哪些条目，是第一次点击时从页面里的链接读出来的，不另存数据。样式在 `docs/css/tags.css`。放得下两栏时是瀑布流：网格切成 .1rem 的细行，每块占的行数按条目数算，改了标题、行高或间距要照那里的注释重新算。
 +   时间线筛选（`docs/js/timeline-filter.js`，样式在 `md3.css` 的「时间线筛选」，目前用在 `docs/technology/WAPI.md`）：时间线的每一段写 `{: .tl .专题 .专题 }`（没有专题的只写 `.tl`，只在「全部」里显示）；只在选中某个专题时才显示的说明写 `{: .tl-note .专题 }`。筛选栏是一段 HTML：`[data-gg-timeline]` 里一个连接按钮组 `button[data-gg-tl-group]`（`all` 是全部），每组一串专题标签 `ul[data-gg-tl-group] > li > button[data-gg-tl-topic]`（`.gg-tag-chip .gg-filter-chip .gg-filter-chip--plain`，没有 #）。选一组显示这一组任一专题的段落，再选一个专题只显示它，再点一次回到整组。照抄 WAPI.md 的那段 HTML 改专题名即可，脚本对所有页面生效。
 +   「全部展开 / 全部收起」（`docs/js/details-toggle.js`，样式在 `md3.css`，目前用在 `docs/censorship/游戏审查要求笔记/网络游戏出版合规讲座.md`）：照抄那一页的 `<p class="gg-details-toggle">…</p>` 即可。按钮只开合它所在那一节（前一个二级、三级标题到下一个之间）的可折叠提示框；一节里可以放几个，它们一起变，手动开合提示框时字也跟着变。
 +   搜索、侧栏和随机条目共用主题的 `__md_scope` 作为站点根地址。404 页的根路径已经是 `/`，再拼一个斜杠会让浏览器把它当成缺少主机名的网址。
@@ -104,7 +104,7 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 6.  板块内搜索：入口链接带 `data-gg-search-section`（文件夹名）和 `data-gg-search-name`（显示的板块名）时，搜索框里出现「人物 ×」，只搜这个板块；点掉、或在空输入框里按退格，就改搜全站。
 7.  加载反馈：150 毫秒内有结果就直接显示；更慢时输入框下面出现进度条，知道数量后先显示数量和最多三行骨架；加载下一批时进度条在列表底部。网络出错时保留搜索词，给出「重试」和条目索引链接。Pagefind 下载索引分片失败时不报错，只当作没有结果，所以没有结果时脚本会先请求一次 `pagefind-entry.json` 确认网络是通的，再搜一次。浏览器会记住加载失败的模块，重试时给 `pagefind.js` 换一个 `?retry=N`。
 
-搜索框在 `docs/js/search.js`，外观仿照原生：DOM 结构和类名照搬，样式 `docs/css/search-dialog.css` 是原生那份的副本，放在 Shadow DOM 里，颜色取自主题变量，跟着亮色、暗色切换。页头按钮在 `overrides/partials/header.html`（复制自 Zensical，只改了搜索按钮），样式在 `docs/css/search.css`。筛选栏的标签来自 `overrides/partials/tags.html` 的 `data-pagefind-filter="tag"`，结果下面的路径来自 `overrides/partials/path.html` 的 `data-pagefind-meta="path"`。快捷键：Ctrl/⌘+K、`/`、`s`、`f`。升级 Zensical 后对照新版的 `partials/header.html`、`partials/tags.html` 同步这两个副本。
+搜索框在 `docs/js/search.js`，外观仿照原生：DOM 结构和类名照搬，样式 `docs/css/search-dialog.css` 是原生那份的副本，放在 Shadow DOM 里，颜色取自主题变量，跟着亮色、暗色切换。页头按钮在 `overrides/partials/header.html`（复制自 Zensical，只改了搜索按钮），样式在 `docs/css/search.css`。筛选栏的标签来自 `overrides/partials/tags.html` 的 `data-pagefind-filter="tag"`，结果下面的路径来自 `overrides/partials/path.html` 的 `data-pagefind-meta="path"`。快捷键：Ctrl/⌘+K、`/`、`s`、`f`；界面上只提示 `/`，各系统都一样。升级 Zensical 后对照新版的 `partials/header.html`、`partials/tags.html` 同步这两个副本。
 
 彩蛋写在 `search.js` 的 `EGGS`：搜索词去掉首尾空格后和键完全相等时，不查索引，结果区中央只显示对应的一句话，可以带站内链接。再加一条就多写一行。
 
@@ -138,7 +138,7 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 
 `mkdocs.yml` 开了 `navigation.instant`：点站内链接时只下载新页面的 HTML，替换正文、侧栏和页头标题，CSS、JS 和搜索都不重新加载。只有 `sitemap.xml` 里的地址走这条路（主题在访客打开第一页时下载它；构建后 `scripts/split_sitemap.py` 把完整版移到 `sitemap-full.xml` 给搜索引擎，`robots.txt` 指向它，`sitemap.xml` 只留地址，gzip 后从 30 KB 减到 20 KB），其它链接（重定向页、`/index.html` 这种写法）照常整页加载。`navigation.instant.prefetch` 在鼠标移到链接上时预先下载，`navigation.instant.progress` 在加载慢时显示页顶的细进度条。
 
-自定义脚本只在整页加载时运行一次，换页后要重新处理新正文的，都订阅主题的 `document$`（每次换页后触发，首次加载也触发一次）：`category-listing.js`、`sidebar-wrap.js`、`media-polyfill.js`、`nav-lazy.js`、`heimu.js`、`image-alpha.js`。网址里已经是同一个 #锚点时，主题不再滚动，由 `same-anchor.js` 补上。新写的脚本也要这样做。搜索结果在 Shadow DOM 里，主题认不出来，`search.js` 代为点一个页面里的链接，让它也走局部更新。
+自定义脚本只在整页加载时运行一次，换页后要重新处理新正文的，都订阅主题的 `document$`（每次换页后触发，首次加载也触发一次）：`category-listing.js`、`sidebar-wrap.js`、`media-polyfill.js`、`nav-lazy.js`、`heimu.js`、`image-alpha.js`。网址里已经是同一个 #锚点时，主题不再滚动；直接打开带 #锚点 的网址、加载稍慢时，主题会停在页首。两处都由 `same-anchor.js` 补上。新写的脚本也要这样做。搜索结果在 Shadow DOM 里，主题认不出来，`search.js` 代为点一个页面里的链接，让它也走局部更新。
 
 转场在 `docs/js/transition.js` 和 `docs/css/transition.css`：点下链接后 80 毫秒新页面还没到，就在当前页面屏幕里随机挑一部分词和图片视频，用黑条从左到右涂掉（暗色主题涂成浅灰），从上往下扫过去；新页面到了，涂黑的旧正文被换掉，新正文淡入。挑词用浏览器的 `Intl.Segmenter` 分词，中日英都按整词涂，不会只涂半个词；不支持的旧浏览器按英文单词、中文每两字一段。每个词有 `START_CHANCE`（20%）的机会开始涂，涂了以后下一个词有 `GO_ON_CHANCE`（55%）的机会接着涂，遇到标点停；图片视频按 `MEDIA_CHANCE`（50%）整块涂，三个比例都在脚本开头。新页面来得更快（网速快、或鼠标悬停时已经预先下载）就直接换上，没有动画。黑条的位置是脚本量出来的，只量屏幕里的部分，最多 800 条。正在涂黑的旧正文带 `gg-redacting`，淡入的样式不能套到它身上，否则旧正文会先透明再淡入，看起来闪一下。系统或阅读设置开启「减少动效」时跳过涂黑和淡入。
 
@@ -163,7 +163,7 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 改了 `requirements.txt` 里 Zensical 或 zensical-ui 的版本后，先跑 `./build-preview.sh` 和 `uv run scripts/check_site.py`，再在预览里逐项检查。下面这些都依赖主题的内部结构，升级可能悄悄弄坏它们：
 
 1.  **复制过来的模板**：用新版的同名文件对比 `overrides/partials/` 下的 `header.html`、`tags.html`、`nav-item.html`、`path.html`，把新版的改动合进来，保留标了「gg：」或注释说明的改动。`nav-data.html` 输出的数据结构要和 `nav-item.html` 的遍历方式一致（编号 `__nav_3_2_5` 按 `loop.index`，包括文件夹首页）。
-2.  **搜索**：`docs/css/search-dialog.css` 是从主题脚本里提取的原生搜索样式，按文件头的说明重新提取，只替换复制来的那一行，保留末尾 ggame 自己加的 MD3 部分。打开搜索框（⌘K）、输入、用上下键和回车跳转、按标签筛选，亮色和暗色都看一下。
+2.  **搜索**：`docs/css/search-dialog.css` 是从主题脚本里提取的原生搜索样式，按文件头的说明重新提取，只替换复制来的那一行，保留末尾 ggame 自己加的 MD3 部分。打开搜索框（`/`）、输入、用上下键和回车跳转、按标签筛选，亮色和暗色都看一下。
 3.  **换页**：点几个站内链接，确认没有整页重载（页面不闪白、侧栏不跳）；浏览器前进、后退；点搜索结果。主题提供的 `window.document$`、`window.location$` 如果改名或去掉，`transition.js`、`nav-lazy.js` 等脚本会静默失效。
 4.  **转场**：在浏览器开发者工具里把网速调慢（Network → Slow 3G），点链接，应看到当前页面被黑条逐行涂掉，新页面到了再淡入；亮色、暗色都看一下。
 5.  **侧栏**：`check_site.py` 先会逐页核对模板和目录数据。然后在浏览器里：打开一篇大文件夹里的条目（如 `game/防沉迷系统.html`），侧栏应列出整个文件夹，当前项在侧栏中间；点一个收起的文件夹（如「公司」），应就地展开而不跳转，再点它的箭头能收起；在手机宽度下打开菜单重复一遍。侧栏图标要显示出来（`css/nav-icons.css` 照搬了主题 `.md-nav__link svg` 的尺寸和透明度，主题改了要跟着改）。
