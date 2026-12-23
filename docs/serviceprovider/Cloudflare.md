@@ -1,7 +1,7 @@
 ---
 title: Cloudflare
 description: "美国 CDN 和域名解析服务商，先后与百度、京东云合作进入大陆。官网域名曾在四川被劫持，Pages、Workers、测速网站和 WARP 相继被封锁，还有人用「假墙」手法让防火长城封锁它的 IP 地址。"
-date: "2026-12-22T19:48:55"
+date: "2026-12-23T16:34:08"
 icon: simple/cloudflare
 search_aliases: [CF, WARP, 假墙, 伪墙, 烈马团队, pages.dev, workers.dev]
 dateCreated: "2022-05-09T16:16:56"
@@ -27,7 +27,7 @@ dateCreated: "2022-05-09T16:16:56"
 >
 > </div>
 
-Cloudflare 是美国的网络服务公司，为网站提供 CDN、域名解析和 DDoS 防护等服务。[^02205][^cfjd]
+Cloudflare 是美国的网络服务公司，为网站提供基于反向代理的 CDN、分布式域名解析和 DDoS 防护等服务。[^02205][^cfjd]
 2019 年，使用它的网站和服务超过 1900 万个，[^cf8] 所以它的域名或 IP 地址在大陆被封锁时，许多无关的网站也会受影响。
 
 ## 在大陆的合作
@@ -39,7 +39,7 @@ Cloudflare 是美国的网络服务公司，为网站提供 CDN、域名解析�
 
 ## 网络中立性
 
-Cloudflare 长期主张对客户的内容保持中立，不过也有例外：2017 年，它停止为新纳粹网站 Daily Stormer 提供服务。[^02205]
+Cloudflare 长期主张对客户的内容保持中立，过去大部分情况下，都没有停止为暴力和纳粹网站提供服务，不过也有例外：2017 年，它停止为新纳粹网站 Daily Stormer 提供服务。[^02205]
 
 2019年8月，美国埃尔帕索发生枪击案，凶手疑似事先在匿名论坛 8chan 上发表了宣言，Cloudflare 随后停止了 8chan 的服务。公告提到，新西兰基督城的枪击案之前，8chan 上也发生过几乎一样的事。[^cf8][^02205]
 就在前一天，首席执行官马修·普林斯还说，不应该因为内容停止服务。[^02205]
@@ -50,32 +50,33 @@ Cloudflare 长期主张对客户的内容保持中立，不过也有例外：201
 
 ## 四川劫持官网域名
 
-2021年8月，有四川电信用户发现，运营商的默认 DNS 把 `cloudflare.com` 及其子域名解析到 `127.0.0.1`，也就是用户自己的电脑，官网因此打不开。[^794189]
-2022年4月10日，又有人检测到四川的三大运营商都是这样。[^999020]
+2021年8月7日，有四川电信用户发现，运营商的默认 DNS 把 `cloudflare.com` 及其子域名解析到 `127.0.0.1`，也就是用户自己的电脑，官网因此打不开。[^794189]
+2022年4月10日，又有人检测到四川的三大运营商都是这样。[^999020] 劫持持续了多久未知。
 
-2022年5月5日，有人在 Cloudflare 社区说，成都、四川其他城市和重庆的移动、电信用户遇到这个问题已有约 7 个月，管理面板 `dash.cloudflare.com` 和 `api.cloudflare.com` 也受影响。[^381238]
+除了主页，管理面板 `dash.cloudflare.com` 和 API 的域名 `api.cloudflare.com` 也遭受了劫持。
+到 2022年5月5日，成都、四川其他城市和重庆的移动、电信用户遇到这个问题已有约 7 个月。[^381238]
 
 ## Pages 与 Workers 被封锁
 
-Pages 和 Workers 是 Cloudflare 的网页托管和程序运行服务，用户可以使用它分配的子域名。2022年5月8日，`*.pages.dev` 被发现在大陆无法访问，主要是连接重置和 DNS 污染。[^3574]
-几乎同时，`*.workers.dev` 也被发现遭到 DNS 污染和连接重置。[^3576][^1013938]
+Pages 和 Workers 是 Cloudflare 的网页托管和程序运行服务，用户可以使用它分配的子域名。2022年5月8日 与 9日，Pages 与 Workers 分别被封锁，主要的阻断方式包括连接重置和 DNS 污染等，
+受影响的域名是 `*.pages.dev`[^3574] 和 `*.workers.dev`。[^3576][^1013938]
 
 ## 部分地区屏蔽 IP
 
-2022年11月20日，一名移动宽带用户发现，移动屏蔽了 Cloudflare 通往香港的 IP 地址：能 ping 通，但 TCP 数据包全部被丢弃，使用这些地址的网站都打不开。[^896616]
+2022年11月20日，部分地区的移动和联通网络屏蔽了 Cloudflare 的香港 IP 或者全部 IP。一名移动宽带用户发现，移动屏蔽了 Cloudflare 通往香港的 IP 地址：能 ping 通，但 TCP 数据包全部被丢弃，使用这些地址的网站都打不开。[^896616]
 回复里有联通用户说，当地从 4 月起就断断续续屏蔽 Cloudflare 的全部 IP；也有人说自己那里没有完全阻断，只是延迟明显上升。[^896616]
 
 ## 假墙
 
-「假墙」是利用防火长城攻击网站的手法。攻击者向目标域名大量发送带违法关键词的请求，让防火长城误以为网站违规，把它的 IP 地址临时封锁。持续攻击，网站就会反复被封。[^2057]
-攻击者常用它勒索站长，要求挂上他们的广告。[^2057][^18658]
+「假墙」是利用防火长城攻击网站的手法。攻击者向目标域名大量发送带违法关键词的请求，让防火长城误以为网站违规，把它的 IP 地址临时封锁。即使切换 IP 地址，新的也会被封。持续攻击，网站就会反复被封。[^2057]
+攻击者用它勒索站长，需要挂上他们的广告或者缴费后，才会解除攻击。[^2057][^18658]
 这种临时阻断，也许类似 2012 年在 Google 搜索「胡萝卜」「长江」时，连接会暂时中断。[^53537]
 
-应对的办法，一是改用大陆的服务器，因为防火长城只针对境外；二是准备大量 IP 地址，被封就换。[^2057]
+应对的办法，一是改用大陆的服务器，因为防火长城只针对境外；二是准备大量 IP 地址，被封就换，因为 IP 地址只是临时被封禁一段时间，之后会被释放。[^2057]
 
 ### 殃及官网
 
-2021年2月7日，一名被勒索的站长发帖说，自己换了近 200 个 Cloudflare 的 IP 地址，全都被封。他听说官网的 IP 段在白名单里，就把域名指向官网，结果不到十分钟，Cloudflare 官网也被封锁了。[^05361]
+早在 2021年2月7日，Cloudflare 主站就被封锁过。当天，一名被勒索的站长发帖说，自己换了近 200 个 Cloudflare 的 IP 地址，全都被封。他听说官网的 IP 段在白名单里，就把域名的 CNAME 改成 `www.cloudflare.com`，结果不到十分钟，Cloudflare 官网也遭遇「假墙」，被封锁了。[^05361]
 
 2023年6月17日，有人在 V2EX 上声称，自己能让使用 Cloudflare 的网站在大陆被屏蔽，并列出测试的网站。[^49599]
 
@@ -96,17 +97,17 @@ Pages 和 Workers 是 Cloudflare 的网页托管和程序运行服务，用户�
 > +   `https://ip.sb/cdn-cgi/trace`
 > +   `https://ip.skk.moe/cdn-cgi/trace`
 
-几天后，许多正常网站的 IPv4 地址被封锁，包括 `ip.sb` 和 `speed.cloudflare.com`，6月23日 前后，`www.cloudflare.com` 也未能幸免。IPv6 不受影响。[^50591]
+几天后，许多正常网站的 IPv4 地址被封锁，包括 `ip.sb` 和 `speed.cloudflare.com`，6月23日，`www.cloudflare.com` 主站的 IPv4 也遭遇「假墙」。IPv6 不受影响。[^50591]
 
 ## 测速域名被屏蔽
 
 2024年4月3日，Cloudflare 的测速网站 `speed.cloudflare.com` 被发现遭到大范围的 SNI 阻断。
-17CE 在 4月3日 和 4月5日 的测试中，大陆的节点全部无法连接，只有国外的节点能打开。[^e060e][^f1cc1] 不清楚屏蔽从什么时候开始。
+17CE 在 4月3日 和 4月5日 的测试中，大陆的节点全部无法连接，连通率为 0 %，只有国外的节点能打开。[^e060e][^f1cc1] 不清楚屏蔽从什么时候开始。
 
 ## WARP 大规模被封禁
 
-WARP 是 Cloudflare 的免费代理工具。2024年5月，贴吧已有人说，从 5月10日 晚上起手机就连不上 WARP。[^30632]
-6月5日 前后，更多人反映连接中断，[^30632] 受影响的有 WARP、WARP+ 和 Zero Trust。[^23918]
+WARP 是 Cloudflare 的免费代理工具。2024年5月10日 晚上起，已有不少人的手机连不上 WARP。[^30632]
+6月5日 开始，WARP 的 IPv4 基本被封禁，导致无法使用，[^30632][^L5gp0] 受影响的有 WARP、WARP+ 和 Zero Trust。[^23918]
 不过有贴吧用户说，IPv6 还能连上。[^30632][^xsw]
 
 ## 相关内容
@@ -115,7 +116,6 @@ WARP 是 Cloudflare 的免费代理工具。2024年5月，贴吧已有人说，�
 >
 > +   [防火长城](/censorship/技术/GFW.md)
 > +   「[github.laobiao.workers.dev GET测试结果](http://17ce.com/site/http/20220509_288e7d90cf4611eca6c6f3822089be12:1.html)」, 17CE, 2022-05-09.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220509032033/http://17ce.com/site/http/20220509_288e7d90cf4611eca6c6f3822089be12:1.html)）
-> +   《[最近WARP连接不上，是何原因？大家来讨论一下！](https://www.youtube.com/watch?v=D5qlh8L5gp0)》, YouTube, 2024-06-07.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20240608052231/https://www.youtube.com/watch?v=D5qlh8L5gp0)）
 
 [^02205]: Julia Carrie Wong, *[8chan: the far-right website linked to the rise in hate crimes](https://www.theguardian.com/technology/2019/aug/04/mass-shootings-el-paso-texas-dayton-ohio-8chan-far-right-website)*, The Guardian, 2019-08-04.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220505042122/https://www.theguardian.com/technology/2019/aug/04/mass-shootings-el-paso-texas-dayton-ohio-8chan-far-right-website)）
 
@@ -125,13 +125,13 @@ WARP 是 Cloudflare 的免费代理工具。2024年5月，贴吧已有人说，�
 
 [^cfcn]: *[How We Extended CloudFlare's Performance and Security Into Mainland China](https://blog.cloudflare.com/how-we-extended-cloudflares-performance-and-security-into-mainland-china/)*, Cloudflare Blog, 2015-09-14.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222094520/https://blog.cloudflare.com/how-we-extended-cloudflares-performance-and-security-into-mainland-china/)）
 
-[^794189]: lns103, 《[四川电信运营商 DNS 将 cloudflare 官网解析为本地环回地址](https://www.v2ex.com/t/794189)》, V2EX, 2021-08.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220412064827/https://www.v2ex.com/t/794189)）
+[^794189]: lns103, 《[四川电信运营商 DNS 将 cloudflare 官网解析为本地环回地址](https://www.v2ex.com/t/794189)》, V2EX, 2021-08-06.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220412064827/https://www.v2ex.com/t/794189)）
 
 [^999020]: Mio, 《[四川运营商把CF解析到了本地](https://hostloc.com/thread-999020-1-1.html)》, 全球主机交流论坛, 2022-04-10.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220509033549/https://hostloc.com/thread-999020-1-1.html)）
 
 [^381238]: xnephila, 《[中国移动网络访问api和dash](https://community.cloudflare.com/t/api-dash/381238)》, Cloudflare Community, 2022-05-05.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220612131115/https://community.cloudflare.com/t/api-dash/381238)）
 
-[^3574]: 层叠 - The Cascading, 「[Cloudflare Pages (\*.pages.dev) 子域名上的站点可能于近期在中国大陆开始无法访问 ……](https://t.me/s/outvivid/3574)」, Telegram, 2022-05-08.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220509140245/https://t.me/s/outvivid/3574)）
+[^3574]: 层叠 - The Cascading, 「[Cloudflare Pages (\*.pages.dev) 子域名上的站点可能于近期在中国大陆开始无法访问，主要的阻断方式包括连接重置和 DNS 污染等。](https://t.me/s/outvivid/3574)」, Telegram, 2022-05-08.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220509140245/https://t.me/s/outvivid/3574)）
 
 [^3576]: 层叠 - The Cascading, 「[Cloudflare Workers 及其子域名 (\*.\*.workers.dev) 在中国大陆（至少）部分地区被 DNS 污染及连接重置。](https://t.me/s/outvivid/3576)」, Telegram, 2022-05-09.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220509141722/https://t.me/s/outvivid/3576)）
 
@@ -157,7 +157,9 @@ WARP 是 Cloudflare 的免费代理工具。2024年5月，贴吧已有人说，�
 
 [^30632]: 「[CloudFlare吧](https://tieba.baidu.com/f?kw=cloudflare)」, 百度贴吧, 2024-06-08.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20240608130632/https://tieba.baidu.com/f?kw=cloudflare)）
 
-[^23918]: Leslie Alexander’s channel, 「[Cloudflare WARP/WARP+/Zero Trust六四全面被墙，无法连接 ……](https://t.me/s/LeslieDiary/94)」, Telegram, 2024-06-07.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20240608123918/https://t.me/s/LeslieDiary/94)）
+[^L5gp0]: 《[最近WARP连接不上，是何原因？大家来讨论一下！](https://www.youtube.com/watch?v=D5qlh8L5gp0)》, YouTube, 2024-06-07.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20240608052231/https://www.youtube.com/watch?v=D5qlh8L5gp0)）
+
+[^23918]: Leslie Alexander’s channel, 「[Cloudflare WARP/WARP+/Zero Trust六四全面被墙，无法连接，大抵是因为WireGuard协议特征太明显了，一个重放攻击就GG了](https://t.me/s/LeslieDiary/94)」, Telegram, 2024-06-07.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20240608123918/https://t.me/s/LeslieDiary/94)）
 
 [^xsw]: 「[WARP 墙 - 搜尋](<https://x.com/search?q=WARP 墙>)」, X, 2024-06-08.（参照 2024-06-08）
 
