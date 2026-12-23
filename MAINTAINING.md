@@ -58,7 +58,19 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 +   阅读设置由 `overrides/partials/settings-init.html` 在首屏恢复，`settings.html` 提供对话框，`docs/js/settings.js` 用 `__md_set("gg-settings", ...)` 保存偏好。主题色、字体、字号、行距、宽度、阅读模式和设置弹窗动效在 `docs/css/settings.css`。自选色用相对 OKLCH 配色，明暗切换时暂时停用独立过渡。改变文字排版后触发 `gg-layout-change`，让资料框重新计算环绕。外链开关用 `--gg-external-display` 控制 `scripts/link_icons.py` 生成的外链样式，文件类型图标独立保留。水波纹挂在选项的 `label` 上，文字样式只选中 `input + span`，避免影响波纹。搜索弹窗和换页动效也要遵守减少动效的偏好。
 +   按住水波纹（`docs/js/ripple.js`，样式在 `docs/css/ripple.css`）：照 Material Web 的 md-ripple 写，只在按下时运行。要给新组件加水波纹，把选择器加进脚本里的 `HOSTS`。搜索弹窗的 Shadow DOM 单独引入同一份样式，脚本通过 `composedPath()` 找到实际按下的按钮。左侧导航、右侧目录、顶栏按钮（菜单、LOGO、阅读设置、窄窗口的搜索、GitHub 仓库）也在里面，悬停叠 8% 状态层。
 +   黑幕（`docs/js/heimu.js`，样式在 `transition.css` 的「黑幕」一节，和换页涂黑共用墨色、缓动）：写法 `**文字**{: .heimu }` 或 `<span class="heimu">`。盖着时是小圆角墨块，悬停变浅、按下有水波纹；点一下（或 Tab 选中后按回车、空格）墨色从左往右擦掉，再点一下涂回去。盖上时文字要等墨色涂满再隐藏，不然像在给空白涂黑。旧的黑幕样式原来在 `overrides/main.html`，2026-12 移走。测试页 `docs/mkdocs/测试/黑幕.md`。
-+   灯箱来源脚注：图片加 `{data-footnote="标签"}`，标签与本页的 `[^标签]` 对应。如果正文中没有引用这条脚注，给第一张引用它的图片加 `id="fnref:标签"` 供脚注回跳。`docs/js/lightbox-footnotes.js` 每次换页后按脚注列表给灯箱说明加上编号，关闭灯箱后才跳到脚注。升级后检查 GLightbox 的 `data-title`、`.gclose` 和脚注的 `fn:` 锚点。
++   正文图片的排版：`scripts/image_layout.py` 在构建时给图片和表格加类名、写好宽和宽高比，样式在 `docs/css/images.css`，加载时页面不跳动，条目不用改写法。
+    +   对照表：同一行有两格以上、每格恰好一张图、表头各不相同，就排成并排的面板；表头末尾括号里的字（「吉安娜（修改前）」）变成小标签。
+    +   单张图限宽限高，独占一段的居中，很高的长截图只限宽。提示框、信息框里的图大小照旧，只提前占位；普通表格里的图照旧。
+    +   宽高取自 `scripts/image_attrs.py` 补的 `width`、`height`，所以新图要先登记到 `media/image-sizes.csv`，没有宽高的图不处理。这一步放在 Pagefind 和订阅之后，搜索摘要和 RSS 里的表头仍带括号。
++   图片查看器（`docs/js/image-viewer.js`，样式也在 `images.css`）：点正文图片打开，取代主题的 GLightbox。GLightbox 仍会加载，查看器没接手的图片还由它打开；`<dialog>` 不支持或存档回放时查看器不运行。
+    +   对照表的一行是一组，有滑块、并排、切换三种看法，默认滑块；两张比例或构图不同的只能并排或切换。滑块用 `image-compare.js` 的 `ggLoadCompare()` 加载，和条目里的滑块共用一份库。
+    +   两张图位置、大小略有出入时自动对齐，并裁掉多出的边：`docs/js/image-align.js` 在后台线程里比较边缘，鼠标移上去就开始算。像素画（`style="image-rendering: pixelated"`）不对齐，按整数倍放大。
+    +   「AI 增强」用 `@websr/webgl` 0.1.0 和它的 `websr/cnn-s` 模型（都是 MIT，共约 100 KB，放在 `docs/js/vendor/`），点了才下载，在读者自己的显卡上算，图片不会上传。单张图切成横条、滚到附近才算，对照图整张算。不支持 WebGL2 浮点画布的设备、放大不到 1.25 倍的图、矢量图、像素画和读不了像素的外站图片都不显示这个按钮。库的作者说明它很新、不建议用于正式环境，升级后在手机和电脑上都试一遍。
+    +   透明又偏暗的图垫浅色底板（`plate()`），亮的和不透明的不垫。
+    +   打开、关闭时图片从原位置飞过去（MD3 的容器变换），开启减少动效时不飞。「AI 增强」的加载动画和换页的是同一个（`transition.js` 的 `ggMorphKeyframes`）。
+    +   键盘：←→ 换组，↑↓ 在切换模式里换前后，Esc 关闭，Tab 只在查看器里转，关闭后焦点回到原图。
+    +   改动后至少看炉石传说（对照图多）、Dota 2（两张比例不同）、元气骑士（像素画、透明图）、赛马娘（长截图），桌面和手机宽度、Chrome、Safari、Firefox 都要看。
++   灯箱来源脚注：图片加 `{data-footnote="标签"}`，标签与本页的 `[^标签]` 对应。如果正文中没有引用这条脚注，给第一张引用它的图片加 `id="fnref:标签"` 供脚注回跳。`docs/js/lightbox-footnotes.js` 每次换页后按脚注列表给说明加上编号，写进 `data-title`，图片查看器和 GLightbox 都读它；点编号时先关闭再跳到脚注。升级后检查 GLightbox 的 `data-title`、`.gclose` 和脚注的 `fn:` 锚点。
 +   图片圆角：可点开放大的正文图片有圆角，带透明通道的（标志、图标）不切：SVG 按扩展名判断，位图由 `docs/js/image-alpha.js` 加载后抽查像素，结果记在 localStorage（`gg-image-alpha`）。图床要保持 `Access-Control-Allow-Origin: *`，否则读不了像素，图片保持圆角。
 +   提示框套提示框：里面一层底色淡一级（同色系 3%），再往里一层回到原来的深浅，一层层交替（`md3.css`「提示框」一节）。
 +   回顶滚动由 `docs/js/back-top.js` 接管，时长 320 毫秒。主题继续管理按钮显隐。开启减少动效时直接回顶。
