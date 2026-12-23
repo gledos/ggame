@@ -1,7 +1,7 @@
 ---
 title: Ice
 description: "香港作曲家 Ice 曾任雷亚游戏音乐总监。2020年7月，他的个人作品被发现藏有「光复香港，时代革命」的电码，他随后离职，《Cytus II》大陆版下架，并宣布删除六首歌曲。"
-date: "2026-12-23T02:09:40"
+date: "2026-12-23T13:06:09"
 tags:
 - 腾讯
 dateCreated: "2021-05-04T06:42:07"
@@ -39,6 +39,11 @@ VICE 报道说，Ice 是 Wilson Lam 的化名。[^logan]
 | 歌名 | 1344 7609 2575 | 安魂曲 |
 | SoundCloud 网址 | `soundcloud.com/iceloki/v-i-7449-3263-0086-0502-3111` | 香港人加油 |
 | 乐曲 1 分 10 秒 左右开始的摩斯电码 | 0342 1788 7449 3263 2514 0108 7245 0730 | 光复香港，时代革命 |
+
+> [!note]+ 涉及辱华的内容
+>
+> +   《Telegraph : 1344 7609 2575》1分11秒出现了不该出现的宣传语的电报信号[^sUeM4]
+> +   歌曲在 soundcloud.com 的 URL 为 soundcloud.com/iceloki/v-i-7449-3263-0086-0502-3111
 
 以上译文见 4Gamers、Menclub 和联合新闻网的报道。[^igned][^24269][^18663]
 
@@ -116,6 +121,8 @@ VICE 报道说，Ice 是 Wilson Lam 的化名。[^logan]
 [^00363]: Edward, 《[〈Cytus 2〉中國版〈音樂世界 Cytus 2〉釋出公告 將刪除多首樂曲並嚴格審查遊戲內容](https://gnn.gamer.com.tw/detail.php?sn=200363)》, 巴哈姆特 GNN, 2020-07-22.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20201030185406/https://gnn.gamer.com.tw/detail.php?sn=200363)）
 
 [^A86A]: b1688500, 《[\[閒聊\] 香港音樂人Ice單曲內藏「光復香港時代革](https://www.ptt.cc/bbs/C_Chat/M.1595051872.A.86A.html)》, 批踢踢實業坊／C_Chat, 2020-07-18.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20210504055504/https://www.ptt.cc/bbs/C_Chat/M.1595051872.A.86A.html)）
+
+[^sUeM4]: 《[作曲師在音樂中藏「挺港電碼」！台灣知名音樂遊戲在中國下架](https://archive.is/sUeM4 "https://web.archive.org/web/20210504052935/https://today.line.me/tw/v2/article/ykllZz")》, 自由電子報／LINE TODAY.（参照 2026-12-23）
 
 [^igned]: 湯包, 《[更新：雷亞〈Cytus II〉音樂總監Ice閃電離職，個人創作涉香港言論被中國網民出征](https://www.4gamers.com.tw/news/detail/43982/rayark-music-director-ice-resigned)》, 4Gamers, 2020-07-18.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261222175552/https://www.4gamers.com.tw/news/detail/43982/rayark-music-director-ice-resigned)）
 
