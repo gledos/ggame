@@ -1,7 +1,7 @@
 ---
 title: 怪物猎人
 description: "《怪物猎人：世界》2018年在 WeGame 上架五天就停售，文化和旅游部称运营版本与申报版本不一致。2020年同名电影因一句被指辱华的台词，上映一天后全部撤场，相关讨论也被删除。"
-date: "2026-12-22T13:45:25"
+date: "2026-12-23T16:22:06"
 tags:
 - steam
 - 腾讯
@@ -119,29 +119,35 @@ dateCreated: "2020-12-04T17:46:38"
 
 片中一名士兵问同伴：「What kind of knees are these?」（这是什么膝盖？）然后自己回答：「Chinese」。[^dl1] 这是拿「knees」和「Chinese」的谐音开玩笑。
 
-不少观众由此想到一首嘲笑亚裔的童谣「Chinese Japanese, dirty knees」，认为台词辱华。[^wj]
+不过主流的声音是把它理解成「膝盖下有什么，中国人」，再引向一首嘲笑亚裔的童谣「Chinese Japanese, dirty knees」，认为台词辱华。[^wj]
 中文字幕把这个词译成「黄金」，没有译出原意。[^eastday]
 
-公映当天 13时14分，NGA 上就有观众发帖质问。[^CZzkw]
-知乎一名回答者说，自己写了一大段分析，讲哪部分辱华、哪部分没有，被人指为「洗地」，回答随后直接消失，没有收到通知。[^zhihu]
+公映当天，即 12月4日 13时14分，NGA 上出现了帖子《怪物猎人这片子啥意思？上来就乳华？》，开始了热烈的讨论。[^CZzkw]
+同一天 18 时左右，东方网开始报道这件事，各个新闻网纷纷转载。[^eastday]
+
+还有一种可能是断章取义，这句台词之后还有几句话。[^72235]
+有人称日本人在怪物猎人的巧克力活动里也被侮辱了，不过没有证据证明这一点。[^choco]
+试图理智解释这句台词的言论会被删除。知乎一名回答者写了一大段分析，讲哪部分辱华、哪部分没有，被人指为「洗地」，回答随后直接消失，没有收到通知。[^zhihu]
 
 ### 撤下全部场次
 
-当晚，卡普空亚洲在微博发表声明，说电影和游戏由不同的公司制作，已经向有关公司反映意见。[^X50Ko]
+12月4日 晚上 10 时左右，卡普空亚洲在微博发表声明（微博显示的时间是 21:54），说电影和游戏由不同的公司制作，已经向有关公司反映意见，也就是主要责任不在卡普空。[^X50Ko]
 
-12月5日 凌晨，微博用户「TNABO北美票房榜吧」转发影院通知：「《怪物猎人》场次全部撤掉，退票处理，严禁再放映，新版本连夜制作中」。
+12月5日 凌晨，微博用户「TNABO北美票房榜吧」转发影院通知：「《怪物猎人》场次全部撤掉，退票处理，严禁再放映，新版本连夜制作中，有新版本再行放映」。
 当天上午，这名用户又说，新拷贝的发运工作暂停了。[^Njyko]
 
 电影下架前票房约 530 万美元。[^dl1]
 Deadline 指出，在大陆上映的电影都要经过严格审查，这句台词显然没有被发现。[^dl1]
 
-之后，制片方德国康斯坦丁影业道歉，称无意歧视华人，已经删去这句台词。[^apologizes]
+12月6日，制片方德国康斯坦丁影业道歉，称无意歧视华人，已经删去这句台词。[^apologizes]
 没有找到新版在大陆重新上映的消息。
 
 ### 讨论也被删除
 
-德国之声发现，东方网、共青团中央等发布的相关文章和帖子都被删除。在百度、新浪微博、知乎、哔哩哔哩和豆瓣搜索「怪物猎人电影辱华」，会提示「搜索结果未予显示」或找不到网页。[^dw]
-本页编者当时还记录到，NGA 讨论撤场的帖子被移除，[^Jn6pM] 3DM 的相关新闻不能评论。[^iH6ZJ]
+上映当天，知乎、NGA 等地方仍允许这方面的讨论。12月5日，东方网的报道和各种转载已在凤凰网、搜狐新闻等网站删除，主流媒体又开始噤声，共青团中央等发布的相关帖子也被删除。[^dw]
+知乎大多数相关问题都转为需登录查看。腾讯系的哔哩哔哩，以及吧务自治的贴吧，都在清理这些「辱华」信息。[^ViVXf]
+在百度、新浪微博、知乎、哔哩哔哩和豆瓣搜索「怪物猎人电影辱华」，会提示「搜索结果未予显示」或找不到网页。[^dw]
+NGA 讨论撤场的帖子也被移除，[^Jn6pM] 3DM 的相关新闻禁止评论。[^iH6ZJ]
 一些网友因此指责腾讯动用资本删帖。[^dw]
 
 ## 相关内容
@@ -156,13 +162,10 @@ Deadline 指出，在大陆上映的电影都要经过严格审查，这句台�
 > +   [时光早报：《怪物猎人》制片方道歉 "哥斯拉大战金刚"曝海报 "神奇女侠"新预告 – Mtime时光网](https://archive.is/SxRBC)
 > +   [电影《怪物猎人》被指出现辱华台词在中国下架 | 早报](https://web.archive.org/web/20201207144851/https://www.zaobao.com.sg/realtime/china/story20201206-1106599)
 
-> [!abstract]- 讨论与资料（19）
+> [!abstract]- 讨论与资料（16）
 >
 > +   [考究推理的图片缓存](https://web.archive.org/web/20201204164340/https://game.nownews.com/wp-content/uploads/2020/12/007aRPx1gy1glc00v8degj30oo2p17e4-1.jpg)
 > +   [[集中讨论]听说电影辱华了？(开新帖锁隐) NGA玩家社区](https://archive.is/yQGKQ "https://bbs.nga.cn/read.php?tid=24476740")
-> +   [《怪物猎人》电影观后吐槽](https://archive.is/ViVXf)
-> +   [チョコレート - Twitter Search](https://web.archive.org/web/20201204174229/https://twitter.com/search?q=チョコレート)
-> +   [炸出一群小鱼。被断章取义的电影片段后面是大兵说：这在你们那是笑话在我们那可不是。 \#怪物猎人 - 狼里个螂](https://web.archive.org/web/20201205072235/https://twitter.com/nongxl/status/1334904508774674432)
 > +   [CapcomAsia的动态-哔哩哔哩](https://archive.is/P8nwN "https://t.bilibili.com/464937485467330234")
 > +   [膝盖下有中国人 这是个笑话吗？【怪物猎人吧】_百度贴吧](https://web.archive.org/web/20201204165634/https://webcache.googleusercontent.com/search?q=cache:XpyZCzfGdHoJ:https://tieba.baidu.com/p/7129445793)
 > +   [Yarn | Chinese, Japanese, dirty knees, look at these. ~ Family Guy (1999) - S06E06 Comedy | Video clips by quotes, clip | 5508d244-2679-4b3a-a562-8ece0052a754 | 紗](https://web.archive.org/web/20201204160034/https://getyarn.io/yarn-clip/5508d244-2679-4b3a-a562-8ece0052a754)
@@ -211,3 +214,9 @@ Deadline 指出，在大陆上映的电影都要经过严格审查，这句台�
 [^Jn6pM]: 《[怪物猎人的新通知](https://bbs.nga.cn/read.php?tid=24484877)》, NGA玩家社区, 2020-12-05.（参照 2026-12-22, [Archive Today](https://archive.is/Jn6pM)）
 
 [^iH6ZJ]: 《[《怪物猎人》电影国内各大院线下架 有新版本再放映](https://www.3dmgame.com/news/202012/3803461.html)》, 3DM, 2020-12-05.（参照 2026-12-22, [Archive Today](https://archive.is/iH6ZJ)）
+
+[^ViVXf]: 《[〈怪物猎人〉电影观后吐槽](https://archive.is/ViVXf)》, 哔哩哔哩.
+
+[^choco]: 「[チョコレート](https://twitter.com/search?q=チョコレート)」的搜索结果, Twitter.（[Internet Archive](https://web.archive.org/web/20201204174229/https://twitter.com/search?q=チョコレート)）
+
+[^72235]: 狼里个螂, 「[炸出一群小鱼。被断章取义的电影片段后面是大兵说：这在你们那是笑话在我们那可不是。](https://twitter.com/nongxl/status/1334904508774674432)」, Twitter, 2020-12-05.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20201205072235/https://twitter.com/nongxl/status/1334904508774674432)）
