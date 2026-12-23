@@ -1,14 +1,16 @@
 ---
 title: 杜蕾斯
 description: "避孕套品牌。2019 年与喜茶、饿了么、淘票票等品牌的「419 不眠夜」联名微博被指低俗，随后删改，杜蕾斯一方被罚 80 万元、淘票票被罚 20 万元；2020 年又因天猫旗舰店页面被罚 81 万元。"
-date: "2026-12-23T23:13:27"
+date: "2026-12-23T23:17:22"
 search_aliases: [Durex, 杜杜]
 dateCreated: "2020-12-16T06:57:57"
 ---
 
+## 简介
+
 > [!summary inline end]+ 杜蕾斯
 >
-> ![杜蕾斯标志，蓝色椭圆里写着白色的 durex](https://media.gledos.science/ggame/company/Durex/logo.svg){ id="fnref:logo" width="200" data-footnote="logo" }
+> ![杜蕾斯标志，蓝色方形上写着白色的 durex，背景有交叉的细线](https://media.gledos.science/ggame/company/Durex/logo.svg){ id="fnref:logo" width="200" data-footnote="logo" }
 > {: align=center }
 >
 > <div markdown=1 class="infobox">
@@ -20,8 +22,6 @@ dateCreated: "2020-12-16T06:57:57"
 > | 官方微博认证主体 | 斯腾爽健贸易（上海）有限公司 |
 >
 > </div>
-
-## 简介
 
 杜蕾斯是避孕套品牌，原属英国 SSL 集团，2010 年被利洁时集团收购。它的官方微博擅长借热点写双关文案，有「段子手」之称，
 认证主体是斯腾爽健贸易（上海）有限公司。[^62190]
