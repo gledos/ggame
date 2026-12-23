@@ -1,7 +1,7 @@
 ---
 title: Minecraft
 description: "Mojang 开发的沙盒游戏，大陆由网易代理。网易版 2019 年因联机房间涉黄被罚，2020 年禁止告示牌和书显示文字，后来又屏蔽「64」；国际版则遇到下架、官网锁区和直播地图争议。"
-date: "2026-12-23T18:09:07"
+date: "2026-12-23T18:11:09"
 tags:
 - 地图
 - restraint
@@ -442,7 +442,7 @@ PCL 是玩家自制的《我的世界》启动器。2026年10月，PCL 的作者
 ### 无国界图书馆
 
 2020年3月12日 是「世界反网络审查日」，无国界记者在 Minecraft 里开放了一座「无国界图书馆」（The Uncensored Library），把五个国家被封锁的报道做成游戏里的书。这些国家没有封锁 Minecraft，玩家因此能读到这些文章。[^pcglib]
-俄罗斯是后来的例外，入侵乌克兰之后封锁了访问。[^ullj]
+俄罗斯是后来的例外，入侵乌克兰之后封锁了 Minecraft。[^ullj]
 
 ![从空中看无国界图书馆，白色的古典建筑坐落在海岛上](https://media.gledos.science/ggame/game/Minecraft/uncensored-library.jxl){ width="600" data-footnote="lib" }
 
@@ -472,7 +472,7 @@ PCL 是玩家自制的《我的世界》启动器。2026年10月，PCL 的作者
 
 国际版本身没有被墙，拦住大陆玩家的是图书馆的域名：
 
-+   **网站**：www.uncensoredlibrary.com 在大陆被墙，GreatFire 从 2021年7月10日 起记录到干扰。[^ulgf]
++   **网站**：www.uncensoredlibrary.com 在大陆被墙，GreatFire 从 2021年7月10日 起就记录到干扰，最近一次检测（2026年6月16日）是被封锁。[^ulgf]
     2026年12月，OONI 的检测结果是连接被重置。[^uloo] 2026年12月23日 从大陆直连测试，域名解析被污染，改用真实地址，连接也会被重置。
 +   **游戏服务器**：地址是 visit.uncensoredlibrary.com。开馆三天后的 2020年3月15日 起，GreatFire 就记录到这个域名的网页访问受干扰。[^ulgfv]
     2026年12月23日 直连测试，域名解析被污染，在游戏里填写域名连不上；服务器的 IP 地址没有被封，直接连接 IP 地址，能收到游戏服务器的状态应答。
