@@ -56,7 +56,7 @@
       groups.push(g);
     }
     for (const a of document.querySelectorAll("article a.glightbox"))
-      if (!used.has(a) && a.checkVisibility() && a.firstElementChild?.matches("img")) groups.push({ name: "", items: [item(a, "")], el: a });
+      if (!used.has(a) && a.firstElementChild?.matches("img") && a.firstElementChild.checkVisibility()) groups.push({ name: "", items: [item(a, "")], el: a });
     groups.sort((x, y) => (x.el.compareDocumentPosition(y.el) & 4 ? -1 : 1));
   }
   // 原图真实宽度（条目里 width 是显示宽度，不是原图宽度）
@@ -351,17 +351,29 @@
         continue;
       }
       plates.set(u, null);
-      bmp(x.i)
+      // SVG 不能直接转成位图，下载后用 <img> 画
+      const load = async () => {
+        if (!isSvg(x)) return bmp(x.i);
+        const i = new Image(), link = URL.createObjectURL(await (await fetch(u)).blob());
+        i.src = link;
+        await i.decode().finally(() => URL.revokeObjectURL(link));
+        return i;
+      };
+      load()
         .then(
           b => {
-            plates.set(u, look(b, b.width, b.height));
-            b.close();
+            plates.set(u, isSvg(x) ? look(b, w, h) : look(b, b.width, b.height));
+            b.close?.();
           },
           () => plates.set(u, solid),
         )
         .then(() => dlg.open && groups[at] === g && dress(g));
     }
     return g.items.some(x => {
+      // 条目里指定了底色（data-logo-bg），或分了亮暗两版的标志，照它的意思：给浅底用的才垫
+      if (x.i.dataset.logoBg) return x.i.dataset.logoBg === "light";
+      if (x.i.matches('.only-light, [src$="#only-light"]')) return true;
+      if (x.i.matches('.only-dark, [src$="#only-dark"]')) return false;
       const v = plates.get(urlOf(x));
       return v && v.clear > 0.01 && v.dark > (isPx(x) ? 0.4 : 0.5);
     }); // 像素画多半有黑色描边，门槛低一点
