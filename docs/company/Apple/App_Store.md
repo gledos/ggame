@@ -1,7 +1,7 @@
 ---
 title: App Store
 description: "苹果公司的应用商店。本页记录大陆区下架纽约时报、VPN、无版号游戏、宗教应用、ChatGPT 类应用和 WhatsApp 等社交软件，以及 ICP 备案号要求和自由门开发者账号被终止。"
-date: "2026-12-23T02:40:38"
+date: "2026-12-23T11:31:56"
 icon: simple/appstore
 search_aliases: [苹果应用商店, 苹果商店]
 dateCreated: "2021-12-17T23:11:34"
@@ -116,9 +116,12 @@ AppInChina 是帮助海外公司在大陆发行应用的公司。它的营销经
 
 ## 下架阅读和宗教应用 { #下架部分阅读软件 }
 
-2021年10月 中旬，媒体报道，亚马逊的有声读物应用 Audible，以及一些阅读《古兰经》《圣经》的应用从大陆区消失。[^813][^229][^dw]
-Audible 说，由于许可证要求，它在 9 月移除了自己的应用。[^813]
-宗教应用的开发商则说，应用是应大陆政府要求被移除的。[^813]
+2021年9月，亚马逊的有声读物应用 Audible 因大陆的许可证要求从 App Store 大陆区下架。[^813][^dw]
+Audible 对媒体的说法是，它「由于许可证要求」移除了应用。[^dw]
+
+10月 中旬，媒体报道，一些阅读《古兰经》《圣经》的应用也一同从大陆区下架，开发商说这是应大陆政府的要求。[^813][^229][^dw]
+报道指出，Audible 和这些宗教应用的共同点是，它们最近都收到了通知，被告知发布出版内容需要许可证。[^813]
+语言学习应用多邻国（Duolingo）也在当年夏天从大陆区消失。[^813][^dw]
 
 其中一款是巴基斯坦公司开发的「Quran Majeed」，开发商称它在大陆有近 100 万用户。[^dw]
 圣经应用的开发商「橄榄树圣经软件公司」说，它从审核程序中得知，发布书籍、杂志内容需要特殊许可。[^dw]
@@ -303,9 +306,9 @@ WhatsApp 和 Threads 属于 Meta 公司，Telegram 和 Signal 是以安全性著
 
 [^813]: *[China crackdown on Apple store hits holy book apps and Audible](https://www.cbsnews.com/news/china-apple-store-crackdown-bible-quran-holy-book-apps-audible/)*, CBS News.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20211019171813/https://www.cbsnews.com/news/china-apple-store-crackdown-bible-quran-holy-book-apps-audible/)）
 
-[^229]: Associated Press, *[China crackdown on Apple store hits holy book apps and Audible](https://www.scmp.com/news/world/united-states-canada/article/3152571/china-crackdown-apple-store-hits-holy-book-apps-and)*, South China Morning Post, 2021-10-16.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20211023043229/https://www.scmp.com/news/world/united-states-canada/article/3152571/china-crackdown-apple-store-hits-holy-book-apps-and)）
-
 [^dw]: 《[中国App Store下架亚马逊有声书和古兰经等应用](https://www.dw.com/zh/中国app-store下架亚马逊有声书和古兰经等应用/a-59525667)》, 德国之声, 2021-10-16.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20211021134614/https://www.dw.com/zh/中国app-store下架亚马逊有声书和古兰经等应用/a-59525667)）
+
+[^229]: Associated Press, *[China crackdown on Apple store hits holy book apps and Audible](https://www.scmp.com/news/world/united-states-canada/article/3152571/china-crackdown-apple-store-hits-holy-book-apps-and)*, South China Morning Post, 2021-10-16.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20211023043229/https://www.scmp.com/news/world/united-states-canada/article/3152571/china-crackdown-apple-store-hits-holy-book-apps-and)）
 
 [^31137]: dweb, 《[自由门iOS 版开发帐号被苹果公司关闭，ios版无法再下载使用](https://forums.internetfreedom.org/index.php?topic=31137.0)》, 动态网技术支持论坛, 2021-12-11.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20211217151847/https://forums.internetfreedom.org/index.php?topic=31137.0)）
 
