@@ -1,7 +1,7 @@
 ---
 title: WordPress
 description: "流亡港人组织香港解放联盟（HKLC）的网站，2021年6月启用不到两周就被 WordPress.com 下架。WordPress 说内容违反用户准则、没有受外界影响，但没有说明是哪些内容违规。"
-date: "2026-12-22T14:14:06"
+date: "2026-12-23T17:09:15"
 tags:
   - 博客
 search_aliases: [Wordpress, WordPress.com, HKLC, 香港解放联盟, Hong Kong Liberation Coalition]
@@ -42,9 +42,11 @@ WordPress.com 是美国公司 Automattic 运营的博客和网站托管服务。
 >
 > 我們啟用不足兩星期的網站 hk liberation.com被 Wordpress 強行下架，現在正和Wordpress 交涉中。
 
-梁颂恒说，WordPress 来信通知网站已暂停、不能恢复，但没有说明原因。梁怀疑这与香港政府有关。[^hkfp]
+WordPress 来信通知梁颂恒，网站已暂停、不能恢复，但没有说明原因。梁怀疑这与香港政府有关。[^hkfp]
 
 > [!quote]+ HKLC，2021年6月5日[^K5Csp]
+>
+> [https://hongkongfp.com/…/pro-democrat-exile-group-claims-p…/](https://archive.is/qKa2a "https://hongkongfp.com/2021/06/05/pro-democrat-exile-group-claims-pressure-from-hong-kong-police-forced-wordpress-to-censor-website/")
 >
 > 我地寫左封出師表咁長既email問候下Wordpress ，而他們到依家都唔肯覆我哋。
 >
@@ -54,7 +56,7 @@ WordPress.com 是美国公司 Automattic 运营的博客和网站托管服务。
 香港警方表示不评论个别个案。[^hkfp]
 
 6月3日 凌晨，罗冠聪等人的《2021 香港约章》网站也被以色列公司 Wix 下架。罗冠聪公开了香港警方以国安法为由，要求 72 小时内下架的信件。当晚网站恢复，Wix 称下架是误删，并道歉。[^stand]
-HKLC 的网站没有恢复。本页编者在 2021年8月9日 查看时，它仍被封禁，[^wpbna] 2026年12月22日 再看，依然无法打开。
+HKLC 的网站没有恢复。直到 2021年8月9日，该网站依然没有被解除封禁，[^wpbna] 2026年12月22日 也无法打开。
 
 [^logo]: *[WordPress blue logo.svg](https://commons.wikimedia.org/wiki/File:WordPress_blue_logo.svg)*, Wikimedia Commons.（参照 2026-12-22）
 
