@@ -1,7 +1,7 @@
 ---
 title: Muse Dash
 description: "又名喵斯快跑，PeroPeroGames 开发的音乐节奏游戏。2020年，发行商心动网络在 NGA 声明禁止 hololive 主播直播。2021年11月，移动端以「规范」为名给角色加衣服，玩家找到了恢复旧素材的办法。"
-date: "2026-12-23T12:46:13"
+date: "2026-12-23T21:59:38"
 search_aliases: [喵斯快跑, MuseDash, PeroPeroGames, 心动网络]
 tags:
 - 反和谐
@@ -32,8 +32,10 @@ _Muse Dash_（喵斯快跑）是 PeroPeroGames 开发的音乐节奏游戏，玩
 
 ## 限制 hololive 直播
 
-2020年11月3日，[hololive](/company/hololive.md) 的虚拟主播 <ruby>赤井心<rp>(</rp><rt>赤井はあと</rt><rp>)</rp></ruby> 预告当天 15 时（日本时间）直播 _Muse Dash_。[^05376] 视频简介写明，这次直播事先得到了心动网络的同意：[^qPWbEYTRnvs]
+2020年11月3日，[hololive](/company/hololive.md) 的虚拟主播 <ruby>赤井心<rp>(</rp><rt>赤井はあと</rt><rp>)</rp></ruby> 预告当天 15 时（日本时间）直播 _Muse Dash_。[^05376] 视频简介写明，这次直播事先得到了心动网络的同意。[^qPWbEYTRnvs]
 
+> [!quote]+ 直播视频的简介[^qPWbEYTRnvs]
+>
 > This game is being streamed and monetized after receiving prior consent from © X.D. Network Inc.
 
 赤井心此前因为涉台内容，正受到大陆网友抵制，心动网络因此被要求表态。[^031244197]
