@@ -1,7 +1,7 @@
 ---
 title: Minecraft
 description: "Mojang 开发的沙盒游戏，大陆由网易代理。网易版 2019 年因联机房间涉黄被罚，2020 年禁止告示牌和书显示文字，后来又屏蔽「64」；国际版则遇到下架、官网锁区、连接受干扰和直播地图争议。"
-date: "2026-12-23T18:59:54"
+date: "2026-12-23T20:03:44"
 tags:
 - 地图
 - restraint
@@ -300,9 +300,13 @@ iOS 大陆区和 Microsoft Store 大陆区都下架了国际版。
 | 2024-03-09 | MC-269216[^269216] | 繁體中文（台灣省） | 无效，53 分钟 |
 | 2024-06-28 | MC-273954[^273954] | 中國台灣 | 重复，3 天 |
 | 2026-01-23 | MC-305909[^305909] | 写明属于中国 | 重复，19 分钟 |
-| 2026-05-22 | REALMS-14393[^14393] | 只写了一句「台湾属于中国」 | 无效，2 小时 |
+| 2026-05-22 | REALMS-14393[^14393] | 只写了一句「台湾属于中国」 | 无效（没用英文写），2 小时 |
 
-日期为北京时间。
+管理员给过几种关闭理由：
+
++   2018年3月，管理员说翻译由社区在 Crowdin 网站上完成，请到那里提建议。[^mojira]
++   2023年10月，管理员回复一份反馈，说这不是漏洞，这里也不是发表政治言论的平台。[^23863]
++   2024年3月，管理员转述 Crowdin 上中文校对的解释：按官方要求，地区名称要和微软的表述一致，有异议应该向微软提。管理员还提醒，不管什么立场都不要在这里争论政治，否则可能被封禁。[^mojira]
 
 ## 网易版
 
@@ -616,17 +620,19 @@ Notch 在推特上对粉丝说，这款游戏「是你的，而不是他们」�
 
 [^242118]: 《[\[MC-242118\] The wrong name and the problems that appared during reporting Bugs.](https://bugs.mojang.com/browse/MC-242118)》, Mojang Jira, 2021-11-20.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20250112105124/https://bugs.mojang.com/browse/MC-242118)）
 
-[^23863]: 《[\[MCL-23863\] The options of the language of an area displays mistakenly](https://bugs.mojang.com/browse/MCL-23863)》, Mojang Jira, 2023-10-28.（参照 2026-12-23）
+[^23863]: 《[\[MCL-23863\] The options of the language of an area displays mistakenly](https://bugs.mojang.com/browse/MCL-23863)》, Mojang Jira, 2023-10-28.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223120050/https://mojira.dev/MCL-23863)）
 
 [^269216]: 《[\[MC-269216\] Languages Region Wrong](https://bugs.mojang.com/browse/MC-269216)》, Mojang Jira, 2024-03-09.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20250112113058/https://bugs.mojang.com/browse/MC-269216)）
 
 [^273954]: 《[\[MC-273954\] The displayed region of the language "繁體中文" is wrong](https://bugs.mojang.com/browse/MC-273954)》, Mojang Jira, 2024-06-28.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20250112113812/https://bugs.mojang.com/browse/MC-273954)）
 
-[^305909]: 《[\[MC-305909\] The issue with language options](https://bugs.mojang.com/browse/MC-305909)》, Mojang Jira, 2026-01-23.（参照 2026-12-23）
+[^305909]: 《[\[MC-305909\] The issue with language options](https://bugs.mojang.com/browse/MC-305909)》, Mojang Jira, 2026-01-23.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223120012/https://mojira.dev/MC-305909)）
 
-[^14393]: 《[\[REALMS-14393\] 台湾的繁体中文是单独的](https://bugs.mojang.com/browse/REALMS-14393)》, Mojang Jira, 2026-05-22.（参照 2026-12-23）
+[^14393]: 《[\[REALMS-14393\] 台湾的繁体中文是单独的](https://bugs.mojang.com/browse/REALMS-14393)》, Mojang Jira, 2026-05-22.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223120011/https://mojira.dev/REALMS-14393)）
 
 [^zhtw]: 游戏语言文件 zh_cn、zh_tw、zh_hk 的 language.region：[1.12.2 版](https://github.com/InventivetalentDev/minecraft-assets/tree/1.12.2/assets/minecraft/lang)、[1.19 版](https://github.com/InventivetalentDev/minecraft-assets/tree/1.19/assets/minecraft/lang)、[1.19.1 版](https://github.com/InventivetalentDev/minecraft-assets/tree/1.19.1/assets/minecraft/lang)、[26.4.1 版](https://github.com/misode/mcmeta/tree/26.4.1-assets-json/assets/minecraft/lang), GitHub.（参照 2026-12-23）
+
+[^mojira]: 《[\[MC-127416\] Translation of language region in Traditional Chinese](https://mojira.dev/MC-127416)》的评论, mojira.dev, 2018-03-17、2024-03-09.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223120317/https://mojira.dev/MC-127416)）
 
 [^93146]: 《[〈我的世界〉运营方致歉：不良信息审核被绕过，第一时间整改](https://m.thepaper.cn/newsDetail_forward_3293146)》, 澎湃新闻, 2019-04-12.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222065240/https://m.thepaper.cn/newsDetail_forward_3293146)）
 
@@ -704,7 +710,7 @@ Notch 在推特上对粉丝说，这款游戏「是你的，而不是他们」�
 
 [^fbproxy]: Fallen_Breath, 《[Minecraft 连不上认证 Mojang 认证服务器的一种解决方案：HTTP 转发](https://blog.fallenbreath.me/zh-CN/2025/minecraft-service-proxy/)》, fallen's attic, 2025-03-09.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223105313/https://blog.fallenbreath.me/zh-CN/2025/minecraft-service-proxy/)）
 
-[^bmcl]: bangbang93, 《[BMCLAPI](https://bmclapidoc.bangbang93.com/)》.（参照 2026-12-23）
+[^bmcl]: bangbang93, 《[BMCLAPI](https://bmclapidoc.bangbang93.com/)》.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223105336/https://bmclapidoc.bangbang93.com/)）
 
 [^gfmc]: *[minecraft.net in mainland China: mixed](https://en.greatfire.org/domain/minecraft.net)*, GreatFire.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223105238/https://en.greatfire.org/domain/minecraft.net)）
 
