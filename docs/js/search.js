@@ -232,20 +232,24 @@
             <div class="a" tabindex="-1">
               <div class="u" role="status" aria-live="polite" aria-atomic="true"></div>
               <div class="examples" hidden>
-                <span>试试搜索</span>
-                <button type="button">炉石传说</button>
-                <button type="button">Minecraft</button>
-                <button type="button">游戏版号</button>
-                <div class="tips">
-                  <span><button type="button">"青少年模式"</button> 精确匹配</span>
-                  <span><button type="button">#steam</button> 标签</span>
-                  <span><button type="button">微博 -游戏</button> 排除</span>
+                <h3 id="gg-try-title">试试搜索</h3>
+                <div class="chips" role="group" aria-labelledby="gg-try-title">
+                  <button type="button">炉石传说</button>
+                  <button type="button">Minecraft</button>
+                  <button type="button">游戏版号</button>
+                </div>
+                <h3 id="gg-tips-title">搜索技巧</h3>
+                <div class="tips" role="group" aria-labelledby="gg-tips-title">
+                  <button type="button"><b>"青少年模式"</b> <span>精确匹配</span></button>
+                  <button type="button"><b>#steam</b> <span>标签</span></button>
+                  <button type="button"><b>微博 -游戏</b> <span>排除</span></button>
                 </div>
               </div>
               <ol class="f" id="gg-results" role="listbox" aria-label="搜索结果"></ol>
               <div class="next" data-next hidden></div>
               <div class="z"></div>
             </div>
+            <div class="keys" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
           </div>
           <div class="o g" id="gg-filters" aria-hidden="true">
             <div class="j">
@@ -314,7 +318,7 @@
     ui.examples.addEventListener("click", e => {
       const button = e.target.closest("button");
       if (!button) return;
-      ui.input.value = button.textContent;
+      ui.input.value = (button.querySelector("b") || button).textContent;
       ui.input.focus();
       search(ui.input.value);
     });
