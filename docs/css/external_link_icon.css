@@ -287,6 +287,7 @@ article a:is([href^="https://ghostarchive.org/"],[href^="http://ghostarchive.org
 /* 文件：链接后面标出类型，站内文件也加 */
 /* 文档 */
 article a:is([href$=".doc" i],[href$=".docx" i],[href$=".docs" i],[href$=".odt" i]):not(.glightbox):not(.headerlink):not(.footnote-backref):not(.credits a)::after {
+    --icon: url("icons/material-file-document-outline.svg");
     content: "";
     display: inline-block;
     width: .9em;
@@ -294,13 +295,14 @@ article a:is([href$=".doc" i],[href$=".docx" i],[href$=".docs" i],[href$=".odt" 
     vertical-align: -.1em;
     background-color: currentColor;
     opacity: .7;
-    -webkit-mask: url("icons/material-file-document-outline.svg") center / contain no-repeat;
-    mask: url("icons/material-file-document-outline.svg") center / contain no-repeat;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
     content: "" / "（文档）";
     margin-left: .15em;
 }
 /* 图片 */
 article a:is([href$=".png" i],[href$=".jpg" i],[href$=".jpeg" i],[href$=".webp" i],[href$=".jxl" i],[href$=".avif" i],[href$=".gif" i],[href$=".svg" i]):not(.glightbox):not(.headerlink):not(.footnote-backref):not(.credits a)::after {
+    --icon: url("icons/material-image-outline.svg");
     content: "";
     display: inline-block;
     width: .9em;
@@ -308,13 +310,14 @@ article a:is([href$=".png" i],[href$=".jpg" i],[href$=".jpeg" i],[href$=".webp" 
     vertical-align: -.1em;
     background-color: currentColor;
     opacity: .7;
-    -webkit-mask: url("icons/material-image-outline.svg") center / contain no-repeat;
-    mask: url("icons/material-image-outline.svg") center / contain no-repeat;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
     content: "" / "（图片）";
     margin-left: .15em;
 }
 /* 视频 */
 article a:is([href$=".mp4" i],[href$=".webm" i],[href$=".flv" i]):not(.glightbox):not(.headerlink):not(.footnote-backref):not(.credits a)::after {
+    --icon: url("icons/material-video-outline.svg");
     content: "";
     display: inline-block;
     width: .9em;
@@ -322,13 +325,14 @@ article a:is([href$=".mp4" i],[href$=".webm" i],[href$=".flv" i]):not(.glightbox
     vertical-align: -.1em;
     background-color: currentColor;
     opacity: .7;
-    -webkit-mask: url("icons/material-video-outline.svg") center / contain no-repeat;
-    mask: url("icons/material-video-outline.svg") center / contain no-repeat;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
     content: "" / "（视频）";
     margin-left: .15em;
 }
 /* PDF */
 article a:is([href$=".pdf" i]):not(.glightbox):not(.headerlink):not(.footnote-backref):not(.credits a)::after {
+    --icon: url("icons/material-file-pdf-box.svg");
     content: "";
     display: inline-block;
     width: .9em;
@@ -336,8 +340,8 @@ article a:is([href$=".pdf" i]):not(.glightbox):not(.headerlink):not(.footnote-ba
     vertical-align: -.1em;
     background-color: currentColor;
     opacity: .7;
-    -webkit-mask: url("icons/material-file-pdf-box.svg") center / contain no-repeat;
-    mask: url("icons/material-file-pdf-box.svg") center / contain no-repeat;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
     content: "" / "（PDF）";
     margin-left: .15em;
 }
@@ -359,3 +363,9 @@ article a.login-required[href^="http"]:not(.glightbox):not(.headerlink):not(.foo
     -webkit-mask: url("icons/material-lock-outline.svg") right center / .86em .86em no-repeat;
     mask: url("icons/material-lock-outline.svg") right center / .86em .86em no-repeat;
 }
+
+/* 图标还在下载：先显示模糊的圆点，到了再变清晰（js/link-icons.js） */
+article a.gg-icon-wait::before, article a.gg-icon-wait::after { --icon: radial-gradient(closest-side, rgb(0 0 0 / .45), rgb(0 0 0 / .3) 40%, transparent) !important; }
+article a.gg-icon-wait:is([href*="/http"],[href*="archive"])::before { --icon2: radial-gradient(closest-side, rgb(0 0 0 / .45), rgb(0 0 0 / .3) 40%, transparent) !important; }
+article a.gg-icon-in::before, article a.gg-icon-in::after { animation: gg-icon-in .2s ease-out; }
+@keyframes gg-icon-in { from { filter: blur(.25em); opacity: .3; } }
