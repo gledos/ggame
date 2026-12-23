@@ -1,6 +1,7 @@
 // 按住水波纹（MD3 的 pressed 状态）：按下时从手指或指针的位置扩散开，按住不放就一直留着，松手后淡出。
-// 做法和参数照抄 Material Web 的 md-ripple（Apache-2.0，github.com/material-components/material-web
-// 的 ripple/internal/ripple.ts）：扩散 450 毫秒、至少显示 225 毫秒、淡出 375 毫秒、不透明度 12%。
+/*! 做法和参数照抄 Material Web 的 md-ripple（Apache-2.0，github.com/material-components/material-web
+    的 ripple/internal/ripple.ts） */
+// 扩散 450 毫秒、至少显示 225 毫秒、淡出 375 毫秒、不透明度 12%。
 // 颜色是 currentcolor，和悬停时的底色同一套做法（见 md3.css 的状态层）；样式在 ripple.css。
 //
 // 只在按下时运行：页面加载时什么都不做，也不改页面结构。用键盘时不出水波纹（有焦点框）。

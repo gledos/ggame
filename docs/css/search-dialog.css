@@ -1,4 +1,4 @@
-/* 搜索框的样式，原样复制自 Zensical 0.1.5（zensical-ui 0.0.44）的 assets/javascripts/bundle.*.min.js，
+/*! 搜索框的样式，原样复制自 Zensical 0.1.5（zensical-ui 0.0.44）的 assets/javascripts/bundle.*.min.js，
    原生搜索界面就用这份样式（Zensical 以 MIT 许可发布）。由 docs/js/search.js 放进 Shadow DOM，
    类名是原生压缩后的短名，对应关系见 search.js 开头。颜色取自主题的 CSS 变量，跟着亮色、暗色切换。
    升级 Zensical 后如果想同步外观，从新版 bundle 里找以 .m{text-decoration-style:wavy 开头的那段替换下面这行。 */

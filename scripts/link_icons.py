@@ -7,7 +7,7 @@
 图标取自 Zensical 自带的图标库（Simple Icons、Material Design Icons、Lucide），
 本站自己画的图标放在 overrides/.icons/custom/。
 以 SVG 遮罩显示，颜色跟随链接文字。图标各存一个文件 docs/css/icons/*.svg，浏览器只下载页面里用到的；
-几乎每页都有的几个（INLINE）直接嵌在 CSS 里，不另外请求。改了下面的表以后运行：
+最常用的几个（INLINE）直接嵌在 CSS 里，不另外请求。改了下面的表以后运行：
 
     uv run scripts/link_icons.py
 
@@ -117,7 +117,10 @@ FILES = [
 ]
 
 EXTERNAL = "lucide/arrow-up-right"
-INLINE = {EXTERNAL, "simple/internetarchive", "material/archive-outline"}
+# 直接嵌在 CSS 里的图标：外链箭头、两种存档图标，以及用得最多的 4 个网站（2026-12 统计，各占 14%～20% 的页面）。
+# 名单过时了也不会出错，只是多几次小请求。
+INLINE = {EXTERNAL, "simple/internetarchive", "material/archive-outline",
+          "custom/gov-emblem", "simple/wikipedia", "material/twitter", "simple/zhihu"}
 ARCHIVES = {"simple/internetarchive", "material/archive-outline", "custom/site-arquivo"}
 OWN = ["ggame.gledos.science", "127.0.0.1", "localhost", "raw.githubusercontent.com/gledos/ggame"]
 

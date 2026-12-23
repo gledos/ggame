@@ -59,7 +59,8 @@ html.gg-faded .md-content:not(.gg-redacting) {
 /* ── 加载动画 ─────────────────────────────────────────────────────────────
  * 换页很慢时的第二段，仿照 MD3 Expressive 的 loading indicator：一个图形边转边变、边换颜色。
  * 形状的关键帧 gg-loading-morph 由 js/transition.js 用方程现算，用到时才插入页面。
- * linear() 是弹簧（刚度 200、阻尼比 0.6）在 650 毫秒里的位置；形状和参数取自
+ * linear() 是弹簧（刚度 200、阻尼比 0.6）在 650 毫秒里的位置。 */
+/*! 加载动画的形状和参数取自
  * @alerix/m3-loading-indicator（Apache-2.0，移植自 Google 的 material-components-android），
  * 许可全文见 css/loading-Apache-2.0.txt。 */
 
