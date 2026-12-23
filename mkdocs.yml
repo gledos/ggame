@@ -401,7 +401,6 @@ extra_css:
 - "css/footnotes.css"          # 脚注 CSS
 - "css/search.css"             # 页头的搜索按钮
 - "css/transition.css"         # 换页时涂黑当前页、新页淡入；黑幕
-- "css/loading.css"            # 换页很慢时的加载动画（scripts/loading_shapes.py 生成）
 - "css/nav-icons.css"          # 侧栏图标（构建时生成）
 
 extra_javascript:
