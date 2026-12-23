@@ -1,7 +1,7 @@
 ---
 title: Minecraft
 description: "Mojang 开发的沙盒游戏，大陆由网易代理。网易版 2019 年因联机房间涉黄被罚，2020 年禁止告示牌和书显示文字，后来又屏蔽「64」；国际版则遇到下架、官网锁区和直播地图争议。"
-date: "2026-12-23T18:11:09"
+date: "2026-12-23T18:15:01"
 tags:
 - 地图
 - restraint
@@ -466,7 +466,16 @@ PCL 是玩家自制的《我的世界》启动器。2026年10月，PCL 的作者
 
 开馆之后，图书馆增设了一间 COVID-19 展室，讲疫情期间的新闻压制。2022年4月，《图书馆杂志》（Library Journal）介绍说，这间展室是最近增加的。[^ullj]
 展室收录了十个国家的资料，说明各国的疫情报道受到了怎样的影响：巴西、中国、埃及、匈牙利、伊朗、缅甸、朝鲜、俄罗斯、泰国和土库曼斯坦。[^ullj]
-中国没有单独的国家展区，相关内容放在这间展室里。[^ullj][^ulus]
+2026年3月 发布的新版地图文件里，已经没有这间展室的书。[^ulmap26]
+
+#### 中国的报告
+
+中国没有单独的国家展区。[^ulus] 大厅的 180 国报告里，有一本讲中国：
+
++   2020年3月 的地图里，中国排第 177 名。书里说有超过 120 名记者和博客作者被关押，网民在社交网络上评论、转发新闻也可能坐牢。[^ulmap20]
++   2026年3月 的地图里，中国排第 178 名。书里说中国是全世界关押记者最多的国家，宣传部门每天向媒体发送编辑要求和审查话题，记者要下载「学习强国」应用才能领取和更换记者证。[^ulmap26]
+
+香港另有一本，排名从 2020 年地图里的第 73 名跌到 2026 年的第 140 名。新版提到了《国安法》，以及《苹果日报》和《立场新闻》停刊。[^ulmap20][^ulmap26]
 
 #### 从大陆访问
 
@@ -620,3 +629,7 @@ Notch 在推特上对粉丝说，这款游戏「是你的，而不是他们」�
 [^uloo]: *[uncensoredlibrary.com](https://explorer.ooni.org/m/20261221175903.745983_CN_webconnectivity_c7f8aa95b12eb4cd)*, OONI Explorer, 2026-12-21.（参照 2026-12-23）
 
 [^mcnet]: 白墨麒麟IvoryKirin, 《[【MC】国际版 vs 中国版（9个优缺点比对）](https://www.bilibili.com/opus/547688388440875144)》, 哔哩哔哩, 2021-07-15.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223100356/https://www.bilibili.com/opus/547688388440875144)）
+
+[^ulmap20]: *[The Uncensored Library Map](https://www.uncensoredlibrary.com/download/Unzip_The_Uncensored_Library_Map.zip)*, The Uncensored Library, 2020-03-19, 地图文件.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20200320185003/https://www.uncensoredlibrary.com/download/Unzip_The_Uncensored_Library_Map.zip)）
+
+[^ulmap26]: *[TheUncensoredLibrary.zip](https://www.reporter-ohne-grenzen.de/was-wir-tun/kampagnen/the-uncensored-library/map)*, Reporter ohne Grenzen, 2026-03-11, 地图文件.（参照 2026-12-23）
