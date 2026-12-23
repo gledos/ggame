@@ -211,7 +211,7 @@ def main():
     # 3. 文件：链接后面标出类型（写在网站规则后面，链到文件时覆盖上面的 content: none）
     css.append("/* 文件：链接后面标出类型，站内文件也加 */")
     for label, icon, _ in FILES:
-        css.append(f'/* {label} */\narticle a:is({files[label]}){SKIP}::after {{\n{ICON.replace("var(--icon)", var(icon))}'
+        css.append(f'/* {label} */\narticle a:is({files[label]}){SKIP}::after {{\n    --icon: {var(icon)};\n{ICON}'
                    f'\n    content: "" / "（{label}）";\n    margin-left: .15em;\n}}')
     css.append("")
 
@@ -236,6 +236,14 @@ def main():
             f'    -webkit-mask: {lock};',
             f'    mask: {lock};',
             '}', ""]
+
+    # 图标还没下载完：js/link-icons.js 加上 gg-icon-wait，原位先显示模糊的圆点；到了换成 gg-icon-in，由模糊变清晰。
+    dot = "radial-gradient(closest-side, rgb(0 0 0 / .45), rgb(0 0 0 / .3) 40%, transparent)"
+    css += ["/* 图标还在下载：先显示模糊的圆点，到了再变清晰（js/link-icons.js） */",
+            f"article a.gg-icon-wait::before, article a.gg-icon-wait::after {{ --icon: {dot} !important; }}",
+            f'article a.gg-icon-wait:is([href*="/http"],[href*="archive"])::before {{ --icon2: {dot} !important; }}',
+            "article a.gg-icon-in::before, article a.gg-icon-in::after { animation: gg-icon-in .2s ease-out; }",
+            "@keyframes gg-icon-in { from { filter: blur(.25em); opacity: .3; } }", ""]
 
     head = ["/* 由 scripts/link_icons.py 生成，不要手改：改脚本里的表，再运行 uv run scripts/link_icons.py。 */",
             "/* 图标来自 Zensical 自带的图标库（Simple Icons、Material Design Icons、Lucide），以遮罩显示，颜色跟随链接文字。 */",
