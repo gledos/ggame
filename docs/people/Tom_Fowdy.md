@@ -1,7 +1,7 @@
 ---
 title: Tom Fowdy
 description: "英国时评作者 Tom Fowdy 于 2021年11月 在 RT 批评中国的对外宣传，随后称自己被 CGTN 停止供稿。他谈论此事的微博后来被删除，页面收录微博原文和经过。"
-date: "2026-12-23T02:09:40"
+date: "2026-12-23T12:10:54"
 dateCreated: "2021-12-01T11:08:59"
 ---
 
@@ -36,7 +36,7 @@ Tom Fowdy 是英国时评作者，主要写东亚的政治和国际关系。[^me
 
 ## 被 CGTN 停止供稿
 
-2021年11月29日 03:09，Tom Fowdy 在新浪微博说，他发现自己被禁止再为 CGTN 写稿：
+2021年11月29日，Tom Fowdy 在新浪微博说，他发现自己被禁止再为 CGTN 写稿：
 
 > [!quote]+ Tom Fowdy 的微博[^DqJD8]
 >
@@ -50,7 +50,9 @@ Tom Fowdy 是英国时评作者，主要写东亚的政治和国际关系。[^me
 >
 > I will continue what I do, because what I believe is not built on their approval.
 
-07:38，他又发微博，请读者写信给 CGTN 表达意见：
+存档页面显示的发布时间是 03:09，可能是世界协调时，换算成北京时间是 11:09。[^DqJD8]
+
+同日，他又发微博，请读者写信给 CGTN 表达意见，记录的时间是 07:38：
 
 > [!quote]+ Tom Fowdy 的微博[^26819]
 >
