@@ -1,7 +1,7 @@
 ---
 title: Tom Fowdy
-description: "英国时评作者 Tom Fowdy 于 2021年11月 在 RT 批评中国的对外宣传，随后称自己被 CGTN 停止供稿。他谈论此事的微博后来被删除，页面收录微博原文和经过。"
-date: "2026-12-23T12:10:54"
+description: "英国时评作者 Tom Fowdy 于 2021年11月 在 RT 批评中国的对外宣传，随后被 CGTN 停止供稿。他谈论此事的微博后来被删除，页面收录微博原文和经过。"
+date: "2026-12-23T12:41:04"
 dateCreated: "2021-12-01T11:08:59"
 ---
 
@@ -22,7 +22,7 @@ dateCreated: "2021-12-01T11:08:59"
 Tom Fowdy 是英国时评作者，主要写东亚的政治和国际关系。[^media]
 据《大纪元》报道，他自称毕业于牛津大学的中国研究项目，在中国国际电视台（CGTN）和今日俄罗斯（RT）开设专栏，常在新疆、香港等议题上为北京辩护。[^78440]
 
-2021年11月，他说自己因为在 RT 批评中国官方媒体的对外宣传，被 CGTN 停止供稿。[^DqJD8]
+2021年11月，他因为在 RT 批评中国官方媒体的对外宣传，被 CGTN 停止供稿。[^DqJD8][^78440]
 
 ## 批评对外宣传的文章
 
@@ -50,9 +50,7 @@ Tom Fowdy 是英国时评作者，主要写东亚的政治和国际关系。[^me
 >
 > I will continue what I do, because what I believe is not built on their approval.
 
-存档页面显示的发布时间是 03:09，可能是世界协调时，换算成北京时间是 11:09。[^DqJD8]
-
-同日，他又发微博，请读者写信给 CGTN 表达意见，记录的时间是 07:38：
+同日，他又发微博，请读者写信给 CGTN 表达意见：
 
 > [!quote]+ Tom Fowdy 的微博[^26819]
 >
@@ -72,8 +70,8 @@ Tom Fowdy 是英国时评作者，主要写东亚的政治和国际关系。[^me
 ## 微博被删除
 
 到 11月30日，宣布停稿的微博已经被删除。[^37198]
-《大纪元》12月2日 左右的报道说，新浪微博已删除他谈论此事的两条微博。[^78440]
-有推特用户注意到，他没有在推特上提起停稿一事。[^06691]
+到 12月2日 左右，新浪微博已删除他谈论此事的两条微博。[^78440]
+他没有在推特上提起停稿一事。[^06691]
 
 ## 之后的写作
 
@@ -93,9 +91,9 @@ Tom Fowdy 是英国时评作者，主要写东亚的政治和国际关系。[^me
 
 [^78440]: 大纪元, 《[“洋五毛”因彭帅事件抨击中共 遭CGTN封笔](https://www.aboluowang.com/2021/1202/1678440.html)》, 阿波罗新闻网（转载）, 2021-12-02.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20241013104007/https://www.aboluowang.com/2021/1202/1678440.html)）
 
-[^DqJD8]: Tom Fowdy, 「[I discovered this morning I have been banned……](https://archive.ph/DqJD8 "https://weibo.com/6541878259/L3HDD5syp")」, 新浪微博, 2021-11-29.（参照 2021-12-01）
+[^DqJD8]: Tom Fowdy, 「[I discovered this morning I have been banned……](https://archive.ph/DqJD8 "https://weibo.com/6541878259/L3HDD5syp")」, 新浪微博, 2021-11-29.（参照 2021-12-01） 附言：存档页面显示的发布时间是 03:09，可能是世界协调时，换算成北京时间是 11:09。
 
-[^26819]: Naren Kumar, 「[Tom Fowdy begging](https://twitter.com/Naren_kumar07/status/1465545511553826819)」, Twitter, 2021-11-30.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20211201050930/https://twitter.com/Naren_kumar07/status/1465545511553826819)）
+[^26819]: Naren Kumar, 「[Tom Fowdy begging](https://twitter.com/Naren_kumar07/status/1465545511553826819)」, Twitter, 2021-11-30.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20211201050930/https://twitter.com/Naren_kumar07/status/1465545511553826819)） 附言：记录的发布时间是 07:38。
 
 [^r5889]: Acrobatic_Release_14, *[Tom Fowdy has been banned from writing from CGTN for writing on RT "Why China is losing the war of words with the West"](https://old.reddit.com/r/China/comments/r58896/tom_fowdy_has_been_banned_from_writing_from_cgtn/)*, r/China, 2021-11-29.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20211201035220/https://old.reddit.com/r/China/comments/r58896/tom_fowdy_has_been_banned_from_writing_from_cgtn/)）
 
