@@ -106,6 +106,8 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 
 搜索框在 `docs/js/search.js`，外观仿照原生：DOM 结构和类名照搬，样式 `docs/css/search-dialog.css` 是原生那份的副本，放在 Shadow DOM 里，颜色取自主题变量，跟着亮色、暗色切换。页头按钮在 `overrides/partials/header.html`（复制自 Zensical，只改了搜索按钮），样式在 `docs/css/search.css`。筛选栏的标签来自 `overrides/partials/tags.html` 的 `data-pagefind-filter="tag"`，结果下面的路径来自 `overrides/partials/path.html` 的 `data-pagefind-meta="path"`。快捷键：Ctrl/⌘+K、`/`、`s`、`f`；界面上只提示 `/`，各系统都一样。升级 Zensical 后对照新版的 `partials/header.html`、`partials/tags.html` 同步这两个副本。
 
+搜索写法由 `search.js` 的 `parse()` 拆开、`find()` 搜索：`"词"` 精确匹配（中文引号也行），`#标签` 按标签筛选，`-词`、`-"词"`、`-#标签` 排除，可以混着用。Pagefind 只认整句加引号，没有排除，所以分开搜索再取交集或去掉。不认识的 `#词` 当普通的词搜。没输入时显示的示例词和写法提示在 `build()` 的 `.examples` 里，点了就搜；示例里的标签要确实存在。
+
 彩蛋写在 `search.js` 的 `EGGS`：搜索词去掉首尾空格后和键完全相等时，不查索引，结果区中央只显示对应的一句话，可以带站内链接。再加一条就多写一行。
 
 单键 s、f、/ 只在对话框关闭且未编辑文字时打开搜索。外层监听器拿到的目标可能是 Shadow DOM 宿主，要用 `composedPath()` 判断编辑状态。升级后逐字输入 `Steam`、`Minecraft` 和 `s/f`，再检查输入法选字、Esc、方向键和回车。
