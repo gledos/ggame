@@ -1,7 +1,7 @@
 ---
 title: Muse Dash
 description: "又名喵斯快跑，PeroPeroGames 开发的音乐节奏游戏。2020年，发行商心动网络在 NGA 声明禁止 hololive 主播直播。2021年11月，移动端以「规范」为名给角色加衣服，玩家找到了恢复旧素材的办法。"
-date: "2026-12-22T21:17:28"
+date: "2026-12-23T12:46:13"
 search_aliases: [喵斯快跑, MuseDash, PeroPeroGames, 心动网络]
 tags:
 - 反和谐
@@ -58,7 +58,7 @@ _Muse Dash_（喵斯快跑）是 PeroPeroGames 开发的音乐节奏游戏，玩
 Steam 商店页面则同时收到两边的差评：一边是大陆网友，另一边是不满发行商为难主播的海外玩家。[^031244197]
 
 游戏在 2020年6月 曾与 hololive 联动，加入了 <ruby>[白上吹雪](/people/白上吹雪.md)<rp>(</rp><rt>白上フブキ</rt><rp>)</rp></ruby> 的内容，有网友要求把她的歌曲下架。[^mdhcdc][^VrjAf]
-据本页编者当时的记录，此事后来没有下文。
+此事后来没有进一步发展，热度也降低了。
 
 Reddit 的 r/Hololive 版也有讨论，后来被管理员锁定。管理员说这不是审查，而是不想让版面助长怒气，尤其是政治话题：[^jn8uyl]
 
@@ -88,7 +88,7 @@ Reddit 的 r/Hololive 版也有讨论，后来被管理员锁定。管理员说�
 
 ### 恢复原来的素材
 
-据本页编者 2022年 的记录，有玩家分享了恢复旧素材的方法：
+有玩家在 2022年 分享了恢复旧素材的方法：
 Android 用户把 `Android/media/com.prpr.musedash.TapTap/files/` 目录下的 `review` 改名为 `no_review`；
 iOS 用户在「文件」App 里找到 MuseDash 目录，之后的操作相同。有玩家认为，这是官方故意留下的。
 
