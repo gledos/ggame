@@ -1,7 +1,7 @@
 ---
 title: LonaRPG
 description: "LonaRPG 是台湾作者制作的成人角色扮演游戏，启动画面写着玩此游戏等同接受台独。它没能上架 Steam，2021年又因「过度的政治思想表现内容」被 DLsite 下架。"
-date: "2026-12-22T13:45:25"
+date: "2026-12-23T16:55:19"
 tags:
 - diy
 - steam
@@ -31,13 +31,14 @@ dateCreated: "2022-01-14T13:47:44"
 > </div>
 
 LonaRPG 是 eccma417 制作的成人角色扮演游戏，强调硬核生存和即时战斗。玩家要帮助洛娜逃离诺尔岛。[^itch1]
-「洛娜的世界」是非官方译名。
+有人称它为 2D 版的《上古卷轴》。「洛娜的世界」是非官方译名。
 
 ## 启动画面
 
 游戏启动时会显示中华民国国旗的图案，并写着「本遊戲由台獨份子製作 玩此遊戲等同接受台獨」，按 Z 键同意后才能继续。
 有人破解游戏后，在这个画面上加了一行反过来的说明：「玩破解游戏等于支持统一。」2021年6月2日，有推文贴出截图，破解组的名称已打码。[^80993]
 同年 11月，Project1 论坛也有人提到类似的说明：「本游戏已被破解，游玩本游戏视为支持统一」。[^rpgblue]
+还有部分盗版直接移除了启动画面。
 
 === "ENG"
 
@@ -65,17 +66,15 @@ LonaRPG 是 eccma417 制作的成人角色扮演游戏，强调硬核生存和�
 
 ## 未能上架 Steam
 
-SteamDB 收录了这款游戏的应用编号 1507030，商店图片在 2021年2月10日 更新过。[^07030]
-游戏最终没有上架。
+2020年12月22日，游戏准备上架 Steam，应用编号是 1507030，商店图片在 2021年2月10日 更新过。[^07030]
+不过游戏没有通过审核，被 Steam 拒绝，[^15567] 原因可能是儿童色情：F95zone 的用户说，Steam 拒绝它的理由是游戏里有外貌年幼的角色。[^49993]
 
-2021年12月14日，有玩家在 itch.io 的社区问以后会不会上 Steam，作者回答「不会，永远不会」。另一名用户说，是 Steam 拒绝了作者的申请。[^15567]
-
-没有找到 Steam 说明的理由。F95zone 的用户猜测，是因为游戏里有外貌年幼的角色。[^49993]
+2021年12月14日，有玩家在 itch.io 的社区问以后会不会上 Steam，作者回答「不会，永远不会」。[^15567]
 
 ## 被 DLsite 下架
 
-2021年6月1日，作者在 pixivFANBOX 发帖说，DLsite 因为政治原因封禁了游戏，并附上 DLsite 的邮件。
-邮件说，有客户举报这部作品，经调查确实「有過度的政治思想表現內容」，因此停止了作品的预告登录。[^sEIKc]
+2021年6月1日，作者在 pixivFANBOX 公布了 DLsite 因为政治原因下架 LonaRPG 的情况，并附上 DLsite 的邮件。
+有客户举报这部作品，DLsite 调查后认定它「有過度的政治思想表現內容」，停止了作品的预告登录。[^sEIKc]
 
 > [!email]+ DLsite中文支援[^sEIKc]
 >
@@ -121,9 +120,10 @@ SteamDB 收录了这款游戏的应用编号 1507030，商店图片在 2021年2�
 >
 > +   《[\[綜合\]LonaRPG](https://komicolle.org/c/153603)》, komicolle, 2021-06-01.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220114054132/https://komicolle.org/c/153603)）
 > +   iamleo123, 《[有人知道這款美式高自由度成人RPG？作者附註玩了就台獨＞＜](https://home.gamer.com.tw/artwork.php?sn=5244968)》, 巴哈姆特, 2021-08-22.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220114140604/https://home.gamer.com.tw/artwork.php?sn=5244968)）
-> +   [LonaRPG Wiki](https://lonarpg.miraheze.org/wiki/LonaRPG_Wiki)：英文攻略
-> +   [LonaRPG - 나무위키](https://namu.wiki/w/LonaRPG)：韩文攻略
-> +   [LonaRPG Вики](https://lona.fandom.com/ru/wiki/LonaRPG_Вики)：俄文攻略
+> +   LonaRPG 似乎没有中文攻略 Wiki，只有其他语言的：
+>     +   英文：[LonaRPG Wiki](https://lonarpg.miraheze.org/wiki/LonaRPG_Wiki)
+>     +   韩文：[LonaRPG - 나무위키](https://namu.wiki/w/LonaRPG)
+>     +   俄文：[LonaRPG Вики](https://lona.fandom.com/ru/wiki/LonaRPG_Вики)
 
 [^itch1]: eccma417, *[LonaRPG](https://eccma417.itch.io/lonarpg)*, itch.io, 2025-12-16.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20251216182839/https://eccma417.itch.io/lonarpg)）
 
