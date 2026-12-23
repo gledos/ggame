@@ -2,7 +2,7 @@
 # requires-python = ">=3.12"
 # dependencies = ["PyYAML==6.0.4"]
 # ///
-"""检查构建好的网站（site/），通过后才上传到 GitHub Pages。报错写明出错的页面和改法。"""
+"""检查构建好的网站（site/），通过后才发布到 Cloudflare。报错写明出错的页面和改法。"""
 from html.parser import HTMLParser
 from pathlib import Path
 import html
