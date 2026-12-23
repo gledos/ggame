@@ -167,11 +167,14 @@
   }
 
   // ---------- 彩蛋 ----------
-  // 搜索词去掉首尾空格后和键完全相等时，不查索引，结果区只显示这句话。
+  // 搜索词去掉首尾空格后，SHA-256 的前 6 位和键相同时，不查索引，结果区只显示这句话。
   // 值是节点列表：字符串，或 [文字, 站内路径] 表示链接。再加一条就多写一行。
   const EGGS = new Map([
-    ["习近平", ["根据 ", ["相关法律法规", "censorship/index.html#相关法律"], " 该内容不予显示"]],
+    ["92a054", ["根据 ", ["相关法律法规", "censorship/index.html#相关法律"], " 该内容不予显示"]],
   ]);
+  // crypto.subtle 只在 https 和本机地址下有；没有时当作没有彩蛋
+  const shortHash = async text => crypto.subtle && Array.from(
+    new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)), 0, 3), b => b.toString(16).padStart(2, "0")).join("");
   const eggNodes = parts => parts.map(part => typeof part === "string" ? part :
     Object.assign(document.createElement("a"), { textContent: part[0], href: asset(part[1]) }));
 
@@ -476,7 +479,8 @@
     ui.next.hidden = true;
     ui.input.setAttribute("aria-expanded", "false");
     ui.examples.hidden = Boolean(state.query || state.tags.size || state.section);
-    const egg = EGGS.get(state.query);
+    const egg = state.query && EGGS.get(await shortHash(state.query));
+    if (seq !== state.seq) return;      // 输入已经变了
     ui.scroller.classList.toggle("egg", Boolean(egg));
     if (egg) {
       stopBusy();
