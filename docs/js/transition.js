@@ -4,6 +4,8 @@
 // 再下载新页面；替换好正文后发出 document$。这里在两者之间：
 // - location$ 之后 REDACT_DELAY 毫秒新页面还没到，就把当前正文屏幕里随机一部分词和媒体涂黑（暗色下涂成浅灰），
 //   并让新正文到时淡入（gg-faded）。新页面来得更快时什么也不做，直接换上。
+// - 黑条涂完再过一会儿（开始涂黑后 LOADING_DELAY 毫秒）还没到，旧正文连同黑条淡出，换成 MD3 Expressive 的
+//   加载动画（.gg-loading，样式在 css/loading.css，由 scripts/loading_shapes.py 生成）。
 // - document$：旧正文连同黑条一起被换掉。新正文的淡入动画播完后再去掉 gg-faded，中途去掉会打断动画。
 // 只在同一页里跳小节（地址只有 # 后面不同）时什么也不做。
 (function () {
@@ -12,6 +14,7 @@
 
   var REDACT_DELAY = 80;  // 毫秒：新页面这么久还没到才开始涂黑
   var SWEEP = 650;         // 毫秒：黑条从第一条扫到底部用的时间
+  var LOADING_DELAY = 1500; // 毫秒：从开始涂黑算起；黑条最晚约 1050 毫秒涂完，再停一下
   var MAX_BARS = 800;      // 黑条数量上限，太长的表格之类不至于卡
   var FADE_IN = 160;       // 毫秒，和 transition.css 里 gg-fade-in 的时长一致（只用于保底定时器）
   var root = document.documentElement;
@@ -138,18 +141,30 @@
 
   // ── 换页 ─────────────────────────────────────────────────────────────
   var path = location.pathname;
-  var redactTimer, cleanupTimer, fallbackTimer;
+  var redactTimer, loadingTimer, cleanupTimer, fallbackTimer;
+
+  function showLoading(content) {
+    if (!content.isConnected) return;
+    var loading = document.createElement("div");
+    loading.className = "gg-loading";
+    loading.setAttribute("aria-hidden", "true");
+    loading.innerHTML = "<span><span></span></span>";
+    content.append(loading);
+    content.classList.add("gg-waiting");
+    window.ggAnnounce?.("正在加载");
+  }
 
   function reset() {
     clearTimeout(redactTimer);
+    clearTimeout(loadingTimer);
     clearTimeout(cleanupTimer);
     clearTimeout(fallbackTimer);
     fallbackTimer = null;
     root.classList.remove("gg-faded");
     var old = document.querySelector(".md-content.gg-redacting");
     if (old) {
-      old.classList.remove("gg-redacting");
-      old.querySelector(":scope > .gg-redact")?.remove();
+      old.classList.remove("gg-redacting", "gg-waiting");
+      old.querySelectorAll(":scope > .gg-redact, :scope > .gg-loading").forEach(function (node) { node.remove(); });
     }
   }
 
@@ -161,6 +176,7 @@
       content.classList.add("gg-redacting");
       root.classList.add("gg-faded");
       redact(content);
+      loadingTimer = setTimeout(showLoading, LOADING_DELAY, content);
     }, REDACT_DELAY);
   }
 
@@ -197,6 +213,7 @@
 
   window.document$.subscribe(function () {
     clearTimeout(redactTimer);
+    clearTimeout(loadingTimer);
     path = location.pathname;
     if (!root.classList.contains("gg-faded")) return;
     // 换上新页面后浏览器常要忙一阵（排版、运行脚本），动画会推迟开始，

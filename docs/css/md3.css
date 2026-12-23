@@ -1465,6 +1465,9 @@ img-comparison-slider.rendered [slot=second] { display: unset; }
     transition: background-color var(--gg-motion-fast), box-shadow var(--gg-motion-fast);
 }
 
+/* 连点目录按钮时，浏览器会按双击选词，把旁边的目录文字选中；目录是导航，文字本来也不用选 */
+.md-sidebar--secondary { -webkit-user-select: none; user-select: none; }
+
 .md-sidebar--secondary .md-sidebar-button::after { width: 1.2rem; height: 1.2rem; }
 
 /* 主题悬停、获得焦点时换成强调色实心底；MD3 只叠一层 8% 的状态层（键盘焦点另有焦点框） */

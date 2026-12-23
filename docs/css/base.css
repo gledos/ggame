@@ -364,6 +364,11 @@ rt {
     color: var(--gg-on-surface-variant);
 }
 
+/* 侧边栏里的数字等宽，上下几行 2021-09-09 这样的日期能对齐。字体不变，由正文字体自带的等宽数字提供 */
+.md-typeset details.inline.end {
+    font-variant-numeric: tabular-nums;
+}
+
 /* 内容里很长、没有空格的词（网址、仓库名之类）可以在任意位置折行，不撑破侧边栏 */
 .md-typeset .infobox table:not([class]) td,
 .md-typeset .infobox table:not([class]) tr > :last-child {

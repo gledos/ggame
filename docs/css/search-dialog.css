@@ -33,6 +33,9 @@ button { -webkit-user-select: none; user-select: none; }
 
 /* 搜索示例与命中词。选中行仍用冷色，命中词用暖色。 */
 .examples:not([hidden]) { padding: 20px 18px; color: var(--gg-on-surface-variant); font-size: 14px; }
+/* 示例显示着的时候，「正在加载搜索索引…」放在「试试搜索」那一行的右边，不另占一行：不然示例会被往下挤，加载完又弹回来 */
+.a { position: relative; }
+.u:has(+ .examples:not([hidden])) { position: absolute; top: 20px; inset-inline-end: 18px; margin: 0; padding: 0; line-height: 16px; }
 .examples h3 { margin: 0 0 10px; font-size: 12px; font-weight: 500; line-height: 16px; letter-spacing: 0; }
 .examples button { border: 0; font: inherit; letter-spacing: 0; cursor: pointer; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
