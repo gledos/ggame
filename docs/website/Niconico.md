@@ -1,7 +1,7 @@
 ---
 title: Niconico動畫
 description: "Niconico 动画是日本的弹幕视频网站。条目记录它在 2007 年被 YouTube 切断引用、2008 年大量删除「全自动马力欧」视频，以及 2010 年以来多次被 GFW 封锁和解封的经过。"
-date: "2026-12-23T01:44:04"
+date: "2026-12-23T13:07:05"
 search_aliases: [ニコニコ動画, niconico, N站]
 tags:
   - gfw
@@ -49,7 +49,8 @@ Niconico 起初没有自己的视频，只是在 YouTube、AmebaVision 等网站
 
 > [!note]+ 自制地图和 IPS 补丁
 >
-> 《<ruby>超级马力欧世界<rt>SMW</rt></ruby>》有玩家开发的图形化关卡编辑器 [Lunar Magic](https://fusoya.eludevisibility.org/lm/)，可以修改关卡和图块的性质，许多自制地图由此而来。
+> NES/FC 时代，已经有玩家反编译游戏，制作各种修改版的马力欧。
+> 到了 SNES/SFC 时代，《<ruby>超级马力欧世界<rt>SMW</rt></ruby>》增加了许多新的特性，又有玩家开发的图形化关卡编辑器 [Lunar Magic](https://fusoya.eludevisibility.org/lm/)，可以修改关卡和图块的性质，许多自制地图由此而来。
 > 『<ruby>人生オワタの大冒険<rt>猫里奥</rt></ruby>』可能也受过这类高难度地图的启发。
 >
 > SMW 能同时播放的音效数量有限，所以音乐类视频通常与原曲一同播放，或把几段录像叠在一起，例如 [Red Zone](https://www.youtube.com/watch?v=9J89q3Lfm7M)。[^01][^03]
