@@ -1,7 +1,7 @@
 ---
 title: "Sweet Baby Inc."
 description: "加拿大游戏叙事顾问公司，因参与《心灵杀手2》等游戏被部分玩家指责推行政治正确。2024年有玩家建立 Steam 鉴赏家列出其参与的作品，公司员工号召举报后争议扩大，后来又传出向《黑神话：悟空》收取指导费的流言。"
-date: "2026-12-23T02:17:40"
+date: "2026-12-23T14:30:00"
 search_aliases: [SBI, 甜心宝贝]
 dateCreated: "2024-06-20T10:33:45"
 ---
@@ -35,7 +35,7 @@ Sweet Baby Inc.（简称 SBI）是加拿大的游戏叙事顾问公司，2018 �
 
 ## 心灵杀手2
 
-2023年10月，《心灵杀手2》发售。女主角之一、FBI 探员萨贾·安德森是黑人，而一些玩家认为，她在同一开发商的旧作《量子破碎》里出现过，当时由白人演员出演。[^83142][^23425]
+2023年10月27日，《心灵杀手2》发售。[^aw2]女主角之一、FBI 探员萨贾·安德森是黑人，而一些玩家认为，她在同一开发商的旧作《量子破碎》里出现过，当时由白人演员出演。[^83142][^23425]
 得知 SBI 参与开发后，有人猜测改变肤色是 SBI 的要求。[^14243]
 
 2024年3月4日，游戏总监 Kyle Rowley 否认了这个猜测，称这完全不是事实。[^02183][^12428]
@@ -47,7 +47,7 @@ Sweet Baby Inc.（简称 SBI）是加拿大的游戏叙事顾问公司，2018 �
 
 ### 建立鉴赏家
 
-2024年1月 底，用户 Kabrutus 因不满 SBI 参与《自杀小队：消灭正义联盟》，
+2024年1月28日（Passionfruit 写作 1月29日[^55095]），用户 Kabrutus 因不满 SBI 参与《自杀小队：消灭正义联盟》，
 在 Steam 建立了名为「Sweet Baby Inc detected」的鉴赏家页面。[^34618]
 鉴赏家是 Steam 用户向其他人推荐游戏的功能，这个页面则列出 SBI 参与过的游戏，全部标为「不推荐」。[^55095][^50420]
 他后来在采访中称，目的只是让人知道一款游戏是否有 SBI 参与。[^rview]
@@ -91,7 +91,7 @@ Kindred 的账号改为只有关注者可见。[^55095]
 
 ### 演讲片段
 
-2024年3月 初，玩家翻出 SBI 联合创始人 Kim Belair 在 2019 年游戏开发者大会（GDC）上的演讲。[^04821][^04JS8]
+2024年3月4日 至 5日，玩家翻出 SBI 联合创始人 Kim Belair 在 2019 年游戏开发者大会（GDC）上的演讲。[^04821][^04JS8]
 演讲中，Belair 建议大型游戏公司的创作者，如果上级不重视聘请顾问的要求，就去「吓唬」市场部的员工，说明不照做可能带来的后果。
 Belair 还说，自己虽然是用开玩笑的口气说出来，但事实确实如此。
 
@@ -191,6 +191,8 @@ Game Developer 多次询问 Valve 和 Discord，截至报道发布时没有得�
 [^14243]: *[Sweet Baby Inc.](https://en.wikipedia.org/wiki/Sweet_Baby_Inc.)*, Wikipedia, 2024-06-13.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20240613214243/https://en.wikipedia.org/wiki/Sweet_Baby_Inc.)）
 
 [^55095]: Steven Asarch, *[How to Build a GamerGate: How Sweet Baby Inc. Became Edgelord Enemy #1](https://passionfru.it/sweet-baby-inc-55095/)*, Passionfruit, 2024-03-11.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20240418004006/https://passionfru.it/sweet-baby-inc-55095/)）
+
+[^aw2]: *[Alan Wake 2](https://en.wikipedia.org/wiki/Alan_Wake_2)*, Wikipedia.（参照 2026-12-23）
 
 [^83142]: talloyer, *[Saga Anderson was RACE-SWAPPED for Alan Wake II](https://steamcommunity.com/app/474960/discussions/0/3805026824442583142/)*, Steam／Quantum Break General Discussions, 2023-06-24.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20231024225523/https://steamcommunity.com/app/474960/discussions/0/3805026824442583142/)）
 
