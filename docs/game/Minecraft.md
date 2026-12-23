@@ -1,7 +1,7 @@
 ---
 title: Minecraft
-description: "Mojang 开发的沙盒游戏，大陆由网易代理。网易版 2019 年因联机房间涉黄被罚，2020 年禁止告示牌和书显示文字，后来又屏蔽「64」；国际版则遇到下架、官网锁区和直播地图争议。"
-date: "2026-12-23T18:33:30"
+description: "Mojang 开发的沙盒游戏，大陆由网易代理。网易版 2019 年因联机房间涉黄被罚，2020 年禁止告示牌和书显示文字，后来又屏蔽「64」；国际版则遇到下架、官网锁区、连接受干扰和直播地图争议。"
+date: "2026-12-23T18:53:20"
 tags:
 - 地图
 - restraint
@@ -238,7 +238,15 @@ iOS 大陆区和 Microsoft Store 大陆区都下架了国际版。
 4月30日，视频评论区有人说「已经恢复了」。[^tdCY3]
 截至 5月1日，微软的 Xbox 页面还能购买 PC 版，没有锁区。官网锁区的原因不明，也不清楚 Xbox 页面以后会不会锁区。
 
-同年10月1日，Minecraft 的域名在部分地区遭到 DNS 污染，见 [GFW](/censorship/技术/GFW.md) 条目。
+### 连接受干扰
+
+国际版没有被整体封锁，但官网、登录和下载用的域名时常受到干扰，能不能连上要看地区、运营商和时间：
+
++   **官网和登录**：2023年10月1日，minecraft.net 和登录用的域名在部分地区遭到 DNS 污染，见 [GFW](/censorship/技术/GFW.md#2023年10月1日-多域名被封锁) 条目。
+    2025年，开发者 Fallen_Breath 写道，从国内连接 Mojang 的认证服务「总容易遇到抽风情况」，玩家会看到「认证服务器宕机」之类的报错。文章列出的办法有加速工具、修改 hosts 和自建转发。[^fbproxy]
++   **下载和更新**：国内线路从官方服务器下载游戏文件很慢，bangbang93 为此做了镜像站 BMCLAPI，供各种启动器使用。[^bmcl]
++   **检测记录**：截至 2026年12月，GreatFire 测过 minecraft.net 的 23 个网址，1 个被封锁，13 个时通时断，7 个正常；mojang.com 的 15 个网址里，10 个时通时断，3 个正常。其余的没有结论。[^gfmc][^gfmj]
+    2026年12月23日 从大陆的一条线路直连测试，官网、登录和下载都正常。
 
 ### Minecraft Live 2020 地图问题
 
@@ -488,13 +496,13 @@ PCL 是玩家自制的《我的世界》启动器。2026年10月，PCL 的作者
 大陆没有单独的展区，[^ulus]而是在大厅的 180 国报告里，以名为 China 的书籍呈现：
 
 +   2020年3月 的地图里，China 排第 177 名。书里说有超过 120 名记者和博客作者被关押，网民在社交网络上评论、转发新闻也可能坐牢。[^ulmap20]
-+   2026年3月 的地图里，China 排第 178 名。书里说中国是全世界关押记者最多的国家，宣传部门每天向媒体发送编辑要求和审查话题，记者要下载「学习强国」应用才能领取和更换记者证。[^ulmap26]
++   2026年3月 的地图里，China 排第 178 名。书里说大陆是全世界关押记者最多的地方，宣传部门每天向媒体发送编辑要求和审查话题，记者要下载「学习强国」应用才能领取和更换记者证。[^ulmap26]
 
 香港的书籍名为 Hong Kong，排名从 2020 年地图里的第 73 名跌到 2026 年的第 140 名。新版提到了《国安法》，以及《苹果日报》和《立场新闻》停刊。[^ulmap20][^ulmap26]
 
 ### 从大陆访问
 
-国际版本身没有被墙，拦住大陆玩家的是图书馆的域名：
+能连上国际版的大陆玩家，也不能直接进入图书馆。国际版的域名是[时通时断](#连接受干扰)，图书馆的域名则被封锁：
 
 +   **网站**：www.uncensoredlibrary.com 在大陆被墙，GreatFire 从 2021年7月10日 起就记录到干扰，最近一次检测（2026年6月16日）是被封锁。[^ulgf]
     2026年12月，OONI 的检测结果是连接被重置。[^uloo] 2026年12月23日 从大陆直连测试，域名解析被污染；直接连接网站服务器真实的 IP 地址，连接也会被重置。
@@ -650,3 +658,11 @@ Notch 在推特上对粉丝说，这款游戏「是你的，而不是他们」�
 [^ulmap20]: *[The Uncensored Library Map](https://www.uncensoredlibrary.com/download/Unzip_The_Uncensored_Library_Map.zip)*, The Uncensored Library, 2020-03-19, 地图文件.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20200320185003/https://www.uncensoredlibrary.com/download/Unzip_The_Uncensored_Library_Map.zip)）
 
 [^ulmap26]: *[TheUncensoredLibrary.zip](https://www.reporter-ohne-grenzen.de/was-wir-tun/kampagnen/the-uncensored-library/map)*, Reporter ohne Grenzen, 2026-03-11, 地图文件.（参照 2026-12-23）
+
+[^fbproxy]: Fallen_Breath, 《[Minecraft 连不上认证 Mojang 认证服务器的一种解决方案：HTTP 转发](https://blog.fallenbreath.me/zh-CN/2025/minecraft-service-proxy/)》, fallen's attic, 2025-03-09.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223105313/https://blog.fallenbreath.me/zh-CN/2025/minecraft-service-proxy/)）
+
+[^bmcl]: bangbang93, 《[BMCLAPI](https://bmclapidoc.bangbang93.com/)》.（参照 2026-12-23）
+
+[^gfmc]: *[minecraft.net in mainland China: mixed](https://en.greatfire.org/domain/minecraft.net)*, GreatFire.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223105238/https://en.greatfire.org/domain/minecraft.net)）
+
+[^gfmj]: *[mojang.com in mainland China: mixed](https://en.greatfire.org/domain/mojang.com)*, GreatFire.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223105239/https://en.greatfire.org/domain/mojang.com)）
