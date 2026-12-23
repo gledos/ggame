@@ -1,7 +1,7 @@
 ---
 title: Iwara
 description: "Iwara 是以 MMD 投稿为主的视频网站。R-18 域名 ecchi.iwara.tv 最晚在2021年8月遭 DNS 污染，主站后来也被屏蔽。2025年底主机商停止服务，网站停站。"
-date: "2026-12-22T12:46:58"
+date: "2026-12-23T17:00:28"
 search_aliases: [Trollvids, ecchi.iwara.tv]
 dateCreated: "2021-08-21T13:17:30"
 ---
@@ -32,9 +32,9 @@ Iwara 是一个视频网站，投稿大多是用 MMD 制作的。网站原先分
 
 ## 在大陆被屏蔽
 
-2021年8月1日，Telegram 频道「绅士杂谈」说，`ecchi.iwara.tv` 在大陆遭到 DNS 污染。[^iapp215]
-8月21日，17CE 的测速显示，多数监测点连接 `ecchi.iwara.tv` 失败，有几处解析到了 Facebook 的 IP。[^ecchi_i]
-同一天，`iwara.tv` 在各监测点仍解析到同一个 IP，多数可以访问。[^iwara_17ce]
+2021年8月1日之前，`ecchi.iwara.tv` 在大陆的 DNS 就被污染到 Facebook 的 IP，导致无法访问。[^iapp215][^ecchi_i]
+8月21日 用 17CE 测速，174 个监测点中有 146 个连接 `ecchi.iwara.tv` 失败。[^ecchi_i]
+截至同一天，`iwara.tv` 的表站尚未被 DNS 污染，可以成功访问。[^iwara_17ce]
 
 后来主站也被屏蔽。GreatFire 在 2026年8月29日 的测试里，`www.iwara.tv` 在大陆无法打开。[^gfwww]
 10月20日 的测试里，`ecchi.iwara.tv` 也是如此。[^gfecchi]
@@ -47,7 +47,7 @@ Iwara 是一个视频网站，投稿大多是用 MMD 制作的。网站原先分
 
 ## 主机商停止服务
 
-2025 年底，新年前夕，Iwara 突然无法访问。《Sankaku Complex》报道，主机商确认终止服务，也没有回答数据能否恢复。[^sankaku]
+2025 年底，新年前夕，Iwara 突然无法访问。主机商确认终止服务，也没有回答数据能否恢复。[^sankaku]
 Iwara 的公告提到，要另找允许成人内容的主机商，并制定新的内容审核标准。[^sankaku]
 
 到了 2026年2月3日，首页公告说数据已经恢复，网站将换到新的主机商。用户、视频等关键数据都已找回，图片文件和视频缩略图则没有。[^return]
