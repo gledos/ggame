@@ -1,0 +1,64 @@
+/* Minecraft 成书（js/mc-book.js）。所有尺寸按游戏界面的像素写，乘以 --px 放大；
+   位置照游戏的书本界面：每行 9 像素、宽 114 像素、最多 14 行。字体由游戏的位图字形转成。 */
+@font-face {
+    font-family: "GG Minecraft Book";
+    src: url("mc-book/font.woff2") format("woff2");
+    font-display: swap;
+}
+.md-typeset .gg-mc-book { margin: 1.2em 0; container-type: inline-size; }
+.md-typeset .gg-mc-book:is([data-state=waiting], [data-state=loading]) > * { display: none; }
+/* 先占位，下文不跳动：书高加上面的按钮，手机上按钮排两行 */
+.md-typeset .gg-mc-book:is([data-state=waiting], [data-state=loading])::before {
+    content: "";
+    display: block;
+    height: calc(min(438px, 100cqw) * 180 / 146 + 94px);
+}
+@container (min-width: 438px) { .md-typeset .gg-mc-book:is([data-state=waiting], [data-state=loading])::before { height: 592px; } }
+.md-typeset .gg-mc-tabs { justify-content: center; margin-bottom: .6rem; }
+.md-typeset .gg-mc-view {
+    --px: min(3px, 100cqw / 146);  /* 桌面放大 3 倍；手机上和正文同宽 */
+    position: relative;
+    width: calc(146 * var(--px));
+    height: calc(180 * var(--px));
+    margin: 0 auto;
+    background: url("mc-book/book.png") 0 0 / 100% 100% no-repeat;
+    image-rendering: pixelated;
+    color: #000;
+    font: calc(8 * var(--px)) / calc(9 * var(--px)) "GG Minecraft Book", monospace;
+    letter-spacing: 0;
+    touch-action: pan-y;
+}
+.md-typeset .gg-mc-view:focus-visible { outline: 2px solid var(--gg-primary); outline-offset: 4px; }
+.md-typeset .gg-mc-count {
+    position: absolute;
+    top: calc(15 * var(--px));
+    right: calc(18 * var(--px));
+}
+.md-typeset .gg-mc-text {
+    position: absolute;
+    top: calc(29 * var(--px));
+    left: calc(16 * var(--px));
+    width: calc(114 * var(--px));
+    height: calc(126 * var(--px));
+    overflow: hidden auto;
+    scrollbar-width: thin;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+.md-typeset .gg-mc-mask { background: #000; }
+.md-typeset .gg-mc-turn {
+    position: absolute;
+    top: calc(156 * var(--px));
+    width: calc(23 * var(--px));
+    height: calc(13 * var(--px));
+    background: 0 0 / 100% 100% no-repeat;
+    image-rendering: pixelated;
+    cursor: pointer;
+}
+.md-typeset .gg-mc-turn[hidden] { display: none; }
+.md-typeset .gg-mc-turn::after { content: ""; position: absolute; inset: calc(-6 * var(--px)); }  /* 手指更容易点中 */
+.md-typeset .gg-mc-back { left: calc(23 * var(--px)); background-image: url("mc-book/backward.png"); }
+.md-typeset .gg-mc-next { left: calc(96 * var(--px)); background-image: url("mc-book/forward.png"); }
+.md-typeset .gg-mc-back:is(:hover, :focus-visible) { background-image: url("mc-book/backward-hover.png"); }
+.md-typeset .gg-mc-next:is(:hover, :focus-visible) { background-image: url("mc-book/forward-hover.png"); }
+@media print { .md-typeset .gg-mc-ready { display: none; } }

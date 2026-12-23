@@ -94,6 +94,10 @@
   {%- if page.content and "https://media.gledos.science/" in page.content %}
   <link rel="preconnect" href="https://media.gledos.science">
   {%- endif %}
+  {#- 只给个别条目用的组件：front matter 写 page_assets: [名称]，这一页才加载 css/名称.css 和 js/名称.js（脚本在 partials/content.html） #}
+  {%- for name in page.meta.page_assets or [] %}
+  <link rel="stylesheet" href="{{ ("css/" ~ name ~ ".css") | url }}">
+  {%- endfor %}
   {#- 整站目录数据，构建后由 scripts/nav_data.py 拆成 site/nav/*.json 并从主页删掉 #}
   {%- if page.url == "index.html" %}
   {% include "partials/nav-data.html" %}

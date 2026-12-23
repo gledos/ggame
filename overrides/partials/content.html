@@ -20,6 +20,10 @@
 {% else %}
 {{ page.content }}
 {% endif %}
+{#- 见 main.html 的 page_assets。脚本放在正文里，即时换页进来时主题会重新运行它 -#}
+{% for name in page.meta.page_assets or [] %}
+<script src="{{ ("js/" ~ name ~ ".js") | url }}"></script>
+{% endfor %}
 {% if page.meta and (
   page.meta.git_revision_date_localized or
   page.meta.revision_date
