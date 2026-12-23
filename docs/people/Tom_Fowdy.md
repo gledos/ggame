@@ -1,7 +1,7 @@
 ---
 title: Tom Fowdy
 description: "英国时评作者 Tom Fowdy 于 2021年11月 在 RT 批评中国的对外宣传，随后被 CGTN 停止供稿。他谈论此事的微博后来被删除，页面收录微博原文和经过。"
-date: "2026-12-23T12:41:04"
+date: "2026-12-23T13:06:09"
 dateCreated: "2021-12-01T11:08:59"
 ---
 
@@ -97,7 +97,7 @@ Tom Fowdy 是英国时评作者，主要写东亚的政治和国际关系。[^me
 
 [^r5889]: Acrobatic_Release_14, *[Tom Fowdy has been banned from writing from CGTN for writing on RT "Why China is losing the war of words with the West"](https://old.reddit.com/r/China/comments/r58896/tom_fowdy_has_been_banned_from_writing_from_cgtn/)*, r/China, 2021-11-29.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20211201035220/https://old.reddit.com/r/China/comments/r58896/tom_fowdy_has_been_banned_from_writing_from_cgtn/)）
 
-[^r5ac1]: 《[节目效果炸裂 一位来自英国的洋五毛Tom Fowdy 因为在今日俄罗斯RT上发表了一篇名为〈为何中国在与西方的舆论战中节节败退〉的文章，而遭到CGTN解雇……](https://old.reddit.com/r/chonglangTV/comments/r5ac1s/节目效果炸裂_一位来自英国的洋五毛tom_fowdy/)》, r/chonglangTV, 2021-11-30.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20211201040847/https://old.reddit.com/r/chonglangTV/comments/r5ac1s/节目效果炸裂_一位来自英国的洋五毛tom_fowdy/)）
+[^r5ac1]: 《[节目效果炸裂 一位来自英国的洋五毛Tom Fowdy 因为在今日俄罗斯RT上发表了一篇名为〈为何中国在与西方的舆论战中节节败退〉的文章，而遭到CGTN解雇 （文章中有提及CGTN对于彭帅事件的荒谬｜处理方式） 事后Fowdy竟表示：“中国是好的！坏的是CGTN里的某些人” 😅😅😅😅😅😅](https://old.reddit.com/r/chonglangTV/comments/r5ac1s/节目效果炸裂_一位来自英国的洋五毛tom_fowdy/)》, r/chonglangTV, 2021-11-30.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20211201040847/https://old.reddit.com/r/chonglangTV/comments/r5ac1s/节目效果炸裂_一位来自英国的洋五毛tom_fowdy/)）
 
 [^37198]: 《[英国洋五毛Tom Fowdy因在俄爹外宣RT撰文批评中共外宣“在彭帅事件中节节败退”被CGTN封杀](https://pincong.rocks/article/37198)》, 新·品葱, 2021-11-30.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20211201043124/https://pincong.rocks/article/37198)）
 
