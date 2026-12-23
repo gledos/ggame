@@ -32,33 +32,67 @@
 button { -webkit-user-select: none; user-select: none; }
 
 /* 搜索示例与命中词。选中行仍用冷色，命中词用暖色。 */
-.examples:not([hidden]) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  padding: 18px;
-  color: var(--gg-on-surface-variant);
-  font-size: 14px;
-}
-.examples button {
-  padding: 0 14px;
+.examples:not([hidden]) { padding: 20px 18px; color: var(--gg-on-surface-variant); font-size: 14px; }
+.examples h3 { margin: 0 0 10px; font-size: 12px; font-weight: 500; line-height: 16px; letter-spacing: 0; }
+.examples button { border: 0; font: inherit; letter-spacing: 0; cursor: pointer; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.chips button {
+  padding: 0 16px;
   min-height: 40px;
-  border: 0;
   border-radius: 20px;
   background: var(--gg-secondary-container);
   color: var(--gg-on-secondary-container);
-  font: inherit;
-  cursor: pointer;
   transition: border-radius var(--gg-motion-shape);
 }
-/* 搜索写法的提示：例子也能点 */
-.tips { display: flex; flex-wrap: wrap; gap: 8px 18px; flex-basis: 100%; margin-top: 4px; }
-.tips span { white-space: nowrap; }
-.examples .tips button { min-height: 32px; margin-right: 4px; padding: 0 10px; background: var(--gg-surface-container-highest); color: var(--gg-on-surface); }
-.examples .tips button:is(:hover, :focus-visible) { background: color-mix(in srgb, currentcolor 8%, var(--gg-surface-container-highest)); }
-.examples button:active { border-radius: var(--gg-radius-s); }
-.examples button:is(:hover, :focus-visible) { background: color-mix(in srgb, currentcolor 8%, var(--gg-secondary-container)); }
+.chips button:active { border-radius: var(--gg-radius-s); }
+.chips button:is(:hover, :focus-visible) { background: color-mix(in srgb, currentcolor 8%, var(--gg-secondary-container)); }
+/* 搜索技巧：左边写法、右边说明，整行可点。往两边各伸出 10px，文字才和上面的标题对齐 */
+.tips { margin: 0 -10px; }
+.tips button {
+  display: grid;
+  grid-template-columns: 9.5em 1fr;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 16px;
+  background: none;
+  color: var(--gg-on-surface-variant);
+  text-align: start;
+}
+.tips b { color: var(--gg-on-surface); font-weight: 500; }
+.tips button:is(:hover, :focus-visible) { background: var(--gg-state-hover); }
+
+/* 底部的按键说明，只给用键盘和鼠标的宽屏看 */
+.keys { display: none; }
+@media (min-width: 741px) and (hover: hover) and (pointer: fine) {
+  .keys {
+    display: flex;
+    flex: none;
+    gap: 20px;
+    padding: 10px 18px;
+    border-top: 1px solid var(--gg-outline-variant);
+    color: var(--gg-on-surface-variant);
+    font-size: 12px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+}
+.keys span { display: inline-flex; align-items: center; gap: 4px; }
+.keys kbd {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: var(--gg-surface-container-highest);
+  color: var(--gg-on-surface);
+  font: inherit;
+  font-size: 11px;
+}
+/* 点一下空白处会让结果区获得焦点（tabindex="-1"），浏览器默认给它描一圈边 */
+.a:focus { outline: none; }
 .r button:focus-visible { outline: var(--gg-focus-ring); outline-offset: 2px; }
 .i mark { background: var(--gg-tertiary-container); color: var(--gg-on-tertiary-container); border-radius: 3px; }
 .i mark u { text-decoration: none; }
