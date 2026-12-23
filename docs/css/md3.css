@@ -343,7 +343,12 @@
 
 .md-typeset .gg-searchbar kbd {
     flex: none;
-    padding: .2rem .45rem;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-width: 1.4rem;
+    height: 1.4rem;
+    padding: 0 .35rem;
     border: 1px solid var(--gg-outline-variant);
     border-radius: var(--gg-radius-s);
     box-shadow: none;
@@ -1376,7 +1381,8 @@ img-comparison-slider.rendered [slot=second] { display: unset; }
 .md-typeset .tabbed-button::before { content: ""; position: absolute; inset: -.3rem; } /* 手指好点一些 */
 
 /* -------------------- 页头的搜索按钮 --------------------
-   胶囊形，和首页的搜索栏同一种底色。放大镜和 ⌘K 是主题用绝对定位画的，跟着调位置。 */
+   胶囊形，和首页的搜索栏同一种底色。放大镜和快捷键提示是主题用绝对定位画的，跟着调位置。
+   主题的提示写 ⌘K 或 Ctrl+K，这里换成各系统通用的 /；斜杠后面是给读屏软件的空文字，不读出来。 */
 
 .gg-search .md-search__button {
     height: 2rem;
@@ -1394,7 +1400,20 @@ img-comparison-slider.rendered [slot=second] { display: unset; }
 }
 
 .gg-search .md-search__button::before { top: .5rem; left: .7rem; background-color: var(--gg-on-surface-variant); }
-.gg-search .md-search__button::after { top: .45rem; right: .5rem; border-radius: var(--gg-radius-s); background: var(--md-default-bg-color); }
+.gg-search .md-search__button::after {
+    content: "/";
+    content: "/" / "";
+    top: .4rem;
+    right: .5rem;
+    box-sizing: border-box;
+    width: 1.2rem;
+    height: 1.2rem;
+    padding: 0;
+    border-radius: var(--gg-radius-s);
+    background: var(--md-default-bg-color);
+    line-height: 1.2rem;
+    text-align: center;
+}
 
 /* -------------------- 回到顶部 --------------------
    MD3 的扩展悬浮按钮：浅色底、圆角方形、阴影。 */

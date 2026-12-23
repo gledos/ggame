@@ -94,6 +94,15 @@
     background: var(--gg-surface-container-low);
 }
 
+/* 从条目的标签跳过来时，这一块和上面对应的筛选标签换成浅蓝底，和脚注的 :target 同一种颜色。
+   有脚本时由 js/tags.js 标记，没有脚本时用 :target */
+.md-typeset :is(.gg-tag--target, .gg-filter-chip[aria-current]),
+.no-js .md-typeset .gg-tag:has(> h2:target) {
+    --gg-fill: color-mix(in srgb, var(--gg-primary-container) 60%, var(--md-default-bg-color));
+    background-color: var(--gg-fill);
+}
+.md-typeset .gg-filter-chip[aria-current] { border-color: var(--gg-primary); }
+
 .md-typeset .gg-tag h2 {
     display: flex;
     align-items: center;
