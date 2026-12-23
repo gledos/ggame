@@ -353,8 +353,12 @@ ggame/game/Minecraft/netease.jxl,1024,1024
 ggame/game/Minecraft/new-3ds.jxl,500,371
 ggame/game/Minecraft/pocket.jxl,800,1280
 ggame/game/Minecraft/ps3.jxl,537,563
+ggame/game/Minecraft/ps4-bedrock.jxl,686,880
 ggame/game/Minecraft/ps4.jxl,1199,1319
+ggame/game/Minecraft/ps5.jxl,800,800
 ggame/game/Minecraft/sign-text-hidden.jxl,640,430
+ggame/game/Minecraft/switch-2.jxl,800,1295
+ggame/game/Minecraft/switch-bedrock.jxl,800,1296
 ggame/game/Minecraft/switch.jxl,1000,1000
 ggame/game/Minecraft/tellraw.jxl,640,446
 ggame/game/Minecraft/uncensored-library.jxl,1920,1080
@@ -362,7 +366,9 @@ ggame/game/Minecraft/vita.jxl,773,909
 ggame/game/Minecraft/wii-u.jxl,925,1313
 ggame/game/Minecraft/windows-10.jxl,1500,844
 ggame/game/Minecraft/xbox-360.jxl,901,1259
+ggame/game/Minecraft/xbox-one-bedrock.jxl,584,800
 ggame/game/Minecraft/xbox-one.jxl,720,908
+ggame/game/Minecraft/xbox-series.jxl,720,1080
 ggame/game/Muse_Dash/logo.jxl,639,238
 ggame/game/PUBG/cover.jxl,600,900
 ggame/game/PUBG/military-exercise.jxl,1821,1024
@@ -679,6 +685,7 @@ ggame/people/丹羽长秀_.webp,790,1058
 ggame/people/吴亦凡/photo.jxl,412,582
 ggame/people/回形针PAPERCLIP/logo.jxl,320,320
 ggame/people/大象公会/logo.jxl,412,205
+ggame/people/宋冬野/photo.jxl,900,900
 ggame/people/张紫宁/张紫宁.webp,1677,1048
 ggame/people/抗疫女护士/新华网删除提示.jxl,1440,220
 ggame/people/日日日/2_p1.jxl,690,3080
