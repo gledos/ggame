@@ -1,7 +1,7 @@
 ---
 title: App Store
 description: "苹果公司的应用商店。本页记录大陆区下架纽约时报、VPN、无版号游戏、宗教应用、ChatGPT 类应用和 WhatsApp 等社交软件，以及 ICP 备案号要求和自由门开发者账号被终止。"
-date: "2026-12-23T11:31:56"
+date: "2026-12-23T12:43:59"
 icon: simple/appstore
 search_aliases: [苹果应用商店, 苹果商店]
 dateCreated: "2021-12-17T23:11:34"
@@ -53,18 +53,21 @@ App Store 是苹果公司为 iPhone、iPad 和 iPod touch 提供的应用商店�
 
 12月2日，又有许多开发者收到邮件，信中说 12月31日 之后，未按要求提交版号的付费、内购游戏将无法上架。[^21021]
 
-12月31日，大陆区再次集中下架应用。七麦数据的统计是 45959 款，其中游戏 39129 款。[^21188]
-本条目早先依据 IT之家 的报道记为 47692 款，[^71Y73] 可能是统计时间不同。
+12月31日，大陆区再次集中下架应用。
+七麦数据统计为 45959 款，其中游戏 39129 款；[^21188]
+蝉大师的统计为 47692 款。[^71Y73]
 路透社称，这是 App Store 大陆区单日下架数量最多的一次。[^idUSKBN2950P1]
 
 被下架的大多是没有版号的游戏，包括：
 
 +   《NBA 2K20》《刺客信条：本色》《侠盗猎车手：罪恶都市》《仙剑奇侠传》《水果忍者》《鳄鱼小顽皮爱洗澡》《涂鸦跳跃》；[^313745]
 +   《QQ梦想城》《迷失岛》系列、《南瓜先生》系列、《黑暗料理王》《饥荒》《最终幻想》系列和《GTA》系列；[^21188]
-+   《地狱边境》和开罗公司的像素经营游戏。[^71Y73]
++   《地狱边境》。[^71Y73]
+
+本条目的旧版还列有开罗公司的像素经营游戏，编者暂时没有找到对应的报道。
 
 七麦数据说，付费榜前 1500 名的游戏中只有 74 款留了下来。[^idUSKBN2950P1]
-NGA 用户的统计则是付费游戏榜仅剩 84 款。[^ce5JD]
+当天下午，付费游戏榜仅剩 84 款，已经填不满平时显示的前 200 名。[^ce5JD]
 
 AppInChina 是帮助海外公司在大陆发行应用的公司。它的营销经理 Todd Kuhns 认为，付费游戏必须有版号，当年获批的海外游戏又极少，可能会使更多开发商把大陆版改为靠广告盈利。[^idUSKBN2950P1][^101846212]
 
@@ -103,14 +106,18 @@ AppInChina 是帮助海外公司在大陆发行应用的公司。它的营销经
 报告找到 3257 个在其他地区普遍存在、大陆区却没有的应用。其中 964 个与宗教、香港、台湾、西藏、加密通信、VPN 和同性恋等话题有关，接近三分之一；涉及色情和赌博的只有 157 个，不到 5%。[^5712479][^20201231094050]
 苹果公司此前说，应政府要求下架的应用大多涉及色情和赌博。[^20201231094050]
 
-苹果公司的透明度报告显示，2018年7月～2019年6月，它应大陆政府要求删除了 805 个应用。[^5712479][^mdPCH]
+苹果公司的透明度报告显示，2018年7月～2019年6月，它应大陆政府要求删除了 805 个应用。[^5712479]
+按两期报告原文，2018年下半年删除 517 个；[^tr18]
+2019年上半年删除 288 个，其中 194 个涉嫌违法，94 个违反 App Store 平台规则。[^tr19]
+2019年下半年，大陆政府又以涉嫌违法为由提出 47 次要求，涉及 203 个应用，苹果公司对其中 3 次提出异议或拒绝，最终删除 187 个；另有 35 个应用因违反平台规则被删除。[^mdPCH]
+
 科技透明项目也承认，有些应用是开发者自己没有在大陆区上架，很难得知每个应用缺失的原因。[^5712479]
 
 ## 下架 Gmail 和虎牙直播 { #下架-gmail-和虎牙直播 }
 
-2020年6月6日，IT之家 报道，大陆区已经搜索不到 Gmail，但仍可以从已购项目中找到；美国区可以正常下载，下架原因不明。[^iircuyvi7014036]
+2020年6月6日，Gmail 从大陆区下架，搜索不到，只能从已购项目中找到；美国区可以正常下载，下架原因不明。[^iircuyvi7014036]
 
-2023年4月23日，有网友发现大陆区搜索不到 [虎牙直播](/website/虎牙.md)。[^it_318]
+2023年4月23日，[虎牙直播](/website/虎牙.md) 从大陆区下架。[^it_318]
 虎牙客服回应说，4月21日 起针对 iOS 系统「进行产品升级优化」，完成后会第一时间上架。[^it_318]
 小米、华为等 Android 应用商店当时仍可下载。[^it_318]
 
@@ -278,13 +285,13 @@ WhatsApp 和 Threads 属于 Meta 公司，Telegram 和 Signal 是以安全性著
 
 [^21021]: 以撒, 《[苹果整治力度加大：12月31日起，无版号游戏将无法上架](http://youxiputao.com/articles/21021)》, 游戏葡萄, 2020-12-02.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20210101164033/http://youxiputao.com/articles/21021)）
 
-[^71Y73]: 《[苹果 App Store 中国区今日下架 4 万余款游戏：包括《NBA 2K20》《刺客信条：本色》等](https://www.ithome.com/0/527/655.htm)》, IT之家.（参照 2026-12-23, [Archive Today](https://archive.is/71Y73)）
+[^71Y73]: 懒猫, 《[苹果 App Store 中国区今日下架 4 万余款游戏：包括《NBA 2K20》《刺客信条：本色》等](https://www.ithome.com/0/527/655.htm)》, IT之家, 2020-12-31.（参照 2026-12-23, [Archive Today](https://archive.is/71Y73)）
 
 [^idUSKBN2950P1]: Pei Li, *[Apple removes 39,000 game apps from China store to meet deadline](https://www.reuters.com/article/us-apple-china-games-idUSKBN2950P1)*, Reuters, 2020-12-31.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20210101064852/https://www.reuters.com/article/us-apple-china-games-idUSKBN2950P1)）
 
 [^313745]: 彭新, 《[苹果App Store下架上万款无版号手游，GTA、仙剑、刺客信条等在列](https://www.sohu.com/a/441689690_313745)》, 界面新闻（搜狐号）, 2020-12-31.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20210101164602/https://www.sohu.com/a/441689690_313745)）
 
-[^ce5JD]: 《[今日之后国区 App Store 仅剩84个付费游戏](https://bbs.nga.cn/read.php?tid=24912517)》, NGA玩家社区.（参照 2026-12-23, [Archive Today](https://archive.is/ce5JD)）
+[^ce5JD]: 《[今日之后国区 App Store 仅剩84个付费游戏](https://bbs.nga.cn/read.php?tid=24912517)》, NGA玩家社区, 2020-12-31.（参照 2026-12-23, [Archive Today](https://archive.is/ce5JD)）
 
 [^101846212]: 《[中國嚴格審查網路活動！蘋果一天移除4.6萬款app](https://tw.news.yahoo.com/中國嚴格審查網路活動-蘋果-天移除4-6萬款app-101846212.html)》, 新頭殼（Yahoo奇摩新聞）, 2020-12-31.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20210101114343/https://tw.news.yahoo.com/中國嚴格審查網路活動-蘋果-天移除4-6萬款app-101846212.html)）
 
@@ -297,6 +304,10 @@ WhatsApp 和 Threads 属于 Meta 公司，Telegram 和 Signal 是以安全性著
 [^20201231123904]: *[TTP Investigation: Apple is Censoring Political Apps in its China App Store](https://campaignforaccountability.org/ttp-investigation-apple-is-censoring-political-apps-in-its-china-app-store/)*, Campaign for Accountability, 2020-12-23.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20201231123904/https://campaignforaccountability.org/ttp-investigation-apple-is-censoring-political-apps-in-its-china-app-store/)）
 
 [^20201231094050]: *[Apple Is Censoring its App Store for China](https://www.techtransparencyproject.org/articles/apple-censoring-its-app-store-china)*, Tech Transparency Project, 2020-12-23.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20201231094050/https://www.techtransparencyproject.org/articles/apple-censoring-its-app-store-china)）
+
+[^tr18]: *[Apple Transparency Report: Government and Private Party Requests, July 1 - December 31, 2018](https://www.apple.com/legal/transparency/pdf/requests-2018-H2-en.pdf)*, Apple.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20190703081917/https://www.apple.com/legal/transparency/pdf/requests-2018-H2-en.pdf)）
+
+[^tr19]: *[Apple Transparency Report: Government and Private Party Requests, January 1 - June 30, 2019](https://www.apple.com/legal/transparency/pdf/requests-2019-H1-en.pdf)*, Apple.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20200116173323/https://www.apple.com/legal/transparency/pdf/requests-2019-H1-en.pdf)）
 
 [^mdPCH]: *[Privacy - China mainland Government Information Requests](https://www.apple.com/legal/transparency/cn.html)*, Apple.（参照 2026-12-23, [Archive Today](https://archive.is/mdPCH)）
 
