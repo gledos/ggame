@@ -1,7 +1,7 @@
 ---
 title: Minecraft
 description: "Mojang 开发的沙盒游戏，大陆由网易代理。网易版 2019 年因联机房间涉黄被罚，2020 年禁止告示牌和书显示文字，后来又屏蔽「64」；国际版则遇到下架、官网锁区和直播地图争议。"
-date: "2026-12-23T15:08:57"
+date: "2026-12-23T18:06:30"
 tags:
 - 地图
 - restraint
@@ -95,9 +95,17 @@ dateCreated: "2020-10-10T09:00:29"
 >
 > === "Xbox"
 >
->     === "One"
+>     === "Series"
 >
->         ![Xbox One 版封面，Steve 带着狼举镐前进，身后有苦力怕](https://media.gledos.science/ggame/game/Minecraft/xbox-one.jxl){ data-footnote="covers" }
+>         ![Xbox 商店的现行封面，Steve 举镐、Alex 持剑向前奔跑，身边有苦力怕、猪和蜜蜂](https://media.gledos.science/ggame/game/Minecraft/xbox-series.jxl){ data-footnote="covers" }
+>
+>     === "One 基岩"
+>
+>         ![Xbox One 基岩版封面，Steve 和 Alex 站在山丘上，周围是动物和怪物](https://media.gledos.science/ggame/game/Minecraft/xbox-one-bedrock.jxl){ data-footnote="covers" }
+>
+>     === "One 旧版"
+>
+>         ![Xbox One 旧版封面，Steve 带着狼举镐前进，身后有苦力怕](https://media.gledos.science/ggame/game/Minecraft/xbox-one.jxl){ data-footnote="covers" }
 >
 >     === "360"
 >
@@ -118,17 +126,25 @@ dateCreated: "2020-10-10T09:00:29"
 >
 > === "PS"
 >
->     === "PS4"
+>     === "PS5"
 >
->         ![PlayStation 4 版封面，Steve 举着火把走进满是怪物的洞穴](https://media.gledos.science/ggame/game/Minecraft/ps4.jxl){ data-footnote="covers" }
+>         ![PlayStation 5 版的商店封面，Steve 举镐奔跑，Alex 跟在身后，远处有水面和山](https://media.gledos.science/ggame/game/Minecraft/ps5.jxl){ data-footnote="covers" }
+>
+>     === "PS4 基岩"
+>
+>         ![PlayStation 4 基岩版实体盒封面，Steve 举镐奔跑，注明是附带 700 代币的新手包](https://media.gledos.science/ggame/game/Minecraft/ps4-bedrock.jxl){ data-footnote="covers" }
+>
+>     === "PS4 旧版"
+>
+>         ![PlayStation 4 旧版封面，Steve 举着火把走进满是怪物的洞穴](https://media.gledos.science/ggame/game/Minecraft/ps4.jxl){ data-footnote="covers" }
 >
 >     === "Vita"
 >
->         ![PlayStation Vita 版封面，画面与 PlayStation 4 版相同](https://media.gledos.science/ggame/game/Minecraft/vita.jxl){ data-footnote="covers" }
+>         ![PlayStation Vita 版封面，画面与 PlayStation 4 旧版相同](https://media.gledos.science/ggame/game/Minecraft/vita.jxl){ data-footnote="covers" }
 >
 >     === "PS3"
 >
->         ![PlayStation 3 版封面，画面与 PlayStation 4 版相同](https://media.gledos.science/ggame/game/Minecraft/ps3.jxl){ data-footnote="covers" }
+>         ![PlayStation 3 版封面，画面与 PlayStation 4 旧版相同](https://media.gledos.science/ggame/game/Minecraft/ps3.jxl){ data-footnote="covers" }
 >
 >     <div markdown=1 class="infobox">
 >
@@ -147,13 +163,21 @@ dateCreated: "2020-10-10T09:00:29"
 >
 > === "任天堂"
 >
->     === "Switch"
+>     === "Switch 2"
 >
->         ![Switch 版封面，Steve 和 Alex 手持铁剑，前面有一只猪](https://media.gledos.science/ggame/game/Minecraft/switch.jxl){ data-footnote="covers" }
+>         ![Switch 2 版实体盒封面，Steve 举镐奔跑，注明是游戏密钥卡，附带超级马力欧混搭包](https://media.gledos.science/ggame/game/Minecraft/switch-2.jxl){ data-footnote="covers" }
+>
+>     === "Switch 基岩"
+>
+>         ![Switch 基岩版实体盒封面，Steve 举镐奔跑，注明附带超级马力欧混搭包](https://media.gledos.science/ggame/game/Minecraft/switch-bedrock.jxl){ data-footnote="covers" }
+>
+>     === "Switch 旧版"
+>
+>         ![Switch 旧版封面，Steve 和 Alex 手持铁剑，前面有一只猪](https://media.gledos.science/ggame/game/Minecraft/switch.jxl){ data-footnote="covers" }
 >
 >     === "3DS"
 >
->         ![New 3DS 版封面，画面与 Switch 版相近，注明附带 7 个内容包](https://media.gledos.science/ggame/game/Minecraft/new-3ds.jxl){ data-footnote="covers" }
+>         ![New 3DS 版封面，画面与 Switch 旧版相近，注明附带 7 个内容包](https://media.gledos.science/ggame/game/Minecraft/new-3ds.jxl){ data-footnote="covers" }
 >
 >     === "Wii U"
 >
@@ -418,8 +442,40 @@ PCL 是玩家自制的《我的世界》启动器。2026年10月，PCL 的作者
 ### 无国界图书馆
 
 2020年3月12日 是「世界反网络审查日」，无国界记者在 Minecraft 里开放了一座「无国界图书馆」（The Uncensored Library），把五个国家被封锁的报道做成游戏里的书。这些国家没有封锁 Minecraft，玩家因此能读到这些文章。[^pcglib]
+俄罗斯是后来的例外，入侵乌克兰之后封锁了访问。[^ullj]
 
 ![从空中看无国界图书馆，白色的古典建筑坐落在海岛上](https://media.gledos.science/ggame/game/Minecraft/uncensored-library.jxl){ width="600" data-footnote="lib" }
+
+图书馆由广告公司 DDB 策划，BlockWorks 设计建筑，24 名来自 16 个国家的建造者用了超过 1250 万个方块。[^ulrsf][^ullj]
+开馆时的五个国家和收录的作者是：[^ulrsf]
+
++   埃及：新闻网站 Mada Masr，2017年 起在埃及被封锁
++   墨西哥：Javier Valdez，报道贩毒集团的记者，2017年 被枪杀
++   俄罗斯：新闻网站 grani.ru，2014年 起在俄罗斯被封锁
++   沙特阿拉伯：Jamal Khashoggi，2018年 在沙特驻伊斯坦布尔领事馆遇害
++   越南：阮文台（Nguyen Van Dai），人权律师，被判刑 15 年后流亡德国，博客在越南被封锁
+
+馆内另有 180 个国家的新闻自由指数和现状报告。[^ulrsf] 之后陆续增加了几个国家的展区：
+
++   2021年3月：白俄罗斯、巴西[^ulsp]
++   2022年4月 之前：厄立特里亚[^ullj]
++   2023年3月：伊朗，内容来自伊朗国际电视台[^uliran]
++   2026年3月：美国，展出被政府删除的网页，以及《华盛顿邮报》拒绝刊登的一幅漫画[^ulus]
+
+#### COVID-19 展区
+
+开馆之后，图书馆增设了一间 COVID-19 展室，讲疫情期间的新闻压制。2022年4月，《图书馆杂志》（Library Journal）介绍说，这间展室是最近增加的。[^ullj]
+展室收录了十个国家的资料，说明各国的疫情报道受到了怎样的影响：巴西、中国、埃及、匈牙利、伊朗、缅甸、朝鲜、俄罗斯、泰国和土库曼斯坦。[^ullj]
+中国没有单独的国家展区，相关内容放在这间展室里。[^ullj][^ulus]
+
+#### 从大陆访问
+
+国际版本身没有被墙，拦住大陆玩家的是图书馆的域名：
+
++   **网站**：www.uncensoredlibrary.com 被墙。2026年12月23日 从大陆直连测试，域名解析被污染；改用真实地址，连接也会被重置，而同一地址上的其它网站可以打开。
+    GreatFire 从 2026年4月 起记录到封锁，[^ulgf]OONI 在同年 12 月的检测结果也是连接被重置。[^uloo]
++   **游戏服务器**：visit.uncensoredlibrary.com 的域名解析同样被污染，在游戏里填写域名连不上。服务器的 IP 地址没有被封，2026年12月23日 直接连接 IP 地址，能收到游戏服务器的状态应答。
++   **网易版**：不能自由添加服务器，[^mcnet]网易版玩家进不了这座图书馆。
 
 ### 移除 Notch 的标语
 
@@ -534,7 +590,7 @@ Notch 在推特上对粉丝说，这款游戏「是你的，而不是他们」�
 
 [^19w13a_MP]: 《[Minecraft Snapshot 19w13b](https://www.minecraft.net/nb-no/article/minecraft-snapshot-19w13a)》, Minecraft, 2019-03.（参照 2026-12-22, [Archive Today](https://archive.is/DeS0f)）
 
-[^covers]: Minecraft Wiki 的图片：[Minecraft Java & Bedrock Edition for PC vertical key art](https://minecraft.wiki/w/File:Minecraft_Java_%26_Bedrock_Edition_for_PC_vertical_key_art.jpg)、[MCJE key art](https://minecraft.wiki/w/File:MCJE_key_art.jpg)、[Java Edition 1.0.0 menu](https://minecraft.wiki/w/File:Java_Edition_1.0.0_menu.png)、[Beta 1.8.1 menu](https://minecraft.wiki/w/File:Beta_1.8.1_menu.png)、[Alpha v1.2.6 menu](https://minecraft.wiki/w/File:Alpha_v1.2.6_menu.png)、[Classic](https://minecraft.wiki/w/File:Classic.png)、[MC vertical key art 2024](https://minecraft.wiki/w/File:MC_vertical_key_art_2024.jpg)、[Windows 10 Edition Beta key art](https://minecraft.wiki/w/File:Windows_10_Edition_Beta_key_art.png)、[MCPE Cave Art](https://minecraft.wiki/w/File:MCPE_Cave_Art.jpeg)、[MCEE key art](https://minecraft.wiki/w/File:MCEE_key_art.jpg)、[MCCN Mobile icon](https://minecraft.wiki/w/File:MCCN_Mobile_icon.png)、[Xbox One Edition Cover](https://minecraft.wiki/w/File:Xbox_One_Edition_Cover.png)、[Minecraft xbox360 retail cover](https://minecraft.wiki/w/File:Minecraft_xbox360_retail_cover.jpg)、[Minecraft PS4 Cover](https://minecraft.wiki/w/File:Minecraft_PS4_Cover.png)、[PlayStation Vita Edition](https://minecraft.wiki/w/File:PlayStation_Vita_Edition.jpg)、[Minecraft PS3 Cover](https://minecraft.wiki/w/File:Minecraft_PS3_Cover.png)、[Nintendo Switch Edition](https://minecraft.wiki/w/File:Nintendo_Switch_Edition.png)、[NewNintendo3DSBoxArt](https://minecraft.wiki/w/File:NewNintendo3DSBoxArt.png)、[WiiUEditionBoxArt](https://minecraft.wiki/w/File:WiiUEditionBoxArt.png).（参照 2026-12-22）
+[^covers]: Minecraft Wiki 的图片：[Minecraft Java & Bedrock Edition for PC vertical key art](https://minecraft.wiki/w/File:Minecraft_Java_%26_Bedrock_Edition_for_PC_vertical_key_art.jpg)、[MCJE key art](https://minecraft.wiki/w/File:MCJE_key_art.jpg)、[Java Edition 1.0.0 menu](https://minecraft.wiki/w/File:Java_Edition_1.0.0_menu.png)、[Beta 1.8.1 menu](https://minecraft.wiki/w/File:Beta_1.8.1_menu.png)、[Alpha v1.2.6 menu](https://minecraft.wiki/w/File:Alpha_v1.2.6_menu.png)、[Classic](https://minecraft.wiki/w/File:Classic.png)、[MC vertical key art 2024](https://minecraft.wiki/w/File:MC_vertical_key_art_2024.jpg)、[Windows 10 Edition Beta key art](https://minecraft.wiki/w/File:Windows_10_Edition_Beta_key_art.png)、[MCPE Cave Art](https://minecraft.wiki/w/File:MCPE_Cave_Art.jpeg)、[MCEE key art](https://minecraft.wiki/w/File:MCEE_key_art.jpg)、[MCCN Mobile icon](https://minecraft.wiki/w/File:MCCN_Mobile_icon.png)、[Xbox One Edition Cover](https://minecraft.wiki/w/File:Xbox_One_Edition_Cover.png)、[Minecraft xbox360 retail cover](https://minecraft.wiki/w/File:Minecraft_xbox360_retail_cover.jpg)、[Minecraft PS4 Cover](https://minecraft.wiki/w/File:Minecraft_PS4_Cover.png)、[PlayStation Vita Edition](https://minecraft.wiki/w/File:PlayStation_Vita_Edition.jpg)、[Minecraft PS3 Cover](https://minecraft.wiki/w/File:Minecraft_PS3_Cover.png)、[Nintendo Switch Edition](https://minecraft.wiki/w/File:Nintendo_Switch_Edition.png)、[NewNintendo3DSBoxArt](https://minecraft.wiki/w/File:NewNintendo3DSBoxArt.png)、[WiiUEditionBoxArt](https://minecraft.wiki/w/File:WiiUEditionBoxArt.png)、[Minecraft Nintendo Switch 2 Box](https://minecraft.wiki/w/File:Minecraft_Nintendo_Switch_2_Box.jpg)、[Minecraft Nintendo Switch Box](https://minecraft.wiki/w/File:Minecraft_Nintendo_Switch_Box.jpg)、[Minecraft PS4 PSVR Compatible Box](https://minecraft.wiki/w/File:Minecraft_PS4_PSVR_Compatible_Box.jpg)；PS5 版封面来自 [PlayStation 商店](https://www.playstation.com/en-us/games/minecraft/)，Xbox Series 和 Xbox One 基岩版封面来自 Xbox 商店的 [Minecraft](https://www.xbox.com/en-US/games/store/minecraft/9MVXMVT8ZKWC) 和 [Xbox One 版](https://www.xbox.com/en-US/games/store/minecraft/9NBLGGH537BL).（参照 2026-12-23）
 
 [^popup]: 《[MCCN Website Popup.jpg](https://minecraft.wiki/w/File:MCCN_Website_Popup.jpg)》, Minecraft Wiki.（参照 2026-12-22）
 
@@ -545,3 +601,19 @@ Notch 在推特上对粉丝说，这款游戏「是你的，而不是他们」�
 [^logos]: Minecraft Wiki 的图片：[China Version](https://minecraft.wiki/w/File:China_Version.png)、[China Edition 3](https://minecraft.wiki/w/File:China_Edition_3.png).（参照 2026-12-22）
 
 [^lib]: 《[Uncensored Library island2.jpg](https://minecraft.wiki/w/File:Uncensored_Library_island2.jpg)》, Minecraft Wiki.（参照 2026-12-22）
+
+[^ulrsf]: *[RSF opens “The Uncensored Library”](https://rsf.org/en/rsf-opens-uncensored-library-digital-home-press-freedom-within-global-computer-game)*, Reporters Without Borders, 2020-03-11.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223100044/https://rsf.org/en/rsf-opens-uncensored-library-digital-home-press-freedom-within-global-computer-game)）
+
+[^ullj]: Lisa Peet, *[Reporters Without Borders’ Uncensored Library Uses Minecraft To Provide Access to Censored Work](https://www.libraryjournal.com/story/reporters-without-borders-uncensored-library-uses-minecraft-to-provide-access-to-censored-work)*, Library Journal, 2022-04-07.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223100201/https://www.libraryjournal.com/story/reporters-without-borders-uncensored-library-uses-minecraft-to-provide-access-to-censored-work)）
+
+[^ulsp]: Kurt Sagatz, *[Bibliothek gegen Zensur erhält neue Pavillons](https://www.tagesspiegel.de/gesellschaft/medien/bibliothek-gegen-zensur-erhalt-neue-pavillons-4739707.html)*, Der Tagesspiegel, 2021-03-12.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223100302/https://www.tagesspiegel.de/gesellschaft/medien/bibliothek-gegen-zensur-erhalt-neue-pavillons-4739707.html)）
+
+[^uliran]: *[RSF expands “Uncensored Library” in Minecraft with room on Iran](https://rsf.org/en/rsf-expands-uncensored-library-minecraft-room-iran)*, Reporters Without Borders, 2023-03-10.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223100043/https://rsf.org/en/rsf-expands-uncensored-library-minecraft-room-iran)）
+
+[^ulus]: *[World Day Against Cyber Censorship: RSF unveils new US room in its Minecraft Uncensored Library](https://rsf.org/en/world-day-against-cyber-censorship-rsf-unveils-new-us-room-its-minecraft-uncensored-library)*, Reporters Without Borders, 2026-03-11.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223100233/https://rsf.org/en/world-day-against-cyber-censorship-rsf-unveils-new-us-room-its-minecraft-uncensored-library)）
+
+[^ulgf]: *[uncensoredlibrary.com](https://en.greatfire.org/uncensoredlibrary.com)*, GreatFire.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223100332/https://en.greatfire.org/uncensoredlibrary.com)）
+
+[^uloo]: *[uncensoredlibrary.com](https://explorer.ooni.org/m/20261221175903.745983_CN_webconnectivity_c7f8aa95b12eb4cd)*, OONI Explorer, 2026-12-21.（参照 2026-12-23）
+
+[^mcnet]: 白墨麒麟IvoryKirin, 《[【MC】国际版 vs 中国版（9个优缺点比对）](https://www.bilibili.com/opus/547688388440875144)》, 哔哩哔哩, 2021-07-15.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223100356/https://www.bilibili.com/opus/547688388440875144)）
