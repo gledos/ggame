@@ -1,7 +1,7 @@
 ---
 title: HarmonyOS
 description: "华为开发的操作系统。本页记录纯净模式限制安装应用、2021年发布会的哔哩哔哩直播间被封、OPPO 公关吐槽鸿蒙后离职、Linux 内核补丁争议，以及 HarmonyOS NEXT 的网页组件上传网址并拦截 YouTube。"
-date: "2026-12-23T02:17:40"
+date: "2026-12-23T12:49:25"
 tags:
   - operating-system
 dateCreated: "2021-06-04T05:20:27"
@@ -45,14 +45,15 @@ NGA 有网友称，关闭纯净模式后，仍然无法安装游戏《在阴暗�
 2021年5月，网名「芝士芒胖」的 OPPO 公关在微博和微信群里吐槽鸿蒙，
 认为手机厂商如果适配鸿蒙，很多服务会掌握在华为手里，「没有厂商会傻到把自己的命脉掌握在别人手里」。
 言论引发争议后，这位公关公开道歉，并说明言论只代表自己，不涉及就职的公司，
-不久后离职。[^73397][^Ulbkn]
+不久后离职。[^73397]
+同年 6月6日 的存档显示，其微博主页提示「根据博主设置，以下内容不可见」。[^Ulbkn]
 
 ## 发布会直播被封
 
-2021年6月2日 晚，华为举行鸿蒙发布会。有观众称，哔哩哔哩上的华为官方直播间在直播时被封，
+2021年6月2日 晚，华为举行鸿蒙发布会。哔哩哔哩上的华为官方直播间在直播时被封，
 几乎所有转播发布会的第三方直播间也被封；
-新华社旗下的「新华社快看」直播间播到大约三分之一时，同样被封。[^44223]
-还有知乎用户发现，次日的知乎热榜上没有相关问题。[^cdfer]
+新华社旗下的「新华社快看」直播间播到大约三分之一时，同样被封。[^44223][^Tjpz9]
+当晚的知乎热榜前五名里没有鸿蒙，次日热榜上也没有相关问题，[^Tjpz9][^cdfer] 而它当时在头条系的热搜榜排第一。[^Tjpz9]
 
 原因尚不明确。有网友猜测是华为没有事先向哔哩哔哩报备，[^44223]
 也有人猜测是华为自己要求降低热度，但说明这只是「脑洞」。[^cdfer]
@@ -102,7 +103,6 @@ WebView 是系统提供的网页显示组件，用它显示网页的第三方应
 > [!abstract]- 发布会直播的讨论（2）
 >
 > +   [如何评价p站封了鸿蒙发布会【反二次元吧】](https://web.archive.org/web/20210611051022/https://tieba.baidu.com/p/7386621934)
-> +   [如何看待 B 站华为鸿蒙系统发布会直播的前一两分钟被封？](https://archive.is/Tjpz9 "https://www.zhihu.com/question/462807368")
 
 > [!abstract]- Linux 内核贡献的讨论（3）
 >
@@ -113,6 +113,7 @@ WebView 是系统提供的网页显示组件，用它显示网页的第三方应
 [^wiki]: 《[鸿蒙操作系统](https://zh.wikipedia.org/wiki/鸿蒙操作系统)》, 维基百科.（参照 2026-12-23）
 
 [^43904]: 《[ArkWeb简介-ArkWeb（方舟Web）](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/web-component-overview-V5)》, 华为开发者联盟／应用框架, 2024-08-03.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20240804143904/https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/web-component-overview-V5)）
+    上面的存档没有显示正文，正文见官网 2026-11-13 更新的 [ArkWeb简介](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/web-component-overview)（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223040504/https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/web-component-overview)）
 
 [^11947]: 《[鸿蒙纯净模式怎么开启，怎么关闭？鸿蒙纯净模式退不出去怎么办？](https://www.qqtn.com/article/article_311947_1.html)》, 腾牛网.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20210604044029/https://www.qqtn.com/article/article_311947_1.html)）
 
@@ -123,6 +124,8 @@ WebView 是系统提供的网页显示组件，用它显示网页的第三方应
 [^Ulbkn]: 芝士芒胖, 「[芝士芒胖的微博](https://weibo.com/souhuxiaotao)」, 新浪微博.（参照 2026-12-23, [Archive Today](https://archive.md/Ulbkn)）
 
 [^44223]: ssywtt, 《[昨晚，B站为什么要封禁华为鸿蒙发布会直播？](https://zhuanlan.zhihu.com/p/377544223)》, 知乎专栏／EETOP, 2021-06-03.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20210607112204/https://zhuanlan.zhihu.com/p/377544223), [Archive Today](https://archive.is/asoDT)）
+
+[^Tjpz9]: 《[如何看待 B 站华为鸿蒙系统发布会直播的前一两分钟被封？](https://www.zhihu.com/question/462807368)》, 知乎, 2021-06.（参照 2026-12-23, [Archive Today](https://archive.is/Tjpz9)）
 
 [^cdfer]: 黑芒, 《[如何评价 6 月 2 日凌晨开源的 OpenHarmony 2.0 Canary?](https://www.zhihu.com/question/462685335/answer/1920115559)》, 知乎, 2021-06-03.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20210603163144/https://www.zhihu.com/question/462685335/answer/1920115559)）
 
@@ -143,6 +146,7 @@ WebView 是系统提供的网页显示组件，用它显示网页的第三方应
 [^26711]: 新闻在花频道📮投稿爆料, 《[华为HarmonyOS NEXT对Webview加入了风险网站检查API](https://t.me/s/zaihuanews/26711)》, Telegram, 2024-08-12.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20240819080417/https://t.me/s/zaihuanews/26711)）
 
 [^50054]: 《[@ohos.web.webview (Webview)-ArkTS API-ArkWeb（方舟Web）](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/arkweb-api-V5)》, 华为HarmonyOS开发者／应用框架.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20240815050054/https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/arkweb-api-V5)）
+    这个网址只是目录页，正文在子页 [@ohos.web.webview (Webview)](https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-webview-V5)（2025-03-31 更新；参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20251013170327/https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/js-apis-webview-V5)）
 
 [^ohd]: OpenHarmony, *[Class (WebviewController)](https://raw.githubusercontent.com/openharmony/docs/master/zh-cn/application-dev/reference/apis-arkweb/arkts-apis-webview-WebviewController.md)*, OpenHarmony 开发文档.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261222181547/https://raw.githubusercontent.com/openharmony/docs/master/zh-cn/application-dev/reference/apis-arkweb/arkts-apis-webview-WebviewController.md)）
 
