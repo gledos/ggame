@@ -407,10 +407,10 @@ extra_javascript:
 - js/search.js                 # 站内搜索（Pagefind），说明见 MAINTAINING.md
 - js/random.js                 # 首页「随便看一篇」：从 sitemap.xml 随机挑一篇条目
 - js/back-top.js               # 回到顶部的滚动动效
-- js/same-anchor.js          # 再点一次同一个页内链接时也滚过去
+- js/same-anchor.js          # 页内锚点：再点一次也滚过去；直接打开时不停在页首
 - js/toc.js                    # 窄屏与阅读模式的浮动目录
 - js/code-emoji.js             # 等宽区域里每组 Emoji 占一个汉字宽
-- js/tags.js                   # 标签页的排序和筛选（只在点击时动，页面内容构建时已生成好）
+- js/tags.js                   # 标签页的排序和筛选，标出网址指向的标签（页面内容构建时已生成好）
 - js/timeline-filter.js        # 条目里的时间线筛选（technology/WAPI.md），写法见 MAINTAINING.md
 - js/ripple.js                 # 按住水波纹，只在按下时运行；要加组件改脚本里的 HOSTS
 - js/image-compare.js          # 页面里有图像比较滑块时才加载 img-comparison-slider，写法见 docs/mkdocs/图像比较滑块.md

@@ -185,7 +185,7 @@ MD3 的四档圆角：`--gg-radius-s`（8px）、`-m`（12px）、`-l`（16px）
 <button type="button" class="gg-searchbar" data-gg-search-open>
 <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
 <span>搜索条目</span>
-<kbd>⌘K</kbd>
+<kbd aria-hidden="true">/</kbd>
 </button>
 </div>
 </div>
@@ -195,7 +195,7 @@ Zensical 原生的按钮是 `.md-button`，本站已不再使用。
 
 ### 标签
 
-全站的标签只有一种样子 `.gg-tag-chip`：小圆角、浅色边框，前面一个浅色的 `#`。条目标题下、标签页的筛选标签、板块条目清单每一行里都用它；条目清单里空间小，用紧凑尺寸 `.gg-tag-chip--dense`。标签页的筛选标签选中后换底色、变成胶囊形，不加勾，免得把后面的标签挤走。
+全站的标签只有一种样子 `.gg-tag-chip`：小圆角、浅色边框，前面一个浅色的 `#`。条目标题下、标签页的筛选标签、板块条目清单每一行里都用它；条目清单里空间小，用紧凑尺寸 `.gg-tag-chip--dense`。标签页的筛选标签选中后换底色、变成胶囊形，不加勾，免得把后面的标签挤走。从条目的标签点进标签页时，那个标签的列表和上面对应的筛选标签换成浅蓝底，用过筛选或排序后恢复。
 
 标签页的筛选是分面筛选：选中一个标签后，和它有共同条目的标签保持原样，数字变成「再选它还剩几篇」；没有共同条目的标签变暗，只调浅文字和边框，仍然看得出能点，点了就改成只选它。选两个以上标签时，下面显示一个合并的列表，标题是「#steam + #腾讯」这样的写法。
 
@@ -219,7 +219,7 @@ Zensical 原生的按钮是 `.md-button`，本站已不再使用。
 <div class="gg-compare__side" markdown>
 <p class="gg-compare__label">本站</p>
 <div id="demo-tags" markdown>
-<nav class="md-tags"><a class="md-tag gg-tag-chip" href="../tags.html#steam">steam</a><a class="md-tag gg-tag-chip" href="../tags.html#动画">动画</a></nav>
+<nav class="md-tags"><a class="gg-tag-chip" href="../tags.html#steam">steam</a><a class="gg-tag-chip" href="../tags.html#动画">动画</a></nav>
 </div>
 </div>
 <div class="gg-compare__side">

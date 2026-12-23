@@ -19,7 +19,7 @@ hide:
 <a href="catalog.html" class="gg-searchbar" data-gg-search-open>
 <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
 <span>搜索 {{ entry_count }} 个条目</span>
-<kbd>⌘K</kbd>
+<kbd aria-hidden="true">/</kbd>
 </a>
 
 <div class="gg-hero__actions">

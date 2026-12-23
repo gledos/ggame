@@ -1,5 +1,5 @@
 // 标签页（tags.html）的排序和筛选。页面内容是构建时生成好的（scripts/tags_page.py），
-// 这里只在点击、输入时才改动页面，加载时什么都不做，所以不会跳动。
+// 这里只在点击、输入时才改动页面；加载时只给网址指向的标签换底色，所以不会跳动。
 // 用事件委托挂在 document 上：开了 navigation.instant 换页后也不用重新绑定。点击在捕获阶段处理（见下）。
 //
 // 筛选是「分面筛选」，算法在 js/tag-facets.js（和板块首页的条目清单共用）。
@@ -62,7 +62,34 @@
     box.replaceChildren(title, list);
   }
 
+  // 从条目的标签点进来（tags.html#标签）时，标出这个标签的列表和上面对应的筛选标签。
+  // 不用 :target：即时换页后退、前进时浏览器不更新它。用过筛选或排序后去掉，免得误导。
+  function clearTarget(tags) {
+    tags.querySelector(".gg-tag--target")?.classList.remove("gg-tag--target");
+    tags.querySelector(".gg-filter-chip[aria-current]")?.removeAttribute("aria-current");
+  }
+
+  function markTarget() {
+    const tags = root();
+    if (!tags) return;
+    clearTarget(tags);
+    let id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch { /* 网址里的 % 不完整，按原样找 */ }
+    const heading = id && document.getElementById(id);
+    const section = heading && heading.closest(".gg-tag[data-tag]");
+    if (!section || !tags.contains(section)) return;
+    if (section.hidden) {  // 正在筛选别的标签：先清除筛选，目标才看得到
+      tags.querySelector("[data-gg-tag-search]").value = "";
+      window.ggFacets.select(tags, []);
+      apply(tags);
+      heading.scrollIntoView();
+    }
+    section.classList.add("gg-tag--target");
+    chipOf(tags, section.dataset.tag)?.setAttribute("aria-current", "true");
+  }
+
   function apply(tags) {
+    clearTarget(tags);
     const { chosen, result } = window.ggFacets.update(tags, entriesOf(tags));
     const query = (tags.querySelector("[data-gg-tag-search]")?.value || "").trim().toLowerCase();
     const matches = el => !query || el.dataset.name.toLowerCase().includes(query);
@@ -81,6 +108,7 @@
   }
 
   function sort(tags, by) {
+    clearTarget(tags);
     const order = (a, b) => by === "name"
       ? a.dataset.name.localeCompare(b.dataset.name, "zh-CN")
       : b.dataset.count - a.dataset.count || a.dataset.name.localeCompare(b.dataset.name, "en");
@@ -121,8 +149,10 @@
       chip.setAttribute("aria-pressed", "false");
     }
   };
-  if (window.document$) window.document$.subscribe(prepare);
-  else prepare();
+  const start = () => { prepare(); markTarget(); };
+  if (window.document$) window.document$.subscribe(start);
+  else start();
+  addEventListener("hashchange", markTarget);
   document.addEventListener("keydown", e => {
     if (e.key !== " " || !e.target.matches?.(".gg-tags .gg-filter-chip")) return;
     e.preventDefault();

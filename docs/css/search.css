@@ -23,7 +23,7 @@
 
 /* 存档和无脚本入口是普通索引链接，不提示不可用的快捷键。 */
 html:is(.no-js, [data-gg-archive]) .gg-search .md-search__button::after,
-html:is(.no-js, [data-gg-archive]) .gg-searchbar kbd { display: none; }
+html:is(.no-js, [data-gg-archive]) .md-typeset .gg-searchbar kbd { display: none; }
 .md-typeset a.gg-searchbar { text-decoration: none; }
 .gg-search .md-search__button { display: flex; align-items: center; }
 
