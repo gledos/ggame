@@ -1,7 +1,7 @@
 ---
 title: Minecraft
 description: "Mojang 开发的沙盒游戏，大陆由网易代理。网易版 2019 年因联机房间涉黄被罚，2020 年禁止告示牌和书显示文字，后来又屏蔽「64」；国际版则遇到下架、官网锁区和直播地图争议。"
-date: "2026-12-23T18:17:32"
+date: "2026-12-23T18:23:55"
 tags:
 - 地图
 - restraint
@@ -437,14 +437,29 @@ MCBBS（Minecraft 中文论坛）是大陆玩家的交流论坛，曾在 [互联
 PCL 是玩家自制的《我的世界》启动器。2026年10月，PCL 的作者龙腾猫跃宣布，为遵守相关法律法规，不再提供游戏下载功能。[^gsky]
 起因是未成年玩家在私服充值，家长举报服务器，PCL 因为能用来下载、游玩私服而受牵连。作者说，这件事「与网易、微软、Mojang无关」。[^gsky]
 
-## 其他
+## 无国界图书馆
 
-### 无国界图书馆
+> [!summary inline end]+ 无国界图书馆
+>
+> ![从空中看无国界图书馆，白色的古典建筑坐落在海岛上](https://media.gledos.science/ggame/game/Minecraft/uncensored-library.jxl){ id="fnref:lib" data-footnote="lib" }
+>
+> <div markdown=1 class="infobox">
+>
+> | 名称 | The Uncensored Library<br>无国界图书馆 |
+> | --- | --- |
+> | 类型 | Minecraft 服务器、地图 |
+> | 平台 | Java 版 |
+> | 发起 | 无国界记者 |
+> | 制作 | DDB<br>BlockWorks<br>MediaMonks |
+> | 开放时间 | 2020-03-12 |
+> | 官网 | [uncensoredlibrary.com](https://www.uncensoredlibrary.com/en) |
+> | 服务器 | visit.uncensoredlibrary.com |
+> | GFW 状态 | [](https://en.greatfire.org/https/www.uncensoredlibrary.com "GreatFire，2026-12-23 查询"){.gfw-blocked} blocked |
+>
+> </div>
 
 2020年3月12日 是「世界反网络审查日」，无国界记者在 Minecraft 里开放了一座「无国界图书馆」（The Uncensored Library），把五个国家被封锁的报道做成游戏里的书。这些国家没有封锁 Minecraft，玩家因此能读到这些文章。[^pcglib]
 俄罗斯是后来的例外，入侵乌克兰之后封锁了 Minecraft。[^ullj]
-
-![从空中看无国界图书馆，白色的古典建筑坐落在海岛上](https://media.gledos.science/ggame/game/Minecraft/uncensored-library.jxl){ width="600" data-footnote="lib" }
 
 图书馆由广告公司 DDB 策划，BlockWorks 设计建筑，24 名来自 16 个国家的建造者用了超过 1250 万个方块。[^ulrsf][^ullj]
 开馆时的五个国家和收录的作者是：[^ulrsf]
@@ -462,22 +477,22 @@ PCL 是玩家自制的《我的世界》启动器。2026年10月，PCL 的作者
 +   2023年3月：伊朗，内容来自伊朗国际电视台[^uliran]
 +   2026年3月：美国，展出被政府删除的网页，以及《华盛顿邮报》拒绝刊登的一幅漫画[^ulus]
 
-#### COVID-19 展区
+### COVID-19 展区
 
 开馆之后，图书馆增设了一间 COVID-19 展室，讲疫情期间的新闻压制。2022年4月，《图书馆杂志》（Library Journal）介绍说，这间展室是最近增加的。[^ullj]
 展室收录了十个国家的资料，说明各国的疫情报道受到了怎样的影响：巴西、中国、埃及、匈牙利、伊朗、缅甸、朝鲜、俄罗斯、泰国和土库曼斯坦。[^ullj]
 2026年3月 发布的新版地图文件里，已经没有这间展室的书。[^ulmap26]
 
-#### 中国的报告
+### 「China」和「Hong Kong」
 
-中国没有单独的国家展区。[^ulus] 大厅的 180 国报告里，有一本讲中国：
+中国没有单独的国家展区。[^ulus] 大厅的 180 国报告里，有一本「China」：
 
 +   2020年3月 的地图里，中国排第 177 名。书里说有超过 120 名记者和博客作者被关押，网民在社交网络上评论、转发新闻也可能坐牢。[^ulmap20]
 +   2026年3月 的地图里，中国排第 178 名。书里说中国是全世界关押记者最多的国家，宣传部门每天向媒体发送编辑要求和审查话题，记者要下载「学习强国」应用才能领取和更换记者证。[^ulmap26]
 
-香港另有一本，排名从 2020 年地图里的第 73 名跌到 2026 年的第 140 名。新版提到了《国安法》，以及《苹果日报》和《立场新闻》停刊。[^ulmap20][^ulmap26]
+香港的一本叫「Hong Kong」，排名从 2020 年地图里的第 73 名跌到 2026 年的第 140 名。新版提到了《国安法》，以及《苹果日报》和《立场新闻》停刊。[^ulmap20][^ulmap26]
 
-#### 从大陆访问
+### 从大陆访问
 
 国际版本身没有被墙，拦住大陆玩家的是图书馆的域名：
 
@@ -486,6 +501,8 @@ PCL 是玩家自制的《我的世界》启动器。2026年10月，PCL 的作者
 +   **游戏服务器**：地址是 visit.uncensoredlibrary.com。开馆三天后的 2020年3月15日 起，GreatFire 就记录到这个域名的网页访问受干扰。[^ulgfv]
     2026年12月23日 直连测试，域名解析被污染，在游戏里填写域名连不上；服务器的 IP 地址没有被封，直接连接 IP 地址，能收到游戏服务器的状态应答。
 +   **网易版**：不能自由添加服务器，[^mcnet]网易版玩家进不了这座图书馆。
+
+## 其他
 
 ### 移除 Notch 的标语
 
