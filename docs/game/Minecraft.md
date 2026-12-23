@@ -616,7 +616,7 @@ Notch 在推特上对粉丝说，这款游戏「是你的，而不是他们」�
 
 [^242118]: 《[\[MC-242118\] The wrong name and the problems that appared during reporting Bugs.](https://bugs.mojang.com/browse/MC-242118)》, Mojang Jira, 2021-11-20.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20250112105124/https://bugs.mojang.com/browse/MC-242118)）
 
-[^23863]: 《[\[MCL-23863\] The options of the language of an area displays mistakenly](https://bugs.mojang.com/browse/MCL-23863)》, Mojang Jira, 2023-10-28.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20250112022444/https://bugs.mojang.com/browse/MCL-23863)）
+[^23863]: 《[\[MCL-23863\] The options of the language of an area displays mistakenly](https://bugs.mojang.com/browse/MCL-23863)》, Mojang Jira, 2023-10-28.（参照 2026-12-23）
 
 [^269216]: 《[\[MC-269216\] Languages Region Wrong](https://bugs.mojang.com/browse/MC-269216)》, Mojang Jira, 2024-03-09.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20250112113058/https://bugs.mojang.com/browse/MC-269216)）
 
