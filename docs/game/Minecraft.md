@@ -1,7 +1,7 @@
 ---
 title: Minecraft
 description: "Mojang 开发的沙盒游戏，大陆由网易代理。网易版 2019 年因联机房间涉黄被罚，2020 年禁止告示牌和书显示文字，后来又屏蔽「64」；国际版则遇到下架、官网锁区、连接受干扰和直播地图争议。"
-date: "2026-12-23T18:53:20"
+date: "2026-12-23T18:59:54"
 tags:
 - 地图
 - restraint
@@ -227,7 +227,7 @@ Minecraft（《我的世界》）是 Mojang Studios 开发的沙盒游戏，玩�
 2017年8月，网易版公测前后，知乎上有人提问，说网易让 Windows 10 版停止更新并下架，而提问者刚刚买了这款游戏。[^64111647]
 iOS 大陆区和 Microsoft Store 大陆区都下架了国际版。
 
-此后，国际版官网曾向大陆玩家弹窗，说网易是官方合作伙伴，请玩家去网易的官网免费下载。2023年5月，有作者发现弹窗消失了，官方没有说明原因。[^pop]
+此后，国际版官网曾向大陆玩家弹窗，说网易是官方合作伙伴，请玩家去网易的官网免费下载。2023年5月，有人发现弹窗消失了，官方没有说明原因。[^pop]
 
 ![国际版官网的英文弹窗，建议大陆玩家去网易免费下载，右侧是《我的世界》标志](https://media.gledos.science/ggame/game/Minecraft/china-popup.jxl){ width="340" data-footnote="popup" }
 
@@ -283,7 +283,26 @@ iOS 大陆区和 Microsoft Store 大陆区都下架了国际版。
 
 ### 语言选项
 
-有人在 Mojang 的问题追踪网站提出，语言列表里应该把繁体中文写成「中國臺灣」。这份反馈与已有的反馈重复，因而关闭。[^133873]
+语言列表里，这个选项的全名是「繁體中文（台灣）」，1.12.2 版写作「臺灣」。2022年7月 的 1.19.1 版把简体中文后面的「中国」改成「中国大陆」，「香港」改成「香港特別行政區」，「台灣」没有动。截至 2026年12月 的 26.4.1 版仍是这样。[^zhtw]
+
+一直有玩家到 Mojang 的漏洞反馈网站，要求改掉这个名称，多数是想在「台灣」前面加上「中國」。找到的 12 份反馈全部被关闭，6 份算「无效」，6 份算「重复」，最快的 2 分钟就关了：
+
+| 日期 | 反馈 | 希望改成 | 结果和用时 |
+| --- | --- | --- | --- |
+| 2018-03-17 | MC-127416[^127416] | 改回以前的写法 | 无效，1 个半小时 |
+| 2018-07-18 | MC-133873[^133873] | 繁體中文（中國臺灣） | 重复，2 分钟 |
+| 2021-01-28 | MC-213186[^213186] | 繁體中文（中國台灣） | 重复，33 分钟 |
+| 2021-06-06 | MC-227548[^227548] | 中国台湾，还说不改就继续提交 | 重复，5 分钟 |
+| 2021-06-13 | MC-228824[^228824] | 繁体中文（中国），或者删掉繁体中文 | 无效，2 小时 |
+| 2021-07-13 | MC-231875[^231875] | 不要把中国和台湾并列 | 重复，11 个半小时 |
+| 2021-11-20 | MC-242118[^242118] | 不要把中国、台湾、香港并列 | 无效，3 分钟 |
+| 2023-10-28 | MCL-23863[^23863] | 繁體中文-中国台灣（启动器） | 无效，8 分钟 |
+| 2024-03-09 | MC-269216[^269216] | 繁體中文（台灣省） | 无效，53 分钟 |
+| 2024-06-28 | MC-273954[^273954] | 中國台灣 | 重复，3 天 |
+| 2026-01-23 | MC-305909[^305909] | 写明属于中国 | 重复，19 分钟 |
+| 2026-05-22 | REALMS-14393[^14393] | 只写了一句「台湾属于中国」 | 无效，2 小时 |
+
+日期为北京时间。
 
 ## 网易版
 
@@ -583,7 +602,31 @@ Notch 在推特上对粉丝说，这款游戏「是你的，而不是他们」�
 
 [^133919]: 《[回复：有关地图事件我之所见](https://tieba.baidu.com/p/6997026671?pn=2)》, 百度贴吧／minecraft, 2020-10.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201207133919/https://tieba.baidu.com/p/6997026671?pn=2)）
 
+[^127416]: 《[\[MC-127416\] Translation of language region in Traditional Chinese](https://bugs.mojang.com/browse/MC-127416)》, Mojang Jira, 2018-03-17.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20250112080026/https://bugs.mojang.com/browse/MC-127416)）
+
 [^133873]: 《[\[MC-133873\] Taiwan is a part of China!](https://bugs.mojang.com/browse/MC-133873)》, Mojang Jira.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201005125722/https://bugs.mojang.com/browse/MC-133873)）
+
+[^213186]: 《[\[MC-213186\] Incorrect language name ／ 錯誤的語言名](https://bugs.mojang.com/browse/MC-213186)》, Mojang Jira, 2021-01-28.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20250112100903/https://bugs.mojang.com/browse/MC-213186)）
+
+[^227548]: 《[\[MC-227548\] An error occurred in the language option settings!](https://bugs.mojang.com/browse/MC-227548)》, Mojang Jira, 2021-06-06.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20250112102958/https://bugs.mojang.com/browse/MC-227548)）
+
+[^228824]: 《[\[MC-228824\] On the game language of MC](https://bugs.mojang.com/browse/MC-228824)》, Mojang Jira, 2021-06-13.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20250112103154/https://bugs.mojang.com/browse/MC-228824)）
+
+[^231875]: 《[\[MC-231875\] The problems on China's sovereignty.](https://bugs.mojang.com/browse/MC-231875)》, Mojang Jira, 2021-07-13.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20250112103625/https://bugs.mojang.com/browse/MC-231875)）
+
+[^242118]: 《[\[MC-242118\] The wrong name and the problems that appared during reporting Bugs.](https://bugs.mojang.com/browse/MC-242118)》, Mojang Jira, 2021-11-20.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20250112105124/https://bugs.mojang.com/browse/MC-242118)）
+
+[^23863]: 《[\[MCL-23863\] The options of the language of an area displays mistakenly](https://bugs.mojang.com/browse/MCL-23863)》, Mojang Jira, 2023-10-28.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20250112022444/https://bugs.mojang.com/browse/MCL-23863)）
+
+[^269216]: 《[\[MC-269216\] Languages Region Wrong](https://bugs.mojang.com/browse/MC-269216)》, Mojang Jira, 2024-03-09.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20250112113058/https://bugs.mojang.com/browse/MC-269216)）
+
+[^273954]: 《[\[MC-273954\] The displayed region of the language "繁體中文" is wrong](https://bugs.mojang.com/browse/MC-273954)》, Mojang Jira, 2024-06-28.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20250112113812/https://bugs.mojang.com/browse/MC-273954)）
+
+[^305909]: 《[\[MC-305909\] The issue with language options](https://bugs.mojang.com/browse/MC-305909)》, Mojang Jira, 2026-01-23.（参照 2026-12-23）
+
+[^14393]: 《[\[REALMS-14393\] 台湾的繁体中文是单独的](https://bugs.mojang.com/browse/REALMS-14393)》, Mojang Jira, 2026-05-22.（参照 2026-12-23）
+
+[^zhtw]: 游戏语言文件 zh_cn、zh_tw、zh_hk 的 language.region：[1.12.2 版](https://github.com/InventivetalentDev/minecraft-assets/tree/1.12.2/assets/minecraft/lang)、[1.19 版](https://github.com/InventivetalentDev/minecraft-assets/tree/1.19/assets/minecraft/lang)、[1.19.1 版](https://github.com/InventivetalentDev/minecraft-assets/tree/1.19.1/assets/minecraft/lang)、[26.4.1 版](https://github.com/misode/mcmeta/tree/26.4.1-assets-json/assets/minecraft/lang), GitHub.（参照 2026-12-23）
 
 [^93146]: 《[〈我的世界〉运营方致歉：不良信息审核被绕过，第一时间整改](https://m.thepaper.cn/newsDetail_forward_3293146)》, 澎湃新闻, 2019-04-12.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222065240/https://m.thepaper.cn/newsDetail_forward_3293146)）
 
