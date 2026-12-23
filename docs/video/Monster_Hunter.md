@@ -1,7 +1,7 @@
 ---
 title: 怪物猎人
 description: "《怪物猎人：世界》2018年在 WeGame 上架五天就停售，文化和旅游部称运营版本与申报版本不一致。2020年同名电影因一句被指辱华的台词，上映一天后全部撤场，相关讨论也被删除。"
-date: "2026-12-23T16:22:06"
+date: "2026-12-23T16:39:11"
 tags:
 - steam
 - 腾讯
@@ -215,7 +215,7 @@ NGA 讨论撤场的帖子也被移除，[^Jn6pM] 3DM 的相关新闻禁止评论
 
 [^iH6ZJ]: 《[《怪物猎人》电影国内各大院线下架 有新版本再放映](https://www.3dmgame.com/news/202012/3803461.html)》, 3DM, 2020-12-05.（参照 2026-12-22, [Archive Today](https://archive.is/iH6ZJ)）
 
-[^ViVXf]: 《[〈怪物猎人〉电影观后吐槽](https://archive.is/ViVXf)》, 哔哩哔哩.
+[^ViVXf]: 拾壹吨假人er, 《[〈怪物猎人〉电影观后吐槽](https://archive.is/ViVXf)》, 哔哩哔哩专栏, 2020-12-04.（参照 2026-12-23, [Archive Today](https://archive.is/ViVXf)）
 
 [^choco]: 「[チョコレート](https://twitter.com/search?q=チョコレート)」的搜索结果, Twitter.（[Internet Archive](https://web.archive.org/web/20201204174229/https://twitter.com/search?q=チョコレート)）
 
