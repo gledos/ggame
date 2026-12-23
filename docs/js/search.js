@@ -17,6 +17,9 @@
 // 板块内搜索：入口带 data-gg-search-section="文件夹" 和 data-gg-search-name="板块名" 时，输入框前面出现
 // 「板块名 ×」，只搜这个板块（Pagefind 的筛选项 section，由 scripts/mark_pagefind_body.py 写入）；点掉就改搜全站。
 //
+// 搜索写法（parse()、find()）："词" 精确匹配，中文引号也行；#标签 按标签筛选；-词、-"词"、-#标签 排除。
+// Pagefind 只认整句加引号，其余都在这里拆开、分别搜索再取交集或去掉。
+//
 // 加载反馈：150 毫秒内有结果就直接显示；更慢时输入框下面出现进度条，知道数量后先显示数量和骨架行；
 // 往下滚加载下一批时进度条在列表底部；网络出错时保留搜索词，给出重试按钮。
 (() => {
@@ -115,6 +118,47 @@
     return { results: [...found.values()].sort((a, b) => b.score - a.score), marks: contains.length ? queries : [] };
   }
 
+  // 拆开搜索词。text 是去掉引号、标签和排除词之后的文字，用来给标题分档、标出命中词。
+  // 不认识的 #词 当普通的词搜（正在输入、还没打完的标签也是这样）
+  function parse(query, { pages }) {
+    const known = new Map(Object.values(pages).flatMap(([, , tags = []]) => tags).map(tag => [tag.toLowerCase(), tag]));
+    const parsed = { words: [], phrases: [], tags: [], without: [], withoutTags: [] };
+    const text = [];
+    const normal = query.replace(/[“”„‟＂]/g, '"').replace(/＃/g, "#").replace(/(^|\s)[－−]/g, "$1-");
+    for (const [token, sign, quoted] of normal.matchAll(/(-?)"([^"]+)"|[^\s"]+/g)) {
+      const phrase = quoted?.trim();
+      if (quoted !== undefined) {
+        if (!phrase) continue;
+        if (sign) parsed.without.push(phrase);
+        else { parsed.phrases.push(phrase); text.push(phrase); }
+        continue;
+      }
+      if (/^[-#]+$/.test(token)) continue;      // 刚打了符号，词还没打
+      const minus = /^-[^-]/.test(token), word = minus ? token.slice(1) : token;
+      const tag = word.startsWith("#") && known.get(word.slice(1).toLowerCase());
+      if (tag) (minus ? parsed.withoutTags : parsed.tags).push(tag);
+      else if (minus) parsed.without.push(word);
+      else { parsed.words.push(word); text.push(word); }
+    }
+    return { ...parsed, text: text.join(" "), empty: !Object.values(parsed).some(list => list.length) };
+  }
+
+  // 按拆开的搜索词搜索。只有标签或排除词时，从全部页面里筛
+  async function find(index, { words, phrases, without, withoutTags }, filters, sectionHits) {
+    const { pagefind, pages } = index;
+    const exact = phrase => pagefind.search(`"${phrase}"`, { filters });
+    const [main, required, excluded] = await Promise.all([
+      words.length ? searchAll(index, words.join(" "), filters, sectionHits) : phrases.length ? null : pagefind.search(null, { filters }),
+      Promise.all(phrases.map(exact)),
+      Promise.all(without.map(exact)),
+    ]);
+    const idsOf = ({ results }) => new Set(results.map(r => r.id));
+    const need = required.map(idsOf), drop = excluded.map(idsOf);
+    const results = (main || required[0]).results.filter(({ id }) => need.every(ids => ids.has(id)) &&
+      !drop.some(ids => ids.has(id)) && !withoutTags.some(tag => pages[id]?.[2]?.includes(tag)));
+    return { results, marks: main?.marks || [] };
+  }
+
   // 各标签在这批结果里出现几次
   function countTags(results, pages) {
     const counts = {};
@@ -164,7 +208,7 @@
   // ---------- 界面 ----------
 
   let ui;                      // 懒建立：第一次打开时
-  const state = { query: "", marks: [], direct: new Set(), tags: new Set(), section: null, results: [], shown: 0, seq: 0, active: -1 };
+  const state = { query: "", text: "", typed: new Set(), marks: [], direct: new Set(), tags: new Set(), section: null, results: [], shown: 0, seq: 0, active: -1 };
 
   function build() {
     const host = document.createElement("div");
@@ -190,8 +234,13 @@
               <div class="examples" hidden>
                 <span>试试搜索</span>
                 <button type="button">炉石传说</button>
-                <button type="button">英雄联盟</button>
+                <button type="button">Minecraft</button>
                 <button type="button">游戏版号</button>
+                <div class="tips">
+                  <span><button type="button">"青少年模式"</button> 精确匹配</span>
+                  <span><button type="button">#steam</button> 标签</span>
+                  <span><button type="button">微博 -游戏</button> 排除</span>
+                </div>
               </div>
               <ol class="f" id="gg-results" role="listbox" aria-label="搜索结果"></ol>
               <div class="next" data-next hidden></div>
@@ -280,7 +329,10 @@
       const button = e.target.closest("button[data-tag]");
       if (!button) return;
       const tag = button.dataset.tag;
-      state.tags.has(tag) ? state.tags.delete(tag) : state.tags.add(tag);
+      if (state.typed.has(tag)) {        // 输入框里写的 #标签：从输入框里去掉
+        state.tags.delete(tag);
+        ui.input.value = ui.input.value.split(/\s+/).filter(w => !/^[#＃]/.test(w) || w.slice(1).toLowerCase() !== tag.toLowerCase()).join(" ");
+      } else state.tags.has(tag) ? state.tags.delete(tag) : state.tags.add(tag);
       search(ui.input.value);
     });
     ui.tagList.addEventListener("keydown", e => {
@@ -415,6 +467,8 @@
     state.results = [];
     state.pending = false;
     state.query = query.trim();
+    state.text = "";
+    state.typed = new Set();
     ui.next.hidden = true;
     ui.input.setAttribute("aria-expanded", "false");
     ui.examples.hidden = Boolean(state.query || state.tags.size || state.section);
@@ -435,17 +489,21 @@
     const index = await load(), { pagefind, pages } = index;
     state.ready = true;
     if (seq !== state.seq) return;
+    const parsed = parse(state.query, index);
+    state.text = parsed.text;
+    state.typed = new Set(parsed.tags);
+    if (parsed.empty) ui.examples.hidden = Boolean(state.tags.size || state.section);
     const filters = {};
-    if (state.tags.size) filters.tag = [...state.tags];
+    if (chosenTags().size) filters.tag = [...chosenTags()];
     if (state.section) filters.section = state.section.folder;
-    const sectionHits = matchSections(index.sections, state.query);
+    const sectionHits = matchSections(index.sections, state.text);
     let response;
     let totals;                         // 没有搜索词时，筛选栏里各标签的数量
-    if (state.query) {
-      response = await searchAll(index, state.query, filters, sectionHits);
+    if (!parsed.empty) {
+      response = await find(index, parsed, filters, sectionHits);
       if (!response.results.length && seq === state.seq) {
         await checkNetwork();
-        response = await searchAll(index, state.query, filters, sectionHits);   // 刚才没下载到的分片会重新下载
+        response = await find(index, parsed, filters, sectionHits);   // 刚才没下载到的分片会重新下载
       }
     } else if (state.tags.size) response = await pagefind.search(null, { filters });
     else if (state.section) totals = countTags((await pagefind.search(null, { filters })).results, pages);
@@ -457,7 +515,7 @@
     const ranked = results
       .map((result, index) => {
         const [title = "", aliases] = pages[result.id] || [];
-        return { result, index, tier: tier(title, state.query, aliases) };
+        return { result, index, tier: tier(title, state.text, aliases) };
       })
       .sort((a, b) => a.tier - b.tier || a.index - b.index);
     // 直达的小标题排在标题或别名相同的页面（0、0.5 档）后面、其它页面前面
@@ -550,13 +608,13 @@
     const words = page.raw_content?.split("\u200b") || [];
     const excerpt = hit ? hit.excerpt : start === undefined ? "" : esc(words.slice(start, start + 40).join(""));
     const url = `${page.url.split("#")[0]}#${encodeURIComponent(anchor)}`;
-    return item(url, markTitle(text, state.query), [...pathOf(page), clean(page.meta.title), text], excerpt);
+    return item(url, markTitle(text, state.text), [...pathOf(page), clean(page.meta.title), text], excerpt);
   }
 
   function renderPage(page, id) {
     const title = clean(page.meta.title || page.url);
     const path = pathOf(page);
-    const q = state.query;
+    const q = state.text;
     // 页面本身：摘要取正文第一个小节（标题之前那段）的命中，没有就用整页摘要
     const top = page.sub_results.find(s => !s.url.includes("#"));
     let excerpt = top ? top.excerpt : page.excerpt;
@@ -579,15 +637,19 @@
       aria-labelledby="${id}-title" aria-describedby="${id}-path" href="${esc(new URL(url, location.origin).href)}"><div class="C">
       <h2 id="${id}-title" class="v">${titleHtml}</h2>
       <menu class="l" id="${id}-path">${path.map(p => `<li>${esc(p)}</li>`).join("")}</menu>
-      <div class="p">${state.query ? markExcerpt(excerpt) : ""}</div></div></a></li>`;
+      <div class="p">${state.text ? markExcerpt(excerpt) : ""}</div></div></a></li>`;
   }
 
+  // 选中的标签：在筛选栏里点的，加上在输入框里写的 #标签
+  const chosenTags = () => new Set([...state.tags, ...state.typed]);
+
   function renderTags(counts = {}) {
+    const chosen = chosenTags();
     // 选中的标签一直显示；其余只列出在当前结果里出现过的，按数量排序
     const tags = Object.entries(counts)
-      .filter(([tag, n]) => n > 0 || state.tags.has(tag))
+      .filter(([tag, n]) => n > 0 || chosen.has(tag))
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-    for (const tag of state.tags) if (!(tag in counts)) tags.unshift([tag, 0]);
+    for (const tag of chosen) if (!(tag in counts)) tags.unshift([tag, 0]);
     // 筛选后保留已有按钮，让触屏轻点的波纹能继续淡出。
     const existing = new Map([...ui.tagList.children].map(li => [li.firstElementChild.dataset.tag, li]));
     const focused = ui.tagList.querySelector("button:focus");
@@ -601,16 +663,16 @@
         li.querySelector(".q").textContent = tag;
       }
       const button = li.firstElementChild;
-      button.classList.toggle("h", state.tags.has(tag));
-      button.setAttribute("aria-pressed", String(state.tags.has(tag)));
+      button.classList.toggle("h", chosen.has(tag));
+      button.setAttribute("aria-pressed", String(chosen.has(tag)));
       button.tabIndex = i ? -1 : 0;
       button.querySelector(".A").textContent = n;
       return li;
     }));
     if (focused?.isConnected) focused.focus({ preventScroll: true });
     ui.filterButton.querySelector(".y")?.remove();
-    ui.filterButton.setAttribute("aria-label", state.tags.size ? `筛选，已选 ${state.tags.size} 个标签` : "筛选");
-    if (state.tags.size) ui.filterButton.insertAdjacentHTML("beforeend", `<span class="y">${state.tags.size}</span>`);
+    ui.filterButton.setAttribute("aria-label", chosen.size ? `筛选，已选 ${chosen.size} 个标签` : "筛选");
+    if (chosen.size) ui.filterButton.insertAdjacentHTML("beforeend", `<span class="y">${chosen.size}</span>`);
   }
 
   // ---------- 键盘 ----------
