@@ -1,7 +1,7 @@
 ---
 title: Feedly
 description: "RSS 阅读器 Feedly 从 2013 年起有大陆用户反映无法访问，2014 年 7 月 443 端口被屏蔽，2017 年 10 月应用从 App Store 大陆区下架。"
-date: "2026-12-23T17:20:52"
+date: "2026-12-23T17:50:15"
 tags:
 - rss
 - gfw
@@ -47,7 +47,7 @@ Feedly 从什么时候起受到 DNS 污染，没有确切的时间，可能是�
 
 ## 从 App Store 下架
 
-2017年10月24日，Solidot 报道，Apple 正在从 App Store 大陆区下架 RSS 应用，Feedly 与 [Inoreader](inoreader.md)、Pocket 等都在其中。[^54239]
+2017年10月24日，Apple 正在从 App Store 大陆区下架 RSS 应用，Feedly 与 [Inoreader](inoreader.md)、Pocket 等都在其中。[^54239]
 
 ## 相关内容
 

@@ -1,7 +1,7 @@
 ---
 title: RSS Reader Prime
 description: "RSS Reader Prime 是个人开发的 iOS 阅读器。它的前身 Reader 在 2018 年 12 月被 Apple 要求下架，Prime 又在 2020 年 3 月退出 App Store 大陆区。"
-date: "2026-12-23T16:14:13"
+date: "2026-12-23T17:50:15"
 tags:
 - rss
 dateCreated: "2020-10-06T14:20:08"
@@ -9,6 +9,23 @@ search_aliases: [Reader SP]
 ---
 
 ## 简介
+
+> [!summary inline end]+ RSS Reader Prime
+>
+> ![RSS Reader Prime 的宣传图和阅读界面](https://media.gledos.science/ggame/software/RSS_Reader_Prime/screenshot.jxl){ data-footnote="eader" }
+>
+> <div markdown=1 class="infobox">
+>
+> | 名称 | RSS Reader Prime<br>Reader SP（原名） |
+> | --- | --- |
+> | 开发者 | 秋刀鱼片 |
+> | 平台 | :material-apple-ios: iOS |
+> | 首次发布 | 2019-03（大陆、美国）[^eader] |
+> | 类型 | RSS 阅读器 |
+> | 前身 | Reader（悦读） |
+> | 国内上架状态 | 2020-03-31 从 App Store 大陆区下架 |
+>
+> </div>
 
 RSS Reader Prime 是一款 iOS 上的 RSS 阅读器，作者是秋刀鱼片，前身是 Reader。[^erend][^odbye]
 
@@ -32,7 +49,7 @@ RSS Reader Prime 是一款 iOS 上的 RSS 阅读器，作者是秋刀鱼片，�
 >
 > 由于国内政策问题，RSS Reader Prime即日起在App Store中国区无限期下架，感谢各位用户的长期支持，Prime仍然可以通过其他地区App Store下载安装和获取更新，没有其他地区Apple账号的朋友可以通过官方的TestFlight应用安装内测版本继续使用，再次感谢。
 
-公告没有说明是哪项政策。TSBBLOG 在同年 8月 的文章里说，下架是因为无法提供合法资质证明文件，
+下架是因为无法提供合法资质证明文件。
 3月底，开发者账号又因为内测版本的新功能带有 RSS 源而被删除。[^eader] 在知乎发布同一公告的用户破音特委屈在评论里说，
 Reeder 没有被下架，首先是因为它没有内置订阅源，其次可能是因为没有人举报。[^32888]
 
