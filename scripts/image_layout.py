@@ -181,7 +181,8 @@ def transform(html):
                 mark(link, "gg-wide" if dims[0] >= WIDE else "gg-slim", dims)
         elif link.up(lambda n: n.tag in ("details", "aside") or "admonition" in n.classes()):
             # 随亮暗色切换的标志有两张、藏起一张，不能占位
-            if dims and "#only-" not in (img.attrs.get("src") or "") and "width" not in style:
+            themed = "#only-" in (img.attrs.get("src") or "") or {"only-light", "only-dark"} & set(img.classes())
+            if dims and not themed and "width" not in style:
                 mark(link, "gg-hold", dims)
         else:
             fit(link)
