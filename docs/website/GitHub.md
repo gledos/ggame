@@ -1,7 +1,7 @@
 ---
 title: GitHub
 description: "代码托管平台 GitHub 在大陆的遭遇：2013 年和 2014 年两次被封锁后解封，2015 年遭「大炮」攻击，2021 年起受网络劣化干扰，2025 年又因自身配置失误屏蔽大陆用户，也收录开源作者被跨省抓捕的经过。"
-date: "2026-12-23T13:17:53"
+date: "2026-12-23T14:30:00"
 tags:
 - github
 - gfw
@@ -173,7 +173,7 @@ IT之家在次日之前删除了报道，转载的文章则没有删除。
 
 ### 开发者 kosuo
 
-2021 年也有一件类似的事。开发者 kosuo 写了一个免费软件，能把网页封装成手机 App，结果被人用来制作诈骗 App。
+2021年6月，又有一件类似的事传开。开发者 kosuo 写了一个免费软件，能把网页封装成手机 App，结果被人用来制作诈骗 App。
 下面的经过来自他在<ruby>全球主机交流论坛<rt>Hostloc</rt></ruby>的自述。
 
 他说，警方抓他，是因为诈骗 App 的签名是他的；当年严打电信诈骗，每个警局都有相应的指标。[^59851]
@@ -315,7 +315,7 @@ IT之家在次日之前删除了报道，转载的文章则没有删除。
 
 [^52235]: AriaLyy, *[AriaLyy/KeepassA: Android Keepass Software based on Keepass database](https://github.com/arialyy/KeepassA)*, GitHub, 2022-09-24.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220924052235/https://github.com/arialyy/KeepassA)）
 
-[^62705]: AriaLyy, *[Flutter实战-原来你是这样的Bloc - 水沝淼 · Issue #207 · AriaLyy/blog_comments](https://github.com/AriaLyy/blog_comments/issues/207)*, GitHub, 2024-08-16.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20240817162705/https://github.com/AriaLyy/blog_comments/issues/207)）
+[^62705]: AriaLyy, *[Flutter实战-原来你是这样的Bloc - 水沝淼 · Issue #207 · AriaLyy/blog_comments](https://github.com/AriaLyy/blog_comments/issues/207)*, GitHub, 2024-08-14.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20240817162705/https://github.com/AriaLyy/blog_comments/issues/207)）
 
 [^52110]: AriaLyy, *[Update README.md · AriaLyy/Aria@eca89ea](https://github.com/AriaLyy/Aria/commit/eca89ea8b64123a0702f4e293ea7a1c6f299f702)*, GitHub, 2024-08-16.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20240816052110/https://github.com/AriaLyy/Aria/commit/eca89ea8b64123a0702f4e293ea7a1c6f299f702)）
 
