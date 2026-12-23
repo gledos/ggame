@@ -11,7 +11,15 @@
   if (document.documentElement.hasAttribute("data-gg-archive")) return;
 
   const SRC = "https://media.gledos.science/lib/img-comparison-slider@8.0.7/index.js";
-  let loaded = false;
+  let loading;
+  // 只需加载一次：之后换页换进来的滑块，浏览器会自动套用已注册的自定义元素。image-viewer.js 也用它
+  const load = window.ggLoadCompare = () => loading ??= new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = SRC;
+    script.onload = resolve;
+    script.onerror = () => { loading = null; reject(new Error("滑块没能加载")); };
+    document.head.append(script);
+  });
 
   function start() {
     const sliders = document.querySelectorAll("img-comparison-slider");
@@ -23,12 +31,7 @@
       handle.className = "gg-compare-handle";
       slider.append(handle);
     }
-    // 只需加载一次：之后换页换进来的滑块，浏览器会自动套用已注册的自定义元素
-    if (loaded) return;
-    loaded = true;
-    const script = document.createElement("script");
-    script.src = SRC;
-    document.head.append(script);
+    load().catch(() => {});
   }
 
   start();

@@ -1,0 +1,129 @@
+/* 正文图片的排版（类名由 scripts/image_layout.py 在构建时加上），和图片查看器 #ggv（js/image-viewer.js）。
+   圆角、透明图不切圆角等基本样式在 md3.css「图片」一节。 */
+
+/* 正文图片：大小和占位写在链接上，图片还没下载、解码时也占着同样的位置，页面不跳 */
+.md-typeset a.gg-fit { display:block; max-width:100%; width:min(100%, 28rem, calc(var(--w) * 1px), calc(min(26rem, 70vh) * var(--r))); aspect-ratio:var(--r); }
+.md-typeset a.gg-fit.gg-long { width:min(100%, 28rem, calc(var(--w) * 1px)); }
+.md-typeset a.gg-fit > img { display:block; width:100%; height:100%; max-width:none; }
+.md-typeset p.gg-solo > a.gg-fit { margin-inline:auto; }
+.md-typeset a.gg-hold { display:inline-block; vertical-align:bottom; max-width:100%; width:calc(var(--w) * 1px); aspect-ratio:var(--r); }
+.md-typeset a.gg-hold > img { display:block; width:100%; height:100%; }
+.md-typeset figure:has(> a.gg-fit, > p > a.gg-fit) { width:100%; }
+.md-typeset figure a.gg-fit { margin-inline:auto; }
+/* 对照表：一整块圆角面板，两张图像连接按钮组那样并排，外圆角大、相邻处小 */
+.md-typeset table.gg-pair { width:100%; table-layout:fixed; margin:1em 0; padding:.2rem; box-sizing:border-box; border:0; border-collapse:separate; border-spacing:.1rem; border-radius:var(--gg-radius-xl); background:var(--gg-surface-container); }
+.md-typeset table.gg-pair th { padding:.45rem .5rem .4rem; font-size:var(--gg-font-body-m); font-weight:600; color:var(--gg-on-surface); line-height:1.5; vertical-align:middle; }
+.md-typeset table.gg-pair td { padding:.3rem; border:0; border-radius:var(--gg-radius-s); background:var(--gg-surface-container-high); vertical-align:middle; }
+.md-typeset table.gg-pair tr:last-child td:first-child { border-bottom-left-radius:calc(var(--gg-radius-xl) - .3rem); }
+.md-typeset table.gg-pair tr:last-child td:last-child { border-bottom-right-radius:calc(var(--gg-radius-xl) - .3rem); }
+.md-typeset table.gg-pair a.gg-fit { width:min(100%, calc(var(--w) * 2.2px)); margin-inline:auto; }
+.md-typeset table.gg-pair td img { border-radius:var(--gg-radius-s); }
+.gg-ver { display:inline-block; margin-left:.4em; padding:0 .55rem; border-radius:1rem; background:var(--gg-secondary-container); color:var(--gg-on-secondary-container); font-size:var(--gg-font-label-m); font-weight:500; white-space:nowrap; }
+
+/* -------------------- 图片查看器 -------------------- */
+
+/* 灯箱打开时页面不跟着滚；保留滚动条的位置，页面不横跳 */
+html:has(#ggv[open]) { overflow:hidden; scrollbar-gutter:stable; }
+#ggv, #ggv .stage.long, #ggv .cap { overscroll-behavior:contain; }
+#ggv .px { image-rendering:pixelated; border-radius:0 !important; }
+#ggv { position:fixed; inset:0; width:100%; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:rgb(0 0 0 / .9); color:#fff; overflow:hidden; }
+#ggv[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr); }
+#ggv .bar { display:flex; align-items:center; gap:.5rem; padding:.5rem .7rem; }
+#ggv .name { flex:1; min-width:0; font-size:.8rem; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#ggv .name small { font-weight:400; opacity:.75; margin-left:.5em; }
+#ggv .stage { position:relative; display:flex; justify-content:center; align-items:center; gap:10px; padding:0 .5rem; min-height:0; }
+#ggv .stage.col { flex-direction:column; }
+#ggv figure { position:relative; margin:0; flex:none; }
+#ggv figure img, #ggv img-comparison-slider img { display:block; width:100%; height:100%; margin:0; max-width:none; border-radius:.4rem; }
+#ggv img-comparison-slider { visibility:visible; display:block; border-radius:.4rem; }
+#ggv img-comparison-slider img { border-radius:0; }
+#ggv .tag { position:absolute; top:.4rem; left:.4rem; z-index:2; padding:.1rem .55rem; border-radius:1rem; background:rgb(0 0 0 / .72); color:#fff; font-size:.65rem; pointer-events:none; }
+#ggv .tag.r { left:auto; right:.4rem; }
+#ggv .foot { display:grid; gap:.45rem; justify-items:center; padding:.5rem .7rem max(.7rem, env(safe-area-inset-bottom)); }
+#ggv .cap { max-width:46rem; max-height:5.2rem; overflow:auto; padding:.45rem .8rem; border-radius:var(--gg-radius-l,.8rem); background:var(--gg-surface-container); color:var(--gg-on-surface); font-size:.68rem; line-height:1.5; }
+#ggv .cap a { color:var(--gg-primary); font-weight:600; padding:.2em; vertical-align:super; font-size:.85em; }
+#ggv .tools { display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem .6rem; align-items:center; }
+
+#ggv.right { grid-template-columns:minmax(0,1fr) 16rem; grid-template-rows:auto minmax(0,1fr); }
+#ggv.right .stage { grid-area:1 / 1 / 3 / 2; }
+#ggv.right .bar { grid-area:1 / 2; }
+#ggv.right .foot { grid-area:2 / 2; align-content:center; justify-items:stretch; padding:.5rem .7rem; }
+#ggv.right .cap { max-height:50vh; }
+#ggv.right .tools { flex-direction:column; align-items:stretch; }
+#ggv .stage.long { align-items:flex-start; overflow-y:auto; }
+#ggv canvas { display:block; width:100%; height:100%; border-radius:.4rem; }
+#ggv img-comparison-slider:not(.rendered) [slot=second], #ggv img-comparison-slider:not(.rendered) [slot=handle] { display:none; }
+/* 按钮用站内的 .gg-icon-btn 和 .gg-button-group--s，这里只补它们放在黑底上要的几条 */
+#ggv .gg-icon-btn { flex:none; padding:0; border:0; cursor:pointer; }
+#ggv .gg-icon-btn[aria-disabled=true] { opacity:.38; cursor:default; }
+#ggv .gg-button-group { flex-wrap:nowrap; }
+#ggv :is(button, img-comparison-slider):focus-visible { outline-color:#fff; }
+#ggv p, #ggv figure { margin:0; }
+/* 背景和按钮淡入淡出，图片由 fly() 单独移动 */
+#ggv.in { animation:ggv-bg .25s ease-out; }
+#ggv.in > :is(.bar, .foot) { animation:ggv-in .25s ease-out; }
+#ggv[open]:not(.fly) > .stage { animation:none; }
+@keyframes ggv-in { from { opacity:0; } }
+@keyframes ggv-bg { from { background-color:transparent; } }
+#ggv.bye { background-color:transparent; transition:background-color .22s ease-in; animation:none; pointer-events:none; }
+#ggv.bye > :is(.bar, .foot), #ggv.bye:not(.fly):not(:has(.air)) > .stage { opacity:0; transition:opacity .15s ease-in; animation:none; }
+/* 飞的时候藏起大图，标签留在上面自己渐隐 */
+#ggv.fly > .stage :is(figure > img, figure > canvas, .strip, img-comparison-slider) { opacity:0; }
+#ggv.fly:not(.bye) > .stage .tag { opacity:0; }
+#ggv > .stage { z-index:1; }
+#ggv > :is(.bar, .foot) { position:relative; z-index:2; }
+@property --divider-color { syntax:"<color>"; inherits:true; initial-value:#fff; }
+#ggv .air { position:fixed; inset:0; overflow:hidden; pointer-events:none; }
+#ggv .air img { position:absolute; top:0; left:0; margin:0; max-width:none; max-height:none; transform-origin:0 0; will-change:transform, clip-path; }
+@media (prefers-reduced-motion:reduce) { #ggv.in, #ggv.in > :is(.bar, .foot) { animation:none; } }
+#ggv .strip { position:absolute; left:0; width:100%; overflow:hidden; pointer-events:none; }
+#ggv .strip canvas { border-radius:0; }
+#ggv figure:has(.strip) { border-radius:.4rem; overflow:hidden; }
+#ggv .cap { box-sizing:border-box; max-width:min(100%, 46rem); overflow-wrap:anywhere; }
+#ggv .raw .strip { visibility:hidden; }
+#ggv .strip img { display:block; width:100%; height:100%; border-radius:0; }
+
+/* 按钮里的加载动画：文字原位变透明，图形停在正中，按钮大小不变；很快算完就不闪 */
+#ggv .ai-on { position:relative; }
+#ggv .ai-on[aria-busy=true] { animation:gg-btn-hide 0s .15s forwards; }
+@keyframes gg-btn-hide { to { color:transparent; } }
+.gg-btn-loading { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; animation:gg-loading-in .15s .15s ease-out both; }
+.gg-btn-loading > span { width:1.2rem; height:1.2rem; animation:gg-loading-turn 4680ms linear infinite; }
+.gg-btn-loading > span > span { display:block; width:100%; height:100%; background:var(--gg-on-primary, var(--md-primary-bg-color)); animation:gg-loading-kick 2600ms infinite, gg-loading-morph 4550ms infinite; animation-timing-function:linear(0,0.087,0.283,0.51,0.719,0.884,0.998,1.064,1.092,1.093,1.079,1.058,1.037,1.019,1.005,0.997,0.992,0.991,0.992,0.993,1); }
+@media (prefers-reduced-motion:reduce) { .gg-btn-loading > span { animation:none; } .gg-btn-loading > span > span { animation:gg-pulse-btn 1.6s infinite; border-radius:50%; } }
+@keyframes gg-pulse-btn { 50% { opacity:.4; } }
+#ggv .live { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+#ggv::backdrop { background:none; }
+#ggv.wait, #ggv.wait > :is(.bar, .foot) { animation-play-state:paused; }  /* 等替身解码好再一起动 */
+/* 通知条：和图片同一格，贴着下边，不占位置 */
+#ggv .note { position:relative; inset:auto; grid-area:2 / 1; align-self:end; justify-self:center; z-index:3; margin:0 .8rem .8rem; min-width:0; max-width:calc(100% - 1.6rem); }
+#ggv.right .note { grid-area:1 / 1 / 3 / 2; }
+#ggv:not(.right) > .bar { grid-area:1 / 1; }
+#ggv:not(.right) > .stage { grid-area:2 / 1; }
+#ggv:not(.right) > .foot { grid-area:3 / 1; }
+/* 切换模式：两段说明叠在同一格，来回切时高度不变 */
+#ggv .cap.stack { display:grid; }
+#ggv .cap.stack > div { grid-area:1 / 1; }
+#ggv .cap.stack > .off { visibility:hidden; }
+.ggv-gone { visibility:hidden !important; }  /* 正文里的原图，正在灯箱里 */
+/* 单列表格里的大图：铺满整行，加载前就占好位置 */
+.md-typeset a.gg-wide { display:block; width:100%; max-width:calc(var(--w) * 1px); aspect-ratio:var(--r); }
+.md-typeset a.gg-wide > img { display:block; width:100%; height:100%; }
+.md-content article.md-typeset .md-typeset__scrollwrap:has(a.gg-wide) { width:100%; width:calc(100% + 32px); }
+.md-content article.md-typeset .md-typeset__table:has(a.gg-wide) { box-sizing:border-box; width:100%; }
+.md-content article.md-typeset table:not([class]):has(a.gg-wide) { display:table; width:100%; }  /* 图还没下载时，表格也按整行宽 */
+/* 单列表格里的小图：原大，手机上不超过正文 */
+.md-typeset a.gg-slim { display:inline-block; vertical-align:bottom; width:min(calc(var(--w) * 1px), calc(100vw - 66px)); aspect-ratio:var(--r); }
+.md-typeset a.gg-slim > img { display:block; width:100%; height:100%; }
+/* 透明又偏暗的图才垫底板 */
+#ggv.plate { --plate:#dfe0e6; }
+#ggv.plate :is(figure img, figure canvas, .air img), #ggv.plate:not(.fly) figure { background-color:var(--plate); }
+#ggv.plate figure { border-radius:.4rem; box-shadow:0 0 0 4px var(--plate); transition:box-shadow .2s; }
+#ggv.plate.fly figure { box-shadow:0 0 0 4px transparent; }
+#ggv.plate img-comparison-slider { --divider-color:#5c606b; }
+#ggv.plate .gg-compare-handle { background:#5c606b; }
+#ggv img-comparison-slider [slot=second] { clip-path:inset(0 0 0 var(--at, 50%)); }
+/* 图很矮时，「修改前」「修改后」放到图的上方，不压住内容 */
+#ggv .stage.low .tag { top:auto; bottom:calc(100% + .5rem); left:0; background:rgb(255 255 255 / .16); }
+#ggv .stage.low .tag.r { left:auto; right:0; }
+#ggv .stage.low .gg-compare-handle { width:.3rem; height:2rem; }

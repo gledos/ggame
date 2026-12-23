@@ -171,6 +171,8 @@
     }).join("");
   }
 
+  window.ggMorphKeyframes = morphKeyframes;  // image-viewer.js 的「AI 增强」按钮也用这个加载动画
+
   function showLoading(content) {
     if (!content.isConnected) return;
     if (!document.getElementById("gg-loading-morph")) {

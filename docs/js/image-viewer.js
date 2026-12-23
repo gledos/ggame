@@ -1,0 +1,1034 @@
+// 图片查看器：点正文里的图片打开。取代主题的 GLightbox（它仍会加载；这里没接手的图片还由它打开）。
+// - 图片放大到接近整个窗口（像素画按整数倍放大）；长截图按宽度显示，上下滚动。
+// - 表格里同一行的修改前、后两张图成一组：滑块、并排、切换。两张位置或大小略有出入时自动对齐（image-align.js，后台线程）。
+// - 图片太小、放大后会糊的，给「AI 增强」：在读者自己的显卡上用 WebSR 算（js/vendor/，点了才下载）；不支持 WebGL2 的设备不显示。
+// - 透明又偏暗的图垫浅色底板。
+// 正文里图片的大小、占位和对照表的样子由 scripts/image_layout.py 在构建时写好；样式都在 css/images.css。
+// 键盘：←→ 换组，↑↓ 在切换模式里换前后，Esc 关闭。存档回放时不运行，图片照原链接打开。
+(() => {
+  "use strict";
+  if (document.documentElement.hasAttribute("data-gg-archive") || !window.HTMLDialogElement) return;
+  const asset = path => new URL(path, window.__md_scope || location).href;
+  let mode = "side",
+    chosen = false,
+    ai = false;
+  const el = (t, c, x) => {
+    const e = document.createElement(t);
+    if (c) e.className = c;
+    if (x != null) e.textContent = x;
+    return e;
+  };
+
+  // ── 找出对照图：表格同一行有两格以上、每格恰好一张图，表头写着不同的版本 ──
+  let groups = [];
+  const split = s => {
+    const m = s.trim().match(/^(.*?)[（(]([^（()）]+)[)）]$/);
+    return m ? [m[1], m[2]] : ["", s.trim()];
+  };
+  function item(a, label) {
+    const i = a.firstElementChild;
+    return { a, i, label, w: +i.getAttribute("width") || i.naturalWidth || 400, h: +i.getAttribute("height") || i.naturalHeight || 300 };
+  }
+  function scan() {
+    groups = [];
+    const used = new Set();
+    for (const tr of document.querySelectorAll("article table tbody tr")) {
+      const cells = [...tr.cells].map((td, n) => [td.querySelectorAll("a.glightbox:has(> img)"), n]).filter(x => x[0].length === 1);
+      if (cells.length < 2) continue;
+      const th = tr.closest("table").tHead?.rows[0]?.cells,
+        heads = cells.map(([, n]) =>
+          th?.[n]?.querySelector(".gg-ver")
+            ? [
+                [...th[n].childNodes]
+                  .filter(x => x.nodeType === 3)
+                  .map(x => x.data)
+                  .join("")
+                  .trim(),
+                th[n].querySelector(".gg-ver").textContent,
+              ]
+            : split(th?.[n]?.cloneNode(true).innerText.replace(/\[\d+\]$/, "") || ""),
+        );
+      if (new Set(heads.map(h => h[1])).size < heads.length) continue;
+      const names = [...new Set(heads.map(h => h[0]).filter(Boolean))];
+      const g = { name: names.join(" → "), items: cells.map(([l], n) => item(l[0], heads[n][1])) };
+      g.items.forEach(x => used.add(x.a));
+      g.el = g.items[0].a;
+      groups.push(g);
+    }
+    for (const a of document.querySelectorAll("article a.glightbox"))
+      if (!used.has(a) && a.checkVisibility() && a.firstElementChild?.matches("img")) groups.push({ name: "", items: [item(a, "")], el: a });
+    groups.sort((x, y) => (x.el.compareDocumentPosition(y.el) & 4 ? -1 : 1));
+  }
+  // 原图真实宽度（条目里 width 是显示宽度，不是原图宽度）
+  const nat = x => [x.i.naturalWidth || x.w, x.i.naturalHeight || x.h];
+
+  // ── 超分辨率（WebGL2 库 65 KB，模型 35 KB，点了才下载）──
+  const cache = new Map();
+  let lib,
+    queue = Promise.resolve();
+  const loadLib = () =>
+    (lib ??= new Promise((ok, no) => {
+      const s = el("script");
+      s.src = asset("js/vendor/websr-webgl-0.1.0.js");
+      s.onload = () => ok(window.WebSRWebGL.default || window.WebSRWebGL);
+      s.onerror = no;
+      document.head.append(s);
+    }));
+  // 一个画布里放一份模型，反复用来增强一块块图。out 是 2 倍大小的普通画布
+  let engine;
+  const loadEngine = () =>
+    (engine ??= (async () => {
+      const G = await loadLib(),
+        buf = await (await fetch(asset("js/vendor/websr-cnn-s.bin"))).arrayBuffer(),
+        c = el("canvas"),
+        gl = G.initWebGL(c);
+      if (!gl || !G.supportsNetwork("websr/cnn-s", gl)) throw Error("这台设备不支持");
+      c.addEventListener("webglcontextlost", () => {
+        engine = null;
+      }); // 显卡重置过，下次重新建
+      return { c, gl, net: new G({ canvas: c, gl, network_name: "websr/cnn-s", weights: G.parseBinaryWeights(buf) }) };
+    })().catch(e => {
+      engine = null;
+      throw e;
+    }));
+  const PAD = 12; // 每块上下多算几行，拼起来没有接缝
+  function block(bmp, y, h) {
+    // 增强原图第 y 行起的 h 行
+    const job = queue.then(async () => {
+      const { c, gl, net } = await loadEngine(),
+        W = bmp.width,
+        y0 = Math.max(0, y - PAD),
+        h0 = Math.min(bmp.height, y + h + PAD) - y0;
+      const part = await createImageBitmap(bmp, 0, y0, W, h0);
+      await net.render(part);
+      if (gl.isContextLost() || c.width !== W * 2 || c.height !== h0 * 2) throw Error("显卡没能处理这张图");
+      const o = el("canvas");
+      o.width = W * 2;
+      o.height = h * 2;
+      const x = o.getContext("2d");
+      x.drawImage(c, 0, (y0 - y) * 2);
+      x.globalCompositeOperation = "destination-in";
+      x.imageSmoothingQuality = "high";
+      x.drawImage(part, 0, (y0 - y) * 2, W * 2, h0 * 2); // 模型会丢掉透明通道，用原图的补回来
+      part.close();
+      await new Promise(r => setTimeout(r));
+      return o; // 让出一下，页面不卡
+    });
+    queue = job.catch(() => {});
+    return job;
+  }
+  async function enhance(img) {
+    // 整张一次算完，对照图用
+    const src = img.currentSrc || img.src;
+    if (!cache.has(src)) {
+      const job = (async () => {
+        const b = await bmp(img),
+          o = await block(b, 0, b.height);
+        b.close();
+        return URL.createObjectURL(await new Promise(r => o.toBlob(r)));
+      })();
+      cache.set(src, job);
+      job.catch(() => cache.delete(src));
+    }
+    return cache.get(src);
+  }
+  // ── 短暂提示：样式就是站内的「已复制」通知条（MD3 Snackbar），4 秒后消失。once：同一句只提醒一次 ──
+  const bar4 = el("div", "md-dialog note"),
+    told = new Set();
+  bar4.setAttribute("role", "status");
+  bar4.append(el("div", "md-dialog__inner"));
+  let gone;
+  const hush = () => {
+    clearTimeout(gone);
+    bar4.classList.remove("md-dialog--active");
+    gone = setTimeout(() => {
+      bar4.firstChild.textContent = "";
+    }, 400);
+  };
+  function say(t, once) {
+    if (once && told.has(t)) return;
+    told.add(t);
+    clearTimeout(gone);
+    bar4.firstChild.textContent = t;
+    requestAnimationFrame(() => bar4.classList.add("md-dialog--active"));
+    gone = setTimeout(hush, 4000);
+  }
+  // 按钮里的加载动画：和换页用的是同一个（transition.js）
+  function busy(on) {
+    const b = dlg.querySelector(".ai-on");
+    if (!b) return;
+    if (window.ggMorphKeyframes && !document.getElementById("gg-loading-morph")) {
+      const s = el("style", "", "@keyframes gg-loading-morph{" + window.ggMorphKeyframes() + "}");
+      s.id = "gg-loading-morph";
+      document.head.append(s);
+    }
+    b.setAttribute("aria-busy", String(on));
+    b.querySelector(".gg-btn-loading")?.remove();
+    if (on) {
+      const o = el("span", "gg-btn-loading"),
+        m = el("span");
+      m.append(el("span"));
+      o.append(m);
+      o.setAttribute("aria-hidden", "true");
+      b.append(o);
+    }
+    dlg.querySelector(".live").textContent = on ? "正在增强" : "";
+  }
+  // 单张图：切成横条盖在原图上，滚到附近才算。算好的压成小图存着，再次滚到或再点「AI 增强」直接用
+  let strips;
+  const saved = new Map();
+  async function enhanceStrips(img, fig, stage, alive) {
+    const src = img.currentSrc || img.src,
+      b = await bmp(img);
+    if (!alive()) return b.close();
+    if (!saved.has(src)) saved.set(src, []);
+    const urls = saved.get(src);
+    const H = Math.max(128, Math.min(512, Math.floor(6e5 / b.width))),
+      n = Math.ceil(b.height / H);
+    let first, bad;
+    const done = new Promise((ok, no) => {
+      first = ok;
+      bad = no;
+    });
+    const fill = async (d, k) => {
+      if (d.firstChild || d.busy) return;
+      d.busy = true;
+      try {
+        if (urls[k]) {
+          const i = new Image();
+          i.alt = "";
+          i.src = urls[k];
+          await i.decode();
+          if (d.want) d.replaceChildren(i);
+        } else if (ai && d.want && alive()) {
+          const o = await block(b, d.y, d.h);
+          if (d.want && alive()) d.replaceChildren(o);
+          o.toBlob(x => {
+            if (x) urls[k] ??= URL.createObjectURL(x);
+          });
+        }
+        first();
+      } catch (x) {
+        bad(x);
+      }
+      d.busy = false;
+    };
+    const all = [],
+      io = new IntersectionObserver(
+        es =>
+          es.forEach(e => {
+            const d = e.target;
+            d.want = e.isIntersecting;
+            d.want ? fill(d, d.k) : d.replaceChildren();
+          }),
+        { root: stage, rootMargin: "60% 0px" },
+      );
+    for (let k = 0; k < n; k++) {
+      const d = el("div", "strip");
+      d.k = k;
+      d.y = k * H;
+      d.h = Math.min(H, b.height - d.y);
+      d.style.cssText = `top:${(d.y / b.height) * 100}%;height:${(d.h / b.height) * 100}%`;
+      fig.append(d);
+      all.push(d);
+      io.observe(d);
+    }
+    strips = {
+      disconnect() {
+        io.disconnect();
+        b.close();
+      },
+      resume() {
+        all.forEach(d => d.want && fill(d, d.k));
+      },
+    };
+    return done;
+  }
+
+  // ── 自动对齐：两张图有位移或缩放时，先算出差多少 ──
+  const lined = new Map();
+  const bmp = async i => createImageBitmap(await (await fetch(i.currentSrc || i.src)).blob());
+  const same0 = { score: 1, s: 1, dx: 0, dy: 0 },
+    waits = new Map();
+  let worker,
+    jobs = 0;
+  const lineUp = (a, b) =>
+    new Promise(ok => {
+      // 在后台线程算，不卡动画；开不了线程就当作不用对齐
+      try {
+        worker ??= Object.assign(new Worker(asset("js/image-align.js")), {
+          onmessage: e => {
+            waits.get(e.data.id)?.(e.data.r || same0);
+            waits.delete(e.data.id);
+          },
+          onerror: () => {
+            waits.forEach(f => f(same0));
+            waits.clear();
+          },
+        });
+        waits.set(++jobs, ok);
+        worker.postMessage({ id: jobs, a, b }, [a, b]);
+      } catch (e) {
+        ok(same0);
+      }
+    });
+  function align(g) {
+    if (g.items.some(isPx)) return same0; // 像素画按格子排好，重复的小人还会骗过对齐，不裁
+    const k = g.items[0].a;
+    if (!lined.has(k)) {
+      lined.set(k, null);
+      Promise.all(g.items.map(x => bmp(x.i)))
+        .then(
+          ([a, b]) => lineUp(a, b),
+          () => same0,
+        )
+        .then(r => {
+          lined.set(k, r);
+          calm(() => dlg.open && groups[at]?.items[0].a === k && draw(""));
+        });
+    }
+    return lined.get(k);
+  }
+  // 图片正在飞的时候不重画，落地后再说
+  const calm = f => (flight ? flight.wait.push(f) : f());
+  // 两张图共同的部分，各自用自己的比例坐标表示
+  function common(t) {
+    const L = Math.max(0, 0.5 - t.s / 2 + t.dx),
+      R = Math.min(1, 0.5 + t.s / 2 + t.dx),
+      T = Math.max(0, 0.5 - t.s / 2 + t.dy),
+      B = Math.min(1, 0.5 + t.s / 2 + t.dy);
+    const f = (v, d) => (v - d - 0.5) / t.s + 0.5;
+    return [
+      [L, T, R, B],
+      [f(L, t.dx), f(T, t.dy), f(R, t.dx), f(B, t.dy)],
+    ];
+  }
+  // 只有本站、图床和已解码的图能读取像素；外站图片不给 AI 和对齐
+  const readable = x => {
+    const u = new URL(x.i.currentSrc || x.i.src, location);
+    return /^(blob|data):$/.test(u.protocol) || u.origin === location.origin || u.host === "media.gledos.science";
+  };
+  const isSvg = x => /\.svg($|[?#])|^data:image\/svg/.test(x.a.href);
+  const isPx = x => /pixelated/.test(x.i.getAttribute("style") || "");
+  // ── 透明图的底板：只有透明、又暗得和黑幕混在一起的图才垫浅色；亮的图和不透明的图都不垫 ──
+  const plates = new Map(),
+    urlOf = x => x.i.currentSrc || x.i.src,
+    solid = { clear: 0, dark: 0 };
+  function look(src, w, h) {
+    // clear：透明部分占多少；dark：看得见的部分里，暗得接近黑幕的占多少
+    const k = Math.min(1, 160 / Math.max(w, h)),
+      c = el("canvas");
+    c.width = Math.max(1, w * k);
+    c.height = Math.max(1, h * k);
+    const z = c.getContext("2d", { willReadFrequently: true });
+    z.drawImage(src, 0, 0, c.width, c.height);
+    const d = z.getImageData(0, 0, c.width, c.height).data;
+    let clear = 0,
+      dark = 0,
+      all = d.length / 4;
+    for (let n = 0; n < d.length; n += 4) {
+      if (d[n + 3] < 128) clear++;
+      else if (0.2126 * d[n] + 0.7152 * d[n + 1] + 0.0722 * d[n + 2] < 64) dark++;
+    }
+    return { clear: clear / all, dark: dark / Math.max(1, all - clear) };
+  }
+  function plate(g) {
+    // 两张里有一张要垫就都垫，免得一亮一暗
+    for (const x of g.items) {
+      const u = urlOf(x),
+        [w, h] = nat(x);
+      if (!x.i.naturalWidth || plates.has(u)) continue;
+      if (!readable(x)) {
+        plates.set(u, solid);
+        continue;
+      } // 外站图读不了像素，照原样
+      if (/^(blob|data):/.test(u) || new URL(u, location).origin === location.origin) {
+        try {
+          plates.set(u, look(x.i, w, h));
+        } catch {
+          plates.set(u, solid);
+        }
+        continue;
+      }
+      plates.set(u, null);
+      bmp(x.i)
+        .then(
+          b => {
+            plates.set(u, look(b, b.width, b.height));
+            b.close();
+          },
+          () => plates.set(u, solid),
+        )
+        .then(() => dlg.open && groups[at] === g && dress(g));
+    }
+    return g.items.some(x => {
+      const v = plates.get(urlOf(x));
+      return v && v.clear > 0.01 && v.dark > (isPx(x) ? 0.4 : 0.5);
+    }); // 像素画多半有黑色描边，门槛低一点
+  }
+  const dress = g => dlg.classList.toggle("plate", plate(g));
+  // ── 查看器 ──
+  const dlg = el("dialog");
+  dlg.id = "ggv";
+  dlg.className = "md-typeset";
+  dlg.setAttribute("aria-label", "图片");
+  document.body.append(dlg);
+  const ICON = {
+    prev: "M15.41 16.58 10.83 12l4.58-4.59L14 6l-6 6 6 6z",
+    next: "M8.59 16.58 13.17 12 8.59 7.41 10 6l6 6-6 6z",
+    close: "M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z",
+  };
+  const loadCmp = window.ggLoadCompare; // image-compare.js
+  let can;
+  const canAI = () =>
+    (can ??= (() => {
+      const g = el("canvas").getContext("webgl2"),
+        y = !!g?.getExtension("EXT_color_buffer_float");
+      g?.getExtension("WEBGL_lose_context")?.loseContext();
+      return y;
+    })());
+  const kept = new Map(),
+    made = new Map();
+  let inT,
+    flight,
+    hot,
+    at = 0,
+    opener,
+    shown = 0,
+    turn = 0;
+  function seg(opts, cur, pick, label, cls = "gg-button-group gg-button-group--s") {
+    const s = el("div", cls);
+    s.setAttribute("role", "group");
+    s.setAttribute("aria-label", label);
+    for (const [v, t] of opts) {
+      const b = el("button", "", t);
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(v === cur));
+      b.onclick = () => pick(v);
+      s.append(b);
+    }
+    return s;
+  }
+  function fit(items, W, H, nz) {
+    // 横排、竖排各算一次，取图更大的；最多放大 4 倍
+    const one = (n, col) => {
+      const w = col ? W : (W - 10 * (n - 1)) / n,
+        h = col ? (H - 10 * (n - 1)) / n : H;
+      return items.map(x => {
+        const [a, b] = nz(x),
+          k = Math.min(w / a, h / b, isSvg(x) || isPx(x) ? 99 : 4);
+        const d = devicePixelRatio,
+          q = isPx(x) && k * d > 1 ? Math.floor(k * d) / d : k;
+        return [a * q, b * q];
+      });
+    }; // 像素画只放大整数倍，每个方块一样大
+    if (mode !== "side" || items.length < 2) return [one(1, false), false];
+    const r = one(items.length, false),
+      c = one(items.length, true),
+      area = z => z.reduce((s, v) => s + v[0] * v[1], 0);
+    return area(c) > area(r) ? [c, true] : [r, false];
+  }
+  const mode0 = () => (chosen ? mode : "slide"); // 默认滑块；两张构图不同时改并排
+  const alike = g => {
+    if (g.items.length !== 2) return false;
+    const [a, b] = g.items.map(nat);
+    return Math.abs(a[0] / a[1] / (b[0] / b[1]) - 1) < 0.06;
+  };
+  function draw(focus) {
+    const g = groups[at],
+      pair = g.items.length > 1,
+      my = ++turn;
+    const looks = alike(g);
+    const al = looks && g.items.every(x => x.i.naturalWidth) ? align(g) : null,
+      same = looks && (!al || al.score >= 0.6),
+      cut = al && al.s && (al.s !== 1 || al.dx || al.dy) && mode0() !== "side" ? common(al) : null;
+    // 没手动选过时用滑块；构图或比例不同的只能并排
+    if (!chosen) mode = same ? mode0() : "side";
+    const keep = mode;
+    if (!pair || (mode === "slide" && !same)) mode = "side";
+    const old = dlg.querySelector(".stage"),
+      last = old && { g: old.g, y: old.scrollTop / old.scrollHeight, v: old.querySelector("img-comparison-slider")?.value };
+    const had = dlg.contains(document.activeElement) && document.activeElement !== dlg ? document.activeElement : null;
+    focus ||= had && (had.dataset.k || (had.closest("img-comparison-slider") ? "img-comparison-slider" : had.textContent)); // 没指定就留在原来的按钮上
+    flight?.end();
+    strips?.disconnect();
+    strips = null;
+    dlg.replaceChildren();
+    const bar = el("div", "bar"),
+      name = el("div", "name", g.name || (pair ? "对照" : "图片"));
+    name.append(el("small", "", `${at + 1} / ${groups.length}`));
+    const btn = (t, l, f, off) => {
+      const b = el("button", "gg-icon-btn");
+      b.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${ICON[t]}"/></svg>`;
+      b.type = "button";
+      b.setAttribute("aria-label", l);
+      b.title = l;
+      if (off) b.setAttribute("aria-disabled", "true");
+      b.dataset.k = t;
+      b.onclick = f;
+      return b;
+    };
+    bar.append(
+      name,
+      btn("prev", pair ? "上一组" : "上一张", () => go(-1), !at),
+      btn("next", "下一组", () => go(1), at === groups.length - 1),
+      btn("close", "关闭", () => shut()),
+    );
+    const stage = el("div", "stage"),
+      foot = el("div", "foot"),
+      cap = el("div", "cap"),
+      tools = el("div", "tools");
+    const vis = mode === "flip" ? [g.items[shown % g.items.length]] : g.items;
+    if (mode === "flip") cap.classList.add("stack");
+    for (const x of mode === "flip" ? g.items : vis) {
+      const p = el("div");
+      if (!vis.includes(x)) p.className = "off";
+      if (x.label) p.append(el("b", "", x.label + "："));
+      const t = el("template");
+      t.innerHTML = x.a.dataset.title || "";
+      p.append(t.content.childNodes.length ? t.content : x.i.alt);
+      cap.append(p);
+    }
+    if (pair)
+      tools.append(
+        seg(
+          [["side", "并排"], ...(same ? [["slide", "滑块"]] : []), ["flip", "切换"]],
+          mode,
+          v => {
+            mode = v;
+            chosen = true;
+            shown = 0;
+            draw(v);
+          },
+          "查看方式",
+        ),
+      );
+    const aiSeg = seg(
+      [
+        [false, "原图"],
+        [true, "AI 增强"],
+      ],
+      ai,
+      v => {
+        ai = v;
+        if (pair) return draw(v ? "AI" : "原图");
+        aiSeg.childNodes.forEach((b, n) => b.setAttribute("aria-pressed", String(!!n === v)));
+        stage.firstChild.classList.toggle("raw", !v);
+        v ? (strips ? strips.resume() : grow1()) : busy(false);
+      },
+      "清晰度",
+    );
+    aiSeg.lastChild.classList.add("ai-on");
+    tools.append(aiSeg);
+    if (cap.textContent.trim()) foot.append(cap);
+    const live = el("div", "live");
+    live.setAttribute("role", "status");
+    foot.append(tools, live);
+    stage.g = g;
+    dlg.append(bar, stage, foot, bar4);
+    const crop = mode !== "side" && cut,
+      nz = x => {
+        const [a, b] = nat(x);
+        return crop ? [a * (cut[0][2] - cut[0][0]), b * (cut[0][3] - cut[0][1])] : [a, b];
+      };
+    const long = !pair && nat(vis[0])[0] / nat(vis[0])[1] < 0.45,
+      area = z => z.reduce((s, v) => s + v[0] * v[1], 0);
+    // 按钮放下面、放右边各算一次，哪边图更大就用哪边
+    dress(g);
+    dlg.classList.remove("right");
+    let W = stage.clientWidth - 20,
+      H = stage.clientHeight - 4,
+      base = mode === "flip" && same ? [g.items[0]] : vis,
+      [sz, col] = fit(base, W, H, nz);
+    if (innerWidth > 900 && !long) {
+      dlg.classList.add("right");
+      const W2 = stage.clientWidth - 20,
+        H2 = stage.clientHeight - 20,
+        [s2, c2] = fit(base, W2, H2, nz);
+      if (area(s2) > area(sz) * 1.05) [W, H, sz, col] = [W2, H2, s2, c2];
+      else dlg.classList.remove("right");
+    }
+    if (long && innerWidth > 900) {
+      dlg.classList.add("right");
+      W = stage.clientWidth - 20;
+    }
+    if (long) {
+      const [a, b] = nat(vis[0]),
+        w = Math.min(W, a, 720);
+      sz = [[w, (w * b) / a]];
+    } // 长截图按宽度显示，上下滚动
+    stage.classList.toggle("long", long);
+    if (long) {
+      stage.tabIndex = 0;
+      stage.setAttribute("aria-label", "长图，可上下滚动");
+    }
+    stage.classList.toggle("col", col);
+    stage.classList.toggle("low", !col && !long && Math.min(...sz.map(v => v[1])) < 180);
+    // 单独看也不用放大（或是矢量图）就不给 AI 选项；按单张能放多大算，同一组换查看方式时按钮不会时有时无
+    const big = pair && vis.some(x => nat(x)[0] * nat(x)[1] > 3e6); // 对照图很大时本来就清楚
+    const all = mode === "flip" ? g.items : vis,
+      soft =
+        canAI() &&
+        !big &&
+        all.every(readable) &&
+        g.items.some(x => {
+          const [a, b] = nz(x);
+          return !isPx(x) && x.i.naturalWidth && !isSvg(x) && (long ? sz[0][0] / a : Math.min(W / a, H / b, 4)) * devicePixelRatio > 1.25;
+        });
+    aiSeg.hidden = !soft;
+    if (!soft) aiSeg.style.display = "none";
+    // 图片元素按地址留着反复用：已经解码好，重画、换清晰度时不会闪一下空白
+    const pic = (x, u, tag2) => {
+      const k = (tag2 || "") + u;
+      if (!kept.has(k)) {
+        const i = new Image();
+        i.src = u;
+        kept.set(k, i);
+        if (kept.size > 12) kept.delete(kept.keys().next().value);
+      }
+      const i = kept.get(k);
+      i.alt = tag2 ? "" : x.i.alt;
+      i.className = isPx(x) ? "px" : "";
+      i.removeAttribute("slot");
+      return i;
+    };
+    const show = (x, u) => {
+      if (!crop) return pic(x, u);
+      const c = el("canvas", isPx(x) ? "px" : ""),
+        i = pic(x, u, "裁"),
+        q = cut[g.items.indexOf(x)];
+      c.setAttribute("role", "img");
+      c.setAttribute("aria-label", x.i.alt); // 只画两张共同的部分
+      const paint = () => {
+        const w = i.naturalWidth,
+          h = i.naturalHeight,
+          k = Math.max(1, Math.ceil(1200 / w));
+        c.width = w * (q[2] - q[0]) * k;
+        c.height = h * (q[3] - q[1]) * k;
+        const z = c.getContext("2d");
+        z.imageSmoothingQuality = "high";
+        z.imageSmoothingEnabled = !isPx(x);
+        z.drawImage(i, w * q[0], h * q[1], w * (q[2] - q[0]), h * (q[3] - q[1]), 0, 0, c.width, c.height);
+      };
+      i.complete && i.naturalWidth ? paint() : i.addEventListener("load", paint, { once: true });
+      return c;
+    };
+    const rawUrl = x => x.i.currentSrc || x.i.src,
+      pics = vis.map(x => show(x, (ai && soft && pair && made.get(rawUrl(x))) || rawUrl(x)));
+    const swap = async (n, u) => {
+      await pic(vis[n], u, crop ? "裁" : "")
+        .decode()
+        .catch(() => {});
+      if (my !== turn) return;
+      const p = show(vis[n], u);
+      if (p !== pics[n]) {
+        if (pics[n].slot) p.slot = pics[n].slot;
+        pics[n].replaceWith(p);
+        pics[n] = p;
+      }
+    }; // 解码好再换上
+    const tag = (t, r) => el("span", "tag" + (r ? " r" : ""), t);
+    if (mode === "slide") {
+      const f = el("figure"),
+        s = el("img-comparison-slider");
+      f.style.cssText = s.style.cssText = `width:${sz[0][0]}px;height:${sz[0][1]}px`;
+      pics.forEach((p, n) => {
+        p.slot = n ? "second" : "first";
+        s.append(p);
+      });
+      const h = el("span", "gg-compare-handle");
+      h.slot = "handle";
+      s.append(h);
+      s.setAttribute("aria-label", "左右拖动比较");
+      const cut2 = () => s.style.setProperty("--at", (s.value ?? 50) + "%");
+      s.addEventListener("slide", cut2); // 右边那张只露出分隔线右侧，透明的地方才不会漏出来
+      f.classList.add("md-typeset");
+      f.append(s, tag(vis[0].label), tag(vis[1].label, true));
+      stage.append(f);
+      if (!customElements.get("img-comparison-slider")) {
+        const t = setTimeout(() => my === turn && say("滑块加载中……"), 400);
+        loadCmp().then(
+          () => {
+            clearTimeout(t);
+            if (my === turn && bar4.textContent === "滑块加载中……") hush();
+          },
+          () => {
+            clearTimeout(t);
+            if (my === turn) {
+              mode = "flip";
+              chosen = true;
+              draw("切换");
+            }
+          },
+        );
+      }
+    } else
+      pics.forEach((p, n) => {
+        const f = el("figure");
+        f.style.cssText = `width:${sz[n][0]}px;height:${sz[n][1]}px`;
+        f.append(p);
+        if (vis[n].label) f.append(tag(vis[n].label));
+        stage.append(f);
+        if (mode === "flip") {
+          f.style.cursor = "pointer";
+          f.onclick = () => {
+            shown++;
+            draw("切换");
+          };
+        }
+      });
+    if (mode === "flip") say(matchMedia("(hover: hover)").matches ? "点图片或按 ↑ ↓ 切换" : "点图片切换", true);
+    if (crop) calm(() => my === turn && say("两张图位置不同，已自动对齐并裁掉多出的边", true));
+    const run = job => {
+      if (/^没能/.test(bar4.textContent)) hush();
+      busy(true);
+      job.then(
+        () => {
+          if (my === turn) busy(false);
+        },
+        e => {
+          if (my === turn) {
+            busy(false);
+            if (ai) say("没能增强：" + e.message);
+            strips?.disconnect();
+            strips = null;
+            stage.querySelectorAll(".strip").forEach(d => d.remove());
+          }
+        },
+      );
+    };
+    const grow1 = () => run(enhanceStrips(vis[0].i, stage.firstChild, stage, () => my === turn && dlg.open));
+    if (ai && soft)
+      pair
+        ? run(
+            Promise.all(
+              vis.map((x, n) =>
+                enhance(x.i).then(u => {
+                  made.set(rawUrl(x), u);
+                  return my === turn && swap(n, u);
+                }),
+              ),
+            ),
+          )
+        : grow1();
+    // 同一组重画（换清晰度、转屏）时，滚动位置和分隔线留在原处
+    if (last?.g === g) {
+      stage.scrollTop = last.y * stage.scrollHeight;
+      const s = stage.querySelector("img-comparison-slider");
+      if (s && last.v != null) {
+        s.value = last.v;
+        s.style.setProperty("--at", last.v + "%");
+      }
+    }
+    stage.view = {
+      vis,
+      cut: vis.map(x => (crop ? cut[g.items.indexOf(x)] : [0, 0, 1, 1])),
+      slide: mode === "slide",
+      figs: [...stage.querySelectorAll(":scope > figure")],
+    };
+    if (keep !== mode) mode = keep; // 这一组不能用滑块，下一组仍用
+    const name1 = { side: "并排", slide: "滑块", flip: "切换" }[focus] || focus;
+    const want =
+      focus &&
+      (focus === "img-comparison-slider"
+        ? dlg.querySelector(focus)
+        : [...dlg.querySelectorAll("button")].find(
+            b => b.dataset.k === focus || b.textContent === name1 || (name1 === "AI" && b.classList.contains("ai-on")),
+          ));
+    (want || bar.lastChild).focus({ preventScroll: true });
+  }
+  // 这一组的图下载、解码好以后按真实大小重排；顺便先下载后一组
+  function ready(g) {
+    g.items.forEach(x => (x.i.loading = "eager"));
+    groups[groups.indexOf(g) + 1]?.items.forEach(x => (x.i.loading = "eager"));
+    if (g.items.every(x => x.i.complete && x.i.naturalWidth)) return;
+    Promise.all(
+      g.items.map(x =>
+        x.i.naturalWidth
+          ? 0
+          : new Promise(ok => {
+              x.i.addEventListener("load", ok, { once: true });
+              setTimeout(ok, 30000);
+            }),
+      ),
+    ).then(() => calm(() => dlg.open && groups[at] === g && draw("")));
+  }
+  function go(d) {
+    const n = at + d;
+    if (n < 0 || n >= groups.length) return;
+    at = n;
+    shown = 0;
+    draw(d > 0 ? "next" : "prev");
+    hole(thumbs());
+    ready(groups[at]);
+  }
+  function open(a) {
+    at = groups.findIndex(g => g.items.some(x => x.a === a));
+    if (at < 0) return false;
+    if (dlg.open) {
+      flight?.end();
+      dlg.open && dlg.close();
+    }
+    dlg.classList.remove("bye"); // 上一次还在收尾
+    opener = a;
+    const g = groups[at];
+    shown = g.items.findIndex(x => x.a === a);
+    dlg.showModal();
+    if (g.items.length > 1) loadCmp().catch(() => {});
+    draw();
+    ready(g);
+    dlg.classList.add("in");
+    clearTimeout(inT);
+    inT = setTimeout(() => dlg.classList.remove("in"), 600);
+    fly(true) || hole(thumbs());
+    return true;
+  }
+  // ── 打开、关闭时图片飞过去、飞回来（MD3 的容器变换）──
+  // 飞的是图片的替身，大图和正文里的原图先藏起来；一组对照图一起飞，滑块模式下两张从两边飞来合成一张
+  const spring = (k, z) => {
+    const w = Math.sqrt(k),
+      d = w * Math.sqrt(1 - z * z),
+      T = 6 / (z * w),
+      a = []; // 刚度、阻尼比 → 时长和 linear() 曲线
+    for (let i = 0; i <= 40; i++) {
+      const t = (i / 40) * T;
+      a.push(i === 40 ? 1 : +(1 - Math.exp(-z * w * t) * (Math.cos(d * t) + ((z * w) / d) * Math.sin(d * t))).toFixed(4));
+    }
+    const e = `linear(${a})`;
+    return { duration: Math.round(T * 1000), easing: CSS.supports("transition-timing-function", e) ? e : "cubic-bezier(.2, 0, 0, 1)" };
+  };
+  const OPEN = spring(380, 0.8),
+    SHUT = spring(700, 0.9),
+    still = matchMedia("(prefers-reduced-motion: reduce)");
+  // 图片在灯箱里时，正文里原来的位置空着；翻到别的组就换成那一组空着
+  let holes = [];
+  const hole = list => {
+    for (const i of holes) if (!list.includes(i)) i.classList.remove("ggv-gone");
+    holes = list;
+    list.forEach(i => i.classList.add("ggv-gone"));
+  };
+  const thumbs = () => (groups[at] ? groups[at].items.map(x => x.i) : []);
+  const seen = q => q.width > 1 && q.bottom > 0 && q.top < innerHeight && q.right > 0 && q.left < innerWidth;
+  function fly(on) {
+    const v = dlg.querySelector(".stage")?.view;
+    if (!v || still.matches || !dlg.animate) return null;
+    const list = v.vis.map((x, n) => {
+      const f = (v.figs[n] || v.figs[0]).getBoundingClientRect(),
+        t = x.i.getBoundingClientRect(),
+        q = v.cut[n];
+      if (!x.i.complete || !x.i.naturalWidth || !x.i.checkVisibility() || !seen(t) || !seen(f)) return null;
+      const W = f.width / (q[2] - q[0]),
+        H = f.height / (q[3] - q[1]),
+        X = f.left - q[0] * W,
+        Y = f.top - q[1] * H; // 整张图放大后的位置（裁掉的边也算上）
+      const c = q.slice();
+      if (v.slide) {
+        const at = dlg.querySelector("img-comparison-slider")?.value ?? 50,
+          m = q[0] + ((q[2] - q[0]) * at) / 100;
+        n ? (c[0] = m) : (c[2] = m);
+      }
+      const kx = t.width / W,
+        ky = t.height / H,
+        rs = parseFloat(getComputedStyle(x.i).borderTopLeftRadius) || 0,
+        rb = v.slide ? 0 : 8;
+      return {
+        x,
+        W,
+        H,
+        small: { transform: `translate(${t.left}px,${t.top}px) scale(${kx},${ky})`, clipPath: `inset(0 0 0 0 round ${rs / kx}px / ${rs / ky}px)` },
+        big: {
+          transform: `translate(${X}px,${Y}px) scale(1,1)`,
+          clipPath: `inset(${c[1] * H}px ${(1 - c[2]) * W}px ${(1 - c[3]) * H}px ${c[0] * W}px round ${rb}px / ${rb}px)`,
+        },
+      };
+    });
+    if (list.some(x => !x)) return null; // 有一张不在屏幕里或还没加载好，就只淡入淡出
+    const S = on ? OPEN : SHUT,
+      air = el("div", "air");
+    air.setAttribute("aria-hidden", "true");
+    const run = list.map(o => {
+      const i = el("img");
+      i.alt = "";
+      i.src = o.x.i.currentSrc || o.x.i.src;
+      i.className = isPx(o.x) ? "px" : "";
+      i.style.cssText = `width:${o.W}px;height:${o.H}px`;
+      air.append(i);
+      return i.animate(on ? [o.small, o.big] : [o.big, o.small], { ...S, fill: "both" });
+    });
+    run.forEach(a => a.pause());
+    dlg.append(air);
+    if (on) dlg.classList.add("fly", "wait");
+    let over, going;
+    const me = (flight = {
+      on,
+      wait: [],
+      end() {
+        if (over) return;
+        over = true;
+        run.forEach(a => a.cancel());
+        air.remove();
+        dlg.classList.remove("fly", "wait");
+        if (flight === me) flight = null;
+        if (me.on) {
+          me.wait.forEach(f => f());
+          extras(true);
+        }
+        if (!me.on && dlg.open) dlg.close();
+      },
+      back() {
+        me.on = false;
+        if (!going) return me.end();
+        dlg.classList.add("bye");
+        run.forEach(a => a.reverse());
+      },
+    });
+    // 替身解码好再藏原图，免得闪一下空白
+    Promise.race([Promise.all([...air.children].map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 120))]).then(() => {
+      if (over) return;
+      hole(on ? thumbs() : list.map(o => o.x.i));
+      dlg.classList.add("fly");
+      going = true;
+      dlg.classList.remove("wait");
+      run.forEach(a => a.play());
+    });
+    Promise.all(run.map(a => a.finished)).then(
+      async () => {
+        if (me.on) {
+          await Promise.race([
+            Promise.all([...dlg.querySelectorAll("figure img")].map(i => i.decode().catch(() => {}))),
+            new Promise(r => setTimeout(r, 200)),
+          ]);
+          if (over || !me.on) return over || me.end();
+        }
+        me.end();
+      },
+      () => {},
+    );
+    return me;
+  }
+  // 标签、分隔线不属于图片，不跟着飞：落地后渐显，关闭时先渐隐
+  const extras = on => {
+    if (still.matches) return;
+    const o = { duration: on ? 200 : 100, easing: on ? "ease-out" : "ease-in", fill: on ? "backwards" : "forwards" };
+    for (const e of dlg.querySelectorAll(".tag, .gg-compare-handle")) e.animate({ opacity: on ? [0, 1] : [1, 0] }, o);
+    for (const e of dlg.querySelectorAll("img-comparison-slider")) {
+      const c = dlg.matches(".plate") ? "#5c606b" : "#fff";
+      e.animate({ "--divider-color": on ? ["transparent", c] : [c, "transparent"] }, o);
+    }
+  };
+  function shut() {
+    if (!dlg.open || dlg.classList.contains("bye")) return;
+    if (flight) return flight.back(); // 还在飞进来就原路退回
+    dlg.classList.add("bye");
+    extras(false);
+    if (!fly(false)) (hole([]), setTimeout(() => dlg.close(), still.matches ? 0 : 150));
+  }
+  dlg.addEventListener("cancel", e => {
+    if (!dlg.classList.contains("bye")) {
+      e.preventDefault();
+      shut();
+    }
+  }); // 按 Esc 也飞回去，再按一次立刻关
+  dlg.addEventListener("close", () => {
+    if (dlg.open) return;
+    hole([]);
+    dlg.classList.remove("in");
+    hush();
+    flight?.end();
+    dlg.classList.remove("bye");
+    turn++;
+    opener?.isConnected && opener.focus({ preventScroll: true });
+  });
+  const away = t => t && !t.closest("button, a, figure, .cap, .gg-button-group");
+  let down;
+  dlg.addEventListener("pointerdown", e => {
+    down = e.target;
+  });
+  dlg.addEventListener("click", e => {
+    const n = e.target.closest(".gg-lightbox-note");
+    if (n) {
+      e.preventDefault();
+      dlg.close();
+      const t = document.getElementById(decodeURIComponent(n.hash.slice(1)));
+      location.hash = n.hash;
+      t?.scrollIntoView({ block: "center" });
+    } else if (away(e.target) && away(down)) shut(); // 图片、说明、按钮以外的地方都能点一下退出；从图片上拖出来松手不算
+  });
+  // ←→ 换组，↑↓ 在切换模式里换修改前、后；空格、回车照常按当前的按钮
+  dlg.addEventListener("keydown", e => {
+    if (e.target.closest("img-comparison-slider") || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const x = { ArrowLeft: -1, ArrowRight: 1 }[e.key],
+      y = { ArrowUp: -1, ArrowDown: 1 }[e.key];
+    if (x) {
+      e.preventDefault();
+      go(x);
+    } else if (y && mode === "flip" && groups[at].items.length > 1) {
+      e.preventDefault();
+      shown += y + groups[at].items.length;
+      draw();
+    }
+  });
+  let x0;
+  dlg.addEventListener(
+    "touchstart",
+    e => {
+      x0 =
+        e.touches.length === 1 && !e.target.closest("img-comparison-slider, .cap") && visualViewport.scale < 1.05
+          ? [e.touches[0].clientX, e.touches[0].clientY]
+          : null;
+    },
+    { passive: true },
+  );
+  dlg.addEventListener(
+    "touchend",
+    e => {
+      if (!x0) return;
+      const t = e.changedTouches[0],
+        dx = t.clientX - x0[0];
+      if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(t.clientY - x0[1])) go(dx < 0 ? 1 : -1);
+    },
+    { passive: true },
+  );
+  let rt;
+  addEventListener("resize", () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => dlg.open && draw(), 150);
+  });
+  addEventListener(
+    "click",
+    e => {
+      const a = e.target.closest?.("article a.glightbox");
+      if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      scan();
+      if (open(a)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+    },
+    true,
+  );
+
+  // 鼠标移到图上、手指刚按下时先把对齐算好，点开就是对齐过的
+  for (const t of ["pointerover", "pointerdown"])
+    addEventListener(
+      t,
+      e => {
+        const a = e.target.closest?.("article a.glightbox");
+        if (!a || dlg.open || a === hot) return;
+        hot = a;
+        scan();
+        const g = groups.find(g => g.items.some(x => x.a === a));
+        if (g) plate(g);
+        if (g && alike(g) && g.items.every(x => x.i.naturalWidth && readable(x))) align(g);
+      },
+      { passive: true },
+    );
+
+  if (window.document$)
+    document$.subscribe(() => {
+      if (dlg.open) {
+        flight?.end();
+        dlg.open && dlg.close();
+      }
+    }); // 换页时（浏览器后退）关掉
+})();

@@ -7,7 +7,8 @@
 改写三类文件里的引用，顺序有讲究，因为被引用的文件要先定下内容才能算哈希：
 1. CSS 里引用的 css/ 下其它文件（md3.css 的 shapes/*.svg），按 CSS 文件自己的位置解析；
 2. JS 里写在字符串里的 css/ 地址（search.js 往 Shadow DOM 里加的 search-dialog.css），
-   按站点根目录解析（search.js 的 asset() 就是这样拼地址的）；
+   按站点根目录解析（search.js 的 asset() 就是这样拼地址的）。引用别的 js/ 文件的（image-viewer.js）
+   最后处理，等被引用的文件先有版本；
 3. 所有 HTML 页面，按页面自己的位置解析。
 最后检查 HTML、JS 里还有没有漏改的 css/、js/ 引用，有就让构建失败：漏改的文件会被浏览器缓存一年。
 
@@ -64,13 +65,16 @@ def main() -> None:
                 f.write_text(text, encoding="utf-8")
     versions.update({rel(f): digest(f) for f in files if f.suffix == ".css"})
 
-    # 2. JS 里的 css/ 地址按站点根目录解析
-    for f in files:
-        if f.suffix == ".js":
-            text, n = rewrite(f.read_text(encoding="utf-8"), "", versions)
+    # 2. JS 里的 css/、js/ 地址按站点根目录解析。引用别的 JS 的放后面；只支持一层，再多一层会被最后的漏改检查拦下
+    scripts = {f: f.read_text(encoding="utf-8") for f in files if f.suffix == ".js"}
+    names = {rel(f) for f in scripts}
+    nested = lambda f: any(m in names for m in BARE.findall(scripts[f]))
+    for group in ([f for f in scripts if not nested(f)], [f for f in scripts if nested(f)]):
+        for f in group:
+            text, n = rewrite(scripts[f], "", versions)
             if n:
                 f.write_text(text, encoding="utf-8")
-    versions.update({rel(f): digest(f) for f in files if f.suffix == ".js"})
+        versions.update({rel(f): digest(f) for f in group})
 
     # 3. HTML
     pages = refs = 0
