@@ -5,7 +5,7 @@
 // - location$ 之后 REDACT_DELAY 毫秒新页面还没到，就把当前正文屏幕里随机一部分词和媒体涂黑（暗色下涂成浅灰），
 //   并让新正文到时淡入（gg-faded）。新页面来得更快时什么也不做，直接换上。
 // - 黑条涂完再过一会儿（开始涂黑后 LOADING_DELAY 毫秒）还没到，旧正文连同黑条淡出，换成 MD3 Expressive 的
-//   加载动画（.gg-loading，样式在 css/loading.css，由 scripts/loading_shapes.py 生成）。
+//   加载动画（.gg-loading，样式在 css/transition.css，形状由下面的 morphKeyframes() 现算）。
 // - document$：旧正文连同黑条一起被换掉。新正文的淡入动画播完后再去掉 gg-faded，中途去掉会打断动画。
 // 只在同一页里跳小节（地址只有 # 后面不同）时什么也不做。
 (function () {
@@ -143,8 +143,42 @@
   var path = location.pathname;
   var redactTimer, loadingTimer, cleanupTimer, fallbackTimer;
 
+  // ── 加载动画的形状 ───────────────────────────────────────────────────
+  // 每种形状是一条极坐标曲线：r(θ) = a + b·cos(nθ) + c·cos(2nθ)，n 是有几个角。
+  // 都按相同的角度取点，两种形状的点一一对应，clip-path 才能平滑变形。
+  // 系数按 @alerix/m3-loading-indicator 1.0.5（Apache-2.0，移植自 Google 的 material-components-android）
+  // 里的七种形状拟合，1 是图形半径；弹簧会冲过头，所以只画到方框的 40%，四周留空。
+  var SHAPES = [
+    [10, 0.909, 0.11, 0.006],   // 柔和星芒
+    [9, 0.977, 0.043, -0.004],  // 九瓣饼干
+    [5, 0.973, 0.067, 0.008],   // 五边形
+    [2, 0.915, 0.088, -0.014],  // 药丸
+    [8, 0.919, 0.075, 0.005],   // 太阳
+    [4, 0.923, 0.142, -0.016],  // 四瓣饼干
+    [2, 0.855, 0.128, 0.014],   // 椭圆
+  ];
+  var POINTS = 120;
+
+  function morphKeyframes() {
+    return SHAPES.concat([SHAPES[0]]).map(function (s, i) {
+      var points = [];
+      for (var k = 0; k < POINTS; k++) {
+        var t = k / POINTS * 2 * Math.PI;
+        var r = 40 * (s[1] + s[2] * Math.cos(s[0] * t) + s[3] * Math.cos(2 * s[0] * t));
+        points.push((50 + r * Math.cos(t)).toFixed(1) + "% " + (50 + r * Math.sin(t)).toFixed(1) + "%");
+      }
+      return (i / SHAPES.length * 100).toFixed(3) + "%{clip-path:polygon(" + points + ")}";
+    }).join("");
+  }
+
   function showLoading(content) {
     if (!content.isConnected) return;
+    if (!document.getElementById("gg-loading-morph")) {
+      var style = document.createElement("style");
+      style.id = "gg-loading-morph";
+      style.textContent = "@keyframes gg-loading-morph{" + morphKeyframes() + "}";
+      document.head.append(style);
+    }
     var loading = document.createElement("div");
     loading.className = "gg-loading";
     loading.setAttribute("aria-hidden", "true");

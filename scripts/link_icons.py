@@ -6,7 +6,8 @@
 
 图标取自 Zensical 自带的图标库（Simple Icons、Material Design Icons、Lucide），
 本站自己画的图标放在 overrides/.icons/custom/。
-以 SVG 遮罩显示，颜色跟随链接文字。改了下面的表以后运行：
+以 SVG 遮罩显示，颜色跟随链接文字。图标各存一个文件 docs/css/icons/*.svg，浏览器只下载页面里用到的；
+几乎每页都有的几个（INLINE）直接嵌在 CSS 里，不另外请求。改了下面的表以后运行：
 
     uv run scripts/link_icons.py
 
@@ -25,6 +26,7 @@ import zensical_ui
 ROOT = Path(__file__).resolve().parents[1]
 ICONS = Path(zensical_ui.__file__).parent / "templates" / ".icons"
 OUT = ROOT / "docs" / "css" / "external_link_icon.css"
+FILES_DIR = OUT.parent / "icons"  # 只放这个脚本生成的图标，每次重新生成
 DEMO = ROOT / "docs" / "mkdocs" / "外部链接符号.md"
 
 # 网站：(说明, 图标, 网址开头的域名)；子域名也算，例如 zh.wikipedia.org 归 wikipedia.org
@@ -115,6 +117,7 @@ FILES = [
 ]
 
 EXTERNAL = "lucide/arrow-up-right"
+INLINE = {EXTERNAL, "simple/internetarchive", "material/archive-outline"}
 ARCHIVES = {"simple/internetarchive", "material/archive-outline", "custom/site-arquivo"}
 OWN = ["ggame.gledos.science", "127.0.0.1", "localhost", "raw.githubusercontent.com/gledos/ggame"]
 
@@ -125,9 +128,13 @@ SKIP = ":not(.glightbox):not(.headerlink):not(.footnote-backref):not(.credits a)
 CUSTOM = ROOT / "overrides" / ".icons"  # 本站自己画的图标
 
 
-def data_uri(name: str) -> str:
+def read_icon(name: str) -> str:
     base = CUSTOM if name.startswith("custom/") else ICONS
-    svg = (base / f"{name}.svg").read_text(encoding="utf-8").strip()
+    return (base / f"{name}.svg").read_text(encoding="utf-8").strip()
+
+
+def data_uri(name: str) -> str:
+    svg = read_icon(name)
     return 'url("data:image/svg+xml,' + quote(svg, safe=" =:/;,'") + '")'
 
 
@@ -152,8 +159,12 @@ ICON = """    content: "";
 
 def main():
     vars_ = {}
+    files_ = set()
 
     def var(icon):
+        if icon not in INLINE:
+            files_.add(icon)
+            return f'url("icons/{icon.replace("/", "-")}.svg")'
         vars_.setdefault(icon, f"--link-icon-{icon.replace('/', '-')}")
         return f"var({vars_[icon]})"
 
@@ -230,6 +241,11 @@ def main():
             "/* 图标来自 Zensical 自带的图标库（Simple Icons、Material Design Icons、Lucide），以遮罩显示，颜色跟随链接文字。 */",
             "", ":root {"] + [f"    {v}: {data_uri(i)};" for i, v in vars_.items()] + ["}", ""]
     OUT.write_text("\n".join(head + css), encoding="utf-8")
+    FILES_DIR.mkdir(exist_ok=True)
+    for old in FILES_DIR.glob("*.svg"):
+        old.unlink()
+    for icon in files_:
+        (FILES_DIR / f"{icon.replace('/', '-')}.svg").write_text(read_icon(icon) + "\n", encoding="utf-8")
     write_demo()
     print(f"已生成 {OUT.relative_to(ROOT)}，并更新了 {DEMO.relative_to(ROOT)} 的演示表：{len(SITES)} 个网站、{len(FILES)} 种文件类型。")
 

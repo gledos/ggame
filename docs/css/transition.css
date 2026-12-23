@@ -4,7 +4,7 @@
  * 1. 点下链接后新页面很快就到（网速快、或鼠标悬停时已经预先下载）：直接换上，什么动画也没有。
  * 2. 稍慢：当前页面屏幕里随机挑一部分词（按浏览器分词，不会只涂半个词）和图片视频，用黑条从左到右涂掉
  *    （.gg-redact 里的 .gg-bar，位置由脚本量出来），从上往下扫过去，涂完停一下。暗色下反过来，涂成浅灰。
- * 3. 更慢：旧正文连同黑条淡出，换成 MD3 Expressive 的加载动画（css/loading.css）。
+ * 3. 更慢：旧正文连同黑条淡出，换成 MD3 Expressive 的加载动画（.gg-loading）。
  * 4. 新页面到了：涂黑的旧正文连同黑条、加载动画一起被换掉，新正文淡入（html.gg-faded）。
  * 只动正文，左右的导航和目录不动。首次打开页面时不播放。
  *
@@ -54,6 +54,83 @@ html.gg-faded .md-content:not(.gg-redacting) {
 @keyframes gg-redact {
   from { transform: scaleX(0); }
   to   { transform: scaleX(1); }
+}
+
+/* ── 加载动画 ─────────────────────────────────────────────────────────────
+ * 换页很慢时的第二段，仿照 MD3 Expressive 的 loading indicator：一个图形边转边变、边换颜色。
+ * 形状的关键帧 gg-loading-morph 由 js/transition.js 用方程现算，用到时才插入页面。
+ * linear() 是弹簧（刚度 200、阻尼比 0.6）在 650 毫秒里的位置；形状和参数取自
+ * @alerix/m3-loading-indicator（Apache-2.0，移植自 Google 的 material-components-android），
+ * 许可全文见 css/loading-Apache-2.0.txt。 */
+
+/* 第一段（黑条）涂完还没等到新页面：旧正文连同黑条淡出，不能再点到 */
+.md-content.gg-waiting > :not(.gg-loading) {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease-out;
+}
+
+/* 四种颜色和板块分组同色相（蓝、粉、绿、橙），比分组图标鲜亮。
+   铺满旧正文，里面的图形停在窗口中间；正文很短时不会超出正文 */
+.gg-loading {
+  --gg-loading-works: #4574c4;
+  --gg-loading-actors: #b65fa6;
+  --gg-loading-control: #2f9484;
+  --gg-loading-sources: #d07a1f;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  animation: gg-loading-in 300ms 300ms ease-out both;
+}
+
+[data-md-color-scheme="slate"] .gg-loading {
+  --gg-loading-works: #a8c8ff;
+  --gg-loading-actors: #f2a9e2;
+  --gg-loading-control: #7fd6c5;
+  --gg-loading-sources: #ffb86b;
+}
+
+/* 匀速转动，每种形状 50° */
+.gg-loading > span {
+  position: sticky;
+  top: calc(50vh - 2rem);
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto;
+  animation: gg-loading-turn 4680ms linear infinite;
+}
+
+/* 每换一种形状再弹 90°，同时变形、换色 */
+.gg-loading > span > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--gg-loading-works);
+  animation: gg-loading-kick 2600ms infinite, gg-loading-morph 4550ms infinite, gg-loading-tint 2600ms infinite;
+  animation-timing-function: cubic-bezier(.34, 1.36, .64, 1);
+  animation-timing-function: linear(0,0.087,0.283,0.51,0.719,0.884,0.998,1.064,1.092,1.093,1.079,1.058,1.037,1.019,1.005,0.997,0.992,0.991,0.992,0.993,1);
+}
+
+@media (forced-colors: active) {
+  .gg-loading > span > span { forced-color-adjust: none; background-color: CanvasText; animation-name: gg-loading-kick, gg-loading-morph, none; }
+}
+
+@keyframes gg-loading-in { from { opacity: 0; } }
+@keyframes gg-loading-turn { to { transform: rotate(360deg); } }
+@keyframes gg-loading-kick {
+  25% { transform: rotate(90deg); }
+  50% { transform: rotate(180deg); }
+  75% { transform: rotate(270deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes gg-loading-tint {
+  0% { background-color: var(--gg-loading-works); }
+  25% { background-color: var(--gg-loading-actors); }
+  50% { background-color: var(--gg-loading-control); }
+  75% { background-color: var(--gg-loading-sources); }
+  100% { background-color: var(--gg-loading-works); }
 }
 
 /* ── 黑幕 ───────────────────────────────────────────────────────────────
