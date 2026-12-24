@@ -129,7 +129,7 @@ html:has(#ggv[open]) { overflow:hidden; scrollbar-gutter:stable; }
 #ggv.plate.fly figure { box-shadow:0 0 0 4px transparent; }
 #ggv.plate img-comparison-slider { --divider-color:#5c606b; }
 #ggv.plate .gg-compare-handle { background:#5c606b; }
-#ggv img-comparison-slider [slot=second] { clip-path:inset(0 0 0 var(--at, 50%)); }
+#ggv img-comparison-slider [slot=second] { clip-path:inset(0 0 0 var(--at, 50%)); transition:clip-path var(--slide, 0s); }
 /* 图很矮时，「修改前」「修改后」放到图的上方，不压住内容 */
 #ggv .stage.low .tag { top:auto; bottom:calc(100% + .5rem); left:0; background:rgb(255 255 255 / .16); }
 #ggv .stage.low .tag.r { left:auto; right:0; }

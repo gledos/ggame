@@ -683,8 +683,13 @@
       h.slot = "handle";
       s.append(h);
       s.setAttribute("aria-label", "左右拖动比较");
-      const cut2 = () => s.style.setProperty("--at", (s.value ?? 50) + "%");
-      s.addEventListener("slide", cut2); // 右边那张只露出分隔线右侧，透明的地方才不会漏出来
+      // 右边那张只露出分隔线右侧，透明的地方才不会漏出来。点一下时库会让左图用 100 毫秒滑过去，右图照样慢慢跟上，不然中间露出黑幕
+      const cut2 = () => {
+        const t = s.shadowRoot?.getElementById("first")?.style.getPropertyValue("--transition-time") || "";
+        s.style.setProperty("--slide", /^[\d.]+m?s$/.test(t) ? t : "0s"); // 拖动、按键时是 var(…)，即不过渡
+        s.style.setProperty("--at", (s.value ?? 50) + "%");
+      };
+      s.addEventListener("slide", cut2);
       f.classList.add("md-typeset");
       f.append(s, tag(vis[0].label), tag(vis[1].label, true));
       stage.append(f);
