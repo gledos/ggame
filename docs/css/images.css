@@ -130,6 +130,7 @@ html:has(#ggv[open]) { overflow:hidden; scrollbar-gutter:stable; }
 #ggv.plate.fly { --rim:transparent; }
 #ggv.plate.bye { --plate:transparent; --rim:transparent; }
 #ggv.plate :is(figure, figure img, figure canvas, .air img) { background-color:var(--plate); }
+#ggv.plate.fly figure { background:none; }  /* 终点的底板压在飞行的图片上面，会把图盖白；飞行时只有图片自带的那块渐显 */
 #ggv.plate figure { border-radius:.4rem; box-shadow:0 0 0 4px var(--rim); }
 @media (prefers-reduced-motion:no-preference) {
   #ggv.plate { transition:--plate .3s ease-out, --rim .25s ease-out; }
