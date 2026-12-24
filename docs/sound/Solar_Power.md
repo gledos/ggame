@@ -1,7 +1,7 @@
 ---
 title: Solar Power
 description: "Lorde 2021 年的专辑《Solar Power》，仰拍的封面在中国音乐平台遭到修改：网易云音乐、QQ音乐和 Apple Music 中国区用「圣光」遮住身体，豆瓣换成了裁掉下半部的版本。"
-date: "2026-12-24T18:26:09"
+date: "2026-12-24T18:32:11"
 dateCreated: "2021-06-11T09:43:01"
 ---
 
@@ -39,7 +39,7 @@ dateCreated: "2021-06-11T09:43:01"
 | :---: | :---: |
 | ![《Solar Power》封面，照片中央盖着一团强烈的光晕](https://media.gledos.science/ggame/sound/Solar_Power/glare.jxl){ data-footnote="20210611085957" } | ![《Solar Power》封面，照片放大后只留上半部](https://media.gledos.science/ggame/sound/Solar_Power/crop.jxl){ data-footnote="nxb8tl" } |
 
-「圣光」版不只给中国大陆使用，香港、日本、沙特阿拉伯和阿联酋的 Apple Music，香港和日本的 Spotify，显示的也是这一版；美国、台湾、韩国、新加坡、印度等地看到的是原版。[^sored]
+「圣光」版不只给中国大陆使用。当时香港和日本的 Spotify 显示的也是这一版，美国、台湾、韩国、新加坡、印度等地的 Spotify 则是原版。[^sored] Apple Music 要看地区和网页语言：日本是「圣光」版；香港只有中文网页是「圣光」版，英文网页是原版；沙特阿拉伯和阿联酋反过来，英文网页是「圣光」版，阿拉伯文网页是原版。[^sored]
 
 微博网友拿它开玩笑：有人替中国给这首新单曲拟了一句宣传语，说正道的光照耀大地，末尾还加了一面国旗。[^sored] 豆瓣上也有短评写道：「封面统一被换，碎成一地悲欢。」[^20210611085957]
 
