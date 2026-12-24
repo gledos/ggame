@@ -23,7 +23,14 @@
   let acted;
   for (const type of ["wheel", "touchmove", "pointerdown", "keydown"])
     addEventListener(type, () => { acted = true; }, { capture: true, passive: true, once: true });
-  addEventListener("scroll", () => { if (acted) root.classList.remove("gg-untouched"); }, { passive: true });
+  // 有的滚动没有这些事件（辅助技术、脚本，有的浏览器拖滚动条）：加载完、停了 1 秒没有滚动，之后的滚动都算读者的
+  let settle;
+  const wait = () => { clearTimeout(settle); settle = setTimeout(() => { acted = true; }, 1000); };
+  addEventListener("load", wait, { once: true });
+  addEventListener("scroll", () => {
+    if (acted) root.classList.remove("gg-untouched");
+    else if (settle) wait();
+  }, { passive: true });
 
   window.ggRestore = () => {
     if (performance.getEntriesByType("navigation")[0]?.type !== "reload" || window.document$) return;
