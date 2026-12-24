@@ -867,6 +867,27 @@
       air.append(i);
       return i.animate(on ? [o.small, o.big] : [o.big, o.small], { ...S, fill: "both" });
     });
+    // 灯箱盖在整页上面，顶栏挡不住飞行的图片：图片越过顶栏下沿的部分不画，看上去从顶栏下面过去。
+    // 这条线在背景最黑的那一小段时间里移动，图片的路线、时长不变
+    const GLASS = 16,
+      under = [];
+    const edge = document.querySelector(".md-header")?.getBoundingClientRect().bottom;
+    if (edge > 0) {
+      const a = { clipPath: "inset(0)" },
+        b = { clipPath: `inset(${edge}px 0 0)` };
+      const o = { duration: S.duration, fill: "both" };
+      run.push(air.animate(on ? [b, { ...a, offset: 0.35 }, a] : [a, { ...b, offset: 0.35 }, b], o));
+      // 原图被顶栏盖住的那一条不藏，跟着渐显、渐隐：不然顶栏的毛玻璃里先是空的，飞完才突然有内容。
+      // 多露 GLASS 像素，毛玻璃的下边缘也要取到颜色
+      for (const { x } of list) {
+        const t = x.i.getBoundingClientRect();
+        if (t.top >= edge) continue;
+        under.push(x.i);
+        const clipPath = `inset(0 0 ${Math.max(0, t.bottom - edge - GLASS)}px 0)`,
+          f = [{ opacity: 0, clipPath }, { opacity: 1, clipPath }];
+        run.push(x.i.animate(on ? f.reverse() : f, o));
+      }
+    }
     run.forEach(a => a.pause());
     dlg.append(air);
     if (on) dlg.classList.add("fly", "wait");
@@ -877,6 +898,7 @@
       end() {
         if (over) return;
         over = true;
+        if (me.on) hole(thumbs());
         run.forEach(a => a.cancel());
         air.remove();
         dlg.classList.remove("fly", "wait");
@@ -897,7 +919,7 @@
     // 替身解码好再藏原图，免得闪一下空白
     Promise.race([Promise.all([...air.children].map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 120))]).then(() => {
       if (over) return;
-      hole(on ? thumbs() : list.map(o => o.x.i));
+      hole((on ? thumbs() : list.map(o => o.x.i)).filter(i => !under.includes(i)));
       dlg.classList.add("fly");
       going = true;
       dlg.classList.remove("wait");
@@ -911,6 +933,10 @@
             new Promise(r => setTimeout(r, 200)),
           ]);
           if (over || !me.on) return over || me.end();
+        } else {
+          // 先显示原图再撤替身：close 事件来得晚，等它才显示的话，Firefox 会空一帧
+          hole([]);
+          await Promise.race([Promise.all(list.map(o => o.x.i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 100))]);
         }
         me.end();
       },
