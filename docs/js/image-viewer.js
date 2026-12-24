@@ -868,25 +868,20 @@
       return i.animate(on ? [o.small, o.big] : [o.big, o.small], { ...S, fill: "both" });
     });
     // 灯箱盖在整页上面，顶栏挡不住飞行的图片：图片越过顶栏下沿的部分不画，看上去从顶栏下面过去。
-    // 这条线在背景最黑的那一小段时间里移动，图片的路线、时长不变
-    const GLASS = 16,
-      under = [];
+    // 这条线在背景最黑的那一小段时间里移动，图片的路线、时长不变。
+    // 顶栏下面另放一份同样飞的图片（under），顶栏的毛玻璃才有东西可模糊；下边多留 16px 给模糊取色，被上面那份盖着
     const edge = document.querySelector(".md-header")?.getBoundingClientRect().bottom;
+    let under;
     if (edge > 0) {
       const a = { clipPath: "inset(0)" },
-        b = { clipPath: `inset(${edge}px 0 0)` };
-      const o = { duration: S.duration, fill: "both" };
+        b = { clipPath: `inset(${edge}px 0 0)` },
+        o = { duration: S.duration, fill: "both" };
+      under = air.cloneNode(true);
+      under.className = "ggv-under";
+      under.style.height = `${edge + 16}px`;
+      [...under.children].forEach((i, n) => run.push(i.animate(on ? [list[n].small, list[n].big] : [list[n].big, list[n].small], { ...S, fill: "both" })));
       run.push(air.animate(on ? [b, { ...a, offset: 0.35 }, a] : [a, { ...b, offset: 0.35 }, b], o));
-      // 原图被顶栏盖住的那一条不藏，跟着渐显、渐隐：不然顶栏的毛玻璃里先是空的，飞完才突然有内容。
-      // 多露 GLASS 像素，毛玻璃的下边缘也要取到颜色
-      for (const { x } of list) {
-        const t = x.i.getBoundingClientRect();
-        if (t.top >= edge) continue;
-        under.push(x.i);
-        const clipPath = `inset(0 0 ${Math.max(0, t.bottom - edge - GLASS)}px 0)`,
-          f = [{ opacity: 0, clipPath }, { opacity: 1, clipPath }];
-        run.push(x.i.animate(on ? f.reverse() : f, o));
-      }
+      document.body.append(under);
     }
     run.forEach(a => a.pause());
     dlg.append(air);
@@ -898,9 +893,9 @@
       end() {
         if (over) return;
         over = true;
-        if (me.on) hole(thumbs());
         run.forEach(a => a.cancel());
         air.remove();
+        under?.remove();
         dlg.classList.remove("fly", "wait");
         if (flight === me) flight = null;
         if (me.on) {
@@ -917,9 +912,9 @@
       },
     });
     // 替身解码好再藏原图，免得闪一下空白
-    Promise.race([Promise.all([...air.children].map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 120))]).then(() => {
+    Promise.race([Promise.all([...air.children, ...(under?.children || [])].map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 120))]).then(() => {
       if (over) return;
-      hole((on ? thumbs() : list.map(o => o.x.i)).filter(i => !under.includes(i)));
+      hole(on ? thumbs() : list.map(o => o.x.i));
       dlg.classList.add("fly");
       going = true;
       dlg.classList.remove("wait");
