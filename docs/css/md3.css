@@ -948,7 +948,8 @@ article details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-onl
 .md-typeset a.glightbox > img { border-radius: var(--gg-radius-block); }
 
 /* 带透明通道的图（标志、图标）不切圆角：四角可能有图形，切掉就缺了一块。
-   SVG 按扩展名判断；位图由 js/image-alpha.js 加载后抽查像素，有透明像素就加 gg-alpha。 */
+   SVG 按扩展名判断；位图由 js/image-alpha.js 加载后抽查像素，有透明像素就加 gg-alpha；
+   短边不到 64 像素的小图（旗帜、图标）也加，圆角会切掉一大块。 */
 .md-typeset a.glightbox > :is(img[src$=".svg"], img[src*=".svg#"], img.gg-alpha) { border-radius: 0; }
 
 /* -------------------- 页底的创建、更新时间（overrides/partials/content.html） --------------------
