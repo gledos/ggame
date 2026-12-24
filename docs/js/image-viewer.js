@@ -658,6 +658,7 @@
     const rawUrl = x => x.i.currentSrc || x.i.src,
       pics = vis.map(x => show(x, (ai && soft && pair && made.get(rawUrl(x))) || rawUrl(x)));
     const swap = async (n, u) => {
+      if (pics[n] === kept.get(u)) return; // 已经是这张（再点一次「AI 增强」）：pic() 会清掉 slot，图就从滑块里消失
       await pic(vis[n], u, crop ? "裁" : "")
         .decode()
         .catch(() => {});
