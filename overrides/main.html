@@ -28,6 +28,7 @@
   <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
   {% endif %}
   {% include "partials/settings-init.html" %}
+  {% include "partials/refresh-init.html" %}
   {%- set name = page.meta.title if page.meta and page.meta.title else page.title | striptags -%}
   {%- set og_title = page.meta.seo_title if page.meta and page.meta.seo_title else name -%}
   {%- set og_description = page.meta.description if page.meta and page.meta.description else config.site_description -%}
@@ -121,6 +122,9 @@
 
 {% block config %}
   {{ super() }}
+  {# 刷新时放回侧栏和页头离开时的样子，见 partials/refresh-init.html。
+     不要提前到侧栏后面：浏览器会停下来，先画出还没有正文的页面。 #}
+  <script>window.ggRestore?.()</script>
   {# 在主题 bundle 启动前关闭即时导航：
      存档回放时，否则会请求快照外的 sitemap 和正文；
      Android 版 Chrome（和同内核的浏览器），history.pushState 换页后地址栏会卡住，见 MAINTAINING.md「换页和转场」。 #}

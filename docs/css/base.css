@@ -416,3 +416,8 @@ rt {
 html:is(.no-js, [data-gg-archive]) :is(.gg-consent-link, .gg-counter, [data-gg-random]),
 html[data-gg-archive] :is(.gg-listing__tools, .gg-listing__more),
 html.no-js :is(.gg-settings-open, .gg-tags__tools) { display: none !important; }
+
+/* 读者自己滚动之前（partials/refresh-init.html）：页头标题、右侧目录的当前项直接显示，不播放过渡；
+   浏览器恢复、校正滚动位置时，主题会误当成读者往上滑而显示回顶按钮，先不显示 */
+.gg-untouched :is(.md-header__topic, .md-sidebar--secondary .md-nav__link) { transition: none; }
+.gg-untouched .md-top { visibility: hidden; transition: none; }
