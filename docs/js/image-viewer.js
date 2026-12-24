@@ -960,7 +960,7 @@
       hole(on ? thumbs() : list.map(o => o.x.i));
       dlg.classList.add("fly");
       going = true;
-      dlg.classList.remove("wait");
+      requestAnimationFrame(() => over || dlg.classList.remove("wait")); // 下一帧再开始渐变：Safari 会把刚才解码的时间也算进去，一上来就半白
       run.forEach(a => a.play());
     });
     Promise.all(run.map(a => a.finished)).then(
