@@ -242,11 +242,11 @@
 }
 .md-typeset .gg-audio__save::before, .md-typeset .gg-audio__save::after { content: none !important; }   /* 已经有下载图标，不再加文件类型和外链箭头 */
 .md-typeset .gg-audio__save svg { flex: none; width: 1.2rem; height: 1.2rem; margin: calc((var(--gg-btn-s) - 1.2rem) / 2); }
-.md-typeset .gg-audio__save > span { display: grid; grid-template-columns: 0fr; transition: grid-template-columns .4s cubic-bezier(.2, 0, 0, 1); }
-.md-typeset .gg-audio__save > span > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; opacity: 0; transition: opacity var(--gg-motion-fast); }
-.md-typeset .gg-audio__save--open > span { grid-template-columns: 1fr; }
-.md-typeset .gg-audio__save--open > span > span { opacity: 1; transition: opacity .25s .1s; }
-.md-typeset .gg-audio__save > span > span::after { content: ""; display: inline-block; width: .8rem; }   /* 右边的空，收起时一起收掉 */
+.md-typeset .gg-audio__label { display: grid; grid-template-columns: 0fr; transition: grid-template-columns .4s cubic-bezier(.2, 0, 0, 1); }
+.md-typeset .gg-audio__label > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; opacity: 0; transition: opacity var(--gg-motion-fast); }
+.md-typeset .gg-audio__save--open .gg-audio__label { grid-template-columns: 1fr; }
+.md-typeset .gg-audio__save--open .gg-audio__label > span { opacity: 1; transition: opacity .25s .1s; }
+.md-typeset .gg-audio__label > span::after { content: ""; display: inline-block; width: .8rem; }   /* 右边的空，收起时一起收掉 */
 @container (max-width: 27rem) { .md-typeset .gg-audio__foot:has(> .gg-audio__save--open) .gg-audio__toggles { opacity: 0; pointer-events: none; } }   /* 窄屏上会盖住左边的按钮 */
 
 /* 状态写成 data- 属性，不用类名：稿子有上千行，祖先的类名一变，浏览器要给每一行重算样式（第一帧卡 50 毫秒以上）。
@@ -255,7 +255,7 @@
 .md-typeset .gg-audio__stage[data-moving] { overflow: clip; }
 .md-typeset .gg-audio__stage > .gg-audio__panel[data-leaving] { position: absolute; inset: 0 0 auto; }
 
-/* 节目介绍照正文排，全部展开。转录稿很长，有自己的滚动区；平时（data-peek）只露出五行左右，跟着播放滚动，不能用手滚 */
+/* 节目介绍照正文排，全部展开。转录稿很长，有自己的滚动区；平时（data-peek）只露出当前的一句，不带时间，跟着播放滚动，不能用手滚 */
 .md-typeset .gg-audio__panel { position: relative; margin-top: .6rem; }
 .md-typeset .gg-audio__panel[hidden=until-found] { margin: 0; padding: 0; }   /* 收起但能被页内查找找到，不能写 display: none */
 .md-typeset :is(.gg-audio__panel, .gg-audio__here)[hidden]:not([hidden=until-found]) { display: none; }
@@ -278,11 +278,8 @@
     contain: content;
     transition: height .4s cubic-bezier(.2, 0, 0, 1);
 }
-.md-typeset .gg-audio .gg-audio__panel[data-peek] ol.gg-audio__list { height: 8.4rem; overflow: hidden; }
-/* 露出几行时，底边渐隐，看得出下面还有 */
-.md-typeset .gg-audio__panel[data-panel=script]::after { content: ""; position: absolute; inset: auto 0 0; height: 1.8rem; border-radius: 0 0 var(--gg-radius-m) var(--gg-radius-m); background: linear-gradient(transparent, var(--md-default-bg-color)); opacity: 0; pointer-events: none; transition: opacity .3s; }
-.md-typeset .gg-audio__panel[data-peek][data-panel=script]::after { opacity: 1; }
-.md-typeset .gg-audio .gg-audio__wait { display: grid; place-items: center; height: 8rem; font-size: var(--gg-font-body-m); color: var(--gg-on-surface-variant); }
+.md-typeset .gg-audio .gg-audio__panel[data-peek] ol.gg-audio__list { height: 2.05rem; overflow: hidden; }
+.md-typeset .gg-audio .gg-audio__wait { display: grid; place-items: center; height: 100%; font-size: var(--gg-font-body-m); color: var(--gg-on-surface-variant); }
 .md-typeset .gg-audio ol.gg-audio__list > li { margin: 0; }
 .md-typeset .gg-audio ol.gg-audio__list > li[hidden] { display: none; }
 .md-typeset a.gg-audio__line {
@@ -300,6 +297,15 @@
 .md-typeset a.gg-audio__line:focus-visible { outline-offset: -2px; }
 .md-typeset a.gg-audio__line[aria-current] { background-color: var(--gg-secondary-container); color: var(--gg-on-secondary-container); font-weight: var(--gg-weight-label); }
 .md-typeset a.gg-audio__line > time { flex: none; min-width: 2.2rem; font-size: var(--gg-font-label-m); line-height: 1.75; text-align: end; font-variant-numeric: tabular-nums; color: var(--gg-link); }
+/* 平时的那一句：单独一个元素盖在稿子上，不带时间，太长的末尾用省略号，还没说到的颜色浅一些。
+   不直接改稿子里各行的样式：上千行一起重排，展开的第一帧会卡 */
+.md-typeset a.gg-audio__one { display: none; position: absolute; inset: auto 0 0; align-items: center; box-sizing: border-box; height: 2.05rem; padding: 0 .8rem; border-radius: var(--gg-radius-m); background-color: var(--md-default-bg-color); font-size: var(--gg-font-body-m); line-height: 1.5; color: var(--gg-on-surface-variant); text-decoration: none; overflow: hidden; }
+.md-typeset .gg-audio__panel[data-peek]:not([data-easing]) > a.gg-audio__one { display: flex; }
+.md-typeset a.gg-audio__one[data-said] { color: var(--gg-on-surface); font-weight: var(--gg-weight-label); }
+.md-typeset a.gg-audio__one:is(:hover, :focus-visible) { background-color: color-mix(in srgb, var(--gg-on-surface) 8%, var(--md-default-bg-color)); }
+.md-typeset a.gg-audio__one:focus-visible { outline-offset: -2px; }
+.md-typeset a.gg-audio__one > span:not(.gg-ripple) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.md-typeset .gg-audio__wait button { min-height: 0; height: 1.65rem; }
 .md-typeset a.gg-audio__line mark { padding: 0; background-color: var(--gg-tertiary-container); color: var(--gg-on-tertiary-container); box-shadow: none; }
 
 /* 说明和搜索框：展开时从零高度长出来 */
@@ -325,7 +331,6 @@
 :is(html:is(.no-js, [data-gg-archive]) .gg-audio, .gg-audio--raw) :is(.gg-audio__ui, .gg-audio__toggles, .gg-audio__find, .gg-audio__here, .gg-audio__list) { display: none !important; }
 :is(html:is(.no-js, [data-gg-archive]) .gg-audio, .gg-audio--raw) .gg-audio__panel { display: block !important; margin-top: .6rem !important; content-visibility: visible !important; }
 :is(html:is(.no-js, [data-gg-archive]) .gg-audio, .gg-audio--raw) .gg-audio__panel a[href^="#t="] { pointer-events: none; }
-:is(html:is(.no-js, [data-gg-archive]) .gg-audio, .gg-audio--raw) .gg-audio__panel::after { content: none !important; }
 :is(html:is(.no-js, [data-gg-archive]) .gg-audio, .gg-audio--raw) .gg-audio__tools { display: block !important; opacity: 1 !important; visibility: visible !important; }
 :is(html:is(.no-js, [data-gg-archive]) .gg-audio, .gg-audio--raw) .gg-audio__save { position: static !important; }
-:is(html:is(.no-js, [data-gg-archive]) .gg-audio, .gg-audio--raw) .gg-audio__save span { grid-template-columns: 1fr !important; opacity: 1 !important; }
+:is(html:is(.no-js, [data-gg-archive]) .gg-audio, .gg-audio--raw) .gg-audio__save :is(.gg-audio__label, .gg-audio__label > span) { grid-template-columns: 1fr !important; opacity: 1 !important; }

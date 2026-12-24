@@ -3,7 +3,7 @@
 //
 // - 用真正的 <audio>，锁屏后照常播放；点播放之前不下载音频（preload="none"），那之前选的位置记在 at 里。
 // - 节目介绍写在页面里，里面的 [时间] 构建时变成了链接，列表项开头的就是章节。
-// - 转录稿（.vtt）和歌词（.lrc）一直露出几行，跟着播放滚动，点按钮展开成整栏；播放器快进入屏幕时才下载。
+// - 转录稿（.vtt）和歌词（.lrc）一直露出当前的一句，跟着播放滚动，点按钮展开成整栏；播放器快进入屏幕时才下载。
 //   每句是一个 #t=时间 的链接，点了跳过去，也能右键复制。
 // - 正文里写 [文字](#t=1:00:38) 也会定位到那一处；一页有几个播放器时，第二个起写 #t=1:00:38&n=2。
 // - 打开带 #t= 的网址只定位，不自动播放。
@@ -55,11 +55,11 @@
 
   // 按时间排的句子（章节、转录稿）：标出当前的一句。章节写在介绍里，box 传 null，只标出、不滚动。
   // 转录稿有自己的滚动区 box，跟着滚动；读者自己滚动时停下，点「回到当前句」或跳到别处再接着跟。
-  // 只露出几行时不能自己滚（手机上划过它会卡住页面），一直跟随。
+  // 只露出一句时不能自己滚（手机上划过它会卡住页面），一直跟随。
   // 只滚这一栏自己，不动页面。items 是 [{ t, line }]，line 是那一句的 <a>
-  function timeline(box, items, changed) {
+  function timeline(box, items, changed, shown) {
     let current = -1, follow = true, locked = false;
-    const focusable = line => { box?.querySelector('[tabindex="0"]')?.setAttribute("tabindex", "-1"); if (line) line.tabIndex = 0; };
+    const focusable = line => { box?.querySelector('[tabindex="0"]')?.setAttribute("tabindex", "-1"); if (line && !box?.closest("[data-peek]")) line.tabIndex = 0; };
     if (box) for (const { line } of items) line.tabIndex = -1;  // 上千句只占一个 Tab 位，里面用方向键走
     if (box) focusable(items[0]?.line);
 
@@ -88,7 +88,7 @@
       const to = { ArrowDown: at + 1, ArrowUp: at - 1, PageDown: at + 10, PageUp: at - 10, Home: 0, End: lines.length - 1 }[e.key];
       if (at < 0 || to === undefined) return;
       e.preventDefault();
-      release();
+      browse();
       const line = lines[Math.min(Math.max(to, 0), lines.length - 1)];
       focusable(line);
       line.focus();
@@ -99,7 +99,12 @@
       get away() { return !follow || locked; },
       // 稿内搜索时只显示找到的句子，不跟着滚
       lock(on) { locked = on; },
-      resume(instant) { follow = true; changed?.(); if (!locked) scroll(instant); },
+      resume(instant) {
+        follow = true;
+        changed?.();
+        if (box && !box.contains(document.activeElement)) focusable(items[Math.max(current, 0)].line);
+        if (!locked) scroll(instant);
+      },
       show(t) {
         const next = indexAt(items, t);
         if (next === current) return;
@@ -109,6 +114,7 @@
         line?.setAttribute("aria-current", "true");
         if (box && !box.contains(document.activeElement)) focusable(line || items[0]?.line);
         if (follow && !locked) scroll();
+        shown?.(items[Math.max(current, 0)], current >= 0);
       },
     };
   }
@@ -344,8 +350,22 @@
         all.append(row);
       }
       list.replaceChildren(all);
-      const script_ = lists.script = timeline(list, items, () => { here.hidden = !script_.away; });
+      // 平时的那一句，盖在稿子上面
+      const one = document.createElement("a"), words = document.createElement("span");
+      one.className = "gg-audio__one";
+      one.append(words);
+      const shown = (item, said) => {
+        one.href = link(item.t);
+        one.dataset.t = item.t;
+        one.toggleAttribute("data-said", said);
+        if (words.textContent === item.text) return;
+        words.textContent = item.text;
+        if (one.offsetParent && !still()) words.animate({ opacity: [0, 1], translate: ["0 .6rem", "0 0"] }, { duration: 250, easing: "cubic-bezier(.05, .7, .1, 1)" });
+      };
+      shown(items[0], false);
+      const script_ = lists.script = timeline(list, items, () => { here.hidden = !script_.away; }, shown);
       script_.show(at);
+      script.append(one);
 
       // 搜索：一句话常被切成两三句，所以在连起来的全文里找，再标到各句上
       const lower = items.map(item => item.text.toLowerCase());
@@ -394,8 +414,8 @@
       if (search.value) find();
     })();
 
-    // 下面这一块显示什么：rest 是平时的样子（露出几行稿子；没有稿子就什么都不显示），"about"、"script" 是展开的一栏。
-    // 稿子从几行变成整栏只是变高，由样式过渡；介绍和稿子互换时，旧的滑出去、新的滑进来，高度一起变
+    // 下面这一块显示什么：rest 是平时的样子（露出一句稿子；没有稿子就什么都不显示），"about"、"script" 是展开的一栏。
+    // 稿子从一句变成整栏时变高，由样式过渡，时间从左边滑出来；介绍和稿子互换时，旧的滑出去、新的滑进来，高度一起变
     const stage = $(".gg-audio__stage"), rest = script ? "peek" : "";
     const panelOf = name => name === "about" ? about : name ? script : null;
     let view = rest;
@@ -405,6 +425,7 @@
       if (next === view) return;
       const from = panelOf(view), to = panelOf(next);
       view = next;
+      eased();
       for (const button of toggles) button.setAttribute("aria-expanded", String(button.dataset.view === next));
       if (next === "peek") {
         const search = script.querySelector("input");
@@ -417,8 +438,31 @@
         if (to) to.hidden = false;
         if (to === script) script?.toggleAttribute("data-peek", next === "peek");
         if (instant || still()) { if (from) hide(from); } else move(from, to, before);
-      } else script.toggleAttribute("data-peek", next === "peek");
+      } else {
+        script.toggleAttribute("data-peek", next === "peek");
+        if (!instant && !still()) times(next === "script");
+      }
       if (to === script) lists.script?.resume(true);
+    }
+    // 展开时，句子往右让开，时间滑出来；收起时反过来，放完再盖上单独的那一句。只动当前句附近看得见的几行
+    let eased = () => {};
+    function times(on) {
+      const items = lists.script?.items;
+      if (!items) return;
+      const now = Math.max(indexAt(items, at), 0), aside = "-2.8rem";  // 时间的宽度加间隔，和 media.css 一致
+      const timing = { duration: 400, easing: "cubic-bezier(.2, 0, 0, 1)", fill: "both", direction: on ? "normal" : "reverse" };
+      const moves = items.slice(Math.max(now - 12, 0), now + 20).flatMap(({ line, words }) => [
+        words.animate({ translate: [aside, "0"] }, timing),
+        line.firstElementChild.animate({ opacity: [0, 1], translate: ["-1rem", "0"] }, timing),
+      ]);
+      moves.push(items[now].line.animate({ backgroundColor: ["transparent", getComputedStyle(items[now].line).backgroundColor] }, timing));
+      script.toggleAttribute("data-easing", !on);
+      eased = () => {
+        eased = () => {};
+        for (const one of moves) one.cancel();
+        script.removeAttribute("data-easing");
+      };
+      moves[0].onfinish = () => eased();
     }
     function move(from, to, before) {
       const side = (from || to) === about ? -1 : 1;  // 介绍在左，稿子在右
@@ -487,7 +531,7 @@
     card.classList.add("gg-audio--on");
     return {
       card, audio, number, go,
-      // 从网址或正文链接过来：滚到播放器。稿子本来就露出几行；没有稿子的打开章节
+      // 从网址或正文链接过来：滚到播放器。稿子本来就露出一句；没有稿子的打开章节
       reveal() {
         if (!script && chapters.length) show("about");
         card.scrollIntoView({ behavior: still() ? "instant" : "smooth" });
