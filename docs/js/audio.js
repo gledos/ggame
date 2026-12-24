@@ -393,6 +393,7 @@
       const script_ = lists.script = timeline(list, items, () => { here.hidden = !script_.away; }, shown);
       script_.show(at);
       script.append(one);
+      if (one.offsetParent && !still()) frame.animate({ opacity: [0, 1], translate: ["0 1.4rem", "0 0"] }, { duration: 450, easing: "cubic-bezier(.05, .7, .1, 1)" });
       // 平时只看得见一句，上千行趁空闲一批批放进去；点了展开就一次放完
       let put = 0;
       fill = count => {
@@ -542,6 +543,14 @@
     }, { rootMargin: "400px 0px" });
     if (script) near.observe(card);
 
+    // 封面还没下载好时，好了再淡入，不突然冒出来
+    const cover = $(".gg-audio__cover img");
+    if (cover && !(cover.complete && cover.naturalWidth) && !still()) {
+      const fade = cover.animate({ opacity: [0, 1] }, { duration: 300, easing: "ease-out", fill: "backwards" });
+      fade.pause();
+      cover.decode().catch(() => {}).then(() => fade.play());
+    }
+
     // ── 下载 ──
     // 平时只有图标；点一下展开成格式、时长、大小，再点才下载。鼠标或键盘焦点不在上面时，过一会儿收回
     const save = $(".gg-audio__save");
@@ -567,6 +576,7 @@
     paint();
     card.classList.remove("gg-audio--raw");
     card.classList.add("gg-audio--on");
+    requestAnimationFrame(() => requestAnimationFrame(() => card.toggleAttribute("data-ready", true)));  // 之后才有过渡动画
     return {
       card, audio, number, go,
       // 从网址或正文链接过来：滚到播放器。稿子本来就露出一句；没有稿子的打开章节
