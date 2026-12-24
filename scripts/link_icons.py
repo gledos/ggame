@@ -39,6 +39,8 @@ SITES = [
     ("维基共享资源", "simple/wikimediacommons", ["commons.wikimedia.org"]),
     ("哔哩哔哩", "simple/bilibili", ["bilibili.com", "b23.tv"]),
     ("YouTube", "simple/youtube", ["youtube.com", "youtu.be"]),
+    ("YouTube Music", "simple/youtubemusic", ["music.youtube.com"]),  # 写在 YouTube 后面
+    ("Spotify", "simple/spotify", ["spotify.com"]),
     ("X", "simple/x", ["x.com"]),
     ("Twitter（改名为 X 之前的推文用 twitter.com 网址）", "material/twitter", ["twitter.com", "t.co"]),
     ("新浪微博", "simple/sinaweibo", ["weibo.com", "weibo.cn"]),
@@ -71,6 +73,7 @@ SITES = [
     ("itch.io", "simple/itchdotio", ["itch.io"]),
     ("Apple", "simple/apple", ["apple.com"]),  # 写在 App Store 前面
     ("App Store", "simple/appstore", ["apps.apple.com"]),
+    ("Apple Music", "simple/applemusic", ["music.apple.com"]),
     ("Google", "simple/google", ["google.com"]),  # 写在 Google Play 前面
     ("Google Play", "simple/googleplay", ["play.google.com"]),
     ("网易", "custom/site-netease", ["163.com"]),  # 写在网易云音乐前面

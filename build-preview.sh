@@ -32,6 +32,7 @@ python3 scripts/split_sitemap.py      # 完整版给搜索引擎（sitemap-full.
 python3 scripts/feed_fulltext.py
 python3 scripts/contributors.py
 python3 scripts/image_layout.py       # 正文图片的大小、占位和对照表；放在搜索索引和订阅之后，不影响它们的文字
+python3 scripts/video_embeds.py       # .gg-video：封面、说明和「在 YouTube 打开」排成一张卡片；同样放在搜索索引和订阅之后
 # 发布的 CSS、JS 去掉注释和多余空白；源文件在 docs/css/、docs/js/，不受影响
 uv run --isolated --python 3.12 --with "rjsmin==1.2.5" python scripts/strip_comments.py
 python3 scripts/asset_versions.py     # 本站 css/、js/ 的引用加 ?v=内容哈希，换版本时不和旧缓存混用

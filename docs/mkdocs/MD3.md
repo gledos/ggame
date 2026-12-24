@@ -1,7 +1,7 @@
 ---
 title: Material Design 3 视觉
 description: "游戏和谐 Wiki 按 Material Design 3 重做的外观：设计原则，颜色、圆角、字阶、状态层、动效、间距等设计变量，按钮、标签、列表、提示框、脚注等组件的用法，并把每个组件和 Zensical 原生样式并排渲染对比。"
-date: "2026-12-24T01:00:16"
+date: "2026-12-24T17:10:00"
 dateCreated: "2026-12-19T21:27:09"
 ---
 
@@ -168,6 +168,7 @@ MD3 的四档圆角：`--gg-radius-s`（8px）、`-m`（12px）、`-l`（16px）
 +   图标按钮 `.gg-icon-btn`：首页「最近更新」旁的 RSS 按钮是圆形。「板块分类」旁的「全部标签」加了 `.gg-icon-btn--label`，图标后面带文字，拉长成胶囊形，高度和底色不变。
 +   连接按钮组 `.gg-button-group`：标签页的「按数量」「按名称」，各板块首页条目清单的「最近更新」「创建时间」（用矮一档的 `.gg-button-group--s`，箭头表示从新到旧还是从旧到新）。几个按钮挨在一起，组的两端是圆头；选中的那个整个变圆、换成主色。
 
++   播放按钮 `.gg-play`：信息框里收听、观看的入口，第一个是实心按钮，其余是色调按钮，带平台图标。桌面高 40px，手机高 48px，铺满信息框的宽度，见 [播放入口](元数据侧边栏.md#播放入口)。
 +   搜索栏 `.gg-searchbar`：首页和各板块首页的搜索框，点了打开站内搜索；从板块首页打开时只搜这个板块。
 
 <div class="gg-compare" markdown>
@@ -416,6 +417,12 @@ Zensical 原生的按钮是 `.md-button`，本站已不再使用。
 在识别出的存档回放中，点图片直接打开原图。如果脚本能运行，来源脚注编号会显示在图片旁边。
 
 ![《天降》海报。点开后，这段说明显示在图片下面或右边。](https://media.gledos.science/ggame/video/天降/Falling_from_the_Sky.webp){ width="240" data-footnote="poster" }
+
+### 视频
+
+YouTube 视频是一张居中的卡片：16:9 的封面，中间是圆形播放按钮，下面写说明和「在 YouTube 打开」。点了封面才连接 YouTube，播放按钮变成加载动画，连上后播放器在原地淡入，页面不动。10 秒没连上时，说明换成检查代理的提示。封面取不到时显示浅色底板。写法见 [视频](写作规范.md#视频)。
+
+[![《Metal Storm》的多重卷轴](https://media.gledos.science/ggame/game/彩虹六号：围攻/metal-storm.jxl)](https://www.youtube.com/watch?v=D_xGOAnpCqQ&t=65s){ .gg-video }
 
 ### 其它
 

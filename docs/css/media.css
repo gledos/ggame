@@ -1,0 +1,129 @@
+/* 信息框里的播放按钮 .gg-play，和点击后才加载的 YouTube 视频 .gg-video。
+   写法见 docs/mkdocs/元数据侧边栏.md「播放入口」、docs/mkdocs/写作规范.md「视频」。 */
+
+/* -------------------- 播放按钮 --------------------
+   图标用 external_link_icon.css 按网址认出来的平台标志，认不出的显示播放三角。
+   那边的选择器优先级很高，所以下面几条要写 !important。 */
+.md-typeset p:has(> a.gg-play) { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+.md-typeset a.gg-play {
+    --gg-fill: var(--gg-secondary-container);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    box-sizing: border-box;
+    min-height: var(--gg-btn-s);
+    padding: .2rem .7rem;
+    border-radius: calc(var(--gg-btn-s) / 2);
+    background-color: var(--gg-fill);
+    color: var(--gg-on-secondary-container);
+    font-size: var(--gg-font-body-m);
+    font-weight: var(--gg-weight-label);
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    -webkit-user-select: none;
+    user-select: none;
+    transition: background-color var(--gg-motion-fast), box-shadow var(--gg-motion-fast), border-radius var(--gg-motion-shape);
+}
+.md-typeset a.gg-play:first-child { --gg-fill: var(--gg-primary); color: var(--gg-on-primary); }
+.md-typeset a.gg-play:is(:hover, :focus-visible) { background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); color: var(--gg-on-secondary-container); box-shadow: var(--gg-elevation-1); }
+.md-typeset a.gg-play:first-child:is(:hover, :focus-visible) { color: var(--gg-on-primary); }
+.md-typeset a.gg-play:active { border-radius: var(--gg-radius-s); }
+
+.md-typeset a.gg-play::before {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.14v14l11-7z'/%3E%3C/svg%3E");
+    content: "";
+    display: inline-block !important;   /* 阅读设置里关掉外链图标时，按钮上的仍然保留 */
+    flex: none;
+    width: .9em;
+    height: .9em;
+    margin: 0 !important;
+    background-color: currentcolor;
+    opacity: 1 !important;
+    font-size: 1rem;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+.md-typeset a.gg-play::after,
+.md-typeset a.gg-play:has(> .twemoji)::before { display: none !important; }   /* 自己写了图标的，不重复出现两个 */
+.md-typeset a.gg-play > .twemoji { display: contents; }
+.md-typeset a.gg-play > .twemoji svg { flex: none; width: .9rem; height: .9rem; }
+
+/* 信息框里铺满宽度：一行两个；单数时第一个独占一行。名称太长放不下两个时，自动换行 */
+.md-typeset details.inline.end > p:has(> a.gg-play) { margin: .5rem 0; }
+.md-typeset details.inline.end > p > a.gg-play { flex: 1 1 calc(50% - .2rem); min-width: max-content; }
+.md-typeset details.inline.end > p > a.gg-play:first-child:nth-last-child(odd) { flex-basis: 100%; }
+
+/* 手机上按钮高 48px，和首页的大按钮一样；信息框很宽时排成一行 */
+@media screen and (max-width: 44.984375em) {
+    .md-typeset a.gg-play { min-height: 2.4rem; border-radius: 1.2rem; }
+}
+@media screen and (min-width: 34em) and (max-width: 44.984375em) {
+    .md-typeset details.inline.end > p > a.gg-play:nth-child(n) { flex-basis: 0; }
+}
+
+/* -------------------- 点击后加载的视频 --------------------
+   结构由 scripts/video_embeds.py 在构建时排好，点击由 js/video.js 处理。
+   播放器盖在封面上面，大小不变，页面不跳。 */
+/* 旁边有信息框时，在剩下的宽度里居中（和 p.gg-solo 一样） */
+.md-typeset .gg-video-row { display: flow-root; margin: 1em 0; }
+
+.md-typeset .gg-video-card {
+    container-type: inline-size;
+    max-width: 28rem;
+    margin-inline: auto;
+    overflow: hidden;
+    border-radius: var(--gg-radius-block);
+    background-color: var(--gg-surface-container-low);
+}
+.md-typeset .gg-video-card:has(a.gg-video:focus-visible) { outline: var(--gg-focus-ring); outline-offset: 2px; }
+
+.md-typeset .gg-video__frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: var(--gg-surface-container-highest);
+}
+.md-typeset .gg-video__frame > :is(a, iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.md-typeset .gg-video__frame > a:focus-visible { outline: 0; }
+.md-typeset a.gg-video::before, .md-typeset a.gg-video::after { content: none !important; }
+.md-typeset a.gg-video > img { display: block; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover; }
+.md-typeset a.gg-video > img.gg-video__broken { visibility: hidden; }   /* 封面取不到：只剩底色和播放按钮，说明在下面 */
+
+.md-typeset .gg-video__play {
+    --gg-fill: var(--gg-primary);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    margin: auto;
+    border-radius: 1.6rem;
+    background-color: var(--gg-fill);
+    color: var(--gg-on-primary);
+    box-shadow: var(--gg-elevation-3);
+    transition: background-color var(--gg-motion-fast), box-shadow var(--gg-motion-fast), border-radius var(--gg-motion-shape), opacity var(--gg-motion-fast);
+}
+.md-typeset .gg-video__play svg { width: 1.8rem; height: 1.8rem; fill: currentcolor; }
+.md-typeset a.gg-video:is(:hover, :focus-visible) .gg-video__play { background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); box-shadow: var(--gg-elevation-4); }
+.md-typeset a.gg-video:active .gg-video__play { border-radius: var(--gg-radius-l); }
+
+.md-typeset .gg-video__info { display: flex; align-items: center; gap: .4rem; padding: .5rem .4rem .5rem .8rem; }
+.md-typeset .gg-video__text { flex: 1; min-width: 0; }
+.md-typeset .gg-video__info p { margin: 0; line-height: 1.45; }
+.md-typeset .gg-video__title { font-size: var(--gg-font-body-m); font-weight: var(--gg-weight-title); color: var(--gg-on-surface); overflow-wrap: anywhere; }
+.md-typeset .gg-video__note { font-size: var(--gg-font-label-m); color: var(--gg-on-surface-variant); }
+.md-typeset .gg-video__open { flex: none; }
+@container (max-width: 21rem) {
+    .md-typeset .gg-video__info { flex-direction: column; align-items: stretch; gap: .2rem; padding: .5rem .8rem .3rem; }
+    .md-typeset .gg-video__open { align-self: flex-start; margin-left: -.8rem; }
+}
+
+/* 点了以后：播放按钮原地变成加载动画（和灯箱、换页用的是同一个），播放器连上了再淡入 */
+.md-typeset .gg-video__frame > iframe { opacity: 0; transition: opacity .2s ease-out; }
+.md-typeset .gg-video__frame > iframe.gg-video__in { opacity: 1; }
+.md-typeset .gg-video__play > .gg-btn-loading > span { width: 1.8rem; height: 1.8rem; }
+.md-typeset .gg-video__play:has(> .gg-btn-loading) svg { visibility: hidden; }

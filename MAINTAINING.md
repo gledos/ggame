@@ -87,6 +87,12 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 +   只给个别条目用的组件：在条目的 front matter 写 `page_assets: [名称]`，只有这一页加载 `docs/css/名称.css` 和 `docs/js/名称.js`（两个文件都要有），不要登记到 `mkdocs.yml`。样式由 `overrides/main.html` 写进 `<head>`，离开页面时主题会移除；脚本由 `overrides/partials/content.html` 放在正文后面，每次进入页面都会重新运行，所以不要订阅 `document$`，也不要在 `document` 上重复加监听。
 +   Minecraft 成书（`docs/js/mc-book.js`、`docs/css/mc-book.css`）：`<div class="gg-mc-book" data-src="….json">` 换成能翻页的书，元素里原有的内容在没有脚本或取不到 JSON 时显示。书离屏幕还有 800 像素时才取 JSON，贴图和字体随后才下载。JSON 是 `[{ name, year, pages }]`，换行照存档原样，U+E000 表示本站遮盖的字。书本和箭头是 Mojang 的贴图（1.21.4），字体由游戏的位图字形转成，只有英文和常用标点，都在 `docs/css/mc-book/`。
 +   图像比较滑块（`docs/js/image-compare.js`，样式在 `md3.css`）：页面里有 `<img-comparison-slider>` 时才加载 img-comparison-slider，条目里不再写 `<script>` 和 `<link>`。库放在 `media.gledos.science/lib/img-comparison-slider@8.0.7/`（和 media-polyfill.js 的库一样按版本分目录，升级时上传新目录再改脚本里的地址）。库自带的 styles.css 只有「渲染好之前先隐藏」几行，已抄进 `md3.css`。脚本加载库之前给每个滑块塞一个 `slot="handle"` 的竖条把手。写法见 `docs/mkdocs/图像比较滑块.md`。
++   播放按钮 `.gg-play`（`docs/css/media.css`）：图标沿用 `external_link_icon.css` 按网址设的 `--icon`，要加平台就改 `scripts/link_icons.py` 的 `SITES`。`media.css` 须排在 `external_link_icon.css` 后面。
++   点击后加载的视频 `.gg-video`（`scripts/video_embeds.py`、`docs/js/video.js`、`docs/css/media.css`）：条目里只是带封面的链接，构建时排成卡片，并把 `youtube-nocookie.com` 的播放器地址写进 `data-embed`，点击时才建 `<iframe>`。没有脚本、订阅、Markdown 导出和存档回放里都是普通链接。没有独占一段，或认不出 YouTube 视频时，构建会失败并写明页面。改动时注意：
+    +   `<iframe>` 要带 `referrerpolicy="strict-origin-when-cross-origin"`，不带来源网址时 YouTube 报错 153。
+    +   连不上时浏览器也会触发 `load`，所以用 YouTube IFrame API 的 `listening` 消息等播放器回音，10 秒没有回音就提示检查代理。
+    +   即时换页会连正文一起撤掉播放器，整页跳转和往返缓存由 `pagehide` 处理。
+    +   用自动化浏览器测试时，YouTube 只给前 60 秒左右的画面，从 65 秒开始会一直黑屏（2026-12）。测播放用从头开始的视频，或用普通浏览器。
 +   条目里少量专用样式也收进了 `md3.css`，不要再在条目里写 `<style>`：讲座幻灯片转写 `.gg-slide`（第一段是页眉），法规来源的红色天平图标 `:material-scale-balance:{ .gg-law }`（颜色是 `--gg-error`，和危险类提示框同色），透明图垫底色 `.off-glb`（在 `base.css`）。
 +   致谢页（`docs/mkdocs/致谢.md`）的列表样式在 `docs/css/credits.css`：每节一块面板，图标放在该节颜色的圆形里。
 +   最近更新和板块列表的样式在 `docs/css/category-listing.css`，板块图标沿用 `css/nav-icons.css` 的 `.gg-nav-icon`。板块首页在 `## 条目清单` 下面直接写 `{{ blog_content 文件夹名 }}`，不再套提示框，构建时生成下面这些：
