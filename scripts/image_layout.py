@@ -152,6 +152,9 @@ def transform(html):
 
     def fit(link):
         dims = size(link.kids[0])
+        crop = re.search(r"aspect-ratio:\s*([\d.]+)\s*/\s*([\d.]+)", link.kids[0].attrs.get("style") or "")
+        if dims and crop:  # 条目里写了裁剪比例，按裁剪后的样子占位
+            dims = dims[0], dims[0] * float(crop[2]) / float(crop[1])
         if dims:
             mark(link, "gg-fit gg-long" if dims[0] / dims[1] < LONG else "gg-fit", dims)
 

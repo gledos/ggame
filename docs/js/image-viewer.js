@@ -839,15 +839,22 @@
           m = q[0] + ((q[2] - q[0]) * at) / 100;
         n ? (c[0] = m) : (c[2] = m);
       }
-      const kx = t.width / W,
-        ky = t.height / H,
-        rs = parseFloat(getComputedStyle(x.i).borderTopLeftRadius) || 0,
+      const css = getComputedStyle(x.i),
+        rs = parseFloat(css.borderTopLeftRadius) || 0,
+        cover = css.objectFit === "cover" && Math.max(t.width / W, t.height / H), // 正文里裁掉了边的图：等比缩放，多出的边也裁掉
+        kx = cover || t.width / W,
+        ky = cover || t.height / H,
+        ex = (W - t.width / kx) / 2,
+        ey = (H - t.height / ky) / 2,
         rb = v.slide ? 0 : 8;
       return {
         x,
         W,
         H,
-        small: { transform: `translate(${t.left}px,${t.top}px) scale(${kx},${ky})`, clipPath: `inset(0 0 0 0 round ${rs / kx}px / ${rs / ky}px)` },
+        small: {
+          transform: `translate(${t.left - ex * kx}px,${t.top - ey * ky}px) scale(${kx},${ky})`,
+          clipPath: `inset(${ey}px ${ex}px ${ey}px ${ex}px round ${rs / kx}px / ${rs / ky}px)`,
+        },
         big: {
           transform: `translate(${X}px,${Y}px) scale(1,1)`,
           clipPath: `inset(${c[1] * H}px ${(1 - c[2]) * W}px ${(1 - c[3]) * H}px ${c[0] * W}px round ${rb}px / ${rb}px)`,
