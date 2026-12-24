@@ -12,20 +12,6 @@
   const LATE = 10000;  // 这么久还没有播放器的回音，就提示没连上
   const playing = new Map();  // 播放器 iframe → 撤掉它的函数
 
-  function loading(button) {
-    if (window.ggMorphKeyframes && !document.getElementById("gg-loading-morph")) {
-      const style = document.createElement("style");
-      style.id = "gg-loading-morph";
-      style.textContent = "@keyframes gg-loading-morph{" + window.ggMorphKeyframes() + "}";
-      document.head.append(style);
-    }
-    const box = document.createElement("span");
-    box.className = "gg-btn-loading";
-    box.innerHTML = "<span><span></span></span>";
-    button.append(box);
-    return box;
-  }
-
   // 连不上的提示，盖满视频框，卡片高度不变
   function blocked(link) {
     const box = document.createElement("div");
@@ -54,7 +40,7 @@
     iframe.allowFullscreen = true;
     iframe.referrerPolicy = "strict-origin-when-cross-origin";  // 不带来源网址时 YouTube 会报错 153，拒绝播放
     iframe.src = url;
-    const spinner = loading(link.querySelector(".gg-video__play"));
+    const spinner = ggBtnLoading(link.querySelector(".gg-video__play"));
 
     // 从放进页面起每半秒向播放器打一次招呼（YouTube IFrame API 的消息格式），有回音才算连上，这时才露出播放器。
     // 不看 load 事件：连不上时浏览器显示错误页也会触发它；反过来，播放器里只要有一张图卡住，视频播着它也不来。

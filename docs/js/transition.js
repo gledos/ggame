@@ -171,16 +171,29 @@
     }).join("");
   }
 
-  window.ggMorphKeyframes = morphKeyframes;  // image-viewer.js 的「AI 增强」按钮也用这个加载动画
+  function addMorph() {
+    if (document.getElementById("gg-loading-morph")) return;
+    var style = document.createElement("style");
+    style.id = "gg-loading-morph";
+    style.textContent = "@keyframes gg-loading-morph{" + morphKeyframes() + "}";
+    document.head.append(style);
+  }
+
+  // 按钮里的加载动画（样式是 css/images.css 的 .gg-btn-loading）：图片查看器的「AI 增强」、视频和音频的播放按钮共用。
+  // 返回加进按钮的元素，用完由调用方移除
+  window.ggBtnLoading = function (button) {
+    addMorph();
+    var box = document.createElement("span");
+    box.className = "gg-btn-loading";
+    box.setAttribute("aria-hidden", "true");
+    box.innerHTML = "<span><span></span></span>";
+    button.append(box);
+    return box;
+  };
 
   function showLoading(content) {
     if (!content.isConnected) return;
-    if (!document.getElementById("gg-loading-morph")) {
-      var style = document.createElement("style");
-      style.id = "gg-loading-morph";
-      style.textContent = "@keyframes gg-loading-morph{" + morphKeyframes() + "}";
-      document.head.append(style);
-    }
+    addMorph();
     var loading = document.createElement("div");
     loading.className = "gg-loading";
     loading.setAttribute("aria-hidden", "true");
