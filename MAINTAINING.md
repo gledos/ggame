@@ -96,8 +96,8 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 +   音频播放器 `.gg-audio`（`scripts/audio_embeds.py`、`docs/js/audio.js`、`docs/css/media.css`）：播客和音乐共用。条目里是一个只有普通链接的 `<div class="gg-audio" markdown>`（写法见写作规范的「音频」），构建时排成播放器，订阅和 Markdown 导出里仍是原来的链接。遍历页面和报错的代码与视频共用（`video_embeds.py` 的 `embed_pages()`），进度条和音量是 `md3.css` 的 `.gg-slider`。改动时注意：
     +   用真正的 `<audio>`，不用 `<video>` 加字幕：Chrome 不给纯音频显示字幕，手机锁屏后视频多半会停。转录稿由 `audio.js` 自己显示。
     +   章节没有单独的数据，构建时从节目介绍里认：列表项开头的 `[时间]`。介绍收起时用 `hidden="until-found"`，不能给它写 `display: none`，否则页内查找找不到。查找命中时浏览器会先发 `beforematch`，按钮状态靠它同步。
-    +   点播放之前不下载音频，那之前选的位置记在脚本里，`loadedmetadata` 时再跳过去。转录稿一直露出几行，所以播放器快进入屏幕时就下载。
-    +   转录稿那一栏的状态写成 `data-peek`、`data-leaving` 属性，不要改成类名：稿子有上千行，它的祖先一换类名，浏览器要给每一行重算样式，展开的第一帧会卡 50 毫秒以上。
+    +   点播放之前不下载音频，那之前选的位置记在脚本里，`loadedmetadata` 时再跳过去。转录稿一直露出一句，所以播放器快进入屏幕时就下载。
+    +   转录稿那一栏的状态写成 `data-peek`、`data-leaving` 属性，不要改成类名：稿子有上千行，它的祖先一换类名，浏览器要给每一行重算样式，展开的第一帧会卡 50 毫秒以上。平时的那一句是另外一个元素 `.gg-audio__one`，盖在完整的稿子上，也是为了不改动各行的样式；给各行加 `content-visibility: auto` 试过，慢手机上每一帧反而更慢。
     +   从页面里拿掉的 `<audio>` 还会接着响。即时换页后要停止播放、去掉 `<source>` 再 `load()`，才会断开下载。
     +   `<source>` 加载失败的 `error` 事件不冒泡，而且每个 `<source>` 各触发一次，只有最后一个失败才算没连上。这时 `paused` 仍是 `false`，要自己调用 `pause()`。
     +   没有脚本、存档回放时显示浏览器自带的播放器。`audio.js` 没能运行时，由播放器里的一行小脚本在 4 秒后换过去。
@@ -270,4 +270,5 @@ Firefox（包括安卓上的 Fennec）也不用即时导航，用的是同一个
 - 域名：`ggame.gledos.science` 在 Cloudflare 后台挂在 Worker `ggame` 上（Workers → ggame → 设置 → 域名和路由），DNS 记录由 Cloudflare 自动管理。不写进 `wrangler.jsonc`，所以令牌不需要区域权限。
 - `workers.dev` 测试地址和预览地址都关掉了（`wrangler.jsonc` 的 `workers_dev`、`preview_urls`），地址里有账户子域；CI 日志里也会把 workers.dev 地址遮掉。
 - 区域 gledos.science 开了「始终使用 HTTPS」、最低 TLS 1.2 和 0-RTT（老访客重连少等一个来回；Cloudflare 只让不改数据的请求走 0-RTT，静态网站不怕重放），对整个区域生效，包括 media.gledos.science。压缩规则见上。没开 HSTS：网站不传账号密码，http 已经会跳到 https，HSTS 开了以后很难撤回，收益不抵风险。
+- media.gledos.science 的响应头规则（后台 → gledos.science → 规则 → 转换规则 → 修改响应头）：全部加 `X-Content-Type-Options: nosniff`；`/ggame/` 下的地址带 `?download`（问号后面只有这个词）时加 `Content-Disposition: attachment`，让浏览器保存文件而不是在标签页里打开（2026-12-24），音频播放器的下载按钮用它。
 - GitHub Pages 的备用部署在 2026-12-23 删掉了，现在只发布到 Cloudflare。上线后发现问题：在 GitHub 上 revert 那个 PR，合并后会重新部署；或者在 Cloudflare 后台把 Worker 回滚到上一个版本（Workers → ggame → 部署）。`docs/CNAME` 是 Pages 时期的文件，留着给 `scripts/check_site.py` 核对域名，不会上传到 Cloudflare。

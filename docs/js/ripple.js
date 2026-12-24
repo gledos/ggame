@@ -12,7 +12,7 @@
   const HOSTS = [
     "[data-gg-search-dialog] button", "[data-gg-search-dialog] a", "#gg-settings button", "#gg-settings label",
     ".gg-btn", ".gg-play", ".gg-text-btn", ".gg-icon-btn", ".gg-searchbar", ".gg-button-group button",
-    ".gg-audio__play", ".gg-audio__line",
+    ".gg-audio__play", ".gg-audio__line", ".gg-audio__one",
     "a.gg-tag-chip", "button.gg-tag-chip", ".gg-chip",
     ".wiki-directory li a", ".credits li > a", ".gg-tag li a",
     ".category-listing .blog-post", ".gg-listing__filter-btn", "li.gg-link-only > a",

@@ -34,6 +34,7 @@ ORIGINAL = re.compile(rf"(?<![\d:])({TIME})(?![\d:]).*?\d\s*[KMG]B")  # 1:09:21�
 # 播放器会照 type 挑能播的，所以要写明编码；Opus 在前
 AUDIO = {".webm": "audio/webm; codecs=opus", ".opus": "audio/ogg; codecs=opus", ".ogg": "audio/ogg", ".m4a": "audio/mp4; codecs=mp4a.40.2",
          ".mp3": "audio/mpeg", ".flac": "audio/flac", ".wav": "audio/wav"}
+MEDIA = "https://media.gledos.science/ggame/"
 SCRIPT = (".vtt", ".lrc")
 
 
@@ -149,7 +150,7 @@ def player(body: str, number: int) -> str:
         panel("about", "节目介绍" if chapters else "介绍", about, attrs=' hidden="until-found"')
     if script:
         src, word, note = script
-        # 稿子一开始就露出几行（data-peek），说明和搜索框在展开后才出现
+        # 稿子一开始就露出当前的一句（data-peek），说明和搜索框在展开后才出现
         panel("script", word,
               f'<div class="gg-audio__tools"><div><p class="gg-audio__note">{note + " " if note else ""}<a href="{src}">打开{word}文件</a></p>'
               f'<div class="gg-audio__find"><label class="gg-searchbar">{FIND}<input type="search" placeholder="在{word}里搜索" aria-label="在{word}里搜索" autocomplete="off"></label>'
@@ -160,6 +161,8 @@ def player(body: str, number: int) -> str:
 
     cover = f'<div class="gg-audio__cover">{img[0]}</div>' if img else ""
     total = clock(length)
+    # 媒体域名上带 ?download 的地址，Cloudflare 会让浏览器保存文件，不在标签页里播放（见 MAINTAINING.md）
+    save = f'href="{href}?download"' if href.startswith(MEDIA) and "?" not in href else f'href="{href}" target="_blank" rel="noopener"'
     group = f'<div class="gg-button-group gg-button-group--s gg-audio__toggles">{"".join(toggles)}</div>' if toggles else ""
     return (
         f'<section class="gg-audio" aria-label="音频：{name}" data-length="{length}" data-number="{number}">'
@@ -176,7 +179,7 @@ def player(body: str, number: int) -> str:
         + '<span class="gg-audio__side">' + button("gg-icon-btn gg-audio__copy", "复制当前时间的链接", COPY)
         + '<span class="gg-audio__volume">' + button("gg-icon-btn gg-audio__mute", "静音", LOUD + QUIET)
         + slider("", "音量", 'max="1"') + "</span></span></div></div>"
-        f'<div class="gg-audio__foot">{group}<a class="gg-icon-btn gg-audio__save" href="{href}" target="_blank" rel="noopener">{SAVE}<span><span>{label}</span></span></a></div>'
+        f'<div class="gg-audio__foot">{group}<a class="gg-icon-btn gg-audio__save" {save}>{SAVE}<span class="gg-audio__label"><span>{label}</span></span></a></div>'
         f'<div class="gg-audio__stage">{"".join(panels)}</div>{RESCUE}</section>')
 
 
