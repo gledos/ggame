@@ -15,7 +15,7 @@ dateCreated: "2021-11-16T11:23:26"
 > ![《机器人总动员》2026 年大陆公映海报，瓦力举着长出幼苗的靴子，和伊娃在露台上相对，写着「当世界沦为废墟 唯有爱穿越星河」](https://media.gledos.science/ggame/video/Wall-E/poster.jxl){ id="fnref:poster" width="240" data-footnote="poster" }
 > {: align=center }
 >
-> [YouTube 预告片](https://www.youtube.com/watch?v=alIq_wG9FNk){ .gg-play } [腾讯视频](https://v.qq.com/x/cover/vqeduf4egjyrc8w.html){ .gg-play } [哔哩哔哩](https://www.bilibili.com/bangumi/play/ss46263){ .gg-play }
+> [腾讯视频](https://v.qq.com/x/cover/vqeduf4egjyrc8w.html){ .gg-play } [哔哩哔哩](https://www.bilibili.com/bangumi/play/ss46263){ .gg-play }
 >
 > <div markdown=1 class="infobox">
 >
