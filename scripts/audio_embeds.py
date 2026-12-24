@@ -122,6 +122,7 @@ def player(body: str, number: int) -> str:
 
     # 介绍：认出时间和章节
     chapters: list[int] = []
+    names: list[str] = []
 
     def moment(time: str) -> tuple[str, str]:
         start = seconds(time)
@@ -134,6 +135,7 @@ def player(body: str, number: int) -> str:
         if chapters and seconds(m[2]) <= chapters[-1]:
             raise ValueError(f"音频「{text(title[1])}」的章节没有按时间排列：[{m[2]}] {text(m[3])}")
         chapters.append(seconds(m[2]))
+        names.append(escape(text(m[3])))
         return f'<li>{m[1]}<a class="gg-audio__line" {link}><time>{shown}</time><span>{m[3].strip()}</span></a>'
 
     about = CHAPTER.sub(chapter, body[end:].strip())
@@ -159,8 +161,11 @@ def player(body: str, number: int) -> str:
               f'<button type="button" class="gg-icon-btn gg-icon-btn--label gg-audio__here" hidden>{HERE}回到当前句</button>',
               attrs=" data-peek")
 
-    cover = f'<div class="gg-audio__cover">{img[0]}</div>' if img else ""
+    # 封面很小，和页面同一帧画出来，刷新时不会空一下
+    picture = re.sub(r'\sdecoding="[^"]*"', "", img[0]).replace("<img", '<img decoding="sync"', 1) if img else ""
+    cover = f'<div class="gg-audio__cover">{picture}</div>' if img else ""
     total = clock(length)
+    opening = names[0] if chapters and not chapters[0] else ""  # 开头那一章的名字先写好，免得页面打开后才冒出来
     # 媒体域名上带 ?download 的地址，Cloudflare 会让浏览器保存文件，不在标签页里播放（见 MAINTAINING.md）
     save = f'href="{href}?download"' if href.startswith(MEDIA) and "?" not in href else f'href="{href}" target="_blank" rel="noopener"'
     group = f'<div class="gg-button-group gg-button-group--s gg-audio__toggles">{"".join(toggles)}</div>' if toggles else ""
@@ -170,7 +175,7 @@ def player(body: str, number: int) -> str:
         f'<audio controls preload="none" aria-label="{name}">{sources}</audio>'
         f'<div class="gg-audio__ui">'
         + slider("gg-slider--wave gg-audio__seek", "播放进度", f'max="{length}" aria-valuetext="0:00，共 {total}"', ticks)
-        + f'<p class="gg-audio__times"><span class="gg-audio__now">0:00</span><span class="gg-audio__chapter"></span><span>{total}</span></p>'
+        + f'<p class="gg-audio__times"><span class="gg-audio__now">0:00</span><span class="gg-audio__chapter">{opening}</span><span>{total}</span></p>'
         f'<div class="gg-audio__keys"><select class="gg-icon-btn gg-audio__rate" aria-label="播放速度" title="播放速度">{RATES}</select>'
         + button("gg-icon-btn", "后退 15 秒", BACK).replace("<button", '<button data-skip="-15"')
         # 不写 title：主题会把它做成提示条，盖住下面的报错，播放时也不会跟着改字
@@ -178,7 +183,7 @@ def player(body: str, number: int) -> str:
         + button("gg-icon-btn", "前进 30 秒", AHEAD).replace("<button", '<button data-skip="30"')
         + '<span class="gg-audio__side">' + button("gg-icon-btn gg-audio__copy", "复制当前时间的链接", COPY)
         + '<span class="gg-audio__volume">' + button("gg-icon-btn gg-audio__mute", "静音", LOUD + QUIET)
-        + slider("", "音量", 'max="1"') + "</span></span></div></div>"
+        + slider("", "音量", 'max="1"').replace('<span class="gg-slider ">', '<span class="gg-slider" style="--at: 1">').replace('value="0"', 'value="1"') + "</span></span></div></div>"
         f'<div class="gg-audio__foot">{group}<a class="gg-icon-btn gg-audio__save" {save}>{SAVE}<span class="gg-audio__label"><span>{label}</span></span></a></div>'
         f'<div class="gg-audio__stage">{"".join(panels)}</div>{RESCUE}</section>')
 

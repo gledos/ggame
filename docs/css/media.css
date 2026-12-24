@@ -179,6 +179,8 @@
     scroll-margin-top: 3.4rem;   /* 从时间链接滚过来时，不被页头盖住 */
 }
 .md-typeset .gg-audio p { margin: 0; }
+/* 页面刚打开时先按没有脚本的样子排（下载按钮展开着），换过来时不要动画，否则每次刷新都看到它折叠。audio.js 准备好后加 data-ready */
+.md-typeset .gg-audio:not([data-ready]) :is(*, ::before, ::after) { transition: none !important; }
 
 .md-typeset .gg-audio__head { display: flex; align-items: center; gap: .8rem; }
 .md-typeset .gg-audio__head > div:last-child { min-width: 0; }
@@ -299,6 +301,9 @@
 .md-typeset a.gg-audio__line:focus-visible { outline-offset: -2px; }
 .md-typeset a.gg-audio__line[aria-current] { background-color: var(--gg-secondary-container); color: var(--gg-on-secondary-container); font-weight: var(--gg-weight-label); }
 .md-typeset a.gg-audio__line > time { flex: none; min-width: 2.2rem; font-size: var(--gg-font-label-m); line-height: 1.75; text-align: end; font-variant-numeric: tabular-nums; color: var(--gg-link); }
+/* 稿子通常一眨眼就到，等久了才显示「正在加载」 */
+.md-typeset .gg-audio__wait:not(:has(button)) { animation: gg-audio-wait .2s .5s backwards; }
+@keyframes gg-audio-wait { from { opacity: 0; } }
 /* 平时的那一句：单独一个元素盖在稿子上，不带时间，还没说到的颜色浅一些。
    太长时由 audio.js 跟着播放滑动：两头各有一段渐隐，停在开头、结尾时文字正好让开；关掉动效时用省略号。
    不直接改稿子里各行的样式：上千行一起重排，展开的第一帧会卡 */
