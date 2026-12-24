@@ -77,7 +77,7 @@ AB_EXTENSIONS = [Path.home() / ".agent-browser" / "extensions" / name for name i
 BLOCK_MARKERS = (
     "环境异常", "完成验证", "请完成验证", "安全验证", "人机验证", "验证码", "请登录", "登录后查看", "扫码登录", "阅读权限", "没有权限",
     "captcha", "are you a robot", "verify you are human", "just a moment", "access denied",
-    "sign in to continue", "log in to continue", "enable javascript", "403 forbidden", "404 not found",
+    "请稍候", "請稍候", "sign in to continue", "log in to continue", "enable javascript", "403 forbidden", "404 not found",
 )
 
 
@@ -160,6 +160,7 @@ AT_CHALLENGE = ("One more step", "security check", "Just a moment")  # archive.t
 AT_CHALLENGE_JS = ("!!document.querySelector('.g-recaptcha, #g-recaptcha, iframe[src*=captcha], #cf-challenge-running') || "
                    + json.dumps(AT_CHALLENGE) + ".some(t => (document.body ? document.body.innerText.slice(0, 800) : '').includes(t))")
 CAPTCHA_HOLD = 900  # 验证页最多留多久（秒）等人来点；过了还没人点，就让别的存档继续
+SITE_CHALLENGE_WAIT = 180  # 来源网页自己的人机验证最多等多久（秒）
 CAPTCHA_MARK = Path.home() / ".cache" / "ggame-archive" / "captcha"  # 文件的修改时间是这次验证出现的时间
 
 
@@ -307,6 +308,16 @@ def browser_fetch(url: str) -> bytes:
     with BrowserTab() as tab:
         tab.open(url)
         time.sleep(4)
+        start, told = time.time(), False
+        while tab.eval("!!window._cf_chl_opt"):  # Cloudflare 验证页才有这个变量；标题随浏览器语言变，不能拿来认
+            waited = time.time() - start
+            if waited > SITE_CHALLENGE_WAIT:
+                raise RuntimeError("网页停在人机验证，没有等到人来完成")
+            if waited > 8 and not told:  # 有时几秒后自己放行，不用惊动人
+                notify("请在 agent-browser 的窗口里完成网页的人机验证")
+                log("  网页要求人机验证，等你在 agent-browser 的窗口里完成……")
+                told = True
+            time.sleep(3)
         snapshot = singlefile_snapshot(tab)
         if snapshot:
             return snapshot
@@ -736,14 +747,18 @@ def process(source: Source, keys: dict, qwen: Qwen, skip_at: bool) -> None:
     ia_blocked = ia_policy in ("否", "略")
     at_blocked = at_policy in ("否", "略")
 
-    gone = False
+    gone = refused = False
     try:
         source.body, source.content_type = fetch(source.url)
     except OSError as error:
-        source.notes.append(f"原网页下载失败：{error}")
-        # 4xx 说明原网页已经不在了，archive.today 只会存下错误页
-        gone = isinstance(error, urllib.error.HTTPError) and 400 <= error.code < 500
-    if source.body is not None and not is_pdf(source.body, source.content_type) and looks_blocked(source.body):
+        code = error.code if isinstance(error, urllib.error.HTTPError) else 0
+        # 401、403 多半是拦截脚本（Cloudflare 的验证页也是 403），网页还在，换浏览器打开
+        refused = code in (401, 403)
+        # 其它 4xx 说明原网页已经不在了，archive.today 只会存下错误页
+        gone = 400 <= code < 500 and not refused
+        if not refused:
+            source.notes.append(f"原网页下载失败：{error}")
+    if refused or (source.body is not None and not is_pdf(source.body, source.content_type) and looks_blocked(source.body)):
         log(f"原网页拦截了脚本下载，改用 agent-browser 打开：{source.url}")
         try:
             rendered = browser_fetch(source.url)
@@ -753,6 +768,7 @@ def process(source: Source, keys: dict, qwen: Qwen, skip_at: bool) -> None:
             source.body = None
         if source.body is None:
             source.notes.append("原网页在浏览器里也打不开正文；Zotero 里没有本地快照，需要手动补")
+            gone = gone or refused  # 浏览器也被拒绝，archive.today 多半也只会存下错误页
         else:
             source.content_type = "text/html"
 
