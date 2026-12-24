@@ -2,6 +2,7 @@
 // 按钮、章节、进度条的 HTML 由 scripts/audio_embeds.py 在构建时写好，这里只管操作。
 //
 // - 用真正的 <audio>，锁屏后照常播放；点播放之前不下载音频（preload="none"），那之前选的位置记在 at 里。
+// - 节目介绍写在页面里，里面的 [时间] 构建时变成了链接，列表项开头的就是章节。
 // - 转录稿（.vtt）和歌词（.lrc）在第一次打开那一栏时才下载。每句是一个 #t=时间 的链接，点了跳过去，也能右键复制。
 // - 正文里写 [文字](#t=1:00:38) 也会定位到那一处；一页有几个播放器时，第二个起写 #t=1:00:38&n=2。
 // - 打开带 #t= 的网址只定位，不自动播放。
@@ -50,17 +51,18 @@
     return items;
   }
 
-  // 一栏按时间排的句子（章节、转录稿）：标出当前的，跟着滚动；读者自己滚动时停下，点「回到当前句」或跳到别处再接着跟。
+  // 按时间排的句子（章节、转录稿）：标出当前的一句。章节写在介绍里，box 传 null，只标出、不滚动。
+  // 转录稿有自己的滚动区 box，跟着滚动；读者自己滚动时停下，点「回到当前句」或跳到别处再接着跟。
   // 只滚这一栏自己，不动页面。items 是 [{ t, line }]，line 是那一句的 <a>
   function timeline(box, items, changed) {
     let current = -1, follow = true, locked = false;
-    const focusable = line => { box.querySelector('[tabindex="0"]')?.setAttribute("tabindex", "-1"); if (line) line.tabIndex = 0; };
-    for (const { line } of items) line.tabIndex = -1;  // 上千句只占一个 Tab 位，里面用方向键走
-    focusable(items[0]?.line);
+    const focusable = line => { box?.querySelector('[tabindex="0"]')?.setAttribute("tabindex", "-1"); if (line) line.tabIndex = 0; };
+    if (box) for (const { line } of items) line.tabIndex = -1;  // 上千句只占一个 Tab 位，里面用方向键走
+    if (box) focusable(items[0]?.line);
 
     function scroll(instant) {
       const line = items[Math.max(current, 0)]?.line;
-      if (!line || !box.clientHeight || box.scrollHeight <= box.clientHeight) return;
+      if (!line || !box?.clientHeight || box.scrollHeight <= box.clientHeight) return;
       const top = box.scrollTop + line.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight * .35;
       const far = Math.abs(top - box.scrollTop) > box.clientHeight * 1.5;
       box.scrollTo({ top, behavior: instant || far || still() ? "instant" : "smooth" });
@@ -70,10 +72,10 @@
       follow = false;
       changed?.();
     };
-    box.addEventListener("wheel", release, { passive: true });
-    box.addEventListener("touchmove", release, { passive: true });
-    box.addEventListener("pointerdown", e => { if (e.target === box) release(); });  // 拖滚动条
-    box.addEventListener("keydown", e => {
+    box?.addEventListener("wheel", release, { passive: true });
+    box?.addEventListener("touchmove", release, { passive: true });
+    box?.addEventListener("pointerdown", e => { if (e.target === box) release(); });  // 拖滚动条
+    box?.addEventListener("keydown", e => {
       const lines = items.filter(item => !item.line.parentElement.hidden).map(item => item.line);
       const at = lines.indexOf(document.activeElement);
       const to = { ArrowDown: at + 1, ArrowUp: at - 1, PageDown: at + 10, PageUp: at - 10, Home: 0, End: lines.length - 1 }[e.key];
@@ -98,7 +100,7 @@
         current = next;
         const line = items[current]?.line;
         line?.setAttribute("aria-current", "true");
-        if (!box.contains(document.activeElement)) focusable(line || items[0]?.line);
+        if (box && !box.contains(document.activeElement)) focusable(line || items[0]?.line);
         if (follow && !locked) scroll();
       },
     };
@@ -268,10 +270,11 @@
       const media = navigator.mediaSession;
       if (!media || session === audio) return;
       session = audio;
-      const cover = $(".gg-audio__cover img");
+      const cover = $(".gg-audio__cover img"), by = $(".gg-audio__by").cloneNode(true);
+      by.querySelectorAll("sup").forEach(note => note.remove());  // 脚注编号
       media.metadata = new MediaMetadata({
         title: $(".gg-audio__title").textContent,
-        artist: $(".gg-audio__by").textContent,
+        artist: by.textContent,
         artwork: cover?.naturalWidth ? [{ src: cover.currentSrc || cover.src, sizes: `${cover.naturalWidth}x${cover.naturalHeight}` }] : [],
       });
       for (const [name, act] of Object.entries(actions)) try { media.setActionHandler(name, act); } catch { /* 浏览器不认识这个键 */ }
@@ -283,11 +286,11 @@
     }
     audio.addEventListener("loadedmetadata", position);
 
-    // ── 章节、转录稿 ──
-    const chapters = $('[data-panel="chapters"] ol');
-    if (chapters) {
-      lists.chapters = timeline(chapters, [...chapters.querySelectorAll("a")].map(line =>
-        ({ t: Number(line.dataset.t), line, text: line.lastElementChild.textContent })));
+    // ── 介绍、转录稿 ──
+    const about = $('[data-panel="about"]');
+    const chapters = [...card.querySelectorAll('[data-panel="about"] .gg-audio__line')];
+    if (chapters.length) {
+      lists.chapters = timeline(null, chapters.map(line => ({ t: Number(line.dataset.t), line, text: line.lastElementChild.textContent })));
     }
 
     let loading;
@@ -379,12 +382,14 @@
       for (const other of card.querySelectorAll(".gg-audio__toggles button")) {
         const chosen = other === button && on;
         other.setAttribute("aria-expanded", String(chosen));
-        document.getElementById(other.getAttribute("aria-controls")).hidden = !chosen;
+        const panel = document.getElementById(other.getAttribute("aria-controls"));
+        panel.hidden = chosen ? false : panel === about ? "until-found" : true;  // 收起的介绍仍能用页内查找找到
       }
       if (!on) return;
       if (panel === script) loadScript().then(() => lists.script?.resume(true));
-      else lists.chapters.resume(true);
     }
+    // 页内查找、脚注的返回箭头落到收起的介绍里时，浏览器会自己展开它，按钮跟着变
+    about?.addEventListener("beforematch", () => open($(`[aria-controls="${about.id}"]`), true));
     for (const button of card.querySelectorAll(".gg-audio__toggles button")) {
       button.addEventListener("click", () => open(button, button.getAttribute("aria-expanded") !== "true"));
     }
@@ -425,8 +430,8 @@
     const link = e.target.closest?.('a[href*="#t="]');
     if (!link || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.pathname !== location.pathname || link.host !== location.host) return;
     const inside = players.find(p => p.card.contains(link));
-    if (inside) inside.go(Number(link.dataset.t));  // 稿子里的句子用精确到毫秒的时间
-    const player = inside || locate(link.hash);
+    if (inside && link.dataset.t) inside.go(Number(link.dataset.t));  // 稿子里的句子用精确到毫秒的时间
+    const player = link.dataset.t && inside || locate(link.hash);
     if (!player) return;
     e.preventDefault();
     e.stopPropagation();  // 主题会把它当成页内锚点

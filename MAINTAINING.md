@@ -95,6 +95,7 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
     +   用自动化浏览器测试时，YouTube 只给前 60 秒左右的画面，从 65 秒开始会一直黑屏（2026-12）。测播放用从头开始的视频，或用普通浏览器。
 +   音频播放器 `.gg-audio`（`scripts/audio_embeds.py`、`docs/js/audio.js`、`docs/css/media.css`）：播客和音乐共用。条目里是一个只有普通链接的 `<div class="gg-audio" markdown>`（写法见写作规范的「音频」），构建时排成播放器，订阅和 Markdown 导出里仍是原来的链接。遍历页面和报错的代码与视频共用（`video_embeds.py` 的 `embed_pages()`），进度条和音量是 `md3.css` 的 `.gg-slider`。改动时注意：
     +   用真正的 `<audio>`，不用 `<video>` 加字幕：Chrome 不给纯音频显示字幕，手机锁屏后视频多半会停。转录稿由 `audio.js` 自己显示。
+    +   章节没有单独的数据，构建时从节目介绍里认：列表项开头的 `[时间]`。介绍收起时用 `hidden="until-found"`，不能给它写 `display: none`，否则页内查找找不到。查找命中时浏览器会先发 `beforematch`，按钮状态靠它同步。
     +   点播放之前不下载音频，那之前选的位置记在脚本里，`loadedmetadata` 时再跳过去。转录稿也在第一次打开时才下载。
     +   从页面里拿掉的 `<audio>` 还会接着响。即时换页后要停止播放、去掉 `<source>` 再 `load()`，才会断开下载。
     +   `<source>` 加载失败的 `error` 事件不冒泡，而且每个 `<source>` 各触发一次，只有最后一个失败才算没连上。这时 `paused` 仍是 `false`，要自己调用 `pause()`。

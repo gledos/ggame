@@ -1,13 +1,16 @@
 """把音频排成播放器（构建后运行）。
 
 条目里写的是一个 <div class="gg-audio" markdown>，里面只有普通的 Markdown（写法见 docs/mkdocs/写作规范.md「音频」）：
-封面图片（可省略）、一行粗体标题、一行来源、几个文件链接，最后是章节时间轴（可省略）。订阅、Markdown 导出里就是这些内容。
+封面图片（可省略）、一行粗体标题、一行来源、几个文件链接，后面的全是节目介绍（可省略）。订阅、Markdown 导出里就是这些内容。
 
 这里按扩展名认出链接：
 - 写着时长和大小的那个音频是供下载的原件；其它音频给播放器用，Opus 排在前面，浏览器不支持时用下一个。只有一个音频时两用。
 - .vtt、.lrc 是转录稿或歌词，按钮上的字就是链接文字，链接的标题（引号里的字）是稿子的说明。
 
-按钮、章节都在构建时写进 HTML，页面打开时不会跳动；js/audio.js 只管点击，点播放之前不下载音频。
+介绍里方括号括起来的时间（[1:00:38]）变成能点的跳转；写在列表项开头的同时是章节，进度条上的缺口、当前章节名都从这里来。
+介绍收起时用 hidden="until-found"，浏览器的页内查找仍能找到里面的字。
+
+按钮、介绍都在构建时写进 HTML，页面打开时不会跳动；js/audio.js 只管点击，点播放之前不下载音频。
 每个播放器里都放着浏览器自带的 <audio controls>：没有脚本、存档回放、或脚本 4 秒还没接手时，由 css/media.css 换成它。
 
 须放在 Pagefind 和 feed_fulltext.py 之后，理由和 video_embeds.py 一样。写法不对时让构建失败。
@@ -24,6 +27,9 @@ START = '<div class="gg-audio">'
 BLOCK = re.compile(re.escape(START) + r"((?:(?!</?div\b).)*)</div>", re.S)  # 里面不能再有 <div>
 LINK = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.S)
 TIME = r"(?:\d+:)?\d{1,2}:\d{2}"
+MARK = re.compile(rf"\[({TIME})\]")
+# 章节：列表项开头的 [时间] 和后面的标题；标题后面的脚注、链接留在外面
+CHAPTER = re.compile(rf"<li>(\s*(?:<p>)?)\s*\[({TIME})\]\s*((?:(?!</?(?:a|sup|p|li|ul|ol|br)\b).)+)", re.S)
 ORIGINAL = re.compile(rf"(?<![\d:])({TIME})(?![\d:]).*?\d\s*[KMG]B")  # 1:09:21，101.3 MB
 # 播放器会照 type 挑能播的，所以要写明编码；Opus 在前
 AUDIO = {".webm": "audio/webm; codecs=opus", ".opus": "audio/ogg; codecs=opus", ".ogg": "audio/ogg", ".m4a": "audio/mp4; codecs=mp4a.40.2",
@@ -85,10 +91,13 @@ def player(body: str, number: int) -> str:
         raise ValueError("音频缺少标题：单独一段，写成 **标题**")
     name = escape(text(title[1]))
 
-    playable, original, script = [], None, None
-    for attrs, inner in LINK.findall(body):
+    playable, original, script, end = [], None, None, 0
+    for link in LINK.finditer(body):
+        attrs, inner = link.groups()
         href = re.search(r'\shref="([^"]*)"', attrs)
         kind = PurePosixPath(urlsplit(unescape(href[1])).path).suffix.lower() if href else ""
+        if kind in SCRIPT or kind in AUDIO:
+            end = body.index("</p>", link.end()) + 4  # 文件链接那一段到这里为止，后面是介绍
         if kind in SCRIPT:
             note = re.search(r'\stitle="([^"]*)"', attrs)
             script = href[1], escape(text(inner)), note[1] if note else ""
@@ -105,29 +114,39 @@ def player(body: str, number: int) -> str:
     sources = "".join(f'<source src="{src}" type="{escape(AUDIO[k])}">'
                       for src, k in sorted(playable or [(href, kind)], key=lambda item: order.index(item[1])))
 
-    # 来源：标题后面、不含文件链接的段落
-    by = "".join(p for p in re.findall(r"<p>(.*?)</p>", body[title.end():], re.S)
+    # 来源：标题和文件链接之间的段落
+    by = "".join(p for p in re.findall(r"<p>(.*?)</p>", body[title.end():end], re.S)
                  if not any(f'href="{u}"' in p for u in (href, script and script[0], *(s for s, _ in playable))))
-    chapters = []
-    for item in re.findall(r"<li>(.*?)</li>", body, re.S):
-        m = re.fullmatch(rf"({TIME})\s+(.+)", text(item))
-        if not m or seconds(m[1]) >= length or (chapters and seconds(m[1]) <= chapters[-1][0]):
-            raise ValueError(f"音频「{text(title[1])}」的章节「{text(item)}」要写成「12:34 标题」，按时间排列，不超过总时长")
-        chapters.append((seconds(m[1]), escape(m[2])))
-
     many = f"&amp;n={number}" if number > 1 else ""  # 一页里第二个以后的播放器，时间链接要带上编号
-    ticks = "".join(f'<span class="gg-slider__tick" style="--tick:{start / length:.5f}"></span>' for start, _ in chapters if start)
+
+    # 介绍：认出时间和章节
+    chapters: list[int] = []
+
+    def moment(time: str) -> tuple[str, str]:
+        start = seconds(time)
+        if start >= length:
+            raise ValueError(f"音频「{text(title[1])}」的介绍里，[{time}] 超过了总时长")
+        return f'href="#t={clock(start)}{many}" data-t="{start}"', clock(start)
+
+    def chapter(m: re.Match) -> str:
+        link, shown = moment(m[2])
+        if chapters and seconds(m[2]) <= chapters[-1]:
+            raise ValueError(f"音频「{text(title[1])}」的章节没有按时间排列：[{m[2]}] {text(m[3])}")
+        chapters.append(seconds(m[2]))
+        return f'<li>{m[1]}<a class="gg-audio__line" {link}><time>{shown}</time><span>{m[3].strip()}</span></a>'
+
+    about = CHAPTER.sub(chapter, body[end:].strip())
+    about = MARK.sub(lambda m: "<a {}>{}</a>".format(*moment(m[1])), about)
+    ticks = "".join(f'<span class="gg-slider__tick" style="--tick:{start / length:.5f}"></span>' for start in chapters if start)
     toggles, panels = [], []
 
-    def panel(key: str, label: str, inner: str) -> None:
+    def panel(key: str, label: str, inner: str, hidden: str = "hidden") -> None:
         ident = f"gg-audio-{number}-{key}"
         toggles.append(f'<button type="button" aria-expanded="false" aria-controls="{ident}">{label}</button>')
-        panels.append(f'<div class="gg-audio__panel" id="{ident}" data-panel="{key}" hidden>{inner}</div>')
+        panels.append(f'<div class="gg-audio__panel" id="{ident}" data-panel="{key}" {hidden}>{inner}</div>')
 
-    if chapters:
-        rows = "".join(f'<li><a class="gg-audio__line" href="#t={clock(start)}{many}" data-t="{start}">'
-                       f"<time>{clock(start)}</time><span>{words}</span></a></li>" for start, words in chapters)
-        panel("chapters", "章节", f'<ol class="gg-audio__list" aria-label="章节">{rows}</ol>')
+    if about:
+        panel("about", "节目介绍" if chapters else "介绍", about, 'hidden="until-found"')
     if script:
         src, word, note = script
         panel("script", word,
