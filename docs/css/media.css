@@ -231,9 +231,17 @@
 .md-typeset .gg-audio__save::before, .md-typeset .gg-audio__save::after { content: none !important; }   /* 已经有下载图标，不再加文件类型和外链箭头 */
 .md-typeset .gg-audio__save svg { flex: none; fill: currentcolor; }
 
-/* 章节、转录稿：各有自己的滚动区，不把页面撑长 */
+/* 节目介绍照正文排，全部展开；转录稿很长，有自己的滚动区 */
 .md-typeset .gg-audio__panel { position: relative; margin-top: .6rem; }
-.md-typeset .gg-audio__panel[hidden], .md-typeset .gg-audio__here[hidden] { display: none; }
+.md-typeset .gg-audio__panel[hidden=until-found] { margin: 0; padding: 0; }   /* 收起但能被页内查找找到，不能写 display: none */
+.md-typeset :is(.gg-audio__panel, .gg-audio__here)[hidden]:not([hidden=until-found]) { display: none; }
+.md-typeset .gg-audio__panel[data-panel=about]:not([hidden]) { padding: .8rem; border-radius: var(--gg-radius-m); background-color: var(--md-default-bg-color); font-size: var(--gg-font-body-m); }
+.md-typeset .gg-audio__panel[data-panel=about] > * { margin-block: .8em; }
+.md-typeset .gg-audio__panel[data-panel=about] > :first-child { margin-top: 0; }
+.md-typeset .gg-audio__panel[data-panel=about] > :last-child { margin-bottom: 0; }
+/* 章节：一行行的，当前的那行底色两边比文字宽 */
+.md-typeset .gg-audio__panel[data-panel=about] > :is(ul, ol):has(> li .gg-audio__line) { margin-inline: -.4rem; list-style: none; }
+.md-typeset .gg-audio .gg-audio__panel[data-panel=about] li:has(.gg-audio__line) { margin: 0; }
 .md-typeset .gg-audio ol.gg-audio__list {   /* 主题给 ol、li 加的缩进优先级较高 */
     max-height: min(18rem, 55vh);
     margin: 0;
@@ -282,5 +290,5 @@
 .md-typeset .gg-audio > audio { display: none; width: 100%; margin-top: .6rem; }
 :is(html:is(.no-js, [data-gg-archive]) .gg-audio, .gg-audio--raw) > audio { display: block !important; }
 :is(html:is(.no-js, [data-gg-archive]) .gg-audio, .gg-audio--raw) :is(.gg-audio__ui, .gg-audio__toggles, .gg-audio__find, .gg-audio__here) { display: none !important; }
-:is(html:is(.no-js, [data-gg-archive]) .gg-audio, .gg-audio--raw) .gg-audio__panel { display: block !important; }
-:is(html:is(.no-js, [data-gg-archive]) .gg-audio, .gg-audio--raw) .gg-audio__line { pointer-events: none; }
+:is(html:is(.no-js, [data-gg-archive]) .gg-audio, .gg-audio--raw) .gg-audio__panel { display: block !important; content-visibility: visible !important; }
+:is(html:is(.no-js, [data-gg-archive]) .gg-audio, .gg-audio--raw) .gg-audio__panel a[href^="#t="] { pointer-events: none; }
