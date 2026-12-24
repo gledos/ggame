@@ -284,6 +284,14 @@ rt {
     clear: right;
 }
 
+/* 主题让列表整块绕开侧边栏（display: flow-root），列表比侧边栏长时，下半截也一直是窄的。
+   改成 block，侧边栏结束后恢复整行宽度，和段落一样。只改侧边栏后面的普通列表，带类名的组件不动。 */
+.md-typeset :is(details, .admonition).inline.end ~ :is(ul, ol):not([class], [hidden]),
+.md-typeset :is(details, .admonition).inline.end ~ :is(ul, ol) :is(ul, ol):not([class], [hidden]) {
+    display: block;
+    padding-block: 0.1px;   /* 挡住外边距合并，列表上下的间距才和 flow-root 时一样 */
+}
+
 /* 侧边栏的展开箭头与标题文字垂直居中 */
 .md-typeset details.inline.end > summary::after {
     top: 50%;
