@@ -74,7 +74,7 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
     +   两张图位置、大小略有出入时自动对齐，并裁掉多出的边：`docs/js/image-align.js` 在后台线程里比较边缘，鼠标移上去就开始算。像素画（`style="image-rendering: pixelated"`）不对齐，按整数倍放大。
     +   「AI 增强」用 `@websr/webgl` 0.1.0 和它的 `websr/cnn-s` 模型（都是 MIT，共约 100 KB，放在 `docs/js/vendor/`），点了才下载，在读者自己的显卡上算，图片不会上传。单张图切成横条、滚到附近才算，对照图整张算。不支持 WebGL2 浮点画布的设备、放大不到 1.25 倍的图、矢量图、像素画和读不了像素的外站图片都不显示这个按钮。库的作者说明它很新、不建议用于正式环境，升级后在手机和电脑上都试一遍。
     +   透明、边缘又暗得和黑幕混在一起的图垫浅色底板（`plate()`），边缘亮的和不透明的不垫。条目用 `data-logo-bg` 或亮暗两版标志（`#only-light`、`.only-light`）指定过的，按指定的来。
-    +   打开、关闭时图片从原位置飞过去（MD3 的容器变换），开启减少动效时不飞。「AI 增强」的加载动画和换页的是同一个（`transition.js` 的 `ggMorphKeyframes`）。
+    +   打开、关闭时图片从原位置飞过去（MD3 的容器变换），开启减少动效时不飞。「AI 增强」按钮里的加载动画和换页的是同一个（`transition.js` 的 `ggBtnLoading()`，视频、音频的播放按钮也用它）。
     +   键盘：←→ 换组，↑↓ 在切换模式里换前后，Esc 关闭，Tab 只在查看器里转，关闭后焦点回到原图。
     +   改动后至少看炉石传说（对照图多）、Dota 2（两张比例不同）、元气骑士（像素画、透明图）、赛马娘（长截图），桌面和手机宽度、Chrome、Safari、Firefox 都要看。
 +   灯箱来源脚注：图片加 `{data-footnote="标签"}`，标签与本页的 `[^标签]` 对应。如果正文中没有引用这条脚注，给第一张引用它的图片加 `id="fnref:标签"` 供脚注回跳。`docs/js/lightbox-footnotes.js` 每次换页后按脚注列表给说明加上编号，写进 `data-title`，图片查看器和 GLightbox 都读它；点编号时先关闭再跳到脚注。升级后检查 GLightbox 的 `data-title`、`.gclose` 和脚注的 `fn:` 锚点。
@@ -93,6 +93,15 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
     +   不看 `load` 事件：连不上时浏览器也会触发它，播放器里有一张图卡住时又迟迟不来。改为点击后每半秒发一次 YouTube IFrame API 的 `listening` 消息，有回音才露出播放器。10 秒没有回音，就在视频框里提示可能被 GFW 屏蔽，并继续等，收到回音再撤掉提示。连上但不让播的视频也有回音，不会误报。YouTube 若改了消息格式，所有视频都会误报，先查这里。提示链接的条目写在 `video_embeds.py` 的 `GFW`，条目改名时构建会失败。
     +   即时换页会连正文一起撤掉播放器，整页跳转和往返缓存由 `pagehide` 处理。
     +   用自动化浏览器测试时，YouTube 只给前 60 秒左右的画面，从 65 秒开始会一直黑屏（2026-12）。测播放用从头开始的视频，或用普通浏览器。
++   音频播放器 `.gg-audio`（`scripts/audio_embeds.py`、`docs/js/audio.js`、`docs/css/media.css`）：播客和音乐共用。条目里是一个只有普通链接的 `<div class="gg-audio" markdown>`（写法见写作规范的「音频」），构建时排成播放器，订阅和 Markdown 导出里仍是原来的链接。遍历页面和报错的代码与视频共用（`video_embeds.py` 的 `embed_pages()`），进度条和音量是 `md3.css` 的 `.gg-slider`。改动时注意：
+    +   用真正的 `<audio>`，不用 `<video>` 加字幕：Chrome 不给纯音频显示字幕，手机锁屏后视频多半会停。转录稿由 `audio.js` 自己显示。
+    +   点播放之前不下载音频，那之前选的位置记在脚本里，`loadedmetadata` 时再跳过去。转录稿也在第一次打开时才下载。
+    +   从页面里拿掉的 `<audio>` 还会接着响。即时换页后要停止播放、去掉 `<source>` 再 `load()`，才会断开下载。
+    +   `<source>` 加载失败的 `error` 事件不冒泡，而且每个 `<source>` 各触发一次，只有最后一个失败才算没连上。这时 `paused` 仍是 `false`，要自己调用 `pause()`。
+    +   没有脚本、存档回放时显示浏览器自带的播放器。`audio.js` 没能运行时，由播放器里的一行小脚本在 4 秒后换过去。
+    +   iPhone 锁屏上，设了上一首、下一首就不显示快退、快进，所以不用它们切换章节（2026-12 没有在实机上核对）。
+    +   `.vtt`、`.lrc` 由 `_headers` 按纯文本加 UTF-8 发送，点开能直接看。
+    +   测试页是 `docs/mkdocs/测试/音频.md`。
 +   条目里少量专用样式也收进了 `md3.css`，不要再在条目里写 `<style>`：讲座幻灯片转写 `.gg-slide`（第一段是页眉），法规来源的红色天平图标 `:material-scale-balance:{ .gg-law }`（颜色是 `--gg-error`，和危险类提示框同色），透明图垫底色 `.off-glb`（在 `base.css`）。
 +   致谢页（`docs/mkdocs/致谢.md`）的列表样式在 `docs/css/credits.css`：每节一块面板，图标放在该节颜色的圆形里。
 +   最近更新和板块列表的样式在 `docs/css/category-listing.css`，板块图标沿用 `css/nav-icons.css` 的 `.gg-nav-icon`。板块首页在 `## 条目清单` 下面直接写 `{{ blog_content 文件夹名 }}`，不再套提示框，构建时生成下面这些：
@@ -171,7 +180,7 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 
 Firefox（包括安卓上的 Fennec）也不用即时导航，用的是同一个条件。即时导航用 `DOMParser` 解析新页面，里面的 `<style>@import` 不会加载，Firefox 却把这张空样式表按文字内容缓存下来；之后只要整页加载一次（链接到 `/index.html`、刷新），全站样式就都是空的，页头图标撑满屏幕。在 Firefox 162 用两个只有一行 `@import` 的网页就能重现。要重试时，从条目清单点进条目，再点到首页，看样式还在不在。
 
-自定义脚本只在整页加载时运行一次，换页后要重新处理新正文的，都订阅主题的 `document$`（每次换页后触发，首次加载也触发一次）：`category-listing.js`、`sidebar-wrap.js`、`media-polyfill.js`、`nav-lazy.js`、`heimu.js`、`link-icons.js`、`image-alpha.js`。网址里已经是同一个 #锚点时，主题不再滚动；直接打开带 #锚点 的网址、加载稍慢时，主题会停在页首。两处都由 `same-anchor.js` 补上。新写的脚本也要这样做。搜索结果在 Shadow DOM 里，主题认不出来，`search.js` 代为点一个页面里的链接，让它也走局部更新。
+自定义脚本只在整页加载时运行一次，换页后要重新处理新正文的，都订阅主题的 `document$`（每次换页后触发，首次加载也触发一次）：`category-listing.js`、`sidebar-wrap.js`、`media-polyfill.js`、`nav-lazy.js`、`heimu.js`、`link-icons.js`、`image-alpha.js`、`video.js`、`audio.js`。网址里已经是同一个 #锚点时，主题不再滚动；直接打开带 #锚点 的网址、加载稍慢时，主题会停在页首。两处都由 `same-anchor.js` 补上。新写的脚本也要这样做。搜索结果在 Shadow DOM 里，主题认不出来，`search.js` 代为点一个页面里的链接，让它也走局部更新。
 
 转场在 `docs/js/transition.js` 和 `docs/css/transition.css`：点下链接后 80 毫秒新页面还没到，就在当前页面屏幕里随机挑一部分词和图片视频，用黑条从左到右涂掉（暗色主题涂成浅灰），从上往下扫过去；新页面到了，涂黑的旧正文被换掉，新正文淡入。挑词用浏览器的 `Intl.Segmenter` 分词，中日英都按整词涂，不会只涂半个词；不支持的旧浏览器按英文单词、中文每两字一段。每个词有 `START_CHANCE`（20%）的机会开始涂，涂了以后下一个词有 `GO_ON_CHANCE`（55%）的机会接着涂，遇到标点停；图片视频按 `MEDIA_CHANCE`（50%）整块涂，三个比例都在脚本开头。新页面来得更快（网速快、或鼠标悬停时已经预先下载）就直接换上，没有动画。黑条的位置是脚本量出来的，只量屏幕里的部分，最多 800 条。开始涂黑 1.5 秒后（`LOADING_DELAY`）新页面还没到，旧正文连同黑条淡出，正文中间出现 MD3 Expressive 的加载动画：一个图形边转边变，七种形状、四种颜色（和板块分组同色相，更鲜亮）。形状是极坐标曲线 `r(θ) = a + b·cos(nθ) + c·cos(2nθ)`，系数在 `transition.js` 的 `SHAPES` 里，第一次用到时由浏览器算出关键帧；速度、大小、颜色在 `transition.css`「加载动画」一节。代码随页面一开始就加载好，网络慢时不用再下载东西。正在涂黑的旧正文带 `gg-redacting`（出现加载动画后再加 `gg-waiting`），淡入的样式不能套到它身上，否则旧正文会先透明再淡入，看起来闪一下。系统或阅读设置开启「减少动效」时跳过涂黑和淡入。
 

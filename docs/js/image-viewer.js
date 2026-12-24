@@ -158,21 +158,9 @@
   function busy(on) {
     const b = dlg.querySelector(".ai-on");
     if (!b) return;
-    if (window.ggMorphKeyframes && !document.getElementById("gg-loading-morph")) {
-      const s = el("style", "", "@keyframes gg-loading-morph{" + window.ggMorphKeyframes() + "}");
-      s.id = "gg-loading-morph";
-      document.head.append(s);
-    }
     b.setAttribute("aria-busy", String(on));
     b.querySelector(".gg-btn-loading")?.remove();
-    if (on) {
-      const o = el("span", "gg-btn-loading"),
-        m = el("span");
-      m.append(el("span"));
-      o.append(m);
-      o.setAttribute("aria-hidden", "true");
-      b.append(o);
-    }
+    if (on) window.ggBtnLoading(b);
     dlg.querySelector(".live").textContent = on ? "正在增强" : "";
   }
   // 单张图：切成横条盖在原图上，滚到附近才算。算好的压成小图存着，再次滚到或再点「AI 增强」直接用

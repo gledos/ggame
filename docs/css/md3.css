@@ -272,6 +272,9 @@
     transition: background-color var(--gg-motion-fast), border-radius var(--gg-motion-shape);
 }
 
+/* 写成 <button> 的图标按钮（图片查看器、音频播放器） */
+.md-typeset :where(button).gg-icon-btn { flex: none; padding: 0; border: 0; font: inherit; cursor: pointer; }
+.md-typeset .gg-icon-btn[aria-disabled=true] { opacity: .38; cursor: default; }
 .md-typeset .gg-icon-btn:is(:hover, :focus-visible) { color: var(--gg-on-secondary-container); background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); }
 .md-typeset .gg-icon-btn .twemoji { display: contents; }
 .md-typeset .gg-icon-btn svg { width: 1rem; height: 1rem; max-height: none; fill: currentcolor; }
@@ -385,7 +388,8 @@
 .md-typeset .gg-button-group button:first-child { border-radius: calc(var(--gg-btn-m) / 2) var(--gg-radius-s) var(--gg-radius-s) calc(var(--gg-btn-m) / 2); }
 .md-typeset .gg-button-group button:last-child { border-radius: var(--gg-radius-s) calc(var(--gg-btn-m) / 2) calc(var(--gg-btn-m) / 2) var(--gg-radius-s); }
 .md-typeset .gg-button-group button:hover { background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); }
-.md-typeset .gg-button-group button[aria-pressed=true] { border-radius: calc(var(--gg-btn-m) / 2); --gg-fill: var(--gg-primary); color: var(--gg-on-primary); }
+.md-typeset .gg-button-group button:is([aria-pressed=true], [aria-expanded=true]) { border-radius: calc(var(--gg-btn-m) / 2); --gg-fill: var(--gg-primary); color: var(--gg-on-primary); }
+.md-typeset .gg-button-group button:only-child { border-radius: calc(var(--gg-btn-m) / 2); }
 /* 按下时角变方一点 */
 .md-typeset .gg-button-group button:active { border-radius: var(--gg-radius-s); }
 
@@ -397,6 +401,65 @@
 .md-typeset .gg-sort-arrow { flex: none; width: .9rem; height: .9rem; margin-left: .25rem; fill: currentcolor; transition: transform var(--gg-motion-shape); }
 .md-typeset .gg-button-group button:not([aria-pressed=true]) .gg-sort-arrow { display: none; }
 .md-typeset .gg-button-group button[data-ascending] .gg-sort-arrow { transform: rotate(180deg); }
+
+/* -------------------- 滑块（.gg-slider） --------------------
+   MD3 滑块：竖条把手，两边各留一点空；按住时把手变细。底下是 <input type="range">，键盘和读屏软件照常能用。
+   脚本更新 --at（滑到几成，0～1）和 --buffered（已缓冲到几成）。HTML 见 scripts/audio_embeds.py 的 slider()。
+   .gg-slider--wave：MD3 Expressive 的波浪进度条，祖先带 .gg-audio--moving 时前半段变成流动的波浪。 */
+.md-typeset .gg-slider {
+    --at: 0;
+    --buffered: 0;
+    --gg-slider-x: calc(var(--at) * (100% - 4px));   /* 把手左缘；把手宽 4px */
+    position: relative;
+    display: block;
+    height: 1.8rem;
+    color: var(--gg-primary);
+}
+.md-typeset .gg-slider > span { position: absolute; top: calc(50% - 2px); height: 4px; pointer-events: none; }
+.md-typeset .gg-slider__rest {
+    inset-inline: 0;
+    background: linear-gradient(to right, color-mix(in srgb, currentcolor 50%, var(--gg-secondary-container)) calc(var(--buffered) * 100%), color-mix(in srgb, currentcolor 22%, var(--gg-secondary-container)) 0);
+    clip-path: inset(0 0 0 min(100%, var(--gg-slider-x) + 8px) round 2px);
+}
+.md-typeset .gg-slider__done { left: 0; width: max(0px, var(--gg-slider-x) - 4px); border-radius: 2px; background: currentcolor; }
+.md-typeset .gg-slider > .gg-slider__tick { left: calc(var(--tick) * (100% - 4px)); width: 4px; background: var(--gg-slider-gap, var(--gg-surface-container-low)); }
+.md-typeset .gg-slider > input {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: none;
+    border-radius: var(--gg-radius-s);
+    cursor: pointer;
+    touch-action: pan-y;
+}
+.md-typeset .gg-slider > input::-webkit-slider-thumb { appearance: none; width: 4px; height: 1.2rem; border: 0; border-radius: 2px; background: var(--gg-primary); transition: transform var(--gg-motion-fast); }
+.md-typeset .gg-slider > input::-moz-range-thumb { width: 4px; height: 1.2rem; border: 0; border-radius: 2px; background: var(--gg-primary); transition: transform var(--gg-motion-fast); }
+.md-typeset .gg-slider > input:active::-webkit-slider-thumb { transform: scaleX(.5); }
+.md-typeset .gg-slider > input:active::-moz-range-thumb { transform: scaleX(.5); }
+.md-typeset .gg-slider > input:focus-visible { outline: var(--gg-focus-ring); outline-offset: 2px; }
+
+/* 波浪画在 ::before 上、比轨道宽一个波长，只做平移，由显卡合成，不必每帧重画。
+   要流动时直线淡出、波浪淡入 */
+.md-typeset .gg-slider--wave > .gg-slider__tick { top: calc(50% - 6px); height: 12px; }
+.md-typeset .gg-slider--wave > .gg-slider__done { top: calc(50% - 6px); height: 12px; overflow: hidden; border-radius: 0; background: none; }
+.md-typeset .gg-slider--wave > .gg-slider__done::before,
+.md-typeset .gg-slider--wave > .gg-slider__done::after { content: ""; position: absolute; background: currentcolor; transition: opacity .3s; }
+.md-typeset .gg-slider--wave > .gg-slider__done::after { inset: 4px 0; border-radius: 2px; }
+.md-typeset .gg-slider--wave > .gg-slider__done::before {
+    inset: 0 0 0 -32px;
+    opacity: 0;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 12'%3E%3Cpath d='M-16 6Q-8 12 0 6T16 6 32 6 48 6' fill='none' stroke='%23000' stroke-width='4'/%3E%3C/svg%3E") 0 0 / 32px 12px repeat-x;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 12'%3E%3Cpath d='M-16 6Q-8 12 0 6T16 6 32 6 48 6' fill='none' stroke='%23000' stroke-width='4'/%3E%3C/svg%3E") 0 0 / 32px 12px repeat-x;
+}
+@media (prefers-reduced-motion: no-preference) {
+    html:not([data-gg-reduce]) .gg-audio--moving .gg-slider--wave > .gg-slider__done::after { opacity: 0; }
+    html:not([data-gg-reduce]) .gg-audio--moving .gg-slider--wave > .gg-slider__done::before { opacity: 1; animation: gg-slider-wave 1.6s linear infinite; }
+}
+@keyframes gg-slider-wave { to { transform: translateX(32px); } }
+@media (forced-colors: active) { .md-typeset .gg-slider > span { forced-color-adjust: none; } }
 
 /* -------------------- 标签（.gg-tag-chip） --------------------
    全站的标签都用这一种：条目标题下（overrides/partials/tags.html）、标签页的筛选标签（scripts/tags_page.py）、

@@ -399,7 +399,7 @@ extra_css:
 - "css/tags.css"               # 标签页
 - "css/custom_admonitions.css" # 自定义 Admonitions
 - "css/external_link_icon.css" # 外链
-- "css/media.css"              # 信息框的播放按钮、点击后加载的视频；写在外链图标后面
+- "css/media.css"              # 信息框的播放按钮、点击后加载的视频、音频播放器；写在外链图标后面
 - "css/footnotes.css"          # 脚注 CSS
 - "css/search.css"             # 页头的搜索按钮
 - "css/transition.css"         # 换页时涂黑当前页、新页淡入；黑幕
@@ -426,6 +426,7 @@ extra_javascript:
 - js/image-compare.js          # 页面里有图像比较滑块时才加载 img-comparison-slider，写法见 docs/mkdocs/图像比较滑块.md
 - js/image-viewer.js           # 图片查看器：放大、前后对照、AI 增强，说明见 MAINTAINING.md
 - js/video.js                  # .gg-video：点了封面才连接 YouTube，说明见 MAINTAINING.md
+- js/audio.js                  # .gg-audio：播客、音乐的播放器和同步转录稿，说明见 MAINTAINING.md
 - js/details-toggle.js         # 「全部展开 / 全部收起」：一次开合一节里的提示框，写法见 MAINTAINING.md
 - js/media-polyfill.js         # JPEG XL、AV1 视频的回退（jxl-rs-polyfill、ogv.js，放在 media.gledos.science/lib/）
 - js/lightbox-footnotes.js    # 灯箱说明里的图片来源脚注

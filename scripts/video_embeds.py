@@ -11,6 +11,7 @@
 
 import os
 import re
+from collections.abc import Callable
 from html import escape, unescape
 from pathlib import Path
 from urllib.parse import parse_qs, quote, urlsplit
@@ -66,31 +67,41 @@ def card(match: re.Match, gfw: str) -> str:
             f'<a class="gg-text-btn gg-video__open" href="{href}">{OPEN}在 YouTube 打开</a></div></div></div>')
 
 
-def main() -> None:
-    if not GFW.is_file():
-        raise SystemExit(f"video_embeds：找不到 {GFW.relative_to(SITE)}，条目改名后要一起改 scripts/video_embeds.py")
-    pages = videos = 0
+def embed_pages(name: str, what: str, count: Callable[[str], int], convert: Callable[[str, Path], tuple[str, int]], rule: str) -> None:
+    """逐页把条目里的写法换成排好的组件，audio_embeds.py 也用它。count 数出一页里有几处，convert 返回改好的 HTML 和改了几处。
+    写法不对（convert 抛出 ValueError，或有几处没认出来）时列出页面，让构建失败。"""
+    pages = done = 0
     wrong = []
     for page in sorted(SITE.rglob("*.html")):
         html = page.read_text(encoding="utf-8")
-        total = len(ANY.findall(html))
+        total = count(html)
         if not total:
             continue
-        gfw = quote(os.path.relpath(GFW, page.parent))
         try:
-            html, n = VIDEO.subn(lambda m: card(m, gfw), html)
+            html, n = convert(html, page)
         except ValueError as error:
             wrong.append(f"{page.relative_to(SITE)}：{error}")
             continue
         if n != total:
-            wrong.append(f"{page.relative_to(SITE)}：有 {total - n} 个 .gg-video 没有独占一段")
+            wrong.append(f"{page.relative_to(SITE)}：有 {total - n} 处{what}没认出来，{rule}")
             continue
         page.write_text(html, encoding="utf-8")
         pages += 1
-        videos += n
+        done += n
     if wrong:
-        raise SystemExit("video_embeds：写法见 docs/mkdocs/写作规范.md「视频」\n" + "\n".join(wrong))
-    print(f"video_embeds：{pages} 页，{videos} 个点击后加载的视频")
+        raise SystemExit(f"{name}：写法见 docs/mkdocs/写作规范.md「{what}」\n" + "\n".join(wrong))
+    print(f"{name}：{pages} 页，{done} 处{what}")
+
+
+def main() -> None:
+    if not GFW.is_file():
+        raise SystemExit(f"video_embeds：找不到 {GFW.relative_to(SITE)}，条目改名后要一起改 scripts/video_embeds.py")
+
+    def convert(html: str, page: Path) -> tuple[str, int]:
+        gfw = quote(os.path.relpath(GFW, page.parent))
+        return VIDEO.subn(lambda m: card(m, gfw), html)
+
+    embed_pages("video_embeds", "视频", lambda html: len(ANY.findall(html)), convert, ".gg-video 要独占一段")
 
 
 if __name__ == "__main__":

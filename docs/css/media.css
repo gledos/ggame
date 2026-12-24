@@ -1,5 +1,5 @@
-/* 信息框里的播放按钮 .gg-play，和点击后才加载的 YouTube 视频 .gg-video。
-   写法见 docs/mkdocs/元数据侧边栏.md「播放入口」、docs/mkdocs/写作规范.md「视频」。 */
+/* 信息框里的播放按钮 .gg-play、点击后才加载的 YouTube 视频 .gg-video、音频播放器 .gg-audio。
+   写法见 docs/mkdocs/元数据侧边栏.md「播放入口」、docs/mkdocs/写作规范.md「视频」「音频」。 */
 
 /* -------------------- 播放按钮 --------------------
    图标用 external_link_icon.css 按网址认出来的平台标志，认不出的显示播放三角。
@@ -104,22 +104,28 @@
 .md-typeset a.gg-video > img { display: block; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover; }
 .md-typeset a.gg-video > img.gg-video__broken { visibility: hidden; }   /* 封面取不到：只剩底色和播放按钮，说明在下面 */
 
-.md-typeset .gg-video__play {
+/* 大播放按钮：视频封面上的、音频播放器的共用。加载时图标藏起来，换成加载动画（ggBtnLoading，和灯箱、换页用的是同一个） */
+.md-typeset :is(.gg-video__play, .gg-audio__play) {
     --gg-fill: var(--gg-primary);
-    position: absolute;
-    inset: 0;
     display: grid;
     place-items: center;
+    background-color: var(--gg-fill);
+    color: var(--gg-on-primary);
+    transition: background-color var(--gg-motion-fast), box-shadow var(--gg-motion-fast), border-radius var(--gg-motion-shape), opacity var(--gg-motion-fast);
+}
+.md-typeset :is(.gg-video__play, .gg-audio__play) svg { width: 1.8rem; height: 1.8rem; fill: currentcolor; }
+.md-typeset :is(.gg-video__play, .gg-audio__play) > .gg-btn-loading > span { width: 1.8rem; height: 1.8rem; }
+.md-typeset :is(.gg-video__play, .gg-audio__play):has(> .gg-btn-loading) svg { visibility: hidden; }
+
+.md-typeset .gg-video__play {
+    position: absolute;
+    inset: 0;
     width: 3.2rem;
     height: 3.2rem;
     margin: auto;
     border-radius: 1.6rem;
-    background-color: var(--gg-fill);
-    color: var(--gg-on-primary);
     box-shadow: var(--gg-elevation-3);
-    transition: background-color var(--gg-motion-fast), box-shadow var(--gg-motion-fast), border-radius var(--gg-motion-shape), opacity var(--gg-motion-fast);
 }
-.md-typeset .gg-video__play svg { width: 1.8rem; height: 1.8rem; fill: currentcolor; }
 .md-typeset a.gg-video:is(:hover, :focus-visible) .gg-video__play { background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); box-shadow: var(--gg-elevation-4); }
 .md-typeset a.gg-video:active .gg-video__play { border-radius: var(--gg-radius-l); }
 
@@ -131,11 +137,9 @@
     .md-typeset .gg-video__open { align-self: flex-start; margin-left: -.8rem; }
 }
 
-/* 点了以后：播放按钮原地变成加载动画（和灯箱、换页用的是同一个），播放器连上了再淡入 */
+/* 点了以后：播放按钮原地变成加载动画，播放器连上了再淡入 */
 .md-typeset .gg-video__frame > iframe { opacity: 0; transition: opacity .2s ease-out; }
 .md-typeset .gg-video__frame > iframe.gg-video__in { opacity: 1; }
-.md-typeset .gg-video__play > .gg-btn-loading > span { width: 1.8rem; height: 1.8rem; }
-.md-typeset .gg-video__play:has(> .gg-btn-loading) svg { visibility: hidden; }
 
 /* 连不上：盖满视频框的提示。标志是火墙，和 GreatFire 链接用的是同一个（scripts/link_icons.py 生成） */
 .md-typeset .gg-video__blocked {
@@ -162,3 +166,121 @@
 }
 .md-typeset .gg-video__blocked p { margin: 0; font-size: var(--gg-font-body-m); line-height: 1.45; }
 @container (max-width: 14rem) { .md-typeset .gg-video__blocked::before { display: none; } }
+
+/* -------------------- 音频播放器 --------------------
+   结构由 scripts/audio_embeds.py 在构建时排好，操作在 js/audio.js。进度条、音量是 md3.css 的 .gg-slider，
+   按钮是 .gg-icon-btn、.gg-button-group、.gg-text-btn，搜索框是 .gg-searchbar；这里只写排法和一行行的句子。 */
+.md-typeset .gg-audio {
+    container-type: inline-size;
+    margin: 1em 0;
+    padding: .8rem;
+    border-radius: var(--gg-radius-block);
+    background-color: var(--gg-surface-container-low);
+    scroll-margin-top: 3.4rem;   /* 从时间链接滚过来时，不被页头盖住 */
+}
+.md-typeset .gg-audio p { margin: 0; }
+
+.md-typeset .gg-audio__head { display: flex; align-items: center; gap: .8rem; }
+.md-typeset .gg-audio__head > div:last-child { min-width: 0; }
+.md-typeset .gg-audio__cover { flex: none; width: 4.4rem; height: 4.4rem; overflow: hidden; border-radius: var(--gg-radius-s); background-color: var(--gg-surface-container-highest); }
+.md-typeset .gg-audio__cover img { display: block; width: 100%; height: 100%; max-width: none; margin: 0; border-radius: 0; object-fit: cover; }
+.md-typeset .gg-audio__title { font-size: var(--gg-font-body-l); font-weight: var(--gg-weight-title); line-height: 1.45; color: var(--gg-on-surface); overflow-wrap: anywhere; }
+.md-typeset .gg-audio__by { font-size: var(--gg-font-body-m); line-height: 1.5; color: var(--gg-on-surface-variant); }
+
+.md-typeset .gg-audio__seek { margin-top: .4rem; }
+.md-typeset .gg-audio__times { display: flex; gap: .8rem; font-size: var(--gg-font-label-m); line-height: 1.4; font-variant-numeric: tabular-nums; color: var(--gg-on-surface-variant); }
+.md-typeset .gg-audio__chapter { flex: 1; min-width: 0; overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 播放按钮始终在正中，左边是倍速，右边是链接和音量 */
+.md-typeset .gg-audio__keys { display: grid; grid-template-columns: 1fr auto auto auto 1fr; align-items: center; gap: .4rem; margin-top: .4rem; }
+.md-typeset .gg-audio__keys .gg-icon-btn svg { width: 1.2rem; height: 1.2rem; }
+.md-typeset .gg-audio__play { width: 4.4rem; height: var(--gg-btn-m); padding: 0; border: 0; border-radius: calc(var(--gg-btn-m) / 2); cursor: pointer; }
+.md-typeset .gg-audio__play:is(:hover, :focus-visible) { background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); box-shadow: var(--gg-elevation-1); }
+.md-typeset .gg-audio--playing .gg-audio__play { border-radius: var(--gg-radius-l); }   /* 播放时变成圆角方形（MD3 Expressive） */
+.md-typeset .gg-audio__play:active { border-radius: var(--gg-radius-s); }
+.md-typeset .gg-audio__play svg { grid-area: 1 / 1; }
+.md-typeset .gg-audio:not(.gg-audio--playing) .gg-audio__play > svg:nth-of-type(2),
+.md-typeset .gg-audio--playing .gg-audio__play > svg:nth-of-type(1) { display: none; }
+.md-typeset .gg-audio__rate {
+    appearance: none;
+    justify-self: start;
+    width: auto;
+    padding: 0 .7rem;
+    border: 0;
+    font: inherit;
+    font-size: var(--gg-font-body-m);
+    font-weight: var(--gg-weight-label);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    cursor: pointer;
+}
+.md-typeset .gg-audio__rate option { background-color: var(--gg-surface-container); color: var(--gg-on-surface); }
+.md-typeset .gg-audio__side, .md-typeset .gg-audio__volume { display: flex; align-items: center; justify-self: end; gap: .4rem; }
+.md-typeset .gg-audio__volume .gg-slider { width: 4rem; }
+.md-typeset .gg-audio__mute[aria-pressed=true] > svg:first-of-type,
+.md-typeset .gg-audio__mute:not([aria-pressed=true]) > svg:nth-of-type(2) { display: none; }
+@media not all and (hover: hover) and (pointer: fine) { .md-typeset .gg-audio__volume { display: none; } }   /* 手机用机身的音量键 */
+@container (max-width: 27rem) { .md-typeset .gg-audio__volume { display: none; } }
+
+.md-typeset .gg-audio__notice { display: flex; align-items: center; justify-content: space-between; gap: .4rem; margin-top: .6rem; padding: .2rem .2rem .2rem .8rem; border-radius: var(--gg-radius-s); background-color: var(--gg-surface-container-highest); font-size: var(--gg-font-body-m); color: var(--gg-on-surface); }
+.md-typeset .gg-audio__notice p { line-height: 1.45; }
+.md-typeset .gg-audio__notice button { flex: none; }
+
+.md-typeset .gg-audio__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .2rem .4rem; margin-top: .6rem; }
+.md-typeset .gg-audio__save { margin-inline: auto -.8rem; }   /* 文字右端和上面的总时长对齐 */
+.md-typeset .gg-audio__save::before, .md-typeset .gg-audio__save::after { content: none !important; }   /* 已经有下载图标，不再加文件类型和外链箭头 */
+.md-typeset .gg-audio__save svg { flex: none; fill: currentcolor; }
+
+/* 章节、转录稿：各有自己的滚动区，不把页面撑长 */
+.md-typeset .gg-audio__panel { position: relative; margin-top: .6rem; }
+.md-typeset .gg-audio__panel[hidden], .md-typeset .gg-audio__here[hidden] { display: none; }
+.md-typeset .gg-audio ol.gg-audio__list {   /* 主题给 ol、li 加的缩进优先级较高 */
+    max-height: min(18rem, 55vh);
+    margin: 0;
+    padding: .2rem;
+    overflow-y: auto;
+    border-radius: var(--gg-radius-m);
+    background-color: var(--md-default-bg-color);
+    list-style: none;
+    scrollbar-width: thin;
+    contain: content;
+}
+.md-typeset .gg-audio ol.gg-audio__list:empty { display: none; }
+.md-typeset .gg-audio ol.gg-audio__list > li { margin: 0; }
+.md-typeset .gg-audio ol.gg-audio__list > li[hidden] { display: none; }
+.md-typeset a.gg-audio__line {
+    display: flex;
+    gap: .6rem;
+    padding: .3rem .6rem;
+    border-radius: calc(var(--gg-radius-m) - .2rem);
+    font-size: var(--gg-font-body-m);
+    line-height: 1.5;
+    color: var(--gg-on-surface);
+    text-decoration: none;
+    transition: background-color var(--gg-motion-fast);
+}
+.md-typeset a.gg-audio__line:is(:hover, :focus-visible) { background-color: var(--gg-state-hover); color: var(--gg-on-surface); }
+.md-typeset a.gg-audio__line:focus-visible { outline-offset: -2px; }
+.md-typeset a.gg-audio__line[aria-current] { background-color: var(--gg-secondary-container); color: var(--gg-on-secondary-container); font-weight: var(--gg-weight-label); }
+.md-typeset a.gg-audio__line > time { flex: none; min-width: 2.2rem; font-size: var(--gg-font-label-m); line-height: 1.75; text-align: end; font-variant-numeric: tabular-nums; color: var(--gg-link); }
+.md-typeset a.gg-audio__line mark { padding: 0; background-color: var(--gg-tertiary-container); color: var(--gg-on-tertiary-container); box-shadow: none; }
+
+.md-typeset .gg-audio__note { padding: 0 .2rem .4rem; font-size: var(--gg-font-label-m); line-height: 1.5; color: var(--gg-on-surface-variant); }
+.md-typeset .gg-audio__find { display: flex; align-items: center; gap: .6rem; padding-bottom: .4rem; }
+.md-typeset .gg-audio__find .gg-searchbar { --gg-btn-m: var(--gg-btn-s); gap: .5rem; max-width: 16rem; font-size: var(--gg-font-body-m); }
+.md-typeset .gg-audio__find .gg-searchbar svg { width: 1rem; height: 1rem; }
+.md-typeset .gg-audio__count { font-size: var(--gg-font-label-m); color: var(--gg-on-surface-variant); }
+.md-typeset .gg-audio__here { position: absolute; bottom: .6rem; left: 50%; transform: translateX(-50%); box-shadow: var(--gg-elevation-3); white-space: nowrap; }
+
+@container (max-width: 21rem) {
+    .md-typeset .gg-audio__cover { width: 3.6rem; height: 3.6rem; }
+    .md-typeset .gg-audio__play { width: 3.6rem; }
+}
+
+/* 退路：浏览器自带的播放器，加上转录稿文件和下载的链接。
+   没有脚本、存档回放时一开始就是这样；audio.js 没能运行时，由播放器里那行小脚本加上 .gg-audio--raw */
+.md-typeset .gg-audio > audio { display: none; width: 100%; margin-top: .6rem; }
+:is(html:is(.no-js, [data-gg-archive]) .gg-audio, .gg-audio--raw) > audio { display: block !important; }
+:is(html:is(.no-js, [data-gg-archive]) .gg-audio, .gg-audio--raw) :is(.gg-audio__ui, .gg-audio__toggles, .gg-audio__find, .gg-audio__here) { display: none !important; }
+:is(html:is(.no-js, [data-gg-archive]) .gg-audio, .gg-audio--raw) .gg-audio__panel { display: block !important; }
+:is(html:is(.no-js, [data-gg-archive]) .gg-audio, .gg-audio--raw) .gg-audio__line { pointer-events: none; }

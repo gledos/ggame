@@ -6,6 +6,7 @@
   workers.dev 测试地址加 noindex，免得被搜索引擎收录成重复站点。
   .md（每页的 Markdown 原文）和 .txt（llms.txt 等）补上 charset=utf-8：Cloudflare 按扩展名只给
   text/markdown、text/plain，不写编码，浏览器会按 Latin-1 之类猜，中文就成了乱码。
+  .vtt（转录稿）和 .lrc（歌词）也按纯文本给，点开能直接看，不会变成下载。
 - site/_redirects：wrangler.jsonc 关掉了 html_handling（否则 /xxx.html 会被重定向到 /xxx，
   和本站所有链接、canonical、站点地图都对不上），所以首页 / 要显式指到 index.html，
   文件夹地址（/game/）重定向到 /game/index.html，和以前在 GitHub Pages 上的行为一致。
@@ -52,6 +53,14 @@ HEADERS = """\
   Content-Type: text/markdown; charset=utf-8
 
 /*.txt
+  ! Content-Type
+  Content-Type: text/plain; charset=utf-8
+
+/*.vtt
+  ! Content-Type
+  Content-Type: text/plain; charset=utf-8
+
+/*.lrc
   ! Content-Type
   Content-Type: text/plain; charset=utf-8
 

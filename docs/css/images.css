@@ -58,9 +58,7 @@ html:has(#ggv[open]) { overflow:hidden; scrollbar-gutter:stable; }
 #ggv .stage.long { align-items:flex-start; overflow-y:auto; }
 #ggv canvas { display:block; width:100%; height:100%; border-radius:.4rem; }
 #ggv img-comparison-slider:not(.rendered) [slot=second], #ggv img-comparison-slider:not(.rendered) [slot=handle] { display:none; }
-/* 按钮用站内的 .gg-icon-btn 和 .gg-button-group--s，这里只补它们放在黑底上要的几条 */
-#ggv .gg-icon-btn { flex:none; padding:0; border:0; cursor:pointer; }
-#ggv .gg-icon-btn[aria-disabled=true] { opacity:.38; cursor:default; }
+/* 按钮用站内的 .gg-icon-btn 和 .gg-button-group--s（md3.css），这里只补它们放在黑底上要的几条 */
 #ggv .gg-button-group { flex-wrap:nowrap; }
 #ggv :is(button, img-comparison-slider):focus-visible { outline-color:#fff; }
 #ggv p, #ggv figure { margin:0; }
