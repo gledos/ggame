@@ -74,10 +74,9 @@ dateCreated: "2022-11-14T21:57:06"
 
 > [!abstract]+ 狮子堂泉（泳装）对照[^00l2d][^bakc]
 >
-> <img-comparison-slider markdown=1>
-> ![狮子堂泉（泳装）原版 L2D](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_狮子堂泉（泳装）_15.webp){: .off-glb slot="first" }
-> ![狮子堂泉（泳装）和谐版 L2D](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_狮子堂泉（泳装）_18.webp){: .off-glb slot="second" }
-> </img-comparison-slider>
+> | 原版 | 和谐版 |
+> | :--: | :--: |
+> | ![狮子堂泉（泳装）原版 L2D](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_狮子堂泉（泳装）_15.webp) | ![狮子堂泉（泳装）和谐版 L2D](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_狮子堂泉（泳装）_18.webp) |
 
 [^00l2d]: star hope, [\[블루 아카이브\] 인연 스토리(이즈미/수영복) / 메모리얼](https://www.youtube.com/watch?v=1mF81T5fbNo), YouTube.
 
@@ -85,10 +84,9 @@ dateCreated: "2022-11-14T21:57:06"
 
 > [!abstract]+ 天雨亚子对照[^01l2d][^bakc]
 >
-> <img-comparison-slider markdown=1>
-> ![天雨亚子原版](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_天雨亚子_18.webp){: .off-glb slot="first" }
-> ![天雨亚子和谐版](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_天雨亚子_15.webp){: .off-glb slot="second" }
-> </img-comparison-slider>
+> | 原版 | 和谐版 |
+> | :--: | :--: |
+> | ![天雨亚子原版](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_天雨亚子_18.webp) | ![天雨亚子和谐版](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_天雨亚子_15.webp) |
 
 [^01l2d]: やわなかチェルノ, [블루 아카이브 아코 메모리얼](https://www.youtube.com/watch?v=ctGquW81S58), YouTube.
 
@@ -155,20 +153,9 @@ dateCreated: "2022-11-14T21:57:06"
 
 ???+ abstract "优香（体操服）对照（整活）"
 
-    === "左右滑动"
-
-
-        <img-comparison-slider markdown=1>
-        ![Yuuka_Gym_Intro](https://media.gledos.science/ggame/ShareX/Blue_Archive_整活_Yuuka_Gym_Intro.webp){: .off-glb slot="first" }
-        ![Yuuka_Gym_Intro_玉玉藻藻](https://media.gledos.science/ggame/ShareX/Blue_Archive_整活_Yuuka_Gym_Intro_玉玉藻藻.webp){: .off-glb slot="second" }
-        </img-comparison-slider>
-
-    === "上下滑动"
-
-        <img-comparison-slider markdown=1 direction="vertical">
-        ![Yuuka_Gym_Intro](https://media.gledos.science/ggame/ShareX/Blue_Archive_整活_Yuuka_Gym_Intro.webp){: .off-glb slot="first" }
-        ![Yuuka_Gym_Intro_玉玉藻藻](https://media.gledos.science/ggame/ShareX/Blue_Archive_整活_Yuuka_Gym_Intro_玉玉藻藻.webp){: .off-glb slot="second" }
-        </img-comparison-slider>
+    | 原版 | 玉玉藻藻制作 |
+    | :--: | :--: |
+    | ![Yuuka_Gym_Intro](https://media.gledos.science/ggame/ShareX/Blue_Archive_整活_Yuuka_Gym_Intro.webp) | ![Yuuka_Gym_Intro_玉玉藻藻](https://media.gledos.science/ggame/ShareX/Blue_Archive_整活_Yuuka_Gym_Intro_玉玉藻藻.webp) |
 
 ### 官网差异
 
@@ -316,10 +303,9 @@ dateCreated: "2022-11-14T21:57:06"
 
 > [!abstract]+ 简中服 PV1 00:05.876
 >
-> <img-comparison-slider markdown=1>
-> ![简中服 PV 00:05.876](https://media.gledos.science/ggame/ShareX/【蔚蓝档案】首曝PV——欢迎来到基沃托斯！.mp4_snapshot_00.05.876.jxl){: .off-glb slot="first" }
-> ![日服 PV 00:54.138](https://media.gledos.science/ggame/ShareX/【ブルーアーカイブ%20-Blue%20Archive-】ティザーPV%20[0KFPtliRn_4].mkv_snapshot_00.54.138.jxl){: .off-glb slot="second" }
-> </img-comparison-slider>
+> | 简中服 PV 00:05.876 | 日服 PV 00:54.138 |
+> | :--: | :--: |
+> | ![简中服 PV 00:05.876](https://media.gledos.science/ggame/ShareX/【蔚蓝档案】首曝PV——欢迎来到基沃托斯！.mp4_snapshot_00.05.876.jxl) | ![日服 PV 00:54.138](https://media.gledos.science/ggame/ShareX/【ブルーアーカイブ%20-Blue%20Archive-】ティザーPV%20[0KFPtliRn_4].mkv_snapshot_00.54.138.jxl) |
 
 公路地面上的日语「止まれ」变成了汉字「停车」，即使这是装饰性文字。
 
@@ -332,10 +318,9 @@ dateCreated: "2022-11-14T21:57:06"
 
 > [!abstract]+ 简中服 PV1 00:15.933
 >
-> <img-comparison-slider markdown=1>
-> ![简中服 PV 00:15.933](https://media.gledos.science/ggame/ShareX/【蔚蓝档案】首曝PV——欢迎来到基沃托斯！.mp4_snapshot_00.15.933.jxl){: .off-glb slot="first" }
-> ![日服 PV 00:09.566](https://media.gledos.science/ggame/ShareX/【蔚藍檔案】首支PV搶先曝光%20[Y0Dm7AF36-k].mkv_snapshot_00.09.566.jxl){: .off-glb slot="second" }
-> </img-comparison-slider>
+> | 简中服 PV 00:15.933 | 日服 PV 00:09.566 |
+> | :--: | :--: |
+> | ![简中服 PV 00:15.933](https://media.gledos.science/ggame/ShareX/【蔚蓝档案】首曝PV——欢迎来到基沃托斯！.mp4_snapshot_00.15.933.jxl) | ![日服 PV 00:09.566](https://media.gledos.science/ggame/ShareX/【蔚藍檔案】首支PV搶先曝光%20[Y0Dm7AF36-k].mkv_snapshot_00.09.566.jxl) |
 
 左边的差异可以看出飞艇的归属 CRONOS SCHOOL OF JOURNALISM 被翻译为了「克罗诺斯新闻部」，
 这首先表示不重要的装饰性文字也许要翻译，而这是为了游戏过审需要遵守的 [必要条件](/theme/语言规范主题.md#游戏外语历史)，
@@ -345,10 +330,9 @@ dateCreated: "2022-11-14T21:57:06"
 
 > [!abstract]+ 简中服 PV1 00:26.097
 >
-> <img-comparison-slider markdown=1>
-> ![简中服 PV 00:26.097](https://media.gledos.science/ggame/ShareX/【蔚蓝档案】首曝PV——欢迎来到基沃托斯！.mp4_snapshot_00.26.097.jxl){: .off-glb slot="first" }
-> ![日服 PV 00:24.849](https://media.gledos.science/ggame/ShareX/【蔚藍檔案】首支PV搶先曝光%20[Y0Dm7AF36-k].mkv_snapshot_00.24.849.jxl){: .off-glb slot="second" }
-> </img-comparison-slider>
+> | 简中服 PV 00:26.097 | 日服 PV 00:24.849 |
+> | :--: | :--: |
+> | ![简中服 PV 00:26.097](https://media.gledos.science/ggame/ShareX/【蔚蓝档案】首曝PV——欢迎来到基沃托斯！.mp4_snapshot_00.26.097.jxl) | ![日服 PV 00:24.849](https://media.gledos.science/ggame/ShareX/【蔚藍檔案】首支PV搶先曝光%20[Y0Dm7AF36-k].mkv_snapshot_00.24.849.jxl) |
 
 车厢顶部的广告牌被修改，从原本的「百鬼夜行聯合學院」「夏日慶典」广告被修改为「基沃托斯」
 「智能生活+! MomoTalk 邀您感受全新社交体验」「智能社交新体验！」，清晰大图如下：
@@ -359,10 +343,9 @@ dateCreated: "2022-11-14T21:57:06"
 
 > [!abstract]+ 简中服 PV1 01:16.474
 >
-> <img-comparison-slider markdown=1>
-> ![简中服 PV 01:16.474](https://media.gledos.science/ggame/ShareX/【蔚蓝档案】首曝PV——欢迎来到基沃托斯！.mp4_snapshot_01.16.474.jxl){: .off-glb slot="first" }
-> ![日服 PV 00:15.182](https://media.gledos.science/ggame/ShareX/【蔚藍檔案】首支PV搶先曝光%20[Y0Dm7AF36-k].mkv_snapshot_00.15.182.jxl){: .off-glb slot="second" }
-> </img-comparison-slider>
+> | 简中服 PV 01:16.474 | 日服 PV 00:15.182 |
+> | :--: | :--: |
+> | ![简中服 PV 01:16.474](https://media.gledos.science/ggame/ShareX/【蔚蓝档案】首曝PV——欢迎来到基沃托斯！.mp4_snapshot_01.16.474.jxl) | ![日服 PV 00:15.182](https://media.gledos.science/ggame/ShareX/【蔚藍檔案】首支PV搶先曝光%20[Y0Dm7AF36-k].mkv_snapshot_00.15.182.jxl) |
 
 左侧学生信息里，简中服没有填写年龄，而国际服和日服都有。
 
@@ -390,59 +373,51 @@ dateCreated: "2022-11-14T21:57:06"
 
 > [!abstract]+ 春日椿 Kasuga Tsubaki
 >
-> <img-comparison-slider markdown=1>
-> ![Tsubaki](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Tsubaki.webp){: .off-glb slot="first" }
-> ![Tsubaki_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Tsubaki_cn.webp){: .off-glb slot="second" }
-> </img-comparison-slider>
+> | 国际服 | 简中服 |
+> | :--: | :--: |
+> | ![Tsubaki](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Tsubaki.webp) | ![Tsubaki_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Tsubaki_cn.webp) |
 
 > [!abstract]+ 一之瀨明日奈／一之濑明日奈 Ichinose Asuna
 >
-> <img-comparison-slider markdown=1>
-> ![Asuna](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Asuna.webp){: .off-glb slot="first" }
-> ![Asuna_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Asuna_cn.webp){: .off-glb slot="second" }
-> </img-comparison-slider>
+> | 国际服 | 简中服 |
+> | :--: | :--: |
+> | ![Asuna](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Asuna.webp) | ![Asuna_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Asuna_cn.webp) |
 
 > [!abstract]+ 羽川蓮實／羽川莲见 Hanekawa Hasumi
 >
-> <img-comparison-slider markdown=1>
-> ![Hasumi](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hasumi.webp){: .off-glb slot="first" }
-> ![Hasumi_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hasumi_cn.webp){: .off-glb slot="second" }
-> </img-comparison-slider>
+> | 国际服 | 简中服 |
+> | :--: | :--: |
+> | ![Hasumi](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hasumi.webp) | ![Hasumi_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hasumi_cn.webp) |
 
 > [!abstract]+ 貓塚響／猫冢响 Nekozuka Hibiki
 >
-> <img-comparison-slider markdown=1>
-> ![Hibiki](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hibiki.webp){: .off-glb slot="first" }
-> ![Hibiki_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hibiki_cn.webp){: .off-glb slot="second" }
-> </img-comparison-slider>
+> | 国际服 | 简中服 |
+> | :--: | :--: |
+> | ![Hibiki](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hibiki.webp) | ![Hibiki_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hibiki_cn.webp) |
 
 > [!abstract]+ 空崎陽奈／空崎日奈 Sorasaki Hina
 >
-> <img-comparison-slider markdown=1>
-> ![Hina](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hina.webp){: .off-glb slot="first" }
-> ![Hina_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hina_cn.webp){: .off-glb slot="second" }
-> </img-comparison-slider>
+> | 国际服 | 简中服 |
+> | :--: | :--: |
+> | ![Hina](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hina.webp) | ![Hina_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hina_cn.webp) |
 
 > [!abstract]+ 砂狼白子 Sunaookami Shiroko
 >
-> <img-comparison-slider markdown=1>
-> ![Shiroko](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Shiroko.webp){: .off-glb slot="first" }
-> ![Shiroko_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Shiroko_cn.webp){: .off-glb slot="second" }
-> </img-comparison-slider>
+> | 国际服 | 简中服 |
+> | :--: | :--: |
+> | ![Shiroko](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Shiroko.webp) | ![Shiroko_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Shiroko_cn.webp) |
 
 > [!abstract]+ 豐見亞都梨／琴里 Toyomi Kotori
 >
-> <img-comparison-slider markdown=1>
-> ![Kotori](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Kotori.webp){: .off-glb slot="first" }
-> ![Kotori_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Kotori_cn.webp){: .off-glb slot="second" }
-> </img-comparison-slider>
+> | 国际服 | 简中服 |
+> | :--: | :--: |
+> | ![Kotori](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Kotori.webp) | ![Kotori_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Kotori_cn.webp) |
 
 > [!abstract]+ 圓堂志美子／圆堂志美子 Endo Shimiko
 >
-> <img-comparison-slider markdown=1>
-> ![Shimiko](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Shimiko.webp){: .off-glb slot="first" }
-> ![Shimiko_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Shimiko_cn.webp){: .off-glb slot="second" }
-> </img-comparison-slider>
+> | 国际服 | 简中服 |
+> | :--: | :--: |
+> | ![Shimiko](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Shimiko.webp) | ![Shimiko_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Shimiko_cn.webp) |
 
 可以看到多种修改方式，分别是：
 
@@ -632,38 +607,33 @@ ResUrls=https://static.bluearchive-cn.com/prodm39;https://static-qc.bluearchive-
 
 > [!abstract]+ 寧瑠（兔女郎）／妮露（邦妮）
 >
-> <img-comparison-slider markdown=1>
-> ![［国际服］寧瑠（兔女郎）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_neru_en.avif){: .off-glb slot="first" }
-> ![［简中服］妮露（邦妮）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_neru_zh.avif){: .off-glb slot="second" }
-> </img-comparison-slider>
+> | 国际服 | 简中服 |
+> | :--: | :--: |
+> | ![［国际服］寧瑠（兔女郎）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_neru_en.avif) | ![［简中服］妮露（邦妮）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_neru_zh.avif) |
 
 > [!abstract]+ 花凛（兔女郎）／花凛（邦妮）
 >
-> <img-comparison-slider markdown=1>
-> ![［国际服］花凛（兔女郎）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_karin_en.avif){: .off-glb slot="first" }
-> ![［简中服］花凛（邦妮）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_karin_zh.avif){: .off-glb slot="second" }
-> </img-comparison-slider>
+> | 国际服 | 简中服 |
+> | :--: | :--: |
+> | ![［国际服］花凛（兔女郎）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_karin_en.avif) | ![［简中服］花凛（邦妮）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_karin_zh.avif) |
 
 > [!abstract]+ 明日奈（兔女郎）／明日奈（邦妮）
 >
-> <img-comparison-slider markdown=1>
-> ![［国际服］明日奈（兔女郎）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_asuna_en.avif){: .off-glb slot="first" }
-> ![［简中服］明日奈（邦妮）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_asuna_zh.avif){: .off-glb slot="second" }
-> </img-comparison-slider>
+> | 国际服 | 简中服 |
+> | :--: | :--: |
+> | ![［国际服］明日奈（兔女郎）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_asuna_en.avif) | ![［简中服］明日奈（邦妮）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_asuna_zh.avif) |
 
 > [!abstract]+ 朱音（兔女郎）／茜（邦妮）
 >
-> <img-comparison-slider markdown=1>
-> ![［国际服］朱音（兔女郎）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_akane_en.avif){: .off-glb slot="first" }
-> ![［简中服］茜（邦妮）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_akane_zh.avif){: .off-glb slot="second" }
-> </img-comparison-slider>
+> | 国际服 | 简中服 |
+> | :--: | :--: |
+> | ![［国际服］朱音（兔女郎）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_akane_en.avif) | ![［简中服］茜（邦妮）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_akane_zh.avif) |
 
 > [!abstract]+ 兔女郎保镖／邦妮保安
 >
-> <img-comparison-slider markdown=1>
-> ![［国际服］兔女郎保镖](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_girl_guard_en.avif){: .off-glb slot="first" }
-> ![［简中服］邦妮保安](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_girl_guard_zh.avif){: .off-glb slot="second" }
-> </img-comparison-slider>
+> | 国际服 | 简中服 |
+> | :--: | :--: |
+> | ![［国际服］兔女郎保镖](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_girl_guard_en.avif) | ![［简中服］邦妮保安](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_girl_guard_zh.avif) |
 
 ### 坦克和谐
 

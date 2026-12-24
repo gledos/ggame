@@ -121,10 +121,9 @@ CS:GO 在开发时，似乎有 [红卫兵][]（T 阵营）、[PLA][]（CT 阵营
 
 > [!abstract]+ R8 Revolver | Crazy 8
 >
-> <img-comparison-slider markdown=1>
-> ![未审查_R8](https://media.gledos.science/ggame/game/csgo/未审查_R8_Revolver_Crazy_8.webp){: .off-glb slot="first" }
-> ![已审查_R8](https://media.gledos.science/ggame/game/csgo/已审查_R8_Revolver_Crazy_8.webp){: .off-glb slot="second" }
-> </img-comparison-slider>
+> | 未审查 | 已审查 |
+> | :--: | :--: |
+> | ![未审查_R8](https://media.gledos.science/ggame/game/csgo/未审查_R8_Revolver_Crazy_8.webp) | ![已审查_R8](https://media.gledos.science/ggame/game/csgo/已审查_R8_Revolver_Crazy_8.webp) |
 
 ## 台湾战队被取消资格
 
