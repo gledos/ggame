@@ -247,7 +247,16 @@
 
   // ── 自动对齐：两张图有位移或缩放时，先算出差多少 ──
   const lined = new Map();
-  const bmp = async i => createImageBitmap(await (await fetch(i.currentSrc || i.src)).blob());
+  const bmp = async (i, [l, , r]) => {
+    const m = await createImageBitmap(await (await fetch(i.currentSrc || i.src)).blob());
+    return r - l === 1 ? m : createImageBitmap(m, m.width * l, 0, m.width * (r - l), m.height);
+  };
+  // 两张比例不同时（同一画面裁切不同），较宽的先从中间取成一样的比例再对齐
+  const level = g => {
+    const [a, b] = g.items.map(x => nat(x)[0] / nat(x)[1]),
+      box = k => (k > 0.94 ? [0, 0, 1, 1] : [(1 - k) / 2, 0, (1 + k) / 2, 1]);
+    return [box(b / a), box(a / b)];
+  };
   const same0 = { score: 1, s: 1, dx: 0, dy: 0 },
     waits = new Map();
   let worker,
@@ -277,7 +286,7 @@
     const k = g.items[0].a;
     if (!lined.has(k)) {
       lined.set(k, null);
-      Promise.all(g.items.map(x => bmp(x.i)))
+      Promise.all(level(g).map((q, n) => bmp(g.items[n].i, q)))
         .then(
           ([a, b]) => lineUp(a, b),
           () => same0,
@@ -292,7 +301,7 @@
   // 图片正在飞的时候不重画，落地后再说
   const calm = f => (flight ? flight.wait.push(f) : f());
   // 两张图共同的部分，各自用自己的比例坐标表示
-  function common(t) {
+  function common(t, box) {
     const L = Math.max(0, 0.5 - t.s / 2 + t.dx),
       R = Math.min(1, 0.5 + t.s / 2 + t.dx),
       T = Math.max(0, 0.5 - t.s / 2 + t.dy),
@@ -301,7 +310,10 @@
     return [
       [L, T, R, B],
       [f(L, t.dx), f(T, t.dy), f(R, t.dx), f(B, t.dy)],
-    ];
+    ].map(([a, b, c, d], n) => {
+      const [l, , r] = box[n]; // 换算回原图
+      return [l + a * (r - l), b, l + c * (r - l), d];
+    });
   }
   // 只有本站、图床和已解码的图能读取像素；外站图片不给 AI 和对齐
   const readable = x => {
@@ -442,9 +454,11 @@
   }
   const mode0 = () => (chosen ? mode : "slide"); // 默认滑块；两张构图不同时改并排
   const alike = g => {
-    if (g.items.length !== 2) return false;
-    const [a, b] = g.items.map(nat);
-    return Math.abs(a[0] / a[1] / (b[0] / b[1]) - 1) < 0.06;
+    // 1：比例一样；2：差得不多，要对得上才给滑块；0：差太多
+    if (g.items.length !== 2) return 0;
+    const [a, b] = g.items.map(nat),
+      k = a[0] / a[1] / (b[0] / b[1]);
+    return Math.abs(k - 1) < 0.06 ? 1 : k < 1.4 && k > 1 / 1.4 ? 2 : 0;
   };
   function draw(focus) {
     const g = groups[at],
@@ -452,8 +466,8 @@
       my = ++turn;
     const looks = alike(g);
     const al = looks && g.items.every(x => x.i.naturalWidth) ? align(g) : null,
-      same = looks && (!al || al.score >= 0.6),
-      cut = al && al.s && (al.s !== 1 || al.dx || al.dy) && mode0() !== "side" ? common(al) : null;
+      same = looks === 2 ? !!al && al !== same0 && al.score >= 0.6 : looks && (!al || al.score >= 0.6),
+      cut = al && al.s && (looks === 2 ? same : al.s !== 1 || al.dx || al.dy) && mode0() !== "side" ? common(al, level(g)) : null;
     // 没手动选过时用滑块；构图或比例不同的只能并排
     if (!chosen) mode = same ? mode0() : "side";
     const keep = mode;
@@ -540,8 +554,9 @@
     dlg.append(bar, stage, foot, bar4);
     const crop = mode !== "side" && cut,
       nz = x => {
-        const [a, b] = nat(x);
-        return crop ? [a * (cut[0][2] - cut[0][0]), b * (cut[0][3] - cut[0][1])] : [a, b];
+        const [a, b] = nat(x),
+          q = crop && cut[g.items.indexOf(x)];
+        return q ? [a * (q[2] - q[0]), b * (q[3] - q[1])] : [a, b];
       };
     const long = !pair && nat(vis[0])[0] / nat(vis[0])[1] < 0.45,
       area = z => z.reduce((s, v) => s + v[0] * v[1], 0);
@@ -690,7 +705,7 @@
         }
       });
     if (mode === "flip") say(matchMedia("(hover: hover)").matches ? "点图片或按 ↑ ↓ 切换" : "点图片切换", true);
-    if (crop) calm(() => my === turn && say("两张图位置不同，已自动对齐并裁掉多出的边", true));
+    if (crop) calm(() => my === turn && say(`两张图${looks === 2 ? "裁切" : "位置"}不同，已自动对齐并裁掉多出的边`, true));
     const run = job => {
       if (/^没能/.test(bar4.textContent)) hush();
       busy(true);
