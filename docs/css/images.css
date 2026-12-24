@@ -75,8 +75,10 @@ html:has(#ggv[open]) { overflow:hidden; scrollbar-gutter:stable; }
 #ggv > .stage { z-index:1; }
 #ggv > :is(.bar, .foot) { position:relative; z-index:2; }
 @property --divider-color { syntax:"<color>"; inherits:true; initial-value:#fff; }
-#ggv .air { position:fixed; inset:0; overflow:hidden; pointer-events:none; }
-#ggv .air img { position:absolute; top:0; left:0; margin:0; max-width:none; max-height:none; transform-origin:0 0; will-change:transform, clip-path; }
+#ggv .air, .ggv-under { position:fixed; inset:0; overflow:hidden; pointer-events:none; }
+.ggv-under { z-index:3; bottom:auto; }  /* 顶栏（4）下面，页面其它内容上面 */
+.ggv-under .px { image-rendering:pixelated; }
+:is(#ggv .air, .ggv-under) img { position:absolute; top:0; left:0; margin:0; max-width:none; max-height:none; transform-origin:0 0; will-change:transform, clip-path; }
 @media (prefers-reduced-motion:reduce) { #ggv.in, #ggv.in > :is(.bar, .foot) { animation:none; } }
 #ggv .strip { position:absolute; left:0; width:100%; overflow:hidden; pointer-events:none; }
 #ggv .strip canvas { border-radius:0; }
