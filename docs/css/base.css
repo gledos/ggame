@@ -154,6 +154,20 @@ rt {
     padding: 0 0.6rem 0.4rem;
 }
 
+/* 窄屏时信息框不浮动，铺满一行；里面的图片不跟着放大，居中 */
+@media screen and (max-width: 44.984375em) {
+    .md-typeset details.abstract.inline.end {
+        width: auto;
+    }
+    .md-typeset details.abstract.inline.end :is(a.gg-hold, a:not(.gg-hold) > img, :not(a) > img) {
+        max-width: min(100%, var(--gg-infobox-width));
+    }
+    .md-typeset details.abstract.inline.end a.gg-hold {
+        display: block;
+        margin-inline: auto;
+    }
+}
+
 /* 折叠时去掉底部的内边距，标题上下居中 */
 .md-typeset details.abstract.inline.end:not([open]) {
     padding-bottom: 0;
