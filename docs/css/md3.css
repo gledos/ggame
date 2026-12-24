@@ -405,7 +405,7 @@
 /* -------------------- 滑块（.gg-slider） --------------------
    MD3 滑块：竖条把手，两边各留一点空；按住时把手变细。底下是 <input type="range">，键盘和读屏软件照常能用。
    脚本更新 --at（滑到几成，0～1）和 --buffered（已缓冲到几成）。HTML 见 scripts/audio_embeds.py 的 slider()。
-   .gg-slider--wave：MD3 Expressive 的波浪进度条，祖先带 .gg-audio--moving 时前半段变成流动的波浪。 */
+   .gg-slider--wave：MD3 Expressive 的波浪进度条，祖先带 .gg-audio[data-moving] 时前半段变成流动的波浪。 */
 .md-typeset .gg-slider {
     --at: 0;
     --buffered: 0;
@@ -455,8 +455,8 @@
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 12'%3E%3Cpath d='M-16 6Q-8 12 0 6T16 6 32 6 48 6' fill='none' stroke='%23000' stroke-width='4'/%3E%3C/svg%3E") 0 0 / 32px 12px repeat-x;
 }
 @media (prefers-reduced-motion: no-preference) {
-    html:not([data-gg-reduce]) .gg-audio--moving .gg-slider--wave > .gg-slider__done::after { opacity: 0; }
-    html:not([data-gg-reduce]) .gg-audio--moving .gg-slider--wave > .gg-slider__done::before { opacity: 1; animation: gg-slider-wave 1.6s linear infinite; }
+    html:not([data-gg-reduce]) .gg-audio[data-moving] .gg-slider--wave > .gg-slider__done::after { opacity: 0; }
+    html:not([data-gg-reduce]) .gg-audio[data-moving] .gg-slider--wave > .gg-slider__done::before { opacity: 1; animation: gg-slider-wave 1.6s linear infinite; }
 }
 @keyframes gg-slider-wave { to { transform: translateX(32px); } }
 @media (forced-colors: active) { .md-typeset .gg-slider > span { forced-color-adjust: none; } }

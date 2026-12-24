@@ -65,7 +65,7 @@
 
     function scroll(instant) {
       const line = items[Math.max(current, 0)]?.line;
-      if (!line || !box?.clientHeight || box.scrollHeight <= box.clientHeight) return;
+      if (!line?.isConnected || !box?.clientHeight || box.scrollHeight <= box.clientHeight) return;
       const top = box.scrollTop + line.getBoundingClientRect().top - box.getBoundingClientRect().top
         - Math.min(box.clientHeight * .35, Math.max(box.clientHeight - line.offsetHeight, 0) / 2);
       const far = Math.abs(top - box.scrollTop) > box.clientHeight * 1.5;
@@ -129,6 +129,7 @@
     let at = 0;            // 播到哪里；音频还没载入时，是读者选好的位置
     let dragging = false;
     let spinner, late, notice;
+    let slide = () => {};  // 平时的那一句太长时跟着播放滑动，稿子加载后才有
 
     const total = () => (Number.isFinite(audio.duration) && audio.duration) || Number(card.dataset.length);
     const link = t => `#t=${clock(t)}${number > 1 ? `&n=${number}` : ""}`;
@@ -156,6 +157,7 @@
       if (audio.readyState) audio.currentTime = at;
       paint();
       for (const list of Object.values(lists)) list.resume();
+      slide();
     }
 
     // ── 播放 ──
@@ -169,8 +171,9 @@
     function sync() {
       const on = !audio.paused;
       const busy = on && audio.readyState < audio.HAVE_FUTURE_DATA;
-      card.classList.toggle("gg-audio--playing", on);
-      card.classList.toggle("gg-audio--moving", on && !busy);
+      card.toggleAttribute("data-playing", on);  // 不用类名：稿子有上千行，祖先的类名一变就要全部重算样式
+      card.toggleAttribute("data-moving", on && !busy);
+      slide();
       play.setAttribute("aria-label", on ? "暂停" : "播放");
       if (busy && !spinner) {
         spinner = window.ggBtnLoading(play);
@@ -218,7 +221,7 @@
       if (!dragging) paint();
     });
     audio.addEventListener("progress", buffered);
-    audio.addEventListener("seeked", () => { buffered(); position(); });
+    audio.addEventListener("seeked", () => { buffered(); position(); slide(); });
     audio.addEventListener("error", e => {  // <source> 的 error 不冒泡，所以用捕获；前面几个失败了浏览器会接着试下一个
       if (e.target !== audio && e.target !== last) return;
       audio.pause();
@@ -241,6 +244,7 @@
 
     $(".gg-audio__rate").addEventListener("change", e => {
       audio.defaultPlaybackRate = audio.playbackRate = Number(e.target.value);
+      slide();
       position();
     });
     const loud = () => {
@@ -307,6 +311,8 @@
     }
 
     let loading;
+    let fill = () => {};
+    const idle = window.requestIdleCallback ? act => requestIdleCallback(act, { timeout: 2000 }) : act => setTimeout(act, 50);
     const script = $('[data-panel="script"]');
     const loadScript = () => loading ??= (async () => {
       const list = script.querySelector("ol"), count = script.querySelector(".gg-audio__count"), here = script.querySelector(".gg-audio__here"),
@@ -335,7 +341,6 @@
         tell(again);
         return;
       }
-      const all = document.createDocumentFragment();
       for (const item of items) {
         const row = document.createElement("li"), time = document.createElement("time");
         item.line = document.createElement("a");
@@ -347,25 +352,57 @@
         item.words.textContent = item.text;
         item.line.append(time, item.words);
         row.append(item.line);
-        all.append(row);
       }
-      list.replaceChildren(all);
+      list.replaceChildren();
       // 平时的那一句，盖在稿子上面
-      const one = document.createElement("a"), words = document.createElement("span");
+      const one = document.createElement("a"), frame = document.createElement("span"), words = document.createElement("span");
       one.className = "gg-audio__one";
-      one.append(words);
+      frame.append(words);
+      one.append(frame);
+      // 一行放不下时跟着这一句的时间滑动：开头停 20%，滑 60%，结尾停 20%。暂停、跳转、变速都跟着
+      let now = items[0], sliding;
+      slide = () => {
+        sliding?.cancel();
+        sliding = null;
+        const style = getComputedStyle(frame);
+        const over = Math.ceil(words.offsetWidth - frame.clientWidth + parseFloat(style.paddingLeft) + parseFloat(style.paddingRight));
+        one.toggleAttribute("data-long", frame.clientWidth > 0 && over > 0);
+        if (!one.hasAttribute("data-long") || still()) return;
+        const next = items[items.indexOf(now) + 1]?.t ?? total();
+        // 后面空着很久才有下一句时，不拖到那么慢
+        const length = Math.max(Math.min(next - now.t, Math.max(4, now.text.length * .4)), .5) * 1000;
+        sliding = words.animate([
+          { translate: "0" }, { translate: "0", offset: .2, easing: "cubic-bezier(.3, .1, .7, .9)" },
+          { translate: `${-over}px`, offset: .8 }, { translate: `${-over}px` },
+        ], { duration: length, fill: "both" });
+        sliding.currentTime = Math.min(Math.max(((audio.readyState ? audio.currentTime : at) - now.t) * 1000, 0), length);
+        sliding.playbackRate = audio.playbackRate;
+        if (!card.hasAttribute("data-moving") || audio.seeking || at < now.t) sliding.pause();
+      };
+      new ResizeObserver(() => slide()).observe(one);  // 展开又收起、窗口变宽变窄
       const shown = (item, said) => {
         one.href = link(item.t);
         one.dataset.t = item.t;
         one.toggleAttribute("data-said", said);
-        if (words.textContent === item.text) return;
-        words.textContent = item.text;
-        if (one.offsetParent && !still()) words.animate({ opacity: [0, 1], translate: ["0 .6rem", "0 0"] }, { duration: 250, easing: "cubic-bezier(.05, .7, .1, 1)" });
+        now = item;
+        if (words.textContent !== item.text) words.textContent = item.text;
+        slide();
+        if (one.offsetParent && !still()) frame.animate({ opacity: [0, 1], translate: ["0 .6rem", "0 0"] }, { duration: 250, easing: "cubic-bezier(.05, .7, .1, 1)" });
       };
       shown(items[0], false);
       const script_ = lists.script = timeline(list, items, () => { here.hidden = !script_.away; }, shown);
       script_.show(at);
       script.append(one);
+      // 平时只看得见一句，上千行趁空闲一批批放进去；点了展开就一次放完
+      let put = 0;
+      fill = count => {
+        list.append(...items.slice(put, put + count).map(item => item.line.parentElement));
+        put += count;
+        if (put < items.length) return idle(() => fill(120));
+        fill = () => {};
+        script_.resume(true);
+      };
+      if (view === "script") fill(Infinity); else idle(() => fill(120));
 
       // 搜索：一句话常被切成两三句，所以在连起来的全文里找，再标到各句上
       const lower = items.map(item => item.text.toLowerCase());
@@ -431,7 +468,7 @@
         const search = script.querySelector("input");
         if (search.value) { search.value = ""; search.dispatchEvent(new Event("input")); }
       }
-      if (next === "script") loadScript();
+      if (next === "script") { loadScript(); fill(Infinity); }
       if (from !== to) {
         const before = stage.getBoundingClientRect().height;
         settle();
@@ -451,7 +488,8 @@
       if (!items) return;
       const now = Math.max(indexAt(items, at), 0), aside = "-2.8rem";  // 时间的宽度加间隔，和 media.css 一致
       const timing = { duration: 400, easing: "cubic-bezier(.2, 0, 0, 1)", fill: "both", direction: on ? "normal" : "reverse" };
-      const moves = items.slice(Math.max(now - 12, 0), now + 20).flatMap(({ line, words }) => [
+      const first = Math.max(Math.min(now - 5, items.length - 15), 0);
+      const moves = items.slice(first, first + 15).flatMap(({ line, words }) => [
         words.animate({ translate: [aside, "0"] }, timing),
         line.firstElementChild.animate({ opacity: [0, 1], translate: ["-1rem", "0"] }, timing),
       ]);

@@ -196,11 +196,11 @@
 .md-typeset .gg-audio__keys .gg-icon-btn svg { width: 1.2rem; height: 1.2rem; }
 .md-typeset .gg-audio__play { width: 4.4rem; height: var(--gg-btn-m); padding: 0; border: 0; border-radius: calc(var(--gg-btn-m) / 2); cursor: pointer; }
 .md-typeset .gg-audio__play:is(:hover, :focus-visible) { background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); box-shadow: var(--gg-elevation-1); }
-.md-typeset .gg-audio--playing .gg-audio__play { border-radius: var(--gg-radius-l); }   /* 播放时变成圆角方形（MD3 Expressive） */
+.md-typeset .gg-audio[data-playing] .gg-audio__play { border-radius: var(--gg-radius-l); }   /* 播放时变成圆角方形（MD3 Expressive） */
 .md-typeset .gg-audio__play:active { border-radius: var(--gg-radius-s); }
 .md-typeset .gg-audio__play svg { grid-area: 1 / 1; }
-.md-typeset .gg-audio:not(.gg-audio--playing) .gg-audio__play > svg:nth-of-type(2),
-.md-typeset .gg-audio--playing .gg-audio__play > svg:nth-of-type(1) { display: none; }
+.md-typeset .gg-audio:not([data-playing]) .gg-audio__play > svg:nth-of-type(2),
+.md-typeset .gg-audio[data-playing] .gg-audio__play > svg:nth-of-type(1) { display: none; }
 .md-typeset .gg-audio__rate {
     appearance: none;
     justify-self: start;
@@ -270,6 +270,7 @@
     height: min(18rem, 55vh);
     margin: 0;
     padding: .2rem;
+    scroll-padding-block-end: 3rem;
     overflow-y: auto;
     border-radius: var(--gg-radius-m);
     background-color: var(--md-default-bg-color);
@@ -281,6 +282,7 @@
 .md-typeset .gg-audio .gg-audio__panel[data-peek] ol.gg-audio__list { height: 2.05rem; overflow: hidden; }
 .md-typeset .gg-audio .gg-audio__wait { display: grid; place-items: center; height: 100%; font-size: var(--gg-font-body-m); color: var(--gg-on-surface-variant); }
 .md-typeset .gg-audio ol.gg-audio__list > li { margin: 0; }
+.md-typeset .gg-audio ol.gg-audio__list > li:last-child:not(.gg-audio__wait) { margin-bottom: 2.8rem; }   /* 留出「回到当前句」的位置，不挡住最后几句 */
 .md-typeset .gg-audio ol.gg-audio__list > li[hidden] { display: none; }
 .md-typeset a.gg-audio__line {
     display: flex;
@@ -297,14 +299,18 @@
 .md-typeset a.gg-audio__line:focus-visible { outline-offset: -2px; }
 .md-typeset a.gg-audio__line[aria-current] { background-color: var(--gg-secondary-container); color: var(--gg-on-secondary-container); font-weight: var(--gg-weight-label); }
 .md-typeset a.gg-audio__line > time { flex: none; min-width: 2.2rem; font-size: var(--gg-font-label-m); line-height: 1.75; text-align: end; font-variant-numeric: tabular-nums; color: var(--gg-link); }
-/* 平时的那一句：单独一个元素盖在稿子上，不带时间，太长的末尾用省略号，还没说到的颜色浅一些。
+/* 平时的那一句：单独一个元素盖在稿子上，不带时间，还没说到的颜色浅一些。
+   太长时由 audio.js 跟着播放滑动：两头各有一段渐隐，停在开头、结尾时文字正好让开；关掉动效时用省略号。
    不直接改稿子里各行的样式：上千行一起重排，展开的第一帧会卡 */
-.md-typeset a.gg-audio__one { display: none; position: absolute; inset: auto 0 0; align-items: center; box-sizing: border-box; height: 2.05rem; padding: 0 .8rem; border-radius: var(--gg-radius-m); background-color: var(--md-default-bg-color); font-size: var(--gg-font-body-m); line-height: 1.5; color: var(--gg-on-surface-variant); text-decoration: none; overflow: hidden; }
+.md-typeset a.gg-audio__one { display: none; position: absolute; inset: auto 0 0; align-items: center; box-sizing: border-box; height: 2.05rem; border-radius: var(--gg-radius-m); background-color: var(--md-default-bg-color); font-size: var(--gg-font-body-m); line-height: 1.5; color: var(--gg-on-surface-variant); text-decoration: none; overflow: hidden; }
 .md-typeset .gg-audio__panel[data-peek]:not([data-easing]) > a.gg-audio__one { display: flex; }
 .md-typeset a.gg-audio__one[data-said] { color: var(--gg-on-surface); font-weight: var(--gg-weight-label); }
 .md-typeset a.gg-audio__one:is(:hover, :focus-visible) { background-color: color-mix(in srgb, var(--gg-on-surface) 8%, var(--md-default-bg-color)); }
 .md-typeset a.gg-audio__one:focus-visible { outline-offset: -2px; }
-.md-typeset a.gg-audio__one > span:not(.gg-ripple) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.md-typeset a.gg-audio__one > span:not(.gg-ripple) { flex: 1; min-width: 0; box-sizing: border-box; padding: 0 .8rem; overflow: hidden; white-space: nowrap; }
+.md-typeset a.gg-audio__one > span > span:not(.gg-ripple__wave) { display: inline-block; }
+.md-typeset a.gg-audio__one[data-long] > span:not(.gg-ripple) { -webkit-mask: linear-gradient(to right, transparent, #000 .8rem calc(100% - .8rem), transparent); mask: linear-gradient(to right, transparent, #000 .8rem calc(100% - .8rem), transparent); }
+html[data-gg-reduce] .md-typeset a.gg-audio__one[data-long] > span:not(.gg-ripple) > span { display: block; overflow: hidden; text-overflow: ellipsis; }
 .md-typeset .gg-audio__wait button { min-height: 0; height: 1.65rem; }
 .md-typeset a.gg-audio__line mark { padding: 0; background-color: var(--gg-tertiary-container); color: var(--gg-on-tertiary-container); box-shadow: none; }
 
