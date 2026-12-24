@@ -5,6 +5,8 @@
 .md-typeset a.gg-fit { display:block; max-width:100%; width:min(100%, 28rem, calc(var(--w) * 1px), calc(min(26rem, 70vh) * var(--r))); aspect-ratio:var(--r); }
 .md-typeset a.gg-fit.gg-long { width:min(100%, 28rem, calc(var(--w) * 1px)); }
 .md-typeset a.gg-fit > img { display:block; width:100%; height:100%; max-width:none; }
+/* 旁边有信息框时，在剩下的宽度里居中，放不下就缩小；不加 flow-root 会按整个正文宽度居中，被挤到信息框下面 */
+.md-typeset p.gg-solo { display:flow-root; }
 .md-typeset p.gg-solo > a.gg-fit { margin-inline:auto; }
 .md-typeset a.gg-hold { display:inline-block; vertical-align:bottom; max-width:100%; width:calc(var(--w) * 1px); aspect-ratio:var(--r); }
 .md-typeset a.gg-hold > img { display:block; width:100%; height:100%; }
