@@ -17,7 +17,7 @@ dateCreated: "2021-05-19T15:01:29"
 >
 > <div markdown=1 class="infobox">
 >
-> | 名称 | 献给你的进行曲<br>님을 위한 행진曲<br>임을 위한 행진곡<br>March for Love<br>March for the Beloved |
+> | 名称 | 献给你的进行曲<br>님을 위한 행진곡<br>임을 위한 행진곡<br>March for Love<br>March for the Beloved |
 > | --- | --- |
 > | 作词 | 黄皙暎（改编白基琓的诗） |
 > | 作曲 | 金钟律 |
