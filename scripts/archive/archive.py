@@ -155,19 +155,52 @@ def launch_options() -> list[str]:
     return ["--headed", "--profile", str(AB_PROFILE), *extensions]
 
 
+AT_CHALLENGE = ("One more step", "security check", "Just a moment")  # archive.today 人机验证页上的字
+AT_CHALLENGE_JS = ("!!document.querySelector('.g-recaptcha, #g-recaptcha, iframe[src*=captcha], #cf-challenge-running') || "
+                   + json.dumps(AT_CHALLENGE) + ".some(t => (document.body ? document.body.innerText.slice(0, 800) : '').includes(t))")
+CAPTCHA_HOLD = 900  # 验证页最多留多久（秒）等人来点；过了还没人点，就让别的存档继续
+CAPTCHA_MARK = Path.home() / ".cache" / "ggame-archive" / "captcha"  # 文件的修改时间是这次验证出现的时间
+
+
+class CaptchaPending(RuntimeError):
+    """窗口里停着还没完成的人机验证，不能换网页。"""
+
+
 class BrowserTab:
     """ggame-archive 窗口里存档专用的一个标签页。
 
     窗口只有一个，「当前标签页」也只有一个：几个进程同时用，就会读到别人的网页。所以整个使用期间占着
     machine_lock，只在专用标签页里操作，不动别的标签页。新开、关闭、切换标签页都会把窗口抢到前台，
     所以这个标签页一直留着，每次在里面跳转，用完换成空白页；它被关掉了才重新开一个。
+
+    标签页里停着 archive.today 的人机验证时，谁都不能换网页，不然 Lia 正在点就被切走：退出时原样留着，
+    后来的进程放开锁等着，验证完成或超过 CAPTCHA_HOLD 才继续。wait=False 时不等，抛出 CaptchaPending。
     """
 
     label = "ggame-archive-tab"
 
+    def __init__(self, wait: bool = True):
+        self.wait = wait
+
     def __enter__(self) -> BrowserTab:
-        self._lock = machine_lock("browser")
-        self._lock.__enter__()
+        told = False
+        while True:
+            self._lock = machine_lock("browser")
+            self._lock.__enter__()
+            try:
+                pending = self.captcha_pending()
+            except BaseException:
+                self._lock.__exit__(None, None, None)
+                raise
+            if not pending:
+                break
+            self._lock.__exit__(None, None, None)
+            if not self.wait:
+                raise CaptchaPending("窗口里的 archive.today 人机验证还没完成")
+            if not told:
+                log("窗口里停着 archive.today 的人机验证，等它完成再继续……")
+                told = True
+            time.sleep(10)
         try:
             if not any(t.get("label") == self.label for t in self._tabs()):
                 self._command("tab", "new", "--label", self.label, "about:blank", options=launch_options(), timeout=120)
@@ -182,9 +215,27 @@ class BrowserTab:
     def __exit__(self, *_exc) -> None:
         try:
             with contextlib.suppress(OSError, RuntimeError, subprocess.TimeoutExpired):
-                self.open("about:blank")
+                if not self.captcha_pending():
+                    self.open("about:blank")
         finally:
             self._lock.__exit__(None, None, None)
+
+    def captcha_pending(self) -> bool:
+        """专用标签页里是不是停着还没完成、也没过期的 archive.today 人机验证。不切换标签页，不抢前台。"""
+        tab = next((t for t in self._tabs() if t.get("label") == self.label), {})
+        marked, showing = CAPTCHA_MARK.exists(), False
+        if re.match(r"https?://archive\.(ph|is|today|li|vn|fo|md)/", tab.get("url") or ""):
+            showing = marked  # Lia 正在看别的标签页时读不到这一页，也不切过去，按上次的情况算
+            if tab.get("active"):
+                with contextlib.suppress(RuntimeError, subprocess.TimeoutExpired):  # 正在跳转时读不到
+                    showing = bool(self._command("eval", "--stdin", stdin=AT_CHALLENGE_JS).get("result"))
+        if not showing:
+            CAPTCHA_MARK.unlink(missing_ok=True)
+            return False
+        if not marked:
+            CAPTCHA_MARK.parent.mkdir(parents=True, exist_ok=True)
+            CAPTCHA_MARK.touch()
+        return time.time() - CAPTCHA_MARK.stat().st_mtime < CAPTCHA_HOLD
 
     def _command(self, *args: str, options: list[str] | None = None, stdin: str | None = None, timeout: int = 90):
         result = subprocess.run(["agent-browser", "--session", AB_SESSION, "--json", *(options or []), *args],
@@ -522,7 +573,7 @@ def at_save(url: str) -> tuple[str, str]:
                 if failures >= 6:
                     raise
                 continue
-            if any(m in page.get("text", "") for m in ("One more step", "security check", "Just a moment")):
+            if any(m in page.get("text", "") for m in AT_CHALLENGE):
                 if not notified:
                     notify("请在 agent-browser 的窗口里完成 archive.today 的人机验证")
                     log("archive.today 要求人机验证，等你在 agent-browser 的窗口里完成……")
