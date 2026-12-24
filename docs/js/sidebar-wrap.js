@@ -65,8 +65,8 @@
       group.boxes.forEach(function (box) {
         // 已经排到侧边栏底边以下：标题行不用再避开侧边栏（见 base.css 的 .sidebar-below）
         if (box.getBoundingClientRect().top >= bottom) { box.classList.add("sidebar-below"); return; }
-        // 侧边栏下方的文字没超过侧边栏左边，说明右边的宽度没用上
-        if (rightmostTextBelow(box, bottom) <= limit) box.classList.add("sidebar-narrow");
+        // 侧边栏下方的文字没超过侧边栏左边，说明右边的宽度没用上（多留 1px：浏览器缩放时位置有小数误差）
+        if (rightmostTextBelow(box, bottom) <= limit + 1) box.classList.add("sidebar-narrow");
       });
       // 每个侧边栏左上的圆角补块放到它旁边第一个绕排提示框的顶边（见 base.css 的 --gg-corner-top）
       group.sidebars.forEach(function (sidebar) {
