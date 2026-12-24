@@ -1,6 +1,7 @@
 // 正文图片带透明通道（多半是标志、图标）时不切圆角，样式见 css/md3.css「图片」一节。
 // SVG 在 CSS 里直接按扩展名处理；位图（JXL、WebP、AVIF、PNG）加载后在这里抽查像素：
 // 缩到 32×32 画到画布上，有一个像素不是完全不透明，就给图片加上 gg-alpha。
+// 很小的图（旗帜、图标）也不切：圆角几乎和图一样大，切掉一大块。直接看原图大小，不用下载来查。
 // 结果按图片地址记在 localStorage，下次打开页面时加载前就加上，不会先圆后方地跳一下。
 // 图床 media.gledos.science 允许跨域读取（Access-Control-Allow-Origin: *）。浏览器解不了的格式查不了，就保持圆角。
 (function () {
@@ -31,7 +32,10 @@
     return false;
   }
 
+  function tiny(img) { return img.naturalWidth > 0 && Math.min(img.naturalWidth, img.naturalHeight) <= 64; }
+
   function check(img) {
+    if (tiny(img)) { img.classList.add("gg-alpha"); return; }
     var key = img.getAttribute("src");
     if (!key) return;
     if (key in cache) { img.classList.toggle("gg-alpha", cache[key]); return; }
@@ -51,7 +55,7 @@
   function scan() {
     document.querySelectorAll(SELECTOR).forEach(function (img) {
       var key = img.getAttribute("src");
-      if (key in cache) img.classList.toggle("gg-alpha", cache[key]);
+      if (key in cache) img.classList.toggle("gg-alpha", cache[key] || tiny(img));
       if (img.dataset.ggAlpha) return;
       img.dataset.ggAlpha = "1";
       if (img.complete && img.naturalWidth) check(img);
