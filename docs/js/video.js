@@ -56,9 +56,11 @@
     iframe.src = url;
     const spinner = loading(link.querySelector(".gg-video__play"));
 
-    // 连不上时浏览器也会触发 load（显示它自己的错误页），所以另外向播放器打招呼（YouTube IFrame API 的消息格式），
-    // 有回音才算连上，这时才露出播放器。视频不让播时播放器照样有回音，由 YouTube 自己说明原因
-    let hello, notice;
+    // 从放进页面起每半秒向播放器打一次招呼（YouTube IFrame API 的消息格式），有回音才算连上，这时才露出播放器。
+    // 不看 load 事件：连不上时浏览器显示错误页也会触发它；反过来，播放器里只要有一张图卡住，视频播着它也不来。
+    // 视频不让播时播放器照样有回音，由 YouTube 自己说明原因。播放器的网页打开之前框里还是空白页，
+    // 指定收信网址会在控制台报错，消息里又没有内容，所以用 "*"
+    let notice;
     const late = setTimeout(() => { frame.append(notice = blocked(link)); }, LATE);
     const heard = event => {
       if (event.source !== iframe.contentWindow || event.origin !== url.origin) return;
@@ -74,17 +76,10 @@
       removeEventListener("message", heard);
     };
     addEventListener("message", heard);
-    iframe.addEventListener("load", () => {
-      clearInterval(hello);
-      let left = 30;
-      const greet = () => {
-        if (!iframe.isConnected) return quiet();
-        if (!left--) return clearInterval(hello);
-        iframe.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', url.origin);
-      };
-      hello = setInterval(greet, 1000);
-      greet();
-    });
+    const hello = setInterval(() => {
+      if (!iframe.isConnected) return quiet();
+      iframe.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', "*");
+    }, 500);
 
     playing.set(iframe, () => {
       quiet();
