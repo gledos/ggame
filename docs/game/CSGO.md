@@ -1,7 +1,7 @@
 ---
 title: CSGO
 description: "CSGO（反恐精英：全球攻势）由 Valve 开发、完美世界代理国服，页面记录了完美世界运营期间的和谐与反和谐、激流大行动和谐、箱子皮肤和谐、旗帜与音乐盒名称修改、趴地问题等多项内容调整。"
-date: "2023-11-15T15:22:10"
+date: "2026-12-24T14:20:00"
 tags:
 - steam
 dateCreated: "2021-09-28T23:09:13"
@@ -119,11 +119,9 @@ CS:GO 在开发时，似乎有 [红卫兵][]（T 阵营）、[PLA][]（CT 阵营
 
 [^678144017188257801]: RushB中文网, 《[新箱子唯一一件和谐皮肤，区别是枪身的骷髅有无。](https://archive.ph/y6hcE "https://t.bilibili.com/678144017188257801")》, 哔哩哔哩, 2022-07-02. (参照 2022-07-02).
 
-> [!abstract]+ R8 Revolver | Crazy 8
->
-> | 未审查 | 已审查 |
-> | :--: | :--: |
-> | ![未审查_R8](https://media.gledos.science/ggame/game/csgo/未审查_R8_Revolver_Crazy_8.webp) | ![已审查_R8](https://media.gledos.science/ggame/game/csgo/已审查_R8_Revolver_Crazy_8.webp) |
+| R8 左轮手枪 Crazy 8（未审查） | R8 左轮手枪 Crazy 8（已审查） |
+| :---: | :---: |
+| ![枪管两个叉形图案之间有白色骷髅](https://media.gledos.science/ggame/game/csgo/未审查_R8_Revolver_Crazy_8.webp){ data-footnote="678144017188257801" } | ![骷髅消失，只剩两个叉](https://media.gledos.science/ggame/game/csgo/已审查_R8_Revolver_Crazy_8.webp){ data-footnote="678144017188257801" } |
 
 ## 台湾战队被取消资格
 
