@@ -1,15 +1,39 @@
 ---
 title: "大唐Gang"
-description: "《大唐Gang》是B站UP主「倒悬的橘子」2021年以86版《西游记》素材制作的音MAD，迅速走红并引发多国翻唱。随后视频封面和内容遭修改，歌词被替换，2023年UP主「A路人」发文反思传播限制。"
-date: "2023-08-02T17:05:24"
+description: "哔哩哔哩 UP 主「倒悬的橘子」2021 年用 86 版《西游记》素材制作的说唱歌曲，走红半个多月后，画面被换成黑底文字，歌词也被修改。同年《这！就是街舞 4》把用到它的整段表演剪掉。"
+date: "2026-12-24T17:58:38"
+search_aliases: [大唐cypher, 你那叫说唱厂牌吗, 倒悬的橘子]
 dateCreated: "2023-08-02T17:05:24"
 ---
 
 ## 简介
 
+> [!summary inline end]+ 大唐Gang
+>
+> ![86 版《西游记》里的师徒四人在草地上合影](https://media.gledos.science/ggame/sound/大唐Gang/cover.jxl){ width="240" id="fnref:cover" data-footnote="cover" }
+> {: align=center }
+>
+> [哔哩哔哩](https://www.bilibili.com/video/BV19K411M7L8/){ .gg-play } [网易云音乐](https://music.163.com/song?id=1810577953){ .gg-play } [YouTube（原版，转载）](https://www.youtube.com/watch?v=zaPXFU70U1w){ .gg-play } [YouTube（加长版）](https://www.youtube.com/watch?v=ShNHdVEnrXU){ .gg-play }
+>
+> <div markdown=1 class="infobox">
+>
+> | 名称 | 大唐Gang<br>大唐cypher<br>你那叫说唱厂牌吗？ |
+> | --- | --- |
+> | 作者 | 倒悬的橘子 |
+> | 伴奏 | 《Vroom》（Fantom） |
+> | 素材 | 86 版《西游记》 |
+> | 发行时间 | 2021-01-09（哔哩哔哩）<br>2021-07-11（加长版） |
+> | 国内平台状态 | 哔哩哔哩：画面和歌词被更换<br>网易云音乐：原歌词的版本仍可播放 |
+>
+> </div>
+
 2021年1月9日，哔哩哔哩 UP 主「倒悬的橘子」，发布了作品《你那叫说唱厂牌吗？》。
 
-《你那叫说唱厂牌吗？》使用了经典的 86 版《西游记》中的师徒四人声音，做出了人力 VOCALOID/音 MAD 歌曲，最初的哔哩哔哩视频使用《大唐cypher》作为标题，而在流媒体音乐平台叫做《大唐Gang》。[^VU6L1]
+《你那叫说唱厂牌吗？》使用了经典的 86 版《西游记》中的师徒四人声音，做出了人力 VOCALOID／音 MAD 歌曲，最初的哔哩哔哩视频使用《大唐cypher》作为标题，而在流媒体音乐平台叫做《大唐Gang》。[^VU6L1]
+
+作者开放了翻唱授权，哔哩哔哩上很快出现英文版、日语版、韩语版、粤语版等大量翻唱，不到三周，原视频的播放量就超过 2000 万次。[^VU6L1]
+
+[![《大唐Gang》原版，用的是 86 版《西游记》的画面（转载）](https://media.gledos.science/ggame/sound/大唐Gang/poster.jxl)](https://www.youtube.com/watch?v=zaPXFU70U1w){ .gg-video }
 
 [^VU6L1]: ACGx, 《[“大唐厂牌”是如何在B站杀疯的？](https://archive.is/VU6L1 "https://www.jiemian.com/article/5610981.html")》, 界面新闻, 2021-01-28. (参照 2023-08-03).
 
@@ -17,7 +41,7 @@ dateCreated: "2023-08-02T17:05:24"
 >
 > 鬼畜一词来自于《最终鬼畜妹フランドール・S》，主要指重复性较高的音 MAD，知名的题材是使用《我巨爽》(I'm so Happy) 进行创作的，有许多重复画面和声音的作品，后来鬼畜代指所有的音 MAD 和人力 VOCALOID，而起源于人力 VOCALOID 的作品，在后来拥有了真正的 VOCALOID 音源，也可能因为作品的内容而被归类为鬼畜作品。
 
-## 审查
+## 画面和歌词被更换
 
 2021年1月26日，《大唐Gang》的作者在视频评论中留下了「唉...」，[^11M7L8] 有人发现视频的封面和内容都被更换了，其中西游记的画面被移除，还有歌词被修改。
 
@@ -28,7 +52,33 @@ dateCreated: "2023-08-02T17:05:24"
 | 帮贫僧身体茁壮 | 会变化妖怪模样 |
 | 傻逼你不配     | 师傅我很累     |
 
+到 2026年12月，哔哩哔哩上的仍然是修改后的视频：黑底上只有滚动的歌词，封面换成了四个头戴纸冠的人。[^11M7L8] 下面是两个版本的同一秒：
+
+| 修改前[^U70U1w] | 修改后[^11M7L8] |
+| :---: | :---: |
+| ![沙僧的画面，字幕是「XX你不配」](https://media.gledos.science/ggame/sound/大唐Gang/before.jxl){ data-footnote="U70U1w" } | ![黑底白字，写着「师父我很累」](https://media.gledos.science/ggame/sound/大唐Gang/after.jxl){ data-footnote="11M7L8" } |
+
+2021年7月11日，倒悬的橘子又和 A路人、枪弹轨迹、深海色带鱼等人合作发行了 3 分 42 秒的加长版，[^VEnrXU] 里面「帮贫僧身体茁壮」一句也改成了「会变换妖怪模样」。[^r1dI]
+
+网易云音乐上的第一版没有改，2026年12月24日 仍能播放，歌词里还是「帮贫僧身体茁壮」。[^77953]
+
+## 《这！就是街舞 4》剪掉表演
+
 2021年9月，《这！就是街舞 4》原本有用到《大唐Gang》作为演出的一部分，但是放映的时候将《大唐Gang》完全剪掉了，而节目方没有公布删减理由。[^RdZbN][^bf89c][^261wl]
+
+被剪掉的是第五期里舞者亮亮带队的作品，只留下了比赛结果。[^RdZbN][^261wl] 网上流传的理由是舞台失误，在现场看过表演的公众号作者 NeedAYeah 不认同：
+
+> [!quote]+ 被消失的《大唐Gang》，还有那些看不懂的神仙打架（节选）[^261wl]
+>
+> 《大唐Gang》虽然做得喜闻乐见，但后来也经历过下架整改歌词的事情。
+>
+> 所有这些事情综合起来看，“失误”肯定不是作品被一剪没的原因。
+>
+> 但他们又偏偏找了这么一个不合常理的理由，所以这段最终没有出现，不像是【不想】，而更像是【不能】。
+
+同一期里，另一组抽到的说唱组合 Higher Brothers 的《恭喜发财》，也换成了刘德华的混音版。[^RdZbN][^261wl]
+
+## 要求不得二次创作《西游记》
 
 [^RdZbN]: LuciferX, 《[〈这！就是街舞 4〉第五期亮亮组因舞台失误，整段表演被剪掉，你怎么看？你觉得这种处理方式合理吗？](https://archive.is/RdZbN "https://www.zhihu.com/question/486251918")》, 知乎, 2021-09-11. (参照 2023-08-02).
 
@@ -60,10 +110,28 @@ dateCreated: "2023-08-02T17:05:24"
 
 [^18863]: 五分Five, 《[震惊！群叔的《王VS猪-穿越时空的对决》居然被删了？](https://web.archive.org/web/20230803070325/https://www.bilibili.com/video/av35218863/)》, 哔哩哔哩, 2018-11-03. (参照 2023-08-03).
 
-《【补档】【白金disco】大王叫我来巡山》都出现了不能投稿到鬼畜区，需要投稿到其他区的情况。[^65155][^1c7AY]
+《【补档】【白金disco】大王叫我来巡山》也出现了不能投稿到鬼畜区，需要投稿到其他区的情况。[^65155][^1c7AY]
+
+[^65155]: 《[女孩为何穿短裙](https://web.archive.org/web/20230803065155/https://bilibili.fandom.com/zh/wiki/女孩为何穿短裙)》, 哔哩哔哩 Wiki. (参照 2023-08-03).
 
 [^1c7AY]: C2_Channel, 《[【补档】【白金disco】大王叫我来巡山](https://web.archive.org/web/20230803071049/https://www.bilibili.com/video/BV1Ct411c7AY/)》, 哔哩哔哩, 2019-07-30. (参照 2023-08-03).
 
 虽然《【春晚鬼畜】赵本山：我就是念诗之王！【改革春风吹满地】》这部现在知名 VOCALOID 作品发布于 2018年2月11日，但在当时并不知名，直到 2018年12月 在抖音上火了，才让哔哩哔哩的原版火起来。[^90801]
 
 [^90801]: UP-Sings, 《[【春晚鬼畜】赵本山：我就是念诗之王！【改革春风吹满地】](https://web.archive.org/web/20190123010747/https://www.bilibili.com/video/av19390801)》, 哔哩哔哩, 2018-02-11. (参照 2023-08-02).
+
+## 相关内容
+
+> [!abstract]+ 相关链接
+>
+> +   [关于进一步规范网络视听节目传播秩序的通知](/rule/国家新闻出版广电总局/办公厅/关于进一步规范网络视听节目传播秩序的通知.md)
+
+[^U70U1w]: ZHANG璐, 《[大唐GANG（原版）](https://www.youtube.com/watch?v=zaPXFU70U1w)》, YouTube, 2021-01-30. 转载的原版视频，图为第 88 秒。（参照 2026-12-24）
+
+[^VEnrXU]: 《[大唐Gang](https://www.youtube.com/watch?v=ShNHdVEnrXU)》, YouTube（Topic 频道自动生成）.（参照 2026-12-24）
+
+[^r1dI]: WCY RAP, 《[大唐Gang 倒懸的橘子，A路人，槍彈軌跡，深色海帶魚「這西天的路 老子從不自己走」【動態歌詞/Lyrics Video】](https://www.youtube.com/watch?v=7WATGer1_dI)》, YouTube, 2021-08-20.（参照 2026-12-24）
+
+[^77953]: 倒悬的橘子, 《[大唐Gang（prod by.Fantom）](https://music.163.com/song?id=1810577953)》, 网易云音乐.（参照 2026-12-24）
+
+[^cover]: 《大唐Gang》单曲封面, [网易云音乐](https://music.163.com/song?id=1810577953).（参照 2026-12-24）
