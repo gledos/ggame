@@ -3,7 +3,8 @@
 //
 // - 用真正的 <audio>，锁屏后照常播放；点播放之前不下载音频（preload="none"），那之前选的位置记在 at 里。
 // - 节目介绍写在页面里，里面的 [时间] 构建时变成了链接，列表项开头的就是章节。
-// - 转录稿（.vtt）和歌词（.lrc）在第一次打开那一栏时才下载。每句是一个 #t=时间 的链接，点了跳过去，也能右键复制。
+// - 转录稿（.vtt）和歌词（.lrc）一直露出几行，跟着播放滚动，点按钮展开成整栏；播放器快进入屏幕时才下载。
+//   每句是一个 #t=时间 的链接，点了跳过去，也能右键复制。
 // - 正文里写 [文字](#t=1:00:38) 也会定位到那一处；一页有几个播放器时，第二个起写 #t=1:00:38&n=2。
 // - 打开带 #t= 的网址只定位，不自动播放。
 // - 离开页面时停止播放、断开下载：即时换页会换掉正文，但拿掉的 <audio> 还会接着响，所以要在这里停。
@@ -13,6 +14,7 @@
   if (root.hasAttribute("data-gg-archive")) return;
 
   const LATE = 10000;  // 等这么久还没声音，就提示可能没连上
+  const SAVE = 5000;   // 下载按钮展开后，鼠标不在上面时，过这么久收回
   const players = [];
   let session;         // 锁屏上显示的是哪一个播放器
 
@@ -53,6 +55,7 @@
 
   // 按时间排的句子（章节、转录稿）：标出当前的一句。章节写在介绍里，box 传 null，只标出、不滚动。
   // 转录稿有自己的滚动区 box，跟着滚动；读者自己滚动时停下，点「回到当前句」或跳到别处再接着跟。
+  // 只露出几行时不能自己滚（手机上划过它会卡住页面），一直跟随。
   // 只滚这一栏自己，不动页面。items 是 [{ t, line }]，line 是那一句的 <a>
   function timeline(box, items, changed) {
     let current = -1, follow = true, locked = false;
@@ -63,7 +66,8 @@
     function scroll(instant) {
       const line = items[Math.max(current, 0)]?.line;
       if (!line || !box?.clientHeight || box.scrollHeight <= box.clientHeight) return;
-      const top = box.scrollTop + line.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight * .35;
+      const top = box.scrollTop + line.getBoundingClientRect().top - box.getBoundingClientRect().top
+        - Math.min(box.clientHeight * .35, Math.max(box.clientHeight - line.offsetHeight, 0) / 2);
       const far = Math.abs(top - box.scrollTop) > box.clientHeight * 1.5;
       box.scrollTo({ top, behavior: instant || far || still() ? "instant" : "smooth" });
     }
@@ -72,8 +76,11 @@
       follow = false;
       changed?.();
     };
-    box?.addEventListener("wheel", release, { passive: true });
-    box?.addEventListener("touchmove", release, { passive: true });
+    const browse = () => { if (!box.closest("[data-peek]")) release(); };
+    box?.addEventListener("wheel", browse, { passive: true });
+    box?.addEventListener("touchmove", browse, { passive: true });
+    // 展开、收起时高度一直在变，当前句跟着留在原来的比例上
+    if (box) new ResizeObserver(() => { if (follow && !locked) scroll(true); }).observe(box);
     box?.addEventListener("pointerdown", e => { if (e.target === box) release(); });  // 拖滚动条
     box?.addEventListener("keydown", e => {
       const lines = items.filter(item => !item.line.parentElement.hidden).map(item => item.line);
@@ -298,7 +305,13 @@
     const loadScript = () => loading ??= (async () => {
       const list = script.querySelector("ol"), count = script.querySelector(".gg-audio__count"), here = script.querySelector(".gg-audio__here"),
         search = script.querySelector("input"), src = list.dataset.src;
-      count.textContent = "正在加载";
+      const tell = child => {
+        const row = document.createElement("li");
+        row.className = "gg-audio__wait";
+        row.append(child);
+        list.replaceChildren(row);
+      };
+      tell("正在加载");
       let items;
       try {
         const answer = await fetch(src);
@@ -307,8 +320,13 @@
         if (!items.length) throw Error("空的");
       } catch (error) {
         console.warn("转录稿没能加载：", error);
-        loading = null;  // 收起再打开就重试
-        count.textContent = "没能加载，收起后再打开重试";
+        loading = null;
+        const again = document.createElement("button");
+        again.type = "button";
+        again.className = "gg-text-btn";
+        again.textContent = "没能加载，点这里重试";
+        again.addEventListener("click", loadScript);
+        tell(again);
         return;
       }
       const all = document.createDocumentFragment();
@@ -326,7 +344,6 @@
         all.append(row);
       }
       list.replaceChildren(all);
-      count.textContent = "";
       const script_ = lists.script = timeline(list, items, () => { here.hidden = !script_.away; });
       script_.show(at);
 
@@ -377,36 +394,108 @@
       if (search.value) find();
     })();
 
-    function open(button, on) {
-      const panel = document.getElementById(button.getAttribute("aria-controls"));
-      for (const other of card.querySelectorAll(".gg-audio__toggles button")) {
-        const chosen = other === button && on;
-        other.setAttribute("aria-expanded", String(chosen));
-        const panel = document.getElementById(other.getAttribute("aria-controls"));
-        panel.hidden = chosen ? false : panel === about ? "until-found" : true;  // 收起的介绍仍能用页内查找找到
+    // 下面这一块显示什么：rest 是平时的样子（露出几行稿子；没有稿子就什么都不显示），"about"、"script" 是展开的一栏。
+    // 稿子从几行变成整栏只是变高，由样式过渡；介绍和稿子互换时，旧的滑出去、新的滑进来，高度一起变
+    const stage = $(".gg-audio__stage"), rest = script ? "peek" : "";
+    const panelOf = name => name === "about" ? about : name ? script : null;
+    let view = rest;
+    let settle = () => {};  // 动画没放完又点了：直接跳到放完的样子
+    const hide = panel => { panel.hidden = panel === about ? "until-found" : true; };  // 收起的介绍仍能用页内查找找到
+    function show(next, instant) {
+      if (next === view) return;
+      const from = panelOf(view), to = panelOf(next);
+      view = next;
+      for (const button of toggles) button.setAttribute("aria-expanded", String(button.dataset.view === next));
+      if (next === "peek") {
+        const search = script.querySelector("input");
+        if (search.value) { search.value = ""; search.dispatchEvent(new Event("input")); }
       }
-      if (!on) return;
-      if (panel === script) loadScript().then(() => lists.script?.resume(true));
+      if (next === "script") loadScript();
+      if (from !== to) {
+        const before = stage.getBoundingClientRect().height;
+        settle();
+        if (to) to.hidden = false;
+        if (to === script) script?.toggleAttribute("data-peek", next === "peek");
+        if (instant || still()) { if (from) hide(from); } else move(from, to, before);
+      } else script.toggleAttribute("data-peek", next === "peek");
+      if (to === script) lists.script?.resume(true);
+    }
+    function move(from, to, before) {
+      const side = (from || to) === about ? -1 : 1;  // 介绍在左，稿子在右
+      const slide = from && to ? "1.6rem" : "0rem";
+      const moves = [];
+      stage.toggleAttribute("data-moving", true);
+      if (from) {
+        from.toggleAttribute("data-leaving", true);
+        from.inert = true;
+        moves.push(from.animate({ opacity: [1, 0], translate: ["0", `calc(${slide} * ${side})`] }, { duration: 140, easing: "cubic-bezier(.3, 0, .8, .15)", fill: "forwards" }));
+      }
+      if (to) moves.push(to.animate({ opacity: [0, 1], translate: [`calc(${slide} * ${from ? -side : side})`, "0"] }, { duration: 300, delay: from ? 90 : 0, easing: "cubic-bezier(.05, .7, .1, 1)", fill: "backwards" }));
+      const grow = stage.animate({ height: [`${before}px`, `${stage.getBoundingClientRect().height}px`] }, { duration: 400, easing: "cubic-bezier(.2, 0, 0, 1)" });
+      moves.push(grow);
+      settle = () => {
+        settle = () => {};
+        for (const one of moves) one.cancel();
+        stage.removeAttribute("data-moving");
+        if (!from) return;
+        from.removeAttribute("data-leaving");
+        from.inert = false;
+        hide(from);
+      };
+      grow.onfinish = () => settle();
+    }
+    const toggles = [...card.querySelectorAll(".gg-audio__toggles button")];
+    for (const button of toggles) {
+      const name = button.dataset.view = document.getElementById(button.getAttribute("aria-controls")).dataset.panel;
+      button.addEventListener("click", () => show(view === name ? rest : name));
     }
     // 页内查找、脚注的返回箭头落到收起的介绍里时，浏览器会自己展开它，按钮跟着变
-    about?.addEventListener("beforematch", () => open($(`[aria-controls="${about.id}"]`), true));
-    for (const button of card.querySelectorAll(".gg-audio__toggles button")) {
-      button.addEventListener("click", () => open(button, button.getAttribute("aria-expanded") !== "true"));
-    }
+    about?.addEventListener("beforematch", () => show("about", true));
+
+    // 稿子有几十 KB，播放器快进入屏幕时才下载
+    const near = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      near.disconnect();
+      loadScript();
+    }, { rootMargin: "400px 0px" });
+    if (script) near.observe(card);
+
+    // ── 下载 ──
+    // 平时只有图标；点一下展开成格式、时长、大小，再点才下载。鼠标或键盘焦点不在上面时，过一会儿收回
+    const save = $(".gg-audio__save");
+    let folding;
+    const fold = () => { clearTimeout(folding); save.classList.remove("gg-audio__save--open"); };
+    const held = () => save.matches(":focus-visible") || matchMedia("(hover: hover)").matches && save.matches(":hover");  // 触屏点过以后 :hover 会一直留着
+    const foldLater = () => {
+      clearTimeout(folding);
+      if (save.classList.contains("gg-audio__save--open")) folding = setTimeout(() => { if (!held()) fold(); }, SAVE);
+    };
+    save.addEventListener("click", e => {
+      if (!save.classList.contains("gg-audio__save--open") && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) {
+        e.preventDefault();
+        save.classList.add("gg-audio__save--open");
+        window.ggAnnounce?.("再点一次开始下载");
+      }
+      foldLater();
+    });
+    save.addEventListener("pointerleave", foldLater);
+    save.addEventListener("blur", foldLater);
+    save.addEventListener("keydown", e => { if (e.key === "Escape") fold(); });
 
     paint();
     card.classList.remove("gg-audio--raw");
     card.classList.add("gg-audio--on");
     return {
       card, audio, number, go,
-      // 从网址或正文链接过来：打开稿子（没有就打开章节），滚到播放器
+      // 从网址或正文链接过来：滚到播放器。稿子本来就露出几行；没有稿子的打开章节
       reveal() {
-        const buttons = [...card.querySelectorAll(".gg-audio__toggles button")];
-        if (buttons.length && !buttons.some(b => b.getAttribute("aria-expanded") === "true")) open(buttons[buttons.length - 1], true);
+        if (!script && chapters.length) show("about");
         card.scrollIntoView({ behavior: still() ? "instant" : "smooth" });
       },
       stop() {
         clearTimeout(late);
+        clearTimeout(folding);
+        near.disconnect();
         audio.pause();
         audio.querySelectorAll("source").forEach(source => source.remove());
         audio.load();  // 断开下载

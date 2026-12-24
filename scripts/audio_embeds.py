@@ -140,21 +140,23 @@ def player(body: str, number: int) -> str:
     ticks = "".join(f'<span class="gg-slider__tick" style="--tick:{start / length:.5f}"></span>' for start in chapters if start)
     toggles, panels = [], []
 
-    def panel(key: str, label: str, inner: str, hidden: str = "hidden") -> None:
+    def panel(key: str, label: str, inner: str, attrs: str = "") -> None:
         ident = f"gg-audio-{number}-{key}"
         toggles.append(f'<button type="button" aria-expanded="false" aria-controls="{ident}">{label}</button>')
-        panels.append(f'<div class="gg-audio__panel" id="{ident}" data-panel="{key}" {hidden}>{inner}</div>')
+        panels.append(f'<div class="gg-audio__panel" id="{ident}" data-panel="{key}"{attrs}>{inner}</div>')
 
     if about:
-        panel("about", "节目介绍" if chapters else "介绍", about, 'hidden="until-found"')
+        panel("about", "节目介绍" if chapters else "介绍", about, attrs=' hidden="until-found"')
     if script:
         src, word, note = script
+        # 稿子一开始就露出几行（data-peek），说明和搜索框在展开后才出现
         panel("script", word,
-              f'<p class="gg-audio__note">{note + " " if note else ""}<a href="{src}">打开{word}文件</a></p>'
+              f'<div class="gg-audio__tools"><div><p class="gg-audio__note">{note + " " if note else ""}<a href="{src}">打开{word}文件</a></p>'
               f'<div class="gg-audio__find"><label class="gg-searchbar">{FIND}<input type="search" placeholder="在{word}里搜索" aria-label="在{word}里搜索" autocomplete="off"></label>'
-              f'<span class="gg-audio__count"></span></div>'
+              f'<span class="gg-audio__count"></span></div></div></div>'
               f'<ol class="gg-audio__list" aria-label="{word}" data-src="{src}"></ol>'
-              f'<button type="button" class="gg-icon-btn gg-icon-btn--label gg-audio__here" hidden>{HERE}回到当前句</button>')
+              f'<button type="button" class="gg-icon-btn gg-icon-btn--label gg-audio__here" hidden>{HERE}回到当前句</button>',
+              attrs=" data-peek")
 
     cover = f'<div class="gg-audio__cover">{img[0]}</div>' if img else ""
     total = clock(length)
@@ -174,8 +176,8 @@ def player(body: str, number: int) -> str:
         + '<span class="gg-audio__side">' + button("gg-icon-btn gg-audio__copy", "复制当前时间的链接", COPY)
         + '<span class="gg-audio__volume">' + button("gg-icon-btn gg-audio__mute", "静音", LOUD + QUIET)
         + slider("", "音量", 'max="1"') + "</span></span></div></div>"
-        f'<div class="gg-audio__foot">{group}<a class="gg-text-btn gg-audio__save" href="{href}" target="_blank" rel="noopener">{SAVE}{label}</a></div>'
-        f'{"".join(panels)}{RESCUE}</section>')
+        f'<div class="gg-audio__foot">{group}<a class="gg-icon-btn gg-audio__save" href="{href}" target="_blank" rel="noopener">{SAVE}<span><span>{label}</span></span></a></div>'
+        f'<div class="gg-audio__stage">{"".join(panels)}</div>{RESCUE}</section>')
 
 
 def convert(html: str, page: Path) -> tuple[str, int]:
