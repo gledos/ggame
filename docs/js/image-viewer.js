@@ -5,7 +5,7 @@
 // - 图片太小、放大后会糊的，给「AI 增强」：在读者自己的显卡上用 WebSR 算（js/vendor/，点了才下载）；不支持 WebGL2 的设备不显示。
 // - 透明又偏暗的图垫浅色底板。
 // 正文里图片的大小、占位和对照表的样子由 scripts/image_layout.py 在构建时写好；样式都在 css/images.css。
-// 键盘：←→ 换组，↑↓ 在切换模式里换前后，Esc 关闭。存档回放时不运行，图片照原链接打开。
+// 键盘：←→ 换组（按 Tab 选中滑块时移动滑块），↑↓ 在切换模式里换前后，Esc 关闭。存档回放时不运行，图片照原链接打开。
 (() => {
   "use strict";
   if (document.documentElement.hasAttribute("data-gg-archive") || !window.HTMLDialogElement) return;
@@ -301,6 +301,7 @@
   }
   // ── 引导：两张图差在哪（对齐后算出最多三块）。圈住大半张图的等于没说，不要 ──
   const spots = new Map();
+  let hand; // 滑块是用鼠标、手指点的（不是按 Tab 选中的）
   let toured; // 这一组已经自动滑过，或读者自己动过
   function spot(g, [qa, qb]) {
     const k = g.items[0].a;
@@ -330,7 +331,14 @@
       return m;
     });
     f.append(...marks);
-    const mark = on => marks.forEach(m => m.classList.toggle("on", on));
+    const mark = on =>
+      marks.forEach(m => {
+        if (m.classList.contains("on") === on) return;
+        const o = getComputedStyle(m).opacity; // 闪到一半也从当前的深浅接着淡
+        m.classList.toggle("on", on);
+        m.getAnimations().forEach(a => a.id === "off" && a.cancel());
+        if (!on) m.animate([{ opacity: o, scale: 1 }, { opacity: 0, scale: still.matches ? 1 : 1.12 }], { id: "off", duration: 450, easing: "ease-out" });
+      });
     let timer, frame, held;
     const rest = () => {
       clearTimeout(timer);
@@ -783,6 +791,20 @@
       s.addEventListener("slide", cut2);
       f.classList.add("md-typeset");
       f.append(s, tag(vis[0].label), tag(vis[1].label, true));
+      // 点过滑块后焦点在它上面，←→ 仍然换组；按 Tab 选中它时才移动滑块（按住 Shift 也行）。要抢在滑块库之前
+      f.addEventListener("pointerdown", () => (hand = true), true);
+      f.addEventListener(
+        "keydown",
+        e => {
+          const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+          if (e.key === "Tab") hand = false;
+          if (!d || !hand || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+          e.preventDefault();
+          e.stopPropagation();
+          go(d);
+        },
+        true,
+      );
       stage.append(f);
       if (!customElements.get("img-comparison-slider")) {
         const t = setTimeout(() => my === turn && say("滑块加载中……"), 400);
