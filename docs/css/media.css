@@ -48,7 +48,8 @@
 }
 .md-typeset a.gg-play:has(> .twemoji)::before { display: none !important; }   /* 自己写了图标的，不重复出现两个 */
 /* 文字后面的外链标志：和正文外链是同一个箭头、大小按正文字号算，阅读设置里关掉外链图标时一起隐藏。需登录的用自己的箭头加锁 */
-.md-typeset a.gg-play[href^="http"]:not(.login-required)::after {
+/* 主题会把页内链接改写成完整网址，所以本站地址也要排除 */
+.md-typeset a.gg-play[href^="http"]:not(.login-required, [href^="https://ggame.gledos.science"], [href^="http://127.0.0.1"], [href^="http://localhost"])::after {
     content: "" / "（外部链接）" !important;
     display: var(--gg-external-display, inline-block) !important;
     flex: none;
