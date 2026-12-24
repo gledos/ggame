@@ -122,11 +122,20 @@ html:has(#ggv[open]) { overflow:hidden; scrollbar-gutter:stable; }
 /* 单列表格里的小图：原大，手机上不超过正文 */
 .md-typeset a.gg-slim { display:inline-block; vertical-align:bottom; width:min(calc(var(--w) * 1px), calc(100vw - 66px)); aspect-ratio:var(--r); }
 .md-typeset a.gg-slim > img { display:block; width:100%; height:100%; }
-/* 透明又偏暗的图才垫底板 */
-#ggv.plate { --plate:#dfe0e6; }
-#ggv.plate :is(figure img, figure canvas, .air img), #ggv.plate:not(.fly) figure { background-color:var(--plate); }
-#ggv.plate figure { border-radius:.4rem; box-shadow:0 0 0 4px var(--plate); transition:box-shadow .2s; }
-#ggv.plate.fly figure { box-shadow:0 0 0 4px transparent; }
+/* 透明又偏暗的图才垫底板。颜色是能过渡的变量，挂在灯箱上：图片、飞行的替身、四周的边一起渐显、渐隐，中途重画也接得上。
+   关闭时在图片落回原位之前淡完；换到不用底板的图时直接去掉 */
+@property --plate { syntax:"<color>"; inherits:true; initial-value:transparent; }
+@property --rim { syntax:"<color>"; inherits:true; initial-value:transparent; }
+#ggv.plate { --plate:#dfe0e6; --rim:#dfe0e6; }
+#ggv.plate.fly { --rim:transparent; }
+#ggv.plate.bye { --plate:transparent; --rim:transparent; }
+#ggv.plate :is(figure, figure img, figure canvas, .air img) { background-color:var(--plate); }
+#ggv.plate figure { border-radius:.4rem; box-shadow:0 0 0 4px var(--rim); }
+@media (prefers-reduced-motion:no-preference) {
+  #ggv.plate { transition:--plate .3s ease-out, --rim .25s ease-out; }
+  #ggv.plate.bye { transition:background-color .22s ease-in, --plate .16s ease-out, --rim .1s ease-out; }
+  #ggv.plate.wait { --plate:transparent; transition:none; }  /* 图片起飞时才开始渐显 */
+}
 #ggv.plate img-comparison-slider { --divider-color:#5c606b; }
 #ggv.plate .gg-compare-handle { background:#5c606b; }
 #ggv img-comparison-slider [slot=second] { clip-path:inset(0 0 0 var(--at, 50%)); transition:clip-path var(--slide, 0s); }
