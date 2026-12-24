@@ -121,13 +121,17 @@
 
 {% block config %}
   {{ super() }}
-  {# 在主题 bundle 启动前关闭即时导航，否则会请求快照外的 sitemap 和正文。 #}
+  {# 在主题 bundle 启动前关闭即时导航：
+     存档回放时，否则会请求快照外的 sitemap 和正文；
+     Android 版 Chrome（和同内核的浏览器），history.pushState 换页后地址栏会卡住，见 MAINTAINING.md「换页和转场」。 #}
   <script>
-  if (document.documentElement.hasAttribute("data-gg-archive")) {
+  if (document.documentElement.hasAttribute("data-gg-archive") || /Android.+Chrome\//.test(navigator.userAgent)) {
     const node = document.getElementById("__config");
     const config = JSON.parse(node.textContent);
     config.features = config.features.filter(name => !name.startsWith("navigation.instant"));
     node.textContent = JSON.stringify(config);
+  }
+  if (document.documentElement.hasAttribute("data-gg-archive")) {
     document.querySelectorAll(".category-listing [data-blog-page]").forEach(page => page.hidden = false);
     {# 保留原图链接，避免主题请求第三方灯箱。 #}
     for (const link of document.querySelectorAll("a.glightbox")) {
