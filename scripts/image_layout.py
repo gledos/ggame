@@ -5,7 +5,8 @@
 - 对照表：同一行有两格以上、每格恰好一张图、表头各不相同，表格加 gg-pair；表头末尾括号里的字
   （「吉安娜（修改前）」）变成小标签 gg-ver。查看器 js/image-viewer.js 按同样的规则把一行算作一组。
 - 单张图：gg-fit，限宽限高；很高的长截图再加 gg-long，只限宽。独占一段的，段落加 gg-solo，图片居中。
-- 提示框、信息框里的图：gg-hold，大小照旧，只提前占位。
+- 提示框、信息框里的图：gg-hold，大小照旧，只提前占位。提示框里独占一段的，段落也加 gg-solo，
+  旁边有信息框时缩小排在它左边，不掉到下面。
 - 普通表格里的图照旧；单列表格例外，也提前占位：大图 gg-wide 铺满一行，小图 gg-slim 原大。
 宽高取自 <img> 的 width、height（scripts/image_attrs.py 补的）或内嵌 PNG 的文件头，都没有的不动。
 
@@ -154,6 +155,10 @@ def transform(html):
         if dims:
             mark(link, "gg-fit gg-long" if dims[0] / dims[1] < LONG else "gg-fit", dims)
 
+    def solo(parent):
+        if parent.tag == "p" and len(parent.kids) == 1 and not parent.full_text().strip():
+            mark(parent, "gg-solo")
+
     done = set()
     for table in root.all(lambda n: n.tag == "table" and not n.classes()):
         cells, heads = pair_cells(table)
@@ -184,11 +189,11 @@ def transform(html):
             themed = "#only-" in (img.attrs.get("src") or "") or {"only-light", "only-dark"} & set(img.classes())
             if dims and not themed and "width" not in style:
                 mark(link, "gg-hold", dims)
+                if not link.up(lambda n: "inline" in n.classes()):
+                    solo(link.parent)
         else:
             fit(link)
-            parent = link.parent
-            if parent.tag == "p" and len(parent.kids) == 1 and not parent.full_text().strip():
-                mark(parent, "gg-solo")
+            solo(link.parent)
 
     for start, end, text in sorted(edits, reverse=True):
         source = source[:start] + text + source[end:]
