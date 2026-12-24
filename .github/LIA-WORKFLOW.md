@@ -77,7 +77,7 @@ python3 scripts/archive/machine_lock.py browser -- 命令 参数…
 
 自动识别的作者、网站、日期会列在输出里，不对时加 `--author`、`--site`、`--date`、`--title` 重跑；已经建立的条目和链接不会重复建立。
 
-需要浏览器时用 agent-browser 的 `ggame-archive` 会话（登录状态和 archive.today 的验证都留在里面；curl 和别的浏览器打开 archive.today 会遇到人机验证）。它启动时加载 `~/.agent-browser/extensions/` 里的 Zotero Connector 和 SingleFile。要登录才能看、或脚本下载不到的网页，`archive.py` 用 SingleFile 存成单个 HTML 文件，附进 Zotero 条目。
+需要浏览器时用 agent-browser 的 `ggame-archive` 会话（登录状态和 archive.today 的验证都留在里面；curl 和别的浏览器打开 archive.today 会遇到人机验证）。它启动时加载 `~/.agent-browser/extensions/` 里的 Zotero Connector 和 SingleFile。要登录才能看、或拦截脚本的网页（包括返回 403 的 Cloudflare 验证页），`archive.py` 会在这个窗口里打开，停在人机验证时发通知等人完成，再用 SingleFile 存成单个 HTML 文件，附进 Zotero 条目。
 
 ### 网络存档
 
