@@ -247,7 +247,7 @@
 
   // ── 自动对齐：两张图有位移或缩放时，先算出差多少 ──
   const lined = new Map();
-  const bmp = async (i, [l, , r]) => {
+  const bmp = async (i, [l, , r] = [0, 0, 1]) => {
     const m = await createImageBitmap(await (await fetch(i.currentSrc || i.src)).blob());
     return r - l === 1 ? m : createImageBitmap(m, m.width * l, 0, m.width * (r - l), m.height);
   };
@@ -322,12 +322,12 @@
   };
   const isSvg = x => /\.svg($|[?#])|^data:image\/svg/.test(x.a.href);
   const isPx = x => /pixelated/.test(x.i.getAttribute("style") || "");
-  // ── 透明图的底板：只有透明、又暗得和黑幕混在一起的图才垫浅色；亮的图和不透明的图都不垫 ──
+  // ── 透明图的底板：只有透明、边缘又暗得和黑幕混在一起的图才垫浅色；边缘亮的和不透明的都不垫 ──
   const plates = new Map(),
     urlOf = x => x.i.currentSrc || x.i.src,
-    solid = { clear: 0, dark: 0 };
+    solid = { clear: 0, dark: 0, edge: 0 };
   function look(src, w, h) {
-    // clear：透明部分占多少；dark：看得见的部分里，暗得接近黑幕的占多少
+    // clear：透明部分占多少；dark、edge：看得见的部分、挨着透明处的边缘里，和黑幕对比度不到 1.5 的占多少
     const k = Math.min(1, 160 / Math.max(w, h)),
       c = el("canvas");
     c.width = Math.max(1, w * k);
@@ -335,14 +335,29 @@
     const z = c.getContext("2d", { willReadFrequently: true });
     z.drawImage(src, 0, 0, c.width, c.height);
     const d = z.getImageData(0, 0, c.width, c.height).data;
+    const W = c.width,
+      all = d.length / 4,
+      gone = n => d[n * 4 + 3] < 128,
+      lin = v => (v / 255) ** 2.2;
     let clear = 0,
       dark = 0,
-      all = d.length / 4;
-    for (let n = 0; n < d.length; n += 4) {
-      if (d[n + 3] < 128) clear++;
-      else if (0.2126 * d[n] + 0.7152 * d[n + 1] + 0.0722 * d[n + 2] < 64) dark++;
+      rim = 0,
+      edge = 0;
+    for (let n = 0; n < all; n++) {
+      if (gone(n)) {
+        clear++;
+        continue;
+      }
+      const m = n * 4,
+        x = n % W,
+        dim = 0.2126 * lin(d[m]) + 0.7152 * lin(d[m + 1]) + 0.0722 * lin(d[m + 2]) < 0.04;
+      dark += dim;
+      if ((x && gone(n - 1)) || (x < W - 1 && gone(n + 1)) || (n >= W && gone(n - W)) || (n < all - W && gone(n + W))) {
+        rim++;
+        edge += dim;
+      }
     }
-    return { clear: clear / all, dark: dark / Math.max(1, all - clear) };
+    return { clear: clear / all, dark: dark / Math.max(1, all - clear), edge: edge / Math.max(1, rim) };
   }
   function plate(g) {
     // 两张里有一张要垫就都垫，免得一亮一暗
@@ -387,8 +402,8 @@
       if (x.i.matches('.only-light, [src$="#only-light"]')) return true;
       if (x.i.matches('.only-dark, [src$="#only-dark"]')) return false;
       const v = plates.get(urlOf(x));
-      return v && v.clear > 0.01 && v.dark > (isPx(x) ? 0.4 : 0.5);
-    }); // 像素画多半有黑色描边，门槛低一点
+      return v && v.clear > 0.01 && (v.edge > 0.6 || (v.dark > 0.4 && v.edge > 0.3));
+    });
   }
   const dress = g => dlg.classList.toggle("plate", plate(g));
   // ── 查看器 ──
