@@ -1,7 +1,7 @@
 ---
 title: 随机波动StochasticVolatility
 description: "三位女性媒体人发起的泛文化播客，前身是《剩余价值》。2022年2月21日 上线讨论妇女拐卖的第 81 期，一个半小时内迫于线下压力下架，至今没有恢复。"
-date: "2026-12-24T19:18:52"
+date: "2026-12-24T19:21:42"
 search_aliases: [随机波动, Stochastic Volatility]
 dateCreated: "2022-02-24T18:22:15"
 ---
@@ -13,7 +13,7 @@ dateCreated: "2022-02-24T18:22:15"
 > ![《随机波动》的封面，蓝底上用白线画出海浪和广播信号](https://media.gledos.science/ggame/sound/随机波动StochasticVolatility/cover.jxl){ width="240" id="fnref:cover" data-footnote="cover" }
 > {: align=center }
 >
-> [官网](https://www.stovol.com/){ .gg-play } [Apple Podcasts](https://podcasts.apple.com/us/podcast/id1504681387){ .gg-play } [Spotify](https://open.spotify.com/show/094kLIbO9UsVRz0kpz0gAy){ .gg-play } [网易云音乐](https://music.163.com/djradio?id=959648634){ .gg-play } [第 81 期](#第81期){ .gg-play }
+> [官网](https://www.stovol.com/){ .gg-play } [Apple Podcasts](https://podcasts.apple.com/us/podcast/id1504681387){ .gg-play } [Spotify](https://open.spotify.com/show/094kLIbO9UsVRz0kpz0gAy){ .gg-play } [网易云音乐](https://music.163.com/djradio?id=959648634){ .gg-play }
 >
 > <div markdown=1 class="infobox">
 >
@@ -36,14 +36,6 @@ dateCreated: "2022-02-24T18:22:15"
 ## 节目下架
 
 2022年2月21日 晚上，随机波动上传了节目《【随机波动081】锁链下的鸿沟：与一线律师探讨妇女拐卖》，Listen Notes 记录的上传时间换算成北京时间是 21:45。[^5Ojmt] 当时，江苏丰县一名生育八孩的女子被铁链锁住的事件正受到关注。[^5Ojmt][^40] 节目邀请律师黄思敏，从法理和实践两方面讨论妇女拐卖问题为什么难以解决。[^5Ojmt]
-
-<audio id="第81期" controls preload="none" src="https://media.gledos.science/ggame/随机波动081_锁链下的鸿沟.m4a">
-    <a href="https://media.gledos.science/ggame/随机波动081_锁链下的鸿沟.m4a">
-        Download audio
-    </a>
-</audio>
-
-上面是第 81 期的完整录音，时长 1:09:21，AAC 单声道，由 Lia 保存的原 MP3 转码。
 
 > [!quote]+ 第 81 期的节目介绍[^5Ojmt]
 >
