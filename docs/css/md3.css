@@ -816,6 +816,7 @@ article details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-onl
 }
 
 .md-header .md-source__icon { height: 2rem; }
+.md-header .md-source__icon svg { margin-top: .4rem; }  /* 主题按 2.4rem 高的一栏留 .6rem，这里高 2rem */
 
 /* 主题的仓库名按外框宽度的百分比限宽，外框改成随内容伸缩后会互相卡住、被截短，改成固定上限 */
 .md-header .md-source__repository {
