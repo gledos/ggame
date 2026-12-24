@@ -1,7 +1,7 @@
 ---
 title: "Blue Archive"
 description: "《蔚蓝档案》是 Nexon 旗下 NAT Games 开发的校园美少女手游，国际版更新中 CG 全身像被裁剪引发玩家不满，Google Play 评分一度跌至 1.9。简中服存在多处和谐与措辞修改，官方也曾发布反和谐内容。"
-date: "2025-06-26T11:13:12"
+date: "2026-12-24T14:20:00"
 dateCreated: "2022-11-14T21:57:06"
 ---
 
@@ -72,21 +72,21 @@ dateCreated: "2022-11-14T21:57:06"
 +   <ruby>天雨亚子<rt>아코 메모리얼</rt></ruby>图像部分修改
 +   <ruby>角楯花凛<rt>카쿠다테 카린</rt></ruby>的部分台词
 
-> [!abstract]+ 狮子堂泉（泳装）对照[^00l2d][^bakc]
->
-> | 原版 | 和谐版 |
-> | :--: | :--: |
-> | ![狮子堂泉（泳装）原版 L2D](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_狮子堂泉（泳装）_15.webp) | ![狮子堂泉（泳装）和谐版 L2D](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_狮子堂泉（泳装）_18.webp) |
+「狮子堂泉（泳装）」的纪念大厅图像，去掉了缠在身上的章鱼，腿部改由岩石遮挡。[^00l2d][^bakc]
+
+| 狮子堂泉（泳装）（原版） | 狮子堂泉（泳装）（和谐版） |
+| :---: | :---: |
+| ![狮子堂泉穿着泳装趴在岩石上，章鱼缠着腰和腿](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_狮子堂泉（泳装）_15.webp){ data-footnote="00l2d" } | ![章鱼消失，腿被前方的黑色岩石挡住](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_狮子堂泉（泳装）_18.webp){ data-footnote="bakc" } |
 
 [^00l2d]: star hope, [\[블루 아카이브\] 인연 스토리(이즈미/수영복) / 메모리얼](https://www.youtube.com/watch?v=1mF81T5fbNo), YouTube.
 
 [^bakc]: 종말맨, [\[블루아카\] 결국...](https://www.youtube.com/watch?v=Ile1bt2St2Q), YouTube.
 
-> [!abstract]+ 天雨亚子对照[^01l2d][^bakc]
->
-> | 原版 | 和谐版 |
-> | :--: | :--: |
-> | ![天雨亚子原版](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_天雨亚子_18.webp) | ![天雨亚子和谐版](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_天雨亚子_15.webp) |
+「天雨亚子」的图像去掉了项圈和牵绳。[^01l2d][^bakc]
+
+| 天雨亚子（原版） | 天雨亚子（和谐版） |
+| :---: | :---: |
+| ![天雨亚子趴在桌上，戴着项圈，红色牵绳垂在桌面](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_天雨亚子_18.webp){ data-footnote="01l2d" } | ![项圈和牵绳消失](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_天雨亚子_15.webp){ data-footnote="bakc" } |
 
 [^01l2d]: やわなかチェルノ, [블루 아카이브 아코 메모리얼](https://www.youtube.com/watch?v=ctGquW81S58), YouTube.
 
@@ -147,15 +147,13 @@ dateCreated: "2022-11-14T21:57:06"
 
 ### 整活
 
-在获取版号以及公布首个宣传视频之间的时间，有玩家设想了许多和谐的操作，其中就有手动制作和谐版立绘，比如玉玉藻藻制作的：[^BV1XP411d7zb]
+在获取版号以及公布首个宣传视频之间的时间，有玩家设想了许多和谐的操作，其中就有手动制作和谐版立绘，比如玉玉藻藻制作的「优香（体操服）」：[^BV1XP411d7zb]
 
 [^BV1XP411d7zb]: 玉玉藻藻, [【整活】太好力，碧蓝档案有国服力](https://www.bilibili.com/video/BV1XP411d7zb), 哔哩哔哩.
 
-???+ abstract "优香（体操服）对照（整活）"
-
-    | 原版 | 玉玉藻藻制作 |
-    | :--: | :--: |
-    | ![Yuuka_Gym_Intro](https://media.gledos.science/ggame/ShareX/Blue_Archive_整活_Yuuka_Gym_Intro.webp) | ![Yuuka_Gym_Intro_玉玉藻藻](https://media.gledos.science/ggame/ShareX/Blue_Archive_整活_Yuuka_Gym_Intro_玉玉藻藻.webp) |
+| 优香（体操服）（原版） | 优香（体操服）（玉玉藻藻制作） |
+| :---: | :---: |
+| ![优香穿着体操服，下装很短，露出整条腿](https://media.gledos.science/ggame/ShareX/Blue_Archive_整活_Yuuka_Gym_Intro.webp) | ![下装改成长到膝盖的运动裤](https://media.gledos.science/ggame/ShareX/Blue_Archive_整活_Yuuka_Gym_Intro_玉玉藻藻.webp){ data-footnote="BV1XP411d7zb" } |
 
 ### 官网差异
 
@@ -299,13 +297,17 @@ dateCreated: "2022-11-14T21:57:06"
 
 ### PV1 差异
 
-简中服的 PV1（首个宣传视频）并没有照搬国际服或者日服，而是混合了，并且背景音乐也混合了多首，下面是相同部分的差异：
+简中服的 PV1（首个宣传视频）[^4y1V7]并没有照搬国际服[^AF36k]或者日服[^tliRn]，而是混合了，并且背景音乐也混合了多首，下面是相同部分的差异：
 
-> [!abstract]+ 简中服 PV1 00:05.876
->
-> | 简中服 PV 00:05.876 | 日服 PV 00:54.138 |
-> | :--: | :--: |
-> | ![简中服 PV 00:05.876](https://media.gledos.science/ggame/ShareX/【蔚蓝档案】首曝PV——欢迎来到基沃托斯！.mp4_snapshot_00.05.876.jxl) | ![日服 PV 00:54.138](https://media.gledos.science/ggame/ShareX/【ブルーアーカイブ%20-Blue%20Archive-】ティザーPV%20[0KFPtliRn_4].mkv_snapshot_00.54.138.jxl) |
+[^4y1V7]: 蔚蓝档案, 《[【蔚蓝档案】首曝PV——欢迎来到基沃托斯！](https://www.bilibili.com/video/BV11v4y1V7am/)》, 哔哩哔哩, 2023-03-31.（参照 2026-12-24）
+
+[^AF36k]: 蔚藍檔案, 《[【蔚藍檔案】首支PV搶先曝光](https://www.youtube.com/watch?v=Y0Dm7AF36-k)》, YouTube, 2021-10-28.（参照 2026-12-24）
+
+[^tliRn]: ブルーアーカイブ-Blue Archive-, 『[【ブルーアーカイブ -Blue Archive-】ティザーPV](https://www.youtube.com/watch?v=0KFPtliRn_4)』, YouTube, 2020-07-17.（参照 2026-12-24）
+
+| 公路（简中服 00:05.876） | 公路（日服 00:54.138） |
+| :---: | :---: |
+| ![白子扶着自行车站在公路上，地面写着「停车」](https://media.gledos.science/ggame/ShareX/【蔚蓝档案】首曝PV——欢迎来到基沃托斯！.mp4_snapshot_00.05.876.jxl){ data-footnote="4y1V7" } | ![地面写着「止まれ」](https://media.gledos.science/ggame/ShareX/【ブルーアーカイブ%20-Blue%20Archive-】ティザーPV%20[0KFPtliRn_4].mkv_snapshot_00.54.138.jxl){ data-footnote="tliRn" } |
 
 公路地面上的日语「止まれ」变成了汉字「停车」，即使这是装饰性文字。
 
@@ -316,11 +318,9 @@ dateCreated: "2022-11-14T21:57:06"
 >
 > 但单独存在时没有法律效果，因为存在效果的是红色的交通指示牌。
 
-> [!abstract]+ 简中服 PV1 00:15.933
->
-> | 简中服 PV 00:15.933 | 日服 PV 00:09.566 |
-> | :--: | :--: |
-> | ![简中服 PV 00:15.933](https://media.gledos.science/ggame/ShareX/【蔚蓝档案】首曝PV——欢迎来到基沃托斯！.mp4_snapshot_00.15.933.jxl) | ![日服 PV 00:09.566](https://media.gledos.science/ggame/ShareX/【蔚藍檔案】首支PV搶先曝光%20[Y0Dm7AF36-k].mkv_snapshot_00.09.566.jxl) |
+| 飞艇（简中服 00:15.933） | 飞艇（国际服 00:09.566） |
+| :---: | :---: |
+| ![飞艇的屏幕写着「直播」和「联邦理事会会长下落不明？」](https://media.gledos.science/ggame/ShareX/【蔚蓝档案】首曝PV——欢迎来到基沃托斯！.mp4_snapshot_00.15.933.jxl){ data-footnote="4y1V7" } | ![飞艇的屏幕写着 LIVE 和「下落不明的總學生會長？」](https://media.gledos.science/ggame/ShareX/【蔚藍檔案】首支PV搶先曝光%20[Y0Dm7AF36-k].mkv_snapshot_00.09.566.jxl){ data-footnote="AF36k" } |
 
 左边的差异可以看出飞艇的归属 CRONOS SCHOOL OF JOURNALISM 被翻译为了「克罗诺斯新闻部」，
 这首先表示不重要的装饰性文字也许要翻译，而这是为了游戏过审需要遵守的 [必要条件](/theme/语言规范主题.md#游戏外语历史)，
@@ -328,11 +328,9 @@ dateCreated: "2022-11-14T21:57:06"
 
 在右边大屏幕上，左上角红色的 LIVE 字样被翻译为「直播」。
 
-> [!abstract]+ 简中服 PV1 00:26.097
->
-> | 简中服 PV 00:26.097 | 日服 PV 00:24.849 |
-> | :--: | :--: |
-> | ![简中服 PV 00:26.097](https://media.gledos.science/ggame/ShareX/【蔚蓝档案】首曝PV——欢迎来到基沃托斯！.mp4_snapshot_00.26.097.jxl) | ![日服 PV 00:24.849](https://media.gledos.science/ggame/ShareX/【蔚藍檔案】首支PV搶先曝光%20[Y0Dm7AF36-k].mkv_snapshot_00.24.849.jxl) |
+| 车厢（简中服 00:26.097） | 车厢（国际服 00:24.849） |
+| :---: | :---: |
+| ![车厢里挂着粉色的「基沃托斯」广告](https://media.gledos.science/ggame/ShareX/【蔚蓝档案】首曝PV——欢迎来到基沃托斯！.mp4_snapshot_00.26.097.jxl){ data-footnote="4y1V7" } | ![车厢里挂着「夏日慶典」广告](https://media.gledos.science/ggame/ShareX/【蔚藍檔案】首支PV搶先曝光%20[Y0Dm7AF36-k].mkv_snapshot_00.24.849.jxl){ data-footnote="AF36k" } |
 
 车厢顶部的广告牌被修改，从原本的「百鬼夜行聯合學院」「夏日慶典」广告被修改为「基沃托斯」
 「智能生活+! MomoTalk 邀您感受全新社交体验」「智能社交新体验！」，清晰大图如下：
@@ -341,11 +339,9 @@ dateCreated: "2022-11-14T21:57:06"
 
 这可能是规避 [夏日祭事件](/activities/漫展.md#夏日祭事件)。
 
-> [!abstract]+ 简中服 PV1 01:16.474
->
-> | 简中服 PV 01:16.474 | 日服 PV 00:15.182 |
-> | :--: | :--: |
-> | ![简中服 PV 01:16.474](https://media.gledos.science/ggame/ShareX/【蔚蓝档案】首曝PV——欢迎来到基沃托斯！.mp4_snapshot_01.16.474.jxl) | ![日服 PV 00:15.182](https://media.gledos.science/ggame/ShareX/【蔚藍檔案】首支PV搶先曝光%20[Y0Dm7AF36-k].mkv_snapshot_00.15.182.jxl) |
+| 书桌（简中服 01:16.474） | 书桌（国际服 00:15.182） |
+| :---: | :---: |
+| ![桌上的手机停在锁屏界面，时间是 8:32](https://media.gledos.science/ggame/ShareX/【蔚蓝档案】首曝PV——欢迎来到基沃托斯！.mp4_snapshot_01.16.474.jxl){ data-footnote="4y1V7" } | ![桌上的手机打开了聊天界面](https://media.gledos.science/ggame/ShareX/【蔚藍檔案】首支PV搶先曝光%20[Y0Dm7AF36-k].mkv_snapshot_00.15.182.jxl){ data-footnote="AF36k" } |
 
 左侧学生信息里，简中服没有填写年龄，而国际服和日服都有。
 
@@ -367,57 +363,57 @@ dateCreated: "2022-11-14T21:57:06"
 2023年7月31日 14:00，《蔚蓝档案》在哔哩哔哩专栏和新浪微博发布了公告《〈蔚蓝档案〉美术资源调整说明》，[^DOpba]
 调整了多个立绘，给出了补偿方案，但是没有给出原因。
 
-下面是 8 个立绘修改对比，左边是国际服立绘，右边是简中服：
+下面是 8 个立绘修改对比，左边是国际服立绘，右边是简中服公告里调整后的立绘：
 
 [^DOpba]: 蔚蓝档案, 《[〈蔚蓝档案〉美术资源调整说明](https://archive.is/DOpba "http://www.bilibili.com/read/cv25407765")》, 哔哩哔哩, 2023-07-31. (参照 2023-07-31).
 
-> [!abstract]+ 春日椿 Kasuga Tsubaki
->
-> | 国际服 | 简中服 |
-> | :--: | :--: |
-> | ![Tsubaki](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Tsubaki.webp) | ![Tsubaki_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Tsubaki_cn.webp) |
+春日椿（Kasuga Tsubaki）：胸侧原本露出皮肤，修改后裹上了白布。
 
-> [!abstract]+ 一之瀨明日奈／一之濑明日奈 Ichinose Asuna
->
-> | 国际服 | 简中服 |
-> | :--: | :--: |
-> | ![Asuna](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Asuna.webp) | ![Asuna_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Asuna_cn.webp) |
+| 春日椿（国际服） | 春日椿（简中服） |
+| :---: | :---: |
+| ![春日椿的上衣侧面敞开，露出胸侧](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Tsubaki.webp) | ![胸侧裹上了白布](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Tsubaki_cn.webp){ data-footnote="DOpba" } |
 
-> [!abstract]+ 羽川蓮實／羽川莲见 Hanekawa Hasumi
->
-> | 国际服 | 简中服 |
-> | :--: | :--: |
-> | ![Hasumi](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hasumi.webp) | ![Hasumi_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hasumi_cn.webp) |
+一之瀨明日奈／一之濑明日奈（Ichinose Asuna）：女仆装的领口上移，遮住了胸口。
 
-> [!abstract]+ 貓塚響／猫冢响 Nekozuka Hibiki
->
-> | 国际服 | 简中服 |
-> | :--: | :--: |
-> | ![Hibiki](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hibiki.webp) | ![Hibiki_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hibiki_cn.webp) |
+| 一之瀨明日奈（国际服） | 一之濑明日奈（简中服） |
+| :---: | :---: |
+| ![明日奈穿着低胸女仆装](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Asuna.webp) | ![领口上移，胸口被布料遮住](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Asuna_cn.webp){ data-footnote="DOpba" } |
 
-> [!abstract]+ 空崎陽奈／空崎日奈 Sorasaki Hina
->
-> | 国际服 | 简中服 |
-> | :--: | :--: |
-> | ![Hina](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hina.webp) | ![Hina_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hina_cn.webp) |
+羽川蓮實／羽川莲见（Hanekawa Hasumi）：裙子侧面的开衩被补上，不再露出胯部的蕾丝和吊带。
 
-> [!abstract]+ 砂狼白子 Sunaookami Shiroko
->
-> | 国际服 | 简中服 |
-> | :--: | :--: |
-> | ![Shiroko](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Shiroko.webp) | ![Shiroko_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Shiroko_cn.webp) |
+| 羽川蓮實（国际服） | 羽川莲见（简中服） |
+| :---: | :---: |
+| ![羽川莲见的裙子侧面开衩很高，露出胯部的蕾丝](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hasumi.webp) | ![开衩消失，裙子遮住胯部](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hasumi_cn.webp){ data-footnote="DOpba" } |
 
-> [!abstract]+ 豐見亞都梨／琴里 Toyomi Kotori
->
-> | 国际服 | 简中服 |
-> | :--: | :--: |
-> | ![Kotori](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Kotori.webp) | ![Kotori_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Kotori_cn.webp) |
+貓塚響／猫冢响（Nekozuka Hibiki）：胸口的网格换成了深色蕾丝。
 
-> [!abstract]+ 圓堂志美子／圆堂志美子 Endo Shimiko
->
-> | 国际服 | 简中服 |
-> | :--: | :--: |
-> | ![Shimiko](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Shimiko.webp) | ![Shimiko_cn](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Shimiko_cn.webp) |
+| 貓塚響（国际服） | 猫冢响（简中服） |
+| :---: | :---: |
+| ![猫冢响的胸口是网格，能看到皮肤](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hibiki.webp) | ![胸口换成深色蕾丝](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hibiki_cn.webp){ data-footnote="DOpba" } |
+
+空崎陽奈／空崎日奈（Sorasaki Hina）：腰间的金色勋章被移除，袖章上的「風紀」改成了「风纪」。
+
+| 空崎陽奈（国际服） | 空崎日奈（简中服） |
+| :---: | :---: |
+| ![空崎日奈腰间挂着金色勋章，袖章写着「風紀」](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hina.webp) | ![腰间的勋章消失，袖章改成「风纪」](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Hina_cn.webp){ data-footnote="DOpba" } |
+
+砂狼白子（Sunaookami Shiroko）：书包上的十字架挂饰被移除。
+
+| 砂狼白子（国际服） | 砂狼白子（简中服） |
+| :---: | :---: |
+| ![砂狼白子的书包上挂着白色十字架](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Shiroko.webp) | ![书包上的十字架消失](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Shiroko_cn.webp){ data-footnote="DOpba" } |
+
+豐見亞都梨／琴里（Toyomi Kotori）：衬衫的领口和下摆合拢，不再露出胸口和肚子。
+
+| 豐見亞都梨（国际服） | 琴里（简中服） |
+| :---: | :---: |
+| ![琴里的衬衫没有扣好，露出胸口和肚子](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Kotori.webp) | ![衬衫合拢，遮住胸口和肚子](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Kotori_cn.webp){ data-footnote="DOpba" } |
+
+圓堂志美子／圆堂志美子（Endo Shimiko）：裙摆放低，遮住了大腿根部。
+
+| 圓堂志美子（国际服） | 圆堂志美子（简中服） |
+| :---: | :---: |
+| ![圆堂志美子单脚站立，裙摆翘起，露出大腿根部](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Shimiko.webp) | ![裙摆放低，遮住大腿根部](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_cv25407765_Shimiko_cn.webp){ data-footnote="DOpba" } |
 
 可以看到多种修改方式，分别是：
 
@@ -605,35 +601,35 @@ ResUrls=https://static.bluearchive-cn.com/prodm39;https://static-qc.bluearchive-
 
 [^qnGzJ]: 《蔚蓝档案》运营团队, 《[03月24日在线更新说明](http://archive.today/2024.03.25-010431/https://bluearchive-cn.com/news/644)》, 《蔚蓝档案》手游官方网站, 2024-03-23. (参照 2024-03-25).
 
-> [!abstract]+ 寧瑠（兔女郎）／妮露（邦妮）
->
-> | 国际服 | 简中服 |
-> | :--: | :--: |
-> | ![［国际服］寧瑠（兔女郎）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_neru_en.avif) | ![［简中服］妮露（邦妮）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_neru_zh.avif) |
+寧瑠（兔女郎）／妮露（邦妮）：紧身衣的下摆放低，遮住了胯部两侧。
 
-> [!abstract]+ 花凛（兔女郎）／花凛（邦妮）
->
-> | 国际服 | 简中服 |
-> | :--: | :--: |
-> | ![［国际服］花凛（兔女郎）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_karin_en.avif) | ![［简中服］花凛（邦妮）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_karin_zh.avif) |
+| 寧瑠（兔女郎）（国际服） | 妮露（邦妮）（简中服） |
+| :---: | :---: |
+| ![宁瑠坐在椅子上，紧身衣两侧开得很高](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_neru_en.avif) | ![紧身衣的下摆放低，遮住胯部两侧](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_neru_zh.avif){ data-footnote="47516" } |
 
-> [!abstract]+ 明日奈（兔女郎）／明日奈（邦妮）
->
-> | 国际服 | 简中服 |
-> | :--: | :--: |
-> | ![［国际服］明日奈（兔女郎）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_asuna_en.avif) | ![［简中服］明日奈（邦妮）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_asuna_zh.avif) |
+花凛（兔女郎）／花凛（邦妮）：胸前加了一层黑色薄布，中间留出心形的开口。
 
-> [!abstract]+ 朱音（兔女郎）／茜（邦妮）
->
-> | 国际服 | 简中服 |
-> | :--: | :--: |
-> | ![［国际服］朱音（兔女郎）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_akane_en.avif) | ![［简中服］茜（邦妮）](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_akane_zh.avif) |
+| 花凛（兔女郎）（国际服） | 花凛（邦妮）（简中服） |
+| :---: | :---: |
+| ![花凛端着放酒杯的托盘，紧身衣露出胸口](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_karin_en.avif) | ![胸前加了一层黑色薄布，中间有心形开口](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_karin_zh.avif){ data-footnote="47516" } |
 
-> [!abstract]+ 兔女郎保镖／邦妮保安
->
-> | 国际服 | 简中服 |
-> | :--: | :--: |
-> | ![［国际服］兔女郎保镖](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_girl_guard_en.avif) | ![［简中服］邦妮保安](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_girl_guard_zh.avif) |
+明日奈（兔女郎）／明日奈（邦妮）：胸口加了白色蕾丝，紧身衣的上缘抬高，下摆放低。
+
+| 明日奈（兔女郎）（国际服） | 明日奈（邦妮）（简中服） |
+| :---: | :---: |
+| ![明日奈穿着蓝色紧身衣，露出胸口](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_asuna_en.avif) | ![胸口被白色蕾丝和抬高的紧身衣遮住](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_asuna_zh.avif){ data-footnote="47516" } |
+
+朱音（兔女郎）／茜（邦妮）：胸口加了白色蕾丝和布料。
+
+| 朱音（兔女郎）（国际服） | 茜（邦妮）（简中服） |
+| :---: | :---: |
+| ![朱音穿着白色紧身衣，露出胸口](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_akane_en.avif) | ![胸口被白色蕾丝和布料遮住](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_akane_zh.avif){ data-footnote="47516" } |
+
+兔女郎保镖／邦妮保安：紧身衣的上缘抬高，遮住了乳沟。
+
+| 兔女郎保镖（国际服） | 邦妮保安（简中服） |
+| :---: | :---: |
+| ![金发的兔女郎保镖端着狙击枪，紧身衣上缘露出乳沟](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_girl_guard_en.avif) | ![紧身衣上缘抬高，遮住乳沟](https://media.gledos.science/ggame/ShareX/game_Blue_Archive_bunny_2_girl_guard_zh.avif){ data-footnote="47516" } |
 
 ### 坦克和谐
 
