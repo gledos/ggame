@@ -127,9 +127,10 @@
   <script>window.ggRestore?.()</script>
   {# 在主题 bundle 启动前关闭即时导航：
      存档回放时，否则会请求快照外的 sitemap 和正文；
-     Android 版 Chrome（和同内核的浏览器），history.pushState 换页后地址栏会卡住，见 MAINTAINING.md「换页和转场」。 #}
+     Android 版 Chrome（和同内核的浏览器），history.pushState 换页后地址栏会卡住；
+     Firefox（包括 Fennec），即时导航后再整页加载，全站样式会变空。见 MAINTAINING.md「换页和转场」。 #}
   <script>
-  if (document.documentElement.hasAttribute("data-gg-archive") || /Android.+Chrome\//.test(navigator.userAgent)) {
+  if (document.documentElement.hasAttribute("data-gg-archive") || /Android.+Chrome\/|Firefox\//.test(navigator.userAgent)) {
     const node = document.getElementById("__config");
     const config = JSON.parse(node.textContent);
     config.features = config.features.filter(name => !name.startsWith("navigation.instant"));
