@@ -46,14 +46,26 @@
     -webkit-mask: var(--icon) center / contain no-repeat;
     mask: var(--icon) center / contain no-repeat;
 }
-.md-typeset a.gg-play::after,
 .md-typeset a.gg-play:has(> .twemoji)::before { display: none !important; }   /* 自己写了图标的，不重复出现两个 */
+/* 文字后面的外链标志：和正文外链是同一个箭头、大小按正文字号算，阅读设置里关掉外链图标时一起隐藏。需登录的用自己的箭头加锁 */
+.md-typeset a.gg-play[href^="http"]:not(.login-required)::after {
+    content: "" / "（外部链接）" !important;
+    display: var(--gg-external-display, inline-block) !important;
+    flex: none;
+    width: .5rem;
+    height: .5rem;
+    margin: -.5em 0 0 -.25rem !important;
+    background-color: currentcolor;
+    opacity: .7;
+    -webkit-mask: var(--link-icon-lucide-arrow-up-right) center / contain no-repeat;
+    mask: var(--link-icon-lucide-arrow-up-right) center / contain no-repeat;
+}
 .md-typeset a.gg-play > .twemoji { display: contents; }
 .md-typeset a.gg-play > .twemoji svg { flex: none; width: .9rem; height: .9rem; }
 
 /* 信息框里铺满宽度：一行两个；单数时第一个独占一行。名称太长放不下两个时，自动换行 */
 .md-typeset details.inline.end > p:has(> a.gg-play) { margin: .5rem 0; }
-.md-typeset details.inline.end > p > a.gg-play { flex: 1 1 calc(50% - .2rem); min-width: max-content; }
+.md-typeset details.inline.end > p > a.gg-play { flex: 1 1 calc(50% - .2rem); min-width: fit-content; padding-inline: .4rem; gap: .3rem; }
 .md-typeset details.inline.end > p > a.gg-play:first-child:nth-last-child(odd) { flex-basis: 100%; }
 
 /* 手机上按钮高 48px，和首页的大按钮一样；信息框很宽时排成一行 */
@@ -111,11 +123,8 @@
 .md-typeset a.gg-video:is(:hover, :focus-visible) .gg-video__play { background-color: color-mix(in srgb, currentcolor 8%, var(--gg-fill)); box-shadow: var(--gg-elevation-4); }
 .md-typeset a.gg-video:active .gg-video__play { border-radius: var(--gg-radius-l); }
 
-.md-typeset .gg-video__info { display: flex; align-items: center; gap: .4rem; padding: .5rem .4rem .5rem .8rem; }
-.md-typeset .gg-video__text { flex: 1; min-width: 0; }
-.md-typeset .gg-video__info p { margin: 0; line-height: 1.45; }
-.md-typeset .gg-video__title { font-size: var(--gg-font-body-m); font-weight: var(--gg-weight-title); color: var(--gg-on-surface); overflow-wrap: anywhere; }
-.md-typeset .gg-video__note { font-size: var(--gg-font-label-m); color: var(--gg-on-surface-variant); }
+.md-typeset .gg-video__info { display: flex; align-items: center; gap: .4rem; padding: .3rem .4rem .3rem .8rem; }
+.md-typeset .gg-video__title { flex: 1; min-width: 0; margin: 0; font-size: var(--gg-font-body-m); font-weight: var(--gg-weight-title); line-height: 1.45; color: var(--gg-on-surface); overflow-wrap: anywhere; }
 .md-typeset .gg-video__open { flex: none; }
 @container (max-width: 21rem) {
     .md-typeset .gg-video__info { flex-direction: column; align-items: stretch; gap: .2rem; padding: .5rem .8rem .3rem; }
@@ -127,3 +136,29 @@
 .md-typeset .gg-video__frame > iframe.gg-video__in { opacity: 1; }
 .md-typeset .gg-video__play > .gg-btn-loading > span { width: 1.8rem; height: 1.8rem; }
 .md-typeset .gg-video__play:has(> .gg-btn-loading) svg { visibility: hidden; }
+
+/* 连不上：盖满视频框的提示。标志是火墙，和 GreatFire 链接用的是同一个（scripts/link_icons.py 生成） */
+.md-typeset .gg-video__blocked {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .2rem;
+    padding: .4rem .8rem;
+    background-color: var(--gg-surface-container-highest);
+    color: var(--gg-on-surface);
+    text-align: center;
+}
+.md-typeset .gg-video__blocked::before {
+    content: "";
+    flex: none;
+    width: 2.4rem;
+    height: 2.4rem;
+    background-color: var(--gg-error);
+    -webkit-mask: url("icons/material-wall-fire.svg") center / contain no-repeat;
+    mask: url("icons/material-wall-fire.svg") center / contain no-repeat;
+}
+.md-typeset .gg-video__blocked p { margin: 0; font-size: var(--gg-font-body-m); line-height: 1.45; }
+@container (max-width: 14rem) { .md-typeset .gg-video__blocked::before { display: none; } }
