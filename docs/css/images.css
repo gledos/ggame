@@ -141,6 +141,12 @@ html:has(#ggv[open]) { overflow:hidden; scrollbar-gutter:stable; }
 #ggv.plate .gg-compare-handle { background:#5c606b; }
 #ggv img-comparison-slider [slot=second] { clip-path:inset(0 0 0 var(--at, 50%)); transition:clip-path var(--slide, 0s); }
 /* 图很矮时，「修改前」「修改后」放到图的上方，不压住内容 */
+/* 引导：圈出两张图差得多的地方。白圈里外各描一道深色，什么底色上都看得见 */
+#ggv .spot { position:absolute; box-sizing:content-box; margin:-8px; padding:6px; border:2px solid #fff; border-radius:.6rem; box-shadow:0 0 0 1.5px rgb(0 0 0 / .55), inset 0 0 0 1.5px rgb(0 0 0 / .55); opacity:0; transition:opacity .2s ease-in; pointer-events:none; }
+#ggv .spot.on { opacity:1; transition:opacity .4s ease-out; }
+#ggv.bye .spot { opacity:0; transition:opacity .1s ease-in; }
+@media (prefers-reduced-motion:no-preference) { #ggv:not(.bye) .spot.on { animation:ggv-spot 1.3s .4s ease-in-out 3; } }
+@keyframes ggv-spot { 50% { opacity:.35; } }
 #ggv .stage.low .tag { top:auto; bottom:calc(100% + .5rem); left:0; background:rgb(255 255 255 / .16); }
 #ggv .stage.low .tag.r { left:auto; right:0; }
 #ggv .stage.low .gg-compare-handle { width:.3rem; height:2rem; }

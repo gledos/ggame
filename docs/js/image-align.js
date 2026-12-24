@@ -39,5 +39,52 @@ self.ggAlign = (A, B, levels = 3) => {
   return { ...r, score: rough.score, base: rough.base };
 };
 
-// 在后台线程里用：收两张位图，回结果
-if (!self.document) onmessage = e => { const { id, a, b } = e.data; let r; try { r = ggAlign(a, b); } catch (x) { r = null; } a.close(); b.close(); postMessage({ id, r }); };
+// 找出两张图差得多的地方，最多三块，变化最多的在前；位置都是占宽、高的比例。
+// qa、qb 是各自要比的那块（左、上、右、下，占宽高的比例）。
+self.ggDiff = (A, B, qa = [0, 0, 1, 1], qb = [0, 0, 1, 1]) => {
+  const w0 = A.width * (qa[2] - qa[0]), h0 = A.height * (qa[3] - qa[1]), k = Math.min(1, 192 / Math.max(w0, h0)),
+    W = Math.max(8, Math.round(w0 * k)), H = Math.max(8, Math.round(h0 * k)), n = W * H;
+  const read = (img, q) => {
+    const cv = self.document ? Object.assign(document.createElement("canvas"), { width: W, height: H }) : new OffscreenCanvas(W, H), c = cv.getContext("2d", { willReadFrequently: true });
+    c.fillStyle = "#808080"; c.fillRect(0, 0, W, H); c.imageSmoothingQuality = "high";
+    c.drawImage(img, img.width * q[0], img.height * q[1], img.width * (q[2] - q[0]), img.height * (q[3] - q[1]), 0, 0, W, H);
+    return c.getImageData(0, 0, W, H).data;
+  };
+  const a = read(A, qa), b = read(B, qb);
+  // 整体偏色、偏亮不算：先减掉每个颜色差的中位数
+  const mid = v => Float32Array.from(v).sort()[v.length >> 1], off = [0, 1, 2].map(c => mid(Array.from({ length: n }, (_, i) => b[i * 4 + c] - a[i * 4 + c])));
+  // 每格和对面 3×3 格里最像的比，差一两个像素没对齐的边缘就不算；两个方向取大的
+  const one = (p, q, s) => { const o = new Float32Array(n);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { let m = 1e9;
+      for (let v = Math.max(0, y - 1); v <= Math.min(H - 1, y + 1); v++) for (let u = Math.max(0, x - 1); u <= Math.min(W - 1, x + 1); u++) {
+        const i = (y * W + x) * 4, j = (v * W + u) * 4, d = Math.abs(q[j] - p[i] - s * off[0]) * .3 + Math.abs(q[j + 1] - p[i + 1] - s * off[1]) * .5 + Math.abs(q[j + 2] - p[i + 2] - s * off[2]) * .2;
+        if (d < m) m = d; }
+      o[y * W + x] = m; }
+    return o; };
+  const f = one(a, b, 1), g = one(b, a, -1), d = f.map((v, i) => Math.max(v, g[i]));
+  const s = Float32Array.from(d).sort(), T = Math.max(14, s[n >> 1] * 3 + 6, s[Math.floor(n * .995)] * .4); // 有很明显的变化时，只看明显的，压缩留下的轻微差别不算
+  // 相隔不远的连成一块（半径随图的大小），再按变化总量排序
+  const R = Math.max(2, Math.round(Math.max(W, H) / 40)), on = new Uint8Array(n);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (d[y * W + x] > T) for (let v = Math.max(0, y - R); v <= Math.min(H - 1, y + R); v++) on.fill(1, v * W + Math.max(0, x - R), v * W + Math.min(W - 1, x + R) + 1);
+  const out = [];
+  for (let i = 0; i < n; i++) { if (!on[i]) continue;
+    const r = { x0: W, y0: H, x1: 0, y1: 0, sum: 0, num: 0, px: new Float32Array(W), py: new Float32Array(H) }, st = [i]; on[i] = 0;
+    while (st.length) { const j = st.pop(), x = j % W, y = (j / W) | 0;
+      if (d[j] > T) { r.sum += d[j]; r.num++; r.px[x] += d[j]; r.py[y] += d[j]; if (x < r.x0) r.x0 = x; if (x > r.x1) r.x1 = x; if (y < r.y0) r.y0 = y; if (y > r.y1) r.y1 = y; }
+      if (x && on[j - 1]) on[j - 1] = 0, st.push(j - 1); if (x < W - 1 && on[j + 1]) on[j + 1] = 0, st.push(j + 1);
+      if (y && on[j - W]) on[j - W] = 0, st.push(j - W); if (y < H - 1 && on[j + W]) on[j + W] = 0, st.push(j + W); }
+    // 贴着边的细条是没对齐、没裁净的边，不算
+    const thin = (lo, hi, L) => hi - lo < L * .03 && (lo < 3 || hi > L - 4);
+    if (r.num > 3 && !thin(r.x0, r.x1, W) && !thin(r.y0, r.y1, H)) out.push(r); }
+  // 零星的点会把框撑大：横、竖各去掉两头 4% 的变化量。cx 是变化量的中点
+  const at = (p, sum, q) => { let t = 0, i = 0; while (i < p.length - 1 && (t += p[i]) < sum * q) i++; return i; };
+  // 中心靠着边的多半是水印、字幕，排后面
+  const rim = (v, L, m) => v < L * m || v > L * (1 - m);
+  for (const r of out) r.top = r.sum * (rim(at(r.py, r.sum, .5), H, .13) || rim(at(r.px, r.sum, .5), W, .1) ? .12 : 1);
+  out.sort((p, q) => q.top - p.top);
+  const top = out.filter((r, i) => i < 3 && r.top > out[0].top * .25);
+  return top.map(r => ({ x0: at(r.px, r.sum, .04) / W, x1: (at(r.px, r.sum, .96) + 1) / W, y0: at(r.py, r.sum, .04) / H, y1: (at(r.py, r.sum, .96) + 1) / H, cx: (at(r.px, r.sum, .5) + .5) / W }));
+};
+
+// 在后台线程里用：收两张位图，回结果；带了 qa、qb 就是找差异
+if (!self.document) onmessage = e => { const { id, a, b, qa, qb } = e.data; let r; try { r = qa ? ggDiff(a, b, qa, qb) : ggAlign(a, b); } catch (x) { r = null; } a.close(); b.close(); postMessage({ id, r }); };
