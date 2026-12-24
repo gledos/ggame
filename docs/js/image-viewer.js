@@ -1,6 +1,7 @@
 // 图片查看器：点正文里的图片打开。取代主题的 GLightbox（它仍会加载；这里没接手的图片还由它打开）。
 // - 图片放大到接近整个窗口（像素画按整数倍放大）；长截图按宽度显示，上下滚动。
 // - 表格里同一行的修改前、后两张图成一组：滑块、并排、切换。两张位置或大小略有出入时自动对齐（image-align.js，后台线程）。
+// - 滑块会先在差得最多的地方扫两次，看不到差异时圈出位置（guide）。
 // - 图片太小、放大后会糊的，给「AI 增强」：在读者自己的显卡上用 WebSR 算（js/vendor/，点了才下载）；不支持 WebGL2 的设备不显示。
 // - 透明又偏暗的图垫浅色底板。
 // 正文里图片的大小、占位和对照表的样子由 scripts/image_layout.py 在构建时写好；样式都在 css/images.css。
@@ -261,7 +262,7 @@
     waits = new Map();
   let worker,
     jobs = 0;
-  const lineUp = (a, b) =>
+  const lineUp = (a, b, q) =>
     new Promise(ok => {
       // 在后台线程算，不卡动画；开不了线程就当作不用对齐
       try {
@@ -276,7 +277,7 @@
           },
         });
         waits.set(++jobs, ok);
-        worker.postMessage({ id: jobs, a, b }, [a, b]);
+        worker.postMessage({ id: jobs, a, b, ...q }, [a, b]);
       } catch (e) {
         ok(same0);
       }
@@ -297,6 +298,96 @@
         });
     }
     return lined.get(k);
+  }
+  // ── 引导：两张图差在哪（对齐后算出最多三块）。圈住大半张图的等于没说，不要 ──
+  const spots = new Map();
+  let toured; // 这一组已经自动滑过，或读者自己动过
+  function spot(g, [qa, qb]) {
+    const k = g.items[0].a;
+    if (!spots.has(k))
+      spots.set(
+        k,
+        Promise.all(g.items.map(x => bmp(x.i)))
+          .then(([a, b]) => lineUp(a, b, { qa, qb }))
+          .then(
+            r => (Array.isArray(r) ? r.filter(b => (b.x1 - b.x0) * (b.y1 - b.y0) < 0.5) : []),
+            () => [],
+          ),
+      );
+    return spots.get(k);
+  }
+  // 刚进入一组：圈出这几块，滑块在变化最多的那块来回扫两次，停在它中间。
+  // 之后分隔线停在看不到差异的地方 2.5 秒，再圈出来；一动就消失。开了「减少动效」时不扫，直接停在那里
+  async function guide(g, s, f, cut, alive) {
+    const list = await spot(g, cut);
+    await customElements.whenDefined("img-comparison-slider");
+    if (!list.length || !alive()) return;
+    const marks = list.map(b => {
+      const m = el("span", "spot"),
+        pc = v => v * 100 + "%";
+      m.setAttribute("aria-hidden", "true");
+      m.style.cssText = `left:${pc(b.x0)};top:${pc(b.y0)};width:${pc(b.x1 - b.x0)};height:${pc(b.y1 - b.y0)}`;
+      return m;
+    });
+    f.append(...marks);
+    const mark = on => marks.forEach(m => m.classList.toggle("on", on));
+    let timer, frame, held;
+    const rest = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const v = s.value / 100;
+        if (alive() && !held && !list.some(b => v > b.x0 - 0.01 && v < b.x1 + 0.01)) mark(true);
+      }, 2500);
+    };
+    const still1 = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      mark(false);
+      rest();
+    };
+    f.addEventListener("pointerdown", () => {
+      held = true;
+      mark(false);
+      const up = () => {
+        held = false;
+        rest();
+        removeEventListener("pointerup", up);
+        removeEventListener("pointercancel", up);
+      };
+      addEventListener("pointerup", up);
+      addEventListener("pointercancel", up);
+    });
+    s.addEventListener("slide", () => frame || still1());
+    rest();
+    const to = v => s.slide(v - s.value), // 库自带的方法，直接到位，没有过渡，右边那张也跟着
+      b = list[0],
+      mid = b.cx * 100,
+      lo = Math.max(1, Math.min(b.x0 * 100 - 2, mid - 7)),
+      hi = Math.min(99, Math.max(b.x1 * 100 + 2, mid + 7));
+    if (toured === g) return s.value === 50 && to(mid); // 从别的查看方式回来：不再扫，停在那里；读者挪过的不动
+    toured = g;
+    if (still.matches) return to(mid);
+    const near = Math.abs(s.value - lo) < Math.abs(s.value - hi),
+      legs = [...(near ? [lo, hi, lo] : [hi, lo, hi]), mid];
+    mark(true);
+    let a = s.value,
+      t0 = 0;
+    const step = t => {
+      if (!alive()) return;
+      t0 ||= t;
+      const z = legs[0],
+        p = Math.min(1, (t - t0) / (350 + Math.abs(z - a) * 10));
+      to(a + (z - a) * (p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) ** 2));
+      if (p === 1) {
+        a = legs.shift();
+        t0 = t;
+      }
+      if (legs.length) frame = requestAnimationFrame(step);
+      else still1();
+    };
+    frame = requestAnimationFrame(step);
+    // 读者一动手就让开
+    for (const n of ["pointerdown", "keydown"]) dlg.addEventListener(n, () => frame && still1(), { capture: true, once: true });
   }
   // 图片正在飞的时候不重画，落地后再说
   const calm = f => (flight ? flight.wait.push(f) : f());
@@ -774,6 +865,12 @@
       slide: mode === "slide",
       figs: [...stage.querySelectorAll(":scope > figure")],
     };
+    if (mode === "slide") {
+      const s = stage.querySelector("img-comparison-slider"),
+        mine = () => my === turn && dlg.open && !dlg.classList.contains("bye");
+      for (const n of ["pointerdown", "keydown"]) s.addEventListener(n, () => (toured = g));
+      if (al) calm(() => mine() && guide(g, s, s.parentNode, crop ? cut : [[0, 0, 1, 1], [0, 0, 1, 1]], mine));
+    }
     if (keep !== mode) mode = keep; // 这一组不能用滑块，下一组仍用
     const name1 = { side: "并排", slide: "滑块", flip: "切换" }[focus] || focus;
     const want =
@@ -806,6 +903,7 @@
     if (n < 0 || n >= groups.length) return;
     at = n;
     shown = 0;
+    toured = null;
     draw(d > 0 ? "next" : "prev");
     hole(thumbs());
     ready(groups[at]);
@@ -819,6 +917,7 @@
     }
     dlg.classList.remove("bye"); // 上一次还在收尾
     opener = a;
+    toured = null;
     const g = groups[at];
     shown = g.items.findIndex(x => x.a === a);
     dlg.showModal();
