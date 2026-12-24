@@ -8,6 +8,8 @@
   所以图片照样按栏宽缩放，只是浏览器能提前按比例留出位置，图片加载时页面不会跳动。
   作者只写了宽（如 {width="600"}）时，宽不动，按原图比例补上 height。
   写了高的、宽是百分比的（如 {width="50%"}）不动。
+- 按同一个 CSV 的 alpha 一列写好要不要切圆角：有透明部分的、短边不超过 64 像素的加 gg-alpha（不切）。
+  查过的都加 data-gg-alpha，image-alpha.js 就不再下载来查。等浏览器查完再改，刷新时会先圆后方地闪一下。
 只改 <article> 正文里的标签。
 """
 
@@ -32,12 +34,12 @@ def main() -> None:
     file = ROOT / "media" / "image-sizes.csv"
     if file.is_file():
         with file.open(encoding="utf-8", newline="") as f:
-            sizes = {row["key"]: (row["width"], row["height"]) for row in csv.DictReader(f)}
+            sizes = {row["key"]: (row["width"], row["height"], row.get("alpha") or "") for row in csv.DictReader(f)}
 
-    pages = lazy = sized = 0
+    pages = lazy = sized = square = 0
 
     def fix(match):
-        nonlocal lazy, sized
+        nonlocal lazy, sized, square
         tag = match.group(0)
         name = match.group(1).lower()
         extra = ""
@@ -47,8 +49,19 @@ def main() -> None:
         src = attr(tag, "src") or ""
         width = attr(tag, "width")
         fixed = re.fullmatch(r"(\d+(?:\.\d+)?)(?:px)?", (width or "").strip())
-        if name == "img" and src.startswith(MEDIA) and (width is None or fixed) and attr(tag, "height") is None:
-            size = sizes.get(unquote(src[len(MEDIA):].split("#")[0].split("?")[0]))
+        size = sizes.get(unquote(src[len(MEDIA):].split("#")[0].split("?")[0])) if name == "img" and src.startswith(MEDIA) else None
+        if size and not src.split("#")[0].lower().endswith(".svg"):
+            tiny = min(int(size[0]), int(size[1])) <= 64
+            if tiny or size[2]:
+                extra += ' data-gg-alpha="1"'
+            if tiny or size[2] == "1":
+                square += 1
+                old = attr(tag, "class")
+                if old is None:
+                    extra += ' class="gg-alpha"'
+                else:
+                    tag = re.sub(r'(\sclass\s*=\s*")', r"\1gg-alpha ", tag, count=1, flags=re.I)
+        if (width is None or fixed) and attr(tag, "height") is None:
             if size and fixed:
                 extra += f' height="{max(1, round(float(fixed[1]) * int(size[1]) / int(size[0])))}"'
                 sized += 1
@@ -70,7 +83,7 @@ def main() -> None:
         if body != html[start:stop]:
             page.write_text(html[:start] + body + html[stop:], encoding="utf-8")
             pages += 1
-    print(f"image_attrs：{pages} 页，{lazy} 个图片或内嵌框加了延迟加载，{sized} 张图片补了宽高")
+    print(f"image_attrs：{pages} 页，{lazy} 个图片或内嵌框加了延迟加载，{sized} 张图片补了宽高，{square} 张不切圆角")
 
 
 if __name__ == "__main__":

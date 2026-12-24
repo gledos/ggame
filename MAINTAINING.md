@@ -77,7 +77,7 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
     +   键盘：←→ 换组，↑↓ 在切换模式里换前后，Esc 关闭，Tab 只在查看器里转，关闭后焦点回到原图。
     +   改动后至少看炉石传说（对照图多）、Dota 2（两张比例不同）、元气骑士（像素画、透明图）、赛马娘（长截图），桌面和手机宽度、Chrome、Safari、Firefox 都要看。
 +   灯箱来源脚注：图片加 `{data-footnote="标签"}`，标签与本页的 `[^标签]` 对应。如果正文中没有引用这条脚注，给第一张引用它的图片加 `id="fnref:标签"` 供脚注回跳。`docs/js/lightbox-footnotes.js` 每次换页后按脚注列表给说明加上编号，写进 `data-title`，图片查看器和 GLightbox 都读它；点编号时先关闭再跳到脚注。升级后检查 GLightbox 的 `data-title`、`.gclose` 和脚注的 `fn:` 锚点。
-+   图片圆角：可点开放大的正文图片有圆角，带透明通道的（标志、图标）不切：SVG 按扩展名判断，位图由 `docs/js/image-alpha.js` 加载后抽查像素，结果记在 localStorage（`gg-image-alpha`）。图床要保持 `Access-Control-Allow-Origin: *`，否则读不了像素，图片保持圆角。
++   图片圆角：可点开放大的正文图片有圆角，带透明通道的（标志、图标）不切：SVG 按扩展名判断，位图看 `media/image-sizes.csv` 的 `alpha` 一列（短边不超过 64 像素的小图也不切），构建时由 `scripts/image_attrs.py` 写进网页，刷新时不会先圆后方。没登记的图才由 `docs/js/image-alpha.js` 加载后抽查像素，结果记在 localStorage（`gg-image-alpha`）。图床要保持 `Access-Control-Allow-Origin: *`，否则读不了像素，图片保持圆角。
 +   提示框套提示框：里面一层底色淡一级（同色系 3%），再往里一层回到原来的深浅，一层层交替（`md3.css`「提示框」一节）。
 +   回顶滚动由 `docs/js/back-top.js` 接管，时长 320 毫秒。主题继续管理按钮显隐。开启减少动效时直接回顶。
 +   代码字体在 `docs/css/md3.css` 中声明。四款西文子集及其许可随仓库放在 `docs/fonts/`，取自 Fontsource 的 `files/*-latin-400-normal.woff2`。默认用 `@fontsource/m-plus-1-code@5.3.2`。另三款 `@fontsource/ubuntu-mono`、`@fontsource/kosugi-maru` 和 `@fontsource/inconsolata` 均为 5.3.1。仅在代码块中使用选中的字库。更新后检查[等宽字体](docs/mkdocs/等宽字体.md)的示例、「漫展」的旗帜末列和「环绕」测试页。ASCII 字宽须为 0.5em，代码块不能继承正文的负字距及 `font-feature-settings` 中的 `kern` 和 `liga`。日文用全角、半角片假名和浊点分别检查。
