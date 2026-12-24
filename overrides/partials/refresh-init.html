@@ -1,0 +1,46 @@
+{#- 刷新时不闪动（说明见 MAINTAINING.md「刷新时的首屏状态」）：离开页面时记下侧栏和页头的样子，刷新后在画出来之前原样放回去。
+    之后主题照常接管，算出来的位置相同，所以看不到跳动。主题改了类名时这里只是失效，不影响页面。
+    main.html 在页尾、主题启动前调用 ggRestore()。html.gg-untouched 的样式在 css/base.css。 -#}
+<script>
+(() => {
+  const root = document.documentElement, key = "gg-refresh";
+  const bars = () => [...document.querySelectorAll(".md-sidebar")];
+  const toc = () => [...document.querySelectorAll(".md-sidebar--secondary .md-nav__link")];
+  const title = () => document.querySelector(".md-header__title");
+
+  addEventListener("pagehide", () => {
+    const state = {
+      page: location.pathname, width: innerWidth, height: innerHeight,
+      title: title()?.classList.contains("md-header__title--active"),
+      toc: toc().map(link => link.className),
+      bars: bars().map(bar => [bar.style.top, bar.firstElementChild.style.height]),
+    };
+    try { sessionStorage.setItem(key, JSON.stringify(state)); } catch {}
+  });
+
+  // 读者自己滚动之前，页头标题不播放过渡、不显示回顶按钮
+  root.classList.add("gg-untouched");
+  let acted;
+  for (const type of ["wheel", "touchmove", "pointerdown", "keydown"])
+    addEventListener(type, () => { acted = true; }, { capture: true, passive: true, once: true });
+  addEventListener("scroll", () => { if (acted) root.classList.remove("gg-untouched"); }, { passive: true });
+
+  window.ggRestore = () => {
+    if (performance.getEntriesByType("navigation")[0]?.type !== "reload" || window.document$) return;
+    let state;
+    try { state = JSON.parse(sessionStorage.getItem(key)); } catch {}
+    if (state?.page !== location.pathname || state.width !== innerWidth || state.height !== innerHeight) return;
+    root.classList.replace("no-js", "js");
+    title()?.classList.toggle("md-header__title--active", !!state.title);
+    toc().forEach((link, i) => { if (state.toc[i]) link.className = state.toc[i]; });
+    bars().forEach((bar, i) => {
+      const [top, height] = state.bars[i] || [], wrap = bar.firstElementChild;
+      bar.style.top = top;
+      wrap.style.height = height;
+      // 和主题一样，把当前项滚到中间
+      for (const link of bar.querySelectorAll(".md-nav__link--active[href]"))
+        if (link.clientHeight) wrap.scrollTop = link.offsetTop - wrap.offsetTop - wrap.offsetHeight / 2;
+    });
+  };
+})();
+</script>
