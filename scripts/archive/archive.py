@@ -151,8 +151,9 @@ def looks_blocked(body: bytes) -> bool:
 def launch_options() -> list[str]:
     """第一次启动 ggame-archive 窗口时用的参数：显示窗口，加载登录状态和扩展。"""
     AB_PROFILE.mkdir(parents=True, exist_ok=True)
-    extensions = [arg for path in AB_EXTENSIONS if (path / "manifest.json").exists() for arg in ("--extension", str(path))]
-    return ["--headed", "--profile", str(AB_PROFILE), *extensions]
+    # 不用 agent-browser 的 --extension：它会加上 --disable-extensions-except，Lia 就不能在窗口里从商店安装别的扩展
+    extensions = ",".join(str(path) for path in AB_EXTENSIONS if (path / "manifest.json").exists())
+    return ["--headed", "--profile", str(AB_PROFILE), *(["--args", f"--load-extension={extensions}"] if extensions else [])]
 
 
 AT_CHALLENGE = ("One more step", "security check", "Just a moment")  # archive.today 人机验证页上的字
