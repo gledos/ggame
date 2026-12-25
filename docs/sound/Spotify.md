@@ -20,12 +20,12 @@ dateCreated: "2022-02-01T11:11:45"
 > | --- | --- |
 > | 类型 | 音乐、播客流媒体平台 |
 > | 上线时间 | 2008-10-07 |
-> | 大陆状态 | 没有在大陆开通服务<br>App Store 中国区没有上架 |
+> | 大陆状态 | 没有在大陆开通服务<br>App Store 大陆区没有上架 |
 > | GFW 状态 | [](https://en.greatfire.org/https/open.spotify.com "GreatFire，2026-12-24 查询"){.gfw-blocked} blocked |
 >
 > </div>
 
-Spotify 是瑞典的流媒体平台，2008年10月 在欧洲上线，提供音乐和播客。[^wk] 它没有在大陆开通服务，App Store 中国区也没有上架。[^ssp][^app] 不过很长时间里，防火墙没有完全屏蔽它，在外地开通的付费会员多数时候可以直连使用。[^cdt][^ssp]
+Spotify 是瑞典的流媒体平台，2008年10月 在欧洲上线，提供音乐和播客。[^wk] 它没有在大陆开通服务，App Store 大陆区也没有上架。[^ssp][^app] 不过很长时间里，防火墙没有完全屏蔽它，在外地开通的付费会员多数时候可以直连使用。[^cdt][^ssp]
 
 ## 网络异常
 
@@ -51,13 +51,13 @@ Spotify 是瑞典的流媒体平台，2008年10月 在欧洲上线，提供音�
 
 2024年1月5日，有大陆用户在 Spotify 官方社区说，最近几天手机和电脑都无法直连，必须用 VPN，而以前一直正常。[^com]
 
-GreatFire 把 open.spotify.com 列为在大陆被屏蔽。[^gf] 2026年12月24日 在大陆直连测试，网页播放器 open.spotify.com 的域名解析被污染，连接时也会被重置；官网、登录页和接口的域名仍能连上。 客户端能否正常播放没有测试。
+GreatFire 把 open.spotify.com 列为在大陆被屏蔽。[^gf] 在大陆直连，网页播放器 open.spotify.com 的域名解析被污染，连接时也会被重置；官网、登录页和接口的域名仍能连上。[^direct]
 
 [^wk]: [Spotify](https://en.wikipedia.org/wiki/Spotify), 英文维基百科.（参照 2026-12-24）
 
 [^ssp]: 小獅字, 《[月均5元无障碍使用 Spotify](https://sspai.com/post/77779)》, 少数派, 2023-01-12.（参照 2026-12-24）
 
-[^app]: *[Spotify: Music and Podcasts](https://apps.apple.com/us/app/id324684580)*, App Store（美国）. 中国区没有这个应用。（参照 2026-12-24）
+[^app]: *[Spotify: Music and Podcasts](https://apps.apple.com/us/app/id324684580)*, App Store（美国）. 大陆区没有这个应用。（参照 2026-12-24）
 
 [^cdt]: 《[【立此存照】“这个剩余价值我一定要投诉到它下架”](https://chinadigitaltimes.net/chinese/636800.html)》, 中国数字时代, 2020-02-26.（参照 2026-12-24, [Internet Archive](https://web.archive.org/web/20210421175550/https://chinadigitaltimes.net/chinese/636800.html)）
 
@@ -78,6 +78,8 @@ GreatFire 把 open.spotify.com 列为在大陆被屏蔽。[^gf] 2026年12月24�
 [^1008]: 「[Spotify超话](https://weibo.com/p/100808fd539ca17a17132049c4fef4619df638/super_index)」, 新浪微博超话社区, 2022-05-14. (参照 2022-05-14).
 
 [^com]: *[In China, spotify has been unable to search for songs in recent days](https://community.spotify.com/t5/Other-Podcasts-Partners-etc/In-China-spotify-has-been-unable-to-search-for-songs-in-recent/td-p/5806629)*, Spotify Community, 2024-01-05.（参照 2026-12-24）
+
+[^direct]: 在大陆网络直连测试各域名。（参照 2026-12-24）附言：客户端能否正常播放没有测试。
 
 [^gf]: *[Is https://open.spotify.com blocked in mainland China?](https://en.greatfire.org/https/open.spotify.com)*, GreatFire.（参照 2026-12-24）
 
