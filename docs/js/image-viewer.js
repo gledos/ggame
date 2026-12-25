@@ -532,9 +532,9 @@
       if (!dlg.open) release();
     }, 5000);
   }
-  function prepare() {
+  function prepare(touch) {
     if (dlg.open) return;
-    if (can == null) {
+    if (!touch && can == null) {
       if (window.requestIdleCallback) requestIdleCallback(canAI);
       else setTimeout(canAI);
     }
@@ -745,14 +745,30 @@
     const big = pair && vis.some(x => nat(x)[0] * nat(x)[1] > 3e6); // 对照图很大时本来就清楚
     const all = mode === "flip" ? g.items : vis,
       soft =
+        can !== false &&
         !big &&
         all.every(readable) &&
         g.items.some(x => {
           const [a, b] = nz(x);
           return !isPx(x) && x.i.naturalWidth && !isSvg(x) && (long ? sz[0][0] / a : Math.min(W / a, H / b, 4)) * devicePixelRatio > 1.25;
-        }) && canAI();
-    aiSeg.hidden = !soft;
-    if (!soft) aiSeg.style.display = "none";
+        });
+    // 触屏没有悬停预热。先按原尺寸预留按钮位置，等图片飞入后再探测 WebGL。
+    // 只有检测成功才能点增强，切图或退出后不再修改旧工具栏。
+    const hideAI = () => {
+      aiSeg.hidden = true;
+      aiSeg.style.display = "none";
+    };
+    if (!soft) hideAI();
+    else if (can == null) {
+      aiSeg.inert = true;
+      aiSeg.style.visibility = "hidden";
+      requestAnimationFrame(() => calm(() => {
+        if (my !== turn || !dlg.open || dlg.classList.contains("bye")) return;
+        if (!canAI()) return hideAI();
+        aiSeg.inert = false;
+        aiSeg.style.visibility = "";
+      }));
+    }
     // 图片元素按地址留着反复用：已经解码好，重画、换清晰度时不会闪一下空白
     const pic = (x, u, tag2) => {
       const k = (tag2 || "") + u;
@@ -1255,7 +1271,7 @@
         const g = groups.find(g => g.items.some(x => x.a === a));
         if (g) plate(g);
         if (g && alike(g) && g.items.every(x => x.i.naturalWidth && readable(x))) align(g);
-        prepare();
+        prepare(e.pointerType === "touch");
       },
       { passive: true },
     );
