@@ -128,6 +128,8 @@ ARCHIVES = {"simple/internetarchive", "material/archive-outline", "custom/site-a
 OWN = ["ggame.gledos.science", "127.0.0.1", "localhost", "raw.githubusercontent.com/gledos/ggame"]
 
 # 不加图标的链接：灯箱里的图片、标题锚点、脚注回链、致谢页的卡片
+# 正文，和脚注的悬浮预览（主题把它放在 <body> 末尾，不在 article 里）。div:where(…) 的优先级和 article 一样
+IN = ":is(article,div:where(.md-tooltip2))"
 SKIP = ":not(.glightbox):not(.headerlink):not(.footnote-backref):not(.credits a)"
 
 
@@ -188,7 +190,7 @@ def main():
     # 1. 站外链接：后面加外链箭头
     # 箭头像脚注编号一样放在上标位置
     css += ["/* 站外链接：后面加外链箭头，位置和脚注编号一样高 */",
-            f'article a[href^="http"]:where(:not({own})){SKIP}::after {{\n{external_icon.replace("var(--icon)", var(EXTERNAL))}'
+            f'{IN} a[href^="http"]:where(:not({own})){SKIP}::after {{\n{external_icon.replace("var(--icon)", var(EXTERNAL))}'
             '\n    content: "" / "（外部链接）";\n    margin-left: .05em;\n    width: .62em;\n    height: .62em;\n    vertical-align: .5em;\n}', ""]
 
     # 2. 常见网站：图标放在链接前面，后面不加箭头
@@ -196,10 +198,10 @@ def main():
     any_site = []
     # 存档网站写在最后：存档链接里含有原网址（如 web.archive.org/web/…/www.gov.cn/…），要显示存档网站的图标
     for label, icon, domains in sorted(SITES, key=lambda t: t[1] in ARCHIVES):
-        sel = f"article {WEB}:is({site_selectors(domains)}){SKIP}"
+        sel = f"{IN} {WEB}:is({site_selectors(domains)}){SKIP}"
         any_site.append(site_selectors(domains))
         css.append(f"/* {label} */\n{sel}::before {{ --icon: {var(icon)}; }}")
-    site = f"article {WEB}:is({','.join(any_site)}){SKIP}"
+    site = f"{IN} {WEB}:is({','.join(any_site)}){SKIP}"
     css += [f"{site}::before {{\n{external_icon}\n    margin-right: .2em;\n}}", f"{site}::after {{ content: none; }}", ""]
 
     # 2b. 存档链接里的原网址也是常见网站时（如 web.archive.org/web/…/https://www.bilibili.com/…）：
@@ -211,24 +213,24 @@ def main():
         if icon in ARCHIVES:
             continue
         inner = ",".join(f'[href*="/https://{d}"],[href*="/http://{d}"],[href*="/{d}/"],[href*=".{d}/"]' for d in domains)
-        css.append(f"article {WEB}:is({inner})::before {{ --icon2: {var(icon)}; --icon2-width: 1.05em; }}")
+        css.append(f"{IN} {WEB}:is({inner})::before {{ --icon2: {var(icon)}; --icon2-width: 1.05em; }}")
     for label, icon, domains in [t for t in SITES if t[1] in ARCHIVES]:
         arch = ",".join(f'[href^="https://{d}/"],[href^="http://{d}/"]' for d in domains)
         layers = f"{var(icon)} left center / .9em .9em no-repeat, var(--icon2, linear-gradient(transparent, transparent)) right center / .9em .9em no-repeat"
-        css.append(f"/* {label} */\narticle {WEB}:is({arch}){SKIP}::before {{\n    width: calc(.9em + var(--icon2-width, 0em));\n    -webkit-mask: {layers};\n    mask: {layers};\n}}")
+        css.append(f"/* {label} */\n{IN} {WEB}:is({arch}){SKIP}::before {{\n    width: calc(.9em + var(--icon2-width, 0em));\n    -webkit-mask: {layers};\n    mask: {layers};\n}}")
     css.append("")
 
     # 3. 文件：链接后面标出类型（写在网站规则后面，链到文件时覆盖上面的 content: none）
     css.append("/* 文件：链接后面标出类型，站内文件也加 */")
     for label, icon, _ in FILES:
-        css.append(f'/* {label} */\narticle a:is({files[label]}){SKIP}::after {{\n    --icon: {var(icon)};\n{ICON}'
+        css.append(f'/* {label} */\n{IN} a:is({files[label]}){SKIP}::after {{\n    --icon: {var(icon)};\n{ICON}'
                    f'\n    content: "" / "（{label}）";\n    margin-left: .15em;\n}}')
     css.append("")
 
     # 登录限制只标在明确指定的原文链接上。关闭外链装饰时仍保留访问条件。
     lock = f"{var('material/lock-outline')} right center / .86em .86em no-repeat"
     arrow = f"{var(EXTERNAL)} left center / .66em .66em no-repeat"
-    gated = f'article a.login-required[href^="http"]{SKIP}::after'
+    gated = f'{IN} a.login-required[href^="http"]{SKIP}::after'
     css += ["/* 需登录：文字后依次显示外链箭头、锁 */",
             f'{gated} {{',
             '    content: "" / "（需登录）";',
@@ -251,7 +253,7 @@ def main():
     dot = "radial-gradient(closest-side, rgb(0 0 0 / .45), rgb(0 0 0 / .3) 40%, transparent)"
     css += ["/* 图标还在下载：先显示模糊的圆点，到了再变清晰（js/link-icons.js） */",
             f"article a.gg-icon-wait::before, article a.gg-icon-wait::after {{ --icon: {dot} !important; }}",
-            f'article a.gg-icon-wait:is([href*="/http"],[href*="archive"])::before {{ --icon2: {dot} !important; }}',
+            f'{IN} a.gg-icon-wait:is([href*="/http"],[href*="archive"])::before {{ --icon2: {dot} !important; }}',
             "article a.gg-icon-in::before, article a.gg-icon-in::after { animation: gg-icon-in .2s ease-out; }",
             "@keyframes gg-icon-in { from { filter: blur(.25em); opacity: .3; } }", ""]
 

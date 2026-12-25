@@ -28,3 +28,18 @@ a.footnote-ref {
 .md-tooltip2 .footnote-backref {
     display: none;
 }
+
+/* 从脚注点箭头回到正文时，编号闪一下浅蓝底色，两秒内退掉。
+   主题原来画一个框，只要网址里还有 #fnref: 就一直在；引用多次的脚注（#fnref2: 起）又没有 */
+.md-typeset [id^="fnref"]:target > .footnote-ref:not(:focus-visible) {
+    outline: none;
+}
+
+.md-typeset [id^="fnref"]:target > .footnote-ref {
+    border-radius: var(--gg-radius-s);
+    animation: gg-fnref-back 2s ease-out;
+}
+
+@keyframes gg-fnref-back {
+    from, 40% { background-color: var(--gg-primary-container); box-shadow: 0 0 0 .15rem var(--gg-primary-container); }
+}
