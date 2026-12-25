@@ -836,7 +836,7 @@ article details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-onl
 
 /* 表格外面的滚动容器按表格的自然宽度排版（主题的负外边距左右各 .8rem，提示框里各 .6rem，所以上限要加回来）。
    旁边有元数据侧边栏时：放得下就排在侧边栏旁边；放不下，浏览器会把它整块排到侧边栏下方，
-   而不是挤成一条窄列、横向滚动一整张表。纯 CSS，加载时不会跳动。 */
+   而不是挤成一条窄列、横向滚动一整张表（一到三列的例外，外面套了 .gg-beside，会收窄，见 images.css）。纯 CSS，加载时不会跳动。 */
 .md-typeset .md-typeset__scrollwrap { width: max-content; max-width: calc(100% + 1.6rem); }
 .md-typeset :is(.admonition, details) .md-typeset__scrollwrap { max-width: calc(100% + 1.2rem); }
 

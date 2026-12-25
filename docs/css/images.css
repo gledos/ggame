@@ -23,6 +23,25 @@
 .md-typeset table.gg-pair tr:last-child td:last-child { border-bottom-right-radius:calc(var(--gg-radius-xl) - .3rem); }
 .md-typeset table.gg-pair a.gg-fit { width:min(100%, calc(var(--w) * 2.2px)); margin-inline:auto; }
 .md-typeset table.gg-pair td img { border-radius:var(--gg-radius-s); }
+/* 信息框旁边的对照表、一到三列的表格、视频：外面这层像 p.gg-solo 那样占信息框左边剩下的宽度，里面的跟着收窄；
+   剩下的宽度还不到 min-width 时照旧排到信息框下面。快到信息框底边才开始的加 data-below，直接排到下面、铺满整行（settings-init.html 的 ggPlaceBeside） */
+.md-typeset .gg-beside { display:flow-root; margin:1em 0; }
+.md-typeset .gg-beside > :is(table, .md-typeset__scrollwrap) { margin-block:0; }
+.md-typeset .gg-beside > video { aspect-ratio:auto 16 / 9; }  /* 视频的信息还没读到时先占位 */
+.md-typeset .gg-beside--pair { container-type:inline-size; }
+@media screen and (min-width:45em) {
+  .md-typeset .gg-beside { min-width:min(100%, calc(var(--cols, 2) * 5.5rem)); }
+  .md-typeset .gg-beside.gg-beside[data-below] { clear:right; }
+  /* 两张横图并排会太小，改成上下排，标题各在自己的图上面 */
+  @container (max-width:25rem) {
+    .md-typeset table.gg-stack { display:grid; gap:.1rem; }
+    .md-typeset table.gg-stack :is(thead, tbody, tr) { display:contents; }
+    .md-typeset table.gg-stack :is(th, td):first-child { order:1; }
+    .md-typeset table.gg-stack :is(th, td):last-child { order:2; }
+    .md-typeset table.gg-stack td:first-child { border-radius:var(--gg-radius-s); }
+    .md-typeset table.gg-stack td:last-child { border-bottom-left-radius:calc(var(--gg-radius-xl) - .3rem); }
+  }
+}
 .gg-ver { display:inline-block; margin-left:.4em; padding:0 .55rem; border-radius:1rem; background:var(--gg-secondary-container); color:var(--gg-on-secondary-container); font-size:var(--gg-font-label-m); font-weight:500; white-space:nowrap; }
 
 /* -------------------- 图片查看器 -------------------- */

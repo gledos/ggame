@@ -38,7 +38,7 @@
   };
   // 说明框旁边有信息框时，留在信息框左边的正文栏里，不躲到信息框下面（样式见 css/custom_admonitions.css）。
   // 只看说明框前面的内容排到哪里，和它自己怎么排无关，所以结果不会来回变。
-  const onLeft = el => el.matches("table, pre, .highlight, .md-typeset__scrollwrap, details, .admonition") || !!el.querySelector(":scope > img, :scope > a > img");
+  const onLeft = el => el.matches("table, .gg-beside, pre, .highlight, .md-typeset__scrollwrap, details, .admonition") || !!el.querySelector(":scope > img, :scope > a > img");
   function placeOne(group, boxes) {
     const probe = document.createElement("div");
     group.before(probe);
@@ -66,16 +66,39 @@
     const { bottom } = group.getBoundingClientRect();
     if (after.some(el => onLeft(el) && el.getBoundingClientRect().top < bottom + 4)) set("fill");
   }
+  // 信息框快到底了才开始的对照表、表格、视频（.gg-beside，scripts/image_layout.py 加的）：旁边只剩一点，收窄不划算，
+  // 加 data-below 排到信息框下面、铺满整行（样式见 css/images.css）。信息框的下外边距也会让它收窄，一起算上。
+  function placeBeside(boxes) {
+    const items = [...document.querySelectorAll("article .gg-beside")];
+    if (!items.length) return;
+    for (const item of items) item.removeAttribute("data-below");
+    const slack = 2 * parseFloat(getComputedStyle(root).fontSize);
+    for (const item of items) {
+      const { top, right, width } = item.getBoundingClientRect();
+      if (width && boxes.some(box => {
+        const rect = box.getBoundingClientRect(), style = getComputedStyle(box);
+        return style.float !== "none" && rect.left >= right - 1 && rect.top <= top
+          && top > rect.bottom - slack && top < rect.bottom + parseFloat(style.marginBottom);
+      })) item.setAttribute("data-below", "");
+    }
+  }
   window.ggPlaceContext = () => {
     const groups = document.querySelectorAll("article .gg-context");
     const boxes = [...document.querySelectorAll("article .inline.end")];
-    if (!groups.length || !boxes.length) return;
+    if (!boxes.length) return;
+    if (!groups.length) {
+      window.ggFitSidebars?.();
+      placeBeside(boxes);
+      window.ggFitSidebars?.();
+      return;
+    }
     const modes = () => [...groups].map(group => group.dataset.beside).join();
     // 信息框旁边别的提示框（sidebar-wrap.js）和说明框互相影响位置，排到不再变为止
     for (let round = 0, before; round < 4 && before !== modes(); round++) {
       before = modes();
       window.ggFitSidebars?.();
       for (const group of groups) placeOne(group, boxes);
+      placeBeside(boxes);
     }
     window.ggFitSidebars?.();
   };
@@ -83,13 +106,13 @@
   const sizes = new ResizeObserver(() => ggPlaceContext());
   window.ggWatchContext = () => {
     sizes.disconnect();
-    const article = document.querySelector("article:has(.gg-context):has(.inline.end)");
+    const article = document.querySelector("article:has(.gg-context, .gg-beside):has(.inline.end)");
     if (!article) return;
     sizes.observe(article);
     for (const el of article.children) sizes.observe(el);
   };
   const early = new MutationObserver(() => {
-    if (!document.querySelector("article .gg-context")) return;
+    if (!document.querySelector("article :is(.gg-context, .gg-beside)")) return;
     early.disconnect();
     ggWatchContext();
   });
