@@ -36,6 +36,66 @@
     if (!root.hasAttribute("data-gg-context-hint") || root.hasAttribute("data-gg-archive") || document.querySelector(".gg-context-hint")) return;
     summary.insertAdjacentHTML("afterend", '<div class="gg-context-hint" data-nosnippet><span>已展开背景说明，可在设置里关闭</span><button type="button" class="gg-text-btn">打开设置</button></div>');
   };
+  // 说明框旁边有信息框时，留在信息框左边的正文栏里，不躲到信息框下面（样式见 css/custom_admonitions.css）。
+  // 只看说明框前面的内容排到哪里，和它自己怎么排无关，所以结果不会来回变。
+  const onLeft = el => el.matches("table, pre, .highlight, .md-typeset__scrollwrap, details, .admonition") || !!el.querySelector(":scope > img, :scope > a > img");
+  function placeOne(group, boxes) {
+    const probe = document.createElement("div");
+    group.before(probe);
+    const { top, left } = probe.getBoundingClientRect();
+    probe.remove();
+    const near = boxes.some(box => {
+      if (!(box.compareDocumentPosition(group) & 4) || getComputedStyle(box).float === "none") return false;
+      const rect = box.getBoundingClientRect();
+      return rect.left > left && rect.top <= top + 40 && rect.bottom > top + 1;
+    });
+    const set = mode => mode ? group.dataset.beside = mode : group.removeAttribute("data-beside");
+    const after = [];
+    for (let el = group.nextElementSibling; el && !el.matches(".gg-context, .inline.end"); el = el.nextElementSibling) {
+      after.push(el);
+      if (/^H[1-6]$/.test(el.tagName)) break;
+    }
+    for (const el of after) for (const name of ["data-context-clear", "data-context-beside"]) {
+      const mark = el.hasAttribute(name) ? el : el.querySelector(`:scope > * > table[${name}]`);
+      mark?.setAttribute(name, near ? "off" : "");
+    }
+    if (!near) return set();
+    if (group.querySelector("details[open]")) return set("fill");
+    // 小标签比旁边的文字高，会压到后面的提示框、表格、图片时，自己占一行
+    set("float");
+    const { bottom } = group.getBoundingClientRect();
+    if (after.some(el => onLeft(el) && el.getBoundingClientRect().top < bottom + 4)) set("fill");
+  }
+  window.ggPlaceContext = () => {
+    const groups = document.querySelectorAll("article .gg-context");
+    const boxes = [...document.querySelectorAll("article .inline.end")];
+    if (!groups.length || !boxes.length) return;
+    const modes = () => [...groups].map(group => group.dataset.beside).join();
+    // 信息框旁边别的提示框（sidebar-wrap.js）和说明框互相影响位置，排到不再变为止
+    for (let round = 0, before; round < 4 && before !== modes(); round++) {
+      before = modes();
+      window.ggFitSidebars?.();
+      for (const group of groups) placeOne(group, boxes);
+    }
+    window.ggFitSidebars?.();
+  };
+  // ResizeObserver 在排版之后、画出来之前运行：图片加载、展开收起、改窗口和文字大小都不会先画错一帧。
+  const sizes = new ResizeObserver(() => ggPlaceContext());
+  window.ggWatchContext = () => {
+    sizes.disconnect();
+    const article = document.querySelector("article:has(.gg-context):has(.inline.end)");
+    if (!article) return;
+    sizes.observe(article);
+    for (const el of article.children) sizes.observe(el);
+  };
+  const early = new MutationObserver(() => {
+    if (!document.querySelector("article .gg-context")) return;
+    early.disconnect();
+    ggWatchContext();
+  });
+  early.observe(root, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", () => { early.disconnect(); ggWatchContext(); });
+
   if (root.hasAttribute("data-gg-context")) {
     const parsing = new MutationObserver(records => {
       for (const { addedNodes } of records) for (const node of addedNodes) {

@@ -20,24 +20,50 @@
 }
 
 /* 背景说明（> [!context]-）：宽屏时像书里的边注一样浮在正文右侧，断点和信息框一样；窄屏占满整行。
-   后面的内容怎么让开，由 extensions/inline_callouts.py 的 ContextNotes 在构建时标好。 */
+   相邻的几个包在同一个 .gg-context 里。标记由 extensions/inline_callouts.py 的 ContextNotes 在构建时写好；
+   旁边有信息框时，settings-init.html 的 ggPlaceContext 给 .gg-context 加 data-beside：
+   - float：都收起着，小标签浮在信息框左边，正文照样环绕；
+   - fill：有展开的（或标签会压到后面的提示框、表格），占满信息框左边的正文栏，不环绕。
+   没有脚本时（页首脚本没写 data-gg-mode；主题的 no-js 类到页尾才去掉，不能用）按 data-near 排。 */
 @media screen and (min-width: 45em) {
-    .md-typeset details.context:not(.inline) {
+    .md-typeset .gg-context {
         float: right;
-        clear: right;   /* 排在信息框、上一个说明框的下面，不并排 */
+        clear: right;   /* 排在上一个说明框的下面，不并排 */
         box-sizing: border-box;
         width: 38%;
         margin: .3rem 0 1rem 1rem;
-        padding-inline: .6rem;
-        line-height: 1.6;
     }
-    /* 收起时是一个小标签，宽度随标题，连同外边距只占正文两行 */
-    .md-typeset details.context:not(.inline, [open]) {
+    .md-typeset .gg-context:not(:has(> details[open])) {
         width: auto;
         max-width: 38%;
         margin-bottom: .4rem;
     }
-    .md-typeset details.context:not(.inline, [open]) > summary { margin-block: .3rem; }
+    .md-typeset .gg-context[data-beside=float] { clear: none; }
+    .md-typeset .gg-context.gg-context[data-beside=fill],
+    html:not([data-gg-mode]) .md-typeset .gg-context.gg-context[data-near] {
+        float: none;
+        clear: none;
+        display: flow-root;   /* 不盖住信息框；展开后比信息框长时，整块仍是同一个宽度 */
+        width: auto;
+        max-width: none;
+        margin-block-start: 0;   /* 外边距会和标题的合并，改用内边距，顶边才和信息框对齐 */
+        padding-top: .3rem;
+        margin-left: 0;
+    }
+    .md-typeset .gg-context > details.context {
+        box-sizing: border-box;
+        margin: 0;
+        padding-inline: .6rem;
+        line-height: 1.6;
+    }
+    .md-typeset .gg-context > details.context + details.context { margin-top: .7rem; }
+    /* 收起时是一个小标签，宽度随标题，连同外边距只占正文两行 */
+    .md-typeset .gg-context > details.context:not([open]) {
+        width: fit-content;
+        max-width: 100%;
+        margin-left: auto;
+    }
+    .md-typeset .gg-context > details.context:not([open]) > summary { margin-block: .3rem; }
     .md-typeset details.context:not([open]) .gg-context-label {
         position: absolute;
         width: 1px;
@@ -46,10 +72,19 @@
         clip-path: inset(50%);
         white-space: nowrap;
     }
-    .md-typeset details.context:not(.inline)[open] ~ :is(details, .admonition)[data-context-beside]:not(.inline) { display: flow-root; }
-    .md-typeset details.context:not([open]) ~ [data-context-beside],
+    .md-typeset [data-context-clear] { clear: right; }
+    .md-typeset .gg-context:has(> details[open]) ~ :is(details, .admonition)[data-context-beside]:not(.inline) { display: flow-root; }
+    .md-typeset .gg-context:not(:has(> details[open])) ~ [data-context-beside],
     .md-typeset :is(table[data-context-beside], .md-typeset__scrollwrap:has(> * > [data-context-beside])) { clear: right; }
-    .md-typeset details.context ~ .footnote { clear: both; }
+    .md-typeset .gg-context ~ .footnote { clear: both; }
+    /* 旁边有信息框：后面的标题、提示框、表格照信息框原来的规则排 */
+    html:not([data-gg-mode]) .md-typeset [data-context-clear=near]:not(.sidebar-clear),
+    .md-typeset [data-context-clear=off]:not(.sidebar-clear),
+    html:not([data-gg-mode]) .md-typeset .gg-context ~ [data-context-beside=near][data-context-beside],
+    .md-typeset .gg-context:nth-child(n) ~ [data-context-beside=off][data-context-beside],
+    .md-typeset .md-typeset__scrollwrap:has(> * > [data-context-beside=off]) { clear: none; }
+    .md-typeset .gg-context ~ :is(details, .admonition)[data-context-beside=off][data-context-beside]:not(.inline) { display: block; }
+    .md-typeset .gg-context ~ details[data-context-beside=off][data-context-beside]:not(.inline, [open]) { display: flow-root; }
 }
 
 /* 背景说明第一次自动展开时的提示，按钮是 md3.css 的 .gg-text-btn */

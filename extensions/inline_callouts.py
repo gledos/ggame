@@ -94,42 +94,54 @@ class SidebarBeforeTitle(Treeprocessor):
 
 
 class ContextNotes(Treeprocessor):
-    """背景说明（> [!context]-）在宽屏浮在正文右侧，样式在 custom_admonitions.css。这里在构建时标好旁边的内容，不靠脚本，加载时不跳动：
+    """背景说明（> [!context]-）在宽屏浮在正文右侧，样式在 custom_admonitions.css。这里在构建时标好旁边的内容：
     - 标题里的「背景说明：」包进 span，宽屏收起时只显示要解释的词；
-    - 后面的提示框、表格加 data-context-beside（不用类名，主题的表格样式只认没有类名的表格），
-      提示框整块让出说明框的宽度，表格排到它下面；
-    - 下一个标题加 sidebar-clear，说明框不会伸进下一节。"""
+    - 相邻的说明框包进同一个 <div class="gg-context">，一起浮动、上下排列；
+    - 后面的提示框、表格加 data-context-beside（不用类名，主题的表格样式只认没有类名的表格），让出说明框的位置；
+    - 下一个标题加 data-context-clear，说明框不会伸进下一节。
+    旁边有没有信息框要看实际高度，由 settings-init.html 的 ggPlaceContext 判断，有的话取消后两条。
+    前面有信息框的加 data-near，没有脚本时按「旁边有信息框」排。"""
 
     PREFIX = "背景说明："
 
     def run(self, root):
-        for parent in root.iter():
-            children = list(parent)
-            for index, child in enumerate(children):
-                if child.tag != "details" or "context" not in (child.get("class") or "").split():
+        for parent in list(root.iter()):
+            group, near = None, False
+            for child in list(parent):
+                classes = (child.get("class") or "").split()
+                if child.tag == "details" and "context" in classes:
+                    self.label(child)
+                    if group is None or previous is not group:
+                        group = Element("div", {"class": "gg-context"})
+                        if near:
+                            group.set("data-near", "")
+                        parent.insert(list(parent).index(child), group)
+                        marking = True
+                    parent.remove(child)
+                    group.append(child)
+                    previous = group
                     continue
-                summary = child.find("summary")
-                if summary is not None and (summary.text or "").startswith(self.PREFIX):
-                    label = Element("span", {"class": "gg-context-label"})
-                    label.text = self.PREFIX
-                    label.tail = summary.text[len(self.PREFIX):]
-                    summary.text = None
-                    summary.insert(0, label)
-                for later in children[index + 1:]:
-                    classes = (later.get("class") or "").split()
-                    if later.tag in ClearBeforeSidebar.HEADINGS:
-                        self.add(later, "sidebar-clear")
-                        break
-                    if "context" in classes or {"inline", "end"} <= set(classes):
-                        break
-                    if later.tag in ("details", "table", "div"):
-                        later.set("data-context-beside", "")
+                previous = child
+                if {"inline", "end"} <= set(classes):
+                    near, marking = True, False
+                elif child.tag in ClearBeforeSidebar.HEADINGS:
+                    if group is not None and marking:
+                        child.set("data-context-clear", "near" if group.get("data-near") is not None else "")
+                    marking = False
+                    if "sidebar-clear" in classes:
+                        near = False
+                elif group is not None and marking and child.tag in ("details", "table", "div"):
+                    child.set("data-context-beside", "near" if group.get("data-near") is not None else "")
 
-    @staticmethod
-    def add(element, name):
-        classes = (element.get("class") or "").split()
-        if name not in classes:
-            element.set("class", " ".join([*classes, name]))
+    def label(self, note):
+        summary = note.find("summary")
+        if summary is None or not (summary.text or "").startswith(self.PREFIX):
+            return
+        label = Element("span", {"class": "gg-context-label"})
+        label.text = self.PREFIX
+        label.tail = summary.text[len(self.PREFIX):]
+        summary.text = None
+        summary.insert(0, label)
 
 
 class InlineCalloutExtension(Extension):
