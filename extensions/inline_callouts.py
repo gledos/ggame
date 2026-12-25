@@ -93,6 +93,45 @@ class SidebarBeforeTitle(Treeprocessor):
             card.insert(0, sidebar)
 
 
+class ContextNotes(Treeprocessor):
+    """背景说明（> [!context]-）在宽屏浮在正文右侧，样式在 custom_admonitions.css。这里在构建时标好旁边的内容，不靠脚本，加载时不跳动：
+    - 标题里的「背景说明：」包进 span，宽屏收起时只显示要解释的词；
+    - 后面的提示框、表格加 data-context-beside（不用类名，主题的表格样式只认没有类名的表格），
+      提示框整块让出说明框的宽度，表格排到它下面；
+    - 下一个标题加 sidebar-clear，说明框不会伸进下一节。"""
+
+    PREFIX = "背景说明："
+
+    def run(self, root):
+        for parent in root.iter():
+            children = list(parent)
+            for index, child in enumerate(children):
+                if child.tag != "details" or "context" not in (child.get("class") or "").split():
+                    continue
+                summary = child.find("summary")
+                if summary is not None and (summary.text or "").startswith(self.PREFIX):
+                    label = Element("span", {"class": "gg-context-label"})
+                    label.text = self.PREFIX
+                    label.tail = summary.text[len(self.PREFIX):]
+                    summary.text = None
+                    summary.insert(0, label)
+                for later in children[index + 1:]:
+                    classes = (later.get("class") or "").split()
+                    if later.tag in ClearBeforeSidebar.HEADINGS:
+                        self.add(later, "sidebar-clear")
+                        break
+                    if "context" in classes or {"inline", "end"} <= set(classes):
+                        break
+                    if later.tag in ("details", "table", "div"):
+                        later.set("data-context-beside", "")
+
+    @staticmethod
+    def add(element, name):
+        classes = (element.get("class") or "").split()
+        if name not in classes:
+            element.set("class", " ".join([*classes, name]))
+
+
 class InlineCalloutExtension(Extension):
     def extendMarkdown(self, md):
         # Keep title footnotes and emphasis available to the inline parser.
@@ -100,6 +139,7 @@ class InlineCalloutExtension(Extension):
         md.treeprocessors.register(ExcludeRuleFromSearch(md), "wiki_rule_search_exclude", 0)
         md.treeprocessors.register(ClearBeforeSidebar(md), "wiki_sidebar_clear", 1)
         md.treeprocessors.register(SidebarBeforeTitle(md), "wiki_sidebar_before_title", 0.5)
+        md.treeprocessors.register(ContextNotes(md), "wiki_context_notes", 0.4)
 
 
 def makeExtension(**kwargs):

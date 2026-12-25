@@ -19,6 +19,39 @@
     -webkit-mask-image: var(--quote-icon);
 }
 
+/* 背景说明（> [!context]-）：宽屏时像书里的边注一样浮在正文右侧，断点和信息框一样；窄屏占满整行。
+   后面的内容怎么让开，由 extensions/inline_callouts.py 的 ContextNotes 在构建时标好。 */
+@media screen and (min-width: 45em) {
+    .md-typeset details.context:not(.inline) {
+        float: right;
+        clear: right;   /* 排在信息框、上一个说明框的下面，不并排 */
+        box-sizing: border-box;
+        width: 38%;
+        margin: .3rem 0 1rem 1rem;
+        padding-inline: .6rem;
+        line-height: 1.6;
+    }
+    /* 收起时是一个小标签，宽度随标题，连同外边距只占正文两行 */
+    .md-typeset details.context:not(.inline, [open]) {
+        width: auto;
+        max-width: 38%;
+        margin-bottom: .4rem;
+    }
+    .md-typeset details.context:not(.inline, [open]) > summary { margin-block: .3rem; }
+    .md-typeset details.context:not([open]) .gg-context-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+    .md-typeset details.context:not(.inline)[open] ~ :is(details, .admonition)[data-context-beside]:not(.inline) { display: flow-root; }
+    .md-typeset details.context:not([open]) ~ [data-context-beside],
+    .md-typeset :is(table[data-context-beside], .md-typeset__scrollwrap:has(> * > [data-context-beside])) { clear: right; }
+    .md-typeset details.context ~ .footnote { clear: both; }
+}
+
 /* 背景说明第一次自动展开时的提示，按钮是 md3.css 的 .gg-text-btn */
 .gg-context-hint {
     display: flex;
@@ -27,5 +60,9 @@
     justify-content: space-between;
     margin-top: .4rem;
     color: var(--gg-on-surface-variant);
+}
+@media screen and (min-width: 45em) {
+    .gg-context-hint { margin-bottom: -.4rem; font-size: var(--gg-font-label-m); }
+    .md-typeset .gg-context-hint .gg-text-btn { margin-inline-start: -.8rem; font-size: inherit; }
 }
 @media print { .gg-context-hint { display: none; } }

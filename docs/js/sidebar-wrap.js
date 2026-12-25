@@ -4,7 +4,7 @@
 (function () {
   "use strict";
 
-  var BOXES = "details:not(.inline), .admonition:not(.inline)";
+  var BOXES = "details:not(.inline, .context), .admonition:not(.inline)";
 
   // 侧边栏底边以下的文字，最右伸到哪里
   function rightmostTextBelow(box, y) {
