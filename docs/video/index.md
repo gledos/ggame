@@ -71,7 +71,7 @@ video 即视频，一些影视作品会被收录到此版块（文件夹）。
 下架当天，网上流传一份聊天记录，其中有人称自己举报了这部动画，原因是某一集墙上挂的世界地图没有画对大陆的边界。[^40740]
 聊天记录里的举报人只有 14 岁。有知乎用户认为，动画下架极可能与这次举报无关。[^33760]
 
-可以在 [哔哩哔哩](https://www.bilibili.com/bangumi/media/md4316442) 或 [Crunchyroll](https://www.crunchyroll.com/watch/GRZJGKKM6) 看。[^watch]
+可以在 [哔哩哔哩](https://www.bilibili.com/bangumi/media/md4316442) 或 [Crunchyroll（美国）](https://www.crunchyroll.com/series/GR2420096/wataten-an-angel-flew-down-to-me) 看。[^watch]
 
 > [!abstract]+ 相关链接
 >
@@ -176,7 +176,7 @@ video 即视频，一些影视作品会被收录到此版块（文件夹）。
 《歌剧少女！！》第七集里，奈良田爱跟着渡边更纱回到浅草老家，见到了更纱的男朋友白川晓也。[^07-2][^34655]
 2021年8月，观众在 Stage1st 和 NGA 上吐槽，哔哩哔哩版的字幕把更纱的「男朋友」译成了「朋友」。[^64011][^90633]
 
-可以在 [Crunchyroll](https://www.crunchyroll.com/watch/GPWUK1E27) 看。[^watch]
+可以在 [Crunchyroll（美国）](https://www.crunchyroll.com/series/GNVHKNG05/kageki-shojo) 看。[^watch]
 
 [^64011]: 遍体精淋af, 《[b站把歌剧少女里面的“男朋友”和谐成了“朋友”](https://bbs.saraba1st.com/2b/thread-2019640-1-1.html)》, Stage1st, 2021-08-08.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20210903153530/https://bbs.saraba1st.com/2b/thread-2019640-1-1.html)）
 
