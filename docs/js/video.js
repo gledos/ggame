@@ -98,7 +98,43 @@
   addEventListener("error", cover, true);
   addEventListener("load", cover, true);
 
+  // 在首次导航前解析相对路径。直接打开音频页时，模板已经引入 audio.js。
+  const path = document.currentScript.dataset.audio;
+  const audioSrc = path && new URL(path, document.baseURI).href;
+  let requested = false;
+  function loadAudio() {
+    if (!audioSrc || requested || !document.querySelector(".gg-audio__ui")) return;
+    requested = true;
+    const script = document.createElement("script");
+    script.src = audioSrc;
+    script.dataset.instant = "";
+    // 初次下载期间保留最后一次操作，离开页面后不再触发。
+    let pending;
+    function capture(event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+      const target = event.target.closest('.gg-audio__ui button, a[href^="#t="]');
+      if (!target) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      pending = target;
+    }
+    document.addEventListener("click", capture, true);
+    script.onload = () => {
+      document.removeEventListener("click", capture, true);
+      script.onload = script.onerror = null;
+      if (pending?.isConnected) pending.click();
+    };
+    script.onerror = () => {
+      document.removeEventListener("click", capture, true);
+      requested = false;
+      script.remove();
+      for (const card of document.querySelectorAll(".gg-audio")) card.classList.add("gg-audio--raw");
+    };
+    document.head.append(script);
+  }
+
   function start() {
+    loadAudio();
     for (const iframe of playing.keys()) if (!iframe.isConnected) { playing.get(iframe)(); playing.delete(iframe); }
     for (const img of document.querySelectorAll("a.gg-video > img")) if (img.complete && !img.naturalWidth) img.classList.add("gg-video__broken");
   }

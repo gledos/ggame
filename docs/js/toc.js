@@ -38,6 +38,14 @@
     });
   }
 
+  // 取代主题每次换页都注册的回调。每次点击只查当前目录，避免保留旧正文。
+  document.body.addEventListener("click", e => {
+    const toggle = document.querySelector(".md-sidebar--secondary #__toc:checked");
+    if (!toggle || toggle.closest(".md-sidebar--secondary").contains(e.target)) return;
+    toggle.checked = false;
+    toggle.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape" || e.defaultPrevented || e.composedPath().some(node => node instanceof HTMLDialogElement)) return;
     const button = document.querySelector("#__toc:checked ~ .md-sidebar-button__wrapper .md-sidebar-button");

@@ -108,7 +108,7 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
     +   不看 `load` 事件：连不上时浏览器也会触发它，播放器里有一张图卡住时又迟迟不来。改为点击后每半秒发一次 YouTube IFrame API 的 `listening` 消息，有回音才露出播放器。10 秒没有回音，就在视频框里提示可能被 GFW 屏蔽，并继续等，收到回音再撤掉提示。连上但不让播的视频也有回音，不会误报。YouTube 若改了消息格式，所有视频都会误报，先查这里。提示链接的条目写在 `video_embeds.py` 的 `GFW`，条目改名时构建会失败。
     +   即时换页会连正文一起撤掉播放器，整页跳转和往返缓存由 `pagehide` 处理。
     +   用自动化浏览器测试时，YouTube 只给前 60 秒左右的画面，从 65 秒开始会一直黑屏（2026-12）。测播放用从头开始的视频，或用普通浏览器。
-+   音频播放器 `.gg-audio`（`scripts/audio_embeds.py`、`docs/js/audio.js`、`docs/css/media.css`）：播客和音乐共用。条目里是一个只有普通链接的 `<div class="gg-audio" markdown>`（写法见 [图片和媒体](docs/mkdocs/图片和媒体.md) 的「音频」），构建时排成播放器，订阅和 Markdown 导出里仍是原来的链接。遍历页面和报错的代码与视频共用（`video_embeds.py` 的 `embed_pages()`），进度条和音量是 `md3.css` 的 `.gg-slider`。改动时注意：
++   音频播放器 `.gg-audio`（`scripts/audio_embeds.py`、`docs/js/audio.js`、`docs/css/media.css`）：播客和音乐共用。有播放器的页面直接加载脚本，其余页面由 `scripts/asset_versions.py` 把带版本的地址写到 video.js 的 `data-audio`，首次即时导航到音频页时再加载。条目里是一个只有普通链接的 `<div class="gg-audio" markdown>`（写法见 [图片和媒体](docs/mkdocs/图片和媒体.md) 的「音频」），构建时排成播放器，订阅和 Markdown 导出里仍是原来的链接。遍历页面和报错的代码与视频共用（`video_embeds.py` 的 `embed_pages()`），进度条和音量是 `md3.css` 的 `.gg-slider`。改动时注意：
     +   用真正的 `<audio>`，不用 `<video>` 加字幕：Chrome 不给纯音频显示字幕，手机锁屏后视频多半会停。转录稿由 `audio.js` 自己显示。
     +   章节没有单独的数据，构建时从节目介绍里认：列表项开头的 `[时间]`。介绍收起时用 `hidden="until-found"`，不能给它写 `display: none`，否则页内查找找不到。查找命中时浏览器会先发 `beforematch`，按钮状态靠它同步。
     +   点播放之前不下载音频，那之前选的位置记在脚本里，`loadedmetadata` 时再跳过去。转录稿一直露出一句，所以播放器快进入屏幕时就下载。
@@ -222,6 +222,20 @@ Firefox（包括安卓上的 Fennec）也不用即时导航，用的是同一个
 ## 升级 Zensical
 
 改了 `requirements.txt` 里 Zensical 或 zensical-ui 的版本后，先跑 `./build-preview.sh` 和 `uv run scripts/check_site.py`，再在预览里逐项检查。下面这些都依赖主题的内部结构，升级可能悄悄弄坏它们：
+
+### 先核对主题脚本补丁
+
+`scripts/theme_vendor.py` 校验上游原始 bundle 的 SHA-256。脚本内容变化会中止构建。用新版 zensical-ui 包内的 `templates/assets/javascripts/bundle.*.min.js` 对照旧版，逐项确认后再用 `shasum -a 256` 计算原文件摘要，更新版本注释和摘要。不要用已经打过补丁的产物计算。
+
++   图片只应启动本站查看器。若上游已不再初始化 GLightbox，删除对应替换，保留正文图片标记。
++   媒体查询的 change 监听器应随订阅结束而解绑。上游已处理时删除 MEDIA 替换。反复跨过桌面和移动端断点，确认侧栏和目录正常切换。
++   检查目录的正文点击监听器。若上游已随页面销毁解绑，撤掉 TOC 替换和 `docs/js/toc.js` 中配套的委托逻辑，确认点外部后 aria-expanded 仍同步。保留键盘操作和焦点恢复。
++   在 Chrome 中循环切换游戏目录、《国际桥牌社》和《长津湖》60 次，分段强制垃圾回收，确认旧文章和事件监听器数量不随换页持续增长。
+
+### 预览回归
+
++   连续拖动窗口、改变阅读宽度、展开和折叠提示框，检查侧边栏旁的文字绕排和下方标题。用空格、回车打开窄屏目录，Esc 关闭后焦点应回到按钮。
++   直接打开音频页，再从普通页即时导航进入，检查时间链接、键盘快进、倍速菜单和换页暂停。模拟脚本下载失败，确认能使用原生控件，重新进入时能重试。
 
 1.  **复制过来的模板**：用新版的同名文件对比 `overrides/partials/` 下的 `header.html`、`tags.html`、`nav-item.html`、`path.html`，把新版的改动合进来，保留标了「gg：」或注释说明的改动。`nav-data.html` 输出的数据结构要和 `nav-item.html` 的遍历方式一致（编号 `__nav_3_2_5` 按 `loop.index`，包括文件夹首页）。
 2.  **搜索**：`docs/css/search-dialog.css` 是从主题脚本里提取的原生搜索样式，按文件头的说明重新提取，只替换复制来的那一行，保留末尾 ggame 自己加的 MD3 部分。打开搜索框（`/`）、输入、用上下键和回车跳转、按标签筛选，亮色和暗色都看一下。

@@ -34,6 +34,12 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
 
 
+# 有播放器的页面直接加载。其他页面把带版本的地址交给 video.js，供即时导航使用。
+AUDIO_SCRIPTS = re.compile(
+    r'(<script src="[^"]*js/video\.js")></script>\s*<script src="([^"]*js/audio\.js)"></script>'
+)
+
+
 def rewrite(text: str, base: str, versions: dict[str, str]) -> tuple[str, int]:
     """把 text 里解析后落在 versions 中的地址加上 ?v=。base 是 text 所在文件的站内路径。"""
     count = 0
@@ -84,6 +90,10 @@ def main() -> None:
         if path.split("/", 1)[0] in FOLDERS:
             continue
         old = page.read_text(encoding="utf-8")
+        if 'js/audio.js"' in old and '<div class="gg-audio__ui">' not in old:
+            old, count = AUDIO_SCRIPTS.subn(r'\1 data-audio="\2"></script>', old)
+            if count != 1:
+                raise ValueError(f"{path} 的音频脚本顺序有变化，请检查按需加载")
         text, n = rewrite(old, path, versions)
         if n:
             page.write_text(text, encoding="utf-8")

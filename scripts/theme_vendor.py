@@ -1,7 +1,6 @@
-"""保留 Zensical 生成的图片链接，只移除主题注册 GLightbox 的步骤。
+"""构建时修正主题的即时换页订阅，并保留图片链接、停用主题灯箱。
 
-主题在首次加载和即时导航时都会执行这一步。升级后若入口变化，先核对新 bundle。
-改写后更换文件名中的哈希，避免浏览器继续使用缓存的旧脚本。
+升级前后检查 MAINTAINING.md「升级 Zensical」。不对未知 bundle 套用旧补丁。
 """
 
 import hashlib
@@ -11,15 +10,38 @@ SITE = Path(__file__).resolve().parent.parent / "site"
 LIGHTBOX = '...[L(".glightbox",e)].filter(a=>a.length>0).map(a=>ic(a)),'
 
 
+# zensical-ui 0.0.44。校验整份原始脚本，防止上游修好订阅后重复注册。
+UPSTREAM_SHA256 = "ef37db6d4bca55aee69eb03d33a04d78b644e5fa7e8ef0557d40bf7914e463aa"
+TOC = (
+    'let l=Se(".md-sidebar--secondary");if(typeof l!="undefined"&&b(document.body,"click").subscribe(c=>'
+    '{let u=c.target;if(!l.contains(u)){let f=Se(".md-nav__toggle",l);typeof f!="undefined"&&(f.checked=!1)}}),'
+)
+MEDIA = 'bn(r=>t.addListener(()=>r(t.matches))).pipe(z(t.matches))'
+
+
+def patch_theme(text: str) -> str:
+    hint = "请按 MAINTAINING.md「升级 Zensical」核查 scripts/theme_vendor.py"
+    if hashlib.sha256(text.encode()).hexdigest() != UPSTREAM_SHA256:
+        raise SystemExit(f"主题脚本已变化，未应用本地补丁。{hint}")
+    for before, after in (
+        (LIGHTBOX, ""),
+        # 点击目录外关闭只需在 docs/js/toc.js 绑定一次，不能在每次换页捕获旧侧栏。
+        (TOC, "if("),
+        # 用主题现有的 fromEvent 和 map，退订时自动移除 change 监听器，仍发送初始值。
+        (MEDIA, 'b(t,"change").pipe(m(()=>t.matches),z(t.matches))'),
+    ):
+        if text.count(before) != 1:
+            raise SystemExit(f"主题补丁匹配数量异常。{hint}")
+        text = text.replace(before, after)
+    return text
+
+
 def main() -> None:
     bundles = list((SITE / "assets" / "javascripts").glob("bundle.*.min.js"))
     if len(bundles) != 1:
         raise SystemExit(f"应该只有一个主题脚本 bundle.*.min.js，找到 {len(bundles)} 个")
     bundle = bundles[0]
-    text = bundle.read_text(encoding="utf-8")
-    if text.count(LIGHTBOX) != 1 or text.count('".glightbox"') != 1:
-        raise SystemExit("主题的 GLightbox 入口已变化，请核对 scripts/theme_vendor.py")
-    text = text.replace(LIGHTBOX, "")
+    text = patch_theme(bundle.read_text(encoding="utf-8"))
 
     name = f"bundle.{hashlib.sha256(text.encode()).hexdigest()[:8]}.min.js"
     bundle.with_name(name).write_text(text, encoding="utf-8")
@@ -32,7 +54,7 @@ def main() -> None:
     if not pages:
         raise SystemExit(f"没有页面引用 {bundle.name}")
     bundle.unlink()
-    print(f"theme_vendor：停用主题灯箱，{pages} 页")
+    print(f"theme_vendor：修正换页订阅、停用主题灯箱，{pages} 页")
 
 
 if __name__ == "__main__":
