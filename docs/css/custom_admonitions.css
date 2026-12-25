@@ -75,7 +75,7 @@
     .md-typeset [data-context-clear] { clear: right; }
     .md-typeset .gg-context:has(> details[open]) ~ :is(details, .admonition)[data-context-beside]:not(.inline) { display: flow-root; }
     .md-typeset .gg-context:not(:has(> details[open])) ~ [data-context-beside],
-    .md-typeset :is(table[data-context-beside], .md-typeset__scrollwrap:has(> * > [data-context-beside])) { clear: right; }
+    .md-typeset :is(table[data-context-beside], .gg-beside[data-context-beside], .md-typeset__scrollwrap:has(> * > [data-context-beside])) { clear: right; }
     .md-typeset .gg-context ~ .footnote { clear: both; }
     /* 旁边有信息框：后面的标题、提示框、表格照信息框原来的规则排 */
     html:not([data-gg-mode]) .md-typeset [data-context-clear=near]:not(.sidebar-clear),
