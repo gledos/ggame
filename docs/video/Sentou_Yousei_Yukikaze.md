@@ -1,7 +1,7 @@
 ---
 title: 战斗妖精雪风
 description: "哔哩哔哩在 2020年10月 到 2021年5月 之间关闭了动画《战斗妖精雪风》的评论，2020年11月27日 到 12月14日 禁止发送弹幕，提示「禁止向未审核的视频发送弹幕」。"
-date: "2026-12-25T16:35:12"
+date: "2026-12-25T16:42:39"
 tags:
 - 动画
 search_aliases: [戦闘妖精雪風, Yukikaze]
@@ -36,20 +36,20 @@ dateCreated: "2021-05-10T07:17:31"
 
 2020年10月 到 2021年5月 之间，哔哩哔哩关闭了《战斗妖精雪风》的评论。[^3vCCQ][^xxonE]
 
-2020年10月29日，播放页有 1641 条评论。12月15日 凌晨的快照里，评论数是 0。[^1029][^1214]
-2021年5月10日，评论数恢复，有 1669 条。[^0510]
+2020年10月28日，播放页有 1640 条评论。12月15日 凌晨的快照里，评论数是 0。[^3vCCQ][^1029][^1214]
+2021年5月10日，评论区写着「评论关闭」。[^xxonE]
 
 2020年11月27日 到 12月14日，弹幕也被禁止。发送弹幕时，提示「禁止向未审核的视频发送弹幕」。
 
 2020年12月 和 2021年5月 的两份快照里，播放量都是 727609。[^1214][^0510]
 
-2026年12月25日 查询时，播放页用的已经是另一份稿件，可以评论。原来的稿件不可见。[^cn]
+播放页现在用的是另一份稿件，可以评论。原来的稿件不可见。[^cn]
 
 [^poster]: 《[戦闘妖精雪風](https://bangumi.tv/subject/2842)》, Bangumi 番组计划.（参照 2026-12-25）
 
-[^3vCCQ]: 《[战斗妖精雪风：第1话\_番剧\_bilibili](https://www.bilibili.com/bangumi/play/ss2702)》, 哔哩哔哩.（参照 2020-10, [Archive Today](https://archive.is/3vCCQ)）
+[^3vCCQ]: 《[战斗妖精雪风：第1话\_番剧\_bilibili](https://www.bilibili.com/bangumi/play/ss2702)》, 哔哩哔哩.（参照 2026-12-25, [Archive Today](https://archive.is/3vCCQ)）
 
-[^xxonE]: 《[战斗妖精雪风：第1话\_番剧\_bilibili](https://www.bilibili.com/bangumi/play/ss2702)》, 哔哩哔哩.（参照 2021-05, [Archive Today](https://archive.is/xxonE)）
+[^xxonE]: 《[战斗妖精雪风：第1话\_番剧\_bilibili](https://www.bilibili.com/bangumi/play/ss2702)》, 哔哩哔哩.（参照 2026-12-25, [Archive Today](https://archive.is/xxonE)）
 
 [^1029]: 《[战斗妖精雪风](https://www.bilibili.com/bangumi/play/ss2702)》, 哔哩哔哩.（参照 2026-12-25, [Internet Archive](https://web.archive.org/web/20201029102858/https://www.bilibili.com/bangumi/play/ss2702)）
 
