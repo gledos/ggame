@@ -34,6 +34,7 @@ python3 scripts/contributors.py
 python3 scripts/image_layout.py       # 正文图片的大小、占位和对照表；放在搜索索引和订阅之后，不影响它们的文字
 python3 scripts/video_embeds.py       # .gg-video：封面、说明和「在 YouTube 打开」排成一张卡片；同样放在搜索索引和订阅之后
 python3 scripts/audio_embeds.py       # .gg-audio：封面、控制条、章节和转录稿排成播放器；同样放在搜索索引和订阅之后
+python3 scripts/link_marks.py         # 正文链接按网址标好图标（class）；放在所有往正文里加链接的步骤之后
 # 发布的 CSS、JS 去掉注释和多余空白；源文件在 docs/css/、docs/js/，不受影响
 uv run --isolated --python 3.12 --with "rjsmin==1.2.5" python scripts/strip_comments.py
 python3 scripts/asset_versions.py     # 本站 css/、js/ 的引用加 ?v=内容哈希，换版本时不和旧缓存混用

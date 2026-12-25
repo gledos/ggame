@@ -16,15 +16,15 @@
 - 其它站外链接在后面加一个上标位置的外链箭头。
 
 同时更新 docs/mkdocs/外部链接符号.md 里两个标记之间的演示表。
+
+样式里不比对网址：几百个 [href*=…] 要对每个链接逐个试，链接多的页面样式计算要多花几倍时间。
+哪个链接显示哪个图标由下面的 marks() 在构建时按同一张表算好，scripts/link_marks.py 写成链接的 class，样式只认 class。
 """
 import re
 from pathlib import Path
 from urllib.parse import quote
 
-import zensical_ui
-
 ROOT = Path(__file__).resolve().parents[1]
-ICONS = Path(zensical_ui.__file__).parent / "templates" / ".icons"
 OUT = ROOT / "docs" / "css" / "external_link_icon.css"
 FILES_DIR = OUT.parent / "icons"  # 只放这个脚本生成的图标，每次重新生成
 DEMO = ROOT / "docs" / "mkdocs" / "外部链接符号.md"
@@ -133,15 +133,15 @@ IN = ":is(article,div:where(.md-tooltip2))"
 SKIP = ":not(.glightbox):not(.headerlink):not(.footnote-backref):not(.credits a)"
 
 
-# 先看是不是网址，不是就不用往下比对：页内链接很多（脚注、转录稿的每一句），逐个比对几百个域名会拖慢整页的样式计算。
-# 写在 :where() 里，不影响优先级
-WEB = 'a:where([href^="http"])'
-
 CUSTOM = ROOT / "overrides" / ".icons"  # 本站自己画的图标
 
 
 def read_icon(name: str) -> str:
-    base = CUSTOM if name.startswith("custom/") else ICONS
+    if name.startswith("custom/"):
+        base = CUSTOM
+    else:
+        import zensical_ui  # 只有生成样式时要用；link_marks.py 引用这个文件时没有装
+        base = Path(zensical_ui.__file__).parent / "templates" / ".icons"
     return (base / f"{name}.svg").read_text(encoding="utf-8").strip()
 
 
@@ -150,12 +150,47 @@ def data_uri(name: str) -> str:
     return 'url("data:image/svg+xml,' + quote(svg, safe=" =:/;,'") + '")'
 
 
-def site_selectors(domains):
-    """域名本身和它的子域名（如 zh.wikipedia.org、www.bilibili.com）。"""
+def slug(icon: str) -> str:
+    """图标名 → class 里用的短名，如 simple/bilibili、custom/site-bbc → bilibili、bbc。"""
+    return icon.split("/")[1].removeprefix("site-")
+
+
+def marks(href: str) -> list[str]:
+    """这个网址的链接该带哪些 class（没有图标就是空的）。
+
+    gg-ext          其它站外链接：后面加外链箭头
+    gg-site gg-s-*  常见网站：前面加图标
+    gg-o-*          存档链接里的原网站：存档图标后面再加一个图标
+    gg-one          存档网站自己的页面（网址不是「存档域名/…」开头），只有一个图标的位置
+    gg-f-*          文件类型：后面加图标
+    """
     out = []
-    for d in domains:
-        out += [f'[href^="https://{d}"]', f'[href^="http://{d}"]', f'[href*=".{d}/"]', f'[href$=".{d}"]']
-    return ",".join(out)
+    if href.startswith("http"):
+        # 域名本身和它的子域名（如 zh.wikipedia.org、www.bilibili.com）。同一个网址匹配几条时，后面的生效；
+        # 存档网站最后看：存档链接里含有原网址（如 web.archive.org/web/…/www.gov.cn/…），要显示存档网站的图标
+        site = None
+        for _, icon, domains in sorted(SITES, key=lambda t: t[1] in ARCHIVES):
+            if any(href.startswith((f"https://{d}", f"http://{d}")) or f".{d}/" in href or href.endswith(f".{d}") for d in domains):
+                site = icon
+        if site:
+            out += ["gg-site", f"gg-s-{slug(site)}"]
+        elif not href.startswith(tuple(f"{scheme}://{d}" for d in OWN for scheme in ("https", "http"))):
+            out.append("gg-ext")
+        if site in ARCHIVES:
+            hosts = [d for _, icon, domains in SITES if icon == site for d in domains]
+            if href.startswith(tuple(f"{scheme}://{d}/" for d in hosts for scheme in ("https", "http"))):
+                inner = None
+                for _, icon, domains in SITES:
+                    if icon not in ARCHIVES and any(x in href for d in domains for x in (f"/https://{d}", f"/http://{d}", f"/{d}/", f".{d}/")):
+                        inner = icon
+                if inner:
+                    out.append(f"gg-o-{slug(inner)}")
+            else:
+                out.append("gg-one")
+    for _, icon, exts in FILES:
+        if href.lower().endswith(tuple(exts)):
+            out.append(f"gg-f-{slug(icon)}")
+    return out
 
 
 ICON = """    content: "";
@@ -180,50 +215,48 @@ def main():
         vars_.setdefault(icon, f"--link-icon-{icon.replace('/', '-')}")
         return f"var({vars_[icon]})"
 
-    own = ",".join(f'[href^="https://{d}"],[href^="http://{d}"]' for d in OWN)
-    files = {label: ",".join(f'[href$="{e}" i]' for e in exts) for label, _, exts in FILES}
+    slugs = {}
+    for _, icon, _ in SITES + FILES:
+        if slugs.setdefault(slug(icon), icon) != icon:
+            raise SystemExit(f"{icon} 和 {slugs[slug(icon)]} 的短名相同，class 会混在一起，给其中一个图标换个文件名")
     css = []
     # 只关闭外链装饰，保留链接指向的文件类型提示。
     external_icon = ICON.replace("display: inline-block", "display: var(--gg-external-display, inline-block)")
 
-    # 三组规则的优先级相同（站内排除写在 :where() 里不计优先级），后写的覆盖先写的。
+    # 三组规则的优先级相同，后写的覆盖先写的。
     # 1. 站外链接：后面加外链箭头
     # 箭头像脚注编号一样放在上标位置
     css += ["/* 站外链接：后面加外链箭头，位置和脚注编号一样高 */",
-            f'{IN} a[href^="http"]:where(:not({own})){SKIP}::after {{\n{external_icon.replace("var(--icon)", var(EXTERNAL))}'
+            f'{IN} a.gg-ext{SKIP}::after,\n{IN} a.gg-site{SKIP}::after {{\n{external_icon.replace("var(--icon)", var(EXTERNAL))}'
             '\n    content: "" / "（外部链接）";\n    margin-left: .05em;\n    width: .62em;\n    height: .62em;\n    vertical-align: .5em;\n}', ""]
 
     # 2. 常见网站：图标放在链接前面，后面不加箭头
     css.append("/* 常见网站：图标放在链接前面，后面不加箭头 */")
-    any_site = []
-    # 存档网站写在最后：存档链接里含有原网址（如 web.archive.org/web/…/www.gov.cn/…），要显示存档网站的图标
-    for label, icon, domains in sorted(SITES, key=lambda t: t[1] in ARCHIVES):
-        sel = f"{IN} {WEB}:is({site_selectors(domains)}){SKIP}"
-        any_site.append(site_selectors(domains))
-        css.append(f"/* {label} */\n{sel}::before {{ --icon: {var(icon)}; }}")
-    site = f"{IN} {WEB}:is({','.join(any_site)}){SKIP}"
+    # 几个网站可以共用一个图标（archive.today、Ghostarchive），规则只写一次
+    sites = list({icon: label for label, icon, _ in SITES}.items())
+    for icon, label in sites:
+        css.append(f"/* {label} */\n{IN} a.gg-s-{slug(icon)}{SKIP}::before {{ --icon: {var(icon)}; }}")
+    site = f"{IN} a.gg-site{SKIP}"
     css += [f"{site}::before {{\n{external_icon}\n    margin-right: .2em;\n}}", f"{site}::after {{ content: none; }}", ""]
 
     # 2b. 存档链接里的原网址也是常见网站时（如 web.archive.org/web/…/https://www.bilibili.com/…）：
     #     存档网站的图标后面再加原网站的图标，两个图标画在同一个 ::before 里（两层遮罩并排）。
-    #     先按网址里嵌着的原网址记下第二个图标（--icon2），再由存档网站的规则画出来；
-    #     不是存档链接时 --icon2 用不上。
+    #     gg-o-* 记下第二个图标（--icon2），再由存档网站的规则画出来。
     css.append("/* 存档链接：存档网站的图标后面加上原网站的图标 */")
-    for label, icon, domains in SITES:
-        if icon in ARCHIVES:
+    for icon, _ in sites:
+        if icon not in ARCHIVES:
+            css.append(f"{IN} a.gg-o-{slug(icon)}::before {{ --icon2: {var(icon)}; --icon2-width: 1.05em; }}")
+    for icon, label in sites:
+        if icon not in ARCHIVES:
             continue
-        inner = ",".join(f'[href*="/https://{d}"],[href*="/http://{d}"],[href*="/{d}/"],[href*=".{d}/"]' for d in domains)
-        css.append(f"{IN} {WEB}:is({inner})::before {{ --icon2: {var(icon)}; --icon2-width: 1.05em; }}")
-    for label, icon, domains in [t for t in SITES if t[1] in ARCHIVES]:
-        arch = ",".join(f'[href^="https://{d}/"],[href^="http://{d}/"]' for d in domains)
         layers = f"{var(icon)} left center / .9em .9em no-repeat, var(--icon2, linear-gradient(transparent, transparent)) right center / .9em .9em no-repeat"
-        css.append(f"/* {label} */\n{IN} {WEB}:is({arch}){SKIP}::before {{\n    width: calc(.9em + var(--icon2-width, 0em));\n    -webkit-mask: {layers};\n    mask: {layers};\n}}")
+        css.append(f"/* {label} */\n{IN} a.gg-s-{slug(icon)}:where(:not(.gg-one)){SKIP}::before {{\n    width: calc(.9em + var(--icon2-width, 0em));\n    -webkit-mask: {layers};\n    mask: {layers};\n}}")
     css.append("")
 
     # 3. 文件：链接后面标出类型（写在网站规则后面，链到文件时覆盖上面的 content: none）
     css.append("/* 文件：链接后面标出类型，站内文件也加 */")
     for label, icon, _ in FILES:
-        css.append(f'/* {label} */\n{IN} a:is({files[label]}){SKIP}::after {{\n    --icon: {var(icon)};\n{ICON}'
+        css.append(f'/* {label} */\n{IN} a.gg-f-{slug(icon)}{SKIP}::after {{\n    --icon: {var(icon)};\n{ICON}'
                    f'\n    content: "" / "（{label}）";\n    margin-left: .15em;\n}}')
     css.append("")
 
