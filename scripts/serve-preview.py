@@ -55,6 +55,11 @@ def quiet(page):
     return COUNTER.sub(b"", page.replace(ANALYTICS, QUIET + ANALYTICS, 1))
 
 
+class PreviewServer(ThreadingHTTPServer):
+    # 默认只让 5 个连接排队，浏览器或测试脚本同时多要几个文件就会被断开。128 是 macOS 默认的上限
+    request_queue_size = 128
+
+
 class PreviewHandler(SimpleHTTPRequestHandler):
     live = False
     auto = False
@@ -185,7 +190,7 @@ def serve_auto(handler):
         if ask(port) is not None:
             continue
         try:
-            server = ThreadingHTTPServer(("127.0.0.1", port), handler)
+            server = PreviewServer(("127.0.0.1", port), handler)
         except OSError:  # 刚被别人抢先
             continue
         break
@@ -245,5 +250,5 @@ if __name__ == "__main__":
     elif args.serve_auto:
         serve_auto(handler)
     else:
-        with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
+        with PreviewServer(("127.0.0.1", args.port), handler) as server:
             server.serve_forever()
