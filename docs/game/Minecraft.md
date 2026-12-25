@@ -207,7 +207,7 @@ page_assets: [mc-book]
 > | 移动平台 | :material-android: Android<br>:material-apple-ios: iOS |
 > | 主机平台 | :material-microsoft-xbox: Xbox<br>:simple-playstation: PlayStation<br>:material-nintendo-switch: Nintendo |
 > | 开发 | Mojang Studios |
-> | 国内代理 | 网易 |
+> | 大陆代理 | 网易 |
 > | 首次公开 | 2009-05-17（Classic） |
 > | 正式版 | 2011-11-18（1.0.0） |
 >

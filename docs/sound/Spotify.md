@@ -20,7 +20,7 @@ dateCreated: "2022-02-01T11:11:45"
 > | --- | --- |
 > | 类型 | 音乐、播客流媒体平台 |
 > | 上线时间 | 2008-10-07 |
-> | 国内上架状态 | 没有在大陆开通服务<br>App Store 中国区没有上架 |
+> | 大陆上架状态 | 没有在大陆开通服务<br>App Store 中国区没有上架 |
 > | GFW 状态 | [](https://en.greatfire.org/https/open.spotify.com "GreatFire，2026-12-24 查询"){.gfw-blocked} blocked |
 >
 > </div>

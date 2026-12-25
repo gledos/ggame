@@ -22,7 +22,7 @@ dateCreated: "2021-09-28T23:09:13"
 > | 平台 | :material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS<br>:simple-linux: Linux |
 > | 开发 | Valve                                                                                            |
 > | 运营 | 🌐 Valve<br>🐼 完美世界                                                                          |
-> | 时间 | 🌐 2012年8月21日<br>🐼 2017年9月15日                                                             |
+> | 时间 | 🌐 2012-08-21<br>🐼 2017-09-15                                                             |
 > | 引擎 | :simple-sourceengine: Source Engine                                                              |
 >
 > </div>
@@ -36,7 +36,7 @@ dateCreated: "2021-09-28T23:09:13"
 > | 平台 | :material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS<br>:simple-linux: Linux |
 > | 开发 | Valve                                                                                            |
 > | 运营 | 🌐 Valve<br>🐼 完美世界                                                                          |
-> | 时间 | 2023年9月27日（测试）                                                                            |
+> | 时间 | 2023-09-27（测试）                                                                            |
 > | 引擎 | :simple-sourceengine: Source Engine 2                                                            |
 >
 > </div>

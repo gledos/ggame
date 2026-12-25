@@ -21,7 +21,7 @@ dateCreated: "2021-09-17T00:05:50"
 > | 平台 | :material-microsoft-windows: Microsoft Windows |
 > | 开发 | Valve、Nexon |
 > | 引擎 | GoldSrc |
-> | 国内代理 | 世纪天成[^nline] |
+> | 大陆代理 | 世纪天成[^nline] |
 >
 > </div>
 
