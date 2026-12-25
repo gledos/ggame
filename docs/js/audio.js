@@ -708,7 +708,7 @@
 
   addEventListener("pagehide", () => { for (const { audio } of players) audio.pause(); });
 
-  let first = true;
+  let first = !document.currentScript.hasAttribute("data-instant");
   function start() {
     for (let i = players.length - 1; i >= 0; i--) if (!players[i].card.isConnected) players.splice(i, 1)[0].stop();
     for (const card of document.querySelectorAll(".gg-audio:not(.gg-audio--on)")) {
