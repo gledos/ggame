@@ -1,7 +1,7 @@
 ---
 title: "恋爱Flops"
 description: "动画《恋爱Flops》的伊莉雅，在官网和动画里来自保加利亚，漫画第 2 话却写成俄罗斯。有网友推测这与俄罗斯入侵乌克兰有关。动画在哔哩哔哩只有港澳台版。"
-date: "2026-12-25T16:35:12"
+date: "2026-12-25T16:42:39"
 tags:
 - 动画
 search_aliases: [恋爱FLOPS, 恋愛フロップス, 戀愛FLOPS, LOVE FLOPS]
@@ -64,7 +64,8 @@ dateCreated: "2022-11-25T18:20:03"
 
 日本漫画博客「マンガがすこだ……」也认为伊莉雅原本的设定是俄罗斯人，变更的原因「事到如今不用说明」。[^comi]
 
-2022年10月31日，有 NGA 网友发帖称，保加利亚国籍的设定「让我有点避嫌的感觉」。[^Giogk]
+2022年10月31日，有 NGA 网友发帖称，保加利亚国籍的设定「让我有点避嫌的感觉」。该网友说，今年俄日关系变差，怀疑制作组为了避嫌，把原来的设定改成了保加利亚。[^Giogk]
+有人回帖称「漫画设定是俄罗斯，临时改了」。[^Giogk]
 
 所以有人推测这与俄罗斯入侵乌克兰有关：制作方试图不提及俄罗斯，临时修改了国籍，漫画的 Chapter 2 忘记了修改。
 
@@ -74,7 +75,7 @@ dateCreated: "2022-11-25T18:20:03"
 
 [^staff]: 《[安本亨](https://bangumi.tv/person/18053)》, Bangumi 番组计划.（参照 2026-12-25）
 
-[^hk]: 《[戀愛FLOPS（僅限港澳台地區）](https://www.bilibili.com/bangumi/play/ss43174)》, 哔哩哔哩.（参照 2026-12-25）
+[^hk]: 《[戀愛FLOPS（僅限港澳台地區）](https://www.bilibili.com/bangumi/play/ss43174)》, 哔哩哔哩.（参照 2026-12-25）附言：用大陆网络在哔哩哔哩搜索没有结果，这个页面也打不开。
 
 [^72512]: 飲酒し、路上に寝込む, 「[みてエッ！と思って単行本を買ってみたけど、単行本の中でも来た国がブレててすごいな](https://twitter.com/fuba/status/1580786523527872512)」, Twitter, 2022-10-14.（参照 2026-12-25, [Internet Archive](https://web.archive.org/web/20221015021400/https://twitter.com/fuba/status/1580786523527872512)）
 
@@ -84,4 +85,4 @@ dateCreated: "2022-11-25T18:20:03"
 
 [^comi]: 「[『恋愛フロップス』漫画1巻のネタバレ！イリヤロシア人説についても](https://comisuko.com/loveflops1_netabare/)」, マンガがすこだ……, 2022-10-12.（参照 2026-12-25, [Internet Archive](https://web.archive.org/web/20261225082748/https://comisuko.com/loveflops1_netabare/)）
 
-[^Giogk]: UID:64197981, 《[保加利亚有什么知名文化吗？恋爱flops那个白毛设定成保加利亚国籍让我有点避嫌的感觉](https://bbs.nga.cn/read.php?tid=34081835 "需登录 NGA 查看"){.login-required}》, NGA玩家社区, 2022-10-31.（参照 2022-11-26, [Archive Today](https://archive.is/Giogk)）
+[^Giogk]: UID:64197981, 《[保加利亚有什么知名文化吗？恋爱flops那个白毛设定成保加利亚国籍让我有点避嫌的感觉](https://bbs.nga.cn/read.php?tid=34081835 "需登录 NGA 查看"){.login-required}》, NGA玩家社区, 2022-10-31.（参照 2026-12-25, [Archive Today](https://archive.is/Giogk)）
