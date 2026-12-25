@@ -21,7 +21,7 @@ dateCreated: "2020-10-06T14:59:10"
 > | 类型 | RSS 阅读器 |
 > | 平台 | 网页<br>:material-apple-ios: iOS<br>:material-android: Android |
 > | 官网 | [feedly.com](https://feedly.com) |
-> | 大陆上架状态 | 2017-10 从 App Store 大陆区下架 |
+> | 大陆状态 | 2017-10 从 App Store 大陆区下架 |
 > | GFW 状态 | [](https://en.greatfire.org/https/feedly.com "GreatFire，2026-12-22 查询"){.gfw-blocked} blocked |
 >
 > </div>

@@ -1,4 +1,4 @@
-// 音频播放器（.gg-audio）：播客和音乐。写法见 docs/mkdocs/写作规范.md「音频」，样式在 css/media.css，
+// 音频播放器（.gg-audio）：播客和音乐。写法见 docs/mkdocs/图片和媒体.md「音频」，样式在 css/media.css，
 // 按钮、章节、进度条的 HTML 由 scripts/audio_embeds.py 在构建时写好，这里只管操作。
 //
 // - 用真正的 <audio>，锁屏后照常播放；点播放之前不下载音频（preload="none"），那之前选的位置记在 at 里。

@@ -27,7 +27,7 @@ dateCreated: "2020-11-19T14:36:44"
 > | 开发 | Treyarch<br>Raven Software |
 > | 发行 | 动视 |
 > | 发行时间 | 2020-11-13<br>2023-03-08（Steam） |
-> | Steam ID | 1985810 |
+> | Steam | 1985810 |
 >
 > </div>
 

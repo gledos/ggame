@@ -34,7 +34,7 @@ dateCreated: "2026-12-17T17:30:00"
 
 +   `title`：条目名称。网站会用它生成页面标题，正文里不要再写一级标题（`# 标题`）。
 +   `description`：一两句中文摘要，先说这是什么，再说本页记录了什么。不写 Markdown，**全站不能和别的页面重复**。它会显示在搜索结果、分享卡片和「最近更新」里。
-+   `date`：最后更新时间；`dateCreated`：创建时间。格式为 `"YYYY-MM-DDTHH:MM:SS"`，用北京时间。修改已有条目时，只在补充或修正内容时更新 `date`，不改 `dateCreated`；补充的内容重要时，顺便在 `description` 里提一句。
++   `date`：最后更新时间；`dateCreated`：创建时间。格式为 `"YYYY-MM-DDTHH:MM:SS"`，用北京时间。修改已有条目时，只在补充或修正内容时更新 `date`，不改 `dateCreated`；补充的内容重要时，顺便在 `description` 里提一句。其余可选字段见 [写作规范](docs/mkdocs/写作规范.md#页面开头的字段)。
 
 ### 正文和来源
 
@@ -72,6 +72,6 @@ PR 合并后，你的 GitHub 用户名会出现在仓库的 Contributors 区域�
 
 ## 参考
 
-+   [写作规范](docs/mkdocs/写作规范.md)、[元数据侧边栏](docs/mkdocs/元数据侧边栏.md)：Lia 写条目时用的规范，想写得和现有条目一致时可以参考。
++   [写作规范](docs/mkdocs/写作规范.md)、[信息框](docs/mkdocs/元数据侧边栏.md)、[脚注格式](docs/mkdocs/脚注格式.md)、[图片和媒体](docs/mkdocs/图片和媒体.md)：Lia 写条目时用的规范，想写得和现有条目一致时可以参考。
 +   [维护说明](MAINTAINING.md)：模板、构建脚本和发布的技术细节，修改网站本身时阅读。
 +   [.github/LIA-WORKFLOW.md](.github/LIA-WORKFLOW.md)：Lia 本机的写作、存档和 Zotero 流程，其他人不用照做。

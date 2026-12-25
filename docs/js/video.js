@@ -1,4 +1,4 @@
-// 点击后加载的 YouTube 视频（.gg-video）。写法见 docs/mkdocs/写作规范.md，样式在 css/media.css，
+// 点击后加载的 YouTube 视频（.gg-video）。写法见 docs/mkdocs/图片和媒体.md，样式在 css/media.css，
 // 外框和播放器地址（data-embed）由 scripts/video_embeds.py 在构建时写好。
 //
 // 点之前只是带封面的普通链接，不向 YouTube 或 Google 发任何请求。点了以后在封面上放

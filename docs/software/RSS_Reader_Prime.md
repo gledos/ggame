@@ -23,7 +23,7 @@ search_aliases: [Reader SP]
 > | 首次发布 | 2019-03（大陆、美国）[^eader] |
 > | 类型 | RSS 阅读器 |
 > | 前身 | Reader（悦读） |
-> | 大陆上架状态 | 2020-03-31 从 App Store 大陆区下架 |
+> | 大陆状态 | 2020-03-31 从 App Store 大陆区下架 |
 >
 > </div>
 

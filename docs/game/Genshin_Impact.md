@@ -18,7 +18,7 @@ dateCreated: "2020-10-10T09:06:36"
 > | --- | --- |
 > | 类型 | 开放世界动作角色扮演 |
 > | 桌面平台 | :material-microsoft-windows: Microsoft Windows |
-> | 移动平台 | :material-android: Android<br>:material-apple-ios: iOS |
+> | 手机平台 | :material-android: Android<br>:material-apple-ios: iOS |
 > | 主机平台 | :simple-playstation4: PlayStation 4<br>:simple-playstation5: PlayStation 5 |
 > | 开发 | 米哈游 |
 > | 制作人 | 蔡浩宇 |

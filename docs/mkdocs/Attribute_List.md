@@ -177,6 +177,8 @@ ggame 中的 [黑幕（刮刮乐）](#黑幕)，使用了 Attribute List 来快�
 {: style="background-color: white" }
 ```
 
+信息框里的标志改用 `data-logo-bg`，见 [信息框](元数据侧边栏.md#图片)。
+
 ### 跳转锚点
 
 HTML 可以创造跳转锚点，比如：
