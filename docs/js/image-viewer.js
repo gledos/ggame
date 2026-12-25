@@ -513,6 +513,50 @@
       g?.getExtension("WEBGL_lose_context")?.loseContext();
       return y;
     })());
+  // 仍用原生模态对话框隔离背景。长文中，屏幕外的图表和脚注不必跟着模态切换重算样式。
+  // 先读完实际内容高度再统一写入，避免折叠占位。只处理本来就独立排版的块。
+  const parked = [];
+  let releaseTimer;
+  function release() {
+    clearTimeout(releaseTimer);
+    hot = null;
+    for (const node of parked) {
+      node.style.removeProperty("content-visibility");
+      node.style.removeProperty("contain-intrinsic-block-size");
+    }
+    parked.length = 0;
+  }
+  function releaseLater() {
+    clearTimeout(releaseTimer);
+    releaseTimer = setTimeout(() => {
+      if (!dlg.open) release();
+    }, 5000);
+  }
+  function prepare() {
+    if (dlg.open) return;
+    if (can == null) {
+      if (window.requestIdleCallback) requestIdleCallback(canAI);
+      else setTimeout(canAI);
+    }
+    if (!CSS.supports("content-visibility", "auto") || !CSS.supports("contain-intrinsic-block-size", "auto 1px")) return;
+    releaseLater();
+    if (parked.length) return;
+    const heights = [];
+    for (const node of document.querySelectorAll("article > .gg-beside, article > .footnote")) {
+      if (node.style.contentVisibility || node.style.containIntrinsicBlockSize) continue;
+      const r = node.getBoundingClientRect();
+      if (!r.height || (r.bottom > -innerHeight && r.top < innerHeight * 2)) continue;
+      const css = getComputedStyle(node);
+      const inset = [css.paddingTop, css.paddingBottom, css.borderTopWidth, css.borderBottomWidth]
+        .reduce((sum, value) => sum + parseFloat(value), 0);
+      heights.push([node, Math.max(0, r.height - inset)]);
+    }
+    for (const [node, height] of heights) {
+      node.style.containIntrinsicBlockSize = `auto ${height}px`;
+      node.style.contentVisibility = "auto";
+      parked.push(node);
+    }
+  }
   const kept = new Map(),
     made = new Map();
   let inT,
@@ -562,7 +606,7 @@
       k = a[0] / a[1] / (b[0] / b[1]);
     return Math.abs(k - 1) < 0.06 ? 1 : k < 1.4 && k > 1 / 1.4 ? 2 : 0;
   };
-  function draw(focus) {
+  function draw(focus, opening = false) {
     const g = groups[at],
       pair = g.items.length > 1,
       my = ++turn;
@@ -664,22 +708,26 @@
       area = z => z.reduce((s, v) => s + v[0] * v[1], 0);
     // 按钮放下面、放右边各算一次，哪边图更大就用哪边
     dress(g);
-    dlg.classList.remove("right");
-    let W = stage.clientWidth - 20,
-      H = stage.clientHeight - 4,
-      base = mode === "flip" && same ? [g.items[0]] : vis,
-      [sz, col] = fit(base, W, H, nz);
-    if (innerWidth > 900 && !long) {
-      dlg.classList.add("right");
-      const W2 = stage.clientWidth - 20,
-        H2 = stage.clientHeight - 20,
-        [s2, c2] = fit(base, W2, H2, nz);
-      if (area(s2) > area(sz) * 1.05) [W, H, sz, col] = [W2, H2, s2, c2];
-      else dlg.classList.remove("right");
+    const wide = innerWidth > 900;
+    dlg.classList.toggle("right", wide && long);
+    if (opening) {
+      bar.lastChild.autofocus = true;
+      dlg.showModal();
     }
-    if (long && innerWidth > 900) {
-      dlg.classList.add("right");
-      W = stage.clientWidth - 20;
+    let W = stage.clientWidth - 20,
+      H = stage.clientHeight - 4;
+    const base = mode === "flip" && same ? [g.items[0]] : vis;
+    let [sz, col] = fit(base, W, H, nz);
+    if (wide && !long) {
+      // 右栏宽度由 CSS 决定，舞台占满其余空间。直接计算，避免切换两次网格来测量。
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize),
+        W2 = Math.round(dlg.clientWidth - rem * Number(getComputedStyle(dlg).getPropertyValue("--ggv-side-rem"))) - 20,
+        H2 = dlg.clientHeight - 20,
+        [s2, c2] = fit(base, W2, H2, nz);
+      if (area(s2) > area(sz) * 1.05) {
+        dlg.classList.add("right");
+        [W, H, sz, col] = [W2, H2, s2, c2];
+      }
     }
     if (long) {
       const [a, b] = nat(vis[0]),
@@ -697,13 +745,12 @@
     const big = pair && vis.some(x => nat(x)[0] * nat(x)[1] > 3e6); // 对照图很大时本来就清楚
     const all = mode === "flip" ? g.items : vis,
       soft =
-        canAI() &&
         !big &&
         all.every(readable) &&
         g.items.some(x => {
           const [a, b] = nz(x);
           return !isPx(x) && x.i.naturalWidth && !isSvg(x) && (long ? sz[0][0] / a : Math.min(W / a, H / b, 4)) * devicePixelRatio > 1.25;
-        });
+        }) && canAI();
     aiSeg.hidden = !soft;
     if (!soft) aiSeg.style.display = "none";
     // 图片元素按地址留着反复用：已经解码好，重画、换清晰度时不会闪一下空白
@@ -890,7 +937,8 @@
         : [...dlg.querySelectorAll("button")].find(
             b => b.dataset.k === focus || b.textContent === name1 || (name1 === "AI" && b.classList.contains("ai-on")),
           ));
-    (want || bar.lastChild).focus({ preventScroll: true });
+    const target = want || bar.lastChild;
+    if (document.activeElement !== target) target.focus({ preventScroll: true });
   }
   // 这一组的图下载、解码好以后按真实大小重排；顺便先下载后一组
   function ready(g) {
@@ -930,9 +978,8 @@
     toured = null;
     const g = groups[at];
     shown = g.items.findIndex(x => x.a === a);
-    dlg.showModal();
     if (g.items.length > 1) loadCmp().catch(() => {});
-    draw();
+    draw(null, true);
     ready(g);
     dlg.classList.add("in");
     clearTimeout(inT);
@@ -1123,6 +1170,7 @@
     dlg.classList.remove("bye");
     turn++;
     opener?.isConnected && opener.focus({ preventScroll: true });
+    releaseLater();
   });
   const away = t => t && !t.closest("button, a, figure, .cap, .gg-button-group");
   let down;
@@ -1174,8 +1222,10 @@
     },
     { passive: true },
   );
+  addEventListener("beforeprint", release);
   let rt;
   addEventListener("resize", () => {
+    release();
     clearTimeout(rt);
     rt = setTimeout(() => dlg.open && draw(), 150);
   });
@@ -1193,8 +1243,8 @@
     true,
   );
 
-  // 鼠标移到图上、手指刚按下时先把对齐算好，点开就是对齐过的
-  for (const t of ["pointerover", "pointerdown"])
+  // 鼠标移到图片上、手指按下或键盘聚焦时，提前对齐图片，空闲时检测 WebGL。
+  for (const t of ["pointerover", "pointerdown", "focusin"])
     addEventListener(
       t,
       e => {
@@ -1205,12 +1255,14 @@
         const g = groups.find(g => g.items.some(x => x.a === a));
         if (g) plate(g);
         if (g && alike(g) && g.items.every(x => x.i.naturalWidth && readable(x))) align(g);
+        prepare();
       },
       { passive: true },
     );
 
   if (window.document$)
     document$.subscribe(() => {
+      release();
       if (dlg.open) {
         flight?.end();
         dlg.open && dlg.close();
