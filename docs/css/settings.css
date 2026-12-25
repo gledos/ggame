@@ -190,6 +190,7 @@ html:has(#gg-settings[open]) { overflow: hidden; }
         border: none;
         border-radius: var(--gg-radius-m);
     }
+    .gg-switches label:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 .gg-switches input {
     flex: none;

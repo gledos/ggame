@@ -19,6 +19,10 @@
   fields.hex.value = fields.seed.value.toUpperCase();
   fields.reduce.checked = root.hasAttribute("data-gg-reduce");
   fields.reveal.checked = root.hasAttribute("data-gg-reveal");
+  fields.context.checked = root.hasAttribute("data-gg-context");
+  // 背景说明没选过时不保存（undefined），继续按浏览器语言决定，改别的设置不算选过
+  let context;
+  try { context = __md_get("gg-settings")?.context; } catch {}
 
   function apply() {
     const prefs = {
@@ -26,7 +30,7 @@
       codeFont: fields.codeFont.value, font: fields.font.value, family: fields.family.value.trim(),
       spacing: fields.spacing.value, reading: fields.reading.checked,
       width: fields.width.value, icons: fields.icons.checked, seed: fields.seed.value,
-      reduce: fields.reduce.checked, reveal: fields.reveal.checked,
+      reduce: fields.reduce.checked, reveal: fields.reveal.checked, context,
     };
     root.dataset.ggMode = prefs.mode;
     root.dataset.ggTheme = prefs.theme;
@@ -50,6 +54,10 @@
     if (root.hasAttribute("data-gg-reveal") !== prefs.reveal) {
       root.toggleAttribute("data-gg-reveal", prefs.reveal);
       document.dispatchEvent(new Event("gg-reveal-change"));
+    }
+    if (root.hasAttribute("data-gg-context") !== fields.context.checked) {
+      root.toggleAttribute("data-gg-context", fields.context.checked);
+      document.dispatchEvent(new Event("gg-context-change"));
     }
     try { __md_set("gg-settings", prefs); } catch {}
   }
@@ -80,6 +88,7 @@
     if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); fields.family.blur(); }
   });
   dialog.addEventListener("change", e => {
+    if (e.target === fields.context) context = fields.context.checked;
     if (e.target.matches('select, [type="radio"], [type="checkbox"]')) apply();
   });
   dialog.querySelector("[data-reset]").addEventListener("click", () => {
@@ -94,6 +103,8 @@
     fields.seed.value = fields.seed.defaultValue;
     fields.hex.value = fields.seed.value.toUpperCase();
     fields.reduce.checked = fields.reveal.checked = false;
+    context = undefined;
+    fields.context.checked = root.hasAttribute("data-gg-context-auto");
     apply();
   });
   function close() {

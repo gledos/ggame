@@ -23,6 +23,29 @@
   root.toggleAttribute("data-gg-reveal", !!prefs?.reveal);
   root.toggleAttribute("data-gg-reduce", !!prefs?.reduce);
 
+  // 背景说明（> [!context]-）：读者没选过时，大陆简体收起，其他语言展开。
+  // HTML 里一律是收起的，解析到标题时就在这里打开，页面画出来以后不会再跳。换页和设置开关见 js/context-notes.js。
+  root.toggleAttribute("data-gg-context-auto", !/^zh(-(hans-)?cn)?$/i.test(navigator.language));
+  root.toggleAttribute("data-gg-context", prefs?.context ?? root.hasAttribute("data-gg-context-auto"));
+  let hinted = true;
+  try { hinted = !!__md_get("gg-context-hinted"); } catch {}
+  root.toggleAttribute("data-gg-context-hint", !hinted && typeof prefs?.context !== "boolean" && root.hasAttribute("data-gg-context"));
+  window.ggOpenContext = summary => {
+    summary.parentElement.open = true;
+    // 第一次自动展开时，在本页第一个说明框里提示一句
+    if (!root.hasAttribute("data-gg-context-hint") || root.hasAttribute("data-gg-archive") || document.querySelector(".gg-context-hint")) return;
+    summary.insertAdjacentHTML("afterend", '<div class="gg-context-hint" data-nosnippet><span>已展开背景说明，可在设置里关闭</span><button type="button" class="gg-text-btn">打开设置</button></div>');
+  };
+  if (root.hasAttribute("data-gg-context")) {
+    const parsing = new MutationObserver(records => {
+      for (const { addedNodes } of records) for (const node of addedNodes) {
+        if (node.nodeType === 1 && node.matches("details.context > summary")) ggOpenContext(node);
+      }
+    });
+    parsing.observe(root, { childList: true, subtree: true });
+    document.addEventListener("DOMContentLoaded", () => parsing.disconnect());
+  }
+
   const dark = matchMedia("(prefers-color-scheme: dark)");
   function syncScheme() {
     const mode = root.dataset.ggMode;
