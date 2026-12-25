@@ -1,6 +1,6 @@
 ---
 title: Solar Power
-description: "Lorde 2021 年的专辑《Solar Power》，仰拍的封面在中国音乐平台遭到修改：网易云音乐、QQ音乐和 Apple Music 中国区用「圣光」遮住身体，豆瓣换成了裁掉下半部的版本。"
+description: "Lorde 2021 年的专辑《Solar Power》，仰拍的封面在中国音乐平台遭到修改：网易云音乐、QQ音乐和 Apple Music 大陆区用「圣光」遮住身体，豆瓣换成了裁掉下半部的版本。"
 date: "2026-12-24T18:32:11"
 dateCreated: "2021-06-11T09:43:01"
 ---
@@ -21,11 +21,11 @@ dateCreated: "2021-06-11T09:43:01"
 > | 歌手 | Lorde |
 > | 唱片公司 | Universal |
 > | 发行时间 | 2021-06（单曲）<br>2021-08-20（专辑） |
-> | 大陆状态 | 网易云音乐、QQ音乐、Apple Music 中国区：封面加光晕<br>豆瓣：封面被裁剪 |
+> | 大陆状态 | 网易云音乐、QQ音乐、Apple Music 大陆区：封面加光晕<br>豆瓣：封面被裁剪 |
 >
 > </div>
 
-《Solar Power》是新西兰歌手 Lorde 的第三张录音室专辑，2021年8月20日 由 Universal 发行。[^wk] 同名单曲在当年 6 月先行推出，和专辑使用同一张封面照片。[^20210611085957]
+_Solar Power_ 是新西兰歌手 Lorde 的第三张录音室专辑，2021年8月20日 由 Universal 发行。[^wk] 同名单曲在当年 6 月先行推出，和专辑使用同一张封面照片。[^20210611085957]
 
 封面由 Lorde 的朋友 Ophelia Mikkelson Jones 躺在沙滩上仰拍，Lorde 从镜头上方跳过，身体挡住太阳，臀部入镜。[^wk][^sored] 她在 2021年6月 的《斯蒂芬·科尔伯特晚间秀》上，专门谈过为什么用这张照片做封面。[^news2]
 
@@ -39,11 +39,11 @@ dateCreated: "2021-06-11T09:43:01"
 | :---: | :---: |
 | ![《Solar Power》封面，照片中央盖着一团强烈的光晕](https://media.gledos.science/ggame/sound/Solar_Power/glare.jxl){ data-footnote="20210611085957" } | ![《Solar Power》封面，照片放大后只留上半部](https://media.gledos.science/ggame/sound/Solar_Power/crop.jxl){ data-footnote="nxb8tl" } |
 
-「圣光」版不只给中国大陆使用。当时香港和日本的 Spotify 显示的也是这一版，美国、台湾、韩国、新加坡、印度等地的 Spotify 则是原版。[^sored] Apple Music 要看地区和网页语言：日本是「圣光」版；香港只有中文网页是「圣光」版，英文网页是原版；沙特阿拉伯和阿联酋反过来，英文网页是「圣光」版，阿拉伯文网页是原版。[^sored]
+「圣光」版不只给大陆使用。当时香港和日本的 Spotify 显示的也是这一版，美国、台湾、韩国、新加坡、印度等地的 Spotify 则是原版。[^sored] Apple Music 要看地区和网页语言：日本是「圣光」版；香港只有中文网页是「圣光」版，英文网页是原版；沙特阿拉伯和阿联酋反过来，英文网页是「圣光」版，阿拉伯文网页是原版。[^sored]
 
 微博网友拿它开玩笑：有人替中国给这首新单曲拟了一句宣传语，说正道的光照耀大地，末尾还加了一面国旗。[^sored] 豆瓣上也有短评写道：「封面统一被换，碎成一地悲欢。」[^20210611085957]
 
-到 2026年12月24日，网易云音乐、QQ音乐和 Apple Music 中国区的封面都是「圣光」版，豆瓣则换成了裁剪版。[^17197][^4uV4][^58574][^88370] 歌曲没有受影响，专辑的 12 首歌都能找到。[^17197][^4uV4]
+现在，网易云音乐、QQ音乐和 Apple Music 大陆区的封面都是「圣光」版，豆瓣则换成了裁剪版。[^17197][^4uV4][^58574][^88370] 歌曲没有受影响，专辑的 12 首歌都能找到。[^17197][^4uV4]
 
 [^wk]: [Solar Power (album)](https://en.wikipedia.org/wiki/Solar_Power_%28album%29), 英文维基百科.（参照 2026-12-24）
 
@@ -59,7 +59,7 @@ dateCreated: "2021-06-11T09:43:01"
 
 [^4uV4]: Lorde, 《[Solar Power](https://y.qq.com/n/ryqq/albumDetail/0001Gy4v0z4uV4)》, QQ音乐.（参照 2026-12-24）
 
-[^58574]: Lorde, 《[Solar Power](https://music.apple.com/cn/album/solar-power/1572758574)》, Apple Music 中国区.（参照 2026-12-24）
+[^58574]: Lorde, 《[Solar Power](https://music.apple.com/cn/album/solar-power/1572758574)》, Apple Music 大陆区.（参照 2026-12-24）
 
 [^88370]: 《[Solar Power](https://music.douban.com/subject/35488370/)》, 豆瓣音乐.（参照 2026-12-24）
 
