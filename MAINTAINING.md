@@ -12,7 +12,7 @@ uv run scripts/check_site.py
 python3 scripts/serve-preview.py
 ```
 
-构建脚本使用 uv 创建隔离环境，并为本地 Markdown 扩展 `extensions/category_listing.py`、`extensions/inline_callouts.py` 设置导入路径。静态文件生成于 `site/`。预览地址是 <http://127.0.0.1:8765/>，要换端口就写在命令后面，例如 `python3 scripts/serve-preview.py 8766`。用一个不存在的深层地址可以测试自定义 404；预览服务应返回 HTTP 404 并显示 `overrides/404.html` 的内容。修改源文件后重新构建，再刷新预览。
+构建脚本使用 uv 创建隔离环境，并为本地 Markdown 扩展 `extensions/category_listing.py`、`extensions/inline_callouts.py` 设置导入路径。静态文件生成于 `site/`。预览地址是 <http://127.0.0.1:8765/>，要换端口就写在命令后面，例如 `python3 scripts/serve-preview.py 8766`。预览默认不弹 Cookie 提示，不加载统计和广告，也没有首页的游客计数器，免得挡住自动化测试、计入访问量；要看和线上一样的页面，加 `--live`。这些只在预览服务器发出网页时处理，`site/` 里的文件不变。用一个不存在的深层地址可以测试自定义 404；预览服务应返回 HTTP 404 并显示 `overrides/404.html` 的内容。修改源文件后重新构建，再刷新预览。
 
 `mkdocs.yml` 末尾的「试过但没有采用的设置」注释记着以前试用过的插件和扩展，不参与构建。停用某个设置时，把它移到那里并写明原因，不要留在正文中间注释掉。
 
