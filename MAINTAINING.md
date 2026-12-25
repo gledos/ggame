@@ -227,7 +227,7 @@ Firefox（包括安卓上的 Fennec）也不用即时导航，用的是同一个
 5.  **侧栏**：`check_site.py` 先会逐页核对模板和目录数据。然后在浏览器里：打开一篇大文件夹里的条目（如 `game/防沉迷系统.html`），侧栏应列出整个文件夹，当前项在侧栏中间；点一个收起的文件夹（如「公司」），应就地展开而不跳转，再点它的箭头能收起；在手机宽度下打开菜单重复一遍。侧栏图标要显示出来（`css/nav-icons.css` 照搬了主题 `.md-nav__link svg` 的尺寸和透明度，主题改了要跟着改）。
 6.  **标签页**：看一下瀑布流的块有没有叠在一起、间距是否均匀。`scripts/tags_page.py` 认的是主题标签列表的 HTML（带 `id` 的标题、里面一个 `span.md-tag`，后面跟一个链接列表）。结构变了它会让构建失败，按报错调整脚本里的正则。之后打开 `tags.html`，点几个标签筛选、切换排序、展开「其余 N 篇」。
 7.  **其它脚本**：板块首页条目清单的排序、标签筛选、显示更多和后退恢复，侧栏旁提示框的排版（`sidebar-wrap.js`）、JPEG XL 图片和 AV1 视频的回退、Mermaid 图，换页之后都要正常。
-8.  **改了外观的主题部件**：`md3.css` 按主题的类名改了回到顶部（`.md-top`）、窄窗口右下角的目录按钮（`.md-sidebar--secondary .md-sidebar-button`）、页脚（`.md-footer`、`.md-footer-meta__inner`、`.md-social__link`）、提示框、脚注、表格、灯箱。类名变了，这些部件会悄悄变回主题原样（不会报错）。主题选择器的优先级变高也会盖掉这里的样式，目录按钮就是因为主题写的是 `.md-sidebar--secondary .md-sidebar-button` 才跟着写成两级。升级后用 `./build-preview.sh --drafts` 打开 `mkdocs/测试/` 的四个测试页，右下角的自动检查全部通过；再看一眼页脚和窄窗口的目录按钮，亮色、暗色各一次。
+8.  **改了外观的主题部件**：`md3.css` 按主题的类名改了回到顶部（`.md-top`）、窄窗口右下角的目录按钮（`.md-sidebar--secondary .md-sidebar-button`）、页脚（`.md-footer`、`.md-footer-meta__inner`、`.md-social__link`）、提示框、脚注、表格、灯箱；`footnotes.css` 改了脚注的悬浮预览（`.md-tooltip2[role="dialog"]`，开关是 `content.footnote.tooltips`）。类名变了，这些部件会悄悄变回主题原样（不会报错）。主题选择器的优先级变高也会盖掉这里的样式，目录按钮就是因为主题写的是 `.md-sidebar--secondary .md-sidebar-button` 才跟着写成两级。升级后用 `./build-preview.sh --drafts` 打开 `mkdocs/测试/` 的四个测试页，右下角的自动检查全部通过；再看一眼页脚和窄窗口的目录按钮，亮色、暗色各一次。
 
 ## SEO 和元数据侧边栏
 

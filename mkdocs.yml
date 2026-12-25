@@ -30,6 +30,7 @@ theme:
   features:
   - navigation.path
   - content.tooltips
+  - content.footnote.tooltips  # 鼠标停在脚注编号上时预览脚注，样式在 docs/css/footnotes.css
   - navigation.prune      # 导航修剪
   - content.tabs.link     # 同步内容选项卡（点击 A 选项卡后，其他的 A 选项卡也会自动被选择） https://squidfunk.github.io/mkdocs-material/reference/content-tabs/#open-me-in-a-new-tab-
   - navigation.indexes    # 文件夹下的 index.md 自动「连接」
