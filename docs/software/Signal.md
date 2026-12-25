@@ -23,7 +23,7 @@ dateCreated: "2021-03-18T10:40:04"
 > | 平台         | :material-apple-ios: iOS<br>:material-android: Android |
 > | 首次发布     | 2014 |
 > | 官网         | [signal.org](https://signal.org) |
-> | 国内上架状态 | 2024-04-19 从 App Store 大陆区下架 |
+> | 大陆上架状态 | 2024-04-19 从 App Store 大陆区下架 |
 > | GFW 状态     | [](https://en.greatfire.org/https/signal.org "GreatFire，2026-12-22 查询"){.gfw-blocked} blocked |
 >
 > </div>

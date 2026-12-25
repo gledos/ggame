@@ -22,7 +22,7 @@ dateCreated: "2023-01-10T10:45:37"
 > | 平台 | :material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS<br>:material-apple-ios: iOS<br>:material-android: Android |
 > | 开发 | Gaggle Studios |
 > | 发行时间 | 2021-10-04（全球）<br>2026-01-07（大陆手游） |
-> | 国内代理 | 金山世游 |
+> | 大陆代理 | 金山世游 |
 > | Steam | [1568590](https://store.steampowered.com/app/1568590/) |
 >
 > </div>
