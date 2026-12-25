@@ -1,7 +1,7 @@
 ---
 title: "清QING CCTV"
-description: "三维动画短片《清QING CCTV》讲 AI 仿清朝称帝、监控人类言行。2020 年 7 月作者删除作品，并要求转载者删除，数日后重新上传，声明有人恶意解读。"
-date: "2026-12-25T17:34:00"
+description: "三维动画短片《清QING CCTV》讲 AI 仿清朝建立政权、监控人类言行。2020 年 7 月作者删除作品，并要求转载者删除，数日后重新上传，声明有人恶意解读。"
+date: "2026-12-25T17:41:41"
 search_aliases: [清 QING CCTV, daidi319]
 dateCreated: "2021-09-16T10:03:40"
 ---
@@ -61,7 +61,7 @@ YouTube 上的视频仍可播放，简介里的声明已经删除，只剩制作
 
 [^bh0708]: daidi319, 《[清 QING CCTV](https://www.behance.net/gallery/99592873/-QING-CCTV)》, Behance, 2020-06-29.（参照 2026-12-25, [Internet Archive](https://web.archive.org/web/20200708104948/https://www.behance.net/gallery/99592873/-QING-CCTV)）
 
-[^homyad]: 《[有没有知道为什么清qingcctv全网都没了的吗（包括外网），是阿共控制力度蔓延出来了还是直接把作者给控制了作者让删的？](https://old.reddit.com/r/chonglangTV/comments/homyad/有没有知道为什么清qingcctv全网都没了的吗包括外网是阿共控制力度蔓延出来了还是直接把作者给控制/)》, Reddit chonglangTV, 2020-07-10.（参照 2026-12-25）附言：永久失效链接，主帖和评论见 [PullPush](https://api.pullpush.io/reddit/search/comment/?link_id=homyad&size=100)。
+[^homyad]: 《[有没有知道为什么清qingcctv全网都没了的吗（包括外网），是阿共控制力度蔓延出来了还是直接把作者给控制了作者让删的？](https://old.reddit.com/r/chonglangTV/comments/homyad/有没有知道为什么清qingcctv全网都没了的吗包括外网是阿共控制力度蔓延出来了还是直接把作者给控制/)》, Reddit chonglangTV, 2020-07-10.（参照 2026-12-25）附言：永久失效链接，PullPush 存有 [主帖](https://api.pullpush.io/reddit/search/submission/?ids=homyad) 和 [正文引用的三条评论](https://api.pullpush.io/reddit/search/comment/?ids=fxiuxrs,fxk4k1s,fxlivfm)。
 
 [^EuTB]: daidi 319, 《[清QING CCTV daidi319](https://www.youtube.com/watch?v=EuTBjYVzBhQ)》, YouTube, 2020-07-13.（参照 2026-12-25, [Internet Archive](https://web.archive.org/web/20210211092135/https://www.youtube.com/watch?v=EuTBjYVzBhQ)）附言：现在的简介只剩制作名单。
 

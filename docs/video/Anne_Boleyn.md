@@ -1,7 +1,7 @@
 ---
 title: "Anne Boleyn"
 description: "2021 年英剧《安妮·博林》由黑人演员饰演王后，网友在 IMDb 大量打 1 分，均分不到 2 分。IMDb 以投票异常为由改用另一种算法，显示的评分变成 6.9 分。"
-date: "2026-12-25T17:34:00"
+date: "2026-12-25T17:41:41"
 search_aliases: [安妮·博林, 安妮 博林, 安妮博林]
 dateCreated: "2021-11-07T10:42:33"
 ---
@@ -39,7 +39,7 @@ dateCreated: "2021-11-07T10:42:33"
 ## IMDb 改变评分算法
 
 2021年6月12日，IMDb 显示的评分变成 6.9 分，而 89% 的用户打了 1 分，算术平均只有 1.3 分。[^im0612]
-从结果看，像是增加了数万个隐藏的 10 分评分。[^calc]
+6月13日，票数增加到 13,489，算术平均 1.2 分，显示的仍是 6.9 分。[^im0613] 从结果看，像是增加了数万个隐藏的 10 分评分，按当天的票数算，约 2.5 万个。[^calc]
 
 评分页面的说明是，检测到异常的投票活动，改用了另一种加权算法：
 
@@ -49,7 +49,7 @@ dateCreated: "2021-11-07T10:42:33"
 >
 > （注：我们的评分机制检测到本作品有异常的投票活动。为了保持评分系统的可靠性，已采用另一种加权计算方法。）
 
-IMDb 不公开具体的算法。[^spider] IGN 波兰版的报道标题称，IMDb「审查负面评分」。[^ign]
+IMDb 不公开具体的算法。[^spider] IGN 波兰版称，IMDb 特地为这部剧把普通平均改成加权平均，「新」账号的评分因此对总分影响不大；报道标题称，IMDb「审查负面评分」。[^ign]
 
 之后票数增加，算术平均几乎不变，显示的评分变过几次：
 
@@ -75,9 +75,9 @@ IMDb 不公开具体的算法。[^spider] IGN 波兰版的报道标题称，IMDb
 
 [^im0612]: *[Anne Boleyn: User ratings](https://www.imdb.com/title/tt13406036/ratings)*, IMDb.（参照 2026-12-25, [Internet Archive](https://web.archive.org/web/20210612033012/https://www.imdb.com/title/tt13406036/ratings)）
 
-[^calc]: 按 6月13日 的 13,489 票、算术平均 1.2 分计算，要把平均分提高到 6.9 分，需要增加约 2.5 万张 10 分评分。
-
 [^im0613]: *[Anne Boleyn: User ratings](https://www.imdb.com/title/tt13406036/ratings?ref_=tt_ov_rt#void)*, IMDb.（参照 2026-12-25, [Internet Archive](https://web.archive.org/web/20210613013135/https://www.imdb.com/title/tt13406036/ratings?ref_=tt_ov_rt#void)）
+
+[^calc]: 13,489 ×（6.9 − 1.2）÷（10 − 6.9）≈ 24,800。
 
 [^im0801]: *[Anne Boleyn: User ratings](https://www.imdb.com/title/tt13406036/ratings/)*, IMDb.（参照 2026-12-25, [Internet Archive](https://web.archive.org/web/20210801211922/https://www.imdb.com/title/tt13406036/ratings/)）
 

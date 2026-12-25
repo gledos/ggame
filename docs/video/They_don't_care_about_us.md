@@ -1,7 +1,7 @@
 ---
 title: "They Don't Care About Us"
 description: "迈克尔·杰克逊歌曲的监狱版 MV，当年因内容有争议只在特定时段播出。2019 年广东共青团以「美国被禁MV」为题发到哔哩哔哩，该视频后来无法打开。"
-date: "2026-12-25T17:34:00"
+date: "2026-12-25T17:41:41"
 search_aliases: [They Don't Care About Us, 迈克尔·杰克逊, Michael Jackson, 他们不在乎我们]
 dateCreated: "2021-09-18T22:46:31"
 ---
@@ -29,7 +29,7 @@ dateCreated: "2021-09-18T22:46:31"
 
 _They Don't Care About Us_ 是迈克尔·杰克逊的抗议歌曲，1996年4月8日 作为单曲发行。斯派克·李导演了两版 MV，一版在巴西拍摄，一版在监狱拍摄。[^wiki]
 
-## 封禁 MV
+## 监狱版 MV
 
 监狱版穿插了真实影像，有警察殴打黑人、三K党、战争罪行，还有 1989年 天安门的镇压。[^wiki]
 杰克逊的官方频道称，监狱版因内容有争议，当年只在特定时段播出。[^jTLY]
@@ -46,7 +46,7 @@ _They Don't Care About Us_ 是迈克尔·杰克逊的抗议歌曲，1996年4月8
 2021年6月9日，视频有 116.2 万次播放。[^S5RhO]
 
 2019年11月23日，有网友评论：「这首歌的监狱版当年被禁播了，感谢团团！！」
-2020年6月3日，有网友回复称「并没有禁呀， 油管上9年前都有人上传了」。[^S5RhO]
+2020年6月3日，有网友评论称「并没有禁呀， 油管上9年前都有人上传了」。[^S5RhO]
 
 广东共青团的视频已经打不开，提示「稿件不可见」。哔哩哔哩能搜到其他用户上传的监狱版和巴西版。[^now]
 
@@ -64,4 +64,4 @@ _They Don't Care About Us_ 是迈克尔·杰克逊的抗议歌曲，1996年4月8
 
 [^now]: 打开 [BV1FJ411d7ze](https://www.bilibili.com/video/BV1FJ411d7ze)，并在 [哔哩哔哩](https://search.bilibili.com/all?keyword=They+Don%27t+Care+About+Us) 搜索歌名。（参照 2026-12-25）
 
-[^cover]: 《[They Don't Care About Us](https://music.163.com/#/album?id=172248)》, 网易云音乐.（参照 2026-12-25）
+[^cover]: 《[They Don't Care About Us](https://music.163.com/#/album?id=172248)》, 网易云音乐, 索尼音乐发行.（参照 2026-12-25）附言：单曲封面，与 [英文维基百科的单曲封面](https://en.wikipedia.org/wiki/File:Mjtdcau.jpg) 相同。
