@@ -22,7 +22,7 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parent.parent
 CSV = ROOT / "media" / "image-sizes.csv"
 MEDIA = ROOT.parent / "ggame-media" / "files"
-URL = re.compile(r"https://media\.gledos\.science/((?:[^\s\"'<>()]|\([^\s\"'<>()]*\))+?\.(?:jxl|webp|avif|png|jpe?g|gif|svg))\b", re.I)
+URL = re.compile(r"https://media\.gledos\.science/((?:[^\s\"'<>()]|(?<=\w)'(?=\w)|\([^\s\"'<>()]*\))+?\.(?:jxl|webp|avif|png|jpe?g|gif|svg))\b", re.I)
 
 
 def svg_size(text):
