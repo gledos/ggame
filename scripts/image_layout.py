@@ -1,6 +1,6 @@
-"""正文图片的排版（构建后运行）：改写 HTML，页面一打开图片就是最终大小，加载时不跳动。
+"""正文图片和长表格的排版（构建后运行）：改写 HTML，页面一打开图片就是最终大小，加载时不跳动。
 
-只给 <a class="glightbox"> 里的图片和它们所在的表格加类名、加 --w（宽，像素）和 --r（宽高比），
+图片处理只给 <a class="glightbox"> 里的图片和它们所在的表格加类名、加 --w（宽，像素）和 --r（宽高比），
 大小由 docs/css/images.css 决定。条目不用改写法：
 - 对照表：同一行有两格以上、每格恰好一张图、表头各不相同，表格加 gg-pair；表头末尾括号里的字
   （「吉安娜（修改前）」）变成小标签 gg-ver。查看器 js/image-viewer.js 按同样的规则把一行算作一组。
@@ -80,6 +80,8 @@ class Tree(HTMLParser):
         while node.parent and node.tag != tag:
             node = node.parent
         if node.parent:
+            if tag == "table":
+                node.close = self.position()
             self.cur = node.parent
 
     def handle_data(self, data):
@@ -240,6 +242,31 @@ VIEWER_SCRIPTS = re.compile(
 )
 
 
+def wrap_long_tables(html):
+    """长表页在首次排版前就提供主题的滚动容器，避免主题搬动表格后整页重排。"""
+    begin = html.find("<article")
+    finish = html.find("</article>", begin)
+    if begin < 0 or finish < 0 or html.count("<tr>", begin, finish) < 500:
+        return html
+    source = html[begin:finish]
+    parts = [html[:begin]]
+    cursor = 0
+    for table in Tree(source).root.all(lambda node: node.tag == "table"):
+        # 自定义、嵌套和已经包装的表格保持原样。
+        if table.attrs or "md-typeset__table" in table.parent.classes():
+            continue
+        if table.up(lambda n: n.tag == "table") or any(table.all(lambda n: n.tag == "table")):
+            continue
+        close = getattr(table, "close", None)
+        if close is None or not source.startswith("</table>", close):
+            continue
+        parts.extend((source[cursor:table.start],
+                      '<div class="md-typeset__scrollwrap"><div class="md-typeset__table">',
+                      source[table.start:close + len("</table>")], "</div></div>"))
+        cursor = close + len("</table>")
+    return "".join(parts) + html[begin + cursor:]
+
+
 def main() -> None:
     pages = pairs = fits = deferred = 0
     for page in sorted(SITE.rglob("*.html")):
@@ -249,6 +276,7 @@ def main() -> None:
             pages += 1
             pairs += new.count('class="gg-pair"')
             fits += new.count('class="gg-fit')
+        new = wrap_long_tables(new)
         if not re.search(r'<a\b[^>]*class="[^"]*\bglightbox\b', old):
             new, count = VIEWER_SCRIPTS.subn(r'\1 data-viewer="\2"></script>', new)
             deferred += count
