@@ -1,7 +1,7 @@
 ---
 title: 超级飞侠
 description: "奥飞娱乐与韩国 FunnyFlux 合制的儿童动画。2021年3月，因地图缺少藏南等地区、中秋节一集被指误导儿童，网民连番投诉后各平台下架，奥飞道歉，整改后 4月起陆续恢复播出。"
-date: "2026-12-23T17:00:28"
+date: "2026-12-25T18:28:20"
 tags:
 - 动画
 - 地图
@@ -14,6 +14,8 @@ dateCreated: "2021-03-18T11:33:07"
 > [!summary inline end]+ 超级飞侠
 >
 > ![《超级飞侠》海报](https://media.gledos.science/ggame/video/Super_Wings/poster.jxl){ id="fnref:poster" data-footnote="poster" }
+>
+> [爱奇艺](http://www.iqiyi.com/v_19rro06vq4.html){ .gg-play } [腾讯视频](https://v.qq.com/x/cover/mzc00200btp1xc9/p0027oe9tvn.html){ .gg-play }
 >
 > <div markdown=1 class="infobox">
 >
