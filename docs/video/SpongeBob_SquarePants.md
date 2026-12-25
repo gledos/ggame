@@ -1,7 +1,7 @@
 ---
 title: 海绵宝宝
 description: "《海绵宝宝》央视只翻译到第八季就停止引进；哔哩哔哩和优酷用 2021 年的新许可证，片头海盗帽上的骷髅被清除，爱奇艺早期版本还留着。美国尼克儿童频道也撤下过两集，一集涉及偷内裤，一集撞上 COVID-19 疫情。"
-date: "2026-12-25T16:38:53"
+date: "2026-12-25T16:41:20"
 search_aliases: [SpongeBob SquarePants, 海綿寶寶]
 tags:
 - 动画
@@ -25,7 +25,7 @@ dateCreated: "2021-04-11T02:14:28"
 > | 主创 | 斯蒂芬·海伦伯格 |
 > | 首播 | 1999 年 5 月 1 日（美国） |
 > | 频道 | 尼克儿童频道 |
-> | 国内播出状态 | 各季在哔哩哔哩、爱奇艺、优酷和腾讯视频分别上架<br>哔哩哔哩版删掉了片头的骷髅<br>（2026-12-24） |
+> | 国内播出状态 | 各季在哔哩哔哩、爱奇艺、优酷和腾讯视频分别上架<br>哔哩哔哩版删掉了片头的骷髅[^status] |
 > | 标志 | ![标志](https://media.gledos.science/ggame/video/海绵宝宝/spongebob-squarepante-seeklogo.com.svg){ width="160" }[^logo] |
 >
 > </div>
@@ -98,6 +98,8 @@ dateCreated: "2021-04-11T02:14:28"
 ## 未知时期海绵宝宝获得TV-Y7限制级
 
 TV-Y7 是美国电视节目的年龄限制标准之一，意为建议7岁以上观看。最晚到 2010年11月11日，《The Great Patty Caper》一集播出时标的已经是 TV-Y7。[^gpc]
+
+[^status]: 在哔哩哔哩、爱奇艺、优酷、腾讯视频搜索片名。（参照 2026-12-24）
 
 [^logo]: <https://seeklogo.com/vector-logo/356252/spongebob-squarepante>
 
