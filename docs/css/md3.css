@@ -402,6 +402,56 @@
 .md-typeset .gg-button-group button:not([aria-pressed=true]) .gg-sort-arrow { display: none; }
 .md-typeset .gg-button-group button[data-ascending] .gg-sort-arrow { transform: rotate(180deg); }
 
+/* -------------------- 菜单（.gg-menu） --------------------
+   点按钮弹出，从几项里选一项：<button popovertarget> 加 <div class="gg-menu" role="menu" popover>，里面是一个个 role="menuitemradio" 的按钮。
+   位置、方向键和焦点由 js/audio.js 的 menu() 处理。HTML 见 scripts/audio_embeds.py 的 RATES。 */
+.md-typeset .gg-menu {
+    position: fixed;
+    inset: 0 auto auto 0;
+    box-sizing: border-box;
+    min-width: 5.6rem;
+    margin: 0;
+    padding: .2rem;
+    border: 0;
+    border-radius: var(--gg-radius-l);
+    background-color: var(--gg-surface-container);
+    color: var(--gg-on-surface);
+    box-shadow: var(--gg-elevation-3);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+@supports not selector(:popover-open) { .md-typeset .gg-menu { display: none; } }
+[data-md-color-scheme=slate] .md-typeset .gg-menu { background-color: var(--gg-surface-container-high); }   /* 深色时和下面的卡片分得开 */
+.md-typeset .gg-menu:popover-open { animation: gg-menu-in .2s cubic-bezier(.05, .7, .1, 1); transform-origin: top left; }
+.md-typeset .gg-menu[data-up]:popover-open { transform-origin: bottom left; }
+@keyframes gg-menu-in { from { opacity: 0; transform: scaleY(.8); } }
+.md-typeset .gg-menu > button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    width: 100%;
+    min-height: 2.2rem;
+    padding: 0 .8rem 0 .6rem;
+    border-radius: var(--gg-radius-m);
+    font-size: var(--gg-font-body-m);
+    font-variant-numeric: tabular-nums;
+    color: inherit;
+    cursor: pointer;
+}
+.md-typeset .gg-menu > button:is(:hover, :focus-visible) { background-color: var(--gg-state-hover); }
+.md-typeset .gg-menu > button:focus-visible { outline: var(--gg-focus-ring); outline-offset: -2px; }
+.md-typeset .gg-menu > button::before { content: ""; flex: none; width: 1rem; height: 1rem; }
+.md-typeset .gg-menu > button[aria-checked=true] { background-color: var(--gg-secondary-container); color: var(--gg-on-secondary-container); font-weight: var(--gg-weight-label); }
+.md-typeset .gg-menu > button[aria-checked=true]:is(:hover, :focus-visible) { background-color: color-mix(in srgb, currentcolor 8%, var(--gg-secondary-container)); }
+.md-typeset .gg-menu > button[aria-checked=true]::before {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59z'/%3E%3C/svg%3E");
+    background-color: currentcolor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+@media (forced-colors: active) { .md-typeset .gg-menu { border: 1px solid; } }
+
 /* -------------------- 滑块（.gg-slider） --------------------
    MD3 滑块：竖条把手，两边各留一点空；按住时把手变细。底下是 <input type="range">，键盘和读屏软件照常能用。
    脚本更新 --at（滑到几成，0～1）和 --buffered（已缓冲到几成）。HTML 见 scripts/audio_embeds.py 的 slider()。

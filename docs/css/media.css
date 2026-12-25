@@ -170,7 +170,7 @@
 
 /* -------------------- 音频播放器 --------------------
    结构由 scripts/audio_embeds.py 在构建时排好，操作在 js/audio.js。进度条、音量是 md3.css 的 .gg-slider，
-   按钮是 .gg-icon-btn、.gg-button-group、.gg-text-btn，搜索框是 .gg-searchbar；这里只写排法和一行行的句子。 */
+   按钮是 .gg-icon-btn、.gg-button-group、.gg-text-btn，搜索框是 .gg-searchbar，倍速的菜单是 md3.css 的 .gg-menu；这里只写排法和一行行的句子。 */
 .md-typeset .gg-audio {
     container-type: inline-size;
     margin: 1em 0;
@@ -204,20 +204,7 @@
 .md-typeset .gg-audio__play svg { grid-area: 1 / 1; }
 .md-typeset .gg-audio:not([data-playing]) .gg-audio__play > svg:nth-of-type(2),
 .md-typeset .gg-audio[data-playing] .gg-audio__play > svg:nth-of-type(1) { display: none; }
-.md-typeset .gg-audio__rate {
-    appearance: none;
-    justify-self: start;
-    width: auto;
-    padding: 0 .7rem;
-    border: 0;
-    font: inherit;
-    font-size: var(--gg-font-body-m);
-    font-weight: var(--gg-weight-label);
-    font-variant-numeric: tabular-nums;
-    text-align: center;
-    cursor: pointer;
-}
-.md-typeset .gg-audio__rate option { background-color: var(--gg-surface-container); color: var(--gg-on-surface); }
+.md-typeset .gg-audio__rate { justify-self: start; width: auto; padding: 0 .7rem; font-size: var(--gg-font-body-m); font-weight: var(--gg-weight-label); font-variant-numeric: tabular-nums; }
 .md-typeset .gg-audio__side, .md-typeset .gg-audio__volume { display: flex; align-items: center; justify-self: end; gap: .4rem; }
 .md-typeset .gg-audio__volume .gg-slider { width: 4rem; }
 .md-typeset .gg-audio__mute[aria-pressed=true] > svg:first-of-type,

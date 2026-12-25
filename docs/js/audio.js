@@ -4,7 +4,7 @@
 // - 用真正的 <audio>，锁屏后照常播放；点播放之前不下载音频（preload="none"），那之前选的位置记在 at 里。
 // - 节目介绍写在页面里，里面的 [时间] 构建时变成了链接，列表项开头的就是章节。
 // - 转录稿（.vtt）和歌词（.lrc）一直露出当前的一句，跟着播放滚动，点按钮展开成整栏；播放器快进入屏幕时才下载。
-//   每句是一个 #t=时间 的链接，点了跳过去，也能右键复制。
+//   每句是一个 #t=时间 的链接，点了跳过去，也能右键复制；平时露出的那一句，点了是展开整栏。
 // - 正文里写 [文字](#t=1:00:38) 也会定位到那一处；一页有几个播放器时，第二个起写 #t=1:00:38&n=2。
 // - 打开带 #t= 的网址只定位，不自动播放。
 // - 离开页面时停止播放、断开下载：即时换页会换掉正文，但拿掉的 <audio> 还会接着响，所以要在这里停。
@@ -116,6 +116,75 @@
         if (follow && !locked) scroll();
         shown?.(items[Math.max(current, 0)], current >= 0);
       },
+    };
+  }
+
+  // ── 菜单 ──
+  // .gg-menu（md3.css）：点按钮弹出，选一项。用浏览器自带的 popover：显示在最上层，不会被卡片裁掉，点外面、按 Esc 会关。
+  // 这里补上位置、方向键和焦点。返回一个函数，换页时关掉菜单、去掉监听
+  function menu(button, box, pick) {
+    const items = [...box.children];
+    let open;  // 打开期间的监听，关闭时一起去掉
+    // 和按钮左边对齐，放在下面；下面放不下就翻到上面，右边放不下就往左挪
+    const place = () => {
+      const edge = 8, gap = 4, at = button.getBoundingClientRect(), width = root.clientWidth;
+      if (at.bottom < 0 || at.top > innerHeight) return box.hidePopover();
+      const below = innerHeight - at.bottom - gap - edge, above = at.top - gap - edge;
+      const up = box.scrollHeight > below && above > below;
+      box.style.maxHeight = `${Math.max(up ? above : below, 0)}px`;
+      box.style.left = `${Math.max(Math.min(at.left, width - box.offsetWidth - edge), edge)}px`;
+      box.style.top = up ? "auto" : `${at.bottom + gap}px`;
+      box.style.bottom = up ? `${innerHeight - at.top + gap}px` : "auto";
+      box.toggleAttribute("data-up", up);
+    };
+    const close = () => { open?.abort(); open = null; };
+    box.addEventListener("beforetoggle", e => {
+      button.setAttribute("aria-expanded", String(e.newState === "open"));
+      close();
+      if (e.newState !== "open") return;
+      open = new AbortController();
+      const { signal } = open;
+      addEventListener("scroll", place, { passive: true, signal });
+      addEventListener("resize", place, { signal });
+      requestAnimationFrame(() => {  // 这时已经弹出，还没画出来
+        if (signal.aborted) return;
+        place();
+        items.find(item => item.ariaChecked === "true")?.focus({ preventScroll: true });
+      });
+    });
+    // 点外面关掉时，浏览器不把焦点还给按钮；读者点的是别的按钮、输入框时，焦点留在那里
+    box.addEventListener("toggle", e => {
+      const now = document.activeElement;
+      if (e.newState === "closed" && (!now || now === document.body || box.contains(now))) button.focus({ preventScroll: true });
+    });
+    button.addEventListener("keydown", e => {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      e.preventDefault();
+      box.showPopover?.();
+    });
+    box.addEventListener("keydown", e => {
+      if (e.key === "Tab") return box.hidePopover();
+      const count = items.length, at = items.indexOf(document.activeElement);
+      const to = { ArrowDown: at + 1, ArrowUp: at < 0 ? count - 1 : at - 1, Home: 0, End: count - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      items[(to + count) % count].focus();
+    });
+    const choose = item => {
+      for (const other of items) other.setAttribute("aria-checked", String(other === item));
+      pick(item);
+    };
+    box.addEventListener("click", e => {
+      const item = e.target.closest("[role=menuitemradio]");
+      if (!item) return;
+      choose(item);
+      box.hidePopover();
+    });
+    // 旧浏览器没有 popover：点一下换成下一项
+    if (!box.showPopover) button.addEventListener("click", () => choose(items[(items.findIndex(item => item.getAttribute("aria-checked") === "true") + 1) % items.length]));
+    return () => {
+      close();
+      if (box.isConnected && box.matches(":popover-open")) box.hidePopover();
     };
   }
 
@@ -242,8 +311,11 @@
       e.preventDefault();
     });
 
-    $(".gg-audio__rate").addEventListener("change", e => {
-      audio.defaultPlaybackRate = audio.playbackRate = Number(e.target.value);
+    const rate = $(".gg-audio__rate");
+    const closeRate = menu(rate, rate.nextElementSibling, item => {
+      audio.defaultPlaybackRate = audio.playbackRate = Number(item.value);
+      rate.firstChild.data = item.textContent;
+      rate.setAttribute("aria-label", `播放速度，${item.textContent}`);
       slide();
       position();
     });
@@ -357,6 +429,8 @@
       // 平时的那一句，盖在稿子上面
       const one = document.createElement("a"), frame = document.createElement("span"), words = document.createElement("span");
       one.className = "gg-audio__one";
+      one.setAttribute("aria-expanded", "false");
+      one.setAttribute("aria-controls", script.id);
       frame.append(words);
       one.append(frame);
       // 一行放不下时跟着这一句的时间滑动：开头停 20%，滑 60%，结尾停 20%。暂停、跳转、变速都跟着
@@ -579,6 +653,12 @@
     requestAnimationFrame(() => requestAnimationFrame(() => card.toggleAttribute("data-ready", true)));  // 之后才有过渡动画
     return {
       card, audio, number, go,
+      // 点了平时露出的那一句：展开整栏，焦点从它移到稿子里的当前句
+      expand() {
+        show("script");
+        const { items } = lists.script;
+        items[Math.max(indexAt(items, at), 0)].line.focus({ preventScroll: true });
+      },
       // 从网址或正文链接过来：滚到播放器。稿子本来就露出一句；没有稿子的打开章节
       reveal() {
         if (!script && chapters.length) show("about");
@@ -588,6 +668,7 @@
         clearTimeout(late);
         clearTimeout(folding);
         near.disconnect();
+        closeRate();
         audio.pause();
         audio.querySelectorAll("source").forEach(source => source.remove());
         audio.load();  // 断开下载
@@ -611,6 +692,11 @@
     const link = e.target.closest?.('a[href*="#t="]');
     if (!link || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.pathname !== location.pathname || link.host !== location.host) return;
     const inside = players.find(p => p.card.contains(link));
+    if (inside && link.matches(".gg-audio__one")) {
+      e.preventDefault();
+      e.stopPropagation();
+      return inside.expand();
+    }
     if (inside && link.dataset.t) inside.go(Number(link.dataset.t));  // 稿子里的句子用精确到毫秒的时间
     const player = link.dataset.t && inside || locate(link.hash);
     if (!player) return;
