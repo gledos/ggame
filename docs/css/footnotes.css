@@ -9,3 +9,22 @@ a.footnote-ref::after {
 a.footnote-ref {
     user-select: none;
 }
+
+/* 脚注的悬浮预览（主题的 content.footnote.tooltips）：主题把脚注复制到 <body> 末尾的弹出框里，正文的样式管不到它。
+   底色变量在这里换掉，主题画的小箭头和上下渐隐跟着变 */
+.md-tooltip2[role="dialog"] {
+    --md-default-bg-color: var(--gg-surface-container-high);
+    color: var(--gg-on-surface);
+}
+
+.md-tooltip2[role="dialog"] > .md-tooltip2__inner {
+    max-width: min(100vw - 1.6rem, 20rem);
+    border-radius: var(--gg-radius-m);
+    box-shadow: var(--gg-elevation-3);
+    overflow-wrap: anywhere;
+}
+
+/* 返回正文的箭头在预览里没有用 */
+.md-tooltip2 .footnote-backref {
+    display: none;
+}
