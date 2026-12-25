@@ -1,7 +1,7 @@
 ---
 title: 战斗妖精雪风
 description: "哔哩哔哩在 2020年10月 到 2021年5月 之间关闭了动画《战斗妖精雪风》的评论，2020年11月27日 到 12月14日 禁止发送弹幕，提示「禁止向未审核的视频发送弹幕」。"
-date: "2026-12-25T16:42:39"
+date: "2026-12-25T16:45:03"
 tags:
 - 动画
 search_aliases: [戦闘妖精雪風, Yukikaze]
@@ -26,7 +26,7 @@ dateCreated: "2021-05-10T07:17:31"
 > | 导演 | 大倉雅彦 |
 > | 发售 | 2002年8月25日 |
 > | 集数 | 5 集 |
-> | 国内播出状态 | 哔哩哔哩有 5 集，可以评论<br>（2026-12-25） |
+> | 国内播出状态 | 哔哩哔哩有 5 集，可以评论[^cn] |
 >
 > </div>
 
@@ -45,6 +45,8 @@ dateCreated: "2021-05-10T07:17:31"
 
 播放页现在用的是另一份稿件，可以评论。原来的稿件不可见。[^cn]
 
+[^cn]: 《[战斗妖精雪风](https://www.bilibili.com/bangumi/play/ss2702)》, 哔哩哔哩.（参照 2026-12-25）
+
 [^poster]: 《[戦闘妖精雪風](https://bangumi.tv/subject/2842)》, Bangumi 番组计划.（参照 2026-12-25）
 
 [^3vCCQ]: 《[战斗妖精雪风：第1话\_番剧\_bilibili](https://www.bilibili.com/bangumi/play/ss2702)》, 哔哩哔哩.（参照 2026-12-25, [Archive Today](https://archive.is/3vCCQ)）
@@ -56,5 +58,3 @@ dateCreated: "2021-05-10T07:17:31"
 [^1214]: 《[战斗妖精雪风](https://www.bilibili.com/bangumi/play/ss2702)》, 哔哩哔哩.（参照 2026-12-25, [Internet Archive](https://web.archive.org/web/20201214173148/https://www.bilibili.com/bangumi/play/ss2702)）
 
 [^0510]: 《[战斗妖精雪风](https://www.bilibili.com/bangumi/play/ss2702)》, 哔哩哔哩.（参照 2026-12-25, [Internet Archive](https://web.archive.org/web/20210510030537/https://www.bilibili.com/bangumi/play/ss2702)）
-
-[^cn]: 《[战斗妖精雪风](https://www.bilibili.com/bangumi/play/ss2702)》, 哔哩哔哩.（参照 2026-12-25）
