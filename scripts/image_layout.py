@@ -232,19 +232,33 @@ def transform(html):
     return html[:begin] + source + html[finish:]
 
 
+# 有图页保留原来的同步加载。无图页把路径交给 image-compare.js，
+# 即时换到有图页时再加载。asset_versions.py 会给两个路径都加版本号。
+VIEWER_SCRIPTS = re.compile(
+    r'(<script src="[^"]*js/image-compare\.js")></script>\s*'
+    r'<script src="([^"]*js/image-viewer\.js)"></script>'
+)
+
+
 def main() -> None:
-    pages = pairs = fits = 0
+    pages = pairs = fits = deferred = 0
     for page in sorted(SITE.rglob("*.html")):
         old = page.read_text(encoding="utf-8")
         new = transform(old)
         if new != old:
-            page.write_text(new, encoding="utf-8")
             pages += 1
             pairs += new.count('class="gg-pair"')
             fits += new.count('class="gg-fit')
+        if not re.search(r'<a\b[^>]*class="[^"]*\bglightbox\b', old):
+            new, count = VIEWER_SCRIPTS.subn(r'\1 data-viewer="\2"></script>', new)
+            deferred += count
+        if new != old:
+            page.write_text(new, encoding="utf-8")
+    if not deferred:
+        raise SystemExit("未找到可延迟加载的图片查看器，请检查脚本顺序和路径")
     if not pages:
         raise SystemExit('没有找到 <a class="glightbox"> 图片，检查 scripts/image_layout.py')
-    print(f"image_layout：{pages} 页，{pairs} 个对照表，{fits} 张图排好大小和占位")
+    print(f"image_layout：{pages} 页，{pairs} 个对照表，{fits} 张图排好大小和占位，{deferred} 页按需加载查看器")
 
 
 if __name__ == "__main__":
