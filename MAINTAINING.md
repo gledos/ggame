@@ -64,7 +64,10 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 +   阅读设置由 `overrides/partials/settings-init.html` 在首屏恢复，`settings.html` 提供对话框，`docs/js/settings.js` 用 `__md_set("gg-settings", ...)` 保存偏好。主题色、字体、字号、行距、宽度、阅读模式和设置弹窗动效在 `docs/css/settings.css`。自选色用相对 OKLCH 配色，明暗切换时暂时停用独立过渡。改变文字排版后触发 `gg-layout-change`，让资料框重新计算环绕。外链开关用 `--gg-external-display` 控制 `scripts/link_icons.py` 生成的外链样式，文件类型图标独立保留。水波纹挂在选项的 `label` 上，文字样式只选中 `input + span`，避免影响波纹。搜索弹窗和换页动效也要遵守减少动效的偏好。
 +   背景说明（`> [!context]-`，写法见写作规范的「背景说明」）：正文只有一份，框里的内容始终在 HTML 里，写成收起的 `<details class="context">`，没有脚本时照常能点开。新加一个类型，是因为脚本要能认出它，`note`、`info` 已经有别的用途，不能按语言开合。
     +   宽屏（45em 起，和信息框同一个断点）浮在正文右侧，宽 38%，收起时宽度随标题；窄屏占满整行。样式在 `custom_admonitions.css`。没有用 `inline end`：那套写法会带上信息框的底色遮边和 `sidebar-wrap.js` 的测量，说明框用不着。
-    +   旁边的内容怎么让开，由 `extensions/inline_callouts.py` 的 `ContextNotes` 在构建时标好，不靠脚本，加载时不跳动。段落和列表环绕它；后面的提示框整块让出它的宽度，说明收起时改为排到标签下面，恢复整行宽；表格始终排到它下面；下一个标题加 `sidebar-clear`，说明不会伸进下一节。标记用属性 `data-context-beside`，不用类名：主题的表格样式只认没有类名的表格。改动后看测试页 `docs/mkdocs/测试/背景说明.md`，展开、收起、宽窄窗口各看一遍。
+    +   旁边的内容怎么让开，由 `extensions/inline_callouts.py` 的 `ContextNotes` 在构建时标好：相邻的说明框包进一个 `<div class="gg-context">` 一起浮动；段落和列表环绕它；后面的提示框（`data-context-beside`）整块让出它的宽度，说明收起时改为排到标签下面，恢复整行宽；表格始终排到它下面；下一个标题（`data-context-clear`）清除浮动，说明不会伸进下一节。标记用属性，不用类名：主题的表格样式只认没有类名的表格。
+    +   旁边有信息框时不躲到信息框下面。有没有信息框要看实际高度，由 `settings-init.html` 的 `ggPlaceContext()` 判断：在说明框前面临时放一个零高度的元素，量出它在正文里的位置，还没到信息框底边就算挨着。只量前面的内容，和说明框自己怎么排无关，所以结果不会来回变。挨着时给 `.gg-context` 加 `data-beside`：`float` 是小标签浮在信息框左边，`fill` 是占满正文栏（展开时；或者标签会压到后面的提示框、表格、图片时），并把后面两种标记改成 `off`，标题和提示框照信息框原来的规则排。
+    +   判断由 `ResizeObserver` 触发，它在排版之后、画出来之前运行，所以首次加载、图片加载、展开收起、改窗口和文字大小都不会先画错一帧。不要改成 `resize`、`toggle` 事件或定时器。它和 `sidebar-wrap.js` 会互相影响位置，所以每次都接着调用 `ggFitSidebars()`，排到不再变为止。没有脚本时，前面有信息框的说明框（`data-near`）一律按 `fill` 排。
+    +   改动后看测试页 `docs/mkdocs/测试/背景说明.md`，展开、收起、宽窄窗口各看一遍。
     +   默认状态在 `settings-init.html` 决定：`gg-settings` 里存了 `context` 就照它，没有就看 `navigator.language`，大陆简体收起，其他语言展开。结果写在 `<html>` 的 `data-gg-context`，按语言得出的默认值写在 `data-gg-context-auto`。
     +   要展开时，用 `MutationObserver` 在解析到 `<summary>` 时就加上 `open`，赶在页面画出来之前，不会跳动。不要改成等 `DOMContentLoaded`。
     +   `docs/js/context-notes.js` 管换页后的展开、设置开关和提示。读者改别的设置时 `context` 仍是 `undefined`，不会存下来；「恢复默认」会把它清掉。手动开合单个框不保存。

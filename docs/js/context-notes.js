@@ -23,6 +23,8 @@
   window.document$?.subscribe(() => {
     if (!first) sync();  // 首次载入时已经展开过，不要改掉读者刚刚手动开合的
     first = false;
+    window.ggWatchContext();
+    window.ggPlaceContext();
     seen.disconnect();
     const hint = document.querySelector(".gg-context-hint");
     if (hint) seen.observe(hint);
