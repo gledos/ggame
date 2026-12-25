@@ -8,7 +8,7 @@
 - 提示框、信息框里的图：gg-hold，大小照旧，只提前占位。提示框里独占一段的，段落也加 gg-solo，
   旁边有信息框时缩小排在它左边，不掉到下面。
 - 信息框后面的对照表、一到三列的普通表格、视频：套一层（视频是加在自己的容器上）gg-beside，
-  在信息框旁边收窄，不整块掉到下面留出空白。只有一行、两张横图的对照表再加 gg-stack，窄的时候上下排。
+  在信息框旁边收窄，不整块掉到下面留出空白。
 - 普通表格里的图照旧；单列表格例外，也提前占位：大图 gg-wide 铺满一行，小图 gg-slim 原大。
 宽高取自 <img> 的 width、height（scripts/image_attrs.py 补的）或内嵌 PNG 的文件头，都没有的不动。
 
@@ -25,7 +25,6 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent.parent / "site"
 VOID = {"img", "br", "hr", "input", "meta", "link", "source", "col", "wbr", "track", "embed", "area"}
 LONG = .45  # 宽高比小于这个算长截图，和 image-viewer.js 一致
-FLAT = 1.2  # 两张图都不窄于这个比例，才算横图，窄的时候上下排
 WIDE = 720  # 单列表格里，不窄于这个的铺满一行
 
 
@@ -165,12 +164,12 @@ def transform(html):
         if parent.tag == "p" and len(parent.kids) == 1 and not parent.full_text().strip():
             mark(parent, "gg-solo")
 
-    def beside(node, cls="gg-beside", style=""):
+    def beside(node, style=""):
         """给 node 套一层 gg-beside；说明框的 data-context-beside 要写在 article 的直接子元素上，一起挪到外层。"""
         close = source.find("</table>", node.end) + len("</table>")
         context = node.attrs.get("data-context-beside")
         moved = "" if context is None else f' data-context-beside="{context}"'
-        edits.append((node.start, node.start, f'<div class="{cls}"{moved}{style}>'))
+        edits.append((node.start, node.start, f'<div class="gg-beside"{moved}{style}>'))
         edits.append((close, close, "</div>"))
 
     # 第一个信息框在源码里的位置；它前面的、信息框里的都不用管
@@ -195,12 +194,9 @@ def transform(html):
         cells, heads = pair_cells(table)
         if not cells:
             continue
-        ratios = [d[0] / d[1] for d in (size(link.kids[0]) for _, link in cells) if d]
-        flat = len(cells) == len(heads) == len(ratios) == 2 and min(ratios) >= FLAT \
-            and sum(k.tag == "tr" for body in table.kids if body.tag == "tbody" for k in body.kids) == 1
-        mark(table, "gg-pair gg-stack" if flat else "gg-pair")
+        mark(table, "gg-pair")
         if after_sidebar(table):
-            beside(table, "gg-beside gg-beside--pair")
+            beside(table)
         for column in sorted({c for c, _ in cells}):
             name, version, where = split_version(heads[column])
             if where:
@@ -244,7 +240,7 @@ def main() -> None:
         if new != old:
             page.write_text(new, encoding="utf-8")
             pages += 1
-            pairs += new.count('class="gg-pair')
+            pairs += new.count('class="gg-pair"')
             fits += new.count('class="gg-fit')
     if not pages:
         raise SystemExit('没有找到 <a class="glightbox"> 图片，检查 scripts/image_layout.py')
