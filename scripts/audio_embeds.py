@@ -52,7 +52,7 @@ COPY = icon("M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.00
 SAVE = icon("M5 20h14v-2H5m14-9h-4V3H9v6H5l7 7z")
 HERE = icon("M12 8a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m-8.95 5H1v-2h2.05C3.5 6.83 6.83 3.5 11 3.05V1h2v2.05c4.17.45 7.5 3.78 7.95 7.95H23v2h-2.05c-.45 4.17-3.78 7.5-7.95 7.95V23h-2v-2.05C6.83 20.5 3.5 17.17 3.05 13M12 5a7 7 0 0 0-7 7 7 7 0 0 0 7 7 7 7 0 0 0 7-7 7 7 0 0 0-7-7")
 FIND = '<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'  # 和站内搜索栏同一个
-RATES = "".join(f'<option value="{r}"{" selected" if r == "1" else ""}>{r}×</option>' for r in ("0.75", "1", "1.25", "1.5", "1.75", "2"))
+RATES = "".join(f'<button type="button" role="menuitemradio" aria-checked="{str(r == "1").lower()}" tabindex="-1" value="{r}">{r}×</button>' for r in ("0.75", "1", "1.25", "1.5", "1.75", "2"))
 # audio.js 没能运行（下载失败、浏览器太旧）时换成浏览器自带的播放器
 RESCUE = ('<script>(function(c){setTimeout(function(){if(!/gg-audio--on/.test(c.className))c.className+=" gg-audio--raw"},4000)})'
           "(document.currentScript.parentNode)</script>")
@@ -176,7 +176,8 @@ def player(body: str, number: int) -> str:
         f'<div class="gg-audio__ui">'
         + slider("gg-slider--wave gg-audio__seek", "播放进度", f'max="{length}" aria-valuetext="0:00，共 {total}"', ticks)
         + f'<p class="gg-audio__times"><span class="gg-audio__now">0:00</span><span class="gg-audio__chapter">{opening}</span><span>{total}</span></p>'
-        f'<div class="gg-audio__keys"><select class="gg-icon-btn gg-audio__rate" aria-label="播放速度" title="播放速度">{RATES}</select>'
+        f'<div class="gg-audio__keys"><button type="button" class="gg-icon-btn gg-audio__rate" aria-label="播放速度，1×" title="播放速度" aria-haspopup="menu" aria-expanded="false" popovertarget="gg-audio-{number}-rate">1×</button>'
+        f'<div class="gg-menu" id="gg-audio-{number}-rate" role="menu" aria-label="播放速度" popover>{RATES}</div>'
         + button("gg-icon-btn", "后退 15 秒", BACK).replace("<button", '<button data-skip="-15"')
         # 不写 title：主题会把它做成提示条，盖住下面的报错，播放时也不会跟着改字
         + f'<button type="button" class="gg-audio__play" aria-label="播放">{PLAY}{PAUSE}</button>'
