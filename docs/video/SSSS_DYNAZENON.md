@@ -1,7 +1,7 @@
 ---
 title: SSSS.电光机王
 description: "动画《SSSS.电光机王》第九集 2021年5月28日 在哔哩哔哩上线时，千濑手臂上的纹身被抹掉，她戴袖套正是为了盖住纹身。有网友称东南亚版没有修改。"
-date: "2026-12-25T16:42:39"
+date: "2026-12-25T16:45:03"
 tags:
 - 动画
 search_aliases: [SSSS.DYNAZENON, 电光机王]
@@ -25,7 +25,7 @@ dateCreated: "2021-06-02T12:29:21"
 > | 导演 | 雨宮哲 |
 > | 首播 | 2021年4月2日 |
 > | 集数 | 12 集 |
-> | 国内播出状态 | 哔哩哔哩有 12 集，第九集抹掉纹身<br>（2026-12-25） |
+> | 国内播出状态 | 哔哩哔哩有 12 集，第九集抹掉纹身[^cn] |
 >
 > </div>
 
@@ -46,6 +46,8 @@ dateCreated: "2021-06-02T12:29:21"
 2021年5月29日，Bangumi 网友「exodus」称港澳台版也去掉了纹身。另外两人称，哔哩哔哩东南亚版没有修改。[^ep9]
 大陆版和港澳台版的第九集都是 23:43。[^cn][^hk]
 
+[^cn]: 《[SSSS.电光机王](https://www.bilibili.com/bangumi/play/ss38233)》, 哔哩哔哩.（参照 2026-12-25）
+
 [^poster]: 《[SSSS.DYNAZENON](https://bangumi.tv/subject/296367)》, Bangumi 番组计划.（参照 2026-12-25）
 
 [^25773]: 打工战士, 《[电光机王，B站这和谐真是鬼才](https://tieba.baidu.com/p/7378925773)》, 百度贴吧/bilibili吧, 2021-05-28.（参照 2026-12-25, [Internet Archive](https://web.archive.org/web/20210602121735/https://tieba.baidu.com/p/7378925773)）
@@ -55,7 +57,5 @@ dateCreated: "2021-06-02T12:29:21"
 [^94710]: 蓝色\_噗呲, 《[关于电光机王第九集和谐部分](https://www.bilibili.com/read/cv11494710/)》, 哔哩哔哩, 2021-05-30.（参照 2026-12-25, [Archive Today](https://archive.is/DYSr8)）
 
 [^ep9]: 《[交叠的心意，是什么？](https://bangumi.tv/ep/1017480)》, Bangumi 番组计划.（参照 2026-12-25, [Internet Archive](https://web.archive.org/web/20261225082452/https://bangumi.tv/ep/1017480)）
-
-[^cn]: 《[SSSS.电光机王](https://www.bilibili.com/bangumi/play/ss38233)》, 哔哩哔哩.（参照 2026-12-25）
 
 [^hk]: 《[SSSS.DYNAZENON（僅限港澳台地區）](https://www.bilibili.com/bangumi/play/ss38451)》, 哔哩哔哩.（参照 2026-12-25）

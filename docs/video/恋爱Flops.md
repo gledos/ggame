@@ -1,7 +1,7 @@
 ---
 title: "恋爱Flops"
 description: "动画《恋爱Flops》的伊莉雅，在官网和动画里来自保加利亚，漫画第 2 话却写成俄罗斯。有网友推测这与俄罗斯入侵乌克兰有关。动画在哔哩哔哩只有港澳台版。"
-date: "2026-12-25T16:42:39"
+date: "2026-12-25T16:45:03"
 tags:
 - 动画
 search_aliases: [恋爱FLOPS, 恋愛フロップス, 戀愛FLOPS, LOVE FLOPS]
@@ -26,7 +26,7 @@ dateCreated: "2022-11-25T18:20:03"
 > | 制作 | Passione |
 > | 首播 | 2022年10月12日 |
 > | 集数 | 12 集 |
-> | 国内播出状态 | 大陆平台没有<br>哔哩哔哩只有港澳台版<br>（2026-12-25） |
+> | 国内播出状态 | 大陆平台没有[^status]<br>哔哩哔哩只有港澳台版[^hk] |
 >
 > </div>
 
@@ -71,11 +71,13 @@ dateCreated: "2022-11-25T18:20:03"
 
 <ruby>[イリヤ](https://ja.wikipedia.org/wiki/イリヤ)<rp>(</rp><rt>Ilya</rt><rp>)</rp></ruby> 在虚构作品中主要是俄罗斯人的常见名称，虽然现实中的保加利亚依然有 Ilya 这个名称。
 
+[^status]: 在 [哔哩哔哩](https://search.bilibili.com/all?keyword=恋爱FLOPS)、[爱奇艺](https://www.iqiyi.com/)、[腾讯视频](https://v.qq.com/) 搜索片名。（参照 2026-12-25）附言：腾讯视频有条目，没有片源；优酷要人机验证，没有查。
+
+[^hk]: 《[戀愛FLOPS（僅限港澳台地區）](https://www.bilibili.com/bangumi/play/ss43174)》, 哔哩哔哩.（参照 2026-12-25）附言：用大陆网络在哔哩哔哩搜索没有结果，这个页面也打不开。
+
 [^poster]: 《[恋愛フロップス](https://bangumi.tv/subject/375735)》, Bangumi 番组计划.（参照 2026-12-25）
 
 [^staff]: 《[安本亨](https://bangumi.tv/person/18053)》, Bangumi 番组计划.（参照 2026-12-25）
-
-[^hk]: 《[戀愛FLOPS（僅限港澳台地區）](https://www.bilibili.com/bangumi/play/ss43174)》, 哔哩哔哩.（参照 2026-12-25）附言：用大陆网络在哔哩哔哩搜索没有结果，这个页面也打不开。
 
 [^72512]: 飲酒し、路上に寝込む, 「[みてエッ！と思って単行本を買ってみたけど、単行本の中でも来た国がブレててすごいな](https://twitter.com/fuba/status/1580786523527872512)」, Twitter, 2022-10-14.（参照 2026-12-25, [Internet Archive](https://web.archive.org/web/20221015021400/https://twitter.com/fuba/status/1580786523527872512)）
 
