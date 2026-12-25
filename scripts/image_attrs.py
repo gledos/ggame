@@ -7,7 +7,7 @@
   （scripts/update_image_sizes.py 生成）。主题的 CSS 是 max-width: 100%; height: auto，
   所以图片照样按栏宽缩放，只是浏览器能提前按比例留出位置，图片加载时页面不会跳动。
   作者只写了宽（如 {width="600"}）时，宽不动，按原图比例补上 height。
-  写了高的、宽是百分比的（如 {width="50%"}）不动。
+  百分比宽度保留原值，无高度和自定义样式时按原图比例占位。
 - 按同一个 CSV 的 alpha 一列写好要不要切圆角：有透明部分的、短边不超过 64 像素的加 gg-alpha（不切）。
   查过的都加 data-gg-alpha，image-alpha.js 就不再下载来查。等浏览器查完再改，刷新时会先圆后方地闪一下。
 只改 <article> 正文里的标签。
@@ -61,6 +61,10 @@ def main() -> None:
                     extra += ' class="gg-alpha"'
                 else:
                     tag = re.sub(r'(\sclass\s*=\s*")', r"\1gg-alpha ", tag, count=1, flags=re.I)
+        # 百分比宽度随容器变化，不能补固定高度。图片加载后优先用浏览器读出的实际比例。
+        if size and re.fullmatch(r"\d+(?:\.\d+)?%", (width or "").strip()) \
+                and attr(tag, "height") is None and attr(tag, "style") is None:
+            extra += f' style="aspect-ratio:auto {size[0]}/{size[1]}"'
         if (width is None or fixed) and attr(tag, "height") is None:
             if size and fixed:
                 extra += f' height="{max(1, round(float(fixed[1]) * int(size[1]) / int(size[0])))}"'

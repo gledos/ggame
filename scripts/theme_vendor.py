@@ -25,6 +25,9 @@ def patch_theme(text: str) -> str:
         raise SystemExit(f"主题脚本已变化，未应用本地补丁。{hint}")
     for before, after in (
         (LIGHTBOX, ""),
+        # 长表页由 image_layout.py 提前生成同样的滚动容器，换页时也不能再套一层。
+        ('L("table:not([class])",e).map(a=>fc(a))',
+         'L("table:not([class]):not(.md-typeset__table > table)",e).map(a=>fc(a))'),
         # 点击目录外关闭只需在 docs/js/toc.js 绑定一次，不能在每次换页捕获旧侧栏。
         (TOC, "if("),
         # 用主题现有的 fromEvent 和 map，退订时自动移除 change 监听器，仍发送初始值。
