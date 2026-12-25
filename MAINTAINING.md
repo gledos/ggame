@@ -53,7 +53,7 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
     +   面板之间、面板和正文之间的上下间距用 `--gg-space-section`。
     +   图标一律用实心版本（Material Design Icons 不带 `-outline` 的那个）；板块的图标以板块首页 front matter 的 `icon` 为准，主页目录里要写同一个。
 +   `docs/css/md3.css`：色彩（`--gg-*`，亮色、暗色各一套，覆盖主题的 `--md-*` 变量）、圆角、按钮（`.gg-btn`、`.gg-text-btn`、`.gg-icon-btn`）、搜索栏 `.gg-searchbar`（首页和标签页共用）、连接按钮组 `.gg-button-group`（选中的变圆）、标签 `.gg-tag-chip`（全站唯一的标签样式：条目标题下、标签页的筛选标签、板块清单每一行里都用它，前面一个浅色的 #；板块清单里用紧凑尺寸 `.gg-tag-chip--dense`）、筛选标签 `.gg-filter-chip`（在 `.gg-tag-chip` 之上加选中状态：换底色、变成胶囊形，不加勾）、提示框、表格、内容选项卡、目录和侧栏选中项、脚注、页头搜索按钮、回到顶部按钮、窄窗口右下角的目录按钮（MD3 小号悬浮按钮）、页脚（内容放进圆角面板，社交链接是图标按钮；外层保留页面底色并排在上层，挡住滚到底的左侧导航栏）。搜索对话框的 MD3 外观写在 `docs/css/search-dialog.css` 末尾，在复制来的原生样式之后。
-+   条目页（也在 `md3.css`）：提示框按类型归到几个色系（蓝、绿、琥珀、红、规则的玫红、引用的中性灰），`docs/css/custom_admonitions.css` 只给 rule、email、calendar、context 换图标；只有标题和一个列表的摘要框（「相关链接」）显示成分段列表：整条只有一个链接的条目由 `extensions/related_links.py` 标上 `gg-link-only`，显示成整条可点的一行（CSS 的 `:only-child` 不看文字，分不出「链接, 网站, 日期.」这种带说明的写法，所以在构建时判断），带说明文字的条目照常显示成文字加链接；整条可点的那种，外链的行末是斜箭头、站内链接是 ›（按网址判断，因为主题加载后会把站内链接改写成完整网址，要排除本站域名和本机预览地址）；脚注字号比正文小，每条一块、编号放在圆标里；存档链接（Internet Archive、Archive Today）和其它脚注链接一样，不另加样式；回到正文的箭头一直显示（主题把它设成透明时仍占位置，会挤出空行），被引用多次的脚注在箭头后标 a、b、c，每个都能跳回对应的引用处。脚注的箭头和页底日期用脚注文字的浅色（`--md-default-fg-color--light`），页脚的版权说明用 `--gg-on-surface-variant`，鼠标移到某条脚注上时它的箭头才变深。图片灯箱是主题自带的 GLightbox，`md3.css` 的「图片灯箱」一节只用 CSS 覆盖它的外观（页面里有图片时，主题一打开页面就加载它的脚本和样式；`scripts/theme_vendor.py` 构建时把主题写死的 unpkg 地址换成 `media.gledos.science/lib/glightbox@版本/`，升级办法写在脚本开头。它的样式排在本站样式之后，所以选择器都加了 `html body`）；窗口窄于 769px 时 GLightbox 进入「手机模式」（`<body>` 上加 `glightbox-mobile`），上一张、下一张照它原来的做法不显示（滑动换图），这里只改了说明栏和图片圆角。升级 Zensical 后，宽窗口和窄窗口下各点开一张带说明的图片看一下。元数据侧边栏的样式在 `docs/css/base.css`：不画分隔线（像维基百科的信息框），很长的网址、仓库名可以在任意位置折行。
++   条目页（也在 `md3.css`）：提示框按类型归到几个色系（蓝、绿、琥珀、红、规则的玫红、引用的中性灰），`docs/css/custom_admonitions.css` 只给 rule、email、calendar、context 换图标；只有标题和一个列表的摘要框（「相关链接」）显示成分段列表：整条只有一个链接的条目由 `extensions/related_links.py` 标上 `gg-link-only`，显示成整条可点的一行（CSS 的 `:only-child` 不看文字，分不出「链接, 网站, 日期.」这种带说明的写法，所以在构建时判断），带说明文字的条目照常显示成文字加链接；整条可点的那种，外链的行末是斜箭头、站内链接是 ›（按网址判断，因为主题加载后会把站内链接改写成完整网址，要排除本站域名和本机预览地址）；脚注字号比正文小，每条一块、编号放在圆标里；存档链接（Internet Archive、Archive Today）和其它脚注链接一样，不另加样式；回到正文的箭头一直显示（主题把它设成透明时仍占位置，会挤出空行），被引用多次的脚注在箭头后标 a、b、c，每个都能跳回对应的引用处。脚注的箭头和页底日期用脚注文字的浅色（`--md-default-fg-color--light`），页脚的版权说明用 `--gg-on-surface-variant`，鼠标移到某条脚注上时它的箭头才变深。构建时 `scripts/theme_vendor.py` 从主题脚本中移除 GLightbox 的注册步骤，保留 `a.glightbox` 供图片排版和本站查看器使用。升级 Zensical 后，在宽窄窗口下分别打开带说明的图片，确认首次加载、即时换页均不请求 GLightbox 的 JS 和 CSS。元数据侧边栏的样式在 `docs/css/base.css`：不画分隔线（像维基百科的信息框），很长的网址、仓库名可以在任意位置折行。
 +   条目的标签在标题下面（`overrides/partials/content.html`，主题原本放在标题上方），`overrides/partials/tags.html` 给它们加了 `gg-tag-chip`；间距像标题下的一段文字，主题为标题上方准备的外边距、内边距在 `md3.css` 里清掉了。面包屑导航（`overrides/partials/path.html`）每一级前面是该板块在侧栏里的图标，样式在 `md3.css` 的「面包屑导航」。
 +   页底的创建、更新时间写在 `overrides/partials/content.html` 末尾本站自己加的那段（`.gg-dates`），图标是 Material 的 calendar-plus 和 calendar-edit，样式在 `md3.css`：不能点，所以只是浅色的图标加文字，不画边框。「更新时间是手动更新的」那句说明只在更新时间早于 2026 年的页面上显示。板块分组的颜色用 `data-group="works|actors|control|sources|other"` 或 `.wiki-group-*` 取。
 +   主页板块目录、最近更新和标签页复用 `docs/css/md3.css` 的板块图标规则。分组决定底色、图标色和轮廓，SVG 遮罩在 `docs/css/shapes/`。面包屑的图标颜色由 `scripts/nav_data.py` 读取首页分组生成，侧栏不使用这些底板。主页最近更新在截取条数前排除 `mkdocs/`。
@@ -83,7 +83,7 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
     +   信息框旁边：对照表、一到三列的普通表格、视频都带 `gg-beside`（表格是外面套一层，视频加在自己的容器上），和 `gg-solo` 一样用 `flow-root` 在信息框左边收窄，不再整块掉到信息框下面留出空白。对照表收窄后仍然并排，和手机上一样，想看大图就点开。四列以上的表格、表格里的视频缩了看不清，仍排到信息框下面。
     +   信息框只剩约两行高时才开始的 `gg-beside`，收窄不划算：`settings-init.html` 的 `placeBeside()` 加 `data-below`，排到信息框下面、铺满整行。它和背景说明框的判断在同一个 `ResizeObserver` 里，画出来之前就排好；没有脚本时只是照样收窄。
     +   宽高取自 `scripts/image_attrs.py` 补的 `width`、`height`，所以新图要先登记到 `media/image-sizes.csv`，没有宽高的图不处理。这一步放在 Pagefind 和订阅之后，搜索摘要和 RSS 里的表头仍带括号。
-+   图片查看器（`docs/js/image-viewer.js`，样式也在 `images.css`）：点正文图片打开，取代主题的 GLightbox。GLightbox 仍会加载，查看器没接手的图片还由它打开；`<dialog>` 不支持或存档回放时查看器不运行。打开、关闭时图片从原位飞出、飞回：灯箱盖在整页上面，所以越过顶栏下沿的部分要裁掉，顶栏下面另放一份同步飞行的副本（`.ggv-under`），给顶栏的毛玻璃模糊，否则毛玻璃会最后才突然有内容；关闭时先显示原图再撤替身，否则 Firefox 会空一帧。
++   图片查看器（`docs/js/image-viewer.js`，样式也在 `images.css`）：点正文图片打开，取代主题的 GLightbox。查看器未接手的图片保留原图链接；`<dialog>` 不支持或存档回放时查看器不运行。打开、关闭时图片从原位飞出、飞回：灯箱盖在整页上面，所以越过顶栏下沿的部分要裁掉，顶栏下面另放一份同步飞行的副本（`.ggv-under`），给顶栏的毛玻璃模糊，否则毛玻璃会最后才突然有内容；关闭时先显示原图再撤替身，否则 Firefox 会空一帧。
     +   对照表的一行是一组，有滑块、并排、切换三种看法，默认滑块；比例差得不多（1.4 倍以内）的先对齐，对得上才有滑块，只显示共同的部分；构图不同、对不上的只能并排或切换。滑块用 `image-compare.js` 的 `ggLoadCompare()` 加载，和条目里的滑块共用一份库。
     +   滑块的引导（`guide()`）：`image-align.js` 的 `ggDiff()` 在后台线程里找出对齐后差得最多的一到三块，贴边的水印、字幕排在后面；最大的那块圈住半张图以上的不提示。进入一组时圈出位置，滑块在变化最多的那块扫两次后停在中间；之后分隔线停在看不到差异的地方 2.5 秒再圈出来，一动就消失。「减少动效」时不扫，直接停在那里。用到滑块库的 `slide()` 和 `value`，升级库时要复查。
     +   两张图位置、大小略有出入时自动对齐，并裁掉多出的边：`docs/js/image-align.js` 在后台线程里比较边缘，鼠标移上去就开始算。像素画（`style="image-rendering: pixelated"`）不对齐，按整数倍放大。
@@ -92,7 +92,7 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
     +   打开、关闭时图片从原位置飞过去（MD3 的容器变换），开启减少动效时不飞。「AI 增强」按钮里的加载动画和换页的是同一个（`transition.js` 的 `ggBtnLoading()`，视频、音频的播放按钮也用它）。
     +   键盘：←→ 换组，↑↓ 在切换模式里换前后，Esc 关闭，Tab 只在查看器里转，关闭后焦点回到原图。
     +   改动后至少看炉石传说（对照图多）、Dota 2（两张比例不同）、元气骑士（像素画、透明图）、赛马娘（长截图），桌面和手机宽度、Chrome、Safari、Firefox 都要看。
-+   灯箱来源脚注：图片加 `{data-footnote="标签"}`，标签与本页的 `[^标签]` 对应。如果正文中没有引用这条脚注，给第一张引用它的图片加 `id="fnref:标签"` 供脚注回跳。`docs/js/lightbox-footnotes.js` 每次换页后按脚注列表给说明加上编号，写进 `data-title`，图片查看器和 GLightbox 都读它；点编号时先关闭再跳到脚注。升级后检查 GLightbox 的 `data-title`、`.gclose` 和脚注的 `fn:` 锚点。
++   灯箱来源脚注：图片加 `{data-footnote="标签"}`，标签与本页的 `[^标签]` 对应。如果正文中没有引用这条脚注，给第一张引用它的图片加 `id="fnref:标签"` 供脚注回跳。`docs/js/lightbox-footnotes.js` 每次换页后按脚注列表给说明加上编号，写进 `data-title`，供本站查看器读取；点编号时先关闭再跳到脚注。升级后检查图片的 `data-title` 和脚注的 `fn:` 锚点。
 +   图片圆角：可点开放大的正文图片有圆角，带透明通道的（标志、图标）不切：SVG 按扩展名判断，位图看 `media/image-sizes.csv` 的 `alpha` 一列（短边不超过 64 像素的小图也不切），构建时由 `scripts/image_attrs.py` 写进网页，刷新时不会先圆后方。没登记的图才由 `docs/js/image-alpha.js` 加载后抽查像素，结果记在 localStorage（`gg-image-alpha`）。图床要保持 `Access-Control-Allow-Origin: *`，否则读不了像素，图片保持圆角。
 +   提示框套提示框：里面一层底色淡一级（同色系 3%），再往里一层回到原来的深浅，一层层交替（`md3.css`「提示框」一节）。
 +   回顶滚动由 `docs/js/back-top.js` 接管，时长 320 毫秒。主题继续管理按钮显隐。开启减少动效时直接回顶。
@@ -177,7 +177,7 @@ Zensical 的即时导航初始化时会把相对地址改为绝对地址。Chrom
 
 +   `scripts/a11y_markup.py` 在构建后补标记：图标加 `aria-hidden`，标题旁的 `#` 不进 Tab 顺序，脚注编号念作「脚注 3」，「跳到正文」和进度条改成清楚的中文。
 +   `docs/js/a11y.js` 管运行时的部分：窄屏抽屉的焦点和 `inert`，把 `label` 当按钮用时的空格键和展开状态，灯箱的名称、Tab 顺序和关闭后的焦点，以及换页播报。其它脚本要播报时调用 `window.ggAnnounce?.(文字)`，不要另建播报区。
-+   升级 Zensical 或 GLightbox 后，只用键盘走一遍：抽屉、侧栏展开、设置、搜索、灯箱、黑幕、标签筛选、条目清单翻页。
++   升级 Zensical 后，只用键盘走一遍：抽屉、侧栏展开、设置、搜索、灯箱、黑幕、标签筛选、条目清单翻页。
 +   2026-12 只用 Chromium 的无障碍树和键盘操作检查过，没有用真实的读屏软件测试。
 +   黑幕只是视觉上的遮挡：读屏软件一直能直接念出里面的文字，附带说明「黑幕」，不要求先揭开。
 
