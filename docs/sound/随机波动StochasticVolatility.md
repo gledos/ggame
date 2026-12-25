@@ -21,7 +21,7 @@ dateCreated: "2022-02-24T18:22:15"
 > | --- | --- |
 > | 类型 | 播客 |
 > | 主播 | 傅适野、张之琪、冷建国 |
-> | 前身 | [剩余价值](/sound/剩余价值.md) |
+> | 前身 | [剩余价值](剩余价值.md) |
 > | 开播时间 | 2020-03-26 |
 > | 大陆状态 | 第 81 期于 2022-02-21 下架<br>网易云音乐：可以收听，缺第 81 期<br>Apple 播客中国区：没有 |
 >
@@ -43,7 +43,7 @@ dateCreated: "2022-02-24T18:22:15"
 
 **锁链下的鸿沟：与一线律师探讨妇女拐卖**
 
-随机波动，第 81 期，2022-02-21
+随机波动，第 81 期，2022年2月21日
 
 [Opus](https://media.gledos.science/ggame/sound/随机波动StochasticVolatility/081.webm)
 [AAC](https://media.gledos.science/ggame/sound/随机波动StochasticVolatility/081.m4a)
@@ -107,8 +107,8 @@ Apple 播客中国区没有这个节目，搜索不到，手动添加订阅地�
 
 > [!abstract]+ 相关链接
 >
-> +   [剩余价值](/sound/剩余价值.md)
-> +   [海马星球](/sound/海马星球.md)
+> +   [剩余价值](剩余价值.md)
+> +   [海马星球](海马星球.md)
 
 [^3]: [傅适野](https://www.stovol.club/hosts/shiye)、[张之琪](https://www.stovol.club/hosts/zhiqi)、[冷建国](https://www.stovol.club/hosts/lengjianguo)
 

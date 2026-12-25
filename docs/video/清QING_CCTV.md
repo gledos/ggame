@@ -1,6 +1,6 @@
 ---
 title: "清QING CCTV"
-description: "三维动画短片《清QING CCTV》讲 AI 仿清朝建立政权、监控人类言行。2020 年 7 月作者删除作品，并要求转载者删除，数日后重新上传，声明有人恶意解读。"
+description: "三维动画短片《清QING CCTV》讲 AI 仿清朝建立政权、监控人类言行。2020年7月 作者删除作品，并要求转载者删除，数日后重新上传，声明有人恶意解读。"
 date: "2026-12-25T17:41:41"
 search_aliases: [清 QING CCTV, daidi319]
 dateCreated: "2021-09-16T10:03:40"
