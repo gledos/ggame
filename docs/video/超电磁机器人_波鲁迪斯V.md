@@ -1,7 +1,7 @@
 ---
 title: "超电磁机器人 波鲁迪斯V"
 description: "1979年8月，菲律宾总统马科斯以对儿童有害为由，禁播只剩四集的《波鲁迪斯V》和另外 14 部机器人节目，外界认为原因是剧中推翻暴君的情节。政权倒台后复播，研究者将这一代观众称为「戒严宝宝」。"
-date: "2026-12-25T16:41:20"
+date: "2026-12-25T18:28:20"
 search_aliases: [Voltes V, 超電磁マシーン ボルテスV, 波鲁吉斯V]
 tags:
 - 动画
@@ -14,6 +14,8 @@ dateCreated: "2023-05-27T23:34:50"
 >
 > ![《超电磁机器人 波鲁迪斯V》封面，机器人持剑站立，身后有飞行器](https://media.gledos.science/ggame/video/波鲁迪斯V/poster.jxl){ id="fnref:poster" width="240" data-footnote="poster" }
 > {: align=center }
+>
+> [Prime Video（美国）](https://www.primevideo.com/detail/amzn1.dv.gti.32bbea49-8245-78e7-28b3-d7c8a71051db){ .gg-play }
 >
 > <div markdown=1 class="infobox">
 >

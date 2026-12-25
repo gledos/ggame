@@ -1,7 +1,7 @@
 ---
 title: 怪物猎人
 description: "《怪物猎人：世界》2018年在 WeGame 上架五天就停售，文化和旅游部称运营版本与申报版本不一致。2020年同名电影因一句被指辱华的台词，上映一天后全部撤场，相关讨论也被删除。"
-date: "2026-12-25T00:46:34"
+date: "2026-12-25T18:28:20"
 tags:
 - steam
 - 腾讯
@@ -98,6 +98,8 @@ dateCreated: "2020-12-04T17:46:38"
 > [!summary inline end]+ 怪物猎人（电影）
 >
 > ![《怪物猎人》海报](https://media.gledos.science/ggame/video/Monster_Hunter/poster.jxl){ id="fnref:poster" data-footnote="poster" }
+>
+> [Apple TV（台湾）](https://tv.apple.com/tw/movie/魔物獵人/umc.cmc.4qye7od9ypykrbc6i1l2y3l7a){ .gg-play }
 >
 > <div markdown=1 class="infobox">
 >

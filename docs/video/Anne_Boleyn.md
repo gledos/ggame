@@ -1,7 +1,7 @@
 ---
 title: "Anne Boleyn"
 description: "2021 年英剧《安妮·博林》由黑人演员饰演王后，网友在 IMDb 大量打 1 分，均分不到 2 分。IMDb 以投票异常为由改用另一种算法，显示的评分变成 6.9 分。"
-date: "2026-12-25T17:41:41"
+date: "2026-12-25T18:28:20"
 search_aliases: [安妮·博林, 安妮 博林, 安妮博林]
 dateCreated: "2021-11-07T10:42:33"
 ---
@@ -12,6 +12,8 @@ dateCreated: "2021-11-07T10:42:33"
 >
 > ![《安妮·博林》海报，主演穿着红裙坐在王座上，双手搭着扶手](https://media.gledos.science/ggame/video/Anne_Boleyn/poster.jxl){ id="fnref:poster" width="240" data-footnote="poster" }
 > {: align=center }
+>
+> [Apple TV（英国）](https://tv.apple.com/gb/show/anne-boleyn/umc.cmc.6cdcuaj87bnl08enjpyd54iq6){ .gg-play }
 >
 > <div markdown=1 class="infobox">
 >
