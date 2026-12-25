@@ -89,7 +89,7 @@ def embed_pages(name: str, what: str, count: Callable[[str], int], convert: Call
         pages += 1
         done += n
     if wrong:
-        raise SystemExit(f"{name}：写法见 docs/mkdocs/写作规范.md「{what}」\n" + "\n".join(wrong))
+        raise SystemExit(f"{name}：写法见 docs/mkdocs/图片和媒体.md「{what}」\n" + "\n".join(wrong))
     print(f"{name}：{pages} 页，{done} 处{what}")
 
 

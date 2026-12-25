@@ -1,6 +1,6 @@
 """把音频排成播放器（构建后运行）。
 
-条目里写的是一个 <div class="gg-audio" markdown>，里面只有普通的 Markdown（写法见 docs/mkdocs/写作规范.md「音频」）：
+条目里写的是一个 <div class="gg-audio" markdown>，里面只有普通的 Markdown（写法见 docs/mkdocs/图片和媒体.md「音频」）：
 封面图片（可省略）、一行粗体标题、一行来源、几个文件链接，后面的全是节目介绍（可省略）。订阅、Markdown 导出里就是这些内容。
 
 这里按扩展名认出链接：

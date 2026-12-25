@@ -204,7 +204,7 @@ page_assets: [mc-book]
 > | --- | --- |
 > | 类型 | 沙盒 |
 > | 桌面平台 | :material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS<br>:material-linux: Linux |
-> | 移动平台 | :material-android: Android<br>:material-apple-ios: iOS |
+> | 手机平台 | :material-android: Android<br>:material-apple-ios: iOS |
 > | 主机平台 | :material-microsoft-xbox: Xbox<br>:simple-playstation: PlayStation<br>:material-nintendo-switch: Nintendo |
 > | 开发 | Mojang Studios |
 > | 大陆代理 | 网易 |
