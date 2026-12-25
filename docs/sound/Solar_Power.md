@@ -1,6 +1,6 @@
 ---
 title: Solar Power
-description: "Lorde 2021 年的专辑《Solar Power》，仰拍的封面在中国音乐平台遭到修改：网易云音乐、QQ音乐和 Apple Music 大陆区用「圣光」遮住身体，豆瓣换成了裁掉下半部的版本。"
+description: "Lorde 2021 年的专辑《Solar Power》，仰拍的封面在大陆音乐平台遭到修改：网易云音乐、QQ音乐和 Apple Music 大陆区用「圣光」遮住身体，豆瓣换成了裁掉下半部的版本。"
 date: "2026-12-24T18:32:11"
 dateCreated: "2021-06-11T09:43:01"
 ---
