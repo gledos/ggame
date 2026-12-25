@@ -513,13 +513,14 @@
       g?.getExtension("WEBGL_lose_context")?.loseContext();
       return y;
     })());
-  // 仍用原生模态对话框隔离背景。长文中，屏幕外的图表和脚注不必跟着模态切换重算样式。
-  // 先读完实际内容高度再统一写入，避免折叠占位。只处理本来就独立排版的块。
+  // 仍用原生模态对话框隔离背景。长文中，屏幕外的正文块不必跟着模态切换重算样式。
+  // 先读完实际内容高度再统一写入，避免折叠占位。跳过浮动信息框和含图段落。
   const parked = [];
   let releaseTimer;
   function release() {
     clearTimeout(releaseTimer);
     hot = null;
+    warm.clear();
     for (const node of parked) {
       node.style.removeProperty("content-visibility");
       node.style.removeProperty("contain-intrinsic-block-size");
@@ -542,7 +543,7 @@
     releaseLater();
     if (parked.length) return;
     const heights = [];
-    for (const node of document.querySelectorAll("article > .gg-beside, article > .footnote")) {
+    for (const node of document.querySelectorAll("article > .gg-beside, article > .footnote, article > p:not(:has(img)), article > details:not(.inline)")) {
       if (node.style.contentVisibility || node.style.containIntrinsicBlockSize) continue;
       const r = node.getBoundingClientRect();
       if (!r.height || (r.bottom > -innerHeight && r.top < innerHeight * 2)) continue;
@@ -1029,6 +1030,23 @@
   };
   const thumbs = () => (groups[at] ? groups[at].items.map(x => x.i) : []);
   const seen = q => q.width > 1 && q.bottom > 0 && q.top < innerHeight && q.right > 0 && q.left < innerWidth;
+  // 只给当前指向的、已经加载好的图准备两份替身（顶栏上下各一份）。
+  const warm = new Map();
+  function proxyImage(src) {
+    const img = new Image();
+    img.alt = "";
+    img.src = src;
+    return { img, ready: img.decode().catch(() => {}) };
+  }
+  function warmFlight(g) {
+    warm.clear();
+    if (still.matches) return;
+    for (const { i } of g.items) {
+      if (!i.complete || !i.naturalWidth) continue;
+      const src = i.currentSrc || i.src;
+      warm.set(i, [proxyImage(src), proxyImage(src)]);
+    }
+  }
   function fly(on) {
     const v = dlg.querySelector(".stage")?.view;
     if (!v || still.matches || !dlg.animate) return null;
@@ -1073,12 +1091,19 @@
     const S = on ? OPEN : SHUT,
       air = el("div", "air");
     air.setAttribute("aria-hidden", "true");
-    const run = list.map(o => {
-      const i = el("img");
-      i.alt = "";
-      i.src = o.x.i.currentSrc || o.x.i.src;
+    const pending = [];
+    function proxy(o, index) {
+      const src = o.x.i.currentSrc || o.x.i.src;
+      const saved = on && warm.get(o.x.i)?.[index];
+      const copy = saved && saved.img.src === src ? saved : proxyImage(src);
+      pending.push(copy.ready);
+      const i = copy.img;
       i.className = isPx(o.x) ? "px" : "";
       i.style.cssText = `width:${o.W}px;height:${o.H}px`;
+      return i;
+    }
+    const run = list.map(o => {
+      const i = proxy(o, 0);
       air.append(i);
       return i.animate(on ? [o.small, o.big] : [o.big, o.small], { ...S, fill: "both" });
     });
@@ -1091,13 +1116,15 @@
       const a = { clipPath: "inset(0)" },
         b = { clipPath: `inset(${edge}px 0 0)` },
         o = { duration: S.duration, fill: "both" };
-      under = air.cloneNode(true);
+      under = air.cloneNode(false);
+      under.append(...list.map(o => proxy(o, 1)));
       under.className = "ggv-under";
       under.style.height = `${edge + 16}px`;
       [...under.children].forEach((i, n) => run.push(i.animate(on ? [list[n].small, list[n].big] : [list[n].big, list[n].small], { ...S, fill: "both" })));
       run.push(air.animate(on ? [b, { ...a, offset: 0.35 }, a] : [a, { ...b, offset: 0.35 }, b], o));
       document.body.append(under);
     }
+    warm.clear();
     run.forEach(a => a.pause());
     dlg.append(air);
     if (on) dlg.classList.add("fly", "wait");
@@ -1127,7 +1154,7 @@
       },
     });
     // 替身解码好再藏原图，免得闪一下空白
-    Promise.race([Promise.all([...air.children, ...(under?.children || [])].map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 120))]).then(() => {
+    Promise.race([Promise.all(pending), new Promise(r => setTimeout(r, 120))]).then(() => {
       if (over) return;
       hole(on ? thumbs() : list.map(o => o.x.i));
       dlg.classList.add("fly");
@@ -1270,6 +1297,7 @@
         scan();
         const g = groups.find(g => g.items.some(x => x.a === a));
         if (g) plate(g);
+        if (g && e.pointerType !== "touch") warmFlight(g);
         if (g && alike(g) && g.items.every(x => x.i.naturalWidth && readable(x))) align(g);
         prepare(e.pointerType === "touch");
       },

@@ -21,6 +21,36 @@
     document.head.append(script);
   });
 
+  // 仅从无图页开始浏览时需要。先把相对路径按初始页面解析，避免换页后目录改变。
+  const path = document.currentScript.dataset.viewer;
+  if (path && window.document$ && window.HTMLDialogElement) {
+    const src = new URL(path, document.baseURI).href;
+    let loadingViewer = false, pending;
+    const earlyClick = e => {
+      const a = e.target.closest?.("article a.glightbox");
+      if (!a || e.button || e.ctrlKey || e.shiftKey || e.metaKey || e.altKey) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      pending = a;
+    };
+    document$.subscribe(() => {
+      pending = null;
+      if (loadingViewer || !document.querySelector("article a.glightbox")) return;
+      loadingViewer = true;
+      const script = document.createElement("script");
+      script.src = src;
+      addEventListener("click", earlyClick, true);
+      script.onload = script.onerror = event => {
+        removeEventListener("click", earlyClick, true);
+        // 失败时保留原图链接，下一次换页再试。
+        if (event.type === "error") loadingViewer = false;
+        if (pending?.isConnected) pending.click();
+        pending = null;
+      };
+      document.head.append(script);
+    });
+  }
+
   function start() {
     const sliders = document.querySelectorAll("img-comparison-slider");
     if (!sliders.length) return;
