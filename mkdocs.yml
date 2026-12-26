@@ -47,6 +47,7 @@ validation:
 markdown_extensions:
 - category_listing
 - inline_callouts
+- infobox_timeline
 - related_links            # 「相关链接」里只有一个链接的条目加上 gg-link-only，显示成整条可点的一行
 - md_in_html                # HTML 内书写 Markdown
 - attr_list                 # 增加 css-html 样式，例如按钮，比如图片定义大小，caption    https://python-markdown.github.io/extensions/attr_list/

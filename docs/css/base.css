@@ -443,3 +443,83 @@ html.no-js :is(.gg-settings-open, .gg-tags__tools) { display: none !important; }
    浏览器恢复、校正滚动位置时，主题会误当成读者往上滑而显示回顶按钮，先不显示 */
 .gg-untouched :is(.md-header__topic, .md-sidebar--secondary .md-nav__link) { transition: none; }
 .gg-untouched .md-top { visibility: hidden; transition: none; }
+
+/* 信息框时间线。竖线分成节点之间和区间内部两段，端点始终对准日期首行。 */
+.md-typeset .infobox ol.gg-history {
+    --tone: var(--gg-works-ink);
+    --rail: color-mix(in srgb, var(--tone) 55%, transparent);
+    margin: .2rem 0;
+    padding: 0;
+    list-style: none;
+}
+.md-typeset .infobox ol.gg-history[data-color="1"] { --tone: var(--gg-actors-ink); }
+.md-typeset .infobox ol.gg-history[data-color="2"] { --tone: var(--gg-control-ink); }
+.md-typeset .infobox ol.gg-history[data-color="3"] { --tone: var(--gg-sources-ink); }
+.md-typeset .infobox ol.gg-history > li {
+    position: relative;
+    margin: 0;
+    padding: 0 0 .6rem .95rem;
+}
+.md-typeset .infobox ol.gg-history > li:last-child { padding-bottom: 0; }
+.gg-history .gg-stamp {
+    font-size: var(--gg-font-label-m);
+    line-height: .9rem;
+    color: var(--tone);
+    font-weight: var(--gg-weight-label);
+}
+.gg-history > li::before, .gg-history .gg-until::before,
+.gg-history > li:not(:last-child)::after, .gg-history > .gg-open:last-child::after,
+.gg-history > .gg-span > .gg-until::after {
+    content: "";
+    position: absolute;
+    left: .25rem;
+    transform: translateX(-50%);
+}
+.gg-history > li::before {
+    top: .2rem;
+    width: .5rem;
+    height: .5rem;
+    box-sizing: border-box;
+    border: .1rem solid var(--tone);
+    border-radius: 50%;
+}
+.gg-history > li:not(:last-child)::after, .gg-history > .gg-open:last-child::after {
+    top: .7rem;
+    bottom: -.2rem;
+    width: .1rem;
+    background: var(--rail);
+}
+.gg-history > .gg-open::before {
+    top: .05rem;
+    width: .3rem;
+    height: .8rem;
+    background: var(--tone);
+    border: none;
+    border-radius: .15rem;
+}
+.gg-history > .gg-open:last-child::after {
+    bottom: -.25rem;
+    background: linear-gradient(var(--tone), transparent);
+}
+.gg-history > .gg-span > .gg-until { padding-top: .15rem; }
+.gg-history > .gg-span > .gg-until::after {
+    top: .7rem;
+    bottom: 1.05rem;
+    width: .15rem;
+    background: var(--tone);
+}
+.gg-history > .gg-span:last-child > .gg-until::after { bottom: .45rem; }
+.gg-history .gg-until::before {
+    bottom: 1rem;
+    width: .55rem;
+    height: .1rem;
+    background: var(--tone);
+    border: none;
+    border-radius: .05rem;
+}
+.gg-history > .gg-until::before { top: .4rem; }
+.gg-history > .gg-span:last-child > .gg-until::before { bottom: .4rem; }
+.gg-history > .gg-span:not(:last-child)::after { top: calc(100% - 1.05rem); }
+.gg-history > .gg-span[data-gap]:not(:last-child)::after {
+    background: repeating-linear-gradient(var(--rail) 0 .15rem, transparent .15rem .35rem);
+}
