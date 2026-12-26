@@ -491,6 +491,20 @@ html.no-js :is(.gg-settings-open, .gg-tags__tools) { display: none !important; }
     width: .1rem;
     background: var(--rail);
 }
+/* ~日期：给首个空心圆上方的渐隐线留出空间。 */
+.md-typeset .infobox ol.gg-history:has(> .gg-prior:first-child) {
+    padding-top: .8rem;
+}
+.gg-history > .gg-prior:first-child > .gg-stamp::before {
+    content: "";
+    position: absolute;
+    left: .25rem;
+    transform: translateX(-50%);
+    top: -.8rem;
+    width: .1rem;
+    height: 1rem;
+    background: linear-gradient(transparent, var(--rail));
+}
 .gg-history > .gg-open::before {
     top: .05rem;
     width: .3rem;
@@ -519,7 +533,6 @@ html.no-js :is(.gg-settings-open, .gg-tags__tools) { display: none !important; }
     border: none;
     border-radius: .05rem;
 }
-.gg-history > .gg-until::before { top: .4rem; }
 .gg-history > .gg-span:last-child > .gg-until::before { bottom: .4rem; }
 .gg-history > .gg-span:not(:last-child)::after { top: calc(100% - 1.05rem); }
 .gg-history > .gg-span[data-gap]:not(:last-child)::after {

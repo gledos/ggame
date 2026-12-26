@@ -56,7 +56,7 @@ def parse(cell):
         if not start:
             if end == "至今":
                 raise ValueError
-            item = Item(end, value, kind="until")
+            item = Item(end, value, kind="prior")
         elif not match["range"]:
             item = Item(start, value)
         elif end in (None, "至今"):
@@ -199,12 +199,12 @@ def content(node, text, cell, icons):
             body.insert(i + 1, name)
 
 
-def stamp(node, label, *, ending=False, suffix=""):
+def stamp(node, label, *, prefix="", suffix=""):
     line = ET.SubElement(node, "div", {"class": "gg-stamp"})
     if re.fullmatch(DATE, label):
         time = ET.SubElement(line, "time", datetime=label.replace(" ", "T"))
-        if ending:
-            time.set("aria-label", "结束日期 " + label)
+        if prefix:
+            time.set("aria-label", prefix + label)
         time.text = label
         time.tail = suffix
     else:
@@ -234,14 +234,14 @@ def timeline(rows, color, icons):
         node = ET.SubElement(track, "li", {"class": "gg-" + item.kind})
         if item.kind == "open":
             node.set("aria-label", item.label + "，延续中")
-        line = stamp(node, item.label, ending=item.kind == "until",
+        line = stamp(node, item.label, prefix="此前经历未列出，" if item.kind == "prior" else "",
                      suffix=" 至今" if item.end == "至今" else "")
         count = item.date_refs + item.end_refs
         move_refs(line, row[1][:item.date_refs])
         content(node, item.value, row[1][count:], icons)
         if item.kind == "span":
             close = ET.SubElement(node, "div", {"class": "gg-until"})
-            last = stamp(close, item.end, ending=True)
+            last = stamp(close, item.end, prefix="结束日期 ")
             move_refs(last, row[1][item.date_refs:count])
             if i + 1 < len(items) and gap(item.end, items[i + 1].label):
                 node.set("data-gap", "")
