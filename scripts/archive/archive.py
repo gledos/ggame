@@ -9,7 +9,7 @@
 
 加 --zotero-only 时，只下载原文和附件、存进 Zotero 并生成脚注，不查找或提交网络存档。
 
-默认流程（详见 .github/LIA-WORKFLOW.md 的「存档与 Zotero」一节）：
+默认流程（详见 .github/LIA-ARCHIVE.md）：
 1. 用 Internet Archive 的 Save Page Now API 存档（密钥在 .secrets/ia-s3.env）。
 2. 下载原网页和存档，比较正文；拿不准时交给本机常驻的 Qwen 服务判断。
 3. Internet Archive 存不了新快照时，先沿用它已有的快照；都没有或存不全时，用 agent-browser 打开 archive.today 提交
