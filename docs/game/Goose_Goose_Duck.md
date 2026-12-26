@@ -1,7 +1,7 @@
 ---
 title: "Goose Goose Duck"
 description: "又称鹅鸭杀的多人推理游戏。2023年1月，有人用敏感人名作昵称、播放政治口号，使哔哩哔哩主播的直播间被封。哔哩哔哩先后要求隐藏房间号、暂停直播、申请资格。附历次规范原文和手游版情况。"
-date: "2026-12-22T21:00:58"
+date: "2026-12-26T19:32:09"
 search_aliases: [鹅鸭杀, 鵝鴨殺, 鸭鸭杀, 鹅鹅鸭, 鵝鵝鴨鴨叫, 炸弹人]
 dateCreated: "2023-01-10T10:45:37"
 ---
@@ -15,14 +15,14 @@ dateCreated: "2023-01-10T10:45:37"
 >
 > <div markdown=1 class="infobox">
 >
-> | 名称 | Goose Goose Duck<br>鹅鸭杀<br>鵝鴨殺 |
+> | 名称 | Goose Goose Duck<br>鹅鸭杀<br>鵝鴨殺<br>鸭鸭杀<br>鹅鹅鸭<br>鵝鵝鴨鴨叫 |
 > | --- | --- |
-> | 别名 | 鸭鸭杀、鹅鹅鸭、鵝鵝鴨鴨叫 |
 > | 类型 | 社交推理 |
-> | 平台 | :material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS<br>:material-apple-ios: iOS<br>:material-android: Android |
+> | 桌面平台 | :material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS |
+> | 手机平台 | :material-apple-ios: iOS<br>:material-android: Android |
 > | 开发 | Gaggle Studios |
-> | 发行时间 | 2021-10-04（全球）<br>2026-01-07（大陆手游） |
-> | 大陆代理 | 金山世游 |
+> | 发行日 | 2021-10-04[^zhwiki] 全球 |
+> |        | 2026-01-07[^don] 大陆移动端（金山世游）[^ifr] |
 > | Steam | [1568590](https://store.steampowered.com/app/1568590/) |
 >
 > </div>

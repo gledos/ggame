@@ -1,7 +1,7 @@
 ---
 title: Muse Dash
 description: "又名喵斯快跑，PeroPeroGames 开发的音乐节奏游戏。2020年，发行商心动网络在 NGA 声明禁止 hololive 主播直播。2021年11月，移动端以「规范」为名给角色加衣服，玩家找到了恢复旧素材的办法。"
-date: "2026-12-23T21:59:38"
+date: "2026-12-26T19:32:09"
 search_aliases: [喵斯快跑, MuseDash, PeroPeroGames, 心动网络]
 tags:
 - 反和谐
@@ -19,10 +19,11 @@ dateCreated: "2022-08-31T15:16:29"
 > | 名称 | Muse Dash<br>喵斯快跑 |
 > | --- | --- |
 > | 类型 | 音乐节奏 |
-> | 平台 | :material-apple-ios: iOS<br>:material-android: Android<br>:material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS<br>:material-nintendo-switch: Nintendo Switch |
 > | 开发 | PeroPeroGames |
-> | 运营 | 心动网络（至 2021-12）<br>hasuhasu（2021-12-15 起） |
-> | 发行时间 | 2018-06-15（移动端）<br>2019-06-20（电脑、Switch） |
+> | 运营 | ~2021-12 心动网络 |
+> |      | 2021-12-15~ hasuhasu[^H6R8h] |
+> | 发售日 | 2018-06-15[^wiki] :material-apple-ios: :material-android: |
+> |        | 2019-06-20[^wiki] :simple-steam: (:material-microsoft-windows: :material-apple:) :material-nintendo-switch:{title="Nintendo Switch"} |
 > | Steam | [774171](https://store.steampowered.com/app/774171/) |
 >
 > </div>

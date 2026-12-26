@@ -1,7 +1,7 @@
 ---
 title: CSGO
 description: "CSGO（反恐精英：全球攻势）由 Valve 开发、完美世界代理国服，页面记录了完美世界运营期间的和谐与反和谐、激流大行动和谐、箱子皮肤和谐、旗帜与音乐盒名称修改、趴地问题等多项内容调整。"
-date: "2026-12-24T14:20:00"
+date: "2026-12-26T19:32:09"
 tags:
 - steam
 dateCreated: "2021-09-28T23:09:13"
@@ -9,7 +9,7 @@ dateCreated: "2021-09-28T23:09:13"
 
 ## 简介
 
-> [!summary inline end]+ 反恐精英：全球攻势
+> [!summary inline end]+ CSGO
 >
 > ![CSGO白色logo](https://media.gledos.science/ggame/game/csgo/csgo_logo_white.jxl "https://www.steamgriddb.com/logo/56047"){ .only-dark }
 >
@@ -17,12 +17,12 @@ dateCreated: "2021-09-28T23:09:13"
 >
 > <div markdown=1 class="infobox">
 >
-> | 标题 | 🐼 反恐精英：全球攻势<br>🧋 絕對武力：全球攻勢<br>🗽 Counter-Strike: Global Offensive            |
+> | 名称 | CSGO<br>反恐精英：全球攻势<br>Counter-Strike: Global Offensive<br>絕對武力：全球攻勢（台湾） |
 > | ---- | ------------------------------------------------------------------------------------------------ |
 > | 平台 | :material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS<br>:simple-linux: Linux |
 > | 开发 | Valve                                                                                            |
-> | 运营 | 🌐 Valve<br>🐼 完美世界                                                                          |
-> | 时间 | 🌐 2012-08-21<br>🐼 2017-09-15                                                             |
+> | 运营日 | 2012-08-21 全球（Valve） |
+> |        | 2017-09-15 大陆（完美世界） |
 > | 引擎 | :simple-sourceengine: Source Engine                                                              |
 >
 > </div>
@@ -31,13 +31,13 @@ dateCreated: "2021-09-28T23:09:13"
 >
 > <div markdown=1 class="infobox">
 >
-> | 标题 | 🐼 反恐精英2<br>🧋 絕對武力2<br>🗽 Counter-Strike 2                                              |
+> | 名称 | 反恐精英2<br>Counter-Strike 2<br>絕對武力2（台湾） |
 > | ---- | ------------------------------------------------------------------------------------------------ |
-> | 平台 | :material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS<br>:simple-linux: Linux |
+> | 平台 | :material-microsoft-windows: Microsoft Windows<br>:simple-linux: Linux |
 > | 开发 | Valve                                                                                            |
-> | 运营 | 🌐 Valve<br>🐼 完美世界                                                                          |
-> | 时间 | 2023-09-27（测试）                                                                            |
-> | 引擎 | :simple-sourceengine: Source Engine 2                                                            |
+> | 运营 | Valve（全球）<br>完美世界（大陆） |
+> | 发行时间 | 2023-09-27[^rike2] |
+> | 引擎 | :simple-sourceengine: Source 2                                                            |
 >
 > </div>
 
@@ -420,3 +420,5 @@ CS:GO 在开发时，似乎有 [红卫兵][]（T 阵营）、[PLA][]（CT 阵营
 二代刚推出时，完美世界版本被发现会出现角色抱头趴下的 Bug，而这与 CSGO 德国曾经试图推出低暴力版本相似。[^1c7d6]
 
 [^1c7d6]: 太宰雪, 《[CS2趴下BUG竟是经典复刻……？](https://www.bilibili.com/video/BV1Vp4y1c7d6/)》, 哔哩哔哩, 2023-09-29. (参照 2023-10-19).
+
+[^rike2]: *[Counter-Strike 2](https://en.wikipedia.org/wiki/Counter-Strike_2)*, Wikipedia, 2023-03-22.（参照 2026-12-26）

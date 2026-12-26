@@ -1,7 +1,7 @@
 ---
 title: 原神
 description: "米哈游的开放世界游戏。大陆版在 2022 年替换了四名女角色的服装，境外版则保留原样；游戏内聊天屏蔽「Taiwan」「Hong Kong」等词，也有玩家因角色名「台灣是國家」被永久封号。"
-date: "2026-12-23T17:09:15"
+date: "2026-12-26T19:32:09"
 search_aliases: [Genshin Impact, 米哈游, miHoYo, 尘歌壶, 闲替衣装, mhyprot2]
 dateCreated: "2020-10-10T09:06:36"
 ---
@@ -17,12 +17,13 @@ dateCreated: "2020-10-10T09:06:36"
 > | 名称 | 原神<br>Genshin Impact |
 > | --- | --- |
 > | 类型 | 开放世界动作角色扮演 |
-> | 桌面平台 | :material-microsoft-windows: Microsoft Windows |
-> | 手机平台 | :material-android: Android<br>:material-apple-ios: iOS |
-> | 主机平台 | :simple-playstation4: PlayStation 4<br>:simple-playstation5: PlayStation 5 |
 > | 开发 | 米哈游 |
 > | 制作人 | 蔡浩宇 |
-> | 发行时间 | 2020-09-28<br>2021-04（PlayStation 5） |
+> | 发售日 | 2020-09-28[^newtalk] :material-microsoft-windows: :material-apple-ios: :material-android: :simple-playstation4:{title="PlayStation 4" style="margin-inline:.45em;transform:scale(1.75)"} |
+> |        | 2021-04-28[^mpact] :simple-playstation5:{title="PlayStation 5" style="margin-inline:.45em;transform:scale(1.75)"} |
+> |        | 2024-11-20[^mpact] :material-microsoft-xbox:{title="Xbox Series X/S"} |
+> |        | 2025-09-10[^mpact] :simple-harmonyos:{title="HarmonyOS 5"} |
+> | 停止支持 | 2026-04-08 :simple-playstation4:{title="PlayStation 4" style="margin-inline:.45em;transform:scale(1.75)"}[^mpact] |
 >
 > </div>
 
@@ -150,3 +151,5 @@ Zard 先删了微博，之后超管又来传话，要 Zard 引导直播间的风
 [^trend]: *[Ransomware abuses Genshin Impact's kernel mode anti-cheat to bypass antivirus protection](https://pcgamer.com/ransomware-abuses-genshin-impacts-kernel-mode-anti-cheat-to-bypass-antivirus-protection)*, PC Gamer, 2022-08.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222062558/https://www.pcgamer.com/ransomware-abuses-genshin-impacts-kernel-mode-anti-cheat-to-bypass-antivirus-protection/)）
 
 [^poster]: 《[原神](https://bgm.tv/subject/284157)》, Bangumi 番组计划.（参照 2026-12-22）
+
+[^mpact]: *[Genshin Impact](https://en.wikipedia.org/wiki/Genshin_Impact)*, Wikipedia, 2019-08-01.（参照 2026-12-26）

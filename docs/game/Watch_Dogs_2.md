@@ -1,7 +1,7 @@
 ---
 title: 看门狗2
 description: "2020年7月，育碧承诺免费赠送《看门狗2》，大陆区玩家收到的却是《光之子》，育碧中国为此道歉。9月，Epic 商城赠送这款游戏，大陆区无法领取，利用漏洞领到的也被回收。"
-date: "2026-12-23T12:46:13"
+date: "2026-12-26T19:32:09"
 search_aliases: [Watch Dogs 2, 看門狗2, 光之子, Ubisoft Forward]
 dateCreated: "2020-09-28T02:57:15"
 ---
@@ -14,13 +14,15 @@ dateCreated: "2020-09-28T02:57:15"
 >
 > <div markdown=1 class="infobox">
 >
-> | 名称 | Watch Dogs 2<br>看门狗2 |
+> | 名称 | 看门狗2<br>Watch Dogs 2 |
 > | --- | --- |
 > | 类型 | 动作冒险 |
-> | 平台 | :simple-playstation4: PlayStation 4<br>:material-microsoft-xbox: Xbox One<br>:material-microsoft-windows: Microsoft Windows |
 > | 开发 | 育碧蒙特利尔 |
 > | 发行 | 育碧 |
-> | 发行时间 | 2016-11-15（游戏机）<br>2016-11-29（Windows） |
+> | 发售日 | 2016-11-15[^wiki] :simple-playstation4:{title="PlayStation 4" style="margin-inline:.45em;transform:scale(1.75)"} :material-microsoft-xbox:{title="Xbox One"} |
+> |        | 2016-11-29[^wiki] :material-microsoft-windows: |
+> |        | 2020-11-23[^wiki] Amazon Luna |
+> |        | 2020-12-09[^wiki] :simple-stadia:{title="Google Stadia"} |
 >
 > </div>
 

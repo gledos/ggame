@@ -1,7 +1,7 @@
 ---
 title: Cloudflare
 description: "美国 CDN 和域名解析服务商，先后与百度、京东云合作进入大陆。官网域名曾在四川被劫持，Pages、Workers、测速网站和 WARP 相继被封锁，还有人用「假墙」手法让防火长城封锁它的 IP 地址。"
-date: "2026-12-23T16:34:08"
+date: "2026-12-26T19:32:09"
 icon: simple/cloudflare
 search_aliases: [CF, WARP, 假墙, 伪墙, 烈马团队, pages.dev, workers.dev]
 dateCreated: "2022-05-09T16:16:56"
@@ -22,8 +22,9 @@ dateCreated: "2022-05-09T16:16:56"
 > | 类型 | CDN、域名解析、网络安全 |
 > | 国家 | 美国 |
 > | 推出时间 | 2010 |
-> | 大陆合作方 | 百度（2015 年起）<br>京东云（2020 年起） |
-> | 网址 | <https://www.cloudflare.com/> |
+> | 大陆合作 | 2015-09[^cfcn] 宣布与百度合作 |
+> |        | 2020-04-28[^cfjd] 宣布与京东云合作 |
+> | 网址 | [cloudflare.com](https://www.cloudflare.com/) |
 >
 > </div>
 

@@ -25,8 +25,8 @@ dateCreated: "2021-03-18T10:34:26"
 > | 类型 | 游戏平台 |
 > | 平台 | :material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS<br>:simple-linux: Linux |
 > | 开发 | Valve |
-> | 运营 | Valve（全球）<br>完美世界（大陆） |
-> | 上线时间 | 2003-09-12（全球）<br>2021-02-09（大陆） |
+> | 运营日 | 2003-09-12 全球（Valve） |
+> |        | 2021-02-09 大陆（完美世界） |
 > | GFW 状态 | [](https://en.greatfire.org/store.steampowered.com "GreatFire，2026-12-23 查询"){.gfw-blocked} blocked（商店）<br>[](https://en.greatfire.org/steamcommunity.com "GreatFire，2026-12-23 查询"){.gfw-blocked} blocked（社区） |
 >
 > </div>

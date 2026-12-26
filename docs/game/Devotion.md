@@ -1,7 +1,7 @@
 ---
 title: 還願
 description: "台湾赤烛游戏的恐怖游戏《還願》，2019年2月 因一张符咒引发大陆玩家不满，从 Steam 下架，大陆发行商被吊销营业执照。2020年12月，GOG 宣布上架后数小时又取消。"
-date: "2026-12-23T12:41:04"
+date: "2026-12-26T19:32:09"
 search_aliases: [还愿, Devotion, 赤烛游戏, 赤燭遊戲, Red Candle Games, GOG]
 tags:
 - steam
@@ -23,7 +23,9 @@ dateCreated: "2021-04-22T12:22:03"
 > | 平台 | :material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS<br>:simple-linux: Linux |
 > | 开发 | 赤烛游戏 |
 > | 发行 | 赤烛游戏<br>Indievent（大陆，已终止）<br>唯晶科技（大陆以外，已终止） |
-> | 发行时间 | 2019-02-19（Steam）<br>2021-03-15（赤烛网络商店） |
+> | 发售日 | 2019-02-19[^tn7] :simple-steam: Steam |
+> |        | 2020-06[^gnn2] 实体版（台湾） |
+> |        | 2021-03-15[^cna] :simple-redcandlegames: Red Candle Games |
 > | 引擎 | :material-unity: Unity |
 >
 > </div>
