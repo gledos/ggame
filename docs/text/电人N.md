@@ -1,7 +1,7 @@
 ---
 title: 电人N
 description: "《电人N》是日本科幻恐怖漫画。汉化组给第 30 话中出场的一名角色打上了马赛克。盗版漫画网站动漫屋仍屏蔽了这一话。"
-date: "2026-12-26T13:45:31"
+date: "2026-12-26T23:30:57"
 dateCreated: "2022-07-29T08:56:17"
 search_aliases: [電人N]
 ---
@@ -10,7 +10,7 @@ search_aliases: [電人N]
 
 > [!summary inline end]+ 电人N
 >
-> ![《电人N》连载题图，红色的「電人N」竖排在两只眼睛之间，背景是交错的电线](https://media.gledos.science/ggame/book/电人N/封面.jxl){ width="240" data-footnote="days" }
+> ![《电人N》题图，红色的「電人N」竖排在两只眼睛之间，背景是交错的电线](https://media.gledos.science/ggame/book/电人N/封面.jxl){ width="240" data-footnote="days" }
 > {: align=center }
 >
 > <div markdown=1 class="infobox">
@@ -43,7 +43,7 @@ search_aliases: [電人N]
 >
 > ![第 30 话第 1 页，漫画的位置显示「我们将对 电人N漫画 进行屏蔽」](https://media.gledos.science/ggame/book/电人N/dm5截图.webp){ data-footnote="m1299579" }
 
-[^days]: 蔵石ユウ、イナベカズ、田中空, 「[電人N - 蔵石ユウ/イナベカズ/田中空 / ＃１](https://comic-days.com/episode/10834108156645193929)」, コミックDAYS, 2019-04-22.（参照 2026-12-26, [Internet Archive](https://web.archive.org/web/20261226054432/https://comic-days.com/episode/10834108156645193929)）
+[^days]: 蔵石ユウ、イナベカズ、田中空, 「[電人N - 蔵石ユウ/イナベカズ/田中空 / ＃１](https://comic-days.com/episode/10834108156645193929)」, コミックDAYS, 2019-04-22.（参照 2026-12-26, [Internet Archive](https://web.archive.org/web/20261226054432/https://comic-days.com/episode/10834108156645193929)）附言：信息框沿用本站旧版题图，眼睛和电线的位置与连载页题图不同，原始出处待考。
 
 [^1153047]: 林柏廷, 《[猜猜我是誰？**〇〇〇**{: .mohu }被中國漢化組塗上「馬賽克」](https://www.setn.com/News.aspx?NewsID=1153047)》, 三立新聞網, 2022-07-28.（参照 2022-07-29, [Internet Archive](https://web.archive.org/web/20220729005508/https://www.setn.com/News.aspx?NewsID=1153047)）
 
