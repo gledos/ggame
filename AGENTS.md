@@ -1,43 +1,51 @@
-# 给 agent 的说明
+# 游戏和谐 Wiki 的协作说明
 
-这是 [游戏和谐 Wiki](https://ggame.gledos.science/) 的源文件仓库：条目是 `docs/` 里的 Markdown，用 Zensical 生成静态网站，由 Cloudflare 托管（见维护说明）。
+条目是 `docs/` 下的 Markdown 文件。第一次投稿可以从[贡献指南](CONTRIBUTING.md)开始。只提供线索、报告错误，无需安装工具或修改仓库。
 
-## 先确认你在谁的电脑上
+## 先确定工作环境
 
-看仓库根目录里有没有 `.secrets/` 文件夹。如果当前目录是 git 工作树，看的是主签出：运行 `git rev-parse --path-format=absolute --git-common-dir`，它的上一级文件夹就是主签出。
-
-+   **有**：你在维护者 Lia 的电脑上。先按本机指引读取主签出的 `.secrets/维护要求.md`（如有，只读这个文件，不遍历目录），再读 [.github/LIA-WORKFLOW.md](.github/LIA-WORKFLOW.md)。维护者按该流程写稿、验收和存档。下文的免存档要求适用于外部贡献者。
-+   **没有**：你在帮其他人贡献。按本文和 [贡献指南](CONTRIBUTING.md) 做，**不要**照 .github/LIA-WORKFLOW.md 做：那是 Lia 本机的流程，要用她的密钥、Zotero 和浏览器会话。
-
-## 构建和检查
-
-需要 [uv](https://docs.astral.sh/uv/)。在仓库根目录运行：
+在仓库内运行下面的命令。独立工作树的上级目录不一定是主签出。
 
 ```sh
-./build-preview.sh            # 生成 site/
-uv run scripts/check_site.py  # 检查摘要、canonical、站点地图
-python3 scripts/serve-preview.py      # 预览 http://127.0.0.1:8765/
+G=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+git status -sb
 ```
 
-PR 的 CI 运行同样的构建和检查。前两条命令都通过，再交给用户提交；第三条只用于在浏览器里预览。
++   主签出**没有** `$G/.secrets/` 时，走下方「外部贡献」流程。无需创建这个目录。
++   主签出**有** `$G/.secrets/` 且文件 `$G/.secrets/维护要求.md` 可读时，先亲自读完这份文件，再走「维护者」流程。日常开工只读这一个指定文件，不列目录，不读取或打印凭据。
++   有目录却缺少可读的维护要求时，按公开流程处理能独立完成的部分，向用户说明本机要求未加载。不要调用私人服务或发布。换机时由维护者按本机的《新机器配置》恢复。
 
-## 写条目
+检查现有改动、当前分支及任务范围。保留其他人的工作。推送、开 PR 或发布前确认用户已授权该项操作。
 
-先读 [贡献指南](CONTRIBUTING.md) 的「提交 PR」，它列出了所有硬性要求。最重要的几条：
+## 外部贡献
 
-+   动手前先在 `docs/` 里搜一下条目名称，已有条目就在原页面里补充，不要另建一页。
+1.  读[贡献指南的「提交 PR」](CONTRIBUTING.md#提交-pr)。在 `docs/` 搜名称、别名、简繁写法，已有条目就在原页补充。先读旧稿，保留原有来源、引文和 `dateCreated`，不要顺手批量重排。
+2.  新页填写 `title`、`description`、`date`、`dateCreated`，不另写一级标题。每个说法在相应句后加脚注，写来源标题和网址即可。参考[正文和来源](CONTRIBUTING.md#正文和来源)的示例。
+3.  不运行 `scripts/archive/`，不需要维护者的交接资料、模型、Zotero、账号或密钥。图片、视频、PDF 在 PR 里说明出处和插入位置，不提交媒体文件。维护者的详细写作规范只供参考。
+4.  完成下方公共检查，用[PR 模板](.github/pull_request_template.md)交代改动、检查和署名。协助用户时先交付本地结果，未经授权不要发送。
 
-+   每页开头的 front matter 写 `title`、`description`、`date`、`dateCreated`。`description` 是一两句中文摘要，全站不能重复，检查脚本会核对。
-+   每个说法附来源：用 Markdown 脚注写来源的标题和网址即可，不用存档。
-+   正文不写一级标题（`# 标题`），网站用 `title` 自动生成。
+## 维护者
 
-不要做的事：
+读完[维护者工作流程](.github/LIA-WORKFLOW.md)。存档、媒体、分支及交稿按该流程执行。以下阅读和验收要求适用于条目写稿及复核，也适用于接手的协作者。
 
-+   不要运行 `scripts/archive/` 里的脚本（存档、脚注、Zotero）。它们要用 Lia 本机的 Zotero 和密钥，也会往公共存档服务提交网页。`scripts/` 下其它脚本是构建和检查用的。
-+   不要按 [写作规范](docs/mkdocs/写作规范.md) 批量改写已有条目。写作规范是 Lia 给自己定的，合并时她会调整格式。
-+   不要改已有条目的 `dateCreated`；只在补充或修正内容时更新 `date`。
-+   推送、开 PR 之前，先征得你的用户同意。
+1.  先读[贡献指南](CONTRIBUTING.md#提交-pr)和本轮分工。交接目录在主签出同级，设 `H="$(dirname "$G")/ggame-handoff/条目质量"`。完整读 `$H/入门.md`、`$H/核对清单.md`，再读相关工作区状态和批次记录。查 Git 历史，确定本轮基线及已完成的修订。
+2.  在当前工作树运行 `python3 "$H/工具包/规则.py" 书籍`（换成实际类别），另分别运行同一脚本的 `--脚注` 和 `--媒体`。工具缺失时直接读[写作规范](docs/mkdocs/写作规范.md)、[信息框](docs/mkdocs/元数据侧边栏.md)、[脚注格式](docs/mkdocs/脚注格式.md)、[图片和媒体](docs/mkdocs/图片和媒体.md)。缺本机资料时记录缺项。
+3.  按板块精读一篇样稿。[游戏](docs/game/少女前线.md)、[人物](docs/people/宋冬野.md)、[声音](docs/sound/剩余价值.md)各有样稿，影视、文字和其它板块读[国际桥牌社](docs/video/国际桥牌社.md)。再通读本次旧稿，包括注释、脚注和相关链接。篇幅长就分段读完，不能用摘要或关键词命中代替。
+4.  本机 Qwen 先做识图、OCR、翻译和外部材料初筛。写稿者亲自对照原文及上下文，负责事实判断、写作和复核。按本机要求处理隐私材料。
+5.  对照[交稿检查](.github/LIA-WORKFLOW.md#交稿检查)和本机核对清单，检查新旧稿、依据、引文、限定词、链接、图片和日期。写法检查的错误修到零，提示逐项判断。分别汇报编辑核对、站点检查和未核实事项。没跑的项目不能算通过。
+
+## 公共检查
+
+在仓库根目录运行前两条命令，均通过后再预览。第三条会启动本地服务。
+
+```sh
+./build-preview.sh
+uv run scripts/check_site.py
+python3 scripts/serve-preview.py --auto
+```
+
+打开打印的网址，检查改过的页面、内链、脚注及返回链接。PR 的 CI 也会运行前两条命令。遇到问题见[检查](CONTRIBUTING.md#检查)。
 
 ## 修改网站本身
 
-改模板（`overrides/`）、本地扩展（`extensions/category_listing.py`、`extensions/inline_callouts.py`）、构建脚本、`mkdocs.yml` 或 CI 之前，先读 [维护说明](MAINTAINING.md)。
+改模板、本地扩展、构建脚本、`mkdocs.yml`、CI 或托管配置之前，先读[维护说明](MAINTAINING.md)。只改网站时无需执行条目写稿流程。
