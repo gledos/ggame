@@ -163,3 +163,15 @@ def attach_file(parent: str, path: Path) -> None:
         ok = False
     if not ok:
         raise ZoteroError(f"上传附件失败：{(result.stdout or result.stderr)[-300:]}")
+
+
+def update_metadata(item: dict, changes: dict) -> dict:
+    """只写指定字段，用读取时的版本防止覆盖编辑中的条目。"""
+    if not changes or not changes.keys() <= {"creators", "date", "title", "websiteTitle", "publisher"}:
+        raise ValueError("更新字段必须是非空的书目信息")
+    path = "/items/" + item["key"]
+    _request("PATCH", path, {"version": item["version"], **changes})
+    saved = get(path)["data"]
+    if any(saved.get(k) != v for k, v in changes.items()):
+        raise ZoteroError(f"{item['key']} 的写入结果与预期不同")
+    return saved

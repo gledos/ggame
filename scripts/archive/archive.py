@@ -48,6 +48,7 @@ import trafilatura
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import footnote as footnote_mod  # noqa: E402
+from metadata import missing_fields, fallback_title
 import zotero_local as zot  # noqa: E402
 from machine_lock import machine_lock  # noqa: E402
 
@@ -698,7 +699,7 @@ def guess_metadata(source: Source, qwen: Qwen | None) -> None:
             source.notes.append("没有识别到可靠的发布日期，日期留空；网页上有日期的话用 --date 指定")
     source.title = re.sub(r"\s+(?=[（《「〈])|(?<=[）》」〉])\s+", "", source.title.strip())
     if not source.title:
-        source.title = urllib.parse.unquote(urllib.parse.urlsplit(source.url).path.rsplit("/", 1)[-1]) or source.url
+        source.title = fallback_title(source.url)
 
 
 def zotero_folder(page: Path, override: str | None) -> str:
@@ -711,19 +712,25 @@ def zotero_folder(page: Path, override: str | None) -> str:
 def save_to_zotero(source: Source, collection: str, accessed: str, publisher_default: str = "") -> str:
     existing = zot.find_item(collection, source.url)
     pdf = bool(source.body and is_pdf(source.body, source.content_type))
+    fields = {
+        "title": source.title,
+        "creators": [{"creatorType": "author", "name": source.author}] if source.author else [],
+        "date": source.date,
+    }
     if existing:
         key = existing["key"]
+        kind = existing["itemType"]
+        if kind in ("webpage", "document"):
+            fields["publisher" if kind == "document" else "websiteTitle"] = source.site or publisher_default
+            if source.title == fallback_title(source.url):
+                fields.pop("title")
+            changes = missing_fields(existing, fields)
+            if changes:
+                zot.update_metadata(existing, changes)
+                source.notes.append("已补齐 Zotero 字段 " + "、".join(changes))
     else:
-        fields = {
-            "itemType": "document" if pdf else "webpage",
-            "title": source.title,
-            "creators": [{"creatorType": "author", "name": source.author}] if source.author else [],
-            "date": source.date,
-            "url": source.url,
-            "accessDate": accessed,
-            "collections": [collection],
-            "tags": [{"tag": "ggame"}],
-        }
+        fields.update(itemType="document" if pdf else "webpage", url=source.url,
+                      accessDate=accessed, collections=[collection], tags=[{"tag": "ggame"}])
         fields["publisher" if pdf else "websiteTitle"] = source.site or publisher_default
         key = zot.create_item(fields)
     if source.ia:
