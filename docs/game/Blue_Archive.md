@@ -20,7 +20,7 @@ dateCreated: "2022-11-14T21:57:06"
 > | 手机平台 | :material-apple-ios: iOS<br>:material-android: Android<br>:simple-harmonyos: HarmonyOS NEXT[^chive] |
 > | 开发 | NEXON                                                                                                   |
 > | 运营日 | 2021-02-04[^wiki] 日本（Yostar） |
-> |        | 2021-11-09[^wiki] 国际服（NEXON） |
+> |        | 2021-11-09[^wiki] 国际（NEXON） |
 > |        | 2023-08-03[^CoMTJ] 大陆（上海悠星） |
 > | 引擎 | :material-unity: Unity                                                                                  |
 >
