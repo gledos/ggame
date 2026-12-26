@@ -1,7 +1,7 @@
 ---
 title: 心跳文学部
 description: "免费的心理恐怖视觉小说，简称 DDLC。2018年 受「科里斯事件」牵连，在哔哩哔哩被下架、屏蔽关键词，二创作者改用「多多理财」作标签；2020年 又被国家网信办点名清理。"
-date: "2026-12-23T13:06:10"
+date: "2026-12-26T19:32:09"
 search_aliases: [Doki Doki Literature Club, DDLC, 心跳文学社, 多多理财, 科里斯]
 dateCreated: "2021-07-08T15:12:39"
 ---
@@ -14,13 +14,14 @@ dateCreated: "2021-07-08T15:12:39"
 >
 > <div markdown=1 class="infobox">
 >
-> | 名称 | Doki Doki Literature Club!<br>心跳文学部<br>心跳文学社<br>DDLC |
+> | 名称 | 心跳文学部<br>Doki Doki Literature Club!<br>心跳文学社<br>DDLC |
 > | --- | --- |
 > | 类型 | 视觉小说、心理恐怖 |
-> | 平台 | :material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS<br>:material-linux: Linux<br>:material-apple-ios: iOS<br>:material-android: Android |
 > | 开发 | Team Salvato |
-> | 发行 | Team Salvato<br>Serenity Forge（Plus!、手机版） |
-> | 发行时间 | 2017-09-22<br>2021-06-30（Plus!） |
+> | 发行 | Team Salvato<br>Serenity Forge<br>（Plus!、手机版） |
+> | 发售日 | 2017-09-22[^wiki] :simple-itchdotio: (:material-microsoft-windows: :material-apple: :simple-linux:) 原版 |
+> |        | 2021-06-30[^wiki] :material-microsoft-windows: :simple-playstation4:{title="PlayStation 4" style="margin-inline:.45em;transform:scale(1.75)"} :simple-playstation5:{title="PlayStation 5" style="margin-inline:.45em;transform:scale(1.75)"} :material-microsoft-xbox:{title="Xbox One、Xbox Series X/S"} :material-nintendo-switch:{title="Nintendo Switch"} Plus! |
+> |        | 2025-12-10[^wiki] :material-apple-ios: :material-android: 手机版 |
 >
 > </div>
 

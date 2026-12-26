@@ -9,7 +9,7 @@ dateCreated: "2021-07-29T22:52:19"
 
 > [!summary inline end]+ AI Dungeon
 >
-> ![《AI Dungeon》标志](https://media.gledos.science/ggame/game/AI_Dungeon/logo-109787.jxl "https://www.steamgriddb.com/logo/109787"){ id="fnref:09787" data-footnote="09787" }
+> ![《AI Dungeon》标志](https://media.gledos.science/ggame/game/AI_Dungeon/logo-109787.jxl){ data-logo-bg="dark" id="fnref:09787" data-footnote="09787" }
 >
 > <div markdown=1 class="infobox">
 >
@@ -19,7 +19,8 @@ dateCreated: "2021-07-29T22:52:19"
 > | 桌面平台 | :material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS（浏览器）<br>:simple-linux: Linux（浏览器） |
 > | 手机平台 | :material-apple-ios: iOS<br>:material-android: Android |
 > | 开发 | Latitude |
-> | 发行时间 | 2019-12-05（桌面版）<br>2019-12-17（手机版）[^ngeon] |
+> | 发售日 | 2019-12-05[^ngeon] 桌面版 |
+> |        | 2019-12-17[^ngeon] 移动端 |
 >
 > </div>
 

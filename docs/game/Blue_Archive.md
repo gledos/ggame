@@ -1,7 +1,7 @@
 ---
 title: "Blue Archive"
 description: "《蔚蓝档案》是 Nexon 旗下 NAT Games 开发的校园美少女手游，国际版更新中 CG 全身像被裁剪引发玩家不满，Google Play 评分一度跌至 1.9。简中服存在多处和谐与措辞修改，官方也曾发布反和谐内容。"
-date: "2026-12-24T14:20:00"
+date: "2026-12-26T19:32:09"
 dateCreated: "2022-11-14T21:57:06"
 ---
 
@@ -13,12 +13,15 @@ dateCreated: "2022-11-14T21:57:06"
 >
 > <div markdown=1 class="infobox">
 >
-> | 名称 | 🥷 ブルーアーカイブ<br>🐼 蔚蓝档案<br>‼️ 碧蓝档案<br>🧋 蔚藍檔案<br>🗽 Blue Archive<br>🫰 블루 아카이브 |
+> | 名称 | Blue Archive<br>ブルーアーカイブ<br>蔚蓝档案（大陆）<br>蔚藍檔案（台湾）<br>碧蓝档案（别译）<br>블루 아카이브 |
 > | ---- | ------------------------------------------------------------------------------------------------------- |
-> | 平台 | :material-apple-ios: iOS<br>:material-android: Android                                                  |
+> | 类型 | 角色扮演 |
+> | 桌面平台 | :material-microsoft-windows: Microsoft Windows[^chive] |
+> | 手机平台 | :material-apple-ios: iOS<br>:material-android: Android<br>:simple-harmonyos: HarmonyOS NEXT[^chive] |
 > | 开发 | NEXON                                                                                                   |
-> | 运营 | 🥷 Yostar<br>🌐 NEXON<br>🐼 上海悠星                                                                    |
-> | 时间 | 🥷 2021-02-04<br>🌐 2021-11-09<br>🐼 2023-08-03                                                         |
+> | 运营日 | 2021-02-04[^wiki] 日本（Yostar） |
+> |        | 2021-11-09[^wiki] 国际服（NEXON） |
+> |        | 2023-08-03[^CoMTJ] 大陆（上海悠星） |
 > | 引擎 | :material-unity: Unity                                                                                  |
 >
 > </div>
@@ -937,3 +940,5 @@ ResUrls=https://static.bluearchive-cn.com/prodm39;https://static-qc.bluearchive-
 [^82148]: GM-Arona, [Notice of Delay in STEAM Client Launch Due to Platform Review Delays](https://forum.nexon.com/bluearchive-en/board_view?board=3028&thread=2982148), Nexon Community, 2025-06-23. (参照 2025-06-26, [Internet Archive](https://arquivo.pt/wayback/20250626024015/https://forum.nexon.com/bluearchive-en/board_view?board=3028&thread=2982148)).
 
 2025年7月3日，《蔚蓝档案》官方表示 Steam 版将在明天发布，对此会提供 10 次票券以及 300 AP 作为补偿。
+
+[^chive]: *[Blue Archive](https://en.wikipedia.org/wiki/Blue_Archive)*, Wikipedia, 2021-11-28.（参照 2026-12-26）

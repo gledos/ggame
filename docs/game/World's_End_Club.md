@@ -1,7 +1,7 @@
 ---
 title: "World's End Club"
 description: "打越钢太郎与小高和刚联合打造的游戏。收录小高访谈，说明本作因面向全世界（主要含中国）发售而刻意避免残酷表现，从死亡游戏改为儿童旅横版动作解谜。"
-date: "2021-09-17T13:40:49"
+date: "2026-12-26T19:32:09"
 dateCreated: "2021-09-17T13:40:49"
 ---
 
@@ -11,11 +11,13 @@ dateCreated: "2021-09-17T13:40:49"
 >
 > <div markdown=1 class="infobox">
 >
-> | 英文名       | World's End Club                                                             |
+> | 名称 | World's End Club<br>ワールズエンドクラブ<br>世界末日俱乐部 |
 > | ------------ | ---------------------------------------------------------------------------- |
-> | 日文名       | ワールズエンドクラブ                                                         |
-> | 中文名       | 世界末日俱乐部                                                               |
-> | 发售日       | Apple Arcade：2020-09-04<br>Nintendo Switch：2021年春季                      |
+> | 类型 | 横版动作解谜[^145007] |
+> | 发售日 | 2020-09-04 :simple-applearcade: Apple Arcade |
+> |        | 2021-05-27[^2-2] :material-nintendo-switch:{title="Nintendo Switch"} 日本 |
+> |        | 2021-11-30[^glish] :simple-steam: Steam |
+> |        | 2024-08-22[^store] :simple-appstore: App Store |
 > | 官网         | [deathmarchclub.com](https://www.deathmarchclub.com/)                        |
 > | Apple Arcade | [apps.apple.com](https://apps.apple.com/jp/app/worlds-end-club/id1486537612) |
 >
@@ -51,3 +53,9 @@ dateCreated: "2021-09-17T13:40:49"
 >
 > +   想要制作一款主要能在中国发行的游戏国际化游戏，所以将游戏设计成了没有残酷演出的样貌。
 > +   因为通过 Steam 了解到中文用户很多，所以想要进入中国市场。
+
+[^2-2]: Izanagigames, *[World’s End Club is finally out on Switch today! To celebrate the release, a giveaway to win a Nintendo Switch Lite begins on the game’s official Twitter account, and a livestream is scheduled from 20:00 today (JST)!](https://izanagigames.co.jp/en/2021/05/27/2/)*, IzanagiGames, 2021-05-27.（参照 2026-12-26）
+
+[^glish]: IzanagiGames, Inc., *[World’s End Club](https://store.steampowered.com/app/1570020?l=english)*, Steam, 2021-11-30.（参照 2026-12-26）
+
+[^store]: Izanagigames, *[New wave action adventure game World’s End Club Now Available on the App Store®!](https://izanagigames.co.jp/en/2024/08/22/new-wave-action-adventure-game-worlds-end-club-now-available-on-the-app-store/)*, IzanagiGames, 2024-08-22.（参照 2026-12-26）

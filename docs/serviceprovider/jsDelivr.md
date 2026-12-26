@@ -1,7 +1,7 @@
 ---
 title: jsDelivr
 description: "免费的公共 CDN。2016 年在大陆备案，2020 年加入针对大陆的内容限制，2021年12月 失去 ICP 许可后撤出大陆节点，2022 年 cdn.jsdelivr.net 两次遭到 DNS 污染，6 月解除。"
-date: "2026-12-23T16:47:46"
+date: "2026-12-26T19:32:09"
 search_aliases: [cdn.jsdelivr.net, jsd, 网宿科技, 公共CDN, DNS污染]
 dateCreated: "2022-05-28T22:40:46"
 ---
@@ -20,8 +20,10 @@ dateCreated: "2022-05-28T22:40:46"
 > | --- | --- |
 > | 类型 | 公共 CDN |
 > | 运营 | Prospect One |
-> | 大陆服务 | 2016-12 完成 ICP 备案<br>2021-12-20 失去备案 |
-> | 网址 | <https://www.jsdelivr.com/> |
+> | 大陆服务 | 2016-12[^6295] 完成 ICP 备案 |
+> |        | 2019-10[^6295] 暂停大陆节点，约一个月后恢复 |
+> |        | 2021-12-20[^18348][^5652] 失去 ICP 许可，停用大陆节点 |
+> | 网址 | [jsdelivr.com](https://www.jsdelivr.com/) |
 > | 状态 | 运营中 |
 >
 > </div>

@@ -1,7 +1,7 @@
 ---
 title: 使命召唤:黑色行动 冷战
 description: "2020年8月，《使命召唤：黑色行动 冷战》的预告片出现约一秒六四画面，在大陆被删除。两天后，动视把全球官方频道的预告片都换成去掉该画面的一分钟版本，没有说明原因。"
-date: "2026-12-23T16:47:46"
+date: "2026-12-26T19:32:09"
 tags:
 - steam
 - 地图
@@ -19,15 +19,15 @@ dateCreated: "2020-11-19T14:36:44"
 >
 > <div markdown=1 class="infobox">
 >
-> | 名称 | Call of Duty: Black Ops Cold War<br>使命召唤：黑色行动 冷战<br>決勝時刻：黑色行動冷戰 |
+> | 名称 | 使命召唤：黑色行动 冷战<br>Call of Duty: Black Ops Cold War<br>決勝時刻：黑色行動冷戰 |
 > | ---- | ---- |
 > | 类型 | 第一人称射击 |
-> | 桌面平台 | :material-microsoft-windows: Microsoft Windows |
-> | 主机平台 | :simple-playstation4: PlayStation 4<br>:simple-playstation5: PlayStation 5<br>:material-microsoft-xbox: Xbox One<br>:material-microsoft-xbox: Xbox Series X/S |
 > | 开发 | Treyarch<br>Raven Software |
 > | 发行 | 动视 |
-> | 发行时间 | 2020-11-13<br>2023-03-08（Steam） |
-> | Steam | 1985810 |
+> | 发售日 | 2020-11-13 :simple-battledotnet:{title="Battle.net"} :simple-playstation4:{title="PlayStation 4" style="margin-inline:.45em;transform:scale(1.75)"} :material-microsoft-xbox:{title="Xbox One、Xbox Series X/S"}<br>:simple-playstation5:{title="PlayStation 5" style="margin-inline:.45em;transform:scale(1.75)"}（首批地区）[^dwide] |
+> |        | 2020-11-19 :simple-playstation5:{title="PlayStation 5" style="margin-inline:.45em;transform:scale(1.75)"}（其他地区）[^dwide] |
+> |        | 2023-03-08[^steam] :simple-steam:{title="Steam"} |
+> | Steam | [1985810](https://store.steampowered.com/app/1985810/) |
 >
 > </div>
 
@@ -218,3 +218,5 @@ IGN 和 GameSpot 的频道仍保留着原版。[^gib]
 [^QuJXe]: Quickmath, 「[【双语字幕】苏lian叛逃外交官尤里·亚历山德罗维奇·贝兹梅诺夫于1984年在美国接受的访谈……](https://archive.is/QuJXe)」, 新浪微博, 2020-07-05.（参照 2026-12-22）
 
 [^JXW2K]: 天然卷发, 「[《使命召唤：黑色行动冷战》一周全剧情实况解说【持续更新】](https://www.bilibili.com/video/av372829210)」, 哔哩哔哩, 2020-11-16.（参照 2026-12-22, [Archive Today](https://archive.is/JXW2K)）
+
+[^dwide]: Activision Blizzard, *[Activision Blizzard | Call of Duty: Black Ops Cold War Available Now Worldwide](https://investor.activision.com/news-releases/news-release-details/call-duty-black-ops-cold-war-available-now-worldwide)*, Activision Blizzard, 2020-11-13.（参照 2026-12-26, [Internet Archive](https://web.archive.org/web/20261226092447/https://investor.activision.com/news-releases/news-release-details/call-duty-black-ops-cold-war-available-now-worldwide)）附言：PlayStation 5 首批发售地区为澳大利亚、日本、新西兰、北美、新加坡和韩国。

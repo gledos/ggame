@@ -1,7 +1,7 @@
 ---
 title: 崩坏3
 description: "米哈游的动作手游。2021年4月，台湾服因「武汉肺炎」一词与 Coser 蕾菈终止合作；国际服兔女郎活动遭大陆玩家抗议后下架；漫画《绀海篇》的亲吻画面被删，国际版随后恢复。"
-date: "2026-12-22T21:39:05"
+date: "2026-12-26T19:32:09"
 search_aliases: [Honkai Impact 3rd, 崩壞3rd, 崩壊3rd, 兔女郎事件, 蕾菈, 绀海篇]
 tags:
 - lgbt
@@ -19,11 +19,17 @@ dateCreated: "2021-05-07T15:42:36"
 > | 名称 | 崩坏3<br>崩壞3rd<br>崩壊3rd<br>Honkai Impact 3rd |
 > | --- | --- |
 > | 类型 | 动作角色扮演 |
-> | 平台 | :material-apple-ios: iOS<br>:material-android: Android<br>:material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS |
+> | 桌面平台 | :material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS |
+> | 手机平台 | :material-apple-ios: iOS<br>:material-android: Android |
 > | 开发 | 米哈游 |
-> | 发行 | 米哈游（大陆）<br>HoYoverse（国际）<br>品玩邦（台港澳） |
-> | 发行时间 | 2016-10-14（大陆）<br>2017-05-18（台湾）<br>2018-03-28（国际） |
-> | 引擎 | Unity |
+> | 港澳发行 | 品玩邦 |
+> | 发行日 | 2016-10-14[^wiki] 大陆（米哈游） |
+> |        | 2017-02-22[^wiki] 日本 |
+> |        | 2017-05-18[^47140] 台湾（品玩邦） |
+> |        | 2017-10-17[^wiki] 韩国 |
+> |        | 2017-11-01[^wiki] 东南亚 |
+> |        | 2018-03-28[^wiki] 国际服（HoYoverse） |
+> | 引擎 | :material-unity: Unity |
 >
 > </div>
 
@@ -442,6 +448,8 @@ Reddit 用户说，大陆版早就改过，这次轮到国际版；WEBTOON 上�
 > +   [如何看待墙内一男子欲持刀刺杀米哈游创始人，被当场抓获? - 新·品葱](https://web.archive.org/web/20210427105020/https://pincong.rocks/question/38328)
 
 [^wiki]: *[Honkai Impact 3rd](https://en.wikipedia.org/wiki/Honkai_Impact_3rd)*, Wikipedia.（参照 2026-12-22）
+
+[^47140]: Jerry, 《[3D 動作手機遊戲〈崩壞 3rd〉繁體中文版今日於雙平台開放下載](https://gnn.gamer.com.tw/detail.php?sn=147140)》, 巴哈姆特電玩資訊站, 2017-05-18.（参照 2026-12-26）
 
 [^gnn]: Edward, 《[〈崩壞 3rd〉宣布與 Coser 蕾菈 Laira 終止合作 因其將 COVID-19 誤稱為武漢肺炎](https://gnn.gamer.com.tw/detail.php?sn=213074)》, 巴哈姆特電玩資訊站, 2021-04-03.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210403045542/https://gnn.gamer.com.tw/detail.php?sn=213074)）
 
