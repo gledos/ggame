@@ -1,0 +1,90 @@
+# 存档与 Zotero
+
+维护者 Lia 在本机存档来源的办法，其他人不用照做。写条目的步骤见 [Lia 的工作流程](LIA-WORKFLOW.md)。
+
+## 存档流程
+
+每个来源默认都存进本地 Zotero，并做网络存档。`scripts/archive/archive.py` 依次做这些事：
+
+1.  用 Internet Archive 的 API 存档。
+2.  下载原网页和存档，比较正文，确认存到的不是验证页、登录页或空白页；拿不准时交给本机的 Qwen 服务判断。
+3.  Internet Archive 存不了或存不全时，在 agent-browser 的浏览器窗口里提交 archive.today。遇到人机验证会发通知，需要人在窗口里完成。
+4.  在 Zotero 建文件夹和条目，加本地快照（网页或 PDF）和存档链接。
+5.  打印脚注。
+
+几个会话可以同时运行 `archive.py`。浏览器窗口和 Zotero 只有一份，脚本用 `scripts/archive/machine_lock.py` 自动排队，始终在同一个专用标签页（`ggame-archive-tab`）里跳转，不会盖掉别的标签页，也不会每次都把窗口抢到前台。archive.today 的快照会核对原网址，对不上时不采用，并以错误退出。在脚本以外手动操作 `ggame-archive` 窗口时也要排队，把要执行的命令写进一个脚本再运行：
+
+```sh
+python3 scripts/archive/machine_lock.py browser -- 命令 参数…
+```
+
+发布日期只在网页或网址里找得到依据时才采用，否则留空并提醒，需要时用 `--date` 指定。
+
+自动识别的作者、网站、日期会列在输出里，不对时加 `--author`、`--site`、`--date`、`--title` 重跑；已经建立的条目和链接不会重复建立。
+
+普通公开页面、找图和预览用单独的无窗口会话。只有需要登录或通过验证时才用 agent-browser 的 `ggame-archive` 会话（登录状态和 archive.today 的验证都留在里面；curl 和别的浏览器打开 archive.today 会遇到人机验证）。它启动时加载 `~/.agent-browser/extensions/` 里的 Zotero Connector 和 SingleFile。要登录才能看、或拦截脚本的网页（包括返回 403 的 Cloudflare 验证页），`archive.py` 会在这个窗口里打开，停在人机验证时发通知等人完成，再用 SingleFile 存成单个 HTML 文件，附进 Zotero 条目。
+
+人工操作专用窗口前告诉 Lia，先排队，不另开、关闭或切换标签页。
+遇到人机验证时，确认验证页停在专用标签页再通知 Lia，保留页面给她操作。先处理其它工作，稍后重试原先的读取或存档任务。
+不要因一次验证失败而跳过后续所有来源。重试仍失败的在批次记录注明，不把验证页当作快照。
+
+## 选择存档方式
+
+游戏发售日等只需核对出处的资料，可以加 `--zotero-only`。脚本仍会下载原文和附件，保存本地快照并生成脚注。它会跳过 Internet Archive 和 archive.today 的提交及旧快照查询，无需 Internet Archive 密钥。已有的存档链接仍会出现在脚注里。日后用 `footnote.py` 重新生成时也可加 `--zotero-only`，省略缺少网络存档的提示和附言。检查脚注时，注意区分报道发布日期和游戏发售日。
+
+```sh
+uv run scripts/archive/archive.py 原网址 --page docs/game/Minecraft.md --zotero-only
+```
+
+`--skip-at` 只跳过 archive.today。
+
+## 网络存档
+
++   以 Internet Archive 为主；Archive Today 只在 Internet Archive 存不了或存不全时使用。
++   两种都存不了的网站，只存 Zotero，并记入 [`scripts/archive/archive_unavailable.txt`](../scripts/archive/archive_unavailable.txt)，
+    以后不再尝试。只有一种存不了时，也记下来，注明是哪一种（例如微信公众号文章只能存 Archive Today）。
++   清单中的「略」表示主动跳过该服务。SteamGridDB 的标志来源只保存到 Zotero，无需网络存档。维基百科、维基文库和维基共享资源的页面通常也不需要存档。
+
+## Zotero 文件夹
+
+本地 Zotero 的 `ggame_mac` 文件夹对应 `docs/`，子文件夹与页面路径一致，脚本会自动建立：
+
+| 页面                                              | Zotero 文件夹                          |
+| ------------------------------------------------- | -------------------------------------- |
+| `docs/game/Steam.md`                              | `ggame_mac/game/Steam`                 |
+| `docs/game/index.md`                              | `ggame_mac/game/index`                 |
+| `docs/punish/涉诈情况突出APP通报/2026年第四批.md` | `ggame_mac/punish/涉诈情况突出APP通报` |
+
+普通条目各建一个文件夹；板块的 `index.md` 也建文件夹；同一系列里只有一两个页面的条目（例如各批次的通报），
+来源放在系列文件夹里，用 `--zotero-folder punish/涉诈情况突出APP通报` 指定。
+
+每个来源一个 Zotero 条目：字段有标题、作者、日期、网站名或出版者、原网址、访问日期；
+附件是本地快照和存档链接（标题为 `Internet Archive`、`Archive Today`、`Archive Today（短链）`）。
+网页的附件（例如通报附带的 PDF）单独建条目，放在同一文件夹。推文、动态等没有标题的内容，条目类型用「论坛帖子」，
+脚注会用「」。
+
+已经在 Zotero 里的条目，可以只生成脚注：
+
+```sh
+uv run scripts/archive/footnote.py 条目KEY [--attach 附件条目KEY …] --page docs/路径/页面.md
+```
+
+## 复制一条脚注
+
+在 macOS 运行一次 `python3 scripts/archive/install_footnote.py`，将打印出的本机 XPI 文件拖进 Zotero 10 插件管理器。
+在个人文库右键点击有原网址的单条资料，选择「复制 ggame 脚注」。附件、多选和群组文库不启用这个菜单。
+菜单只读取本机记录，保留已有的存档链接。粘贴到条目前核对脚注标签有没有重复。
+更新脚注脚本后再运行安装命令刷新本机副本。
+
+也可以用 `ggame-footnote 条目KEY --copy --page docs/game/Minecraft.md` 对照指定页面生成。页面已有同网址脚注时会沿用原文，想从 Zotero 重新生成就省略 `--page`。
+
+## 补充旧记录
+
+`archive.py` 遇到同一文件夹的相同网址时，仅补网页或文档的空标题、作者、日期和网站名或出版者。
+已有内容请在 Zotero 中核实后手动修改。更新前会检查条目版本，避免覆盖同时进行的编辑。
+
+## 本机设置
+
++   `.secrets/`（不进 git）：`ia-s3.env` 放 Internet Archive 的 S3 密钥；`archive.env` 放本机常驻 Qwen 服务的地址、模型名和密钥文件路径（可选；脚本只调用已在运行的服务，不自己加载模型）。
++   Zotero 需开启「允许此计算机上的其他应用程序与 Zotero 通信」，并用 `zotero-mcp authorize-local` 授权本地写入。
++   浏览器用 [agent-browser](https://github.com/vercel-labs/agent-browser)（`brew install agent-browser && agent-browser install`），资料目录在 `~/.agent-browser/profiles/ggame-archive`。

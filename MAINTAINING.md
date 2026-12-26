@@ -267,7 +267,7 @@ Firefox（包括安卓上的 Fennec）也不用即时导航，用的是同一个
 
 ## 图片、视频和 PDF
 
-条目里的媒体文件放在 Cloudflare R2，地址为 `https://media.gledos.science/ggame/…`，仓库里不再有 `docs/src/`，新放进去的文件会被 `scripts/check_site.py` 报错。上传流程和压缩脚本见 [Lia 的工作流程](.github/LIA-WORKFLOW.md) 的「图片、视频等媒体」，每个文件压缩前后的哈希记在 `media/manifest.csv`。图片是 JPEG XL，视频是 AV1 + Opus 的 WebM（原片码率很低、AV1 压不过的保留 MP4）。`docs/js/media-polyfill.js` 在浏览器不支持时按需加载 jxl-rs-polyfill 和 ogv.js，两者按版本号放在 `media.gledos.science/lib/`；升级时上传新版本目录，再改脚本里的版本号。
+条目里的媒体文件放在 Cloudflare R2，地址为 `https://media.gledos.science/ggame/…`，仓库里不再有 `docs/src/`，新放进去的文件会被 `scripts/check_site.py` 报错。上传流程和压缩脚本见 [图片、视频等媒体](.github/LIA-MEDIA.md)，每个文件压缩前后的哈希记在 `media/manifest.csv`。图片是 JPEG XL，视频是 AV1 + Opus 的 WebM（原片码率很低、AV1 压不过的保留 MP4）。`docs/js/media-polyfill.js` 在浏览器不支持时按需加载 jxl-rs-polyfill 和 ogv.js，两者按版本号放在 `media.gledos.science/lib/`；升级时上传新版本目录，再改脚本里的版本号。
 
 正文图片在构建时由 `scripts/image_attrs.py` 加上 `loading="lazy"`，并按 `media/image-sizes.csv` 补上宽高（条目里只写了 `width="600"` 的，按比例补高；百分比宽度保留原值，未指定高度或内联样式时用 `aspect-ratio: auto 宽/高` 提前占位，载入后以图片自身比例为准），让浏览器在图片下载前就按比例留出位置、页面不跳动；有 JS 时 `media-polyfill.js` 在图片离屏幕还有两屏时就让它开始下载。内容选项卡里没选中的图片是 `display: none`，要切过去才开始加载，会空一下，所以同一个脚本在选项卡快进入屏幕、或碰到标签时提前加载它们。上传新图片后运行 `uv run scripts/update_image_sizes.py`，它从同级的 `ggame-media/files/` 读原件量尺寸（要用 `jxlinfo`、`magick`、`ffprobe`），把 CSV 的改动一起提交；没有记录的图片照样显示，只是加载时页面会动一下。目前有 5 张图在 `ggame-media/files/` 里找不到原件，所以没有尺寸：`catch_the_wind_妈见打手办_OnPRxcFH8zo.jpg`、闪耀暖暖的 3 个 `.new.gif`、`photo/Pindoo_RSS/message.jpg`。正文用到媒体域名的页面，`overrides/main.html` 会在页头加 `preconnect`，提前建立连接。
 

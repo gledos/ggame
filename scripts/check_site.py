@@ -216,7 +216,7 @@ def main():
     stray = [f.relative_to(ROOT).as_posix() for f in sorted((ROOT / "docs/src").rglob("*"))
              if f.is_file() and f.name != ".DS_Store" and "[HD]" not in f.parts]
     for f in stray:
-        errors.append(f"{f}：条目的图片、视频等文件不放进仓库，上传到 media.gledos.science（见 .github/LIA-WORKFLOW.md「图片、视频等媒体」）。")
+        errors.append(f"{f}：条目的图片、视频等文件不放进仓库，上传到 media.gledos.science（见 .github/LIA-MEDIA.md）。")
 
     for feed in sorted(SITE.glob("feed_rss_*.xml")):
         text = html.unescape("".join(re.findall(r"<item>.*?</item>", feed.read_text(encoding="utf-8"), re.S)))
