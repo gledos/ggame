@@ -446,10 +446,13 @@ html.no-js :is(.gg-settings-open, .gg-tags__tools) { display: none !important; }
 .gg-untouched :is(.md-header__topic, .md-sidebar--secondary .md-nav__link) { transition: none; }
 .gg-untouched .md-top { visibility: hidden; transition: none; }
 
-/* 信息框时间线。竖线分成节点之间和区间内部两段，端点始终对准日期首行。 */
+/* 时间线的标记都对准首行中心。每段线从本行中心画到下一行中心。 */
 .md-typeset .infobox ol.gg-history {
     --tone: var(--gg-works-ink);
-    --rail: color-mix(in srgb, var(--tone) 55%, transparent);
+    --rail: color-mix(in srgb, var(--tone) 64%, transparent);
+    --axis: .36rem;
+    --center: .45rem;
+    --overhang: .85rem;
     margin: .2rem 0;
     padding: 0;
     list-style: none;
@@ -457,86 +460,115 @@ html.no-js :is(.gg-settings-open, .gg-tags__tools) { display: none !important; }
 .md-typeset .infobox ol.gg-history[data-color="1"] { --tone: var(--gg-actors-ink); }
 .md-typeset .infobox ol.gg-history[data-color="2"] { --tone: var(--gg-control-ink); }
 .md-typeset .infobox ol.gg-history[data-color="3"] { --tone: var(--gg-sources-ink); }
+.md-typeset .infobox ol.gg-history:has(.gg-rail[data-part="head"]) { padding-top: var(--overhang); }
 .md-typeset .infobox ol.gg-history > li {
     position: relative;
     margin: 0;
-    padding: 0 0 .6rem .95rem;
+    padding: 0 0 .6rem 1.05rem;
 }
 .md-typeset .infobox ol.gg-history > li:last-child { padding-bottom: 0; }
+.md-typeset .infobox ol.gg-history > li:has(> .gg-rail[data-part="tail"]) { padding-bottom: .45rem; }
 .gg-history .gg-stamp {
     font-size: var(--gg-font-label-m);
     line-height: .9rem;
     color: var(--tone);
     font-weight: var(--gg-weight-label);
 }
-.gg-history > li::before, .gg-history .gg-until::before,
-.gg-history > li:not(:last-child)::after, .gg-history > .gg-open:last-child::after,
-.gg-history > .gg-span > .gg-until::after {
+.gg-history > li[data-tone="+"] { --mark: color-mix(in srgb, var(--tone) 55%, var(--gg-on-surface)); }
+.gg-history > li[data-tone="-"] { --mark: color-mix(in srgb, var(--tone) 64%, var(--gg-surface-container-low)); }
+.gg-history > li:not([data-node="N"])::before {
     content: "";
     position: absolute;
-    left: .25rem;
-    transform: translateX(-50%);
-}
-.gg-history > li::before {
-    top: .2rem;
+    z-index: 1;
+    left: var(--axis);
+    top: var(--center);
+    transform: translate(-50%, -50%);
+    box-sizing: border-box;
     width: .5rem;
     height: .5rem;
-    box-sizing: border-box;
-    border: .1rem solid var(--tone);
+    color: var(--mark, var(--tone));
+    border: .1rem solid currentColor;
+    background: var(--gg-surface-container-low);
     border-radius: 50%;
 }
-.gg-history > li:not(:last-child)::after, .gg-history > .gg-open:last-child::after {
-    top: .7rem;
-    bottom: -.2rem;
+.gg-history > li:is([data-node="D"], [data-node="FD"])::before {
+    width: .49rem;
+    height: .49rem;
+    border-radius: .085rem;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+.gg-history > li[data-node="R"]::before {
+    width: .7rem;
+    height: .7rem;
+    background: radial-gradient(circle, var(--gg-surface-container-low) .07rem,
+        currentColor .08rem .15rem, var(--gg-surface-container-low) .16rem);
+}
+.gg-history > li[data-node="B"]::before { width: .3rem; height: .8rem; border-radius: .15rem; }
+.gg-history > li[data-node="E"]::before { width: .65rem; height: .14rem; border-radius: .07rem; }
+.gg-history > li:is([data-node="F"], [data-node="FD"], [data-node="B"], [data-node="E"])::before {
+    background: currentColor;
+    border: none;
+}
+
+/* 两端线型不同时各占一半。用两层遮罩分别处理渐隐和波形。 */
+.gg-history .gg-rail {
+    position: absolute;
+    top: var(--center);
+    left: var(--axis);
+    transform: translateX(-50%);
     width: .1rem;
-    background: var(--rail);
+    height: 100%;
+    pointer-events: none;
 }
-/* ~日期：给首个空心圆上方的渐隐线留出空间。 */
-.md-typeset .infobox ol.gg-history:has(> .gg-prior:first-child) {
-    padding-top: .8rem;
+.gg-history .gg-rail[data-part="head"] {
+    top: calc(-1 * var(--overhang));
+    height: calc(var(--overhang) + var(--center));
 }
-.gg-history > .gg-prior:first-child > .gg-stamp::before {
+.gg-history .gg-rail[data-part="tail"] { height: calc(100% - var(--center)); }
+.gg-history .gg-rail:is([data-part="first"], [data-part="second"]) { height: 50%; }
+.gg-history .gg-rail[data-part="second"] { top: calc(50% + var(--center)); }
+.gg-history .gg-rail[data-fade="up"] { mask-image: linear-gradient(transparent, black 85%); }
+.gg-history .gg-rail[data-fade="down"] { mask-image: linear-gradient(black 15%, transparent); }
+.gg-history .gg-rail::before {
     content: "";
     position: absolute;
-    left: .25rem;
-    transform: translateX(-50%);
-    top: -.8rem;
-    width: .1rem;
-    height: 1rem;
-    background: linear-gradient(transparent, var(--rail));
+    inset: 0;
+    background: var(--rail);
 }
-.gg-history > .gg-open::before {
-    top: .05rem;
-    width: .3rem;
-    height: .8rem;
-    background: var(--tone);
-    border: none;
-    border-radius: .15rem;
+.gg-history .gg-rail[data-line="="] { width: .16rem; }
+.gg-history .gg-rail[data-line="="]::before { background: var(--tone); }
+.gg-history .gg-rail[data-line="..."]::before {
+    background: repeating-linear-gradient(var(--rail) 0 .2rem, transparent .2rem .36rem);
 }
-.gg-history > .gg-open:last-child::after {
-    bottom: -.25rem;
-    background: linear-gradient(var(--tone), transparent);
+.gg-history .gg-rail[data-line=":"]::before {
+    background: radial-gradient(circle, var(--rail) 46%, transparent 51%) center top / .1rem .25rem repeat-y;
 }
-.gg-history > .gg-span > .gg-until { padding-top: .15rem; }
-.gg-history > .gg-span > .gg-until::after {
-    top: .7rem;
-    bottom: 1.05rem;
-    width: .15rem;
-    background: var(--tone);
+/* 半段线在交接处不缩进。容器内容高度就是两个节点边缘之间的距离。 */
+.gg-history > li[data-node="B"] { --wave-start: .36rem; }
+.gg-history > li:has(+ li[data-node="B"]) { --wave-end: .36rem; }
+.gg-history > li:is([data-node="D"], [data-node="FD"], [data-node="R"]) { --wave-start: .30rem; }
+.gg-history > li:has(+ li:is([data-node="D"], [data-node="FD"], [data-node="R"])) { --wave-end: .30rem; }
+.gg-history > li:is([data-node="E"], [data-node="N"]) { --wave-start: 0rem; }
+.gg-history > li:has(+ li:is([data-node="E"], [data-node="N"])) { --wave-end: 0rem; }
+.gg-history .gg-rail[data-line="w"] {
+    width: .4rem;
+    box-sizing: border-box;
+    container-type: size;
+    padding-block: var(--wave-top) var(--wave-bottom);
+    --wave-top: var(--wave-start, .22rem);
+    --wave-bottom: var(--wave-end, .22rem);
 }
-.gg-history > .gg-span:last-child > .gg-until::after { bottom: .45rem; }
-.gg-history .gg-until::before {
-    bottom: 1rem;
-    width: .55rem;
-    height: .1rem;
-    background: var(--tone);
-    border: none;
-    border-radius: .05rem;
-}
-.gg-history > .gg-span:last-child > .gg-until::before { bottom: .4rem; }
-.gg-history > .gg-span:not(:last-child)::after { top: calc(100% - 1.05rem); }
-.gg-history > .gg-span[data-gap]:not(:last-child)::after {
-    background: repeating-linear-gradient(var(--rail) 0 .15rem, transparent .15rem .35rem);
+.gg-history .gg-rail[data-part="head"] { --wave-top: 0rem; --wave-bottom: var(--wave-start, .22rem); }
+.gg-history .gg-rail[data-part="second"] { --wave-top: 0rem; }
+.gg-history .gg-rail:is([data-part="first"], [data-part="tail"]) { --wave-bottom: 0rem; }
+.gg-history .gg-rail[data-line="w"]::before {
+    position: static;
+    display: block;
+    height: 100%;
+    /* tan(atan2(h, λ)) 将两个长度的比值转成数值。只显示一条连续曲线的前 N 个周期。 */
+    --cycles: clamp(1, round(nearest, tan(atan2(100cqh, .9rem)), 1), 12);
+    mask: url("shapes/timeline-wave.svg") center top / 100% 600% no-repeat;
+    mask-size: 100% calc(1200% / var(--cycles));
 }
 
 /* 贴边的圆形在非整数像素尺寸下也要完整显示。 */

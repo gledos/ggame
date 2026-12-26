@@ -2,7 +2,7 @@
 import logging
 import re
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime
 from functools import cache
 from xml.etree import ElementTree as ET
 
@@ -17,81 +17,64 @@ DATE = r"[0-9]{4}(?:-[0-9]{2}(?:-[0-9]{2}(?: [0-9]{2}:[0-9]{2})?)?)?"
 # NUL cannot occur in an XML text node. Mark references only in a temporary
 # string so a failed row leaves the original elements and backlinks untouched.
 REF = "\0"
-SEPARATOR = rf"{REF}*(?: +|:{REF}* *)"
-PREFIX = re.compile(
-    rf"(?P<start>{DATE})?(?:(?P<before>{REF}*)(?P<range>~)(?P<end>{DATE}|至今)?)?{SEPARATOR}"
+# Only the prefix is parsed. Markdown has already created the inline elements.
+LINE = r"(?:\.\.\.|[-=:w])"
+EXPRESSION = re.compile(
+    rf"(?P<incoming><?{LINE}|x)?"
+    rf"(?:(?:(?P<shape>FD|[CFBRDEN])(?P<tone>[+-])?)?\((?P<label>[^()<>\x02\x03{REF}\n]*)\)|(?P<date>{DATE}))"
+    rf"(?P<outgoing>{LINE}>?|x)?(?P<refs>{REF}*)(?: +|$)"
 )
-LABEL = re.compile(rf"([^:\n{REF}]+){REF}*:{REF}* *")
 WIKI = re.compile(r"\[\[([^\[\]\n]+)\]\]")
 FORMATS = {4: "%Y", 7: "%Y-%m", 10: "%Y-%m-%d", 16: "%Y-%m-%d %H:%M"}
 LOG = logging.getLogger(__name__)
 
 
 @dataclass
-class Item:
+class Node:
     label: str
     value: str
-    end: str = ""
-    kind: str = "event"
-    date_refs: int = 0
-    end_refs: int = 0
+    refs: list
+    children: list
+    shape: str = "C"
+    tone: str = ""
+    incoming: str = ""
+    outgoing: str = ""
 
 
-def parse(cell):
+def parse(cell, single=False, stash=()):
     text = (cell.text or "").lstrip()
+    # Python-Markdown stashes <wD(2026)w> as inline HTML. Only unwrap a complete
+    # timeline expression at the start of this cell, never arbitrary HTML.
+    placeholder = HTML_PLACEHOLDER_RE.match(text)
+    if placeholder:
+        raw = stash[int(placeholder[1])] if stash else ""
+        if not isinstance(raw, str) or not raw.startswith("<w") or not EXPRESSION.fullmatch(raw):
+            if single:
+                return None
+            raise ValueError
+        text = raw + text[placeholder.end():]
     for child in cell:
         if child.tag != "sup" or child.find("a[@class='footnote-ref']") is None:
             break
         text += REF + (child.tail or "")
-    match = PREFIX.match(text)
-    # A label may begin with a year, e.g. "2023 年登记资料: ...".
-    if re.match(r"^[0-9]{4} +年[^:]*:", text):
-        match = None
-    if match and (match["start"] or match["end"]):
-        start, end = match["start"], match["end"]
-        for stamp in (start, end):
-            if stamp and stamp != "至今":
-                datetime.strptime(stamp, FORMATS[len(stamp)])
-        value = text[match.end():].split(REF, 1)[0]
-        if not start:
-            if end == "至今":
-                raise ValueError
-            item = Item(end, value, kind="prior")
-        elif not match["range"]:
-            item = Item(start, value)
-        elif end in (None, "至今"):
-            item = Item(start, value, end or "", "open")
-        else:
-            if start[:len(end)] > end[:len(start)]:
-                raise ValueError
-            item = Item(start, value, end, "span")
-    else:
-        match = LABEL.match(text)
-        if not match or text[match.end():].startswith("//"):
-            raise ValueError
-        label = match[1].strip()
-        item = Item(label.removesuffix("~"), text[match.end():].split(REF, 1)[0],
-                    kind="open" if label.endswith("~") else "event")
-    if re.fullmatch(DATE, item.label):
-        datetime.strptime(item.label, FORMATS[len(item.label)])
-    refs = match[0].count(REF)
-    item.date_refs = len(match["before"]) if item.kind == "span" else refs
-    item.end_refs = refs - item.date_refs
-    if not item.label or not (item.value.strip() or len(cell) > refs):
+    match = EXPRESSION.match(text)
+    if not match or re.match(r"^[0-9]{4} +年[^:]*:", text):
+        if single:
+            return None
         raise ValueError
-    return item
-
-
-def gap(end, start):
-    """Compare only like precisions. An adjacent day/month/year has no gap."""
-    if len(end) != len(start) or not re.fullmatch(DATE, start):
-        return False
-    if len(end) == 4:
-        return int(start) - int(end) > 1
-    a, b = (datetime.strptime(t, FORMATS[len(end)]) for t in (end, start))
-    if len(end) == 7:
-        return (b.year - a.year) * 12 + b.month - a.month > 1
-    return b - a > (timedelta(days=1) if len(end) == 10 else timedelta(minutes=1))
+    if single and match["date"] and not match["incoming"]:
+        # A bare incomplete date such as 2011-06- is also ordinary metadata.
+        if not match["outgoing"] or (match["outgoing"] == "-" and not len(cell) and match.end() == len(text)):
+            return None
+    label = match["date"] or match["label"].strip()
+    if re.fullmatch(DATE, label):
+        datetime.strptime(label, FORMATS[len(label)])
+    count = len(match["refs"])
+    value = text[match.end():].split(REF, 1)[0]
+    if not label and not (value.strip() or len(cell) > count):
+        raise ValueError
+    return Node(label, value, cell[:count], cell[count:], match["shape"] or "C",
+                match["tone"] or "", match["incoming"] or "", match["outgoing"] or "")
 
 
 @cache
@@ -199,52 +182,66 @@ def content(node, text, cell, icons):
             body.insert(i + 1, name)
 
 
-def stamp(node, label, *, prefix="", suffix=""):
-    line = ET.SubElement(node, "div", {"class": "gg-stamp"})
-    if re.fullmatch(DATE, label):
-        time = ET.SubElement(line, "time", datetime=label.replace(" ", "T"))
-        if prefix:
-            time.set("aria-label", prefix + label)
-        time.text = label
-        time.tail = suffix
+def rail(parent, style, part=""):
+    if not style or style == "x":
+        return
+    attrs = {"class": "gg-rail", "aria-hidden": "true", "data-line": style.strip("<>")}
+    if part:
+        attrs["data-part"] = part
+    if style.startswith("<") or style.endswith(">"):
+        attrs["data-fade"] = "up" if style.startswith("<") else "down"
+    ET.SubElement(parent, "span", attrs)
+
+
+def connect(parent, outgoing, incoming):
+    """One declaration covers the whole edge. Different declarations meet halfway."""
+    if outgoing and incoming and outgoing != incoming:
+        rail(parent, outgoing, "first")
+        rail(parent, incoming, "second")
     else:
-        line.text = label + suffix
-    return line
+        rail(parent, incoming or outgoing or "-")
 
 
-def move_refs(line, refs):
-    if refs:
-        line.extend(refs)
-        line[-1].tail = None
-
-
-def timeline(rows, color, icons):
-    try:
-        items = [parse(row[1]) for row in rows]
-    except ValueError:
-        LOG.warning("信息框时间线格式有误，保留原表格：%s", rows[0][0].text)
-        return False
+def timeline(rows, color, icons, stash=()):
     field = rows[0][0]
-    if (field.text or "").endswith("（历任）"):
-        field.text = field.text.removesuffix("（历任）")
-        if items[-1].kind == "event":
-            items[-1].kind = "open"
+    items = []
+    try:
+        for row in rows:
+            item = parse(row[1], single=len(rows) == 1, stash=stash)
+            if item is None:
+                return False
+            items.append(item)
+    except ValueError:
+        LOG.warning("信息框时间线格式有误，保留原表格：%s", field.text)
+        return False
+
     track = ET.Element("ol", {"class": "gg-history", "data-color": str(color), "role": "list"})
-    for i, (item, row) in enumerate(zip(items, rows)):
-        node = ET.SubElement(track, "li", {"class": "gg-" + item.kind})
-        if item.kind == "open":
-            node.set("aria-label", item.label + "，延续中")
-        line = stamp(node, item.label, prefix="此前经历未列出，" if item.kind == "prior" else "",
-                     suffix=" 至今" if item.end == "至今" else "")
-        count = item.date_refs + item.end_refs
-        move_refs(line, row[1][:item.date_refs])
-        content(node, item.value, row[1][count:], icons)
-        if item.kind == "span":
-            close = ET.SubElement(node, "div", {"class": "gg-until"})
-            last = stamp(close, item.end, prefix="结束日期 ")
-            move_refs(last, row[1][item.date_refs:count])
-            if i + 1 < len(items) and gap(item.end, items[i + 1].label):
-                node.set("data-gap", "")
+    for i, item in enumerate(items):
+        node = ET.SubElement(track, "li", {"data-node": item.shape})
+        if item.tone:
+            node.set("data-tone", item.tone)
+        if not i:
+            rail(node, item.incoming, "head")
+        if i + 1 < len(items):
+            connect(node, item.outgoing, items[i + 1].incoming)
+        else:
+            rail(node, item.outgoing, "tail")
+        if item.label or item.refs:
+            line = ET.SubElement(node, "div", {"class": "gg-stamp"})
+            if re.fullmatch(DATE, item.label):
+                time = ET.SubElement(line, "time", datetime=item.label.replace(" ", "T"))
+                time.text = item.label
+                if item.shape == "E":
+                    time.set("aria-label", "结束日期 " + item.label)
+                elif not i and item.incoming.startswith("<"):
+                    time.set("aria-label", "此前经历未列出，" + item.label)
+            else:
+                line.text = item.label
+            if item.refs:
+                line.extend(item.refs)
+                line[-1].tail = None
+        if item.value or item.children:
+            content(node, item.value, item.children, icons)
     cell = rows[0][1]
     cell.text = None
     cell[:] = [track]
@@ -288,9 +285,9 @@ class InfoboxTimeline(Treeprocessor):
                     else:
                         groups.append([row])
                 for rows in groups:
-                    if len(rows) < 2 or len(rows[0]) != 2 or not "".join(rows[0][0].itertext()).strip():
+                    if len(rows[0]) != 2 or not "".join(rows[0][0].itertext()).strip():
                         continue
-                    if timeline(rows, color, icons):
+                    if timeline(rows, color, icons, self.md.htmlStash.rawHtmlBlocks):
                         color = (color + 1) % 4
                         for row in rows[1:]:
                             body.remove(row)
