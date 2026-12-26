@@ -20,13 +20,15 @@ dateCreated: "2022-08-31T15:16:29"
 > | --- | --- |
 > | 类型 | 音乐节奏 |
 > | 开发 | PeroPeroGames |
-> | 运营 | ~2021-12 心动网络 |
-> |      | 2021-12-15~ hasuhasu[^H6R8h] |
+> | 运营 | 2018-06-15[^14656] 心动网络 |
+> |      | 2021-12-15~[^H6R8h] hasuhasu |
 > | 发售日 | 2018-06-15[^wiki] :material-apple-ios: :material-android: |
 > |        | 2019-06-20[^wiki] :simple-steam: (:material-microsoft-windows: :material-apple:) :material-nintendo-switch:{title="Nintendo Switch"} |
 > | Steam | [774171](https://store.steampowered.com/app/774171/) |
 >
 > </div>
+
+[^14656]: 绅宝, 《[6月15日开测：女装大佬开发的跑酷音游〈Muse Dash〉全平台开测](https://newgame.17173.com/content/06152018/080014656.shtml)》, 17173, 2018-06-15.（参照 2026-12-26）
 
 _Muse Dash_（喵斯快跑）是 PeroPeroGames 开发的音乐节奏游戏，玩家按着节拍点击屏幕，控制角色打怪物。2018年6月 在手机上发布，2019年6月 移植到电脑和 Switch。[^wiki]
 最初由心动网络发行，2021年12月 改由 PeroPeroGames 旗下的 hasuhasu 运营。[^H6R8h]
