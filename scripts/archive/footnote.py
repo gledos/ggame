@@ -14,6 +14,7 @@ import argparse
 import json
 import re
 import sys
+import subprocess
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -295,8 +296,14 @@ def main() -> None:
     parser.add_argument("--page", type=Path, help="脚注要放入的页面，用来检查标签是否重复")
     parser.add_argument("--related", action="store_true", help="生成「相关链接」提示框里的一行，而不是脚注")
     parser.add_argument("--zotero-only", action="store_true", help="来源仅需存入 Zotero，省略缺少网络存档的提示和附言")
+    parser.add_argument("--copy", action="store_true", help="在 macOS 上复制到剪贴板")
     args = parser.parse_args()
-    print(footnote(args.key, args.attach, args.page, args.related, zotero_only=args.zotero_only))
+    line = footnote(args.key, args.attach, args.page, args.related, zotero_only=args.zotero_only)
+    if args.copy:
+        if sys.platform != "darwin":
+            parser.error("--copy 需要 macOS")
+        subprocess.run(["/usr/bin/pbcopy"], input=line.encode(), check=True, env={"LANG": "en_US.UTF-8"})
+    print(line)
 
 
 if __name__ == "__main__":

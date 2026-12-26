@@ -1,0 +1,14 @@
+{
+  "manifest_version": 2,
+  "name": "ggame 脚注",
+  "version": "1.0.0",
+  "description": "将个人文库中选中的一条资料复制为 ggame Markdown 脚注。",
+  "applications": {
+    "zotero": {
+      "id": "ggame-footnote@ggame.local",
+      "update_url": "https://ggame-footnote.invalid/updates.json",
+      "strict_min_version": "10.0",
+      "strict_max_version": "10.*"
+    }
+  }
+}
