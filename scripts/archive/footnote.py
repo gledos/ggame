@@ -226,7 +226,7 @@ def choose_label(url: str, existing: dict[str, str]) -> tuple[str, bool]:
     return f"{base}-{number}", False
 
 
-def attachment_part(key: str) -> str:
+def attachment_part(key: str, *, zotero_only: bool = False) -> str:
     data, _meta, children = fetch(key)
     title = data.get("title", "").removeprefix("附件：")
     url = data.get("url", "")
@@ -236,12 +236,13 @@ def attachment_part(key: str) -> str:
     links = archive_links(children)
     if links:
         text += "（" + ", ".join(links) + "）"
-    else:
+    elif not zotero_only:
         warn(f"附件「{title}」还没有网络存档。")
     return text
 
 
-def footnote(key: str, attach: list[str], page: Path | None, related: bool = False) -> str:
+def footnote(key: str, attach: list[str], page: Path | None, related: bool = False, *,
+             zotero_only: bool = False) -> str:
     """生成一行脚注；related=True 时生成「相关链接」提示框里的一行（写法与脚注相同，只是没有标签）。"""
     data, meta, children = fetch(key)
     url = data.get("url", "")
@@ -275,10 +276,10 @@ def footnote(key: str, attach: list[str], page: Path | None, related: bool = Fal
     line += "（" + ", ".join([f"参照 {accessed}"] + links) + "）"
 
     if attach:
-        parts = [attachment_part(k) for k in attach]
+        parts = [attachment_part(k, zotero_only=zotero_only) for k in attach]
         line += "附件：" + ("".join("<br>" + part for part in parts) if len(parts) > 1 else parts[0])
 
-    if not links:
+    if not links and not zotero_only:
         status = archive_policy(url)
         if status == ("否", "否"):
             line += "附言：无法保存到 Internet Archive 或 Archive Today。"
@@ -293,8 +294,9 @@ def main() -> None:
     parser.add_argument("--attach", nargs="*", default=[], metavar="KEY", help="网页附件对应的 Zotero 条目 KEY")
     parser.add_argument("--page", type=Path, help="脚注要放入的页面，用来检查标签是否重复")
     parser.add_argument("--related", action="store_true", help="生成「相关链接」提示框里的一行，而不是脚注")
+    parser.add_argument("--zotero-only", action="store_true", help="来源仅需存入 Zotero，省略缺少网络存档的提示和附言")
     args = parser.parse_args()
-    print(footnote(args.key, args.attach, args.page, args.related))
+    print(footnote(args.key, args.attach, args.page, args.related, zotero_only=args.zotero_only))
 
 
 if __name__ == "__main__":

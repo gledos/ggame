@@ -75,7 +75,13 @@
 
 ## 存档与 Zotero
 
-每个来源都存进本地 Zotero，并做网络存档。`scripts/archive/archive.py` 依次做这些事：
+游戏发售日等只需核对出处的资料，可以加 `--zotero-only`。脚本仍会下载原文和附件，保存本地快照并生成脚注。它会跳过 Internet Archive 和 archive.today 的提交及旧快照查询，无需 Internet Archive 密钥。已有的存档链接仍会出现在脚注里。日后用 `footnote.py` 重新生成时也可加 `--zotero-only`，省略缺少网络存档的提示和附言。检查脚注时，注意区分报道发布日期和游戏发售日。
+
+```sh
+uv run scripts/archive/archive.py 原网址 --page docs/game/Minecraft.md --zotero-only
+```
+
+`--skip-at` 只跳过 archive.today。默认情况下，每个来源都存进本地 Zotero，并做网络存档。`scripts/archive/archive.py` 依次做这些事：
 
 1.  用 Internet Archive 的 API 存档。
 2.  下载原网页和存档，比较正文，确认存到的不是验证页、登录页或空白页；拿不准时交给本机的 Qwen 服务判断。
