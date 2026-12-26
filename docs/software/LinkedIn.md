@@ -25,7 +25,7 @@ dateCreated: "2021-03-28T07:09:37"
 > |        | 2021-03-09[^lupd] 暂停新用户注册 |
 > |        | 2021-10-14[^rcl] 宣布年内关闭大陆版 |
 > |        | 2021-12[^lic] 推出「领英职场」 |
-> |        | ~2023-08-09[^lfor] 「领英职场」停运 |
+> |        | <-2023-08-09[^lfor] 「领英职场」停运 |
 > | GFW 状态 | [](https://en.greatfire.org/https/www.linkedin.com "GreatFire，2026-12-23 查询"){.gfw-ok} not blocked |
 >
 > </div>

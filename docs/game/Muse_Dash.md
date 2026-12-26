@@ -21,7 +21,7 @@ dateCreated: "2022-08-31T15:16:29"
 > | 类型 | 音乐节奏 |
 > | 开发 | PeroPeroGames |
 > | 运营 | 2018-06-15[^14656] 心动网络 |
-> |      | 2021-12-15~[^H6R8h] hasuhasu |
+> |      | B(2021-12-15)->[^H6R8h] hasuhasu |
 > | 发售日 | 2018-06-15[^wiki] :material-apple-ios: :material-android: |
 > |        | 2019-06-20[^wiki] :simple-steam: (:material-microsoft-windows: :material-apple:) :material-nintendo-switch:{title="Nintendo Switch"} |
 > | Steam | [774171](https://store.steampowered.com/app/774171/) |
