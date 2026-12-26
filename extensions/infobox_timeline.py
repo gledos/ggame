@@ -6,6 +6,7 @@ from datetime import datetime, timedelta
 from functools import cache
 from xml.etree import ElementTree as ET
 
+from zensical.extensions.emoji import to_svg
 from markdown import Extension
 from markdown.util import HTML_PLACEHOLDER_RE
 from markdown.treeprocessors import Treeprocessor
@@ -26,15 +27,31 @@ class Item:
     value: str
     end: str = ""
     kind: str = "event"
+    date_refs: int = 0
+
+
+def date_footnotes(cell):
+    """Count adjacent references followed by the space before the event."""
+    for count, child in enumerate(cell, 1):
+        if child.tag != "sup" or child.find("a[@class='footnote-ref']") is None:
+            break
+        if child.tail:
+            return count if child.tail.startswith(" ") else 0
+    return 0
 
 
 def parse(cell):
     text = (cell.text or "").lstrip()
+    # Inline Markdown splits 2007-11-19[^jd] 发布 into text, sup and tail.
+    # Leave the tree intact until all continuation rows have been validated.
+    refs = date_footnotes(cell) if len(cell) and re.fullmatch(DATE, text) else 0
     match = PREFIX.match(text)
     # A label may begin with a year, e.g. "2023 年登记资料: ...".
     if re.match(r"^[0-9]{4} +年[^:]*:", text):
         match = None
-    if match and (match["start"] or match["end"]):
+    if refs:
+        item = Item(text, cell[refs - 1].tail.lstrip(" "), date_refs=refs)
+    elif match and (match["start"] or match["end"]):
         start, end = match["start"], match["end"]
         for stamp in (start, end):
             if stamp and stamp != "至今":
@@ -61,7 +78,7 @@ def parse(cell):
                     kind="open" if label.endswith("~") else "event")
     if re.fullmatch(DATE, item.label):
         datetime.strptime(item.label, FORMATS[len(item.label)])
-    if not item.label or not (item.value.strip() or len(cell)):
+    if not item.label or not (item.value.strip() or len(cell) > item.date_refs):
         raise ValueError
     return item
 
@@ -87,7 +104,67 @@ def wiki_targets():
     return targets
 
 
-def content(node, text, cell):
+STORES = {
+    ":simple-steam:": "Steam", ":simple-battledotnet:": "Battle.net",
+    ":custom-site-taptap:": "TapTap", ":simple-appstore:": "App Store",
+    ":simple-epicgames:": "Epic Games Store", ":simple-gogdotcom:": "GOG",
+    ":simple-googleplay:": "Google Play", ":simple-itchdotio:": "itch.io",
+}
+SYSTEMS = {
+    ":material-microsoft-windows:": "Windows", ":material-apple:": "macOS",
+    ":simple-linux:": "Linux", ":material-android:": "Android",
+    ":material-apple-ios:": "iOS",
+}
+ICON_NAMES = STORES | SYSTEMS
+
+
+def timeline_svg(index, shortname, *args):
+    """Remember the shortcode before Zensical replaces it with opaque SVG markup."""
+    icon = to_svg(index, shortname, *args)
+    if shortname in ICON_NAMES:
+        md = args[-1]
+        md.treeprocessors["gg_infobox_timeline"].icons[icon] = shortname
+    return icon
+
+
+def icon_run(body, start, icons, allowed):
+    end = start
+    while end < len(body) and icons.get(body[end]) in allowed:
+        end += 1
+        if (body[end - 1].tail or "").strip():
+            break
+    return end
+
+
+def group_stores(body, icons):
+    """Only consume complete store (system) pairs. Leave other prose intact."""
+    i = 0
+    while i < len(body):
+        split = icon_run(body, i, icons, STORES)
+        if split == i or (body[split - 1].tail or "").strip() != "(":
+            i = max(i + 1, split)
+            continue
+        end = icon_run(body, split, icons, SYSTEMS)
+        tail = (body[end - 1].tail or "").lstrip()
+        if end == split or not tail.startswith(")"):
+            i = split
+            continue
+        group = ET.Element("span", {"class": "gg-store-group"})
+        group.tail = tail[1:]
+        names = []
+        for part, children in (("stores", body[i:split]), ("systems", body[split:end])):
+            row = ET.SubElement(group, "span", {"class": "gg-" + part})
+            for icon in children:
+                icon.tail = None
+                icon.set("title", icon.get("title") or ICON_NAMES[icons[icon]])
+                row.append(icon)
+            names.append("、".join(icon.get("title") for icon in children))
+        ET.SubElement(group, "span", {"class": "gg-platform-name"}).text = f"{names[0]}（{names[1]}）"
+        body[i:end] = [group]
+        i += 1
+
+
+def content(node, text, cell, icons):
     # Move existing inline elements intact, including their tails and footnote IDs.
     body = ET.SubElement(node, "div")
     last = None
@@ -109,20 +186,34 @@ def content(node, text, cell):
     else:
         last.tail = text[pos:]
     body.extend(cell)
+    group_stores(body, icons)
+    # The Markdown exporter strips decorative SVGs. Preserve the accessible
+    # name of a standalone platform icon alongside it in the same text flow.
+    for i in reversed(range(len(body))):
+        icon = body[i]
+        if icon in icons and not icon.get("title") and not (icon.tail or "").strip():
+            icon.set("title", ICON_NAMES[icons[icon]])
+        if "twemoji" in icon.get("class", "").split() and icon.get("title"):
+            name = ET.Element("span", {"class": "gg-platform-name"})
+            name.text = icon.get("title")
+            name.tail, icon.tail = icon.tail, None
+            body.insert(i + 1, name)
 
 
-def stamp(node, label, prefix="", suffix=""):
+def stamp(node, label, *, ending=False, suffix=""):
     line = ET.SubElement(node, "div", {"class": "gg-stamp"})
-    line.text = prefix
     if re.fullmatch(DATE, label):
         time = ET.SubElement(line, "time", datetime=label.replace(" ", "T"))
+        if ending:
+            time.set("aria-label", "结束日期 " + label)
         time.text = label
         time.tail = suffix
     else:
-        line.text += label + suffix
+        line.text = label + suffix
+    return line
 
 
-def timeline(rows, color):
+def timeline(rows, color, icons):
     try:
         items = [parse(row[1]) for row in rows]
     except ValueError:
@@ -138,13 +229,15 @@ def timeline(rows, color):
         node = ET.SubElement(track, "li", {"class": "gg-" + item.kind})
         if item.kind == "open":
             node.set("aria-label", item.label + "，延续中")
-        stamp(node, item.label, "至 " if item.kind == "until" else "",
-              " 至今" if item.end == "至今" else "")
-        content(node, item.value, row[1])
+        line = stamp(node, item.label, ending=item.kind == "until",
+                     suffix=" 至今" if item.end == "至今" else "")
+        if item.date_refs:
+            line.extend(row[1][:item.date_refs])
+            line[-1].tail = None
+        content(node, item.value, row[1][item.date_refs:], icons)
         if item.kind == "span":
             close = ET.SubElement(node, "div", {"class": "gg-until"})
-            stamp(close, item.end)
-            close.find("./div/time").set("aria-label", "结束日期 " + item.end)
+            stamp(close, item.end, ending=True)
             if i + 1 < len(items) and gap(item.end, items[i + 1].label):
                 node.set("data-gap", "")
     cell = rows[0][1]
@@ -154,6 +247,10 @@ def timeline(rows, color):
 
 
 class InfoboxTimeline(Treeprocessor):
+    def __init__(self, md):
+        super().__init__(md)
+        self.icons = {}
+
     def boxes(self, root):
         for box in root.iter():
             if box.tag == "div" and "infobox" in box.get("class", "").split():
@@ -175,6 +272,7 @@ class InfoboxTimeline(Treeprocessor):
             return self.md.htmlStash.rawHtmlBlocks[int(match[1])]
 
     def run(self, root):
+        icons, self.icons = self.icons, {}
         for bodies in self.boxes(root):
             color = 0
             for body in bodies:
@@ -187,7 +285,7 @@ class InfoboxTimeline(Treeprocessor):
                 for rows in groups:
                     if len(rows) < 2 or len(rows[0]) != 2 or not "".join(rows[0][0].itertext()).strip():
                         continue
-                    if timeline(rows, color):
+                    if timeline(rows, color, icons):
                         color = (color + 1) % 4
                         for row in rows[1:]:
                             body.remove(row)
