@@ -6,7 +6,7 @@
 
 看仓库根目录里有没有 `.secrets/` 文件夹。如果当前目录是 git 工作树，看的是主签出：运行 `git rev-parse --path-format=absolute --git-common-dir`，它的上一级文件夹就是主签出。
 
-+   **有**：你在维护者 Lia 的电脑上。先读 [.github/LIA-WORKFLOW.md](.github/LIA-WORKFLOW.md)，按它做；它和本文冲突时（例如运行存档脚本），以它为准。
++   **有**：你在维护者 Lia 的电脑上。先按本机指引读取主签出的 `.secrets/维护要求.md`（如有，只读这个文件，不遍历目录），再读 [.github/LIA-WORKFLOW.md](.github/LIA-WORKFLOW.md)。维护者按该流程写稿、验收和存档。下文的免存档要求适用于外部贡献者。
 +   **没有**：你在帮其他人贡献。按本文和 [贡献指南](CONTRIBUTING.md) 做，**不要**照 .github/LIA-WORKFLOW.md 做：那是 Lia 本机的流程，要用她的密钥、Zotero 和浏览器会话。
 
 ## 构建和检查

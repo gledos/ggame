@@ -9,16 +9,25 @@
 +   `ggame`（主文件夹）：签出 `master`，和 GitHub 保持一致，不在这里改东西。本机设置 `.secrets/`（Internet Archive 密钥、`archive.env`）放在这里，不进 git；`scripts/archive/archive.py` 在工作树里运行时也会到这里找。AGENTS.md 也靠它判断 agent 是否在 Lia 的电脑上，新设备要先建好 `.secrets/`。
 +   `ggame-zensical`（工作树）：固定的工作文件夹，在分支上修改、构建、预览（`site/`、`.cache/` 都在这里）。不要删除或清空这个文件夹。
 +   Lia 用 rebase 方式合并 PR。PR 合并后：
-    1.  在主文件夹拉取 master：`git -C ../ggame pull --ff-only origin master`。
-    2.  在工作树里从最新的 master 开新分支：`git fetch origin && git switch -c 新分支名 origin/master`，再删除已合并的旧分支（`git branch -D 旧分支名`；rebase 合并后提交号会变，`-d` 可能拒绝）。
+    1.  在工作树运行 `G=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")`，按本机要求核对所用渠道的身份，确认主签出在 master 且工作区干净，再运行 `git -C "$G" pull --ff-only origin master`。
+    2.  在工作树里从最新的 master 开新分支：`git fetch origin && git switch -c 新分支名 origin/master`，确认已合并、没有未发布成果、没有别的工作树使用后，再按 Lia 的安排清理旧分支。rebase 合并后提交号会变，不能只看分支名或提交号。
 +   推送和开 PR 前先问 Lia。
+
+同一轮工作在独立任务分支上分批提交，核对完再集中发一个 PR，已有 PR 就更新它。
+不要为每个小改动单独推送。需要让未推送的条目分支跟上 master 时，先确认工作树干净并建好备份分支，
+再 rebase，核对前后差异和本轮各提交。跨批预览可以用临时合并分支，不把预览合并提交带回条目分支。
+并行工作树可能不在主签出旁边。用 `git worktree list` 确认目录和占用情况，别清空或切换别人的工作树。
 
 ## 写条目
 
 动手写之前先读 [写作规范](../docs/mkdocs/写作规范.md) 和 [信息框](../docs/mkdocs/元数据侧边栏.md)；[脚注格式](../docs/mkdocs/脚注格式.md)、[图片和媒体](../docs/mkdocs/图片和媒体.md) 按需要查。写作规则都在那几页，这里只写步骤。
 
+重置前先读完整旧稿、脚注、相关链接和注释，查看 Git 历史，有近期实质修订的先核对差异。
+用[《国际桥牌社》](../docs/video/国际桥牌社.md)对照文风、信息框和引文格式。批量修订还要读本机交接目录的入门和核对清单。
+写稿人亲自阅读适用的规则和样稿。模型可初筛来源，决定说法和引文时要回到原文。
+
 1.  写正文，遵循写作规范。
-2.  每引用一个来源，运行一次存档脚本。它会存档、把来源存进 Zotero，并打印出一行写好的脚注：
+2.  每引用一个**新来源**，运行一次存档脚本。已有来源按下文的旧条目流程处理。它会存档、把来源存进 Zotero，并打印出一行写好的脚注：
 
     ```sh
     uv run scripts/archive/archive.py 原网址 --page docs/路径/页面.md
@@ -26,31 +35,39 @@
 
 3.  把打印出的脚注贴到页面底部，在正文引用处的标点后面写上脚注标签，例如 `……共 26 款。[^cad24]`。
 4.  「相关链接」提示框里的外部链接也用这个脚本，加 `--related`，打印的是写法与脚注相同、但没有标签的一行。
-5.  构建并预览，检查页面和脚注的显示。
+5.  按下文「交稿检查」验收，构建并预览。
 
-**脚注不用手写。** 新页面、新内容的来源可以直接存档，不必先问 Lia。
+**脚注不用手写。** 新页面、新内容的来源可以直接存档，不必先问 Lia。Lia 在看某一页时说「一起存档」，只处理当时那一页。
 
 容易出错的几条：
 
 +   **更新旧条目**：只按现在的规范更新、重置已有条目（改格式、换脚注写法，不加新内容）时，只用条目里已有的链接（多为当时的存档快照）。没有 Lia 的特别说明，不要打开原网址，也不要对旧来源运行 `scripts/archive/archive.py`。条目是照这些快照写的，它们就是证据；原网页可能已经失效、改动或被审查，重新存档只会存下改过的版本或错误页，还会触发 archive.today 的人机验证。补写空白条目、给条目加新内容属于写新内容，照常查找、存档新来源。
 +   **改写旧条目的说法**：旧页写得肯定的事不要改淡，想加「据说」「可能」之前，先把页内全部来源连起来看，只有来源互相矛盾或明显是传闻才加限定。
     来源的日期和旧页不一致时，先想是不是发生过多次：旧日期保留，新日期并列写，来源直接证明旧日期写错才改。转述来源要看上下文，不能只照当事方的说法写。
-+   **完全重置条目**：逐条读脚注和相关链接的正文，核实作者、日期和说法，检查存档是否确实保存了正文。已有历史快照时，保留快照地址并把当时的内容存进 Zotero。缺少存档的来源按上面的流程存档。能支持具体叙述的材料改作句后脚注，剩余的延伸阅读才放进相关链接。只剩标题或验证页时注明缺口，不凭标题补写事实。
++   **完全重置条目**：逐条读脚注和相关链接的正文，核实作者、日期和说法，检查存档是否确实保存了正文。已有历史快照时，保留快照地址并把当时的内容存进 Zotero。确实缺少存档的来源，在完全重置时按上面的流程补存。不要顺手补存其它页面。能支持具体叙述的材料改作句后脚注，剩余的延伸阅读才放进相关链接。只剩标题或验证页时注明缺口，不凭标题补写事实。
+
+## 交稿检查
+
+1.  动笔前记下本批起点提交。写稿时把正文、来源、对应摘句和快照编号一起记在仓库外的批次依据里，核对后保留。不要写进会随网站发布的 HTML 注释。
+2.  对照起点检查标题、摘要、日期、标签、旧说法、来源、引文、图片和内链。逐条看新增的「据说」「可能」「无法确认」及日期变化，结合所有相关来源判断。旧说法在快照里找不到时，先追出处。仍找不到就保留旧记录并交代其依据，不凭空删掉。只改格式时不另开原网页。
+3.  重读整节，检查出处、先后和因果。复核脚注里的帖子、缩进引文和长引语，不能只比对网址。对照[写作规范的相关链接](../docs/mkdocs/写作规范.md#相关链接)区分精选链接和旧页余下的链接。看似无关的原有段落先保留原位，拿不准就记入交接。
+4.  逐页检查信息框、图源、脚注、图片说明和灯箱。运行本机写法、依据、旧来源和引文检查，修完错误，人工判断提示。确认 Zotero 中的附件有正文，记录缺口。
+5.  运行 `./build-preview.sh` 和 `uv run scripts/check_site.py`。多工作树用 `python3 scripts/serve-preview.py --auto`。在桌面和手机宽度查看实际页面，点开内链、脚注及返回链接，检查溢出、遮挡和图片加载。分别报告编辑核对和站点检查结果。
 
 ## 图片、视频等媒体
 
-条目用到的图片、视频、PDF 不进仓库，放在 Cloudflare R2，地址是 `https://media.gledos.science/ggame/<路径>`，路径按条目所在的 `docs/` 目录取。工作目录是 `../ggame-media`（说明见那里的 README.md），rclone remote 为 `r2-gledos:media`。
+条目用到的图片、视频、PDF 不进仓库，放在 Cloudflare R2，地址是 `https://media.gledos.science/ggame/<路径>`，路径按条目所在的 `docs/` 目录取。工作目录是主签出同级的 `ggame-media/`（说明见那里的 README.md），rclone remote 为 `r2-gledos:media`。
 
-1.  原图放进 `ggame-media/files/ggame/<路径>/`。
-2.  图片转 JPEG XL：`./jxl_pick.py 源目录 files/ggame/<路径> --prefix ggame/<路径>/ --manifest manifest.csv`。脚本试几种方案，选体积最小、SSIMULACRA2 不低于 90 的一个；SVG、AVIF、有损 WebP 原样保留。要不要缩小分辨率由 Lia 手动决定。信息框图片例外：缩到 1200 像素宽以内，用 d1，不超过 300 KB。
+1.  原图留在 `ggame-media/sources/ggame/<路径>/`，供上传的文件放进 `ggame-media/files/ggame/<路径>/`。分批协作时先在本机交接目录留存原图、转码结果和清单，预览后由协调者统一处理。
+2.  图片转 JPEG XL：`./jxl_pick.py 源目录 files/ggame/<路径> --prefix ggame/<路径>/ --manifest manifest.csv`。正文截图选达到[画质要求](../docs/mkdocs/图片和媒体.md#信息框图片)的最小文件；SVG、AVIF、有损 WebP 原样保留。要不要缩小分辨率由 Lia 手动决定。信息框图片按同一节的标准单独处理。
 3.  视频转 AV1 + Opus 的 WebM：`./av1_pick.py files/ggame/<路径> --base files/ggame --out files/ggame --prefix ggame/ --manifest manifest.csv`。脚本试几档 CRF，选 VMAF 不低于 93 里体积最小的；AV1 压不过原片时保留原片（码率本来就很低的旧视频常常这样）。
-4.  上传：`./upload.py files/ggame/<路径>`。默认不覆盖已有文件，并写入一年的缓存头；已发布的文件不要原名替换，改了就换个文件名。
+4.  经 Lia 授权发布媒体后，优先用工作目录里的脚本上传：`./upload.py files/ggame/<路径>`。默认不覆盖已有文件，并写入一年的缓存头；已发布的文件不要原名替换，改了就换个文件名。
 5.  页面里直接写完整地址：图片 `![说明](https://media.gledos.science/ggame/…/图.jxl)`，视频 `![type:video](https://media.gledos.science/ggame/…/视频.webm)`。
-6.  把 `ggame-media/manifest.csv` 复制到仓库的 `media/manifest.csv`，随页面一起提交。清单记着每个文件压缩前后的 SHA-256、大小、来源路径和压缩方案。
+6.  核对并同步 `ggame-media/manifest.csv` 到仓库的 `media/manifest.csv`，在 `media/image-sizes.csv` 登记图片宽高。检查差异，避免覆盖其它批次的记录。清单记着每个文件压缩前后的 SHA-256、大小、来源路径和压缩方案。
 
 不支持 JPEG XL 或 AV1 的浏览器由 `docs/js/media-polyfill.js` 处理：它按需加载 jxl-rs-polyfill 和 ogv.js（放在 `media.gledos.science/lib/`，按版本号分目录）。要测试视频回退，在页面地址后加 `?polyfill=force`。
 
-旧图床 Tebi 已经关闭。它的图片大多从 Wayback Machine 找回并上传了；还有 31 张没找到，原图在 Lia 的旧电脑上，页面里仍是 `s3.tebi.io` 的失效链接。
+旧图床 Tebi 已经关闭。多数图片已从 Wayback Machine 找回。处理仍指向 `s3.tebi.io` 的旧链接时，先核对页面和媒体清单，找不到的原图再查 Lia 旧电脑的备份。
 
 ## 处理外部 PR
 
@@ -76,7 +93,11 @@ python3 scripts/archive/machine_lock.py browser -- 命令 参数…
 
 自动识别的作者、网站、日期会列在输出里，不对时加 `--author`、`--site`、`--date`、`--title` 重跑；已经建立的条目和链接不会重复建立。
 
-需要浏览器时用 agent-browser 的 `ggame-archive` 会话（登录状态和 archive.today 的验证都留在里面；curl 和别的浏览器打开 archive.today 会遇到人机验证）。它启动时加载 `~/.agent-browser/extensions/` 里的 Zotero Connector 和 SingleFile。要登录才能看、或拦截脚本的网页（包括返回 403 的 Cloudflare 验证页），`archive.py` 会在这个窗口里打开，停在人机验证时发通知等人完成，再用 SingleFile 存成单个 HTML 文件，附进 Zotero 条目。
+普通公开页面、找图和预览用单独的无窗口会话。只有需要登录或通过验证时才用 agent-browser 的 `ggame-archive` 会话（登录状态和 archive.today 的验证都留在里面；curl 和别的浏览器打开 archive.today 会遇到人机验证）。它启动时加载 `~/.agent-browser/extensions/` 里的 Zotero Connector 和 SingleFile。要登录才能看、或拦截脚本的网页（包括返回 403 的 Cloudflare 验证页），`archive.py` 会在这个窗口里打开，停在人机验证时发通知等人完成，再用 SingleFile 存成单个 HTML 文件，附进 Zotero 条目。
+
+人工操作专用窗口前告诉 Lia，先排队，不另开、关闭或切换标签页。
+遇到人机验证时，确认验证页停在专用标签页再通知 Lia，保留页面给她操作。先处理其它工作，稍后重试原先的读取或存档任务。
+不要因一次验证失败而跳过后续所有来源。重试仍失败的在批次记录注明，不把验证页当作快照。
 
 ### 网络存档
 
