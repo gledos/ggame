@@ -523,3 +523,48 @@ html.no-js :is(.gg-settings-open, .gg-tags__tools) { display: none !important; }
 .gg-history > .gg-span[data-gap]:not(:last-child)::after {
     background: repeating-linear-gradient(var(--rail) 0 .15rem, transparent .15rem .35rem);
 }
+
+/* 贴边的圆形在非整数像素尺寸下也要完整显示。 */
+.md-typeset .infobox .twemoji svg { overflow: visible; }
+
+/* 纯图标的平台名留给读屏和 Markdown 导出。 */
+.gg-history .gg-platform-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* 同一商店组内保持左右两栏，窄屏在组与组之间换行。 */
+.gg-history .gg-store-group {
+    display: inline-flex;
+    align-items: center;
+    /* 与主题的单个 .twemoji 共用基线，底色上下的留白不计入行高。 */
+    vertical-align: text-top;
+    gap: .46em;
+    --group-pad: .13em;
+    padding: var(--group-pad) .54em;
+    margin-block: calc(-1 * var(--group-pad));
+    border-radius: .7em;
+    background: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+.gg-store-group .gg-stores, .gg-store-group .gg-systems {
+    display: inline-flex;
+    align-items: center;
+    gap: .38em;
+}
+.gg-store-group .gg-systems {
+    border-inline-start: 1px solid var(--rail);
+    padding-inline-start: .44em;
+    color: color-mix(in srgb, var(--tone) 72%, currentColor);
+}
+.md-typeset .gg-systems .twemoji {
+    width: 1em;
+    height: 1em;
+}
+.md-typeset .gg-store-group .twemoji svg {
+    width: 100%;
+    height: 100%;
+}
