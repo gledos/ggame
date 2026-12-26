@@ -1,7 +1,7 @@
 ---
 title: 电人N
 description: "《电人N》是日本科幻恐怖漫画。汉化组给第 30 话中出场的一名角色打上了马赛克。盗版漫画网站动漫屋仍屏蔽了这一话。"
-date: "2026-12-26T13:00:05"
+date: "2026-12-26T13:45:31"
 dateCreated: "2022-07-29T08:56:17"
 search_aliases: [電人N]
 ---
@@ -43,8 +43,8 @@ search_aliases: [電人N]
 >
 > ![第 30 话第 1 页，漫画的位置显示「我们将对 电人N漫画 进行屏蔽」](https://media.gledos.science/ggame/book/电人N/dm5截图.webp){ data-footnote="m1299579" }
 
-[^days]: 蔵石ユウ、イナベカズ、田中空, 「[電人N - 蔵石ユウ/イナベカズ/田中空 / ＃１](https://comic-days.com/episode/10834108156645193929)」, コミックDAYS, 2019-04-22.（参照 2026-12-26）
+[^days]: 蔵石ユウ、イナベカズ、田中空, 「[電人N - 蔵石ユウ/イナベカズ/田中空 / ＃１](https://comic-days.com/episode/10834108156645193929)」, コミックDAYS, 2019-04-22.（参照 2026-12-26, [Internet Archive](https://web.archive.org/web/20261226054432/https://comic-days.com/episode/10834108156645193929)）
 
 [^1153047]: 林柏廷, 《[猜猜我是誰？**〇〇〇**{: .mohu }被中國漢化組塗上「馬賽克」](https://www.setn.com/News.aspx?NewsID=1153047)》, 三立新聞網, 2022-07-28.（参照 2022-07-29, [Internet Archive](https://web.archive.org/web/20220729005508/https://www.setn.com/News.aspx?NewsID=1153047)）
 
-[^m1299579]: 《[电人N漫画_第30话](https://www.dm5.cn/m1299579/)》, 动漫屋.（参照 2022-07-29, [Archive Today](https://archive.ph/ceUYH)）附言：「电人N漫画 中有部份章节可能含有暴力、血腥、色情或不当的语言等内容，根据中华电信hinet法律法规，我们将对 电人N漫画 进行屏蔽。给您带来不便，敬请谅解！」
+[^m1299579]: 《[电人N漫画_第30话,_在线漫画阅读_动漫屋](https://www.dm5.cn/m1299579/)》, 动漫屋.（参照 2022-07-29, [Archive Today](https://archive.today/2022.07.29-002628/https://www.dm5.cn/m1299579/ "https://archive.ph/ceUYH")）附言：本站截图中的提示为「电人N漫画 中有部份章节可能含有暴力、血腥、色情或不当的语言等内容，根据中华电信hinet法律法规，我们将对 电人N漫画 进行屏蔽。给您带来不便，敬请谅解！」存档中相应的字样为「根据欧洲法律法规」。
