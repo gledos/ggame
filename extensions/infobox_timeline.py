@@ -14,8 +14,14 @@ from markdown.treeprocessors import Treeprocessor
 from category_listing import DOCS, entry_pages
 
 DATE = r"[0-9]{4}(?:-[0-9]{2}(?:-[0-9]{2}(?: [0-9]{2}:[0-9]{2})?)?)?"
-PREFIX = re.compile(rf"(?P<start>{DATE})?(?:(?P<range>~)(?P<end>{DATE}|至今)?)?(?: +|: *)")
-LABEL = re.compile(r"([^:\n]+): *")
+# NUL cannot occur in an XML text node. Mark references only in a temporary
+# string so a failed row leaves the original elements and backlinks untouched.
+REF = "\0"
+SEPARATOR = rf"{REF}*(?: +|:{REF}* *)"
+PREFIX = re.compile(
+    rf"(?P<start>{DATE})?(?:(?P<before>{REF}*)(?P<range>~)(?P<end>{DATE}|至今)?)?{SEPARATOR}"
+)
+LABEL = re.compile(rf"([^:\n{REF}]+){REF}*:{REF}* *")
 WIKI = re.compile(r"\[\[([^\[\]\n]+)\]\]")
 FORMATS = {4: "%Y", 7: "%Y-%m", 10: "%Y-%m-%d", 16: "%Y-%m-%d %H:%M"}
 LOG = logging.getLogger(__name__)
@@ -28,35 +34,25 @@ class Item:
     end: str = ""
     kind: str = "event"
     date_refs: int = 0
-
-
-def date_footnotes(cell):
-    """Count adjacent references followed by the space before the event."""
-    for count, child in enumerate(cell, 1):
-        if child.tag != "sup" or child.find("a[@class='footnote-ref']") is None:
-            break
-        if child.tail:
-            return count if child.tail.startswith(" ") else 0
-    return 0
+    end_refs: int = 0
 
 
 def parse(cell):
     text = (cell.text or "").lstrip()
-    # Inline Markdown splits 2007-11-19[^jd] 发布 into text, sup and tail.
-    # Leave the tree intact until all continuation rows have been validated.
-    refs = date_footnotes(cell) if len(cell) and re.fullmatch(DATE, text) else 0
+    for child in cell:
+        if child.tag != "sup" or child.find("a[@class='footnote-ref']") is None:
+            break
+        text += REF + (child.tail or "")
     match = PREFIX.match(text)
     # A label may begin with a year, e.g. "2023 年登记资料: ...".
     if re.match(r"^[0-9]{4} +年[^:]*:", text):
         match = None
-    if refs:
-        item = Item(text, cell[refs - 1].tail.lstrip(" "), date_refs=refs)
-    elif match and (match["start"] or match["end"]):
+    if match and (match["start"] or match["end"]):
         start, end = match["start"], match["end"]
         for stamp in (start, end):
             if stamp and stamp != "至今":
                 datetime.strptime(stamp, FORMATS[len(stamp)])
-        value = text[match.end():]
+        value = text[match.end():].split(REF, 1)[0]
         if not start:
             if end == "至今":
                 raise ValueError
@@ -74,11 +70,14 @@ def parse(cell):
         if not match or text[match.end():].startswith("//"):
             raise ValueError
         label = match[1].strip()
-        item = Item(label.removesuffix("~"), text[match.end():],
+        item = Item(label.removesuffix("~"), text[match.end():].split(REF, 1)[0],
                     kind="open" if label.endswith("~") else "event")
     if re.fullmatch(DATE, item.label):
         datetime.strptime(item.label, FORMATS[len(item.label)])
-    if not item.label or not (item.value.strip() or len(cell) > item.date_refs):
+    refs = match[0].count(REF)
+    item.date_refs = len(match["before"]) if item.kind == "span" else refs
+    item.end_refs = refs - item.date_refs
+    if not item.label or not (item.value.strip() or len(cell) > refs):
         raise ValueError
     return item
 
@@ -213,6 +212,12 @@ def stamp(node, label, *, ending=False, suffix=""):
     return line
 
 
+def move_refs(line, refs):
+    if refs:
+        line.extend(refs)
+        line[-1].tail = None
+
+
 def timeline(rows, color, icons):
     try:
         items = [parse(row[1]) for row in rows]
@@ -231,13 +236,13 @@ def timeline(rows, color, icons):
             node.set("aria-label", item.label + "，延续中")
         line = stamp(node, item.label, ending=item.kind == "until",
                      suffix=" 至今" if item.end == "至今" else "")
-        if item.date_refs:
-            line.extend(row[1][:item.date_refs])
-            line[-1].tail = None
-        content(node, item.value, row[1][item.date_refs:], icons)
+        count = item.date_refs + item.end_refs
+        move_refs(line, row[1][:item.date_refs])
+        content(node, item.value, row[1][count:], icons)
         if item.kind == "span":
             close = ET.SubElement(node, "div", {"class": "gg-until"})
-            stamp(close, item.end, ending=True)
+            last = stamp(close, item.end, ending=True)
+            move_refs(last, row[1][item.date_refs:count])
             if i + 1 < len(items) and gap(item.end, items[i + 1].label):
                 node.set("data-gap", "")
     cell = rows[0][1]
