@@ -7,7 +7,9 @@
 用法：
     uv run scripts/archive/archive.py 原网址 --page docs/路径/页面.md [--attach 附件网址 --attach-title 附件标题 ...]
 
-流程（详见 .github/LIA-WORKFLOW.md 的「存档与 Zotero」一节）：
+加 --zotero-only 时，只下载原文和附件、存进 Zotero 并生成脚注，不查找或提交网络存档。
+
+默认流程（详见 .github/LIA-WORKFLOW.md 的「存档与 Zotero」一节）：
 1. 用 Internet Archive 的 Save Page Now API 存档（密钥在 .secrets/ia-s3.env）。
 2. 下载原网页和存档，比较正文；拿不准时交给本机常驻的 Qwen 服务判断。
 3. Internet Archive 存不了新快照时，先沿用它已有的快照；都没有或存不全时，用 agent-browser 打开 archive.today 提交
@@ -742,11 +744,8 @@ def save_to_zotero(source: Source, collection: str, accessed: str, publisher_def
 # ---------------------------------------------------------------- 主流程
 
 
-def process(source: Source, keys: dict, qwen: Qwen, skip_at: bool) -> None:
-    ia_policy, at_policy = footnote_mod.archive_policy(source.url)
-    ia_blocked = ia_policy in ("否", "略")
-    at_blocked = at_policy in ("否", "略")
-
+def download_original(source: Source) -> bool:
+    """下载原文供本地快照和元数据使用，返回原网页是否已失效。"""
     gone = refused = False
     try:
         source.body, source.content_type = fetch(source.url)
@@ -771,6 +770,17 @@ def process(source: Source, keys: dict, qwen: Qwen, skip_at: bool) -> None:
             gone = gone or refused  # 浏览器也被拒绝，archive.today 多半也只会存下错误页
         else:
             source.content_type = "text/html"
+    return gone
+
+
+def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool) -> None:
+    gone = download_original(source)
+    if keys is None:  # --zotero-only 也跳过旧快照查询，包括推文。
+        return
+
+    ia_policy, at_policy = footnote_mod.archive_policy(source.url)
+    ia_blocked = ia_policy in ("否", "略")
+    at_blocked = at_policy in ("否", "略")
 
     if ia_blocked:
         source.notes.append("Internet Archive 存不了这个网站（见 archive_unavailable.txt），跳过")
@@ -848,11 +858,13 @@ def main() -> None:
     parser.add_argument("--skip-at", action="store_true", help="不使用 archive.today")
     parser.add_argument("--no-qwen", action="store_true", help="不使用本地 Qwen")
     parser.add_argument("--related", action="store_true", help="输出「相关链接」提示框里的一行，而不是脚注")
-    parser.add_argument("--no-zotero", action="store_true", help="只存档和核对，不写 Zotero、不生成脚注（测试用）")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--zotero-only", action="store_true", help="只下载原文和附件存进 Zotero 并生成脚注，不查找或提交网络存档")
+    mode.add_argument("--no-zotero", action="store_true", help="只存档和核对，不写 Zotero、不生成脚注（测试用）")
     args = parser.parse_args()
 
-    keys = load_env("ia-s3.env")
-    if not keys.get("IA_ACCESS_KEY"):
+    keys = None if args.zotero_only else load_env("ia-s3.env")
+    if keys is not None and not keys.get("IA_ACCESS_KEY"):
         sys.exit(f"archive.py: 缺少 Internet Archive 密钥（{SECRETS / 'ia-s3.env'}）。")
     qwen = Qwen({} if args.no_qwen else load_env("archive.env"))
     accessed = dt.date.today().isoformat()
@@ -882,14 +894,16 @@ def main() -> None:
     for source in [main_source, *attachments]:
         print(f"\n- {source.title}\n  {source.url}\n  Zotero：{source.key}")
         print(f"  元数据：作者={source.author or '（无）'}；网站={source.site or '（无）'}；日期={source.date or '（无）'}")
-        print(f"  Internet Archive：{source.ia or '（无）'}" + (f"（{source.verdict.reason}）" if source.verdict else ""))
+        if not args.zotero_only:
+            print(f"  Internet Archive：{source.ia or '（无）'}" + (f"（{source.verdict.reason}）" if source.verdict else ""))
         if source.at:
             print(f"  Archive Today：{source.at[0]}（短链 {source.at[1]}）")
         for note in source.notes:
             print(f"  注意：{note}")
     if not args.no_zotero:
         print("\n相关链接：" if args.related else "\n脚注：")
-        print(footnote_mod.footnote(main_source.key, [s.key for s in attachments], args.page, args.related))
+        print(footnote_mod.footnote(main_source.key, [s.key for s in attachments], args.page, args.related,
+                                    zotero_only=args.zotero_only))
     if any(source.mismatch for source in [main_source, *attachments]):
         sys.exit("archive.py: archive.today 的快照和请求的网址对不上，见上面的「注意」。")
 
