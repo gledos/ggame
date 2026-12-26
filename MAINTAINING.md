@@ -18,6 +18,9 @@ python3 scripts/serve-preview.py
 
 ## 页面、搜索和导航
 
+条目排版优先在 `docs/` 里查同类页面，复用提示框、表格、选项卡等已有组件。
+例如给白底截图加画框，直接用[截图提示框](docs/mkdocs/图片和媒体.md#截图)。现有组件解决不了时再考虑新增样式。
+
 新页面开头必填的字段、草稿（文件名以 `_` 开头）的写法见写作规范的「页面开头的字段」。站点默认描述和作者署名在 `mkdocs.yml`，页面级字段优先。摘要也会出现在板块的「最近更新」卡片里；怎么写摘要见 [写作规范](docs/mkdocs/写作规范.md#摘要)。
 
 2026-12-19 起站内搜索改用 Pagefind，正文全部收录。条目里已有的 `{data-search-exclude}` 不再起作用，不用删，也不必再加。
@@ -287,6 +290,8 @@ Firefox（包括安卓上的 Fennec）也不用即时导航，用的是同一个
 `.github/workflows/ci.yml` 对发往 `master` 的 PR 执行构建和产物检查。在 `master` 上推送或手动运行工作流会构建、检查、上传 `site/`，再由 `github-pages` 环境部署同一份产物。发布后检查自定义域名的首页、普通条目、旧链接重定向、搜索和真实 404。发现回归时可在 `master` 撤销问题变更并重新部署。如需退回迁移前的静态版本，可将 Pages 来源切回保留的 `gh-pages` 分支根目录。
 
 ### Cloudflare（Workers 静态资源）
+
+改托管、部署流程或区域设置时，同步更新本节，写明生效范围、验证方法和回滚办法。
 
 网站由 Cloudflare Workers 静态资源提供（2026-12-19 从 GitHub Pages 切换过来）。好处主要是缓存能按文件类型设：带哈希的主题文件、Pagefind 分片和本站的 `css/`、`js/` 缓存一年，HTML 每次向 Cloudflare 确认（没改过只回 304）。发布前 `scripts/strip_comments.py` 去掉 `site/css/`、`site/js/` 里的注释和多余空白（少下载约四成），`docs/` 里的源文件不变，注释照常写；第三方代码的来源和许可要写成 `/*! … */`，才会留在发布的文件里。本站的 `css/`、`js/` 文件名不带哈希，构建时由 `scripts/asset_versions.py` 在引用处加上 `?v=内容哈希`（HTML 里的 `<link>`、`<script>` 和 `@import`，CSS 里引用的 `css/shapes/*.svg`，`search.js` 往 Shadow DOM 里加的样式），内容一变网址就变，上线后浏览器不会把新 HTML 和旧 CSS、JS 混用。漏改的引用会让构建失败。新加的脚本要在页面里另外加载 `css/`、`js/` 的文件时，地址写成字符串常量，相对站点根目录（照 `search.js` 的 `asset("css/…")`），这样构建能找到并改写；`fonts/` 不在其中，换字体时改文件名。压缩算法由区域的压缩规则指定（Cloudflare 后台 → gledos.science → 规则 → 压缩规则，只匹配 ggame.gledos.science）：JS、CSS、JSON 和 `/sitemap*` 用 gzip，其余（HTML、RSS、SVG）用 brotli。免费版默认给支持 zstd 的浏览器发 zstd，但 Cloudflare 实时压缩的档位低，zstd 每种都最大；brotli 对 HTML 比 gzip 小 3–5%，对已压缩过的 JS、CSS 反而大 2–5%。访客到 Cloudflare 这一段自动用后量子混合密钥交换（X25519MLKEM768），不用设置。配置在 `wrangler.jsonc`，缓存头和重定向由构建最后的 `scripts/cloudflare_files.py` 写进 `site/_headers`、`site/_redirects`，不要手改 `site/` 里的这两个文件。Cloudflare 按扩展名给 `.md`（每页的 Markdown 原文）和 `.txt`（`llms.txt` 等）发 `text/markdown`、`text/plain`，不带编码，浏览器会猜错、把中文显示成乱码，所以 `_headers` 给这两类文件写明 `charset=utf-8`；本机预览的 `scripts/serve-preview.py` 也照样设置。
 
