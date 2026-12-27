@@ -368,7 +368,7 @@ rt {
     box-shadow: none;
     background: none;
     font-size: var(--gg-font-body-m);
-    line-height: 1.4;
+    line-height: 1rem;
 }
 
 .md-typeset .infobox table:not([class]) th,
@@ -467,10 +467,11 @@ html.no-js :is(.gg-settings-open, .gg-tags__tools) { display: none !important; }
 .md-typeset .infobox ol.gg-history > li {
     position: relative;
     margin: 0;
-    padding: 0 0 .6rem 1.05rem;
+    padding: 0 0 .6rem 1rem;
 }
 .md-typeset .infobox ol.gg-history > li:last-child { padding-bottom: 0; }
 .md-typeset .infobox ol.gg-history > li:has(> .gg-rail[data-part="tail"]) { padding-bottom: .45rem; }
+.md-typeset .gg-history a.footnote-ref { font-size: var(--gg-font-label-s); }
 .gg-history .gg-stamp {
     font-size: var(--gg-font-label-m);
     line-height: .9rem;
