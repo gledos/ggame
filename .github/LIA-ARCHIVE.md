@@ -6,11 +6,13 @@
 
 每个来源默认都存进本地 Zotero，并做网络存档。`scripts/archive/archive.py` 依次做这些事：
 
-1.  用 Internet Archive 的 API 存档。
-2.  下载原网页和存档，比较正文，确认存到的不是验证页、登录页或空白页；拿不准时交给本机的 Qwen 服务判断。
-3.  Internet Archive 存不了或存不全时，在 agent-browser 的浏览器窗口里提交 archive.today。遇到人机验证会发通知，需要人在窗口里完成。
+1.  下载原网页，先查 Internet Archive 已有的快照。最近三份里有正文对得上的就直接沿用，不再存新的。
+2.  没有合用的旧快照，才用 Internet Archive 的 API 存新的。旧的、新的都要和原网页比较正文，确认不是验证页、登录页或空白页；拿不准时交给本机的 Qwen 服务判断。
+3.  两样都不行时，在 agent-browser 的浏览器窗口里提交 archive.today。遇到人机验证会发通知，需要人在窗口里完成。
 4.  在 Zotero 建文件夹和条目，加本地快照（网页或 PDF）和存档链接。
 5.  打印脚注。
+
+检测结果、网站首页这类会变的网页，要引用当天的样子时加 `--fresh`，跳过旧快照直接存新的。输出提示「旧快照和现在的网页对不上」时，看引用的是哪个时候的内容，引用旧内容就改用旧快照。
 
 几个会话可以同时运行 `archive.py`。浏览器窗口和 Zotero 只有一份，脚本用 `scripts/archive/machine_lock.py` 自动排队，始终在同一个专用标签页（`ggame-archive-tab`）里跳转，不会盖掉别的标签页，也不会每次都把窗口抢到前台。archive.today 的快照会核对原网址，对不上时不采用，并以错误退出。在脚本以外手动操作 `ggame-archive` 窗口时也要排队，把要执行的命令写进一个脚本再运行：
 

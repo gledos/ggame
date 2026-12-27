@@ -10,9 +10,10 @@
 加 --zotero-only 时，只下载原文和附件、存进 Zotero 并生成脚注，不查找或提交网络存档。
 
 默认流程（详见 .github/LIA-ARCHIVE.md）：
-1. 用 Internet Archive 的 Save Page Now API 存档（密钥在 .secrets/ia-s3.env）。
-2. 下载原网页和存档，比较正文；拿不准时交给本机常驻的 Qwen 服务判断。
-3. Internet Archive 存不了新快照时，先沿用它已有的快照；都没有或存不全时，用 agent-browser 打开 archive.today 提交
+1. 下载原网页，先查 Internet Archive 已有的快照，正文对得上就直接沿用，不再存新的（要存当天的样子时加 --fresh）。
+   比较正文时拿不准的，交给本机常驻的 Qwen 服务判断。
+2. 没有合用的旧快照，才用 Internet Archive 的 Save Page Now API 存档（密钥在 .secrets/ia-s3.env），存完同样核对。
+3. 都不行时，用 agent-browser 打开 archive.today 提交
    （原网页已经 4xx 时不提交）；
    遇到人机验证会发通知，等你在窗口里完成。
 4. 在 Zotero 的 ggame_mac/<页面路径> 建条目，加本地快照和存档链接。
@@ -377,16 +378,16 @@ def ia_save(url: str, keys: dict) -> str:
     raise RuntimeError("Internet Archive 存档超时（10 分钟）。")
 
 
-def ia_existing(url: str, today: str = "") -> list[str]:
-    """Internet Archive 里已有的快照（原网站失效、存不了新快照时用），从新到旧，不含今天存的。"""
+def ia_existing(url: str) -> list[str]:
+    """Internet Archive 里已有的快照，从新到旧。查询失败时当作没有。"""
     query = urllib.parse.urlencode({"url": url, "output": "json", "filter": "statuscode:200",
                                     "fl": "timestamp,original", "collapse": "digest"})
     try:
-        body, _ = fetch(f"https://web.archive.org/cdx/search/cdx?{query}", tries=2)
+        body, _ = fetch(f"https://web.archive.org/cdx/search/cdx?{query}", tries=2, timeout=30)
         rows = json.loads(body or b"[]")[1:]
     except (OSError, ValueError):
         return []
-    return [f"https://web.archive.org/web/{t}/{ascii_url(o)}" for t, o in reversed(rows) if not (today and t.startswith(today))]
+    return [f"https://web.archive.org/web/{t}/{ascii_url(o)}" for t, o in reversed(rows)]
 
 
 # 2023年6月30日 起 Twitter 要求登录才能看推文，此后 Internet Archive 基本存不到推文正文。
@@ -793,7 +794,25 @@ def download_original(source: Source) -> bool:
     return gone
 
 
-def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool) -> None:
+def reuse_snapshot(source: Source, candidates: list[str], qwen: Qwen, reason: str, statuses: tuple[str, ...]) -> bool:
+    """逐个核对已有的快照，第一个结论在 statuses 里的就采用。"""
+    for existing in candidates:
+        try:
+            snapshot, snap_type = fetch(ia_raw(existing), tries=2, timeout=30)
+        except OSError:
+            continue
+        verdict = verify(source.body, snapshot, snap_type or source.content_type, qwen)
+        if verdict.status not in statuses:
+            continue
+        source.ia, source.verdict = existing, Verdict(verdict.status, reason + verdict.reason)
+        source.notes.append(f"沿用已有的快照：{existing}")
+        if source.body is None:
+            source.body, source.content_type = snapshot, snap_type
+        return True
+    return False
+
+
+def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh: bool = False) -> None:
     gone = download_original(source)
     if keys is None:  # --zotero-only 也跳过旧快照查询，包括推文。
         return
@@ -804,46 +823,28 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool) -> Non
 
     if ia_blocked:
         source.notes.append("Internet Archive 存不了这个网站（见 archive_unavailable.txt），跳过")
-        for existing in tweet_snapshots(source.url):
-            try:
-                snapshot, snap_type = fetch(ia_raw(existing), tries=2)
-            except OSError:
-                continue
-            verdict = verify(source.body, snapshot, snap_type or source.content_type, qwen)
-            if verdict.status == "incomplete":
-                continue
-            source.ia, source.verdict = existing, Verdict(verdict.status, "推文发布时 Internet Archive 还能存 Twitter，沿用旧快照；" + verdict.reason)
-            source.notes.append(f"沿用推文的旧快照：{existing}")
-            if source.body is None:
-                source.body, source.content_type = snapshot, snap_type
-            break
+        reuse_snapshot(source, tweet_snapshots(source.url), qwen,
+                       "推文发布时 Internet Archive 还能存 Twitter，沿用旧快照；", ("ok", "uncertain"))
     else:
-        try:
-            log(f"Internet Archive：{source.url}")
-            source.ia = ia_save(source.url, keys)
-            snapshot, snap_type = fetch_new_snapshot(source.ia)
-            source.verdict = verify(source.body, snapshot, snap_type or source.content_type, qwen)
-            if source.body is None and source.verdict.status == "ok":
-                source.body, source.content_type = snapshot, snap_type
-        except (RuntimeError, OSError) as error:
-            source.verdict = Verdict("incomplete", str(error))
-        if source.verdict.status == "incomplete":
-            source.notes.append(f"Internet Archive 存档不可用：{source.verdict.reason}")
-            source.ia = ""
-            today = time.strftime("%Y%m%d", time.gmtime())
-            for existing in ia_existing(source.url, today)[:8]:
-                try:
-                    snapshot, snap_type = fetch(ia_raw(existing), tries=2)
-                except OSError:
-                    continue
-                verdict = verify(source.body, snapshot, snap_type or source.content_type, qwen)
-                if verdict.status == "incomplete":
-                    continue
-                source.ia, source.verdict = existing, Verdict(verdict.status, "沿用已有的快照；" + verdict.reason)
-                source.notes.append(f"沿用已有的快照：{existing}")
-                if source.body is None:
+        log(f"Internet Archive 查旧快照：{source.url}")
+        existing = ia_existing(source.url)
+        # 先只看最近几份，正文对得上就不存新的
+        if fresh or not reuse_snapshot(source, existing[:3], qwen, "沿用已有的快照；", ("ok",)):
+            if existing and not fresh:
+                source.notes.append(f"已有的旧快照和现在的网页对不上，改存新的；引用的是旧内容时请手动改用旧快照，最近一份：{existing[0]}")
+            try:
+                log(f"Internet Archive 存新快照：{source.url}")
+                source.ia = ia_save(source.url, keys)
+                snapshot, snap_type = fetch_new_snapshot(source.ia)
+                source.verdict = verify(source.body, snapshot, snap_type or source.content_type, qwen)
+                if source.body is None and source.verdict.status == "ok":
                     source.body, source.content_type = snapshot, snap_type
-                break
+            except (RuntimeError, OSError) as error:
+                source.verdict = Verdict("incomplete", str(error))
+            if source.verdict.status == "incomplete":
+                source.notes.append(f"Internet Archive 存档不可用：{source.verdict.reason}")
+                source.ia = ""
+                reuse_snapshot(source, existing[:8], qwen, "沿用已有的快照；", ("ok", "uncertain"))
 
     needs_at = not source.ia or (source.verdict and source.verdict.status == "uncertain")
     if needs_at and gone:
@@ -876,6 +877,7 @@ def main() -> None:
     parser.add_argument("--date", default="", help="覆盖自动识别的发布日期")
     parser.add_argument("--zotero-folder", help="Zotero 文件夹（ggame_mac 之下），默认按页面路径")
     parser.add_argument("--skip-at", action="store_true", help="不使用 archive.today")
+    parser.add_argument("--fresh", action="store_true", help="不沿用旧快照，直接存新的（检测结果、首页等会变的网页）")
     parser.add_argument("--no-qwen", action="store_true", help="不使用本地 Qwen")
     parser.add_argument("--related", action="store_true", help="输出「相关链接」提示框里的一行，而不是脚注")
     mode = parser.add_mutually_exclusive_group()
@@ -893,7 +895,7 @@ def main() -> None:
     attachments = [Source(u, title) for u, title in zip(args.attach, args.attach_title + [""] * len(args.attach))]
     try:
         for source in [main_source, *attachments]:
-            process(source, keys, qwen, args.skip_at)
+            process(source, keys, qwen, args.skip_at, args.fresh)
         guess_metadata(main_source, qwen)
         for source in attachments:
             source.author = source.author or main_source.author
