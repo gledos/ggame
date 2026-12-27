@@ -51,6 +51,52 @@ def check_drawer(browser, base):
     page.close()
 
 
+def check_search_navigation(browser, base):
+    """搜索结果已改地址，分别模拟请求挂起、响应缺正文和正常慢加载。"""
+    from playwright.sync_api import expect
+
+    target = base + "game/Minecraft.html"
+    for case in ("timeout", "missing", "slow"):
+        page = browser.new_page()
+        page.clock.install()
+        page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
+        pending = []
+        reloads = []
+
+        def intercept(route):
+            if route.request.resource_type == "xhr":
+                pending.append(route)
+            else:
+                if route.request.resource_type == "document":
+                    reloads.append(route.request.url)
+                route.continue_()
+
+        page.route(target, intercept)
+        with page.expect_response("**/sitemap.xml") as sitemap:
+            page.goto(base)
+        sitemap.value.finished()
+        page.keyboard.press("/")
+        page.locator('input[name="search"]').fill("Minecraft")
+        result = page.locator('a[role="option"]').first
+        expect(result).to_have_attribute("href", target)
+        result.click()
+        expect(page.locator(".gg-loading")).to_be_visible()
+        assert len(pending) == 1, case
+        if case == "timeout":
+            page.clock.fast_forward(16000)
+        elif case == "missing":
+            pending[0].fulfill(content_type="text/html", body="<html><body>Busy</body></html>")
+        else:
+            pending[0].continue_()
+        expect(page.locator("article h1")).to_contain_text("Minecraft")
+        if case == "timeout":
+            pending[0].abort()  # 释放测试拦住的旧请求
+        expect(page.locator(".gg-loading, .gg-redacting, .gg-faded")).to_have_count(0)
+        page.clock.fast_forward(16000)
+        assert reloads == ([] if case == "slow" else [target]), (case, reloads)
+        page.close()
+
+
 def main():
     from playwright.sync_api import expect, sync_playwright
 
@@ -131,6 +177,7 @@ def main():
         assert abs(page.evaluate("scrollY") - 3800) <= 1, "刷新后正文跳动"
         assert not errors, errors
         check_drawer(browser, base)
+        check_search_navigation(browser, base)
         browser.close()
 
 
