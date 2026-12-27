@@ -49,7 +49,7 @@ import trafilatura
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import footnote as footnote_mod  # noqa: E402
-from metadata import clean_author, fallback_title, is_domain, missing_fields, site_from_title, url_date
+from metadata import clean_author, decode_html, fallback_title, is_domain, missing_fields, site_from_title, url_date
 import zotero_local as zot  # noqa: E402
 from machine_lock import browser_env, machine_lock  # noqa: E402
 
@@ -146,7 +146,7 @@ def fetch(url: str, headers: dict | None = None, tries: int = 3, timeout: int = 
 
 def looks_blocked(body: bytes) -> bool:
     """下载到的是验证页、登录页之类，而不是正文。"""
-    text = (page_text(body) or body.decode("utf-8", errors="replace")[:5000]).lower()
+    text = (page_text(body) or decode_html(body)[:5000]).lower()
     return len(normalize(text)) < 2000 and any(m in text for m in BLOCK_MARKERS)
 
 
@@ -342,7 +342,7 @@ def is_pdf(body: bytes, content_type: str) -> bool:
 
 def page_text(body: bytes) -> str:
     # 有的网页（中国政府网的页头）中途多写了 </html>，解析器读到那里就停，正文全丢；这两种结束标签本来就可以省略
-    html = re.sub(r"(?i)</(?:html|body)\s*>", "", body.decode("utf-8", errors="replace"))
+    html = re.sub(r"(?i)</(?:html|body)\s*>", "", decode_html(body))
     return trafilatura.extract(html, include_comments=False, include_tables=True, favor_recall=True) or ""
 
 
@@ -442,7 +442,8 @@ def ia_raw(archive_url: str) -> str:
 
 
 def normalize(text: str) -> str:
-    return re.sub(r"\s+", "", text).lower()
+    """去掉空白和引号再比较：同一篇文章前后存的，弯引号和直引号常常不同。"""
+    return re.sub(r"[\s\"'“”‘’「」『』]+", "", text).lower()
 
 
 def coverage(original: str, snapshot: str) -> float:
@@ -684,7 +685,7 @@ def date_in_page(date: str, url: str, html: str) -> bool:
 
 def guess_metadata(source: Source, qwen: Qwen | None) -> None:
     if source.body and not is_pdf(source.body, source.content_type):
-        html = source.body.decode("utf-8", errors="replace")
+        html = decode_html(source.body)
         site_metadata(source, html)
         known_date = source.date  # 手动指定的，或网站专门规则读到的，不用再核对
         domain = ""  # 只读到域名时先留着，找不到网站名再用
@@ -805,8 +806,9 @@ def download_original(source: Source) -> bool:
 
 
 def reuse_snapshot(source: Source, candidates: list[str], qwen: Qwen, reason: str, statuses: tuple[str, ...]) -> bool:
-    """逐个核对已有的快照，第一个结论在 statuses 里的就采用。暂时取不到的（常见 503）隔一会儿再试一次。"""
-    queue, retried = [(url, False) for url in candidates], False
+    """逐个核对已有的快照，第一个结论在 statuses 里的就采用。暂时取不到的（常见 503）隔一会儿再试一次。
+    都没有对上、又有取不到的，用其中最老的一份并注明待核对：Internet Archive 忙的时候存新的也核对不了。"""
+    queue, retried, unreachable = [(url, False) for url in candidates], False, []
     while queue:
         existing, again = queue.pop(0)
         if again and not retried:
@@ -818,7 +820,7 @@ def reuse_snapshot(source: Source, candidates: list[str], qwen: Qwen, reason: st
             if isinstance(error, urllib.error.HTTPError):  # 4xx：这份快照本身有问题，重试没用
                 continue
             if again:
-                source.notes.append(f"这份旧快照暂时取不到，没有核对：{existing}")
+                unreachable.append(existing)
             else:
                 queue.append((existing, True))
             continue
@@ -829,6 +831,10 @@ def reuse_snapshot(source: Source, candidates: list[str], qwen: Qwen, reason: st
         source.notes.append(f"沿用已有的快照：{existing}")
         if source.body is None:
             source.body, source.content_type = snapshot, snap_type
+        return True
+    if unreachable:
+        source.ia, source.verdict = unreachable[0], Verdict("unchecked", "沿用已有的快照，但暂时取不到，没有核对正文")
+        source.notes.append(f"过一会儿打开看一下有没有所引的内容，没有就加 --fresh 重跑：{source.ia}")
         return True
     return False
 
@@ -852,7 +858,7 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
         # 越老的越接近发布时的样子。最老的几份常是验证页时，再试最新的一份；对得上就不存新的
         if fresh or not reuse_snapshot(source, list(dict.fromkeys(existing[:3] + existing[-1:])), qwen, "沿用已有的快照；", ("ok",)):
             if existing and not fresh:
-                source.notes.append(f"已有的旧快照对不上现在的网页，或暂时取不到，改存新的；引用的是旧内容时请手动改用旧快照：最老 {existing[0]} 最新 {existing[-1]}")
+                source.notes.append(f"已有的旧快照对不上现在的网页，改存新的；引用的是旧内容时请手动改用旧快照：最老 {existing[0]} 最新 {existing[-1]}")
             try:
                 log(f"Internet Archive 存新快照：{source.url}")
                 source.ia = ia_save(source.url, keys)
@@ -861,8 +867,10 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
                 if source.body is None and source.verdict.status == "ok":
                     source.body, source.content_type = snapshot, snap_type
             except SnapshotUnreachable as error:
-                source.verdict = Verdict("unchecked", str(error))
-                source.notes.append(f"过一会儿打开看一下存全了没有：{source.ia}")
+                moved = comparable_url(re.sub(r"^https://web\.archive\.org/web/\d+/", "", source.ia)) != comparable_url(source.url)
+                source.verdict = Verdict("incomplete", "存到了别的网址，又没法核对") if moved else Verdict("unchecked", str(error))
+                if not moved:
+                    source.notes.append(f"过一会儿打开看一下存全了没有：{source.ia}")
             except (RuntimeError, OSError) as error:
                 source.verdict = Verdict("incomplete", str(error))
             if source.verdict.status == "incomplete":
