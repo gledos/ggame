@@ -9,7 +9,8 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
-from unittest.mock import patch
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
 import archive
 import footnote
@@ -59,6 +60,38 @@ class Metadata(unittest.TestCase):
         with patch.object(zot, "find_item", return_value=item | changes), patch.object(zot, "_request") as req:
             archive.save_to_zotero(source, "folder", "2025-01-01")
             req.assert_not_called()
+
+    def test_clean_author(self):
+        for raw, want in (("作者： 甲", "甲"), ("文／乙", "乙"), ("记者:丙", "丙"), ("作者; 丁", "丁"), ("文心", "文心"), ("作者协会", "作者协会")):
+            self.assertEqual(metadata.clean_author(raw), want)
+
+    def test_domain_and_title_site(self):
+        url = "https://www.example.org/news/1"
+        for site, want in (("example.org", True), ("www.example.org", True), ("示例网", False), ("Other.com", False)):
+            self.assertEqual(metadata.is_domain(site, url), want, site)
+        self.assertTrue(metadata.is_domain("example.org", "https://m.example.org/1"))
+        for full, want in (("标题 - 示例网", "示例网"), ("标题_栏目_示例网", ""), ("别的标题 - 示例网", ""), ("标题", "")):
+            self.assertEqual(metadata.site_from_title(f"<title>{full}</title>", "标题"), want, full)
+
+    def guess(self, title, qwen=None, **known):
+        source = archive.Source(self.url, body=f"<html><title>{title}</title></html>".encode(), **known)
+        found = SimpleNamespace(title="标题", author="作者： 甲", sitename="example.org", date=None)
+        with patch.object(archive.trafilatura, "extract_metadata", return_value=found):
+            archive.guess_metadata(source, qwen)
+        return source
+
+    def test_guess_site(self):
+        qwen = Mock()
+        qwen.available.return_value = True
+        qwen.ask.return_value = {"site": "模型认出的网站"}
+        source = self.guess("标题 - 示例网")
+        self.assertEqual((source.author, source.site), ("甲", "示例网"))
+        self.assertEqual(self.guess("标题", qwen).site, "模型认出的网站")
+        source = self.guess("标题")
+        self.assertEqual(source.site, "example.org")
+        self.assertTrue(any("--site" in note for note in source.notes))
+        source = self.guess("标题 - 示例网", author="作者：手写", site="example.org")
+        self.assertEqual((source.author, source.site), ("作者：手写", "example.org"))
 
     def test_copy(self):
         with patch.object(sys, "argv", ["footnote.py", "TEST", "--copy"]), patch.object(sys, "platform", "darwin"), \

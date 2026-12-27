@@ -48,7 +48,7 @@ import trafilatura
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import footnote as footnote_mod  # noqa: E402
-from metadata import missing_fields, fallback_title
+from metadata import clean_author, fallback_title, is_domain, missing_fields, site_from_title
 import zotero_local as zot  # noqa: E402
 from machine_lock import browser_env, machine_lock  # noqa: E402
 
@@ -677,11 +677,15 @@ def guess_metadata(source: Source, qwen: Qwen | None) -> None:
         html = source.body.decode("utf-8", errors="replace")
         site_metadata(source, html)
         known_date = source.date  # 手动指定的，或网站专门规则读到的，不用再核对
+        domain = ""  # 只读到域名时先留着，找不到网站名再用
         meta = trafilatura.extract_metadata(html)
         if meta:
             source.title = source.title or (meta.title or "")
-            source.author = source.author or (meta.author or "")
-            source.site = source.site or (meta.sitename or "")
+            source.author = source.author or clean_author(meta.author or "")
+            found = meta.sitename or ""
+            if is_domain(found, source.url):
+                domain, found = found, site_from_title(html, source.title)
+            source.site = source.site or found
             if not source.date and meta.date and date_in_page(meta.date, source.url, html):
                 source.date = meta.date
         if qwen and not (source.author and source.site and source.date) and qwen.available():
@@ -693,11 +697,14 @@ def guess_metadata(source: Source, qwen: Qwen | None) -> None:
                     + page_text(source.body)[:3000],
                 )
                 source.title = source.title or str(answer.get("title") or "")
-                source.author = source.author or str(answer.get("author") or "")
+                source.author = source.author or clean_author(str(answer.get("author") or ""))
                 source.site = source.site or str(answer.get("site") or "")
                 source.date = source.date or str(answer.get("date") or "")
             except (OSError, ValueError, KeyError) as error:
                 source.notes.append(f"Qwen 提取元数据失败：{error}")
+        if not source.site and domain:
+            source.site = domain
+            source.notes.append(f"没有识别到网站名，先用域名 {domain}；可用 --site 指定")
         if source.date and source.date != known_date and not date_in_page(source.date, source.url, html):
             source.notes.append(f"识别到的日期 {source.date} 在网页里找不到依据，没有采用")
             source.date = ""
