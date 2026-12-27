@@ -50,7 +50,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import footnote as footnote_mod  # noqa: E402
 from metadata import missing_fields, fallback_title
 import zotero_local as zot  # noqa: E402
-from machine_lock import machine_lock  # noqa: E402
+from machine_lock import browser_env, machine_lock  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -208,7 +208,9 @@ class BrowserTab:
             time.sleep(10)
         try:
             if not any(t.get("label") == self.label for t in self._tabs()):
-                self._command("tab", "new", "--label", self.label, "about:blank", options=launch_options(), timeout=120)
+                # 窗口已经开着时不再带启动参数：和原来的不同会重启浏览器，关掉 Lia 打开的网页
+                options = None if self._running() else launch_options()
+                self._command("tab", "new", "--label", self.label, "about:blank", options=options, timeout=120)
                 if not any(t.get("label") == self.label for t in self._tabs()):
                     raise RuntimeError("agent-browser 没能打开新标签页")
             self.open("about:blank")  # 上次可能中途退出，别把留下的网页当成这次的
@@ -244,7 +246,7 @@ class BrowserTab:
 
     def _command(self, *args: str, options: list[str] | None = None, stdin: str | None = None, timeout: int = 90):
         result = subprocess.run(["agent-browser", "--session", AB_SESSION, "--json", *(options or []), *args],
-                                input=stdin, capture_output=True, text=True, timeout=timeout)
+                                input=stdin, capture_output=True, text=True, timeout=timeout, env=browser_env())
         try:
             answer = json.loads(result.stdout)
         except ValueError:
@@ -253,10 +255,14 @@ class BrowserTab:
             raise RuntimeError(f"agent-browser {args[0]} 失败：{str(answer.get('error') or result.stderr or result.stdout)[:200]}")
         return answer.get("data") or {}
 
+    @staticmethod
+    def _running() -> bool:
+        listed = subprocess.run(["agent-browser", "session", "list"], capture_output=True, text=True, timeout=30,
+                                env=browser_env()).stdout
+        return AB_SESSION in listed.split()
+
     def _tabs(self) -> list[dict]:
-        # 窗口没开时不要为了列标签页去启动它（那样会缺启动参数）
-        listed = subprocess.run(["agent-browser", "session", "list"], capture_output=True, text=True, timeout=30).stdout
-        if AB_SESSION not in listed.split():
+        if not self._running():  # 窗口没开时不要为了列标签页去启动它（那样会缺启动参数）
             return []
         return self._command("tab", "list").get("tabs") or []
 

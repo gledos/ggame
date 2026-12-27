@@ -18,6 +18,8 @@
 python3 scripts/archive/machine_lock.py browser -- 命令 参数…
 ```
 
+不要绕过它直接对 `ggame-archive` 运行 `agent-browser`，列标签页也不行。代理变量或启动参数和窗口启动时不同，agent-browser 就会重启浏览器，关掉已经打开的网页。上面的命令会去掉代理变量，自己也不要另加 `--headed`、`--profile`、`--proxy`。
+
 发布日期只在网页或网址里找得到依据时才采用，否则留空并提醒，需要时用 `--date` 指定。
 
 自动识别的作者、网站、日期会列在输出里，不对时加 `--author`、`--site`、`--date`、`--title` 重跑；已经建立的条目和链接不会重复建立。
