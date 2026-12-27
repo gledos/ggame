@@ -3,6 +3,7 @@
 python3 scripts/editorial/rules.py 影视      写作规范、脚注常用部分和信息框（只印这一类的字段）
                                              类型：游戏 公司 网站 软件 人物 影视 书籍 音乐 播客 法规
 python3 scripts/editorial/rules.py --轻改    改错字、链接、格式时够用的部分
+python3 scripts/editorial/rules.py --新建    标题和文件名、开头字段、草稿、分类首页
 python3 scripts/editorial/rules.py --脚注    脚注格式全页
 python3 scripts/editorial/rules.py --媒体    选标志和封面，图片、视频、音频的写法
 python3 scripts/editorial/rules.py --字数    必读的篇幅，超过上限时退出码为 1
@@ -32,9 +33,10 @@ if '--字数' in A:
     for k,v in size.items(): print(f'{k}　{v}／{LIMIT[k]} 字'+('　超过上限' if v>LIMIT[k] else ''))
     sys.exit(any(v>LIMIT[k] for k,v in size.items()))
 if '--轻改' in A: out(pick(D+'写作规范.md',('通用','日期','标点和 Markdown','链接','更新时间'))+pick(D+'脚注格式.md',('脚注标签的位置',))); sys.exit()
+if '--新建' in A: out(pick(D+'新建页面.md',skip=('简介',))); sys.exit()
 if '--脚注' in A: out(pick(D+'脚注格式.md')); sys.exit()
-BOX=D+'元数据侧边栏.md'; SK={'简介','图片','标志、封面的下载网站'}
-if '--媒体' in A: out(pick(BOX,('图片','标志、封面的下载网站'))+pick(D+'图片和媒体.md',skip=('简介',))); sys.exit()
+BOX=D+'元数据侧边栏.md'; SK={'简介','图片'}
+if '--媒体' in A: out(pick(BOX,('图片',))+pick(D+'图片和媒体.md',skip=('简介',))); sys.exit()
 kind=A[0] if A else ''
 rows=[l for l in open(BOX,encoding='utf-8') if l.startswith('| ') and '名称、' in l or re.match(r'\| (书籍|法规)',l)]
 if kind:
@@ -44,5 +46,5 @@ if kind:
     if kind not in ('网站','平台'): SK|={'GFW 状态'}
 B='\n\n'.join(pick(BOX,skip=SK))
 if kind: B=''.join(l for l in B.splitlines(True) if l not in rows or kind in l.split('|')[1])
-out(pick(D+'写作规范.md',skip=('简介','草稿'))+pick(D+'脚注格式.md',('脚注标签的位置','搜索和实测'))+['# 信息框\n\n'+B])
-print('\n（没有印：要放图片、视频、音频时看 --媒体，脚注细则看 --脚注'+('' if kind else '；加条目类型可以少印信息框')+'）')
+out(pick(D+'写作规范.md',skip=('简介','新建页面'))+pick(D+'脚注格式.md',('脚注标签的位置','搜索和实测'))+['# 信息框\n\n'+B])
+print('\n（没有印：新建条目看 --新建，要放图片、视频、音频时看 --媒体，脚注细则看 --脚注'+('' if kind else '；加条目类型可以少印信息框')+'）')
