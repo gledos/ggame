@@ -72,6 +72,9 @@ function ggFootnotes(root, mount) {
         // 淡出时主题已清除 aria-controls，仍需能找到旧弹窗。
         if (ref !== current) return;
         dialog = node;
+        const gap = document.createElement("span");
+        gap.className = "gg-footnote-gap";
+        node.append(gap);
         document.body.append(node);
       }) : x);
     }
