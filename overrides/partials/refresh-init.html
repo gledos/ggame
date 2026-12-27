@@ -1,6 +1,6 @@
 {#- 刷新时不闪动（说明见 maintaining/页面加载和导航.md「刷新时的首屏状态」）：离开页面时记下侧栏和页头的样子，刷新后在画出来之前原样放回去。
     之后主题照常接管，算出来的位置相同，所以看不到跳动。主题改了类名时这里只是失效，不影响页面。
-    main.html 在页尾、主题启动前调用 ggRestore()。html[data-gg-untouched] 的样式在 css/base.css。 -#}
+    桌面在绘制前恢复，main.html 在页尾调用 ggRestore() 兜底。html[data-gg-untouched] 的样式在 css/base.css。 -#}
 <script>
 (() => {
   const root = document.documentElement, key = "gg-refresh";
@@ -8,10 +8,29 @@
   const toc = () => [...document.querySelectorAll(".md-sidebar--secondary .md-nav__link")];
   const title = () => document.querySelector(".md-header__title");
 
+  const desktop = matchMedia("(min-width: 76.25em)");
+  const current = () => document.querySelector(".md-sidebar--primary a.md-nav__link--active[href]");
+
+  // 左栏补全后 scrollTop 会变，记当前项相对滚动容器的位置。
+  // pagehide 时读取尺寸会强制长文重新布局。只监听左栏自身的滚动，正文滚动时不用量。
+  const offsets = new WeakMap();
+  function remember() {
+    if (!desktop.matches) return;
+    const link = this.querySelector("a.md-nav__link--active[href]");
+    if (link?.clientHeight) offsets.set(link, link.getBoundingClientRect().top - this.getBoundingClientRect().top);
+  }
+  addEventListener("DOMContentLoaded", () => {
+    const watch = () => document.querySelector(".md-sidebar--primary .md-sidebar__scrollwrap")
+      ?.addEventListener("scroll", remember, { passive: true });
+    if (window.document$) window.document$.subscribe(watch);
+    else watch();
+  }, { once: true });
+
   addEventListener("pagehide", () => {
     const state = {
       page: location.pathname, width: innerWidth, height: innerHeight,
       title: title()?.classList.contains("md-header__title--active"),
+      offset: desktop.matches ? offsets.get(current()) : undefined,
       toc: toc().map(link => link.className),
       bars: bars().map(bar => [bar.style.top, bar.firstElementChild.style.height]),
     };
@@ -37,22 +56,43 @@
     root.removeAttribute("data-gg-untouched");
   }, { passive: true });
 
+  if (performance.getEntriesByType("navigation")[0]?.type !== "reload") return;
+  let state;
+  try { state = JSON.parse(sessionStorage.getItem(key)); } catch {}
+  if (state?.page !== location.pathname || state.width !== innerWidth || state.height !== innerHeight) return;
+
+  // 在正文解析之前就切换样式，避免整篇重新计算。
+  if (desktop.matches) root.classList.replace("no-js", "js");
   window.ggRestore = () => {
-    if (performance.getEntriesByType("navigation")[0]?.type !== "reload" || window.document$) return;
-    let state;
-    try { state = JSON.parse(sessionStorage.getItem(key)); } catch {}
-    if (state?.page !== location.pathname || state.width !== innerWidth || state.height !== innerHeight) return;
-    root.classList.replace("no-js", "js");
+    delete window.ggRestore;
+    if (window.document$ || state.width !== innerWidth || state.height !== innerHeight) return;
+    if (!desktop.matches) root.classList.replace("no-js", "js");
     title()?.classList.toggle("md-header__title--active", !!state.title);
     toc().forEach((link, i) => { if (state.toc[i]) link.className = state.toc[i]; });
     bars().forEach((bar, i) => {
       const [top, height] = state.bars[i] || [], wrap = bar.firstElementChild;
       bar.style.top = top;
       wrap.style.height = height;
+      if (bar.matches(".md-sidebar--primary") && Number.isFinite(state.offset)) {
+        const link = current();
+        if (link?.clientHeight) {
+          wrap.scrollTop += link.getBoundingClientRect().top - wrap.getBoundingClientRect().top - state.offset;
+          offsets.set(link, state.offset);
+          wrap.setAttribute("data-gg-restored", "");
+          return;
+        }
+      }
       // 和主题一样，把当前项滚到中间
       for (const link of bar.querySelectorAll(".md-nav__link--active[href]"))
         if (link.clientHeight) wrap.scrollTop = link.offsetTop - wrap.offsetTop - wrap.offsetHeight / 2;
     });
   };
+
+  // 长文可能分多帧解析。看到正文容器就说明两侧导航已齐，赶在这一帧画出前恢复。
+  if (desktop.matches) requestAnimationFrame(function restoreBeforePaint() {
+    if (!window.ggRestore) return;
+    if (document.querySelector(".md-content")) window.ggRestore();
+    else if (document.readyState === "loading") requestAnimationFrame(restoreBeforePaint);
+  });
 })();
 </script>
