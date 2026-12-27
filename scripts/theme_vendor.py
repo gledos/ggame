@@ -50,6 +50,9 @@ def patch_theme(text: str) -> str:
         raise SystemExit(f"主题脚本已变化，未应用本地补丁。{hint}")
     for before, after in (
         (LIGHTBOX, ""),
+        # 刷新已还原左栏时跳过第一次居中，后续挂载照常处理。
+        ('f.scrollTo({top:p-d/2})',
+         'f.hasAttribute("data-gg-restored")?f.removeAttribute("data-gg-restored"):f.scrollTo({top:p-d/2})'),
         # 正文链接使用 ~，站点地图写成 %7E。只在导航查找表里给同一地址增加别名。
         ('r.set(`${c[0]}`,c);',
          'r.set(`${c[0]}`,c);if(c[0].href.includes("%7E"))r.set(c[0].href.replace(/%7E/g,"~"),c);'),

@@ -64,6 +64,24 @@ def main():
         ref.dispatch_event("touchend")
         ref.blur()
         expect(tip).to_have_count(0)
+        # 先滚正文，再单独移动左栏。重载并补全导航后，当前项不应被主题重新居中。
+        page.evaluate("window.scrollTo(0, 3800)")
+        header = page.locator(".md-header__title--active")
+        expect(header).to_be_visible()
+        active = page.locator(".md-sidebar--primary a.md-nav__link--active:visible").first
+        expect(page.locator("ul[data-gg-lo]")).to_have_count(0)
+        active.evaluate("""el => new Promise(resolve => {
+            const wrap = el.closest('.md-sidebar__scrollwrap')
+            wrap.addEventListener('scroll', () => resolve(), {once:true})
+            wrap.scrollTop += 80
+        })""")
+        before = active.bounding_box()["y"]
+        page.reload()
+        expect(header).to_be_visible()
+        expect(page.locator("ul[data-gg-lo]")).to_have_count(0)
+        expect(page.locator(".md-top")).to_be_hidden()
+        assert abs(active.bounding_box()["y"] - before) <= 1, "刷新后左侧导航跳动"
+        assert abs(page.evaluate("scrollY") - 3800) <= 1, "刷新后正文跳动"
         assert not errors, errors
         browser.close()
 
