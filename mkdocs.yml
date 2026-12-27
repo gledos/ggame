@@ -416,21 +416,21 @@ extra_javascript:
 - js/sidebar-wrap.js
 - js/nav-lazy.js               # 侧栏导航按需补全、就地展开文件夹（数据在 site/nav/）
 - js/heimu.js                  # 黑幕：点击揭开、再点盖上（样式在 css/transition.css）
-- js/search.js                 # 站内搜索（Pagefind），说明见 MAINTAINING.md
+- js/search.js                 # 站内搜索（Pagefind），说明见 maintaining/搜索.md
 - js/random.js                 # 首页「随便看一篇」：从 sitemap.xml 随机挑一篇条目
 - js/back-top.js               # 回到顶部的滚动动效
 - js/same-anchor.js          # 页内锚点：再点一次也滚过去；直接打开时不停在页首
 - js/toc.js                    # 窄屏与阅读模式的浮动目录
 - js/code-emoji.js             # 等宽区域里每组 Emoji 占一个汉字宽
 - js/tags.js                   # 标签页的排序和筛选，标出网址指向的标签（页面内容构建时已生成好）
-- js/timeline-filter.js        # 条目里的时间线筛选（technology/WAPI.md），写法见 MAINTAINING.md
+- js/timeline-filter.js        # 条目里的时间线筛选（technology/WAPI.md），写法见 maintaining/条目组件.md
 - js/ripple.js                 # 按住水波纹，只在按下时运行；要加组件改脚本里的 HOSTS
 - js/image-compare.js          # 页面里有图像比较滑块时才加载 img-comparison-slider，写法见 docs/mkdocs/图像比较滑块.md
-- js/image-viewer.js           # 图片查看器：放大、前后对照、AI 增强，说明见 MAINTAINING.md
-- js/video.js                  # .gg-video：点了封面才连接 YouTube，说明见 MAINTAINING.md
-- js/audio.js                  # .gg-audio：播客、音乐的播放器和同步转录稿，说明见 MAINTAINING.md
-- js/context-notes.js         # 背景说明 > [!context]-：换页后的展开、设置开关和首次提示，说明见 MAINTAINING.md
-- js/details-toggle.js         # 「全部展开 / 全部收起」：一次开合一节里的提示框，写法见 MAINTAINING.md
+- js/image-viewer.js           # 图片查看器：放大、前后对照、AI 增强，说明见 maintaining/图片和媒体.md
+- js/video.js                  # .gg-video：点了封面才连接 YouTube，说明见 maintaining/图片和媒体.md
+- js/audio.js                  # .gg-audio：播客、音乐的播放器和同步转录稿，说明见 maintaining/图片和媒体.md
+- js/context-notes.js         # 背景说明 > [!context]-：换页后的展开、设置开关和首次提示，说明见 maintaining/条目组件.md
+- js/details-toggle.js         # 「全部展开 / 全部收起」：一次开合一节里的提示框，写法见 maintaining/条目组件.md
 - js/media-polyfill.js         # JPEG XL、AV1 视频的回退（jxl-rs-polyfill、ogv.js，放在 media.gledos.science/lib/）
 - js/lightbox-footnotes.js    # 灯箱说明里的图片来源脚注
 - js/a11y.js                  # 键盘和读屏软件：抽屉、灯箱的焦点，换页和筛选结果的播报

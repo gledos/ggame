@@ -6,7 +6,7 @@
      两头各放一个「还有 N 项」的链接指向文件夹首页（首页的条目清单列着全部条目）；
      js/nav-lazy.js 再从 site/nav/*.json 把省掉的条目补回来。没有 JS 的访客和爬虫照样能用这些链接。
   3. 读屏软件：展开下一层的 label 当按钮用，写明名称和展开状态（js/a11y.js 更新）；当前页的链接加 aria-current。
-  升级 Zensical 后要和新版的同名文件对比，见 MAINTAINING.md 的「升级 Zensical」。
+  升级 Zensical 后要和新版的同名文件对比，见 maintaining/升级Zensical.md。
 -#}
 
 {% macro render_status(nav_item, type) %}

@@ -126,7 +126,7 @@ def check_nav(page, file, cache, errors):
         return
     nav = SideNav()
     nav.feed(text[start:end if end > 0 else None])
-    hint = "（侧栏模板 overrides/partials/nav-item.html 和目录数据 nav-data.html 不一致，见 MAINTAINING.md 的「侧栏导航按需加载」）"
+    hint = "（侧栏模板 overrides/partials/nav-item.html 和目录数据 nav-data.html 不一致，见 maintaining/页面加载和导航.md 的「侧栏导航按需加载」）"
     for path, title, href in nav.folders:
         node = nav_node(cache, path)
         if not node or "c" not in node:

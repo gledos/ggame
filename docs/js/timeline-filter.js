@@ -1,4 +1,4 @@
-// 条目里的时间线筛选（目前用在 technology/WAPI.md）。写法见 MAINTAINING.md「时间线筛选」。
+// 条目里的时间线筛选（目前用在 technology/WAPI.md）。写法见 maintaining/条目组件.md「时间线筛选」。
 //
 // 页面里的写法：
 // - 时间线的每一段带 .tl 和它所属的专题，例如 {: .tl .mii .iwncomm }；没有专题的只写 .tl，只在「全部」里显示。

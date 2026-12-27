@@ -166,7 +166,7 @@ def player(body: str, number: int) -> str:
     cover = f'<div class="gg-audio__cover">{picture}</div>' if img else ""
     total = clock(length)
     opening = names[0] if chapters and not chapters[0] else ""  # 开头那一章的名字先写好，免得页面打开后才冒出来
-    # 媒体域名上带 ?download 的地址，Cloudflare 会让浏览器保存文件，不在标签页里播放（见 MAINTAINING.md）
+    # 媒体域名上带 ?download 的地址，Cloudflare 会让浏览器保存文件，不在标签页里播放（见 maintaining/发布.md）
     save = f'href="{href}?download"' if href.startswith(MEDIA) and "?" not in href else f'href="{href}" target="_blank" rel="noopener"'
     group = f'<div class="gg-button-group gg-button-group--s gg-audio__toggles">{"".join(toggles)}</div>' if toggles else ""
     return (
