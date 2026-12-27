@@ -74,6 +74,29 @@ def valid_name(value: str) -> bool:
         r"[\[\]<>|{}*\\]|〇〇|佚名|匿名作者|作者不详|^未知$|^无$|^\d{4}(-\d\d)?$|https?://|[\r\n]", value))
 
 
+def clean_author(value: str) -> str:
+    """去掉作者名前的「作者：」「文／」等标示。识别库会把有的冒号改成分号。"""
+    return re.sub(r"^\s*(?:(?:本文)?作者|记者|撰文|文)\s*[:：;；/／]\s*", "", value).strip()
+
+
+def is_domain(site: str, url: str) -> bool:
+    """识别库读不到网站名时会填域名。只认这个网址自己的域名或上级域名。"""
+    name = site.strip().lower().removeprefix("www.")
+    host = (urllib.parse.urlsplit(url).hostname or "").lower().removeprefix("www.")
+    return "." in name and (host == name or host.endswith("." + name))
+
+
+def site_from_title(page: str, title: str) -> str:
+    """从 <title> 的「文章标题 - 网站名」里取网站名，前半必须与文章标题完全相同。"""
+    match = re.search(r"<title\b[^>]*>(.*?)</title\s*>", page, re.I | re.S)
+    full, title = clean(match[1]) if match else "", clean(title)
+    if not title or not full.startswith(title):
+        return ""
+    # 只剩一段才是网站名，「标题_栏目_网站」分不清哪段是，不取
+    rest = re.fullmatch(r"\s*[-–—_|｜]+\s*([^-–—_|｜]+)", full[len(title):])
+    return rest[1].strip() if rest and valid_name(rest[1]) and len(rest[1].strip()) <= 35 else ""
+
+
 def fallback_title(url: str) -> str:
     return urllib.parse.unquote(urllib.parse.urlsplit(url).path.rsplit("/", 1)[-1]) or url
 
