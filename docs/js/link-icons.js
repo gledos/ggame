@@ -23,30 +23,37 @@
     return loads.get(url);
   }
 
+  function icons(link) {
+    const masks = ["::before", "::after"].map(part => {
+      const style = getComputedStyle(link, part);
+      return style.content === "none" ? "" : style.maskImage || style.webkitMaskImage || "";
+    }).join();
+    const urls = (masks.match(/https?:[^"')]+\/css\/icons\/[^"')]+/g) || []).filter(url => !done.has(url));
+    // 存档图标已嵌在 CSS 里，第二个到了直接换上，不把第一个也弄模糊
+    return { urls, alone: !masks.includes("data:") };
+  }
+
   function setup() {
-    const groups = new Map();  // 要等的图标（一个或几个）→ 用到它们的链接
-    for (const link of document.querySelectorAll("article a[href]")) {
-      const masks = ["::before", "::after"].map(part => {
-        const style = getComputedStyle(link, part);
-        return style.content === "none" ? "" : style.maskImage || style.webkitMaskImage || "";
-      }).join();
-      const urls = (masks.match(/https?:[^"')]+\/css\/icons\/[^"')]+/g) || []).filter(url => !done.has(url));
-      if (!urls.length) continue;
-      const key = urls.join(" ");
-      if (!groups.has(key)) groups.set(key, { urls, links: [] });
-      // 存档链接的第一个图标嵌在 CSS 里，已经显示着；第二个到了直接换上，不把第一个也弄模糊
-      groups.get(key).links.push([link, !masks.includes("data:")]);
+    // link_marks.py 已标出网站和文件类型。同一页同一组 class 只读一次伪元素样式。
+    // 普通外链箭头嵌在 CSS 里，不用等下载。跳过样式排除的致谢卡片。
+    const groups = new Map();
+    const selector = 'article a[href]:is(.gg-site, [class*="gg-f-"], .login-required[href^="http"]):not(.credits a)';
+    for (const link of document.querySelectorAll(selector)) {
+      const key = link.className;
+      if (!groups.has(key)) groups.set(key, { ...icons(link), links: [] });
+      groups.get(key).links.push(link);
     }
-    for (const { urls, links } of groups.values()) {
+    for (const { urls, links, alone } of groups.values()) {
+      if (!urls.length) continue;
       let waiting = false;
       const timer = setTimeout(() => {
         waiting = true;
-        for (const [link] of links) link.classList.add("gg-icon-wait");
+        for (const link of links) link.classList.add("gg-icon-wait");
       }, WAIT);
       Promise.all(urls.map(load)).then(() => {
         clearTimeout(timer);
         if (!waiting) return;
-        for (const [link, alone] of links) {
+        for (const link of links) {
           link.classList.remove("gg-icon-wait");
           if (alone) link.classList.add("gg-icon-in");
         }
