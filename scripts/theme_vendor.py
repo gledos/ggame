@@ -19,7 +19,7 @@ TOC = (
 MEDIA = 'wn(r=>t.addListener(()=>r(t.matches))).pipe(W(t.matches))'
 
 
-# 两类预览共用主题的挂载函数。j 是 Observable，ne 是 mergeMap，换页退订时一起清理。
+# j 是 Observable。标题用 mergeMap (ne)，脚注用 switchMap (g)，换页退订时一起清理。
 # 在捕获阶段挂载，目标上的监听器仍能收到第一次事件。
 TOOLTIPS = """
 function ggTooltips(root, selector, feature, mount) {
@@ -41,6 +41,74 @@ function ggTooltips(root, selector, feature, mount) {
     };
   }).pipe(ne(mount));
 }
+
+function ggFootnotes(root, mount) {
+  if (!J("content.footnote.tooltips")) return x;
+  return new j(subscriber => {
+    const listeners = new AbortController();
+    const options = {capture: true, signal: listeners.signal};
+    let current = null;
+    let dialog = null;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.target === current && !entry.isIntersecting) select(null);
+      }
+    });
+    function clear() {
+      observer.disconnect();
+      // 主题退订后仍会淡出 250ms。切换编号、主动关闭或换页时立即移除。
+      dialog?.remove();
+      dialog = null;
+      current?.removeAttribute("aria-controls");
+      current?.removeAttribute("aria-haspopup");
+      current = null;
+    }
+    function select(ref) {
+      if (ref === current) return;
+      clear();
+      current = ref;
+      if (ref) observer.observe(ref);
+      subscriber.next(ref ? mount(ref, node => {
+        // 淡出时主题已清除 aria-controls，仍需能找到旧弹窗。
+        if (ref !== current) return;
+        dialog = node;
+        const gap = document.createElement("span");
+        gap.className = "gg-footnote-gap";
+        node.append(gap);
+        document.body.append(node);
+      }) : x);
+    }
+    function start(event) {
+      const ref = event.target.closest?.("a.footnote-ref");
+      if (ref && root.contains(ref)) select(ref);
+    }
+    for (const type of ["mouseover", "focus", "touchstart"]) {
+      root.addEventListener(type, start, {...options, passive: true});
+    }
+    document.addEventListener("pointerdown", event => {
+      if (!current?.contains(event.target) && !dialog?.contains(event.target)) select(null);
+    }, options);
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || !current) return;
+      if (dialog?.contains(document.activeElement)) current.focus({preventScroll: true});
+      select(null);
+    }, options);
+    // 拖动链接后浏览器不会触发 click，焦点却仍在编号上。
+    function release(event) {
+      if (event.target.closest?.("a.footnote-ref") === document.activeElement)
+        document.activeElement.blur();
+    }
+    root.addEventListener("dragend", release, options);
+    document.addEventListener("mouseup", event => {
+      if (current === document.activeElement && !current.contains(event.target)) current.blur();
+    }, options);
+    select(root.querySelector("a.footnote-ref:is(:hover, :focus)"));
+    return () => {
+      listeners.abort();
+      clear();
+    };
+  }).pipe(g(preview => preview));
+}
 """
 
 
@@ -60,7 +128,8 @@ def patch_theme(text: str) -> str:
         ('...w("[title]:not([data-preview])",e).filter(()=>J("content.tooltips")).map(a=>rt(',
          'ggTooltips(e,"[title]:not([data-preview])","content.tooltips",a=>rt('),
         ('...w(".footnote-ref",e).filter(()=>J("content.footnote.tooltips")).map(a=>Jr(',
-         'ggTooltips(e,".footnote-ref","content.footnote.tooltips",a=>Jr('),
+         'ggFootnotes(e,(a,append)=>Jr('),
+        ('s.next(u),document.body.append(u),()=>u.remove()', 's.next(u),append(u),()=>u.remove()'),
         # 长表页由 image_layout.py 提前生成同样的滚动容器，换页时也不能再套一层。
         ('w("table:not([class])",e).map(a=>bc(a))',
          'w("table:not([class]):not(.md-typeset__table > table)",e).map(a=>bc(a))'),

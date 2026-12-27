@@ -97,6 +97,86 @@ def check_search_navigation(browser, base):
         page.close()
 
 
+def check_footnotes(page, base):
+    """同一时间只能有一条预览，包括上一条还在淡出的几帧。"""
+    from playwright.sync_api import expect
+
+    page.goto(base + "company/Sony/index.html")
+    refs = page.locator("article a.footnote-ref")
+    first, second = refs.first, refs.nth(1)
+    dialogs = page.locator(".md-tooltip2[role=dialog]")
+    tip = page.locator(".md-tooltip2--active[role=dialog]")
+    first.evaluate("ref => ref.scrollIntoView({block:'center', behavior:'instant'})")
+    page.evaluate("""() => {
+        window.peakDialogs = 0
+        const watch = new MutationObserver(() => {
+            const count = document.querySelectorAll('.md-tooltip2[role=dialog]').length
+            window.peakDialogs = Math.max(window.peakDialogs, count)
+        })
+        watch.observe(document.body, {childList:true})
+    }""")
+
+    first.hover()
+    expect(tip).to_be_visible()
+    second.hover()
+    expect(tip).to_be_visible()
+    expect(second).to_have_attribute("aria-controls", tip.get_attribute("id"))
+    page.mouse.move(0, 0)
+    expect(tip).to_have_count(0)
+    first.hover()
+    expect(tip).to_be_visible()
+    assert page.evaluate("window.peakDialogs") == 1
+    page.keyboard.press("Escape")
+    expect(dialogs).to_have_count(0)
+
+    page.mouse.move(0, 0)
+    first.hover()
+    page.mouse.down()
+    expect(first).to_be_focused()
+    page.wait_for_timeout(500)  # 按住链接再拖出，松开时浏览器不会跳到脚注列表。
+    page.mouse.move(40, 400, steps=10)
+    page.mouse.up()
+    expect(dialogs).to_have_count(0)
+    assert "#" not in page.url
+    second.hover()
+    expect(tip).to_be_visible()
+    page.mouse.click(40, 400)
+    expect(dialogs).to_have_count(0)
+
+    first.focus()
+    expect(tip).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(first).to_be_focused()
+    expect(dialogs).to_have_count(0)
+    second.focus()
+    expect(tip).to_be_visible()
+    page.evaluate("window.scrollTo({top:document.body.scrollHeight, behavior:'instant'})")
+    expect(dialogs).to_have_count(0)
+    # 《Sony》第 4 条脚注。先停在编号与卡片之间，再慢慢移进正文。
+    fourth = page.get_by_role("link", name="脚注 4", exact=True)
+    fourth.evaluate("e => scrollBy({top:e.getBoundingClientRect().top - 150, behavior:'instant'})")
+    fourth.hover()
+    expect(tip).to_be_visible()
+    box = fourth.bounding_box()
+    x = box["x"] + box["width"] / 2
+    bottom = box["y"] + box["height"]
+    page.mouse.move(x, bottom + 8)
+    page.wait_for_timeout(400)  # 超过主题的 250ms 关闭延迟。
+    expect(tip).to_be_visible()
+    page.mouse.move(x, bottom + 24)
+    page.wait_for_timeout(400)
+    expect(tip).to_be_visible()
+    page.mouse.move(0, 0)
+    expect(tip).to_have_count(0)
+    page.mouse.move(x, bottom + 24)
+    expect(dialogs).to_have_count(0)
+
+    first.click()
+    expect(page.locator("article .footnote li:target")).to_be_in_viewport()
+    page.locator("article .footnote li:target .footnote-backref").first.click()
+    expect(first).to_be_in_viewport()
+
+
 def main():
     from playwright.sync_api import expect, sync_playwright
 
@@ -120,6 +200,7 @@ def main():
         page.go_back()
         expect(page.locator('article a[href*="2017-10~2017-12.html"]').first).to_be_visible()
 
+        check_footnotes(page, base)
         page.goto(base + "activities/灰度色调日.html")
         tip = page.locator(".md-tooltip2--active[role=dialog]")
         refs = page.locator("article a.footnote-ref:visible")
