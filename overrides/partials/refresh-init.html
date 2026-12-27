@@ -27,9 +27,13 @@
   let settle;
   const wait = () => { clearTimeout(settle); settle = setTimeout(() => { acted = true; }, 1000); };
   addEventListener("load", wait, { once: true });
-  addEventListener("scroll", () => {
-    if (acted) root.classList.remove("gg-untouched");
-    else if (settle) wait();
+  addEventListener("scroll", function onScroll() {
+    if (!acted) {
+      if (settle) wait();
+      return;
+    }
+    removeEventListener("scroll", onScroll);
+    root.classList.remove("gg-untouched");
   }, { passive: true });
 
   window.ggRestore = () => {

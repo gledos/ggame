@@ -70,8 +70,14 @@
   // 加 data-below 排到信息框下面、铺满整行（样式见 css/images.css）。信息框的下外边距也会让它收窄，一起算上。
   function placeBeside(boxes) {
     const items = [...document.querySelectorAll("article .gg-beside")];
-    if (!items.length) return;
-    for (const item of items) item.removeAttribute("data-below");
+    if (!items.length) return false;
+    let changed = false;
+    for (const item of items) {
+      if (item.hasAttribute("data-below")) {
+        item.removeAttribute("data-below");
+        changed = true;
+      }
+    }
     const slack = 2 * parseFloat(getComputedStyle(root).fontSize);
     for (const item of items) {
       const { top, right, width } = item.getBoundingClientRect();
@@ -79,8 +85,12 @@
         const rect = box.getBoundingClientRect(), style = getComputedStyle(box);
         return style.float !== "none" && rect.left >= right - 1 && rect.top <= top
           && top > rect.bottom - slack && top < rect.bottom + parseFloat(style.marginBottom);
-      })) item.setAttribute("data-below", "");
+      })) {
+        item.setAttribute("data-below", "");
+        changed = true;
+      }
     }
+    return changed;
   }
   window.ggPlaceContext = () => {
     const groups = document.querySelectorAll("article .gg-context");
@@ -88,8 +98,7 @@
     if (!boxes.length) return;
     if (!groups.length) {
       window.ggFitSidebars?.();
-      placeBeside(boxes);
-      window.ggFitSidebars?.();
+      if (placeBeside(boxes)) window.ggFitSidebars?.();
       return;
     }
     const modes = () => [...groups].map(group => group.dataset.beside).join();

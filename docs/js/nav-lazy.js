@@ -1,6 +1,6 @@
 // 侧栏导航按需补全。页面里只带精简的导航（见 overrides/partials/nav-item.html），这里从
 // site/nav/<序号>.json（构建时由 scripts/nav_data.py 生成）取目录数据，做两件事：
-// 1. 当前所在的大文件夹只输出了当前页前后几项（ul[data-gg-lo]），打开页面后把其余的补回来。
+// 1. 当前所在的大文件夹只输出了当前页前后几项（ul[data-gg-lo]），侧栏显示时把其余的补回来。
 // 2. 点收起的文件夹（li[data-gg-path]）时，就地展开它的下一层，不再跳到文件夹首页。
 //    展开出来的子文件夹仍是收起的，点了再展开，数据按第一层条目分文件，用到哪份取哪份。
 // 生成的 HTML 照搬 Zensical 的 nav-item.html，展开、收起仍由主题的 CSS（复选框）处理。
@@ -64,6 +64,7 @@
   }
   // 收起的文件夹链接到哪里：有首页就是首页，否则一路取第一个子项
   function firstUrl(node) {
+    if (!node.c) return node.u;
     var index = indexOf(node);
     if (index) return index.u;
     while (node.c) node = node.c[0];
@@ -125,11 +126,14 @@
     if (wrap) wrap.scrollTop += anchor.getBoundingClientRect().top - before;
   }
 
+  var pending = new WeakSet();
   function fill(list) {
+    if (pending.has(list)) return;
     var path = list.dataset.ggPath, level = Number(list.dataset.ggLevel);
     var lo = Math.max(1, Number(list.dataset.ggLo)), hi = Number(list.dataset.ggHi);
     var shown = Array.prototype.filter.call(list.children, function (li) { return !li.classList.contains("gg-nav-more"); });
     if (!shown.length) return;
+    pending.add(list);
     findChecked(path, function (node) {
       if (!node.c || node.c.length < hi) return false;
       hi = Math.min(hi, node.c.length);
@@ -137,7 +141,7 @@
       var items = node.c.slice(lo - 1, hi).filter(function (item) { return item !== index; });
       return items.length === shown.length && linksTo(shown[0], items[0]) && linksTo(shown[shown.length - 1], items[items.length - 1]);
     }).then(function (node) {
-      if (!node || !list.isConnected) return;
+      if (!node || !list.isConnected || !visible()) return;
       keepPosition(list, function () {
         list.querySelectorAll(":scope > .gg-nav-more").forEach(function (li) { li.remove(); });
         list.insertAdjacentHTML("afterbegin", children(node, path, level, 1, lo - 1));
@@ -145,12 +149,24 @@
       });
       delete list.dataset.ggLo;
       delete list.dataset.ggHi;
-    }).catch(function () { /* 取不到数据就保持精简导航 */ });
+    }).catch(function () { /* 取不到数据就保持精简导航 */ })
+      .finally(function () { pending.delete(list); });
   }
 
+  // 窄屏的抽屉和阅读模式下的常驻侧栏都可能一直不打开，先保留可用的精简导航。
+  var desktop = matchMedia("(min-width: 76.25em)");
+  var drawer = document.getElementById("__drawer");
+  function visible() {
+    return desktop.matches ? !document.documentElement.hasAttribute("data-gg-reading") : drawer?.checked;
+  }
   function fillAll() {
+    if (!visible()) return;
     document.querySelectorAll("ul[data-gg-lo]").forEach(fill);
   }
+
+  drawer?.addEventListener("change", fillAll);
+  desktop.addEventListener("change", fillAll);
+  document.addEventListener("gg-layout-change", fillAll);
 
   // ── 2. 就地展开收起的文件夹 ────────────────────────────────────────────
   document.addEventListener("click", function (e) {
