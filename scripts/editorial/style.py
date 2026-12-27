@@ -27,7 +27,7 @@ def own(l):   # 去掉引文、标题、链接、代码，剩下自己的叙述
     l=re.sub(r'`[^`]*`|!\[[^\]]*\]\([^)]*\)|\[[^\]^][^\]]*\]\([^)]*\)(\{[^}]*\})?|\[\^[^\]]+\]|<[^>]+>','',l)
     for a in ('「[^「」]*」','《[^《》]*》','“[^”]*”','〈[^〈〉]*〉'): l=re.sub(a,'',l)
     return l
-FIELDS=set('状态 导演 季数 集数 片长 原作 主演 编剧 制作人 出品 作词 作曲 唱片公司 乐队 团体 电脑版 桌面平台 主机平台 手机平台 YouTube频道 Steam DLsite itch Epic GOG AppStore GooglePlay 停运 官方网站 刊号 国内刊号'.split())
+FIELDS=set('状态 导演 季数 集数 片长 原作 主演 编剧 制作人 出品 作词 作曲 唱片公司 乐队 团体 电脑版 桌面平台 主机平台 手机平台 YouTube频道 Steam DLsite itch Epic GOG AppStore GooglePlay 停运 发售日 发行日 运营日 官方网站 刊号 国内刊号'.split())
 for l in open('docs/mkdocs/元数据侧边栏.md',encoding='utf-8'):
     if l.startswith('| ') and l.count('、')>3: FIELDS|={re.sub(r'（.*?）|\*| ','',x) for x in re.split(r'、|或(?=上映)',re.sub(r'（[^）]*）','',l.split('|')[2]))}
 CN=r'中国(?!人民|共产|政府|移动|联通|电信|国家|国际|国防|国务|中央|社会|互联|网络|新闻|数字|青年|演出|音像|音数|版权|作家|电影|动画|游戏产业|文|银行|日报|台湾网|曲艺|曲协)'
@@ -78,7 +78,7 @@ for p in P:
     for x in sorted({x for x in defs if defs.count(x)>1}): err(0,'脚注定义了两次',f'[^{x}]')
     for x in sorted(set(defs)-used): see(0,'脚注没有用到',f'[^{x}]')
     film=bool(re.search(r'电影|动画|电视剧|剧集',m[1] if m else ''))
-    box=quote=code=False; callout=''; prev=''
+    box=quote=code=False; callout=''; prev=''; day=''
     for n,l in enumerate(text.splitlines(),1):
         if n<=head: continue
         if re.match(r'\s*(> ?)?```',l): code=not code
@@ -97,6 +97,9 @@ for p in P:
         prev=l
         if not code and l in old and re.match(r'#{2,6} +',l):
             date_spacing(err,n,l,own(l))
+        if box and (r:=re.match(r'> ?\| *([^|]*?) *\|[ <.=:wx\-A-Z+(]*(\d{4}(?:-\d\d){0,2})?',l)):   # 时间线：下一项的日期比上一项早
+            last,day=('' if r[1] else day),r[2] or ''
+            if last and day and l not in old and day[:len(last)]<last[:len(day)]: see(n,'时间线的日期倒序，确认顺序',l)
         if code or l in old or not l.strip(): continue
         if '.jxl#only-' in l: err(n,'JXL 不能用 #only-light，改用 .only-light',l)
         if film and re.search(r'youtu\.?be|data-youtube',l) and not l.startswith('[^') and ('.gg-play' in l or 'iframe' in l or 'data-youtube' in l): see(n,'YouTube 视频：商业电影、动画不放预告片',l)

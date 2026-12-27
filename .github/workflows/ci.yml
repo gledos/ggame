@@ -23,6 +23,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}  # scripts/contributors.py 读取参与者名单
       - run: uv run scripts/check_site.py
+      - run: uv run --with-requirements requirements.txt python scripts/test_infobox_timeline.py
       - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         uses: actions/upload-artifact@v4
         with:
