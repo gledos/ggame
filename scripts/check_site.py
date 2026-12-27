@@ -96,6 +96,27 @@ class SideNav(HTMLParser):
             self.title[1].append(data)
 
 
+# 排成时间线的格子以 <ol> 开头。还以这些写法开头的，就是写错后原样显示出来的
+TIMELINE_LEFTOVER = re.compile(
+    r"(?:<?(?:\.\.\.|[-=:w])|x)?(?:(?:FD|[CFBRDEN])[+-]?(?:\(|（\d{4})|[(（][^()（）]*[)）](?:[-=:w]>|[-=]))"
+    r"|(?:<[-=:w]|\.\.\.|[=:wx])\d{4}"
+    r"|\d{4}(?:-\d\d){0,2}(?:[-=:w]>|[=~])", re.I)
+
+
+def check_timeline(rel, page, errors):
+    """信息框里的时间线写错时会退回原表格，符号直接露给读者（extensions/infobox_timeline.py）。"""
+    for table in re.findall(r'class="infobox">\s*(<table.*?</table>)', page, re.S):
+        field = ""
+        for row in re.findall(r"<tr>(.*?)</tr>", table, re.S):
+            cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
+            if len(cells) != 2:
+                continue
+            name, value = (" ".join(html.unescape(re.sub(r"<[^>]+>", "", c)).split()) for c in cells)
+            field = name or field
+            if value and (not name or TIMELINE_LEFTOVER.match(value)):
+                errors.append(f"{rel}：信息框「{field}」的时间线有误，没有排出来：{value[:40]}。检查日期后有没有空格、括号是不是半角、字母是不是大写，写法见 docs/mkdocs/元数据侧边栏.md 的「时间线」。")
+
+
 def nav_node(cache, path):
     """按 __nav_3_2_5 这样的编号在 site/nav/*.json 里找节点。"""
     parts = [int(n) for n in path.removeprefix("__nav_").split("_")]
@@ -198,8 +219,10 @@ def main():
             errors.append(f"{rel}：front matter 缺少 description。写一两句中文摘要：先说这是什么，再说本页记录了什么。")
             continue
         check_nav(path, file, nav_cache, errors)
+        page = file.read_text(encoding="utf-8")
+        check_timeline(rel, page, errors)
         head = PageHead()
-        head.feed(file.read_text(encoding="utf-8").partition("</head>")[0])
+        head.feed(page.partition("</head>")[0])
         if head.canonical != url:
             errors.append(f"{path}：canonical 地址和站点地图不一致（模板问题，见 MAINTAINING.md 的 SEO 一节）。")
         if len(head.descriptions) != 1 or not head.descriptions[0]:
@@ -229,7 +252,7 @@ def main():
 
     if errors:
         raise SystemExit(f"站点检查发现 {len(errors)} 个问题：\n" + "\n".join(errors))
-    print(f"已检查站点地图里的 {len(pages)} 个地址：canonical、摘要、侧栏目录数据都没有问题。")
+    print(f"已检查站点地图里的 {len(pages)} 个地址：canonical、摘要、侧栏目录数据、信息框时间线都没有问题。")
 
 
 if __name__ == "__main__":
