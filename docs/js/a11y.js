@@ -27,7 +27,8 @@
   // ── 窄屏的导航抽屉 ──
   // 收起时抽屉里的链接不进 Tab 顺序，也不念；打开时焦点进抽屉，后面的内容暂时不可用。
   const drawer = document.getElementById("__drawer");
-  const opener = $(".md-header__button[for=__drawer]");
+  // 主题脚本会把页头的 label 换成 button，两种写法都认
+  const opener = $(".md-header__button:is([for=__drawer], [data-md-component=drawer])");
   const narrow = matchMedia("(max-width: 76.234375em)");
   function syncDrawer() {
     const open = drawer.checked && narrow.matches;

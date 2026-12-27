@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["zensical==0.1.5"]
+# dependencies = ["zensical==0.1.8"]
 # ///
 """生成 docs/css/external_link_icon.css：正文链接旁的小图标。
 

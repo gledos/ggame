@@ -1,7 +1,54 @@
-"""构建后在本机 Chrome 回归换页。运行 uv run --with playwright python scripts/test_instant_navigation.py"""
+"""构建后在本机 Chrome 回归换页和窄屏抽屉。运行 uv run --with playwright python scripts/test_instant_navigation.py"""
 import subprocess
 import sys
 from pathlib import Path
+
+
+def check_drawer(browser, base):
+    """窄屏抽屉：焦点进出、背后内容停用、换页后收起。"""
+    from playwright.sync_api import expect
+
+    page = browser.new_page(viewport={"width": 390, "height": 844})
+    page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
+    errors = []
+    page.on("pageerror", errors.append)
+    with page.expect_response("**/sitemap.xml") as sitemap:
+        page.goto(base + "game/防沉迷系统.html")
+    sitemap.value.finished()
+    opener = page.locator(".md-header__button:is([for=__drawer], [data-md-component=drawer])")
+    drawer = page.locator(".md-sidebar--primary")
+    behind = [page.locator(selector) for selector in (".md-header", ".md-content", ".md-footer")]
+
+    def expect_state(is_open):
+        expect(opener).to_have_attribute("aria-expanded", str(is_open).lower())
+        expect(drawer).to_have_js_property("inert", not is_open)
+        for part in behind:
+            expect(part).to_have_js_property("inert", is_open)
+        if is_open:
+            expect(drawer.locator("a[href]").first).to_be_focused()
+
+    expect_state(False)
+    for key in ("Enter", "Space"):
+        opener.focus()
+        page.keyboard.press(key)
+        expect_state(True)
+        page.keyboard.press("Escape")
+        expect_state(False)
+        expect(opener).to_be_focused()
+    opener.click()
+    expect_state(True)
+    page.mouse.click(380, 600)  # 抽屉外的遮罩
+    expect_state(False)
+    page.evaluate("window.sameDocument = true")
+    opener.click()
+    link = drawer.locator('a.md-nav__link[href*="/game/"]:not([href$="index.html"], .md-nav__link--active):visible').first
+    target = link.evaluate("el => el.href")
+    link.click()
+    page.wait_for_url(target)
+    assert page.evaluate("window.sameDocument"), "抽屉里的链接触发了整页加载"
+    expect_state(False)
+    assert not errors, errors
+    page.close()
 
 
 def main():
@@ -83,6 +130,7 @@ def main():
         assert abs(active.bounding_box()["y"] - before) <= 1, "刷新后左侧导航跳动"
         assert abs(page.evaluate("scrollY") - 3800) <= 1, "刷新后正文跳动"
         assert not errors, errors
+        check_drawer(browser, base)
         browser.close()
 
 
