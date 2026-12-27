@@ -31,6 +31,10 @@ def fix_html(html: str, page_url: str) -> tuple[str, int]:
     def absolute(match):
         nonlocal count
         url = match[2]
+        # Zensical 0.1.7 起会把页内锚点也补成完整网址，改回 #…，在阅读器里仍跳到本条内。
+        page, _, anchor = unescape(url).partition("#")
+        if anchor and page == page_url:
+            return match[1] + escape("#" + anchor, quote=True) + match[3]
         if not url or SKIP.match(url):
             return match[0]
         count += 1

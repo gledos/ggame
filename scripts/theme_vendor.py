@@ -7,16 +7,16 @@ import hashlib
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
-LIGHTBOX = '...[L(".glightbox",e)].filter(a=>a.length>0).map(a=>ic(a)),'
+LIGHTBOX = '...[w(".glightbox",e)].filter(a=>a.length>0).map(a=>uc(a)),'
 
 
-# zensical-ui 0.0.44。校验整份原始脚本，防止上游修好订阅后重复注册。
-UPSTREAM_SHA256 = "ef37db6d4bca55aee69eb03d33a04d78b644e5fa7e8ef0557d40bf7914e463aa"
+# zensical-ui 0.0.47。校验整份原始脚本，防止上游修好订阅后重复注册。
+UPSTREAM_SHA256 = "3509a7a68b8fb07841ec17b5357503bcb187e90a0af83dd0b75e2ce2a54733d7"
 TOC = (
-    'let l=Se(".md-sidebar--secondary");if(typeof l!="undefined"&&b(document.body,"click").subscribe(c=>'
-    '{let u=c.target;if(!l.contains(u)){let f=Se(".md-nav__toggle",l);typeof f!="undefined"&&(f.checked=!1)}}),'
+    'let c=de(".md-sidebar--secondary");if(typeof c!="undefined"&&b(document.body,"click").subscribe(l=>'
+    '{let u=l.target;if(!c.contains(u)){let f=de(".md-nav__toggle",c);typeof f!="undefined"&&(f.checked=!1)}}),'
 )
-MEDIA = 'bn(r=>t.addListener(()=>r(t.matches))).pipe(z(t.matches))'
+MEDIA = 'wn(r=>t.addListener(()=>r(t.matches))).pipe(W(t.matches))'
 
 
 # 两类预览共用主题的挂载函数。j 是 Observable，ne 是 mergeMap，换页退订时一起清理。
@@ -25,7 +25,7 @@ TOOLTIPS = """
 function ggTooltips(root, selector, feature, mount) {
   if (!J(feature)) return x;
   return new j(subscriber => {
-    const pending = new Set(L(selector, root));
+    const pending = new Set(w(selector, root));
     if (!pending.size) return subscriber.complete();
     function activate(element) {
       if (pending.delete(element)) subscriber.next(element);
@@ -54,20 +54,20 @@ def patch_theme(text: str) -> str:
         ('f.scrollTo({top:p-d/2})',
          'f.hasAttribute("data-gg-restored")?f.removeAttribute("data-gg-restored"):f.scrollTo({top:p-d/2})'),
         # 正文链接使用 ~，站点地图写成 %7E。只在导航查找表里给同一地址增加别名。
-        ('r.set(`${c[0]}`,c);',
-         'r.set(`${c[0]}`,c);if(c[0].href.includes("%7E"))r.set(c[0].href.replace(/%7E/g,"~"),c);'),
-        ("function vc(e,t){", TOOLTIPS + "function vc(e,t){"),
-        ('...L("[title]:not([data-preview])",e).filter(()=>J("content.tooltips")).map(a=>tt(',
-         'ggTooltips(e,"[title]:not([data-preview])","content.tooltips",a=>tt('),
-        ('...L(".footnote-ref",e).filter(()=>J("content.footnote.tooltips")).map(a=>Kr(',
-         'ggTooltips(e,".footnote-ref","content.footnote.tooltips",a=>Kr('),
+        ('r.set(`${l[0]}`,l);',
+         'r.set(`${l[0]}`,l);if(l[0].href.includes("%7E"))r.set(l[0].href.replace(/%7E/g,"~"),l);'),
+        ("function xc(e,t){", TOOLTIPS + "function xc(e,t){"),
+        ('...w("[title]:not([data-preview])",e).filter(()=>J("content.tooltips")).map(a=>rt(',
+         'ggTooltips(e,"[title]:not([data-preview])","content.tooltips",a=>rt('),
+        ('...w(".footnote-ref",e).filter(()=>J("content.footnote.tooltips")).map(a=>Jr(',
+         'ggTooltips(e,".footnote-ref","content.footnote.tooltips",a=>Jr('),
         # 长表页由 image_layout.py 提前生成同样的滚动容器，换页时也不能再套一层。
-        ('L("table:not([class])",e).map(a=>fc(a))',
-         'L("table:not([class]):not(.md-typeset__table > table)",e).map(a=>fc(a))'),
+        ('w("table:not([class])",e).map(a=>bc(a))',
+         'w("table:not([class]):not(.md-typeset__table > table)",e).map(a=>bc(a))'),
         # 点击目录外关闭只需在 docs/js/toc.js 绑定一次，不能在每次换页捕获旧侧栏。
         (TOC, "if("),
         # 用主题现有的 fromEvent 和 map，退订时自动移除 change 监听器，仍发送初始值。
-        (MEDIA, 'b(t,"change").pipe(m(()=>t.matches),z(t.matches))'),
+        (MEDIA, 'b(t,"change").pipe(m(()=>t.matches),W(t.matches))'),
     ):
         if text.count(before) != 1:
             raise SystemExit(f"主题补丁匹配数量异常。{hint}")
