@@ -93,6 +93,6 @@ PR 合并后，你的 GitHub 用户名会出现在仓库的 Contributors 区域�
 
 ## 参考
 
-+   [写作规范](docs/mkdocs/写作规范.md)、[新建页面](docs/mkdocs/新建页面.md)、[信息框](docs/mkdocs/元数据侧边栏.md)、[脚注格式](docs/mkdocs/脚注格式.md)、[图片和媒体](docs/mkdocs/图片和媒体.md)：Lia 写条目时用的规范，想写得和现有条目一致时可以参考。
++   [写作规范](docs/mkdocs/写作规范.md)、[新建页面](docs/mkdocs/新建页面.md)、[信息框](docs/mkdocs/元数据侧边栏.md)、[平台和商店](docs/mkdocs/平台和商店.md)、[脚注格式](docs/mkdocs/脚注格式.md)、[图片和媒体](docs/mkdocs/图片和媒体.md)：Lia 写条目时用的规范，想写得和现有条目一致时可以参考。
 +   [维护说明](MAINTAINING.md)：模板、构建脚本和发布的技术细节，修改网站本身时阅读。
 +   [.github/LIA-WORKFLOW.md](.github/LIA-WORKFLOW.md)：Lia 本机的写作、存档和 Zotero 流程，其他人不用照做。
