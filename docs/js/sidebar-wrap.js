@@ -48,15 +48,20 @@
 
   function fit() {
     var list = groups();
-    // 先全部恢复绕排，再逐个判断
+    // 只恢复收窄的框。下方框的标题样式不影响它自己的顶边，回到侧边栏旁时再恢复。
     list.forEach(function (group) {
-      group.boxes.forEach(function (box) { box.classList.remove("sidebar-narrow", "sidebar-below"); });
+      group.boxes.forEach(function (box) {
+        if (box.classList.contains("sidebar-narrow")) box.classList.remove("sidebar-narrow");
+      });
     });
     list.forEach(function (group) {
-      var top = Infinity, bottom = -Infinity, limit = Infinity;
+      if (!group.boxes.length) {
+        group.sidebars.forEach(function (sidebar) { sidebar.style.removeProperty("--gg-corner-top"); });
+        return;
+      }
+      var bottom = -Infinity, limit = Infinity;
       group.sidebars.forEach(function (sidebar) {
         var rect = sidebar.getBoundingClientRect();
-        top = Math.min(top, rect.top);
         bottom = Math.max(bottom, rect.bottom);
         // 侧边栏左边、留出间隔后的位置（= 侧边栏的左外边距，见 base.css 的 --gg-infobox-gap / --gg-infobox-text）
         limit = Math.min(limit, rect.left - parseFloat(getComputedStyle(sidebar).marginLeft));
@@ -66,7 +71,11 @@
       var below = [];
       group.boxes.forEach(function (box) {
         // 已经排到侧边栏底边以下：标题行不用再避开侧边栏（见 base.css 的 .sidebar-below）
-        if (box.getBoundingClientRect().top >= bottom) { below.push(box); return; }
+        if (box.getBoundingClientRect().top >= bottom) {
+          if (!box.classList.contains("sidebar-below")) below.push(box);
+          return;
+        }
+        if (box.classList.contains("sidebar-below")) box.classList.remove("sidebar-below");
         // 侧边栏下方的文字没超过侧边栏左边，说明右边的宽度没用上（多留 1px：浏览器缩放时位置有小数误差）
         if (!crossesLimit(box, bottom, limit + 1)) box.classList.add("sidebar-narrow");
       });

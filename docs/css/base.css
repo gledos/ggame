@@ -446,6 +446,9 @@ html.no-js :is(.gg-settings-open, .gg-tags__tools) { display: none !important; }
 .gg-untouched :is(.md-header__topic, .md-sidebar--secondary .md-nav__link) { transition: none; }
 .gg-untouched .md-top { visibility: hidden; transition: none; }
 
+/* 滚动时目录直接标出当前小节，避免快速经过几个标题时同时重绘多条链接。 */
+.md-nav--secondary .md-nav__link:not(:hover):not(:focus-visible) { transition: none; }
+
 /* 时间线的标记都对准首行中心。每段线从本行中心画到下一行中心。 */
 .md-typeset .infobox ol.gg-history {
     --tone: var(--gg-works-ink);
