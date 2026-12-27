@@ -68,7 +68,7 @@
       });
       // 下方的提示框只改变标题样式，读完这组的位置再一起写入。
       // 收窄会改变后续框的位置，仍须立即生效。
-      var below = [];
+      var below = [], nested = [];
       group.boxes.forEach(function (box) {
         // 已经排到侧边栏底边以下：标题行不用再避开侧边栏（见 base.css 的 .sidebar-below）
         if (box.getBoundingClientRect().top >= bottom) {
@@ -78,8 +78,13 @@
         if (box.classList.contains("sidebar-below")) box.classList.remove("sidebar-below");
         // 侧边栏下方的文字没超过侧边栏左边，说明右边的宽度没用上（多留 1px：浏览器缩放时位置有小数误差）
         if (!crossesLimit(box, bottom, limit + 1)) box.classList.add("sidebar-narrow");
+        // 外框还在绕排时，内层标题可能已在侧边栏下方，只剩下外边距挡住箭头。
+        else box.querySelectorAll("details:not(.inline)").forEach(function (inner) {
+          nested.push([inner, inner.getBoundingClientRect().top >= bottom]);
+        });
       });
       below.forEach(function (box) { box.classList.add("sidebar-below"); });
+      nested.forEach(function ([inner, isBelow]) { inner.classList.toggle("sidebar-below", isBelow); });
       // 每个侧边栏左上的圆角补块放到它旁边第一个绕排提示框的顶边（见 base.css 的 --gg-corner-top）
       group.sidebars.forEach(function (sidebar) {
         var rect = sidebar.getBoundingClientRect();

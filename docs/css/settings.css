@@ -83,6 +83,17 @@
 [data-gg-size=large] article.md-typeset, .gg-options input[value=large] + span { font-size: .9rem; }
 [data-gg-size=larger] article.md-typeset, .gg-options input[value=larger] + span { font-size: 1rem; }
 
+/* 大字号下提示框比正文小 2px。嵌套时用同一字号，信息框和脚注保留各自的排版。 */
+[data-gg-size=large] article.md-typeset { --gg-callout-size: var(--gg-font-body-l); }
+[data-gg-size=larger] article.md-typeset { --gg-callout-size: .9rem; }
+article.md-typeset :is(.admonition, details):not(.inline, .gg-tag__more, .infobox *, .footnote *) {
+    font-size: var(--gg-callout-size, var(--gg-font-body-m));
+
+    /* 图标和折叠箭头对齐标题第一行。 */
+    & > :is(summary, .admonition-title)::before,
+    & > summary::after { top: calc(.5lh - .5rem); }
+}
+
 .no-js .gg-settings-open { display: none; }
 #gg-settings {
     width: min(22rem, 100% - 1.2rem);
