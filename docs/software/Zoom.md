@@ -1,7 +1,7 @@
 ---
 title: Zoom
 description: "Zoom 是美国的视频会议软件，2019年9月 在大陆被封锁，2019年11月 恢复。2020 年，公民实验室发现部分会议密钥经大陆服务器分发，Zoom 又应大陆政府要求关闭三场六四纪念会议，8 月停止大陆直销。"
-date: "2026-12-27T23:18:02"
+date: "2026-12-27T23:48:17"
 dateCreated: "2023-01-30T12:40:50"
 ---
 
@@ -57,9 +57,11 @@ GreatFire 在 2026年12月27日 的检测显示，Zoom 首页 https://zoom.us �
 
     报告还说，Zoom 把数据移交给政府时会不会告知用户，目前未知。[^mfryo]
 
-另有说法称，Zoom 不能向外界告知自己的披露行为，这个说法没有找到出处。
+大陆的《国家情报法》第七条规定，任何组织和公民都应当依法支持、协助和配合国家情报工作，「保守所知悉的国家情报工作秘密」。[^qbf]
+当时施行的 2014 年版《[反间谍法](../rule/普通法律/中华人民共和国反间谍法.md)》规定，国家安全机关调查间谍行为、收集证据时，有关组织应当如实提供，不得拒绝；任何公民和组织都应当「保守所知悉的有关反间谍工作的国家秘密」，泄露的处十五日以下行政拘留，构成犯罪的追究刑事责任。[^fjd14]
+因此，如果 Zoom 按这些法律披露了密钥，可能不能向外界告知自己的披露行为。
 
-Zoom 当天回应说，疫情期间紧急扩容时，误把两个大陆数据中心加入了备用服务器的白名单，境外用户在极有限的情况下可能连接到那里，现已移除。Zoom 也承认加密设计可以做得更好。[^resp]
+Zoom 在 4月3日 当天回应说，疫情期间紧急扩容时，误把两个大陆数据中心加入了备用服务器的白名单，境外用户在极有限的情况下可能连接到那里，现已移除。Zoom 也承认加密设计可以做得更好。[^resp]
 
 ## 禁止大陆用户使用
 
@@ -109,6 +111,10 @@ Zoom 当天说，已经解雇这名员工。Zoom 在 6 月的声明里说「我�
 [^gf]: *[Is https://zoom.us blocked in mainland China?](https://en.greatfire.org/https/zoom.us)*, GreatFire, 2026-12-27.（参照 2026-12-27）
 
 [^mfryo]: Bill Marczak, John Scott-Railton, *[Move Fast and Roll Your Own Crypto: A Quick Look at the Confidentiality of Zoom Meetings](https://citizenlab.ca/2020/04/move-fast-roll-your-own-crypto-a-quick-look-at-the-confidentiality-of-zoom-meetings/)*, Citizen Lab Research Report No. 126, University of Toronto, 2020-04-03.（参照 2026-12-27, [Internet Archive](https://web.archive.org/web/20230118185220/https://citizenlab.ca/2020/04/move-fast-roll-your-own-crypto-a-quick-look-at-the-confidentiality-of-zoom-meetings/)）
+
+[^qbf]: 《[中华人民共和国国家情报法](http://www.npc.gov.cn/zgrdw/npc/xinwen/2018-06/12/content_2055873.htm)》, 中国人大网, 2018-06-12.（参照 2026-12-27, [Internet Archive](https://web.archive.org/web/20261227154647/http://www.npc.gov.cn/zgrdw/npc/xinwen/2018-06/12/content_2055873.htm)）
+
+[^fjd14]: 新华社, 《[中华人民共和国反间谍法（主席令第十六号）](https://www.gov.cn/zhengce/2014-11/01/content_2775484.htm)》, 中国政府网, 2014-11-01.（参照 2026-12-27, [Internet Archive](https://web.archive.org/web/20261227154657/https://www.gov.cn/zhengce/2014-11/01/content_2775484.htm)）
 
 [^resp]: Eric S. Yuan, *[Response to Research From University of Toronto’s Citizen Lab](https://blog.zoom.us/response-to-research-from-university-of-torontos-citizen-lab/)*, Zoom Blog, 2020-04-03.（参照 2026-12-27, [Internet Archive](https://web.archive.org/web/20210105130231/https://blog.zoom.us/response-to-research-from-university-of-torontos-citizen-lab/)）
 
