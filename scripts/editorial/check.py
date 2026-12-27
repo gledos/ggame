@@ -8,7 +8,7 @@
 全新的页面要先 git add，才会参加来源和引文的比对。
 
 「错」要改完（退出码 1）。「要看」的逐条判断，不算没通过。
-主签出同级的 ggame-handoff/ 里有本机附加检查时一起运行，没有就跳过。
+主签出的 .secrets/ 里有本机附加检查时一起运行，没有就跳过。
 """
 
 from __future__ import annotations
@@ -50,7 +50,7 @@ def main() -> None:
     if a.evidence:
         jobs.append(("依据", [sys.executable, HERE / "evidence.py", *a.evidence, *(["--qwen"] if a.qwen else [])]))
     main_tree = Path(git("rev-parse", "--path-format=absolute", "--git-common-dir")).parent
-    local = main_tree.parent / "ggame-handoff/条目质量/工具/本机检查.py"
+    local = main_tree / ".secrets/本机检查.py"
     if local.exists():
         jobs.append(("本机附加检查", [sys.executable, local, base]))
 
