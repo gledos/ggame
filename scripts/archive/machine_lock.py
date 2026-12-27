@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import contextlib
 import fcntl
+import os
 import subprocess
 import sys
 import time
@@ -22,7 +23,15 @@ LOCK_FOLDER = Path.home() / ".cache" / "ggame-archive"
 NAMES = {"browser": "ggame-archive 浏览器窗口", "zotero": "Zotero"}
 WAIT = 3600  # 最多等多久（秒）：前面的人可能在等人机验证（最长 15 分钟）
 
+# agent-browser 把这些变量当成启动参数；和窗口启动时不同就会重启浏览器，关掉已经打开的网页，只列标签页也会
+PROXY_VARIABLES = {"HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY", "AGENT_BROWSER_PROXY", "AGENT_BROWSER_PROXY_BYPASS"}
+
 _held: dict[str, int] = {}
+
+
+def browser_env() -> dict[str, str]:
+    """运行 agent-browser 用的环境变量：去掉代理设置，网络照系统的代理走。"""
+    return {key: value for key, value in os.environ.items() if key.upper() not in PROXY_VARIABLES}
 
 
 @contextlib.contextmanager
@@ -61,7 +70,7 @@ def main() -> None:
     if len(sys.argv) < 4 or sys.argv[1] not in NAMES or sys.argv[2] != "--":
         sys.exit("用法：machine_lock.py browser|zotero -- 命令 参数…")
     with machine_lock(sys.argv[1]):
-        code = subprocess.run(sys.argv[3:]).returncode
+        code = subprocess.run(sys.argv[3:], env=browser_env() if sys.argv[1] == "browser" else None).returncode
     sys.exit(code)
 
 
