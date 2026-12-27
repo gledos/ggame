@@ -1073,12 +1073,17 @@
         ex = (W - t.width / kx) / 2,
         ey = (H - t.height / ky) / 2,
         rb = v.slide ? 0 : 8;
+      // 带底色的标志按外框和内边距一起插值，避免把图案拉伸到整个底板上。
+      const logo = x.i.hasAttribute("data-logo-bg");
       return {
         x,
         W,
         H,
         small: {
-          transform: `translate(${t.left - ex * kx}px,${t.top - ey * ky}px) scale(${kx},${ky})`,
+          transform: logo
+            ? `translate(${t.left}px,${t.top}px) scale(1,1)`
+            : `translate(${t.left - ex * kx}px,${t.top - ey * ky}px) scale(${kx},${ky})`,
+          ...(logo && { width: `${t.width}px`, height: `${t.height}px`, padding: css.padding, backgroundColor: css.backgroundColor }),
           clipPath: `inset(${ey}px ${ex}px ${ey}px ${ex}px round ${rs / kx}px / ${rs / ky}px)`,
         },
         big: {
@@ -1099,7 +1104,7 @@
       pending.push(copy.ready);
       const i = copy.img;
       i.className = isPx(o.x) ? "px" : "";
-      i.style.cssText = `width:${o.W}px;height:${o.H}px`;
+      i.style.cssText = `width:${o.W}px;height:${o.H}px;box-sizing:border-box`;
       return i;
     }
     const run = list.map(o => {

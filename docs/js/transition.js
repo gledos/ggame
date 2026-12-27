@@ -142,6 +142,7 @@
   // ── 换页 ─────────────────────────────────────────────────────────────
   var path = location.pathname;
   var redactTimer, loadingTimer, cleanupTimer, fallbackTimer;
+  var pendingContent; // 即时导航开始时的正文，换页成功后应已离开文档
 
   // ── 加载动画的形状 ───────────────────────────────────────────────────
   // 每种形状是一条极坐标曲线：r(θ) = a + b·cos(nθ) + c·cos(2nθ)，n 是有几个角。
@@ -209,6 +210,7 @@
     clearTimeout(cleanupTimer);
     clearTimeout(fallbackTimer);
     fallbackTimer = null;
+    pendingContent = null;
     root.classList.remove("gg-faded");
     var old = document.querySelector(".md-content.gg-redacting");
     if (old) {
@@ -217,9 +219,19 @@
     }
   }
 
-  function begin(content) {
+  function recover() {
+    // 即时导航已经改了地址栏。旧正文仍在时，按当前地址整页请求一次。
+    var retry = pendingContent?.isConnected;
     reset();
-    if (!content || root.hasAttribute("data-gg-reduce") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (retry) location.reload();
+  }
+
+  function begin(content, instant) {
+    reset();
+    if (!content) return;
+    if (instant) pendingContent = content;
+    fallbackTimer = setTimeout(recover, 15000);
+    if (root.hasAttribute("data-gg-reduce") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     redactTimer = setTimeout(function () {
       if (!content.isConnected) return;
       content.classList.add("gg-redacting");
@@ -237,7 +249,6 @@
     if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
     if (link.origin !== location.origin || link.pathname === location.pathname || !/(?:\.html|\/)$/.test(link.pathname)) return;
     begin(document.querySelector(".md-content"));
-    fallbackTimer = setTimeout(reset, 15000);
   });
   window.addEventListener("pagehide", reset);
   window.addEventListener("keydown", function (event) {
@@ -257,10 +268,15 @@
         window.scrollTo({ left: x, top: y, behavior: "instant" });
       }
     });
-    begin(content);
+    begin(content, true);
   });
 
   window.document$.subscribe(function () {
+    // 返回的 HTML 缺少正文容器时，主题仍会通知换页完成。
+    if (pendingContent?.isConnected) return recover();
+    pendingContent = null;
+    clearTimeout(fallbackTimer);
+    fallbackTimer = null;
     clearTimeout(redactTimer);
     clearTimeout(loadingTimer);
     path = location.pathname;

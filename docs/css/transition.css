@@ -71,6 +71,10 @@ html.gg-faded .md-content:not(.gg-redacting) {
   transition: opacity 400ms ease-out;
 }
 
+.md-main__inner:has(> .md-content.gg-waiting) .md-sidebar-button__wrapper {
+  display: none;
+}
+
 /* 四种颜色和板块分组同色相（蓝、粉、绿、橙），比分组图标鲜亮。
    铺满旧正文，里面的图形停在窗口中间；正文很短时不会超出正文 */
 .gg-loading {
