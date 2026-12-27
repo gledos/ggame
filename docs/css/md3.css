@@ -1667,6 +1667,7 @@ img-comparison-slider.rendered [slot=second] { display: unset; }
     }
 
     .md-sidebar--secondary .md-nav__title {
+        position: static;
         padding: .4rem .6rem .3rem;
         background: none;
         box-shadow: none;
