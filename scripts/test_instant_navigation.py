@@ -42,6 +42,28 @@ def main():
         expect(tip).to_have_count(0)
         page.locator("article a.headerlink[title]").first.hover()
         expect(page.locator(".md-tooltip2--active[role=tooltip]")).to_be_visible()
+        # 桌面 Chrome 不会自动弹出手机的长按菜单，直接检查菜单事件是否被取消。
+        page.mouse.move(0, 0)
+        ref = refs.first
+        ref.scroll_into_view_if_needed()
+        menu = """link => link.dispatchEvent(new MouseEvent('contextmenu', {bubbles:true, cancelable:true}))"""
+        assert ref.evaluate(menu), "鼠标右键菜单被拦截"
+        touch = """link => {
+            const finger = new Touch({identifier:1, target:link})
+            link.dispatchEvent(new TouchEvent('touchstart', {bubbles:true, touches:[finger]}))
+        }"""
+        ref.evaluate(touch)
+        ref.dispatch_event("touchcancel")
+        assert ref.evaluate(menu), "取消触摸后仍拦截菜单"
+        ref.evaluate(touch)
+        assert not ref.evaluate(menu), "首次触摸长按没有拦截菜单"
+        ref.dispatch_event("touchend")
+        expect(tip).to_be_visible()
+        ref.evaluate(touch)
+        assert ref.evaluate(menu), "预览打开后无法使用原生菜单"
+        ref.dispatch_event("touchend")
+        ref.blur()
+        expect(tip).to_have_count(0)
         assert not errors, errors
         browser.close()
 
