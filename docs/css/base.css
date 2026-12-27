@@ -443,8 +443,8 @@ html.no-js :is(.gg-settings-open, .gg-tags__tools) { display: none !important; }
 
 /* 读者自己滚动之前（partials/refresh-init.html）：页头标题、右侧目录的当前项直接显示，不播放过渡；
    浏览器恢复、校正滚动位置时，主题会误当成读者往上滑而显示回顶按钮，先不显示 */
-.gg-untouched :is(.md-header__topic, .md-sidebar--secondary .md-nav__link) { transition: none; }
-.gg-untouched .md-top { visibility: hidden; transition: none; }
+[data-gg-untouched] :is(.md-header__topic, .md-sidebar--secondary .md-nav__link) { transition: none; }
+[data-gg-untouched] .md-top { visibility: hidden; transition: none; }
 
 /* 滚动时目录直接标出当前小节，避免快速经过几个标题时同时重绘多条链接。 */
 .md-nav--secondary .md-nav__link:not(:hover):not(:focus-visible) { transition: none; }
