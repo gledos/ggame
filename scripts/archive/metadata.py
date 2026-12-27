@@ -42,6 +42,22 @@ def date_value(text: str) -> str:
     return ""
 
 
+def decode_html(body: bytes) -> str:
+    """按网页自己声明的编码解码。老的中文网页常是 GB2312、GBK 或 Big5。"""
+    try:
+        return body.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    declared = re.search(rb"charset\s*=\s*[\"']?\s*([\w-]+)", body[:4096], re.I)
+    name = declared[1].decode("ascii", "replace").lower() if declared else ""
+    if name in ("gb2312", "gbk", "gb18030"):
+        name = "gb18030"
+    try:
+        return body.decode(name or "utf-8", errors="replace")
+    except LookupError:
+        return body.decode("utf-8", errors="replace")
+
+
 def url_date(url: str) -> str:
     """网址路径里写明的发布日期，例如 /2018-04/27/、/2023/03/20/、/20260417/。比网页里的生成时间可靠。"""
     path = urllib.parse.urlsplit(url).path
@@ -113,7 +129,7 @@ def fallback_title(url: str) -> str:
 def snapshot_fields(path, url: str, title: str) -> dict:
     """只读本地 HTML 头部，按原网址或原题核实。排除存档时间、修改时间和拦截页。"""
     with path.open("rb") as f:
-        raw = f.read(512 * 1024).decode("utf-8", errors="replace")
+        raw = decode_html(f.read(512 * 1024))
     head = re.split(r"</head\s*>|<body\b", raw, maxsplit=1, flags=re.I)[0]
     head = re.sub(r"<!--.*?-->|<(script|style)\b.*?</\1\s*>", "", head, flags=re.I | re.S)
     tags = {}

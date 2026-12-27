@@ -61,6 +61,31 @@ class ReuseSnapshot(unittest.TestCase):
         self.assertEqual(self.source.ia, OLD)
         self.save.assert_not_called()
 
+    def test_all_old_unreachable_uses_oldest(self):
+        self.run_process([OLDER, OLD], {OLDER: OK, OLD: OK}, failures={OLDER: 99, OLD: 99})
+        self.assertEqual((self.source.ia, self.source.verdict.status), (OLDER, "unchecked"))
+        self.save.assert_not_called()
+        self.at.assert_not_called()
+
+    def test_saved_elsewhere_and_unreachable_is_dropped(self):
+        other = "https://web.archive.org/web/20261228000000/https://example.org/other"
+        self.run_process([], {other: OK}, save=other, failures={other: 99})
+        self.assertEqual((self.source.ia, self.source.verdict.status), ("", "incomplete"))
+
+    def test_quotes_do_not_matter(self):
+        self.assertEqual(archive.coverage("He said “it’s not available” today", "he said \"it's not available\" today"), 1.0)
+
+    def test_gb_encoded_page(self):
+        page = '<html><head><meta charset="gb2312"><title>昆仑万维</title></head><body>转让</body></html>'
+        self.assertIn("昆仑万维", archive.decode_html(page.encode("gb18030")))
+
+    def test_logo_footnote_is_not_reused(self):
+        body = f"《[标志]({URL})》, 网站.（参照 2026-12-28）"
+        choose = archive.footnote_mod.choose_label
+        self.assertFalse(choose(URL, {"logo": body})[1])
+        self.assertFalse(choose(URL, {"logo-white": body})[1])
+        self.assertEqual(choose(URL, {"logout": body}), ("logout", True))
+
     def test_saved_but_unreachable_is_kept(self):
         self.run_process([], {NEW: OK}, failures={NEW: 99})
         self.assertEqual((self.source.ia, self.source.verdict.status), (NEW, "unchecked"))

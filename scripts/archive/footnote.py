@@ -213,6 +213,8 @@ def existing_footnotes(page: Path | None) -> dict[str, str]:
 def choose_label(url: str, existing: dict[str, str]) -> tuple[str, bool]:
     """返回 (标签, 是否沿用已有脚注)。"""
     for label, body in existing.items():
+        if re.match(r"(?:logo|covers?|posters?|photos?)(?![A-Za-z])", label):
+            continue  # 图片的出处脚注由图片引用，正文引同一网址时另建一条
         first = re.search(r"\]\((\S+?)(?: \"([^\"]+)\")?\)", body)
         if first and url in (first.group(1), md_url(first.group(1)), first.group(2)):
             return label, True
