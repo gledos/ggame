@@ -24,7 +24,7 @@ SITE = Path(__file__).resolve().parent.parent / "site"
 FOLDERS = ("css", "js")
 
 # 引号或 url( 后面的站内地址，已带查询参数或锚点的不动
-REF = re.compile(r"""(?<=["'(])([^"'()\s?#<>]+\.[A-Za-z0-9]+)(?=["')])""")
+REF = re.compile(r"""(["'(])([^"'()\s?#<>]+\.[A-Za-z0-9]+)(?=["')])""")
 # 漏改检查：css/xxx.css、js/xxx.js 后面没跟 ?v=
 #（只看紧跟在引号、url( 后面的，正文里提到 docs/css/md3.css 之类的文字不算）
 BARE = re.compile(r"""["'(](?:\.\./|\./|/)*((?:css|js)/[\w./-]+\.(?:css|js))(?=["')])""")
@@ -46,14 +46,19 @@ def rewrite(text: str, base: str, versions: dict[str, str]) -> tuple[str, int]:
 
     def sub(m: re.Match) -> str:
         nonlocal count
-        url = urlsplit(urljoin("https://site/" + base, m.group(1)))
+        ref = m[2]
+        # HTML 都在资源目录外，指向本站资源的路径必定含有目录名。
+        # CSS 中的 icons/*.svg 等相对路径仍按当前文件位置解析。
+        if base.endswith(".html") and "css/" not in ref and "js/" not in ref:
+            return m[0]
+        url = urlsplit(urljoin("https://site/" + base, ref))
         if url.netloc != "site":
             return m.group(0)
         version = versions.get(url.path.lstrip("/"))
         if not version:
             return m.group(0)
         count += 1
-        return f"{m.group(1)}?v={version}"
+        return f"{m[1]}{ref}?v={version}"
 
     return REF.sub(sub, text), count
 

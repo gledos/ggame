@@ -22,7 +22,7 @@
 """
 import re
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "css" / "external_link_icon.css"
@@ -39,13 +39,13 @@ SITES = [
     ("维基共享资源", "simple/wikimediacommons", ["commons.wikimedia.org"]),
     ("哔哩哔哩", "simple/bilibili", ["bilibili.com", "b23.tv"]),
     ("YouTube", "simple/youtube", ["youtube.com", "youtu.be"]),
-    ("YouTube Music", "simple/youtubemusic", ["music.youtube.com"]),  # 写在 YouTube 后面
+    ("YouTube Music", "simple/youtubemusic", ["music.youtube.com"]),
     ("Spotify", "simple/spotify", ["spotify.com"]),
     ("X", "simple/x", ["x.com"]),
     ("Twitter（改名为 X 之前的推文用 twitter.com 网址）", "material/twitter", ["twitter.com", "t.co"]),
     ("新浪微博", "simple/sinaweibo", ["weibo.com", "weibo.cn"]),
     ("知乎", "simple/zhihu", ["zhihu.com"]),
-    ("QQ / 腾讯", "simple/qq", ["qq.com"]),  # 写在微信公众号前面：mp.weixin.qq.com 要显示微信
+    ("QQ / 腾讯", "simple/qq", ["qq.com"]),
     ("微信公众号", "simple/wechat", ["mp.weixin.qq.com"]),
     ("百度", "simple/baidu", ["baidu.com"]),
     ("V2EX", "simple/v2ex", ["v2ex.com"]),
@@ -71,12 +71,12 @@ SITES = [
     ("PlayStation", "simple/playstation", ["playstation.com"]),
     ("GOG", "simple/gogdotcom", ["gog.com"]),
     ("itch.io", "simple/itchdotio", ["itch.io"]),
-    ("Apple", "simple/apple", ["apple.com"]),  # 写在 App Store 前面
+    ("Apple", "simple/apple", ["apple.com"]),
     ("App Store", "simple/appstore", ["apps.apple.com"]),
     ("Apple Music", "simple/applemusic", ["music.apple.com"]),
-    ("Google", "simple/google", ["google.com"]),  # 写在 Google Play 前面
+    ("Google", "simple/google", ["google.com"]),
     ("Google Play", "simple/googleplay", ["play.google.com"]),
-    ("网易", "custom/site-netease", ["163.com"]),  # 写在网易云音乐前面
+    ("网易", "custom/site-netease", ["163.com"]),
     ("网易云音乐", "simple/neteasecloudmusic", ["music.163.com"]),
     ("新浪", "custom/site-sina", ["sina.com.cn", "sina.cn", "sina.com"]),
     ("搜狐", "custom/site-sohu", ["sohu.com"]),
@@ -125,7 +125,7 @@ EXTERNAL = "lucide/arrow-up-right"
 INLINE = {EXTERNAL, "simple/internetarchive", "material/archive-outline",
           "custom/gov-emblem", "simple/wikipedia", "material/twitter", "simple/zhihu"}
 ARCHIVES = {"simple/internetarchive", "material/archive-outline", "custom/site-arquivo"}
-OWN = ["ggame.gledos.science", "127.0.0.1", "localhost", "raw.githubusercontent.com/gledos/ggame"]
+OWN = {"ggame.gledos.science", "127.0.0.1", "localhost"}
 
 # 不加图标的链接：灯箱里的图片、标题锚点、脚注回链、致谢页的卡片
 # 正文，和脚注的悬浮预览（主题把它放在 <body> 末尾，不在 article 里）。div:where(…) 的优先级和 article 一样
@@ -155,40 +155,74 @@ def slug(icon: str) -> str:
     return icon.split("/")[1].removeprefix("site-")
 
 
+# 从完整域名逐级查找，优先使用子域名的图标（如 mp.weixin.qq.com 优先于 qq.com）。
+BY_HOST = {domain: icon for _, icon, domains in SITES for domain in domains}
+
+
+def site_icon(host):
+    while host:
+        if host in BY_HOST:
+            return BY_HOST[host]
+        host = host.partition(".")[2]
+    return None
+
+
+def parse_url(url):
+    try:
+        return urlsplit(url)
+    except ValueError:
+        return None
+
+
+def archived_icon(url):
+    # 旧快照有的省略协议，有的重复了协议。只取原网址的主机名。
+    source = re.search(r"/(?:https?://)+([^/]+)", url.path)
+    if source:
+        original = parse_url("//" + source[1])
+        host = original.hostname if original else None
+        # 早期条目也存过 Google 网页快照，原网址在 q=cache: 参数里。
+        if host == "webcache.googleusercontent.com":
+            cached = re.search(r"(?:^|&)q=cache:(?:[^:&]*:)?(https?://[^&]+)", url.query)
+            if cached:
+                original = parse_url(cached[1])
+                host = original.hostname if original else None
+        return site_icon(host)
+    for part in url.path.split("/"):
+        if "." in part:
+            icon = site_icon(part.lower())
+            if icon:
+                return icon
+    return None
+
+
 def marks(href: str) -> list[str]:
     """这个网址的链接该带哪些 class（没有图标就是空的）。
 
     gg-ext          其它站外链接：后面加外链箭头
     gg-site gg-s-*  常见网站：前面加图标
     gg-o-*          存档链接里的原网站：存档图标后面再加一个图标
-    gg-one          存档网站自己的页面（网址不是「存档域名/…」开头），只有一个图标的位置
+    gg-one          存档网站自己的页面，只有一个图标的位置
     gg-f-*          文件类型：后面加图标
     """
     out = []
     if href.startswith("http"):
-        # 域名本身和它的子域名（如 zh.wikipedia.org、www.bilibili.com）。同一个网址匹配几条时，后面的生效；
-        # 存档网站最后看：存档链接里含有原网址（如 web.archive.org/web/…/www.gov.cn/…），要显示存档网站的图标
-        site = None
-        for _, icon, domains in sorted(SITES, key=lambda t: t[1] in ARCHIVES):
-            if any(href.startswith((f"https://{d}", f"http://{d}")) or f".{d}/" in href or href.endswith(f".{d}") for d in domains):
-                site = icon
+        url = parse_url(href)
+        host = url.hostname if url else None
+        site = site_icon(host)
         if site:
             out += ["gg-site", f"gg-s-{slug(site)}"]
-        elif not href.startswith(tuple(f"{scheme}://{d}" for d in OWN for scheme in ("https", "http"))):
+        elif host not in OWN and not (host == "raw.githubusercontent.com" and
+                                     url.path.startswith("/gledos/ggame/")):
             out.append("gg-ext")
         if site in ARCHIVES:
-            hosts = [d for _, icon, domains in SITES if icon == site for d in domains]
-            if href.startswith(tuple(f"{scheme}://{d}/" for d in hosts for scheme in ("https", "http"))):
-                inner = None
-                for _, icon, domains in SITES:
-                    if icon not in ARCHIVES and any(x in href for d in domains for x in (f"/https://{d}", f"/http://{d}", f"/{d}/", f".{d}/")):
-                        inner = icon
-                if inner:
-                    out.append(f"gg-o-{slug(inner)}")
-            else:
+            inner = archived_icon(url)
+            if inner and inner not in ARCHIVES:
+                out.append(f"gg-o-{slug(inner)}")
+            elif not url.path or host not in BY_HOST:
                 out.append("gg-one")
+    lower = href.lower()
     for _, icon, exts in FILES:
-        if href.lower().endswith(tuple(exts)):
+        if lower.endswith(tuple(exts)):
             out.append(f"gg-f-{slug(icon)}")
     return out
 
