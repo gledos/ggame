@@ -20,7 +20,7 @@
 | 存档脚本、Zotero、本机设置 | [存档与 Zotero](LIA-ARCHIVE.md) |
 | 压缩和上传媒体 | [图片、视频等媒体](LIA-MEDIA.md) |
 | 模板、构建、SEO、发布 | [维护说明](../MAINTAINING.md)，各组件在 `maintaining/` |
-| 只在本机适用的要求 | 主签出的 `.secrets/维护要求.md` |
+| 只在本机适用的要求和检查 | 主签出的 `.secrets/维护要求.md`、`.secrets/本机检查.py` |
 | 批次目录、分工和本机工具 | `ggame-handoff/条目质量/入门.md` |
 
 ## 按任务读
