@@ -44,4 +44,4 @@ python3 scripts/serve-preview.py --auto
 
 ## 修改网站本身
 
-改模板、本地扩展、构建脚本、`mkdocs.yml`、CI 或托管配置之前，先读[维护说明](MAINTAINING.md)。只改网站时无需执行条目写稿流程。
+改模板、本地扩展、构建脚本、`mkdocs.yml`、CI 或托管配置之前，先读[维护说明](MAINTAINING.md)，再按开头的表读对应的那一份。只改网站时无需执行条目写稿流程。

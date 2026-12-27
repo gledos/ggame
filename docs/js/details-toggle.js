@@ -1,5 +1,5 @@
 // 「全部展开 / 全部收起」按钮：一次打开或收起一节里所有可折叠的提示框（<details>）。
-// 目前用在 censorship/游戏审查要求笔记/网络游戏出版合规讲座.md，写法见 MAINTAINING.md。
+// 目前用在 censorship/游戏审查要求笔记/网络游戏出版合规讲座.md，写法见 maintaining/条目组件.md。
 //
 // 页面里写一个 <button type="button" class="gg-text-btn" data-gg-details-toggle aria-expanded="false">。
 // 作用范围是按钮所在的那一节：往前找到最近的二级、三级标题，往后到下一个二级、三级标题为止；

@@ -42,7 +42,7 @@ class ExcludeRuleFromSearch(Treeprocessor):
     简介、说明文字和较短的法规摘录仍然可以搜到。
 
     已被取代：2026-12-19 起站内搜索改用 Pagefind，它不理会 data-search-exclude，
-    正文全部收录（见 MAINTAINING.md 的「站内搜索」）。这段保留作记录，加上的属性不影响页面。"""
+    正文全部收录（见 maintaining/搜索.md）。这段保留作记录，加上的属性不影响页面。"""
 
     LONG_RULE = 1000
 

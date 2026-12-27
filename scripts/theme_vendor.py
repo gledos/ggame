@@ -1,6 +1,6 @@
 """构建时修正主题的即时换页订阅，并保留图片链接、停用主题灯箱。
 
-升级前后检查 MAINTAINING.md「升级 Zensical」。不对未知 bundle 套用旧补丁。
+升级前后检查 maintaining/升级Zensical.md。不对未知 bundle 套用旧补丁。
 """
 
 import hashlib
@@ -20,7 +20,7 @@ MEDIA = 'bn(r=>t.addListener(()=>r(t.matches))).pipe(z(t.matches))'
 
 
 def patch_theme(text: str) -> str:
-    hint = "请按 MAINTAINING.md「升级 Zensical」核查 scripts/theme_vendor.py"
+    hint = "请按 maintaining/升级Zensical.md核查 scripts/theme_vendor.py"
     if hashlib.sha256(text.encode()).hexdigest() != UPSTREAM_SHA256:
         raise SystemExit(f"主题脚本已变化，未应用本地补丁。{hint}")
     for before, after in (
