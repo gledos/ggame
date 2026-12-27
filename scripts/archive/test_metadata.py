@@ -101,5 +101,18 @@ class Metadata(unittest.TestCase):
             self.assertEqual(run.call_args.kwargs["input"].decode(), self.line)
 
 
+class UrlDate(unittest.TestCase):
+    def test_dates_in_path(self):
+        for url, date in {
+            "https://www.gov.cn/xinwen/2018-04/27/content_5286499.htm": "2018-04-27",
+            "https://techcrunch.com/2023/03/20/google-flags/": "2023-03-20",
+            "https://www.news.cn/fortune/20260417/c5baad/c.html": "2026-04-17",
+            "https://www.nownews.com/news/6766477": "",
+            "https://example.org/20201399/x": "",
+            "https://example.org/item/20180427123456": "",
+        }.items():
+            self.assertEqual(metadata.url_date(url), date, url)
+
+
 if __name__ == "__main__":
     unittest.main()

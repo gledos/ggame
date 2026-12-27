@@ -42,6 +42,15 @@ def date_value(text: str) -> str:
     return ""
 
 
+def url_date(url: str) -> str:
+    """网址路径里写明的发布日期，例如 /2018-04/27/、/2023/03/20/、/20260417/。比网页里的生成时间可靠。"""
+    path = urllib.parse.urlsplit(url).path
+    for match in re.finditer(r"/((?:19|20)\d\d)([-/]?)(\d\d)[-/]?(\d\d)(?=[/_.-]|$)", path):
+        if date := date_value(f"{match[1]}-{match[3]}-{match[4]}"):
+            return date
+    return ""
+
+
 def citation(line: str):
     """只识别带参照日期、原文链接在前的脚注和相关链接。"""
     line = re.sub(r"^\s*(?:\[\^[^\]]+\]:|>\s*\+)\s*", "", line, count=1)

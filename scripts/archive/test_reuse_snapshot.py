@@ -17,7 +17,7 @@ OK, BAD, UNSURE = (Verdict(s, s) for s in ("ok", "incomplete", "uncertain"))
 
 
 class ReuseSnapshot(unittest.TestCase):
-    def run_process(self, existing, verdicts, save=NEW, **options):
+    def run_process(self, existing, verdicts, save=NEW, failures=None, **options):
         """verdicts：快照网址 → 核对结论。"""
         self.source = archive.Source(URL, "", "", "", "")
         self.source.body, self.source.content_type = b"original", "text/html"
@@ -28,7 +28,8 @@ class ReuseSnapshot(unittest.TestCase):
               patch.object(archive, "ia_existing", return_value=existing),
               patch.object(archive, "ia_save", side_effect=[save]) as self.save,
               patch.object(archive, "at_save", return_value=("long", "short")) as self.at,
-              patch.object(archive, "fetch", side_effect=lambda url, *a, **k: (raw[url].encode(), "text/html")),
+              patch.object(archive.time, "sleep"),
+              patch.object(archive, "fetch", side_effect=self.fake_fetch(raw, failures or {})),
               patch.object(archive, "verify", side_effect=lambda body, snap, *a: verdicts[snap.decode()])):
             archive.process(self.source, {"IA_ACCESS_KEY": "x"}, MagicMock(), False, **options)
 
@@ -39,8 +40,45 @@ class ReuseSnapshot(unittest.TestCase):
         self.at.assert_not_called()
 
     def test_second_old_snapshot(self):
-        self.run_process([OLD, OLDER], {OLD: BAD, OLDER: OK})
+        self.run_process([OLDER, OLD], {OLDER: BAD, OLD: OK})
+        self.assertEqual(self.source.ia, OLD)
+        self.save.assert_not_called()
+
+    @staticmethod
+    def fake_fetch(raw, failures):
+        """failures：快照网址 → 前几次返回 503。"""
+        left = {archive.ia_raw(url): times for url, times in failures.items()}
+
+        def fetch(url, *_args, **_options):
+            if left.get(url, 0) > 0:
+                left[url] -= 1
+                raise OSError("503")
+            return raw[url].encode(), "text/html"
+        return fetch
+
+    def test_503_is_retried(self):
+        self.run_process([OLD], {OLD: OK}, failures={OLD: 1})
+        self.assertEqual(self.source.ia, OLD)
+        self.save.assert_not_called()
+
+    def test_saved_but_unreachable_is_kept(self):
+        self.run_process([], {NEW: OK}, failures={NEW: 99})
+        self.assertEqual((self.source.ia, self.source.verdict.status), (NEW, "unchecked"))
+        self.at.assert_not_called()
+
+    def test_text_after_stray_html_end_tag(self):
+        text = "为了加强和保障国家情报工作，维护国家安全和利益，根据宪法，制定本法。"
+        page = f"<html><body><ul><li>首页</li></ul></html><div><p>{text}</p><p>{text}</p></div></body></html>"
+        self.assertIn(text, archive.page_text(page.encode()))
+
+    def test_oldest_first(self):
+        self.run_process([OLDER, OLD], {OLDER: OK, OLD: OK})
         self.assertEqual(self.source.ia, OLDER)
+
+    def test_newest_is_tried_after_three_oldest(self):
+        bad = [f"https://web.archive.org/web/2023010{n}000000/{URL}" for n in range(1, 6)]
+        self.run_process([*bad, OLD], {**dict.fromkeys(bad, BAD), OLD: OK})
+        self.assertEqual(self.source.ia, OLD)
         self.save.assert_not_called()
 
     def test_none_saves_new(self):

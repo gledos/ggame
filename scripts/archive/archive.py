@@ -10,7 +10,7 @@
 加 --zotero-only 时，只下载原文和附件、存进 Zotero 并生成脚注，不查找或提交网络存档。
 
 默认流程（详见 .github/LIA-ARCHIVE.md）：
-1. 下载原网页，先查 Internet Archive 已有的快照，正文对得上就直接沿用，不再存新的（要存当天的样子时加 --fresh）。
+1. 下载原网页，先查 Internet Archive 已有的快照，从最老的查起，正文对得上就直接沿用，不再存新的（要存当天的样子时加 --fresh）。
    比较正文时拿不准的，交给本机常驻的 Qwen 服务判断。
 2. 没有合用的旧快照，才用 Internet Archive 的 Save Page Now API 存档（密钥在 .secrets/ia-s3.env），存完同样核对。
 3. 都不行时，用 agent-browser 打开 archive.today 提交
@@ -49,7 +49,7 @@ import trafilatura
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import footnote as footnote_mod  # noqa: E402
-from metadata import clean_author, fallback_title, is_domain, missing_fields, site_from_title
+from metadata import clean_author, fallback_title, is_domain, missing_fields, site_from_title, url_date
 import zotero_local as zot  # noqa: E402
 from machine_lock import browser_env, machine_lock  # noqa: E402
 
@@ -139,7 +139,8 @@ def fetch(url: str, headers: dict | None = None, tries: int = 3, timeout: int = 
             last = error
         except OSError as error:
             last = error
-        time.sleep(5 * (attempt + 1))
+        if attempt < tries - 1:
+            time.sleep(5 * (attempt + 1))
     raise OSError(f"下载失败：{url}（{last}）")
 
 
@@ -340,7 +341,8 @@ def is_pdf(body: bytes, content_type: str) -> bool:
 
 
 def page_text(body: bytes) -> str:
-    html = body.decode("utf-8", errors="replace")
+    # 有的网页（中国政府网的页头）中途多写了 </html>，解析器读到那里就停，正文全丢；这两种结束标签本来就可以省略
+    html = re.sub(r"(?i)</(?:html|body)\s*>", "", body.decode("utf-8", errors="replace"))
     return trafilatura.extract(html, include_comments=False, include_tables=True, favor_recall=True) or ""
 
 
@@ -379,7 +381,7 @@ def ia_save(url: str, keys: dict) -> str:
 
 
 def ia_existing(url: str) -> list[str]:
-    """Internet Archive 里已有的快照，从新到旧。查询失败时当作没有。"""
+    """Internet Archive 里已有的快照，从旧到新。查询失败时当作没有。"""
     query = urllib.parse.urlencode({"url": url, "output": "json", "filter": "statuscode:200",
                                     "fl": "timestamp,original", "collapse": "digest"})
     try:
@@ -387,7 +389,7 @@ def ia_existing(url: str) -> list[str]:
         rows = json.loads(body or b"[]")[1:]
     except (OSError, ValueError):
         return []
-    return [f"https://web.archive.org/web/{t}/{ascii_url(o)}" for t, o in reversed(rows)]
+    return [f"https://web.archive.org/web/{t}/{ascii_url(o)}" for t, o in rows]
 
 
 # 2023年6月30日 起 Twitter 要求登录才能看推文，此后 Internet Archive 基本存不到推文正文。
@@ -413,16 +415,23 @@ def tweet_snapshots(url: str) -> list[str]:
     return found[:8]
 
 
+class SnapshotUnreachable(RuntimeError):
+    """快照存上了，只是现在打不开。"""
+
+
 def fetch_new_snapshot(archive_url: str, tries: int = 6, wait: int = 20) -> tuple[bytes, str]:
     """刚存好的快照常常要过一会儿才能取到；在那之前 Wayback 返回它自己的提示页，不要拿去核对。"""
     for attempt in range(tries):
-        snapshot, snap_type = fetch(ia_raw(archive_url))
-        if b"<title>Wayback Machine</title>" not in snapshot[:3000]:
-            return snapshot, snap_type
+        try:
+            snapshot, snap_type = fetch(ia_raw(archive_url), tries=1)
+            if b"<title>Wayback Machine</title>" not in snapshot[:3000]:
+                return snapshot, snap_type
+        except OSError as error:  # 忙的时候常返回 503，不等于没存上
+            log(f"  {error}")
         if attempt < tries - 1:
             log(f"  快照还没就绪，{wait} 秒后重取")
             time.sleep(wait)
-    return snapshot, snap_type
+    raise SnapshotUnreachable("已经存好，但暂时取不到，没有核对正文")
 
 
 def ia_raw(archive_url: str) -> str:
@@ -448,7 +457,7 @@ def coverage(original: str, snapshot: str) -> float:
 
 @dataclass
 class Verdict:
-    status: str  # ok / incomplete / uncertain
+    status: str  # ok / incomplete / uncertain / unchecked（存上了，暂时打不开）
     reason: str
 
 
@@ -687,6 +696,7 @@ def guess_metadata(source: Source, qwen: Qwen | None) -> None:
             if is_domain(found, source.url):
                 domain, found = found, site_from_title(html, source.title)
             source.site = source.site or found
+            source.date = source.date or url_date(source.url)
             if not source.date and meta.date and date_in_page(meta.date, source.url, html):
                 source.date = meta.date
         if qwen and not (source.author and source.site and source.date) and qwen.available():
@@ -795,11 +805,22 @@ def download_original(source: Source) -> bool:
 
 
 def reuse_snapshot(source: Source, candidates: list[str], qwen: Qwen, reason: str, statuses: tuple[str, ...]) -> bool:
-    """逐个核对已有的快照，第一个结论在 statuses 里的就采用。"""
-    for existing in candidates:
+    """逐个核对已有的快照，第一个结论在 statuses 里的就采用。暂时取不到的（常见 503）隔一会儿再试一次。"""
+    queue, retried = [(url, False) for url in candidates], False
+    while queue:
+        existing, again = queue.pop(0)
+        if again and not retried:
+            time.sleep(15)
+            retried = True
         try:
-            snapshot, snap_type = fetch(ia_raw(existing), tries=2, timeout=30)
-        except OSError:
+            snapshot, snap_type = fetch(ia_raw(existing), tries=1, timeout=30)
+        except OSError as error:
+            if isinstance(error, urllib.error.HTTPError):  # 4xx：这份快照本身有问题，重试没用
+                continue
+            if again:
+                source.notes.append(f"这份旧快照暂时取不到，没有核对：{existing}")
+            else:
+                queue.append((existing, True))
             continue
         verdict = verify(source.body, snapshot, snap_type or source.content_type, qwen)
         if verdict.status not in statuses:
@@ -828,10 +849,10 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
     else:
         log(f"Internet Archive 查旧快照：{source.url}")
         existing = ia_existing(source.url)
-        # 先只看最近几份，正文对得上就不存新的
-        if fresh or not reuse_snapshot(source, existing[:3], qwen, "沿用已有的快照；", ("ok",)):
+        # 越老的越接近发布时的样子。最老的几份常是验证页时，再试最新的一份；对得上就不存新的
+        if fresh or not reuse_snapshot(source, list(dict.fromkeys(existing[:3] + existing[-1:])), qwen, "沿用已有的快照；", ("ok",)):
             if existing and not fresh:
-                source.notes.append(f"已有的旧快照和现在的网页对不上，改存新的；引用的是旧内容时请手动改用旧快照，最近一份：{existing[0]}")
+                source.notes.append(f"已有的旧快照对不上现在的网页，或暂时取不到，改存新的；引用的是旧内容时请手动改用旧快照：最老 {existing[0]} 最新 {existing[-1]}")
             try:
                 log(f"Internet Archive 存新快照：{source.url}")
                 source.ia = ia_save(source.url, keys)
@@ -839,6 +860,9 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
                 source.verdict = verify(source.body, snapshot, snap_type or source.content_type, qwen)
                 if source.body is None and source.verdict.status == "ok":
                     source.body, source.content_type = snapshot, snap_type
+            except SnapshotUnreachable as error:
+                source.verdict = Verdict("unchecked", str(error))
+                source.notes.append(f"过一会儿打开看一下存全了没有：{source.ia}")
             except (RuntimeError, OSError) as error:
                 source.verdict = Verdict("incomplete", str(error))
             if source.verdict.status == "incomplete":
