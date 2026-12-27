@@ -1,7 +1,7 @@
 ---
 title: 多邻国
 description: "多邻国是美国的语言学习应用，曾有题目把中国地图换成旗帜。2021年8月5日，多邻国从大陆多个 Android 应用商店下架，公司称接到指示要加强内容规范。2022年6月 重新上架。"
-date: "2026-12-27T23:09:58"
+date: "2026-12-27T23:16:03"
 tags:
 - 地图
 - restraint
@@ -24,7 +24,7 @@ dateCreated: "2021-06-27T13:11:43"
 > | 平台 | :material-web: 网页<br>:material-android: Android<br>:material-apple-ios: iOS |
 > | 首次发布 | 2012-06-19 |
 > | 官网 | [duolingo.com](https://www.duolingo.com) |
-> | 大陆应用商店 | 2021-08-05 下架 |
+> | 大陆 Android 商店 | 2021-08-05 下架 |
 > | | B(2022-06)-> 恢复 |
 > | GFW 状态 | [](https://en.greatfire.org/https/www.duolingo.com "GreatFire，2026-12-27 查询"){.gfw-ok} not blocked |
 >
@@ -38,17 +38,17 @@ dateCreated: "2021-06-27T13:11:43"
 
 在「Which of these is "China"?」这个题目的选项中，墨西哥、日本和美国都是插着国旗的地图，中国的地图则被替换为单纯的旗帜。[^dlg_t]
 
-这个地图条目大概有许多题目都有使用，所以不能轻易的删除。[^cmdlg]
+这个地图条目大概有许多题目都有使用，可能因此不能轻易的删除。[^cmdlg]
 
 ## 下架
 
-2021年8月5日，多邻国从大陆的 Android 应用商店下架，华为、360、应用宝和小米的商店都搜索不到。一同下架的还有博树、lernu、loescon、忆术家、beelinguapp 等外国的语言学习应用。当时 App Store 大陆区没有受到影响。[^M1jjz]
-路透社在 8月6日 的报道中说，华为、腾讯等公司的 Android 应用商店已不能下载多邻国，苹果的商店仍然可以。[^euronews]
+2021年8月5日，多邻国从大陆的 Android 应用商店下架，华为、360、应用宝和小米的商店都搜索不到。一同下架的还有博树、lernu、loescon、忆术家、beelinguapp 等外国的语言学习应用。[^M1jjz]
+8月6日，路透社也报道华为、腾讯等公司的 Android 应用商店不能下载多邻国。App Store 大陆区当时没有受到影响，仍然可以下载。[^euronews][^M1jjz]
 
 多邻国中国区市场总监海纳说：「多邻国最近接到指示，加强应用中的内容规范机制。我们将从各应用商店平台暂时下架，正配合完善产品更新。」已经下载的用户可以正常使用。[^solidot]
 
 安替认为，这是整顿教育培训行业的行动开始影响外国的学习应用。[^anti]
-彭博社也说，这表明政府对营利性教育的打击正在延伸到海外。[^caus]
+据加美财经转述，彭博社也说，这表明政府对营利性教育的打击正在延伸到海外。[^caus]
 
 多邻国后来在年报里说，2021 年秋天，它的语言学习应用在大陆的多数应用商店都无法下载。公司当时认为这是暂时的，正在与当局商谈。[^10k]
 
@@ -56,6 +56,8 @@ dateCreated: "2021-06-27T13:11:43"
 
 2022年6月，多邻国重新登陆大陆的 App Store 和各大 Android 应用商店。[^jm][^tc]
 6月6日，多邻国说应用会更专注于在线课程内容的开发和使用体验，并计划在下半年推出粤语课程。[^jm]
+
+## 相关内容
 
 > [!abstract]+ 相关链接
 >
@@ -67,7 +69,7 @@ dateCreated: "2021-06-27T13:11:43"
 
 [^dlg_t]: 変態グスタフ·リーマン, 「[Too complex to put a map](https://twitter.com/gustafriemann/status/1408224680423555075)」, Twitter, 2021-06-24.（参照 2026-12-27, [Internet Archive](https://web.archive.org/web/20210625132806/https://twitter.com/gustafriemann/status/1408224680423555075)）
 
-[^cmdlg]: unevachetriste, 「[I’m getting good at Spanish. Now I know how to say Taxi, Banana as well.](https://old.reddit.com/r/duolingo/comments/mxsie0/im_getting_good_at_spanish_now_i_know_how_to_say/)」, Reddit, 2021-04-24.（参照 2026-12-27, [Internet Archive](https://web.archive.org/web/20210424204227/https://old.reddit.com/r/duolingo/comments/mxsie0/im_getting_good_at_spanish_now_i_know_how_to_say/)）
+[^cmdlg]: unevachetriste, 「[I’m getting good at Spanish. Now I know how to say Taxi, Banana as well.](https://old.reddit.com/r/duolingo/comments/mxsie0/im_getting_good_at_spanish_now_i_know_how_to_say/)」, Reddit, 2021-04-24.（参照 2026-12-27, [Internet Archive](https://web.archive.org/web/20210424204227/https://old.reddit.com/r/duolingo/comments/mxsie0/im_getting_good_at_spanish_now_i_know_how_to_say/)）附言：帖子里的图片已被删除，存档里也没有。
 
 [^M1jjz]: Simon, 《[多邻国、博树、lernu、loescon、忆术家、beelinguapp等由国外出品的语言类学习软件在国内安卓市场下架……](https://twitter.com/SongSimon6/status/1423305657311137800)》, Twitter, 2021-08-05.（参照 2026-12-27, [Archive Today](https://archive.is/M1jjz)）
 
