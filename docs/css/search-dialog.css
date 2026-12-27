@@ -32,24 +32,48 @@
 /* 胶囊、筛选标签和按钮上的文字不能拖动选中；搜索结果照样可以选 */
 button { -webkit-user-select: none; user-select: none; }
 
+/* 随机入口只在没有搜索词和标签时出现。 */
+.random:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: calc(100% - 36px);
+  min-height: var(--gg-btn-m);
+  margin: 20px 18px 4px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--gg-radius-block);
+  background: var(--gg-secondary-container);
+  color: var(--gg-on-secondary-container);
+  font: inherit;
+  font-size: var(--gg-font-body-l);
+  font-weight: var(--gg-weight-label);
+  letter-spacing: 0;
+  text-align: start;
+  cursor: pointer;
+}
+.random svg { flex: none; width: 22px; height: 22px; }
+.random svg:last-of-type { margin-inline-start: auto; width: 20px; height: 20px; }
+.random:not([hidden]):hover { background: color-mix(in srgb, currentcolor 8%, var(--gg-secondary-container)); }
+
 /* 搜索示例与命中词。选中行仍用冷色，命中词用暖色。 */
 .examples:not([hidden]) { padding: 20px 18px; color: var(--gg-on-surface-variant); font-size: 14px; }
 /* 示例显示着的时候，「正在加载搜索索引…」放在「试试搜索」那一行的右边，不另占一行：不然示例会被往下挤，加载完又弹回来 */
 .a { position: relative; }
-.u:has(+ .examples:not([hidden])) { position: absolute; top: 20px; inset-inline-end: 18px; margin: 0; padding: 0; line-height: 16px; }
-.examples h3 { margin: 0 0 10px; font-size: 12px; font-weight: 500; line-height: 16px; letter-spacing: 0; }
+.u:has(+ .examples:not([hidden])) { position: absolute; inset-inline-end: 18px; margin: 20px 0 0; padding: 0; line-height: 16px; }
+.examples h3 { margin: 0 0 12px; font-size: var(--gg-font-body-m); font-weight: var(--gg-weight-label); line-height: 16px; letter-spacing: 0; }
 .examples button { border: 0; font: inherit; letter-spacing: 0; cursor: pointer; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
 .chips button {
-  padding: 0 16px;
+  padding: 0 clamp(10px, 3.6vw, 16px);
   min-height: 40px;
   border-radius: 20px;
-  background: var(--gg-secondary-container);
-  color: var(--gg-on-secondary-container);
+  background: var(--gg-surface-container-low);
+  color: var(--gg-on-surface-variant);
   transition: border-radius var(--gg-motion-shape);
 }
 .chips button:active { border-radius: var(--gg-radius-s); }
-.chips button:is(:hover, :focus-visible) { background: color-mix(in srgb, currentcolor 8%, var(--gg-secondary-container)); }
+.chips button:is(:hover, :focus-visible) { background: color-mix(in srgb, currentcolor 8%, var(--gg-surface-container-low)); }
 /* 搜索技巧：左边写法、右边说明，整行可点。往两边各伸出 10px，文字才和上面的标题对齐 */
 .tips { margin: 0 -10px; }
 .tips button {
