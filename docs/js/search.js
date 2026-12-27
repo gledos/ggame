@@ -233,6 +233,11 @@
               <div class="bar" data-bar aria-hidden="true" hidden></div>
             </div>
             <div class="a" tabindex="-1">
+              <button type="button" class="random" data-gg-random>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/></svg>
+                <span>随便看一篇</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </button>
               <div class="u" role="status" aria-live="polite" aria-atomic="true"></div>
               <div class="examples" hidden>
                 <h3 id="gg-try-title">试试搜索</h3>
@@ -278,7 +283,7 @@
     });
     ui = {
       dialog: $("dialog"), backdrop: $(".s"), panel: $(".n"), input: $("input"),
-      examples: $(".examples"), status: $(".u"), list: $(".f"), scroller: $(".a"), sentinel: $(".z"),
+      random: $("[data-gg-random]"), examples: $(".examples"), status: $(".u"), list: $(".f"), scroller: $(".a"), sentinel: $(".z"),
       filters: $(".o"), tagList: $(".F"), filterButton: $("[data-filters]"),
       scope: $("[data-scope]"), bar: $("[data-bar]"), next: $("[data-next]"),
       isStyled: () => styled, whenStyled,
@@ -305,6 +310,7 @@
       proxy.remove();
     });
 
+    ui.random.addEventListener("click", close);
     ui.scope.addEventListener("click", () => {
       setSection(null);
       ui.input.focus();
@@ -328,6 +334,7 @@
     ui.input.addEventListener("input", () => {
       clearTimeout(timer);
       state.enter = false;
+      if (ui.input.value.trim()) ui.random.hidden = true;
       timer = setTimeout(() => search(ui.input.value), 120);
     });
     ui.input.addEventListener("keydown", onKey);
@@ -358,6 +365,8 @@
   // 只搜某个板块：{ folder, name }，null 是全站
   function setSection(section) {
     state.section = section;
+    ui.random.dataset.ggRandom = section?.folder || "";
+    ui.random.querySelector("span").textContent = section ? `在「${section.name}」里随便看一篇` : "随便看一篇";
     ui.scope.hidden = !section;
     ui.scope.textContent = section?.name || "";
     ui.scope.setAttribute("aria-label", section ? `只搜「${section.name}」板块，按下改搜全站` : "");
@@ -478,7 +487,8 @@
     state.typed = new Set();
     ui.next.hidden = true;
     ui.input.setAttribute("aria-expanded", "false");
-    ui.examples.hidden = Boolean(state.query || state.tags.size || state.section);
+    ui.random.hidden = Boolean(state.query || state.tags.size);
+    ui.examples.hidden = ui.random.hidden || Boolean(state.section);
     const egg = state.query && EGGS.get(await shortHash(state.query));
     if (seq !== state.seq) return;      // 输入已经变了
     ui.scroller.classList.toggle("egg", Boolean(egg));
