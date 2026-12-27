@@ -285,9 +285,9 @@ Firefox（包括安卓上的 Fennec）也不用即时导航，用的是同一个
 
 ## 正式发布
 
-生产域名为 `ggame.gledos.science`。首次切换到 Zensical 时，用有 gledos 仓库管理权限的账号，在 GitHub 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**，核对自定义域名。切换前的发布来源是 `gh-pages` 分支根目录。只做本地预览时无需更改远端设置。
+生产域名为 `ggame.gledos.science`，只发布到 Cloudflare。
 
-`.github/workflows/ci.yml` 对发往 `master` 的 PR 执行构建和产物检查。在 `master` 上推送或手动运行工作流会构建、检查、上传 `site/`，再由 `github-pages` 环境部署同一份产物。发布后检查自定义域名的首页、普通条目、旧链接重定向、搜索和真实 404。发现回归时可在 `master` 撤销问题变更并重新部署。如需退回迁移前的静态版本，可将 Pages 来源切回保留的 `gh-pages` 分支根目录。
+`.github/workflows/ci.yml` 对发往 `master` 的 PR 执行构建和产物检查。在 `master` 上推送或手动运行工作流时，构建、检查通过后上传 `site/`，再由 `cloudflare` 环境部署同一份产物。发布后检查首页、普通条目、旧链接重定向、搜索和真实 404。发现问题时在 GitHub 上 revert 那个 PR，合并后会重新部署；或者在 Cloudflare 后台把 Worker 回滚到上一个版本（Workers → ggame → 部署）。
 
 ### Cloudflare（Workers 静态资源）
 
@@ -308,4 +308,4 @@ Firefox（包括安卓上的 Fennec）也不用即时导航，用的是同一个
 - `workers.dev` 测试地址和预览地址都关掉了（`wrangler.jsonc` 的 `workers_dev`、`preview_urls`），地址里有账户子域；CI 日志里也会把 workers.dev 地址遮掉。
 - 区域 gledos.science 开了「始终使用 HTTPS」、最低 TLS 1.2 和 0-RTT（老访客重连少等一个来回；Cloudflare 只让不改数据的请求走 0-RTT，静态网站不怕重放），对整个区域生效，包括 media.gledos.science。压缩规则见上。没开 HSTS：网站不传账号密码，http 已经会跳到 https，HSTS 开了以后很难撤回，收益不抵风险。
 - media.gledos.science 的响应头规则（后台 → gledos.science → 规则 → 转换规则 → 修改响应头）：全部加 `X-Content-Type-Options: nosniff`；`/ggame/` 下的地址带 `?download`（问号后面只有这个词）时加 `Content-Disposition: attachment`，让浏览器保存文件而不是在标签页里打开（2026-12-24），音频播放器的下载按钮用它。
-- GitHub Pages 的备用部署在 2026-12-23 删掉了，现在只发布到 Cloudflare。上线后发现问题：在 GitHub 上 revert 那个 PR，合并后会重新部署；或者在 Cloudflare 后台把 Worker 回滚到上一个版本（Workers → ggame → 部署）。`docs/CNAME` 是 Pages 时期的文件，留着给 `scripts/check_site.py` 核对域名，不会上传到 Cloudflare。
+- GitHub Pages 的备用部署在 2026-12-23 删掉了。`docs/CNAME` 是 Pages 时期的文件，留着给 `scripts/check_site.py` 核对域名，不会上传到 Cloudflare。
