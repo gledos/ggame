@@ -24,6 +24,36 @@ a.footnote-ref {
     overflow-wrap: anywhere;
 }
 
+/* 内置浏览器从主题的 ::after 移到正文时会触发预览离开事件。
+   用同一弹窗内的元素接住编号与卡片之间的 16px，和主题脚本的定位偏移一致。 */
+.md-tooltip2[role="dialog"]::after {
+    content: none;
+}
+
+.gg-footnote-gap {
+    position: absolute;
+    left: clamp(.8rem, var(--md-tooltip-host-x) - .8rem, 100vw - .8rem - var(--md-tooltip-width));
+    width: min(100vw - 1.6rem, var(--md-tooltip-width));
+    height: 16px;
+}
+
+.md-tooltip2--bottom > .gg-footnote-gap {
+    bottom: 100%;
+}
+
+.md-tooltip2--top > .gg-footnote-gap {
+    top: 100%;
+}
+
+.md-tooltip2--active > .gg-footnote-gap {
+    pointer-events: auto;
+}
+
+/* 淡出时不再接收悬停，重新移入编号仍可打开。 */
+.md-tooltip2[role="dialog"]:not(.md-tooltip2--active) > .md-tooltip2__inner {
+    pointer-events: none;
+}
+
 /* 返回正文的箭头在预览里没有用 */
 .md-tooltip2 .footnote-backref {
     display: none;

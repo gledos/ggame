@@ -152,6 +152,25 @@ def check_footnotes(page, base):
     expect(tip).to_be_visible()
     page.evaluate("window.scrollTo({top:document.body.scrollHeight, behavior:'instant'})")
     expect(dialogs).to_have_count(0)
+    # 《Sony》第 4 条脚注。先停在编号与卡片之间，再慢慢移进正文。
+    fourth = page.get_by_role("link", name="脚注 4", exact=True)
+    fourth.evaluate("e => scrollBy({top:e.getBoundingClientRect().top - 150, behavior:'instant'})")
+    fourth.hover()
+    expect(tip).to_be_visible()
+    box = fourth.bounding_box()
+    x = box["x"] + box["width"] / 2
+    bottom = box["y"] + box["height"]
+    page.mouse.move(x, bottom + 8)
+    page.wait_for_timeout(400)  # 超过主题的 250ms 关闭延迟。
+    expect(tip).to_be_visible()
+    page.mouse.move(x, bottom + 24)
+    page.wait_for_timeout(400)
+    expect(tip).to_be_visible()
+    page.mouse.move(0, 0)
+    expect(tip).to_have_count(0)
+    page.mouse.move(x, bottom + 24)
+    expect(dialogs).to_have_count(0)
+
     first.click()
     expect(page.locator("article .footnote li:target")).to_be_in_viewport()
     page.locator("article .footnote li:target .footnote-backref").first.click()
