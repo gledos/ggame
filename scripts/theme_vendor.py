@@ -19,12 +19,45 @@ TOC = (
 MEDIA = 'bn(r=>t.addListener(()=>r(t.matches))).pipe(z(t.matches))'
 
 
+# 两类预览共用主题的挂载函数。j 是 Observable，ne 是 mergeMap，换页退订时一起清理。
+# 在捕获阶段挂载，目标上的监听器仍能收到第一次事件。
+TOOLTIPS = """
+function ggTooltips(root, selector, feature, mount) {
+  if (!J(feature)) return x;
+  return new j(subscriber => {
+    const pending = new Set(L(selector, root));
+    if (!pending.size) return subscriber.complete();
+    function activate(element) {
+      if (pending.delete(element)) subscriber.next(element);
+    }
+    function start(event) {
+      for (let el = event.target; el && el !== root; el = el.parentElement) activate(el);
+    }
+    for (const el of pending) if (el.matches(":hover, :focus-within")) activate(el);
+    const events = ["mouseover", "focus", "touchstart"];
+    for (const type of events) root.addEventListener(type, start, {capture: true, passive: true});
+    return () => {
+      for (const type of events) root.removeEventListener(type, start, true);
+    };
+  }).pipe(ne(mount));
+}
+"""
+
+
 def patch_theme(text: str) -> str:
     hint = "请按 maintaining/升级Zensical.md核查 scripts/theme_vendor.py"
     if hashlib.sha256(text.encode()).hexdigest() != UPSTREAM_SHA256:
         raise SystemExit(f"主题脚本已变化，未应用本地补丁。{hint}")
     for before, after in (
         (LIGHTBOX, ""),
+        # 正文链接使用 ~，站点地图写成 %7E。只在导航查找表里给同一地址增加别名。
+        ('r.set(`${c[0]}`,c);',
+         'r.set(`${c[0]}`,c);if(c[0].href.includes("%7E"))r.set(c[0].href.replace(/%7E/g,"~"),c);'),
+        ("function vc(e,t){", TOOLTIPS + "function vc(e,t){"),
+        ('...L("[title]:not([data-preview])",e).filter(()=>J("content.tooltips")).map(a=>tt(',
+         'ggTooltips(e,"[title]:not([data-preview])","content.tooltips",a=>tt('),
+        ('...L(".footnote-ref",e).filter(()=>J("content.footnote.tooltips")).map(a=>Kr(',
+         'ggTooltips(e,".footnote-ref","content.footnote.tooltips",a=>Kr('),
         # 长表页由 image_layout.py 提前生成同样的滚动容器，换页时也不能再套一层。
         ('L("table:not([class])",e).map(a=>fc(a))',
          'L("table:not([class]):not(.md-typeset__table > table)",e).map(a=>fc(a))'),
