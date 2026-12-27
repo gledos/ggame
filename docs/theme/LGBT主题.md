@@ -60,8 +60,6 @@ dateCreated: "2022-09-23T12:46:22"
 「年龄范围：6~11岁；认知能力；性别认知：性别认同初步形成，认识到性别的恒定性，
 产生异性概念并产生关于不同性别行为刻板印象」。
 
-2020年1月27日，App Store 大陆区下架了 [Grindr](/software/Grindr.md)。
-
 2020年12月1日，专注于百合题材的小说网站「[百合会Yamibo](/website/yamibo.com.md)」的微信公众号停止更新，
 论坛也暂时关闭了一段时间，网站官方没有解释原因。
 
@@ -81,6 +79,8 @@ Online</rt></ruby>，最后在 2021年11月4日 宣布关闭。
 [^34697]: 甯义声, 《[上海大学传搜集LGBT学生名单　恐掀起恐慌](https://web.archive.org/web/20220322105724/https://www.orientaldaily.com.my/news/international/2021/08/30/434697)》, 馬來西亞東方日報, 2021-08-30. (参照 2023-06-13).
 
 [^40832]: Darius Longarino 龙大瑞, 《[「Relevant reqs」 part esp concerning……](https://web.archive.org/web/20210826115742/https://twitter.com/DariusLongarino/status/1430861604606840832)》, Twitter, 2021-08-26. (参照 2023-06-13).
+
+2022年1月27日，App Store 大陆区下架了 [Grindr](../software/Grindr.md)。
 
 2022年5～7月，[扫黄打非行动方案](/rule/尚不明确/扫黄打非行动方案.md#2022-年) 将 LGBT（包括耽美）主题的书籍定义为非法出版物，
 进行下架。
