@@ -41,10 +41,9 @@ kind=A[0] if A else ''
 rows=[l for l in open(BOX,encoding='utf-8') if l.startswith('| ') and '名称、' in l or re.match(r'\| (书籍|法规)',l)]
 if kind:
     assert any(l.split('|')[1].find(kind)>=0 for l in rows),('没有这个类型',kind)
-    if kind!='游戏': SK|={'平台和引擎图标','版号和商店'}
     if kind not in ('影视','动画','音乐','播客'): SK|={'播放入口'}
     if kind not in ('网站','平台'): SK|={'GFW 状态'}
 B='\n\n'.join(pick(BOX,skip=SK))
 if kind: B=''.join(l for l in B.splitlines(True) if l not in rows or kind in l.split('|')[1])
-out(pick(D+'写作规范.md',skip=('简介','新建页面'))+pick(D+'脚注格式.md',('脚注标签的位置','搜索和实测'))+['# 信息框\n\n'+B])
+out(pick(D+'写作规范.md',skip=('简介','新建页面'))+pick(D+'脚注格式.md',('脚注标签的位置','搜索和实测'))+['# 信息框\n\n'+B]+(pick(D+'平台和商店.md',skip=('简介',)) if kind in ('','游戏','软件') else []))
 print('\n（没有印：新建条目看 --新建，要放图片、视频、音频时看 --媒体，脚注细则看 --脚注'+('' if kind else '；加条目类型可以少印信息框')+'）')
