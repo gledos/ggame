@@ -59,6 +59,7 @@ uv run scripts/archive/archive.py 原网址 --page docs/game/Minecraft.md --zote
 +   以 Internet Archive 为主；Archive Today 只在 Internet Archive 存不了或存不全时使用。
 +   两种都存不了的网站，只存 Zotero，并记入 [`scripts/archive/archive_unavailable.txt`](../scripts/archive/archive_unavailable.txt)，
     以后不再尝试。只有一种存不了时，也记下来，注明是哪一种（例如微信公众号文章只能存 Archive Today）。
++   清单中的「旧」表示现在存不了、以前存的还能用（例如贴吧、知乎、NGA）：脚本只找旧快照，不再提交新的。
 +   清单中的「略」表示主动跳过该服务。SteamGridDB 的标志来源只保存到 Zotero，无需网络存档。维基百科、维基文库和维基共享资源的页面通常也不需要存档。
 
 ## Telegram 转存

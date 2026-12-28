@@ -216,7 +216,7 @@ def archive_links(children: list[dict]) -> list[str]:
 
 
 def archive_policy(url: str) -> tuple[str, str]:
-    """返回 Internet Archive、Archive Today 的存档策略（可、否、略）。"""
+    """返回 Internet Archive、Archive Today 的存档策略（可、旧、否、略）。"""
     host = urllib.parse.urlsplit(url).hostname or ""
     for line in UNAVAILABLE.read_text(encoding="utf-8").splitlines():
         if not line.strip() or line.startswith("#"):
@@ -325,7 +325,7 @@ def footnote(key: str, attach: list[str], page: Path | None, related: bool = Fal
 
     if not links and not zotero_only:
         status = archive_policy(url)
-        if status == ("否", "否"):
+        if set(status) <= {"否", "旧"}:
             line += "附言：无法保存到 Internet Archive 或 Archive Today。"
         elif "可" in status:
             warn("这个来源还没有网络存档；存好后把地址作为链接附件加进 Zotero 条目，再重新生成。")

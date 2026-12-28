@@ -17,14 +17,14 @@ OK, BAD, UNSURE = (Verdict(s, s) for s in ("ok", "incomplete", "uncertain"))
 
 
 class ReuseSnapshot(unittest.TestCase):
-    def run_process(self, existing, verdicts, save=NEW, failures=None, **options):
+    def run_process(self, existing, verdicts, save=NEW, failures=None, policy=("", ""), **options):
         """verdicts：快照网址 → 核对结论。"""
         self.source = archive.Source(URL, "", "", "", "")
         self.source.body, self.source.content_type = b"original", "text/html"
         raw = {archive.ia_raw(url): url for url in verdicts}
         with (redirect_stderr(io.StringIO()),
               patch.object(archive, "download_original", return_value=False),
-              patch.object(archive.footnote_mod, "archive_policy", return_value=("", "")),
+              patch.object(archive.footnote_mod, "archive_policy", return_value=policy),
               patch.object(archive, "ia_existing", side_effect=[existing]),
               patch.object(archive, "ia_save", side_effect=[save]) as self.save,
               patch.object(archive, "at_save", return_value=("long", "short")) as self.at,
@@ -38,6 +38,15 @@ class ReuseSnapshot(unittest.TestCase):
         self.assertEqual(self.source.ia, OLD)
         self.save.assert_not_called()
         self.at.assert_not_called()
+
+    def test_old_only_site_is_never_submitted(self):
+        self.run_process([OLD], {OLD: OK}, policy=("旧", "可"))
+        self.assertEqual(self.source.ia, OLD)
+        for existing, verdicts in ([], {}), ([OLD], {OLD: BAD}):
+            self.run_process(existing, verdicts, policy=("旧", "可"))
+            self.assertEqual(self.source.ia, "")
+            self.save.assert_not_called()
+            self.at.assert_called_once()
 
     def test_second_old_snapshot(self):
         self.run_process([OLDER, OLD], {OLDER: BAD, OLD: OK})
