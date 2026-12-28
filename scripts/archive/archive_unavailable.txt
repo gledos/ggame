@@ -1,6 +1,6 @@
 # 无法网络存档的网站
 # 每行：域名<Tab>Internet Archive<Tab>Archive Today<Tab>说明
-# 「否」表示存不了；「略」表示按需要主动跳过；「可」表示尝试存档。
+# 「否」表示存不了，旧快照也没用；「旧」表示现在存不了，但以前存的可能是好的，只找旧快照，不提交新的；「略」表示按需要主动跳过；「可」表示尝试存档。
 # 两种都不尝试时只存 Zotero；只有两种都「否」时脚注加附言。
 # footnote.py 按域名（含子域名）匹配这里的记录。
 weibo.com	否	否	需要登录
@@ -16,4 +16,12 @@ wikisource.org	略	略	维基文库，页面有历史版本，通常不需要存
 commons.wikimedia.org	略	略	维基共享资源，页面有历史版本，通常不需要存档（2026-12-22）
 bilibili.com	可	否	Archive Today 存成 412 出错页，或被带到英文站（2026-12-28 试了三个视频）；Internet Archive 能存标题、简介和作者
 hongkongfp.com	否	可	已被 Wayback Machine 排除，存了也打不开（2026-12-28）
-xiaohongshu.com	可	否	Archive Today 存成滑块验证页（2024-07-01 的 etYVd）；笔记用 telegram.py 转存
+xiaohongshu.com	否	否	Internet Archive 存成「你访问的页面不见了」，Archive Today 存成滑块验证页；笔记用 telegram.py 转存（2026-12-28）
+nga.cn	旧	可	Internet Archive 抓到的全是 403（2026-12-28 查 2026 年的 75 份）
+ngabbs.com	旧	可	同 nga.cn
+nga.178.com	旧	可	同 nga.cn
+tieba.baidu.com	旧	可	Internet Archive 从 2025 年 9 月起抓到的都是 403，2025 年 7 月以前的可用（2026-12-28）
+zhihu.com	旧	可	Internet Archive 近两年只有一份，是 403；2022 年以前的可用（2026-12-28 查 26 个网址）
+toutiao.com	否	可	Internet Archive 存下的是空白页（2026-12-28 查 2026 年的两份）
+coolapk.com	否	可	Internet Archive 得到 567 或跳转（2026-12-28 查 10 个网址）；动态用 telegram.py 转存
+youtube.com	否	可	Internet Archive 只存到标题，没有简介和画面（2026-12-28 查了 8 份）

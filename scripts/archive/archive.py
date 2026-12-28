@@ -1111,6 +1111,7 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
 
     ia_policy, at_policy = footnote_mod.archive_policy(source.url)
     ia_blocked = ia_policy in ("否", "略")
+    old_only = ia_policy == "旧"  # 现在存不了，以前存的还能用
     at_blocked = at_policy in ("否", "略")
 
     if ia_blocked:
@@ -1124,7 +1125,10 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
         except ExcludedFromWayback as error:
             source.notes.append(f"Internet Archive：{error}")
             ia_blocked = True
-    if not ia_blocked:
+    if not ia_blocked and old_only:
+        if not existing or fresh or not reuse_snapshot(source, list(dict.fromkeys(existing[:3] + existing[-3:])), qwen, "沿用已有的快照；", ("ok", "uncertain")):
+            source.notes.append("Internet Archive 现在存不了这个网站（见 archive_unavailable.txt），也没有合用的旧快照，不提交")
+    elif not ia_blocked:
         # 越老的越接近发布时的样子。最老的几份常是验证页时，再试最新的一份；对得上就不存新的
         if fresh or not reuse_snapshot(source, list(dict.fromkeys(existing[:3] + existing[-1:])), qwen, "沿用已有的快照；", ("ok",)):
             if existing and not fresh:
