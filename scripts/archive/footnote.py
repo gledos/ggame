@@ -258,8 +258,16 @@ def footnote(key: str, attach: list[str], page: Path | None, related: bool = Fal
         existing = existing_footnotes(page)
         label, reused = choose_label(url, existing)
         if reused:
+            body = existing[label]
+            links = archive_links(children)
+            if links and not re.search(r"web\.archive\.org/web/|https://archive\.(?:is|ph|today|li|md|vn|fo)/", body):
+                added = re.sub(r"（(参照 [\d-]+)）", lambda m: f"（{m[1]}, {', '.join(links)}）", body, count=1)
+                if added != body:
+                    body = added.replace("附言：无法保存到 Internet Archive 或 Archive Today。", "")
+                    warn(f"页面里已有脚注 [^{label}]，但没有存档链接；下面这行已补上，用它替换原来那行。")
+                    return f"[^{label}]: {body}"
             warn(f"这个来源在页面里已有脚注 [^{label}]，请沿用，不要新建。")
-            return f"[^{label}]: {existing[label]}"
+            return f"[^{label}]: {body}"
         prefix = f"[^{label}]: "
 
     opening, title, closing = bracket(data.get("title", ""), data.get("itemType") in UNTITLED_TYPES, data.get("itemType", ""),

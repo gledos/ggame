@@ -43,6 +43,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
+from html import unescape
 from pathlib import Path
 
 import trafilatura
@@ -340,6 +341,20 @@ def is_pdf(body: bytes, content_type: str) -> bool:
     return body[:5] == b"%PDF-" or "pdf" in content_type
 
 
+def bilibili_video(html: str) -> dict:
+    """哔哩哔哩视频页的标题、简介、作者和发布日期；不是视频页就返回空字典。
+    通用识别读到的是旁边的推荐视频和合集名，每次打开都不一样，不能用来核对。"""
+    title = re.search(r"<title[^>]*>([^<]*)_哔哩哔哩_bilibili</title>", html)
+    about = re.search(r'<meta[^>]*\bname="description"[^>]*\bcontent="([^"]*?), 视频播放量 .*?视频作者 (.*?), 作者简介', html, re.S)
+    if not title or not about:
+        return {}
+    found = {"title": title[1], "about": about[1], "author": about[2], "date": ""}
+    if stamp := re.search(r'"uploadDate":"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)[^"]*Z"', html):
+        day = dt.datetime.fromisoformat(stamp[1]) + dt.timedelta(hours=8)  # 原来是 UTC
+        found["date"] = day.date().isoformat()
+    return {key: unescape(value).strip() for key, value in found.items()}
+
+
 def page_text(body: bytes) -> str:
     # 有的网页（中国政府网的页头）中途多写了 </html>，解析器读到那里就停，正文全丢；这两种结束标签本来就可以省略
     html = re.sub(r"(?i)</(?:html|body)\s*>", "", decode_html(body))
@@ -518,6 +533,12 @@ def verify(original: bytes | None, snapshot: bytes, content_type: str, qwen: Qwe
         same = hashlib.sha256(original).digest() == hashlib.sha256(snapshot).digest()
         return Verdict("ok" if same else "incomplete", "PDF 与原文件" + ("完全一致" if same else "不一致"))
 
+    video = bilibili_video(decode_html(original)) if original else {}
+    if video and (saved := bilibili_video(decode_html(snapshot))):
+        same = all(normalize(video[key]) == normalize(saved[key]) for key in ("title", "author"))
+        return Verdict("ok" if same else "incomplete",
+                       "视频页的标题和作者" + ("一致，简介也在；视频本身存不到" if same else "与现在的不一致"))
+
     snap_text = page_text(snapshot)
     orig_text = page_text(original) if original else ""
     lowered_snap, lowered_orig = snap_text.lower(), orig_text.lower()
@@ -649,7 +670,19 @@ class Source:
 
 def site_metadata(source: Source, html: str) -> None:
     """常见网站的专门规则，优先于通用识别。"""
-    if urllib.parse.urlsplit(source.url).hostname == "mp.weixin.qq.com":
+    host = urllib.parse.urlsplit(source.url).hostname or ""
+    if host == "bilibili.com" or host.endswith(".bilibili.com"):
+        if video := bilibili_video(html):
+            source.title = source.title or video["title"]
+            source.author = source.author or video["author"]
+            source.site = source.site or "哔哩哔哩"
+            source.date = source.date or video["date"]
+    if host == "greatfire.org" or host.endswith(".greatfire.org"):
+        # 检测页会不断更新，日期用最近一次检测的，不用「从某天起受干扰」的那个
+        source.site = source.site or "GreatFire"
+        tested = re.search(r"last test(?:ed)?(?: on)? (\d{4}-\d\d-\d\d)", html)
+        source.date = source.date or (tested[1] if tested else "")
+    if host == "mp.weixin.qq.com":
         nickname = re.search(r'var nickname = htmlDecode\("([^"]*)"\)', html)
         created = re.search(r'var ct = "(\d{9,11})"', html)
         title = re.search(r'<meta property="og:title" content="([^"]*)"', html)
@@ -714,6 +747,8 @@ def guess_metadata(source: Source, qwen: Qwen | None) -> None:
                 source.date = source.date or str(answer.get("date") or "")
             except (OSError, ValueError, KeyError) as error:
                 source.notes.append(f"Qwen 提取元数据失败：{error}")
+        if source.site == "GreatFire":
+            source.author = ""  # 会误认成检测工具的名字
         if not source.site and domain:
             source.site = domain
             source.notes.append(f"没有识别到网站名，先用域名 {domain}；可用 --site 指定")
