@@ -22,6 +22,8 @@ python3 scripts/archive/batch.py docs/路径/页面.md 结果文件夹 键=网�
 
 它同时处理三个来源，每完成一个就把脚注写进 `结果文件夹/键.log`，已经有脚注的跳过，可以放心重跑。写稿时先用「键」占位，存完再换成脚注。只有一个来源停在人机验证时，其它不用浏览器窗口的照常完成。
 
+联网优先直连，连不上才走代理，`archive.py` 会自动换。查 Internet Archive 时不要几个进程同时猛查，会被断开连接。
+
 几个会话可以同时运行 `archive.py`。浏览器窗口、archive.today 的标签页和 Zotero 都只有一份，脚本用 `scripts/archive/machine_lock.py` 自动排队。agent-browser 里始终在同一个专用标签页（`ggame-archive-tab`）里跳转，不会盖掉别的标签页，也不会每次都把窗口抢到前台。archive.today 的快照会核对原网址，对不上时不采用，并以错误退出；存成验证页、出错页的也不采用，正文差得多时会提醒。在脚本以外手动操作 `ggame-archive` 窗口时也要排队，把要执行的命令写进一个脚本再运行：
 
 ```sh
