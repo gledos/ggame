@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["requests>=2.32", "pillow>=11"]
+# dependencies = ["requests>=2.32", "pillow>=11", "zhconv>=1.4"]
 # ///
 """离线运行：uv run scripts/archive/test_telegram.py"""
 import io
@@ -124,9 +124,9 @@ class Telegram(unittest.TestCase):
         self.assertEqual(self.one_preview()[1], [])
         self.assertEqual(self.one_preview(retry=True)[1], ["sendMessage", "deleteMessage"])
 
-    def test_author_is_enough_and_nga_is_skipped(self):
-        post = self.post(author="某某作者", text="今天的公告全文在这里")
-        self.assertTrue(telegram.same_content("繁體標題 (@某某作者)", post))
+    def test_traditional_text_matches_and_nga_is_skipped(self):
+        post = self.post(title="没有任何理由能为删减辩护")
+        self.assertTrue(telegram.same_content("沒有任何理由能為刪減辯護", post))
         self.assertFalse(telegram.same_content("验证码", post))
         bot = FakeBot()
         self.assertIsNone(telegram.send_preview(bot, self.post(preview="https://bbs.nga.cn/read.php?tid=1"), 9))
