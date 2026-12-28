@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["parsehub==2.4.15", "cryptography>=45", "requests>=2.32", "playwright>=1.55"]
+# dependencies = ["parsehub==2.4.15", "cryptography>=45", "requests>=2.32", "playwright>=1.55", "zhconv>=1.4"]
 # ///
 """把小红书、微博、知乎、X 等不便存档的内容转存到 Telegram 频道，打印消息网址。
 
@@ -680,10 +680,11 @@ def preview_text(page: str) -> str:
 
 
 def same_content(preview: str, post: Post) -> bool:
-    """预览里有作者名，或有连续几个字和标题、正文相同，才算对得上，排除登录页、出错页。"""
-    if len(post.author) > 2 and post.author in preview:  # vxbilibili 的标题会变成繁体，作者名不变
-        return True
-    ours, theirs = (re.sub(r"\W+", "", text).lower() for text in (post.title + post.text, preview))
+    """预览里有连续几个字和标题或正文相同才算对得上，排除登录页、出错页。"""
+    import zhconv
+
+    # vxbilibili 会把文字变成繁体，所以都转成简体再比
+    ours, theirs = (zhconv.convert(re.sub(r"\W+", "", text).lower(), "zh-cn") for text in (post.title + post.text, preview))
     size = min(8, len(ours))
     return size > 1 and any(theirs[i:i + size] in ours for i in range(len(theirs) - size + 1))
 
@@ -737,7 +738,7 @@ def send_preview(bot: Bot, post: Post, first: int, retry: bool = False) -> int |
             return None
         return message
     waiting = read_json(PENDING)
-    waiting[str(message)] = {"link": link, "title": post.title, "author": post.author, "text": post.text[:2000], "tries": 0, "next": time.time() + RETRY_AFTER[0]}
+    waiting[str(message)] = {"link": link, "title": post.title, "text": post.text[:2000], "tries": 0, "next": time.time() + RETRY_AFTER[0]}
     write_json(PENDING, waiting)
     post.notes.append("暂时没有链接预览，稍后自动重试")
     return message
@@ -749,7 +750,7 @@ def retry_previews(bot: Bot) -> None:
         if item["next"] > time.time():
             continue
         message, link = int(number), item["link"]
-        post = Post(link, item["title"], item.get("author", ""), text=item["text"])
+        post = Post(link, item["title"], text=item["text"])
         preview, seen = look(bot, message, 1)  # 可能已经自己出来了
         if not preview:
             # 网址加一个参数，避开 Telegram 记住的「没有预览」；消息里显示的网址不变
