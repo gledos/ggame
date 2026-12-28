@@ -8,11 +8,11 @@
 
 1.  下载原网页，先查 Internet Archive 已有的快照，从最老的查起（最老三份，再加最新一份），正文对得上就直接沿用，不再存新的。
 2.  没有合用的旧快照，才用 Internet Archive 的 API 存新的。旧的、新的都要和原网页比较正文，确认不是验证页、登录页或空白页；拿不准时交给本机的 Qwen 服务判断。
-3.  两样都不行时，在 agent-browser 的浏览器窗口里提交 archive.today。遇到人机验证会发通知，需要人在窗口里完成。
+3.  两样都不行时，在 Lia 平时用的 Chrome 里开一个后台标签页，提交 archive.today，用完关掉。Chrome 要先开着。遇到人机验证会切到那一页并发通知，需要人点一下。archive.today 已有旧快照时，和现在的正文对得上就沿用；对不上就存新的，并在提示里列出旧快照。原网页已经打不开时只找旧快照。
 4.  在 Zotero 建文件夹和条目，加本地快照（网页或 PDF）和存档链接。
 5.  打印脚注。
 
-检测结果、网站首页这类会变的网页，要引用当天的样子时加 `--fresh`，跳过旧快照直接存新的。输出提示「旧快照和现在的网页对不上」时，看引用的是哪个时候的内容，引用旧内容就改用旧快照。提示「暂时取不到，没有核对正文」时，是 Internet Archive 正忙，脚注先用着，交稿前打开那份快照核对一次。文章后来更新过、要引用的正是更新的部分时，先看沿用的旧快照里有没有那一段，没有就加 `--fresh`。
+检测结果、网站首页这类会变的网页，要引用当天的样子时加 `--fresh`，跳过旧快照直接存新的，对 archive.today 也有效。输出提示「旧快照和现在的网页对不上」时，看引用的是哪个时候的内容，引用旧内容就改用旧快照。提示「暂时取不到，没有核对正文」时，是 Internet Archive 正忙，脚注先用着，交稿前打开那份快照核对一次。文章后来更新过、要引用的正是更新的部分时，先看沿用的旧快照里有没有那一段，没有就加 `--fresh`。
 
 **存档不要挡住写稿**：确定要用一个来源就把它放进后台存，接着读资料、写正文，不要停下来等，也不要用 `sleep` 轮询。几个来源一起存时用：
 
@@ -22,7 +22,7 @@ python3 scripts/archive/batch.py docs/路径/页面.md 结果文件夹 键=网�
 
 它同时处理三个来源，每完成一个就把脚注写进 `结果文件夹/键.log`，已经有脚注的跳过，可以放心重跑。写稿时先用「键」占位，存完再换成脚注。只有一个来源停在人机验证时，其它不用浏览器窗口的照常完成。
 
-几个会话可以同时运行 `archive.py`。浏览器窗口和 Zotero 只有一份，脚本用 `scripts/archive/machine_lock.py` 自动排队，始终在同一个专用标签页（`ggame-archive-tab`）里跳转，不会盖掉别的标签页，也不会每次都把窗口抢到前台。archive.today 的快照会核对原网址，对不上时不采用，并以错误退出；存成验证页、出错页的也不采用，正文差得多时会提醒。在脚本以外手动操作 `ggame-archive` 窗口时也要排队，把要执行的命令写进一个脚本再运行：
+几个会话可以同时运行 `archive.py`。浏览器窗口、archive.today 的标签页和 Zotero 都只有一份，脚本用 `scripts/archive/machine_lock.py` 自动排队。agent-browser 里始终在同一个专用标签页（`ggame-archive-tab`）里跳转，不会盖掉别的标签页，也不会每次都把窗口抢到前台。archive.today 的快照会核对原网址，对不上时不采用，并以错误退出；存成验证页、出错页的也不采用，正文差得多时会提醒。在脚本以外手动操作 `ggame-archive` 窗口时也要排队，把要执行的命令写进一个脚本再运行：
 
 ```sh
 python3 scripts/archive/machine_lock.py browser -- 命令 参数…
@@ -36,7 +36,7 @@ python3 scripts/archive/machine_lock.py browser -- 命令 参数…
 
 能用正式版 Chrome 就用 Chrome：脚本开无窗口的临时会话，需要登录时只读取那个网站的 Cookie，用完就关。Lia 的账号登录在 Chrome 里（知乎、小红书、NGA 等），不用再到别处登录。NGA 的账号登录在 `bbs.nga.cn`，别的 NGA 域名都换成它。
 
-Chrome 不合适时才用 agent-browser 的 `ggame-archive` 会话：提交 archive.today，要 Lia 当面通过验证，要用 Zotero Connector 或 SingleFile 扩展，以及 `archive.py` 目前打开登录页时（登录状态和 archive.today 的验证都留在里面；curl 和别的浏览器打开 archive.today 会遇到人机验证）。它启动时加载 `~/.agent-browser/extensions/` 里的 Zotero Connector 和 SingleFile。要登录才能看、或拦截脚本的网页（包括返回 403 的 Cloudflare 验证页），`archive.py` 会在这个窗口里打开，停在人机验证时发通知等人完成，再用 SingleFile 存成单个 HTML 文件，附进 Zotero 条目。
+Chrome 不合适时才用 agent-browser 的 `ggame-archive` 会话：要用 Zotero Connector 或 SingleFile 扩展，以及 `archive.py` 目前打开登录页时（登录状态留在里面）。archive.today 不走无窗口会话，因为一定会遇到人机验证。脚本读 archive.today 的网页靠 Chrome 的「存网页」，每存一条，下载记录里会多一两个数字文件名，文件已经自动删除。`ggame-archive` 会话启动时加载 `~/.agent-browser/extensions/` 里的 Zotero Connector 和 SingleFile。要登录才能看、或拦截脚本的网页（包括返回 403 的 Cloudflare 验证页），`archive.py` 会在这个窗口里打开，停在人机验证时发通知等人完成，再用 SingleFile 存成单个 HTML 文件，附进 Zotero 条目。
 
 人工操作专用窗口前告诉 Lia，先排队，不另开、关闭或切换标签页。
 遇到人机验证时，确认验证页停在专用标签页再通知 Lia，保留页面给她操作。先处理其它工作，稍后重试原先的读取或存档任务。
