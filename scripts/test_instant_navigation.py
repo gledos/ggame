@@ -87,8 +87,24 @@ def check_search_navigation(browser, base):
         elif case == "missing":
             pending[0].fulfill(content_type="text/html", body="<html><body>Busy</body></html>")
         else:
+            # 加载图形要在旧正文消失前接手，新正文第一帧也要能看见。
+            overlap = page.evaluate("""() => {
+                const loader = document.querySelector('.gg-loading')
+                const timing = loader.getAnimations()[0].effect.getTiming()
+                const fadeOut = getComputedStyle(document.querySelector('article')).transitionDuration
+                window.fadeStart = null
+                document$.subscribe(() => {
+                    const fade = document.querySelector('.md-content').getAnimations()
+                        .find(a => a.animationName === 'gg-fade-in')
+                    if (fade) window.fadeStart = Number(fade.effect.getKeyframes()[0].opacity)
+                })
+                return timing.delay + timing.duration <= parseFloat(fadeOut) * 1000
+            }""")
+            assert overlap, "加载图形晚于旧正文淡出"
             pending[0].continue_()
         expect(page.locator("article h1")).to_contain_text("Minecraft")
+        if case == "slow":
+            assert page.evaluate("fadeStart > 0 && fadeStart < 1"), "新正文首帧透明或缺少淡入"
         if case == "timeout":
             pending[0].abort()  # 释放测试拦住的旧请求
         expect(page.locator(".gg-loading, .gg-redacting, .gg-faded")).to_have_count(0)
