@@ -111,6 +111,19 @@ def is_domain(site: str, url: str) -> bool:
     return "." in name and (host == name or host.endswith("." + name))
 
 
+def guessed_from_domain(site: str, url: str, page: str) -> bool:
+    """识别库把域名或小写代号改成首字母大写当网站名（theregister → Theregister）；网页里并没有这样写。"""
+    host = (urllib.parse.urlsplit(url).hostname or "").lower()
+    return site.lower() in host.split(".") and site not in page
+
+
+def is_site_itself(author: str, site: str, url: str) -> bool:
+    """作者栏只是网站名或域名（BusinessToday.In），不是人。"""
+    plain = lambda text: re.sub(r"[\W_]+", "", text).lower()  # noqa: E731
+    host = (urllib.parse.urlsplit(url).hostname or "").lower().removeprefix("www.")
+    return bool(plain(author)) and plain(author) in {plain(site), plain(host)}
+
+
 def site_from_title(page: str, title: str) -> str:
     """从 <title> 的「文章标题 - 网站名」里取网站名，前半必须与文章标题完全相同。"""
     match = re.search(r"<title\b[^>]*>(.*?)</title\s*>", page, re.I | re.S)
@@ -118,7 +131,7 @@ def site_from_title(page: str, title: str) -> str:
     if not title or not full.startswith(title):
         return ""
     # 只剩一段才是网站名，「标题_栏目_网站」分不清哪段是，不取
-    rest = re.fullmatch(r"\s*[-–—_|｜]+\s*([^-–—_|｜]+)", full[len(title):])
+    rest = re.fullmatch(r"\s*[-–—_|｜•·]+\s*([^-–—_|｜•·]+)", full[len(title):])
     return rest[1].strip() if rest and valid_name(rest[1]) and len(rest[1].strip()) <= 35 else ""
 
 

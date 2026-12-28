@@ -50,7 +50,7 @@ import trafilatura
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import footnote as footnote_mod  # noqa: E402
-from metadata import clean_author, decode_html, fallback_title, is_domain, missing_fields, site_from_title, url_date
+from metadata import clean_author, decode_html, fallback_title, guessed_from_domain, is_domain, is_site_itself, missing_fields, site_from_title, url_date
 import zotero_local as zot  # noqa: E402
 from machine_lock import browser_env, machine_lock  # noqa: E402
 
@@ -403,7 +403,14 @@ def ia_existing(url: str) -> list[str]:
     try:
         body, _ = fetch(f"https://web.archive.org/cdx/search/cdx?{query}", tries=2, timeout=30)
         rows = json.loads(body or b"[]")[1:]
-    except (OSError, ValueError):
+    except (OSError, ValueError) as error:
+        if isinstance(error, urllib.error.HTTPError) and error.code == 403:  # 查询接口只给 403，原因写在快照页上
+            try:
+                fetch(f"https://web.archive.org/web/2/{url}", tries=1, timeout=30)
+            except OSError as reason:
+                if excluded(reason):
+                    raise ExcludedFromWayback() from reason
+        log(f"  旧快照没查成，当作没有：{error}")
         return []
     return [f"https://web.archive.org/web/{t}/{ascii_url(o)}" for t, o in rows]
 
@@ -431,6 +438,22 @@ def tweet_snapshots(url: str) -> list[str]:
     return found[:8]
 
 
+class ExcludedFromWayback(RuntimeError):
+    """网站要求 Wayback Machine 排除它：旧快照看不到，存了新的也打不开。"""
+
+    def __init__(self) -> None:
+        super().__init__("这个网站已被 Wayback Machine 排除，旧的看不到，新的也打不开；请记进 archive_unavailable.txt")
+
+
+def excluded(error: OSError) -> bool:
+    if not isinstance(error, urllib.error.HTTPError) or error.code != 403:
+        return False
+    body = error.read()
+    if body[:2] == b"\x1f\x8b":
+        body = gzip.decompress(body)
+    return b"excluded from the Wayback Machine" in body
+
+
 class SnapshotUnreachable(RuntimeError):
     """快照存上了，只是现在打不开。"""
 
@@ -443,6 +466,8 @@ def fetch_new_snapshot(archive_url: str, tries: int = 6, wait: int = 20) -> tupl
             if b"<title>Wayback Machine</title>" not in snapshot[:3000]:
                 return snapshot, snap_type
         except OSError as error:  # 忙的时候常返回 503，不等于没存上
+            if excluded(error):
+                raise ExcludedFromWayback() from error
             log(f"  {error}")
         if attempt < tries - 1:
             log(f"  快照还没就绪，{wait} 秒后重取")
@@ -699,6 +724,12 @@ def site_metadata(source: Source, html: str) -> None:
         source.site = source.site or "GreatFire"
         tested = re.search(r"last test(?:ed)?(?: on)? (\d{4}-\d\d-\d\d)", html)
         source.date = source.date or (tested[1] if tested else "")
+    if message := re.search(r"^https?://t\.me/s/([^/?#]+)/(\d+)", source.url):
+        # 频道页一次列出许多条消息，日期用网址里那一条的
+        sent = re.search(rf'href="https://t\.me/{re.escape(message[1])}/{message[2]}"[^>]*>\s*<time datetime="([^"]+)"', html, re.I)
+        if sent and not source.date:
+            beijing = dt.datetime.fromisoformat(sent[1]).astimezone(dt.timezone(dt.timedelta(hours=8)))
+            source.date = beijing.date().isoformat()
     if host == "mp.weixin.qq.com":
         nickname = re.search(r'var nickname = htmlDecode\("([^"]*)"\)', html)
         created = re.search(r'var ct = "(\d{9,11})"', html)
@@ -737,6 +768,7 @@ def guess_metadata(source: Source, qwen: Qwen | None) -> None:
     if source.body and not is_pdf(source.body, source.content_type):
         html = decode_html(source.body)
         site_metadata(source, html)
+        given_author = source.author
         known_date = source.date  # 手动指定的，或网站专门规则读到的，不用再核对
         domain = ""  # 只读到域名时先留着，找不到网站名再用
         meta = trafilatura.extract_metadata(html)
@@ -744,7 +776,7 @@ def guess_metadata(source: Source, qwen: Qwen | None) -> None:
             source.title = source.title or (meta.title or "")
             source.author = source.author or clean_author(meta.author or "")
             found = meta.sitename or ""
-            if is_domain(found, source.url):
+            if is_domain(found, source.url) or guessed_from_domain(found, source.url, html):
                 domain, found = found, site_from_title(html, source.title)
             source.site = source.site or found
             source.date = source.date or url_date(source.url)
@@ -766,6 +798,8 @@ def guess_metadata(source: Source, qwen: Qwen | None) -> None:
                 source.notes.append(f"Qwen 提取元数据失败：{error}")
         if source.site == "GreatFire":
             source.author = ""  # 会误认成检测工具的名字
+        if not given_author and is_site_itself(source.author, source.site, source.url):
+            source.author = ""
         if not source.site and domain:
             source.site = domain
             source.notes.append(f"没有识别到网站名，先用域名 {domain}；可用 --site 指定")
@@ -791,7 +825,7 @@ def save_to_zotero(source: Source, collection: str, accessed: str, publisher_def
     pdf = bool(source.body and is_pdf(source.body, source.content_type))
     fields = {
         "title": source.title,
-        "creators": [{"creatorType": "author", "name": source.author}] if source.author else [],
+        "creators": [{"creatorType": "author", "name": name.strip()} for name in re.split("[;；]", source.author) if name.strip()],
         "date": source.date,
     }
     if existing:
@@ -906,7 +940,12 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
                        "推文发布时 Internet Archive 还能存 Twitter，沿用旧快照；", ("ok", "uncertain"))
     else:
         log(f"Internet Archive 查旧快照：{source.url}")
-        existing = ia_existing(source.url)
+        try:
+            existing = ia_existing(source.url)
+        except ExcludedFromWayback as error:
+            source.notes.append(f"Internet Archive：{error}")
+            ia_blocked = True
+    if not ia_blocked:
         # 越老的越接近发布时的样子。最老的几份常是验证页时，再试最新的一份；对得上就不存新的
         if fresh or not reuse_snapshot(source, list(dict.fromkeys(existing[:3] + existing[-1:])), qwen, "沿用已有的快照；", ("ok",)):
             if existing and not fresh:
