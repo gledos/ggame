@@ -22,10 +22,11 @@
   --gg-redact-ink: #d4d4d8;
 }
 @keyframes gg-fade-in {
-  from { opacity: 0; }
+  /* 旧正文已被替换，首帧也要能读到新内容。 */
+  from { opacity: 0.75; }
 }
 
-/* 只给新正文淡入；正在涂黑的旧正文（.gg-redacting）不能套上，否则它会从透明重新淡入一次，看起来闪一下 */
+/* 只给新正文淡入；正在涂黑的旧正文（.gg-redacting）不能套上，否则它会重新淡入一次，看起来闪一下 */
 html.gg-faded .md-content:not(.gg-redacting) {
   animation: gg-fade-in 160ms ease-out;
 }
@@ -86,7 +87,8 @@ html.gg-faded .md-content:not(.gg-redacting) {
   inset: 0;
   z-index: 3;
   pointer-events: none;
-  animation: gg-loading-in 300ms 300ms ease-out both;
+  /* 和旧正文的 400ms 淡出同时开始，旧正文消失前图形已完全可见。 */
+  animation: gg-loading-in 300ms ease-out both;
 }
 
 [data-md-color-scheme="slate"] .gg-loading {
