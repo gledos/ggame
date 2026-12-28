@@ -19,10 +19,21 @@ class Audit(unittest.TestCase):
             self.assertEqual(audit.links(Path(folder)), {("20200102030405", "https://e.org/wiki/A_(b)?x=1"): ["a.md:1"],
                                                          ("2021", "http://f.org/"): ["a.md:2", "a.md:3"]})
 
+    def test_links_with_spaces(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "a.md").write_text(
+                "[x](<https://web.archive.org/web/2021/http://f.org/a b （c）.htm>)\n"
+                "[x](https://web.archive.org/web/2022/http://f.org/a b[c].html) [y](https://f.org \"说明\")\n"
+                "[x](https://web.archive.org/web/2023/http://f.org/c \"说明 (d)\")\n", encoding="utf-8")
+            self.assertEqual(set(audit.links(Path(folder))), {
+                ("2021", "http://f.org/a b （c）.htm"), ("2022", "http://f.org/a b[c].html"), ("2023", "http://f.org/c")})
+
     def test_judge(self):
         page = "<html><head><title>A &amp; B</title></head><body><p>{}</p></body></html>"
         self.assertEqual(audit.judge(403, "text/html", b"")[0], "打不开")
         self.assertEqual(audit.judge(200, "application/pdf", b"%PDF-1.4")[0], "文件")
+        self.assertEqual(audit.judge(200, "application/vnd.openxmlformats-officedocument.wordprocessingml.document", b"PK")[0], "文件")
+        self.assertEqual(audit.judge(200, "text/plain", b"a.com")[0], "有正文")
         self.assertEqual(audit.judge(200, "text/html", page.format("").encode())[0], "空白")
         self.assertEqual(audit.judge(200, "text/html", page.format("请登录后查看").encode())[0], "验证页或错误页")
         self.assertEqual(audit.judge(200, "text/html", page.format("新闻正文写了事情的经过。" * 20).encode())[:2], ("有正文", "A & B"))

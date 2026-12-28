@@ -30,7 +30,12 @@ import archive
 
 RESULTS = Path.home() / ".local/share/ggame-archive/audit.jsonl"
 DOCS = Path(__file__).resolve().parents[2] / "docs"
-LINK = re.compile(r"web\.archive\.org/web/(\d{4,14})(?:[a-z]{2}_)?/((?:https?:)?[^\s()<>\"\]]+(?:\([^\s()<>]*\)[^\s()<>\"\]]*)*)")
+_START = r"https?://web\.archive\.org/web/(\d{4,14})(?:[a-z]{2}_)?/"
+LINK = re.compile("|".join((
+    rf"<{_START}([^<>]+)>",  # 尖括号里可以有空格
+    rf"\]\({_START}((?:[^()\"]|\([^()]*\))+?)(?=\s*(?:\"[^\"]*\")?\))",  # 链接目标：网址里可能有空格和方括号
+    rf"{_START}((?:https?:)?[^\s()<>\"\]]+(?:\([^\s()<>]*\)[^\s()<>\"\]]*)*)",
+)))
 RECENT = "20250701"  # 比这更早的快照说明不了网站现在的情况
 WORKERS = 2  # 再多会被 Internet Archive 断开连接
 BAD = ("打不开", "验证页或错误页", "空白")
@@ -43,7 +48,8 @@ def links(docs: Path = DOCS) -> dict[tuple[str, str], list[str]]:
     found = collections.defaultdict(list)
     for page in sorted(docs.rglob("*.md")):
         for number, line in enumerate(page.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
-            for stamp, url in LINK.findall(line):
+            for groups in LINK.findall(line):
+                stamp, url = [part for part in groups if part]
                 place = f"{page.relative_to(docs)}:{number}"
                 if place not in found[stamp, url]:
                     found[stamp, url].append(place)
@@ -58,8 +64,10 @@ def judge(status: int, kind: str, body: bytes) -> tuple[str, str, str]:
     """返回 (结论, 标题, 正文开头)。"""
     if status >= 400:
         return "打不开", "", ""
-    if archive.is_pdf(body, kind) or not re.search("html|text|xml|json", kind or "html"):
+    if archive.is_pdf(body, kind) or "officedocument" in kind or not re.search("html|text|xml|json", kind or "html"):
         return "文件", "", ""
+    if body.strip() and re.match("text/plain|application/json", kind):
+        return "有正文", "", re.sub(r"\s+", " ", archive.decode_html(body)[:2000]).strip()[:400]
     page = archive.decode_html(body)
     title = re.search(r"<title[^>]*>([^<]*)", page, re.I)
     text = re.sub(r"\s+", " ", archive.page_text(body) or "").strip()
