@@ -95,7 +95,7 @@ dateCreated: "2021-11-16T11:23:26"
 
 [^7bd32]: 徐帆, 《[皮克斯经典〈机器人总动员〉内地首次公映](https://cn.chinadaily.com.cn/a/202608/19/WS6a856f1fa3105d3d7a27bd32.html)》, 中国日报网, 2026-08-19.（参照 2026-12-24, [Internet Archive](https://web.archive.org/web/20261224102434/https://cn.chinadaily.com.cn/a/202608/19/WS6a856f1fa3105d3d7a27bd32.html)）
 
-[^678]: 问舟, 《[皮克斯〈机器人总动员〉中国内地首次公映：奥斯卡最佳动画，豆瓣 9.3 分](https://www.IT之家/0/991/678.htm)》, IT之家, 2026-08-19.（参照 2026-12-24, [Internet Archive](https://web.archive.org/web/20261224102456/https://www.IT之家/0/991/678.htm)）
+[^678]: 问舟, 《[皮克斯〈机器人总动员〉中国内地首次公映：奥斯卡最佳动画，豆瓣 9.3 分](https://www.ithome.com/0/991/678.htm)》, IT之家, 2026-08-19.（参照 2026-12-24, [Internet Archive](https://web.archive.org/web/20261224102456/https://www.ithome.com/0/991/678.htm)）
 
 [^wiki]: 《[瓦力 (电影)](https://zh.wikipedia.org/wiki/瓦力_(電影))》, 维基百科.（参照 2026-12-24）
 

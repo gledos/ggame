@@ -72,7 +72,7 @@ dateCreated: "2020-11-28T15:29:54"
 
 [^ZcOT]: 杜德伟, 《[脱掉](https://y.qq.com/n/ryqq/albumDetail/001nNSyE3QZcOT)》, QQ音乐.（参照 2026-12-24）
 
-[^05490]: 杜德偉, 《[杜德偉在 Apple Music 上的〈脫掉〉](https://music.apple.com/tw/album/660605490)》, Apple Music - 網頁播放器, 2004-07-23.（参照 2026-12-24, [Internet Archive](https://web.archive.org/web/20261224094938/https://music.apple.com/tw/album/脫掉/660605490)）
+[^05490]: 杜德偉, 《[杜德偉在 Apple Music 上的〈脫掉〉](https://music.apple.com/tw/album/660605490)》, Apple Music - 網頁播放器, 2004-07-23.（参照 2026-12-28, [Internet Archive](https://web.archive.org/web/20261228132735/https://music.apple.com/tw/album/脫掉/660605490)）
 
 [^67328]: 杜德伟, 《[拯救地球 / 脱掉 (Live)](https://music.163.com/song?id=28167328)》, 网易云音乐, 2013-11-27.（参照 2026-12-24）
 
