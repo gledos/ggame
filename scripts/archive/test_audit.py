@@ -1,0 +1,32 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["trafilatura>=2.0", "requests>=2.32"]
+# ///
+"""离线运行：uv run scripts/archive/test_audit.py"""
+import tempfile
+import unittest
+from pathlib import Path
+
+import audit
+
+
+class Audit(unittest.TestCase):
+    def test_links_keep_brackets_and_places(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "a.md").write_text(
+                "[^1]: 参照, [Internet Archive](https://web.archive.org/web/20200102030405/https://e.org/wiki/A_(b)?x=1))\n"
+                "<https://web.archive.org/web/2021/http://f.org/>\n[x](https://web.archive.org/web/2021/http://f.org/)\n", encoding="utf-8")
+            self.assertEqual(audit.links(Path(folder)), {("20200102030405", "https://e.org/wiki/A_(b)?x=1"): ["a.md:1"],
+                                                         ("2021", "http://f.org/"): ["a.md:2", "a.md:3"]})
+
+    def test_judge(self):
+        page = "<html><head><title>A &amp; B</title></head><body><p>{}</p></body></html>"
+        self.assertEqual(audit.judge(403, "text/html", b"")[0], "打不开")
+        self.assertEqual(audit.judge(200, "application/pdf", b"%PDF-1.4")[0], "文件")
+        self.assertEqual(audit.judge(200, "text/html", page.format("").encode())[0], "空白")
+        self.assertEqual(audit.judge(200, "text/html", page.format("请登录后查看").encode())[0], "验证页或错误页")
+        self.assertEqual(audit.judge(200, "text/html", page.format("新闻正文写了事情的经过。" * 20).encode())[:2], ("有正文", "A & B"))
+
+
+if __name__ == "__main__":
+    unittest.main()
