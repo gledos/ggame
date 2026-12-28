@@ -4,7 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 # 保留真实的模块 Worker 和页面调度。最后一张图永不返回，以便在换页时检查取消。
 DECODER = """
@@ -83,6 +83,15 @@ def main():
         page.locator(cover).evaluate("i => i.scrollIntoView({behavior:'instant'})")
         page.wait_for_function(ready, arg=cover)
         assert page.evaluate('calls.filter(url => url === "java-pc.jxl").length === 1'), "后退再前进重复转码"
+        # 来源编号是一条普通锚点链接。只跳一次，且能从脚注返回原图。
+        page.locator(cover).click()
+        before = page.evaluate("history.length")
+        page.locator("dialog[open] .gg-lightbox-note").first.click()
+        expect(page.locator("dialog[open]")).to_have_count(0)
+        expect(page.locator('li[id="fn:covers"]:target')).to_be_in_viewport()
+        assert page.evaluate("history.length") == before + 1
+        page.locator('li:target a.footnote-backref').first.click()
+        expect(page.locator('img[id="fnref:covers"]:target')).to_be_in_viewport()
         assert not errors, errors
         browser.close()
 
