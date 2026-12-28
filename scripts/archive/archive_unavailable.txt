@@ -31,3 +31,9 @@ support.xbox.com	否	可	Internet Archive 存下的是空白页（2026-12-28 查
 telegra.ph	否	可	已被 Wayback Machine 排除，存了也打不开（2026-12-28）
 kiwifarms.net	否	可	同 telegra.ph，打开是 403（2026-12-28）
 i.redd.it	否	可	Reddit 图床，打开是 403（2026-12-28）
+realmebbs.com	否	可	realme 社区，Internet Archive 存下的是空白页（2026-12-29 查 2024、2026 年共 5 份）
+show.bilibili.com	旧	否	会员购，Internet Archive 2026 年的两份是空白页，2024 年的有些能看（2026-12-29）；Archive Today 同 bilibili.com
+irm.cninfo.com.cn	否	可	深交所互动易，Internet Archive 存下的是空白页（2026-12-29 查 2023、2026 年共 4 份）
+developer.unity.cn/projects	否	可	Unity 中国社区的文章，Internet Archive 存下的是空白页（2026-12-29 查 2025、2026 年共 4 份）
+developer.huawei.com/consumer/cn/doc	否	可	华为开发者文档，Internet Archive 只存到空壳（2026-12-29 查 2024、2025 年共 3 份）
+36kr.com	旧	可	36氪，Internet Archive 2026 年抓到的多半是验证页，少数有正文（2026-12-29 查 60 份的大小，打开两份）
