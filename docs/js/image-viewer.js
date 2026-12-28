@@ -959,8 +959,12 @@
   }
   // 这一组的图下载、解码好以后按真实大小重排；顺便先下载后一组
   function ready(g) {
-    g.items.forEach(x => (x.i.loading = "eager"));
-    groups[groups.indexOf(g) + 1]?.items.forEach(x => (x.i.loading = "eager"));
+    const preload = (x, current) => {
+      x.i.loading = "eager";
+      window.ggPreloadJxl?.(x.i, current);
+    };
+    g.items.forEach(x => preload(x, true));
+    groups[groups.indexOf(g) + 1]?.items.forEach(x => preload(x, false));
     if (g.items.every(x => x.i.complete && x.i.naturalWidth)) return;
     Promise.all(
       g.items.map(x =>
@@ -1316,5 +1320,9 @@
         flight?.end();
         dlg.open && dlg.close();
       }
+      kept.clear();
+      groups = [];
+      opener = null;
+      dlg.replaceChildren();
     }); // 换页时（浏览器后退）关掉
 })();

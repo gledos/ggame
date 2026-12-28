@@ -17,27 +17,192 @@
   var FORCE = /[?&]polyfill=force\b/.test(location.search);
 
   // ── JPEG XL ────────────────────────────────────────────────────────────
-  var jxlStarted = false;
-  function startJxl() {
-    // polyfill 启动后用 MutationObserver 处理之后换进来的图片，所以只需启动一次
-    if (jxlStarted) return;
-    if (!document.querySelector('img[src$=".jxl"], a[href$=".jxl"], source[srcset*=".jxl"]')) return;
-    jxlStarted = true;
-    // 0.2.0 自带的检测图被截断，Ladybird 会误入回退。先用 cjxl 无损编码的 1×1 红色像素测试。
-    var probe = new Image();
-    probe.onload = function () {
-      if (probe.naturalWidth !== 1 || probe.naturalHeight !== 1) loadJxlPolyfill();
-    };
-    probe.onerror = loadJxlPolyfill;
-    probe.src = "data:image/jxl;base64,/woAEBBQXAgIAAEAKABLGIsVwklBTn8A";
+  const workerUrl = new URL("js/jxl-worker.js", window.__md_scope || location);
+  const pending = new Map(), cache = new Map(), urls = new Map();
+  const limit = 32 * 1024 * 1024;
+  let bytes = 0, worker, active, observer, decoder, probeStarted = false, fallback = false;
+  let useWorker = typeof Worker === "function";
+  // 灯箱当前组、点到的选项卡 > 视口内 > 灯箱下一组 > 附近一屏。
+  const intent = 3, visible = 2, next = 1, nearby = 0;
+  const isJxl = img => /\.jxl(?:[?#]|$)/i.test(img.src);
+
+  // 跨页只保留最近使用的 PNG。当前页的 URL 独立持有，避免淘汰时破坏灯箱、对齐或另存图片。
+  function show(img, src, blob) {
+    if (!img.isConnected || img.src !== src) return;
+    if (!urls.has(src)) urls.set(src, URL.createObjectURL(blob));
+    img.src = urls.get(src) + new URL(src).hash;
+    img.removeAttribute("data-jxl-pending");
+    observer?.unobserve(img);
   }
 
-  function loadJxlPolyfill() {
-    import(JXL + "jxl-polyfill.js")
-      .then(function (mod) {
-        return new mod.JXLPolyfill({ wasmUrl: JXL + "jxl_wasm_bg.wasm", handleCSSBackgrounds: false }).start();
-      })
-      .catch(function (err) { console.warn("JPEG XL polyfill 加载失败：", err); });
+  function requestJxl(img, priority) {
+    if (!fallback || !img.isConnected || !isJxl(img)) return;
+    const src = img.src;
+    if (cache.has(src)) {
+      const blob = cache.get(src);
+      cache.delete(src);
+      cache.set(src, blob);
+      return show(img, src, blob);
+    }
+    if (urls.has(src)) return show(img, src);
+    const job = pending.get(src);
+    if (job) {
+      job.priority = Math.max(priority, job.priority);
+      job.images.add(img);
+      return;
+    }
+    pending.set(src, { src, priority, images: new Set([img]) });
+    queueMicrotask(pump);
+  }
+
+  function finish(job, blob, error) {
+    if (job !== active) return;
+    clearTimeout(job.timer);
+    pending.delete(job.src);
+    active = null;
+    if (blob) {
+      cache.set(job.src, blob);
+      bytes += blob.size;
+      while (bytes > limit) {
+        const key = cache.keys().next().value;
+        bytes -= cache.get(key).size;
+        cache.delete(key);
+      }
+      for (const img of job.images) show(img, job.src, blob);
+    } else {
+      console.warn("JPEG XL 转码失败", job.src, error);
+      for (const img of job.images) {
+        if (img.src === job.src) img.removeAttribute("data-jxl-pending");
+      }
+    }
+    pump();
+  }
+
+  // 无法启动模块 Worker 时仍按需逐张处理。下载期间换页可中止，进入同步 WASM 前再核对一次。
+  async function decodeHere(job) {
+    try {
+      job.controller = new AbortController();
+      if (!decoder) {
+        const mod = await import(JXL + "jxl-polyfill.js");
+        await mod.initWasm(JXL + "jxl_wasm_bg.wasm");
+        decoder = mod.decodeJxlToPng;
+      }
+      if (job !== active) return;
+      const res = await fetch(job.src, { signal: job.controller.signal });
+      if (!res.ok) throw Error(String(res.status));
+      const data = await res.arrayBuffer();
+      if (job !== active) return;
+      const png = await decoder(new Uint8Array(data));
+      finish(job, new Blob([png], { type: "image/png" }));
+    } catch (e) {
+      finish(job, null, e);
+    }
+  }
+
+  function disableWorker(error) {
+    console.warn("JPEG XL Worker 不可用", error);
+    worker?.terminate();
+    worker = null;
+    useWorker = false;
+    if (active) decodeHere(active);
+  }
+
+  function pump() {
+    if (active) return;
+    for (const job of pending.values()) {
+      if (!active || job.priority > active.priority) active = job;
+    }
+    if (!active) return;
+    // 单个请求挂起时也要让后面的图有机会显示。
+    const job = active;
+    job.timer = setTimeout(() => {
+      if (active !== job) return;
+      cancelDecode();
+      finish(job, null, "超时");
+    }, 30000);
+    if (!useWorker) return decodeHere(job);
+    try {
+      if (!worker) {
+        const w = worker = new Worker(workerUrl, { type: "module" });
+        w.onmessage = ({ data }) => {
+          if (w !== worker) return;
+          if (data.unavailable) disableWorker(data.error);
+          else finish(active, data.blob, data.error);
+        };
+        w.onerror = w.onmessageerror = e => {
+          if (w === worker) disableWorker(e.message);
+        };
+      }
+      worker.postMessage({ base: JXL, url: active.src });
+    } catch (e) {
+      disableWorker(e);
+    }
+  }
+
+  function cancelDecode() {
+    clearTimeout(active.timer);
+    active.controller?.abort();
+    worker?.terminate();
+    worker = null;
+  }
+
+  function watchJxl() {
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) {
+            // 快速滚动时丢弃已离开预取范围的候选，保留灯箱和选项卡主动请求的图。
+            const job = pending.get(entry.target.src);
+            if (job && job !== active && (job.priority === visible || job.priority === nearby)) {
+              job.images.delete(entry.target);
+              if (!job.images.size) pending.delete(job.src);
+            }
+            continue;
+          }
+          const r = entry.boundingClientRect;
+          requestJxl(entry.target, r.top < innerHeight && r.bottom > 0 ? visible : nearby);
+        }
+      }, { rootMargin: innerHeight + "px 0px" });
+    }
+    for (const img of document.images) {
+      if (!isJxl(img) || img.closest("#ggv")) continue;
+      img.setAttribute("data-jxl-pending", "");
+      if (observer) observer.observe(img);
+      else requestJxl(img, nearby);
+    }
+  }
+
+  function startJxl() {
+    if (fallback) {
+      observer?.disconnect();
+      pending.clear();
+      if (active) {
+        cancelDecode();
+        active = null;
+      }
+      const live = new Set(Array.from(document.images).filter(img => !img.closest("#ggv")).map(img => img.src.split("#")[0]));
+      for (const [src, url] of urls) {
+        if (live.has(url)) continue;
+        URL.revokeObjectURL(url);
+        urls.delete(src);
+      }
+      watchJxl();
+      return;
+    }
+    if (probeStarted || !Array.from(document.images).some(isJxl)) return;
+    probeStarted = true;
+    // 0.2.0 自带的检测图被截断，Ladybird 会误入回退。先用 cjxl 无损编码的 1×1 红色像素测试。
+    const probe = new Image();
+    probe.onload = probe.onerror = () => {
+      if (probe.naturalWidth === 1 && probe.naturalHeight === 1) return;
+      fallback = true;
+      const style = document.createElement("style");
+      style.textContent = "img[data-jxl-pending]{opacity:0}";
+      document.head.append(style);
+      window.ggPreloadJxl = (img, current) => requestJxl(img, current ? intent : next);
+      watchJxl();
+    };
+    probe.src = "data:image/jxl;base64,/woAEBBQXAgIAAEAKABLGIsVwklBTn8A";
   }
 
   // ── AV1 视频 ───────────────────────────────────────────────────────────
@@ -175,12 +340,13 @@
   // 所以选项卡快到屏幕里时，先把点一下就会看到的图片加载好；鼠标移到标签上、手指按下、键盘聚焦时再补一次。
   // 嵌套的选项卡只加载每个子选项卡的第一张，切过去后它自己进入屏幕，再加载其余的。
   // decoding 改成 sync：异步解码时，已经下载好的图片刚显示出来也会先空一帧。
-  function preloadTab(block) {
+  function preloadTab(block, targeted) {
     if (!block) return;
     block.querySelectorAll("img").forEach(function (img) {
       for (var inner = img.closest(".tabbed-block"); inner && inner !== block; inner = inner.parentElement.closest(".tabbed-block")) {
         if (inner.previousElementSibling) return;
       }
+      if (targeted) requestJxl(img, intent);
       img.decoding = "sync";
       img.loading = "eager";
     });
@@ -193,14 +359,14 @@
     return label.closest(".tabbed-set").querySelector(":scope > .tabbed-content").children[index];
   }
   ["pointerover", "pointerdown", "focusin"].forEach(function (type) {
-    document.addEventListener(type, function (e) { preloadTab(tabBlock(e.target)); }, { passive: true });
+    document.addEventListener(type, function (e) { preloadTab(tabBlock(e.target), true); }, { passive: true });
   });
 
   var tabWatcher = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
       tabWatcher.unobserve(entry.target);
-      entry.target.querySelectorAll(":scope > .tabbed-content > .tabbed-block").forEach(preloadTab);
+      entry.target.querySelectorAll(":scope > .tabbed-content > .tabbed-block").forEach(block => preloadTab(block));
     });
   }, { rootMargin: "50% 0px" }) : null;
 
