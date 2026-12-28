@@ -85,8 +85,8 @@ GreatFire 的检测显示，https://grindr.com 在大陆被封锁。[^gf]
 
 [^search]: 在 [App Store](https://apps.apple.com/cn/) 大陆区搜索「Grindr」，并打开 Grindr 的 [应用页面](https://apps.apple.com/cn/app/id319881193)。（参照 2026-12-28）
 
-[^gfw]: *[Is https://www.grindr.com blocked in mainland China?](https://en.greatfire.org/https/www.grindr.com)*, GreatFire, 2026-10-05.（参照 2026-12-28）
+[^gfw]: *[Is https://www.grindr.com blocked in mainland China?](https://en.greatfire.org/https/www.grindr.com)*, GreatFire, 2026-10-05.（参照 2026-12-28, [Internet Archive](https://web.archive.org/web/20261228024925/https://en.greatfire.org/https/www.grindr.com)）
 
-[^gf]: *[Is https://grindr.com blocked in mainland China?](https://en.greatfire.org/https/grindr.com)*, GreatFire, 2026-12-27.（参照 2026-12-28）
+[^gf]: *[Is https://grindr.com blocked in mainland China?](https://en.greatfire.org/https/grindr.com)*, GreatFire, 2026-12-27.（参照 2026-12-28, [Internet Archive](https://web.archive.org/web/20261228024927/https://en.greatfire.org/https/grindr.com)）
 
 [^logo]: 《[File:Grindr_Logo_(2026).svg](https://commons.wikimedia.org/wiki/File:Grindr_Logo_%282026%29.svg)》, Wikimedia Commons.（参照 2026-12-28）
