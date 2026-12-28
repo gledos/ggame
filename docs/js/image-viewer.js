@@ -1232,11 +1232,8 @@
   dlg.addEventListener("click", e => {
     const n = e.target.closest(".gg-lightbox-note");
     if (n) {
-      e.preventDefault();
+      // 编号本身是页内链接。只关闭灯箱，让主题或浏览器处理这一次锚点跳转。
       dlg.close();
-      const t = document.getElementById(decodeURIComponent(n.hash.slice(1)));
-      location.hash = n.hash;
-      t?.scrollIntoView({ block: "center" });
     } else if (away(e.target) && away(down)) shut(); // 图片、说明、按钮以外的地方都能点一下退出；从图片上拖出来松手不算
   });
   // ←→ 换组，↑↓ 在切换模式里换修改前、后；空格、回车照常按当前的按钮
