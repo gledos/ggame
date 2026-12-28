@@ -215,16 +215,27 @@ def archive_links(children: list[dict]) -> list[str]:
     return out
 
 
-def archive_policy(url: str) -> tuple[str, str]:
-    """返回 Internet Archive、Archive Today 的存档策略（可、旧、否、略）。"""
-    host = urllib.parse.urlsplit(url).hostname or ""
+def policy_entry(url: str) -> tuple[str, str, str]:
+    """返回 Internet Archive、Archive Today 的存档策略（可、旧、否、略）和说明。
+    名单可以写到路径（show.bilibili.com/platform）；几行都符合时用写得最细的一行，与先后无关。"""
+    parts = urllib.parse.urlsplit(url)
+    host, path = parts.hostname or "", parts.path.rstrip("/") + "/"
+    best, found = (-1, -1), ("可", "可", "")
     for line in UNAVAILABLE.read_text(encoding="utf-8").splitlines():
         if not line.strip() or line.startswith("#"):
             continue
-        domain, ia, at, *_ = line.split("\t") + ["", "", ""]
-        if host == domain or host.endswith("." + domain):
-            return ia.strip(), at.strip()
-    return "可", "可"
+        site, ia, at, note, *_ = line.split("\t") + ["", "", "", ""]
+        domain, _, folder = site.strip().rstrip("/").partition("/")
+        if not (host == domain or host.endswith("." + domain)) or not path.startswith(f"/{folder}/" if folder else "/"):
+            continue
+        if (len(domain), len(folder)) > best:
+            best, found = (len(domain), len(folder)), (ia.strip(), at.strip(), note.strip())
+    return found
+
+
+def archive_policy(url: str) -> tuple[str, str]:
+    """返回 Internet Archive、Archive Today 的存档策略（可、旧、否、略）。"""
+    return policy_entry(url)[:2]
 
 
 def label_source(url: str) -> str:

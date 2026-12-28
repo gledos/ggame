@@ -1104,18 +1104,57 @@ def reuse_snapshot(source: Source, candidates: list[str], qwen: Qwen, reason: st
     return False
 
 
+IA_RESULTS = Path.home() / ".local/share/ggame-archive/ia-results.jsonl"
+IA_FAILURES, IA_RETRY_DAYS = 2, 90  # 连着几个不同网址存坏就先不提交；多少天后再试
+
+
+def site_of(url: str) -> str:
+    return (urllib.parse.urlsplit(url).hostname or "").removeprefix("www.")
+
+
+def remember_ia(url: str, saved: bool) -> None:
+    """记下新存的快照有没有正文。只记看到了快照的，断网、超时不算。"""
+    IA_RESULTS.parent.mkdir(parents=True, exist_ok=True)
+    row = {"site": site_of(url), "url": url, "saved": saved, "time": int(time.time())}
+    with IA_RESULTS.open("a", encoding="utf-8") as out:  # 每次只追加一行，几个会话同时存也不会互相覆盖
+        out.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def ia_keeps_failing(url: str) -> bool:
+    """这个网站最近连着几个网址都存坏了，还没登记进名单。"""
+    if not IA_RESULTS.exists():
+        return False
+    failed: set[str] = set()
+    for line in IA_RESULTS.read_text(encoding="utf-8").split("\n"):
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        if row["site"] != site_of(url):
+            continue
+        if row["saved"]:
+            failed.clear()
+        elif time.time() - row["time"] < IA_RETRY_DAYS * 86400:
+            failed.add(row["url"])
+    return len(failed) >= IA_FAILURES
+
+
 def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh: bool = False) -> None:
     gone = download_original(source)
     if keys is None:  # --zotero-only 也跳过旧快照查询，包括推文。
         return
 
-    ia_policy, at_policy = footnote_mod.archive_policy(source.url)
+    ia_policy, at_policy, why = footnote_mod.policy_entry(source.url)
+    why = f"：{why}" if why else ""
     ia_blocked = ia_policy in ("否", "略")
     old_only = ia_policy == "旧"  # 现在存不了，以前存的还能用
     at_blocked = at_policy in ("否", "略")
+    if ia_policy == "可" and not fresh and ia_keeps_failing(source.url):
+        old_only = True
+        source.notes.append(f"{site_of(source.url)} 最近连着 {IA_FAILURES} 个网址在 Internet Archive 都没存到正文，这次不提交；"
+                            "请看一下是不是整个网站都存不了，是就记进 archive_unavailable.txt，不是就加 --fresh 重跑")
 
     if ia_blocked:
-        source.notes.append("Internet Archive 存不了这个网站（见 archive_unavailable.txt），跳过")
+        source.notes.append(f"Internet Archive 按名单跳过{why}")
         reuse_snapshot(source, tweet_snapshots(source.url), qwen,
                        "推文发布时 Internet Archive 还能存 Twitter，沿用旧快照；", ("ok", "uncertain"))
     else:
@@ -1127,7 +1166,7 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
             ia_blocked = True
     if not ia_blocked and old_only:
         if not existing or fresh or not reuse_snapshot(source, list(dict.fromkeys(existing[:3] + existing[-3:])), qwen, "沿用已有的快照；", ("ok", "uncertain")):
-            source.notes.append("Internet Archive 现在存不了这个网站（见 archive_unavailable.txt），也没有合用的旧快照，不提交")
+            source.notes.append(f"Internet Archive 没有合用的旧快照，也不提交新的{why}")
     elif not ia_blocked:
         # 越老的越接近发布时的样子。最老的几份常是验证页时，再试最新的一份；对得上就不存新的
         if fresh or not reuse_snapshot(source, list(dict.fromkeys(existing[:3] + existing[-1:])), qwen, "沿用已有的快照；", ("ok",)):
@@ -1138,6 +1177,8 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
                 source.ia = ia_save(source.url, keys)
                 snapshot, snap_type = fetch_new_snapshot(source.ia)
                 source.verdict = verify(source.body, snapshot, snap_type or source.content_type, qwen)
+                if source.verdict.status in ("ok", "incomplete"):
+                    remember_ia(source.url, source.verdict.status == "ok")
                 if source.body is None and source.verdict.status == "ok":
                     source.body, source.content_type = snapshot, snap_type
             except SnapshotUnreachable as error:
