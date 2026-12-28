@@ -88,7 +88,7 @@ uv run scripts/archive/telegram.py 原网址
 | 小黑盒 | 要人机验证，脚本不处理 |
 | Threads | 站内仅有的一条已经失效，没有试出结果 |
 
-酷安用 Coolapk1s，Facebook 用 facebed，X 用 FxTwitter，都是别人维护的服务，停用时要另找。
+酷安用 Coolapk1s，Facebook 用 facebed，X 用 FxTwitter，哔哩哔哩专栏的链接预览用 vxbilibili，都是别人维护的服务，停用时要另找。
 
 ## Zotero 文件夹
 

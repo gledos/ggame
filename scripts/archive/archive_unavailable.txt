@@ -16,3 +16,4 @@ wikisource.org	略	略	维基文库，页面有历史版本，通常不需要存
 commons.wikimedia.org	略	略	维基共享资源，页面有历史版本，通常不需要存档（2026-12-22）
 bilibili.com	可	否	Archive Today 存成 412 出错页，或被带到英文站（2026-12-28 试了三个视频）；Internet Archive 能存标题、简介和作者
 hongkongfp.com	否	可	已被 Wayback Machine 排除，存了也打不开（2026-12-28）
+xiaohongshu.com	可	否	Archive Today 存成滑块验证页（2024-07-01 的 etYVd）；笔记用 telegram.py 转存
