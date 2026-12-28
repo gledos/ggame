@@ -82,6 +82,7 @@ AB_EXTENSIONS = [Path.home() / ".agent-browser" / "extensions" / name for name i
 BLOCK_MARKERS = (
     "环境异常", "完成验证", "请完成验证", "安全验证", "人机验证", "验证码", "请登录", "登录后查看", "扫码登录", "阅读权限", "没有权限",
     "captcha", "are you a robot", "verify you are human", "just a moment", "access denied",
+    "安全风控策略", "request was rejected",  # 哔哩哔哩 412
     "请稍候", "請稍候", "sign in to continue", "log in to continue", "enable javascript", "403 forbidden", "404 not found",
 )
 
@@ -607,8 +608,21 @@ AT_PAGE = """JSON.stringify({
 })"""
 
 
-def at_save(url: str) -> tuple[str, str]:
-    """在 agent-browser 的窗口里提交到 archive.today，返回 (完整地址, 短地址)。"""
+def check_at_content(original: str, saved: str) -> str:
+    """archive.today 存下的是验证页、出错页就报错；和原网页差得多，返回一句提醒。"""
+    lowered = saved.lower()
+    hits = [m for m in BLOCK_MARKERS if m in lowered and m not in original.lower()]
+    if hits and len(normalize(saved)) < 2000:
+        raise RuntimeError(f"存下的像是验证页或错误页（出现「{hits[0]}」），没有采用")
+    if len(normalize(saved)) < 50:
+        return "archive.today 的快照几乎没有文字，打开看一下存全了没有"
+    if original and (ratio := coverage(original, saved)) < 0.4:
+        return f"archive.today 的快照只对上原网页正文的 {ratio:.0%}，打开看一下存全了没有"
+    return ""
+
+
+def at_save(url: str, original: str = "", notes: list[str] | None = None) -> tuple[str, str]:
+    """在 agent-browser 的窗口里提交到 archive.today，返回 (完整地址, 短地址)。original 是原网页正文，用来核对。"""
     with BrowserTab() as tab:
         tab.open(AT_HOME)
         notified = submitted = False
@@ -636,6 +650,9 @@ def at_save(url: str) -> tuple[str, str]:
                 continue
             if page.get("s") and page.get("l"):
                 check_at_original(url, page["l"], page.get("from") or [])
+                saved = json.loads(tab.eval("JSON.stringify((document.querySelector('#CONTENT') || document.body).innerText)") or '""')
+                if (reminder := check_at_content(original, saved)) and notes is not None:
+                    notes.append(reminder)
                 fix = lambda u: re.sub(r"^https?://archive\.[a-z]+/", "https://archive.today/", u)  # noqa: E731
                 return fix(page["l"]), fix(page["s"])
             if page.get("form") and not submitted:
@@ -919,7 +936,7 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
     elif needs_at and not at_blocked and not skip_at:
         try:
             log(f"archive.today：{source.url}")
-            source.at = at_save(source.url)
+            source.at = at_save(source.url, page_text(source.body) if source.body and not is_pdf(source.body, source.content_type) else "", source.notes)
         except ArchiveMismatch as error:
             source.mismatch = True
             source.notes.append(f"archive.today {error}")
@@ -952,6 +969,8 @@ def main() -> None:
     mode.add_argument("--no-zotero", action="store_true", help="只存档和核对，不写 Zotero、不生成脚注（测试用）")
     args = parser.parse_args()
 
+    if not args.no_zotero:
+        footnote_mod.open_zotero()  # 先确认能用，免得存完档才发现写不进去
     keys = None if args.zotero_only else load_env("ia-s3.env")
     if keys is not None and not keys.get("IA_ACCESS_KEY"):
         sys.exit(f"archive.py: 缺少 Internet Archive 密钥（{SECRETS / 'ia-s3.env'}）。")

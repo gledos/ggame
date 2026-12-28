@@ -21,6 +21,7 @@ class ZoteroOnly(unittest.TestCase):
         self.enterContext(redirect_stderr(self.err))
         self.zot = self.enterContext(patch.object(archive, "zot"))
         self.enterContext(patch.object(archive, "machine_lock"))
+        self.open_zotero = self.enterContext(patch.object(archive.footnote_mod, "open_zotero"))
         self.env = self.enterContext(patch.object(archive, "load_env", return_value={}))
         self.fetch = self.enterContext(patch.object(archive, "fetch"))
         self.read = self.enterContext(patch.object(archive.footnote_mod, "fetch"))
@@ -44,6 +45,7 @@ class ZoteroOnly(unittest.TestCase):
             self.run_cli("--zotero-only", "--no-qwen", "--title", "发售公告", "--date", "2020-11-13",
                          "--attach", pdf, "--attach-title", "日期表")
         self.env.assert_not_called()
+        self.open_zotero.assert_called_once()
         self.assertEqual([c.args[0] for c in self.fetch.call_args_list], [self.url, pdf])
         self.assertEqual([c.args[1].suffix for c in self.zot.attach_file.call_args_list], [".html", ".pdf"])
         self.zot.add_link.assert_not_called()
