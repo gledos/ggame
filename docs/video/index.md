@@ -284,7 +284,7 @@ video 即视频，一些影视作品会被收录到此版块（文件夹）。
 
 [^68P3B]: 7条鹅, 《[电影〈731〉还未上映却遭百万人举报，深究其背后原因](https://www.163.com/dy/article/J7Q94BSJ05568P3B.html)》, 网易新闻／网易号, 2024-07-23.（参照 2026-12-25, [Internet Archive](https://web.archive.org/web/20250919110559/https://www.163.com/dy/article/J7Q94BSJ05568P3B.html)）
 
-[^7IALF]: 天天一起看电影, 《[姜武王俊凯〈731〉被下架？导演回应辟谣，网友表示有黑暗势力](https://www.163.com/dy/article/J7FG1C5U0517IALF.html)》, 网易新闻／网易号, 2024-07-19.（参照 2024-07-28, [Internet Archive](https://web.archive.org/web/20261225100337/https://www.163.com/dy/article/J7FG1C5U0517IALF.html)）附言：[2024-07-27 的存档](https://web.archive.org/web/20240727161426/https://www.163.com/dy/article/J7FG1C5U0517IALF.html) 没有存到正文。
+[^7IALF]: 天天一起看电影, 《[姜武王俊凯〈731〉被下架？导演回应辟谣，网友表示有黑暗势力](https://www.163.com/dy/article/J7FG1C5U0517IALF.html)》, 网易新闻／网易号, 2024-07-19.（参照 2024-07-28, [Internet Archive](https://web.archive.org/web/20261228132157/https://www.163.com/dy/article/J7FG1C5U0517IALF.html)）附言：[2024-07-27 的存档](https://web.archive.org/web/20240727161426/https://www.163.com/dy/article/J7FG1C5U0517IALF.html) 没有存到正文。
 
 附言：2024年6月24日，在苏州日本人学校的校车站台，有人试图谋杀学生，持刀刺伤一对日本母子，又试图登上校车，阻拦的中国员工胡友平死亡，[^sz] 几乎引发了外交争议。
 {: .light }
