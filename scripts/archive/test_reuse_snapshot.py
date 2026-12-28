@@ -182,6 +182,14 @@ class ReuseSnapshot(unittest.TestCase):
         self.assertFalse(archive.is_site_itself("Richard Speed", "The Register", "https://www.theregister.com/x"))
         self.assertFalse(archive.is_site_itself("", "", "https://example.org"))
 
+    def test_licence_number_and_home_page_have_no_date(self):
+        footer = "<p>粤B2-20180425</p>"
+        self.assertFalse(archive.date_in_page("2018-04-25", "https://example.org/a", footer))
+        self.assertTrue(archive.date_in_page("2018-04-25", "https://example.org/a", footer + "<p>2018-04-25 发布</p>"))
+        page = '<html><head><title>酷安</title><meta property="article:published_time" content="2018-04-25"></head><body>x</body></html>'
+        self.assertEqual(self.guess("https://www.coolapk.com/", page.encode())[2], "")
+        self.assertEqual(self.guess("https://www.coolapk.com/a", page.encode())[2], "2018-04-25")
+
     def test_saved_but_unreachable_is_kept(self):
         self.run_process([], {NEW: OK}, failures={NEW: 99})
         self.assertEqual((self.source.ia, self.source.verdict.status), (NEW, "unchecked"))
