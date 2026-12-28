@@ -82,6 +82,7 @@ AB_PROFILE = Path.home() / ".agent-browser" / "profiles" / "ggame-archive"
 AB_EXTENSIONS = [Path.home() / ".agent-browser" / "extensions" / name for name in ("zotero-connector", "singlefile")]
 
 # 存档里出现、原网页里没有的这些字样，说明存到的是验证页、登录页或错误页。
+PROXY_HOSTS: set[str] = set()  # 直连不上的网站
 BLOCK_MARKERS = (
     "环境异常", "完成验证", "请完成验证", "安全验证", "人机验证", "验证码", "请登录", "登录后查看", "扫码登录", "阅读权限", "没有权限",
     "captcha", "are you a robot", "verify you are human", "just a moment", "access denied",
@@ -127,14 +128,40 @@ def ascii_url(url: str) -> str:
     return urllib.parse.urlunsplit((parts.scheme, netloc, path, query, fragment))
 
 
+def open_direct_first(request: urllib.request.Request, timeout: float, retry: bool = True):
+    """先直连，连不上再走代理（环境变量或系统设置里的）。代理常常断线，直连多半更快（2026-12-28）。
+
+    retry=False 用于提交：连接已经建立时不换路重发，免得重复提交。
+    """
+    host = urllib.parse.urlsplit(request.full_url).hostname or ""
+    proxied = bool(urllib.request.getproxies().get(request.type)) and not urllib.request.proxy_bypass(host)
+    if not proxied:
+        return urllib.request.build_opener(urllib.request.ProxyHandler({})).open(request, timeout=timeout)
+    if host not in PROXY_HOSTS:
+        copy = urllib.request.Request(request.full_url, request.data, dict(request.header_items()), method=request.get_method())
+        try:
+            return urllib.request.build_opener(urllib.request.ProxyHandler({})).open(copy, timeout=min(timeout, 45))
+        except urllib.error.HTTPError:
+            raise  # 已经连上了，是网站自己的回答
+        except urllib.error.URLError as error:
+            if not retry and isinstance(error.reason, TimeoutError):
+                raise
+            PROXY_HOSTS.add(host)  # 这次运行里，这个网站以后直接走代理
+        except (TimeoutError, ConnectionError):
+            if not retry:
+                raise
+            PROXY_HOSTS.add(host)
+    return urllib.request.urlopen(request, timeout=timeout)
+
+
 def fetch(url: str, headers: dict | None = None, tries: int = 3, timeout: int = 60) -> tuple[bytes, str]:
-    """下载网址（走环境变量里的代理），返回 (内容, Content-Type)。"""
+    """下载网址（先直连，不行再走代理），返回 (内容, Content-Type)。"""
     last = None
     url = ascii_url(url)
     for attempt in range(tries):
         request = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip", **(headers or {})})
         try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:
+            with open_direct_first(request, timeout) as response:
                 body = response.read()
                 if response.headers.get("Content-Encoding") == "gzip" or body[:2] == b"\x1f\x8b":
                     body = gzip.decompress(body)
@@ -352,7 +379,7 @@ def ia_save(url: str, keys: dict) -> str:
     for attempt in range(3):
         try:
             request = urllib.request.Request("https://web.archive.org/save", data=data, headers=auth, method="POST")
-            with urllib.request.urlopen(request, timeout=60) as response:
+            with open_direct_first(request, 60, retry=False) as response:
                 job = json.load(response)
             break
         except OSError as error:

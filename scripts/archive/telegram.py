@@ -47,6 +47,7 @@ LEDGER = Path.home() / ".local" / "share" / "ggame-archive" / "telegram.json"
 PREVIEWS = LEDGER.with_name("telegram-previews.json")  # 各网站的链接预览：{"域名": true 成功过，false 不再试，数字是失败过几条}
 PENDING = LEDGER.with_name("telegram-pending.json")  # 等着重新抓预览的消息
 RETRY_AFTER = (180, 1800, 86400)  # 没有预览时，过 3 分钟、半小时、一天各重试一次
+BILI_VIDEO = re.compile(r"bilibili\.com/video/(BV[A-Za-z0-9]{10}|av\d+)")
 NO_PREVIEW = {"bbs.nga.cn"}  # 没登录一律 403，Telegram 抓不到（2026-12-28）
 GIVE_UP = 3  # 从没成功过的网站，这么多条都等不到预览，以后就不再发链接
 BEIJING = dt.timezone(dt.timedelta(hours=8))
@@ -338,7 +339,9 @@ def parse_with_parsehub(url: str, folder: Path) -> Post:
         fail(f"没有解析成功：{type(error).__name__} {reason[:200]}")
     text = getattr(result, "markdown_content", "") or result.content or ""
     post = Post(public_url(getattr(result, "raw_url", "") or url), result.title or "", text=plain(text))
-    if raw:
+    if match := BILI_VIDEO.search(post.url) or BILI_VIDEO.search(url):
+        bili_video(post, match[1])
+    elif raw:
         post.author, post.date = author_and_date(raw[-1])
         post.text = weibo_text(raw[-1]) or post.text
         post.preview = weibo_desktop(raw[-1])
@@ -346,6 +349,17 @@ def parse_with_parsehub(url: str, folder: Path) -> Post:
     if problem:
         post.notes.append(f"图片或视频没有下载完整（{problem}）")
     return post
+
+
+def bili_video(post: Post, number: str) -> None:
+    """补上哔哩哔哩视频的标题、作者、日期和简介，公开接口，不用登录。取不到时不影响正文。"""
+    query = {"bvid": number} if number.startswith("BV") else {"aid": number[2:]}
+    with contextlib.suppress(requests.RequestException, ValueError), direct():
+        data = requests.get("https://api.bilibili.com/x/web-interface/view", params=query, timeout=20,
+                            headers={"User-Agent": BROWSER, "Referer": "https://www.bilibili.com/"}).json().get("data")
+        if data:
+            post.title, post.author, post.date = data["title"], data["owner"]["name"], beijing(data["pubdate"])
+            post.text = (data.get("desc") or "").strip() or post.text
 
 
 def strip_html(text: str) -> str:
