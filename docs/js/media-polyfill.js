@@ -2,8 +2,7 @@
  * 让不支持 JPEG XL 或 AV1 的浏览器也能看本站的图片和视频；正文图片提前两屏开始下载，
  * 内容选项卡里还没显示的图片也提前加载。
  *
- * - JPEG XL：页面上有 .jxl 图片时加载 jxl-rs-polyfill。浏览器能原生解码时它什么也不做，
- *   也不会下载 WASM；不能时用 WASM 解码成 PNG 显示。
+ * - JPEG XL：首次遇到 .jxl 图片时检测原生支持。不能解码时才加载 jxl-rs-polyfill 转成 PNG。
  * - AV1 视频（WebM）：浏览器播不了 AV1 时，用 ogv.js 替换 <video>，并补上播放、进度条和时间。
  *
  * 两个库都按版本号放在 media.gledos.science/lib/ 下，不用公共 CDN。
@@ -24,6 +23,16 @@
     if (jxlStarted) return;
     if (!document.querySelector('img[src$=".jxl"], a[href$=".jxl"], source[srcset*=".jxl"]')) return;
     jxlStarted = true;
+    // 0.2.0 自带的检测图被截断，Ladybird 会误入回退。先用 cjxl 无损编码的 1×1 红色像素测试。
+    var probe = new Image();
+    probe.onload = function () {
+      if (probe.naturalWidth !== 1 || probe.naturalHeight !== 1) loadJxlPolyfill();
+    };
+    probe.onerror = loadJxlPolyfill;
+    probe.src = "data:image/jxl;base64,/woAEBBQXAgIAAEAKABLGIsVwklBTn8A";
+  }
+
+  function loadJxlPolyfill() {
     import(JXL + "jxl-polyfill.js")
       .then(function (mod) {
         return new mod.JXLPolyfill({ wasmUrl: JXL + "jxl_wasm_bg.wasm", handleCSSBackgrounds: false }).start();
