@@ -20,7 +20,7 @@ import time
 from pathlib import Path
 
 LOCK_FOLDER = Path.home() / ".cache" / "ggame-archive"
-NAMES = {"browser": "ggame-archive 浏览器窗口", "zotero": "Zotero"}
+NAMES = {"browser": "ggame-archive 浏览器窗口", "zotero": "Zotero", "chrome": "Chrome 里的存档标签页", "telegram": "Telegram 转存"}
 WAIT = 3600  # 最多等多久（秒）：前面的人可能在等人机验证（最长 15 分钟）
 
 # agent-browser 把这些变量当成启动参数；和窗口启动时不同就会重启浏览器，关掉已经打开的网页，只列标签页也会
@@ -67,7 +67,7 @@ def machine_lock(name: str, wait: float = WAIT):
 
 
 def main() -> None:
-    if len(sys.argv) < 4 or sys.argv[1] not in NAMES or sys.argv[2] != "--":
+    if len(sys.argv) < 4 or sys.argv[1] not in ("browser", "zotero") or sys.argv[2] != "--":
         sys.exit("用法：machine_lock.py browser|zotero -- 命令 参数…")
     with machine_lock(sys.argv[1]):
         code = subprocess.run(sys.argv[3:], env=browser_env() if sys.argv[1] == "browser" else None).returncode
