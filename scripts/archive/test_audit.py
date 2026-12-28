@@ -42,6 +42,11 @@ class Audit(unittest.TestCase):
         self.assertEqual(audit.judge(200, "text/html", page.format("新闻正文写了事情的经过。" * 20).encode())[:2], ("有正文", "A & B"))
         self.assertEqual(audit.judge(200, "text/html", page.format("请登录后查看。" + "".join(f"第{n}天写了事情的经过。" for n in range(80))).encode())[0], "有正文")
 
+    def test_done_keeps_odd_line_breaks(self):
+        with tempfile.TemporaryDirectory() as folder, unittest.mock.patch.object(audit, "RESULTS", Path(folder) / "a.jsonl"):
+            audit.RESULTS.write_text('{"stamp": "1", "url": "u", "title": "a\u2028b\x85c"}\n', encoding="utf-8")
+            self.assertEqual(audit.done()["1", "u"]["title"], "a\u2028b\x85c")
+
     def test_get_stops_early(self):
         class Reply(requests.Response):
             def iter_content(self, chunk_size=1, decode_unicode=False):

@@ -140,7 +140,7 @@ def check(session: requests.Session, stamp: str, url: str, recent: bool) -> dict
 def done() -> dict[tuple[str, str], dict]:
     if not RESULTS.exists():
         return {}
-    rows = [json.loads(line) for line in RESULTS.read_text(encoding="utf-8").splitlines() if line.strip()]
+    rows = [json.loads(line) for line in RESULTS.read_text(encoding="utf-8").split("\n") if line.strip()]  # 标题里可能有 U+2028，不能用 splitlines
     return {(row["stamp"], row["url"]): row for row in rows}
 
 
