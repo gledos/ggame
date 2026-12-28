@@ -1533,6 +1533,10 @@ img-comparison-slider.rendered [slot=second] { display: unset; }
 /* -------------------- 回到顶部 --------------------
    MD3 的扩展悬浮按钮：浅色底、圆角方形、阴影。 */
 
+@media screen and (max-width: 59.984375em) and (pointer: coarse) {
+    .md-top { display: none; }
+}
+
 .md-top {
     border-radius: 1rem;
     --gg-fill: var(--gg-secondary-container);
