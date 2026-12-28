@@ -47,6 +47,7 @@ LEDGER = Path.home() / ".local" / "share" / "ggame-archive" / "telegram.json"
 PREVIEWS = LEDGER.with_name("telegram-previews.json")  # 各网站的链接预览：{"域名": true 成功过，false 不再试，数字是失败过几条}
 PENDING = LEDGER.with_name("telegram-pending.json")  # 等着重新抓预览的消息
 RETRY_AFTER = (180, 1800, 86400)  # 没有预览时，过 3 分钟、半小时、一天各重试一次
+NO_PREVIEW = {"bbs.nga.cn"}  # 没登录一律 403，Telegram 抓不到（2026-12-28）
 GIVE_UP = 3  # 从没成功过的网站，这么多条都等不到预览，以后就不再发链接
 BEIJING = dt.timezone(dt.timedelta(hours=8))
 BROWSER = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0 Safari/537.36"
@@ -512,6 +513,7 @@ def parse_column(url: str, folder: Path) -> Post:
         fail("专栏网页里没有找到正文，可能已经删除，或要人机验证。")
     when = re.search(r"(\d{4})年(\d\d)月(\d\d)日(?: (\d\d:\d\d))?", data["date"])
     post = Post(page_url, data["title"], data["author"], f"{when[1]}-{when[2]}-{when[3]} {when[4] or ''}".strip() if when else "", data["text"].strip())
+    post.preview = page_url.replace("www.bilibili.com", "www.vxbilibili.com")  # 哔哩哔哩给 Telegram 的是验证码页
     with direct():
         download(post, folder, [(link, Path(urllib.parse.urlsplit(link).path).suffix or ".jpg") for link in data["images"]])
     return post
@@ -678,7 +680,9 @@ def preview_text(page: str) -> str:
 
 
 def same_content(preview: str, post: Post) -> bool:
-    """预览里有连续几个字和标题或正文相同才算对得上，排除登录页、出错页。"""
+    """预览里有作者名，或有连续几个字和标题、正文相同，才算对得上，排除登录页、出错页。"""
+    if len(post.author) > 2 and post.author in preview:  # vxbilibili 的标题会变成繁体，作者名不变
+        return True
     ours, theirs = (re.sub(r"\W+", "", text).lower() for text in (post.title + post.text, preview))
     size = min(8, len(ours))
     return size > 1 and any(theirs[i:i + size] in ours for i in range(len(theirs) - size + 1))
@@ -718,6 +722,8 @@ def send_preview(bot: Bot, post: Post, first: int, retry: bool = False) -> int |
     预览有时要过几分钟才有，暂时没有时先留着消息，记进 PENDING，以后由 retry_previews 重新抓。
     """
     link = post.preview or post.url
+    if host_of(link) in NO_PREVIEW:
+        return None
     if read_json(PREVIEWS).get(host_of(link)) is False and not retry:
         return None
     message = bot.call("sendMessage", {"chat_id": bot.channel, "text": link, "reply_parameters": json.dumps({"message_id": first}),
@@ -731,7 +737,7 @@ def send_preview(bot: Bot, post: Post, first: int, retry: bool = False) -> int |
             return None
         return message
     waiting = read_json(PENDING)
-    waiting[str(message)] = {"link": link, "title": post.title, "text": post.text[:2000], "tries": 0, "next": time.time() + RETRY_AFTER[0]}
+    waiting[str(message)] = {"link": link, "title": post.title, "author": post.author, "text": post.text[:2000], "tries": 0, "next": time.time() + RETRY_AFTER[0]}
     write_json(PENDING, waiting)
     post.notes.append("暂时没有链接预览，稍后自动重试")
     return message
@@ -743,7 +749,7 @@ def retry_previews(bot: Bot) -> None:
         if item["next"] > time.time():
             continue
         message, link = int(number), item["link"]
-        post = Post(link, item["title"], text=item["text"])
+        post = Post(link, item["title"], item.get("author", ""), text=item["text"])
         preview, seen = look(bot, message, 1)  # 可能已经自己出来了
         if not preview:
             # 网址加一个参数，避开 Telegram 记住的「没有预览」；消息里显示的网址不变

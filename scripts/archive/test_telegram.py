@@ -124,6 +124,14 @@ class Telegram(unittest.TestCase):
         self.assertEqual(self.one_preview()[1], [])
         self.assertEqual(self.one_preview(retry=True)[1], ["sendMessage", "deleteMessage"])
 
+    def test_author_is_enough_and_nga_is_skipped(self):
+        post = self.post(author="某某作者", text="今天的公告全文在这里")
+        self.assertTrue(telegram.same_content("繁體標題 (@某某作者)", post))
+        self.assertFalse(telegram.same_content("验证码", post))
+        bot = FakeBot()
+        self.assertIsNone(telegram.send_preview(bot, self.post(preview="https://bbs.nga.cn/read.php?tid=1"), 9))
+        self.assertEqual(bot.calls, [])
+
     def test_late_preview_is_refetched_by_editing(self):
         self.previews(*[""] * 6, self.GOOD)
         number, calls, _ = self.one_preview()
