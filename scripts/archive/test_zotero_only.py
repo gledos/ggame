@@ -41,7 +41,7 @@ class ZoteroOnly(unittest.TestCase):
         self.zot.has_file.return_value = False
         self.zot.create_item.side_effect = lambda data: items.update({data["url"]: data}) or data["url"]
         self.read.side_effect = lambda key: (items[key], {}, [])
-        with patch.object(archive.footnote_mod, "archive_policy", side_effect=AssertionError("archive_policy")):
+        with patch.object(archive.footnote_mod, "policy_entry", side_effect=AssertionError("policy_entry")):
             self.run_cli("--zotero-only", "--no-qwen", "--title", "发售公告", "--date", "2020-11-13",
                          "--attach", pdf, "--attach-title", "日期表")
         self.env.assert_not_called()

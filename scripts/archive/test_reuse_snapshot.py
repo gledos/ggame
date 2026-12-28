@@ -4,8 +4,10 @@
 # ///
 """先沿用旧快照、没有才存新的。离线运行：uv run scripts/archive/test_reuse_snapshot.py"""
 import io
+import tempfile
 import unittest
 from contextlib import redirect_stderr
+from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import archive
@@ -17,14 +19,21 @@ OK, BAD, UNSURE = (Verdict(s, s) for s in ("ok", "incomplete", "uncertain"))
 
 
 class ReuseSnapshot(unittest.TestCase):
-    def run_process(self, existing, verdicts, save=NEW, failures=None, policy=("", ""), **options):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        results = patch.object(archive, "IA_RESULTS", Path(folder.name) / "ia-results.jsonl")
+        results.start()
+        self.addCleanup(results.stop)
+
+    def run_process(self, existing, verdicts, save=NEW, failures=None, policy=("可", "可"), **options):
         """verdicts：快照网址 → 核对结论。"""
         self.source = archive.Source(URL, "", "", "", "")
         self.source.body, self.source.content_type = b"original", "text/html"
         raw = {archive.ia_raw(url): url for url in verdicts}
         with (redirect_stderr(io.StringIO()),
               patch.object(archive, "download_original", return_value=False),
-              patch.object(archive.footnote_mod, "archive_policy", return_value=policy),
+              patch.object(archive.footnote_mod, "policy_entry", return_value=(*policy, "")),
               patch.object(archive, "ia_existing", side_effect=[existing]),
               patch.object(archive, "ia_save", side_effect=[save]) as self.save,
               patch.object(archive, "at_save", return_value=("long", "short")) as self.at,
@@ -47,6 +56,36 @@ class ReuseSnapshot(unittest.TestCase):
             self.assertEqual(self.source.ia, "")
             self.save.assert_not_called()
             self.at.assert_called_once()
+
+    def test_site_that_keeps_failing_is_not_submitted(self):
+        archive.remember_ia("https://www.example.org/a", False)
+        archive.remember_ia("https://www.example.org/a", False)  # 同一网址只算一次
+        self.run_process([], {NEW: BAD})
+        self.save.assert_called_once()  # 这次又存坏，凑满两个网址
+        self.run_process([], {})
+        self.save.assert_not_called()
+        self.at.assert_called_once()
+        self.run_process([], {NEW: OK}, fresh=True)  # --fresh 照样提交，存好了就重新算
+        self.save.assert_called_once()
+        self.assertFalse(archive.ia_keeps_failing(URL))
+
+    def test_old_failures_expire(self):
+        with patch.object(archive.time, "time", return_value=0):
+            for page in "ab":
+                archive.remember_ia(f"https://example.org/{page}", False)
+            self.assertTrue(archive.ia_keeps_failing(URL))
+        self.assertFalse(archive.ia_keeps_failing(URL))
+
+    def test_most_specific_entry_wins(self):
+        with tempfile.TemporaryDirectory() as folder:
+            names = Path(folder) / "names.txt"
+            names.write_text("# 说明\nb.com\t可\t否\t大站\nshow.b.com/platform\t否\t否\t票务\nshow.b.com\t旧\t可\t\n", encoding="utf-8")
+            with patch.object(archive.footnote_mod, "UNAVAILABLE", names):
+                entry = archive.footnote_mod.policy_entry
+                self.assertEqual(entry("https://www.b.com/x"), ("可", "否", "大站"))
+                self.assertEqual(entry("https://show.b.com/platform/detail.html?id=1"), ("否", "否", "票务"))
+                self.assertEqual(entry("https://show.b.com/platforms")[0], "旧")
+                self.assertEqual(entry("https://ab.com/"), ("可", "可", ""))
 
     def test_second_old_snapshot(self):
         self.run_process([OLDER, OLD], {OLDER: BAD, OLD: OK})

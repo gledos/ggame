@@ -60,6 +60,9 @@ uv run scripts/archive/archive.py 原网址 --page docs/game/Minecraft.md --zote
 +   两种都存不了的网站，只存 Zotero，并记入 [`scripts/archive/archive_unavailable.txt`](../scripts/archive/archive_unavailable.txt)，
     以后不再尝试。只有一种存不了时，也记下来，注明是哪一种（例如微信公众号文章只能存 Archive Today）。
 +   清单中的「旧」表示现在存不了、以前存的还能用（例如贴吧、知乎、NGA）：脚本只找旧快照，不再提交新的。
++   清单按域名匹配，子域名也算；只有一部分存不了时可以写到路径，例如 `example.com/search`。几行都符合时用写得最细的一行，与先后无关。
++   没登记的网站，连着两个不同网址在 Internet Archive 存坏，脚本就不再提交，只找旧快照，并提醒登记；90 天后会再试。只是那两个网页有问题时，加 `--fresh` 照常提交，存好一次就重新计算。记录在 `~/.local/share/ggame-archive/ia-results.jsonl`。
++   排查旧快照时发现整个网站存不了，直接登记，不用另列清单给 Lia。
 +   清单中的「略」表示主动跳过该服务。SteamGridDB 的标志来源只保存到 Zotero，无需网络存档。维基百科、维基文库和维基共享资源的页面通常也不需要存档。
 
 ## Telegram 转存
