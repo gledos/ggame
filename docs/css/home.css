@@ -56,7 +56,8 @@ body:has(.gg-hero) :is(.gg-search, .gg-search-toggle) {
 .md-typeset .gg-hero__art > svg { display: block; width: 100%; height: auto; }
 
 .gg-hero__shape { fill: var(--gg-primary-container); }
-.gg-hero__logo { color: var(--gg-primary); }
+/* 内层 SVG 沿用首页 viewBox 中的高度，避免主题的 height: auto 让手柄在 Ladybird 里偏下。 */
+.md-typeset .gg-hero__logo { height: 127px; color: var(--gg-primary); }
 
 /* 小屏标志和站名同排，按钮在 320px 宽也能放在一行。 */
 @media screen and (max-width: 44.984375em) {
