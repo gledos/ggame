@@ -25,3 +25,6 @@ zhihu.com	旧	可	Internet Archive 近两年只有一份，是 403；2022 年以
 toutiao.com	否	可	Internet Archive 存下的是空白页（2026-12-28 查 2026 年的两份）
 coolapk.com	否	可	Internet Archive 得到 567 或跳转（2026-12-28 查 10 个网址）；动态用 telegram.py 转存
 youtube.com	否	可	Internet Archive 只存到标题，没有简介和画面（2026-12-28 查了 8 份）
+msn.com	否	可	Internet Archive 存下的是空白页（2026-12-28 看了 2025 年的两份；2026 年 12 份的大小几乎一样，应该也是空壳）
+cde.org.cn	否	可	Internet Archive 抓到的多是 403 或 202 验证页（2026-12-28 查 2026 年的新闻页索引）
+support.xbox.com	否	可	Internet Archive 存下的只有「暂时无法使用」提示（2026-12-28 查 2022、2025 年的两份）
