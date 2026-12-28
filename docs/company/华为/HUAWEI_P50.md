@@ -89,16 +89,16 @@ P50 Pro 搭载的麒麟 9000 芯片本来支持 5G，同样用它的 Mate 40 系
 
 [^bhdxyx]: 世纪威锋波哥, 《[摩托罗拉再次崛起，性能堪比高端机](https://www.bilibili.com/video/BV1nL411J73C)》, 哔哩哔哩, 2021-08-11.（参照 2026-12-23, [Archive Today](https://archive.is/OxtpQ)）
 
-[^W7VM]: 微芯源职业培训学校, 《[华为p50pro改5g搬射频模组改硬件线路行不通了，顺便回应一下发生的事](https://www.bilibili.com/video/BV1ZP4y1W7VM/)》, 哔哩哔哩, 2021-08-13.（参照 2026-12-23）
+[^W7VM]: 微芯源职业培训学校, 《[华为p50pro改5g搬射频模组改硬件线路行不通了，顺便回应一下发生的事](https://www.bilibili.com/video/BV1ZP4y1W7VM/)》, 哔哩哔哩, 2021-08-13.（参照 2026-12-28, [Internet Archive](https://web.archive.org/web/20261223151054/https://www.bilibili.com/video/BV1ZP4y1W7VM/)）
 
 [^P72M]: 世纪威锋波哥, 《[粉丝说修好这个手机，给介绍一个女朋友，结果。。。](https://www.bilibili.com/video/BV19A411P72M)》, 哔哩哔哩, 2021-08-14.（参照 2026-12-23, [Archive Today](https://archive.is/3rsDU)）
 
 [^12070]: 世纪威锋波哥, 《[华为P50拆解，每一声叹息都是不屈！期待王者归来！](https://www.douyin.com/shipin/7304666603076012070)》（在页面的相关视频里）, 抖音, 2021-10-09.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223150953/https://www.douyin.com/shipin/7304666603076012070)）
 
-[^u7GW]: 世纪威锋波哥, 《[华为p50拆解，回应大家为什么不能改5G](https://www.bilibili.com/video/BV1Zf4y1u7GW/)》, 哔哩哔哩, 2021-10-10.（参照 2026-12-23）
+[^u7GW]: 世纪威锋波哥, 《[华为p50拆解，回应大家为什么不能改5G](https://www.bilibili.com/video/BV1Zf4y1u7GW/)》, 哔哩哔哩, 2021-10-10.（参照 2026-12-28, [Internet Archive](https://web.archive.org/web/20261223151059/https://www.bilibili.com/video/BV1Zf4y1u7GW/)）
 
 [^05805]: 长河, 《[秒变 5G 手机！华为 P50 Pro “5G 通信壳”正式发布：支持双模 5G，售价 799 元](https://www.ithome.com/0/618/805.htm)》, IT之家, 2022-05-17.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261223150736/https://www.ithome.com/0/618/805.htm)）
 
-[^D7HH]: 世纪威锋波哥, 《[赶在华为mate60发售之前 我们把p50pro改成了5G](https://www.bilibili.com/video/BV1zu4y1D7HH/)》, 哔哩哔哩, 2023-08-29.（参照 2026-12-23）
+[^D7HH]: 世纪威锋波哥, 《[赶在华为mate60发售之前 我们把p50pro改成了5G](https://www.bilibili.com/video/BV1zu4y1D7HH/)》, 哔哩哔哩, 2023-08-29.（参照 2026-12-28, [Internet Archive](https://web.archive.org/web/20240617164021/https://www.bilibili.com/video/BV1zu4y1D7HH/)）
 
 [^photo]: 《[File:Huawei P50 Pro Front.jpg](https://commons.wikimedia.org/wiki/File:Huawei_P50_Pro_Front.jpg)》, Wikimedia Commons.（参照 2026-12-23）
