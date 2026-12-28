@@ -749,6 +749,7 @@ def date_in_page(date: str, url: str, html: str) -> bool:
     except ValueError:
         return False
     y, m, d = day.year, day.month, day.day
+    html = re.sub(r"[\u4e00-\u9fff][AB]\d(?:\.[AB]\d)*-\d{8}", "", html)  # 页脚的经营许可证号，如「粤B2-20180425」
     if re.search(rf"(?<!\d){y}\s?(?:[-/.]|年)\s?0?{m}\s?(?:[-/.]|月)\s?0?{d}(?!\d)|(?<!\d){y}{m:02}{d:02}(?!\d)", url + "\n" + html):
         return True
     if re.search(rf"/{y}/?{m:02}[-/]?{d:02}(?!\d)", url):
@@ -806,6 +807,9 @@ def guess_metadata(source: Source, qwen: Qwen | None) -> None:
         if source.date and source.date != known_date and not date_in_page(source.date, source.url, html):
             source.notes.append(f"识别到的日期 {source.date} 在网页里找不到依据，没有采用")
             source.date = ""
+        address = urllib.parse.urlsplit(source.url)
+        if source.date != known_date and address.path in ("", "/") and not address.query:
+            source.date = ""  # 网站首页没有发布日期，读到的都是别的东西
         if not source.date:
             source.notes.append("没有识别到可靠的发布日期，日期留空；网页上有日期的话用 --date 指定")
     source.title = re.sub(r"\s+(?=[（《「〈])|(?<=[）》」〉])\s+", "", source.title.strip())
