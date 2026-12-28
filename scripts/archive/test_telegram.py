@@ -22,7 +22,7 @@ class FakeBot(telegram.Bot):
         super().__init__("1:SECRET", "@test")
         self.calls = []
 
-    def call(self, method, data, files=()):
+    def call(self, method, data, files=(), optional=False):
         self.calls.append((method, data, list(files)))
         number = len(self.calls)
         return [{"message_id": number}] if method == "sendMediaGroup" else {"message_id": number}
@@ -47,6 +47,9 @@ class Telegram(unittest.TestCase):
             ("https://twitter.com/a/status/12?s=20", "https://x.com/a/status/12"),
             ("https://m.weibo.cn/detail/46?x=1", "https://m.weibo.cn/detail/46"),
             ("https://example.org/a?id=3#b", "https://example.org/a?id=3"),
+            ("https://coolapk1s.com/feed/739?s=1", "https://www.coolapk.com/feed/739"),
+            ("http://nga.178.com/read.php?tid=35&rand=2", "https://bbs.nga.cn/read.php?tid=35"),
+            ("https://ngabbs.com/read.php?tid=35&pid=77&to=1", "https://bbs.nga.cn/read.php?pid=77"),
             ("https://notweibo.com/a?id=3", "https://notweibo.com/a?id=3"),
         ):
             self.assertEqual(telegram.public_url(url), clean)
@@ -59,6 +62,7 @@ class Telegram(unittest.TestCase):
         weibo = {"user": {"screen_name": "博"}, "created_at": "Thu May 27 19:08:31 +0800 2021"}
         self.assertEqual(telegram.author_and_date(weibo), ("博", "2021-05-27 19:08"))
         self.assertEqual(telegram.author_and_date({"author": {"name": "知"}, "created_time": 1698750000}), ("知", "2023-10-31 19:00"))
+        self.assertEqual(telegram.author_and_date({"thread": {"author": {"name_show": "吧"}, "create_time": 1698750000}}), ("吧", "2023-10-31 19:00"))
         self.assertEqual(telegram.author_and_date({}), ("", ""))
 
     def test_weibo_keeps_repost_and_drops_link_cards(self):
@@ -81,36 +85,107 @@ class Telegram(unittest.TestCase):
         with patch.object(telegram, "search_links", return_value=links[:1]), self.assertRaisesRegex(SystemExit, "没有这条笔记"):
             telegram.search_note(plain, "标题")
 
-    def preview(self, body, retry=False):
-        page = MagicMock(text='<div class="tgme_widget_message_bubble">' + body)
-        bot, post = FakeBot(), self.post(url="https://x.com/a/status/1", text="今天的公告全文在这里，请看。")
-        with (patch.object(telegram.requests, "get", return_value=page), patch.object(telegram.time, "sleep"),
-              patch.object(telegram, "PREVIEWS", self.folder / "previews.json")):
-            return telegram.send_preview(bot, post, 9, retry), bot, post
+    GOOD = '<div class="link_preview_title" dir="auto">甲：今天的<b>公告</b>全文在这里…</div>'
+    LOGIN = '<div class="link_preview_title">你访问的页面不见了，请登录</div>'
 
-    def test_site_without_preview_is_not_tried_again(self):
-        good = '<div class="link_preview_title">今天的公告全文在这里</div>'
-        self.assertEqual(len(self.preview("")[1].calls), 2)
-        self.assertEqual(self.preview(good)[1].calls, [])
-        self.assertEqual(self.preview(good, retry=True)[0], 1)
-        self.assertEqual(len(self.preview("")[1].calls), 2)
-        self.assertEqual(self.preview(good)[0], 1)  # 成功过的网站，偶尔失败不记
+    def previews(self, *bodies):
+        """依次作为频道网页的内容，最后一个一直重复。"""
+        pages = [MagicMock(text='<div class="tgme_widget_message_bubble">' + body) for body in bodies]
+        self.enterContext(patch.object(telegram.requests, "get", side_effect=lambda *_a, **_k: pages.pop(0) if len(pages) > 1 else pages[0]))
+        self.enterContext(patch.object(telegram.time, "sleep"))
+        for name in ("PREVIEWS", "PENDING"):
+            self.enterContext(patch.object(telegram, name, self.folder / f"{name}.json"))
 
-    def test_preview_is_kept_only_when_it_matches(self):
-        box = '<div class="link_preview_title" dir="auto">{}</div>'
-        number, bot, _ = self.preview(box.format("甲：今天的<b>公告</b>全文在这里…"))
-        self.assertEqual((number, len(bot.calls)), (1, 1))
-        self.assertEqual(bot.calls[0][1]["text"], "https://fxtwitter.com/a/status/1")
-        for body, reason in ((box.format("你访问的页面不见了，请登录"), "对不上"), ("", "没有生成")):
-            number, bot, post = self.preview(body)
-            self.assertIsNone(number)
-            self.assertEqual([call[0] for call in bot.calls], ["sendMessage", "deleteMessage"])
-            self.assertEqual(bot.calls[1][1]["message_id"], 1)
-            self.assertIn(reason, post.notes[0])
+    def one_preview(self, retry=False):
+        bot = FakeBot()
+        post = self.post(preview="https://mirror.example/1", text="今天的公告全文在这里，请看。")
+        return telegram.send_preview(bot, post, 9, retry), [call[0] for call in bot.calls], post
+
+    def due(self):
+        """把等待中的都改成已经到时间，重试一轮。"""
+        waiting = telegram.read_json(telegram.PENDING)
+        telegram.write_json(telegram.PENDING, {key: item | {"next": 0} for key, item in waiting.items()})
+        bot = FakeBot()
+        with redirect_stdout(io.StringIO()):
+            telegram.retry_previews(bot)
+        return bot.calls
+
+    def test_matching_preview_is_kept(self):
+        self.previews(self.GOOD)
+        number, calls, _ = self.one_preview()
+        self.assertEqual((number, calls), (1, ["sendMessage"]))
+        self.assertEqual(telegram.read_json(telegram.PREVIEWS), {"mirror.example": True})
+
+    def test_login_page_is_deleted_and_site_skipped(self):
+        self.previews(self.LOGIN)
+        number, calls, post = self.one_preview()
+        self.assertEqual((number, calls), (None, ["sendMessage", "deleteMessage"]))
+        self.assertIn("对不上", post.notes[0])
+        self.assertEqual(self.one_preview()[1], [])
+        self.assertEqual(self.one_preview(retry=True)[1], ["sendMessage", "deleteMessage"])
+
+    def test_late_preview_is_refetched_by_editing(self):
+        self.previews(*[""] * 6, self.GOOD)
+        number, calls, _ = self.one_preview()
+        self.assertEqual((number, calls), (1, ["sendMessage"]))
+        edited = self.due()
+        self.assertEqual([call[0] for call in edited], ["editMessageText"])
+        self.assertEqual(edited[0][1]["text"], "https://mirror.example/1")
+        self.assertIn("preview=1", edited[0][1]["link_preview_options"])
+        self.assertEqual(telegram.read_json(telegram.PENDING), {})
+        self.assertEqual(telegram.read_json(telegram.PREVIEWS), {"mirror.example": True})
+
+    def test_site_is_dropped_only_after_several_posts(self):
+        self.previews("")
+        for count in (1, 2, False):
+            self.assertEqual(self.one_preview()[1], ["sendMessage"])
+            for _ in telegram.RETRY_AFTER:
+                calls = self.due()
+            self.assertEqual(calls[-1][0], "deleteMessage")
+            self.assertIs(telegram.read_json(telegram.PREVIEWS)["mirror.example"] is False, count is False)
+        self.assertEqual(self.one_preview()[1], [])
+
+    def test_site_that_worked_before_is_never_dropped(self):
+        self.previews("")
+        telegram.write_json(telegram.PREVIEWS, {"mirror.example": True})
+        for _ in range(4):
+            self.assertEqual(self.one_preview()[1], ["sendMessage"])
+            for _ in telegram.RETRY_AFTER:
+                self.due()
+        self.assertEqual(telegram.read_json(telegram.PREVIEWS), {"mirror.example": True})
+
+    def test_coolapk_and_facebook_pages(self):
+        feed = {"username": "甲", "dateline": 1698750000, "message": '<a href="/t/x">#话题#</a>\n一 &lt; 二', "picArr": [], "message_raw_output": "[]"}
+        page = '<script id="__NEXT_DATA__" type="application/json">' + json.dumps({"props": {"pageProps": {"feed": feed}}}) + "</script>"
+        with patch.object(telegram.requests, "get", return_value=MagicMock(text=page)):
+            post = telegram.parse_coolapk("https://coolapk1s.com/feed/7", self.folder)
+        self.assertEqual((post.url, post.author, post.date, post.text), ("https://www.coolapk.com/feed/7", "甲", "2023-10-31 19:00", "#话题#\n一 < 二"))
+        page = ('<meta property="og:title" content="碧藍"/><meta property="og:description" content="第一行\n&quot;第二行&quot;"/>'
+                '<meta property="og:site_name" content="facebed\n⌚ 2020/04/03 23:52:04 UTC+07"/>')
+        with patch.object(telegram.requests, "get", return_value=MagicMock(text=page)):
+            post = telegram.parse_facebook("https://www.facebook.com/a/posts/1", self.folder)
+        self.assertEqual((post.author, post.date, post.text), ("碧藍", "2020-04-04 00:52", '第一行\n"第二行"'))
 
     def test_plain_xiaohongshu_link_needs_search(self):
         with self.assertRaisesRegex(SystemExit, "--search"):
             self.run_main(self.post(url="https://www.xiaohongshu.com/explore/" + "a" * 24))
+
+    def test_nga_code_becomes_plain_text(self):
+        text = "[quote][b]甲[/b]：一[/quote]二[s:ac:晕]<br/>[img]./a.jpg[/img][url=https://e.org]链接[/url] a &lt; b [国服相关]"
+        self.assertEqual(telegram.plain_nga(text), "引用：甲：一\n二[晕]\n〔图〕链接（https://e.org） a < b [国服相关]")
+
+    def test_nga_reads_the_first_floor_and_reports_deleted_posts(self):
+        def read(data):
+            reply = MagicMock(content=json.dumps({"data": data}, ensure_ascii=False).encode("gb18030"), status_code=200)
+            with (patch.object(telegram, "chrome_cookies", return_value={"ngaPassportCid": "x"}), patch.object(telegram, "download_in_chrome") as get,
+                  patch.object(telegram.requests, "get", return_value=reply)):
+                return telegram.parse_nga("https://ngabbs.com/read.php?tid=35", self.folder), get.call_args.args[2]
+        floor = {"authorid": 5, "subject": "题", "postdate": "2021-01-28 16:52", "lou": 0, "content": "文", "attachs": [{"attachurl": "m/a.png", "type": "img"}]}
+        post, files = read({"__U": {"5": {"username": "甲"}}, "__R": [floor]})
+        self.assertEqual((post.title, post.author, post.date, post.text), ("题", "甲", "2021-01-28 16:52", "文"))
+        self.assertEqual(files, [("https://img.nga.cn/attachments/m/a.png", ".png")])
+        with self.assertRaisesRegex(SystemExit, "帖子被删除"):
+            read({"__MESSAGE": [62, "帖子被删除", "", 403]})
 
     def test_split_keeps_every_character(self):
         for text in ("段落。\n\n" * 3000, "字" * 9001, "😀" * 5000):
@@ -157,7 +232,7 @@ class Telegram(unittest.TestCase):
         with (patch.object(telegram, "LEDGER", self.folder / "ledger.json"),
               patch.object(telegram, "parse_with_parsehub", return_value=post) as parse,
               patch.object(telegram, "secrets_folder", return_value=self.folder),
-              patch.object(telegram, "send_preview", return_value=None),
+              patch.object(telegram, "send_preview", return_value=None), patch.object(telegram, "PENDING", self.folder / "pending.json"),
               patch.object(telegram, "Bot", return_value=FakeBot()), patch.object(telegram, "machine_lock"),
               patch.object(sys, "argv", ["telegram.py", post.url, *options]), redirect_stdout(io.StringIO()) as out):
             telegram.main()

@@ -34,7 +34,9 @@ python3 scripts/archive/machine_lock.py browser -- 命令 参数…
 
 自动识别的作者、网站、日期会列在输出里，不对时加 `--author`、`--site`、`--date`、`--title` 重跑；已经建立的条目和链接不会重复建立。
 
-普通公开页面、找图和预览用单独的无窗口会话。只有需要登录或通过验证时才用 agent-browser 的 `ggame-archive` 会话（登录状态和 archive.today 的验证都留在里面；curl 和别的浏览器打开 archive.today 会遇到人机验证）。它启动时加载 `~/.agent-browser/extensions/` 里的 Zotero Connector 和 SingleFile。要登录才能看、或拦截脚本的网页（包括返回 403 的 Cloudflare 验证页），`archive.py` 会在这个窗口里打开，停在人机验证时发通知等人完成，再用 SingleFile 存成单个 HTML 文件，附进 Zotero 条目。
+能用正式版 Chrome 就用 Chrome：脚本开无窗口的临时会话，需要登录时只读取那个网站的 Cookie，用完就关。Lia 的账号登录在 Chrome 里（知乎、小红书、NGA 等），不用再到别处登录。NGA 的账号登录在 `bbs.nga.cn`，别的 NGA 域名都换成它。
+
+Chrome 不合适时才用 agent-browser 的 `ggame-archive` 会话：提交 archive.today，要 Lia 当面通过验证，要用 Zotero Connector 或 SingleFile 扩展，以及 `archive.py` 目前打开登录页时（登录状态和 archive.today 的验证都留在里面；curl 和别的浏览器打开 archive.today 会遇到人机验证）。它启动时加载 `~/.agent-browser/extensions/` 里的 Zotero Connector 和 SingleFile。要登录才能看、或拦截脚本的网页（包括返回 403 的 Cloudflare 验证页），`archive.py` 会在这个窗口里打开，停在人机验证时发通知等人完成，再用 SingleFile 存成单个 HTML 文件，附进 Zotero 条目。
 
 人工操作专用窗口前告诉 Lia，先排队，不另开、关闭或切换标签页。
 遇到人机验证时，确认验证页停在专用标签页再通知 Lia，保留页面给她操作。先处理其它工作，稍后重试原先的读取或存档任务。
@@ -69,21 +71,24 @@ uv run scripts/archive/telegram.py 原网址
 +   先用 `--dry-run` 核对标题、作者、日期和字数，缺的用 `--author`、`--date` 补上。发出去就是公开的。
 +   正文里有像手机号、证件号的数字时脚本会停下。确认可以公开才加 `--allow-numbers`。脚本不检查图片里的个人信息，要自己看。
 +   同一网址只发一次，记录在 `~/.local/share/ggame-archive/telegram.json`。
-+   发完正文会再回复一条原链接，留下 Telegram 自己抓取的预览。没有预览、或预览和正文对不上时，脚本会删掉这一条，并记住这个网站，以后不再试。要重试加 `--preview`。
++   发完正文会再回复一条原链接，留下 Telegram 自己抓取的预览。暂时没有预览时先留着，过 3 分钟、半小时、一天各重抓一次，一直没有才删掉。脚本会在后台等一小时内的重试，其余的下次运行时接着做，也可以运行 `telegram.py --retry-previews`。
++   预览是登录页、出错页的网站，以后不再发链接。只是没有预览的，从没成功过、又连着三条都等不到，才不再发。要再试加 `--preview`。
 +   小红书只认带 `xsec_token` 的链接，登录也打不开普通链接。只有普通链接时加 `--search 笔记标题`，脚本会搜索出同一条笔记的完整链接。
-+   知乎和小红书搜索用本机 Chrome 的登录状态，钥匙串会询问。请求算在 Lia 的账号上，一次存一条，不要批量跑。
++   知乎、NGA 和小红书搜索用本机 Chrome 的登录状态，钥匙串会询问。请求算在 Lia 的账号上，一次存一条，不要批量跑。
 +   单个文件最大 50 MB，超过的不上传，消息里会注明。
 
 脚注仍链接原网址，在参照日期后写「[Telegram 转存](消息网址)」，和其它存档链接并列。`footnote.py` 还不会自动加，要手动写。
 
-各网站的情况（2026-12-28 用站内的链接试过，除知乎外都没有登录）：
+各网站的情况（2026-12-28 用站内的链接试过）：
 
 | 网站 | 结果 |
 | ---- | ---- |
-| 微博、X、小红书、知乎 | 能取到正文、作者、日期和图片 |
-| 哔哩哔哩视频和动态、贴吧、豆瓣小组、今日头条、微信公众号、YouTube、Instagram、Bangumi 小组 | 能取到正文，作者和日期要手动补 |
-| 哔哩哔哩专栏、Facebook 帖子 | parsehub 不支持试过的网址 |
-| 酷安、小黑盒、Threads | 试过的都没有成功：酷安要带分享参数，小黑盒要人机验证，Threads 可能要登录 |
+| 微博、X、小红书、知乎、NGA、酷安、Facebook 帖子、哔哩哔哩动态和专栏、贴吧 | 能取到正文、作者和日期。NGA 和贴吧只取主楼，NGA 链接有 `pid` 时取那一层 |
+| 哔哩哔哩视频、豆瓣小组、今日头条、微信公众号、YouTube、Instagram、Bangumi 小组 | 能取到正文，作者和日期要手动补 |
+| 小黑盒 | 要人机验证，脚本不处理 |
+| Threads | 站内仅有的一条已经失效，没有试出结果 |
+
+酷安用 Coolapk1s，Facebook 用 facebed，X 用 FxTwitter，都是别人维护的服务，停用时要另找。
 
 ## Zotero 文件夹
 
