@@ -5,7 +5,10 @@
 """离线运行：uv run scripts/archive/test_audit.py"""
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
+
+import requests
 
 import audit
 
@@ -37,6 +40,20 @@ class Audit(unittest.TestCase):
         self.assertEqual(audit.judge(200, "text/html", page.format("").encode())[0], "空白")
         self.assertEqual(audit.judge(200, "text/html", page.format("请登录后查看").encode())[0], "验证页或错误页")
         self.assertEqual(audit.judge(200, "text/html", page.format("新闻正文写了事情的经过。" * 20).encode())[:2], ("有正文", "A & B"))
+        self.assertEqual(audit.judge(200, "text/html", page.format("请登录后查看。" + "".join(f"第{n}天写了事情的经过。" for n in range(80))).encode())[0], "有正文")
+
+    def test_get_stops_early(self):
+        class Reply(requests.Response):
+            def iter_content(self, chunk_size=1, decode_unicode=False):
+                while True:
+                    yield b"x" * chunk_size
+
+        reply = Reply()
+        reply.status_code, reply.close = 200, lambda: None
+        session = unittest.mock.Mock()
+        session.get.return_value = reply
+        size = len(audit.get(session, "https://e.org/a.mp4").content)
+        self.assertTrue(audit.LARGEST <= size < audit.LARGEST + 100_000)
 
 
 if __name__ == "__main__":
