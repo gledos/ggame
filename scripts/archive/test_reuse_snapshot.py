@@ -25,7 +25,7 @@ class ReuseSnapshot(unittest.TestCase):
         with (redirect_stderr(io.StringIO()),
               patch.object(archive, "download_original", return_value=False),
               patch.object(archive.footnote_mod, "archive_policy", return_value=("", "")),
-              patch.object(archive, "ia_existing", return_value=existing),
+              patch.object(archive, "ia_existing", side_effect=[existing]),
               patch.object(archive, "ia_save", side_effect=[save]) as self.save,
               patch.object(archive, "at_save", return_value=("long", "short")) as self.at,
               patch.object(archive.time, "sleep"),
@@ -158,6 +158,29 @@ class ReuseSnapshot(unittest.TestCase):
         refused = archive.urllib.error.HTTPError("u", 403, "no", None, None)
         with patch.object(module.OPENER, "open", side_effect=refused), self.assertRaises(SystemExit):
             module.zotero_ready()
+
+    def test_excluded_site_skips_saving(self):
+        page = io.BytesIO(archive.gzip.compress(b"This URL has been excluded from the Wayback Machine."))
+        blocked = [archive.urllib.error.HTTPError("u", 403, "no", None, body) for body in (io.BytesIO(b""), page)]
+        with redirect_stderr(io.StringIO()), patch.object(archive, "fetch", side_effect=blocked), \
+             self.assertRaises(archive.ExcludedFromWayback):
+            archive.ia_existing(URL)
+        self.run_process(archive.ExcludedFromWayback(), {})
+        self.assertEqual(self.source.ia, "")
+        self.save.assert_not_called()
+        self.at.assert_called_once()
+
+    def test_telegram_uses_the_linked_message(self):
+        item = '<a class="tgme_widget_message_date" href="https://t.me/fan/{}"><time datetime="{}" class="time"></time></a>'
+        page = "<html><body>" + item.format(1181, "2020-12-28T10:00:00+00:00") + item.format(1191, "2021-01-13T23:56:09+00:00")
+        self.assertEqual(self.guess("https://t.me/s/fan/1191", page.encode())[2], "2021-01-14")
+
+    def test_site_and_author_guesses(self):
+        self.assertTrue(archive.guessed_from_domain("Theregister", "https://www.theregister.com/x", "The Register"))
+        self.assertFalse(archive.guessed_from_domain("Wired", "https://www.wired.com/x", "<p>Wired</p>"))
+        self.assertTrue(archive.is_site_itself("BusinessToday In", "Business Today", "https://www.businesstoday.in/x"))
+        self.assertFalse(archive.is_site_itself("Richard Speed", "The Register", "https://www.theregister.com/x"))
+        self.assertFalse(archive.is_site_itself("", "", "https://example.org"))
 
     def test_saved_but_unreachable_is_kept(self):
         self.run_process([], {NEW: OK}, failures={NEW: 99})
