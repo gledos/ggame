@@ -127,6 +127,38 @@ class ReuseSnapshot(unittest.TestCase):
         done = f"《[标题]({URL})》, 网站.（参照 2026-12-23, [Internet Archive]({OLDER})）"
         self.assertEqual(self.reuse_footnote(done), f"[^abc]: {done}")
 
+    def test_at_error_page_is_rejected(self):
+        page = "错误号: 412 自动验证失败，请重新刷新页面 由于触发哔哩哔哩安全风控策略，该次访问请求被拒绝。"
+        with self.assertRaises(RuntimeError):
+            archive.check_at_content("", page)
+        text = "这是一段足够长的正文，用来核对快照。" * 4
+        self.assertEqual(archive.check_at_content(text, "网页存档 " + text), "")
+        self.assertIn("0%", archive.check_at_content(text, "另一篇完全不同的文章，什么也对不上。" * 5))
+
+    def open_zotero(self, *ready, code=0):
+        module = archive.footnote_mod
+        with (redirect_stderr(io.StringIO()), patch.object(module, "zotero_ready", side_effect=[*ready]),
+              patch.object(module.sys, "platform", "darwin"), patch.object(module.time, "sleep"),
+              patch.object(module.subprocess, "run", return_value=MagicMock(returncode=code)) as run):
+            module.open_zotero()
+        return run
+
+    def test_zotero_already_open(self):
+        self.open_zotero(True).assert_not_called()
+
+    def test_zotero_is_opened_and_waited_for(self):
+        self.open_zotero(False, False, False, True).assert_called_once_with(["open", "-g", "-a", "Zotero"], capture_output=True)
+
+    def test_zotero_missing(self):
+        with self.assertRaises(SystemExit):
+            self.open_zotero(False, code=1)
+
+    def test_zotero_refuses_scripts(self):
+        module = archive.footnote_mod
+        refused = archive.urllib.error.HTTPError("u", 403, "no", None, None)
+        with patch.object(module.OPENER, "open", side_effect=refused), self.assertRaises(SystemExit):
+            module.zotero_ready()
+
     def test_saved_but_unreachable_is_kept(self):
         self.run_process([], {NEW: OK}, failures={NEW: 99})
         self.assertEqual((self.source.ia, self.source.verdict.status), (NEW, "unchecked"))

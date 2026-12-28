@@ -15,6 +15,8 @@ import json
 import re
 import sys
 import subprocess
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -31,6 +33,37 @@ SITE_FIELDS = ("websiteTitle", "forumTitle", "blogTitle", "publicationTitle", "p
 
 def warn(message: str) -> None:
     print(f"footnote.py: {message}", file=sys.stderr)
+
+
+def zotero_ready() -> bool:
+    """Zotero 开着，而且能读到文库。"""
+    try:
+        with OPENER.open(API + "/collections?limit=1", timeout=10):
+            return True
+    except urllib.error.HTTPError as error:
+        if error.code == 403:
+            sys.exit("Zotero 开着，但不让脚本读取。请在设置里开启「允许此计算机上的其他应用程序与 Zotero 通信」。")
+        return False  # 刚启动，文库还没载入
+    except OSError:
+        return False
+
+
+def open_zotero(wait: int = 90) -> None:
+    """Zotero 没开就在后台打开（不抢到前台），等它能用再返回。已经开着时马上返回。"""
+    if zotero_ready():
+        return
+    if sys.platform != "darwin":
+        sys.exit("连不上 Zotero，请先打开它。")
+    warn("Zotero 没有响应，正在后台打开……")
+    if subprocess.run(["open", "-g", "-a", "Zotero"], capture_output=True).returncode:
+        sys.exit("打不开 Zotero，请确认它已安装。")
+    deadline = time.monotonic() + wait
+    while time.monotonic() < deadline:
+        time.sleep(1)
+        if zotero_ready():
+            warn("Zotero 已就绪。")
+            return
+    sys.exit(f"已经打开 Zotero，但等了 {wait} 秒还连不上。请看一下它是不是停在某个对话框。")
 
 
 def get(path: str):
@@ -308,6 +341,7 @@ def main() -> None:
     parser.add_argument("--zotero-only", action="store_true", help="来源仅需存入 Zotero，省略缺少网络存档的提示和附言")
     parser.add_argument("--copy", action="store_true", help="在 macOS 上复制到剪贴板")
     args = parser.parse_args()
+    open_zotero()
     line = footnote(args.key, args.attach, args.page, args.related, zotero_only=args.zotero_only)
     if args.copy:
         if sys.platform != "darwin":

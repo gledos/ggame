@@ -22,7 +22,7 @@ python3 scripts/archive/batch.py docs/路径/页面.md 结果文件夹 键=网�
 
 它同时处理三个来源，每完成一个就把脚注写进 `结果文件夹/键.log`，已经有脚注的跳过，可以放心重跑。写稿时先用「键」占位，存完再换成脚注。只有一个来源停在人机验证时，其它不用浏览器窗口的照常完成。
 
-几个会话可以同时运行 `archive.py`。浏览器窗口和 Zotero 只有一份，脚本用 `scripts/archive/machine_lock.py` 自动排队，始终在同一个专用标签页（`ggame-archive-tab`）里跳转，不会盖掉别的标签页，也不会每次都把窗口抢到前台。archive.today 的快照会核对原网址，对不上时不采用，并以错误退出。在脚本以外手动操作 `ggame-archive` 窗口时也要排队，把要执行的命令写进一个脚本再运行：
+几个会话可以同时运行 `archive.py`。浏览器窗口和 Zotero 只有一份，脚本用 `scripts/archive/machine_lock.py` 自动排队，始终在同一个专用标签页（`ggame-archive-tab`）里跳转，不会盖掉别的标签页，也不会每次都把窗口抢到前台。archive.today 的快照会核对原网址，对不上时不采用，并以错误退出；存成验证页、出错页的也不采用，正文差得多时会提醒。在脚本以外手动操作 `ggame-archive` 窗口时也要排队，把要执行的命令写进一个脚本再运行：
 
 ```sh
 python3 scripts/archive/machine_lock.py browser -- 命令 参数…
@@ -98,5 +98,6 @@ uv run scripts/archive/footnote.py 条目KEY [--attach 附件条目KEY …] --pa
 ## 本机设置
 
 +   `.secrets/`（不进 git）：`ia-s3.env` 放 Internet Archive 的 S3 密钥；`archive.env` 放本机常驻 Qwen 服务的地址、模型名和密钥文件路径（可选；脚本只调用已在运行的服务，不自己加载模型）。
++   Zotero 没开时脚本会在后台打开，等它就绪再开始存档，不用先手动打开。
 +   Zotero 需开启「允许此计算机上的其他应用程序与 Zotero 通信」，并用 `zotero-mcp authorize-local` 授权本地写入。
 +   浏览器用 [agent-browser](https://github.com/vercel-labs/agent-browser)（`brew install agent-browser && agent-browser install`），资料目录在 `~/.agent-browser/profiles/ggame-archive`。
