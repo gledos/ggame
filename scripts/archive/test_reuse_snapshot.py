@@ -86,6 +86,47 @@ class ReuseSnapshot(unittest.TestCase):
         self.assertFalse(choose(URL, {"logo-white": body})[1])
         self.assertEqual(choose(URL, {"logout": body}), ("logout", True))
 
+    @staticmethod
+    def video_page(title, author, others):
+        return (f'<html><head><title>{title}_哔哩哔哩_bilibili</title><meta name="description" content="简介, 视频播放量 1、'
+                f'弹幕量 2, 视频作者 {author}, 作者简介 ，相关视频：{others}"></head><body><p>{others * 20}</p>'
+                '<script>{"uploadDate":"2021-08-13T19:09:45.000Z"}</script></body></html>').encode()
+
+    def test_bilibili_compares_the_video_not_recommendations(self):
+        now = self.video_page("华为拆解", "波哥", "推荐视频甲，每次打开都不一样。")
+        saved = self.video_page("华为拆解", "波哥", "推荐视频乙，和上面完全不同。")
+        self.assertEqual(archive.verify(now, saved, "text/html", MagicMock()).status, "ok")
+        other = self.video_page("别的视频", "波哥", "推荐视频甲，每次打开都不一样。")
+        self.assertEqual(archive.verify(now, other, "text/html", MagicMock()).status, "incomplete")
+
+    def guess(self, url, body):
+        source = archive.Source(url, "", "", "", "")
+        source.body, source.content_type = body, "text/html"
+        archive.guess_metadata(source, None)
+        return source.author, source.site, source.date
+
+    def test_bilibili_metadata(self):
+        self.assertEqual(self.guess("https://www.bilibili.com/video/BV1/", self.video_page("华为拆解", "波哥", "其它视频")),
+                         ("波哥", "哔哩哔哩", "2021-08-14"))
+
+    def test_greatfire_uses_last_test_date(self):
+        page = b"""<html><head><title>Is x blocked?</title><meta name="description" content="100% blocked (last tested 2026-10-05).">
+            </head><body><p>GreatFire has recorded interference since 2015-06-27.</p></body></html>"""
+        self.assertEqual(self.guess("https://en.greatfire.org/https/x", page), ("", "GreatFire", "2026-10-05"))
+
+    def reuse_footnote(self, body):
+        link = {"title": "Internet Archive", "linkMode": "linked_url", "url": OLD}
+        module = archive.footnote_mod
+        with (redirect_stderr(io.StringIO()), patch.object(module, "fetch", return_value=({"url": URL}, {}, [link])),
+              patch.object(module, "existing_footnotes", return_value={"abc": body})):
+            return module.footnote("KEY", [], None)
+
+    def test_existing_footnote_gets_missing_archive_link(self):
+        body = f"《[标题]({URL})》, 网站.（参照 2026-12-23）"
+        self.assertEqual(self.reuse_footnote(body), f"[^abc]: 《[标题]({URL})》, 网站.（参照 2026-12-23, [Internet Archive]({OLD})）")
+        done = f"《[标题]({URL})》, 网站.（参照 2026-12-23, [Internet Archive]({OLDER})）"
+        self.assertEqual(self.reuse_footnote(done), f"[^abc]: {done}")
+
     def test_saved_but_unreachable_is_kept(self):
         self.run_process([], {NEW: OK}, failures={NEW: 99})
         self.assertEqual((self.source.ia, self.source.verdict.status), (NEW, "unchecked"))
