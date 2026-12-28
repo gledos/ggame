@@ -37,6 +37,7 @@ LINK = re.compile("|".join((
     rf"{_START}((?:https?:)?[^\s()<>\"\]]+(?:\([^\s()<>]*\)[^\s()<>\"\]]*)*)",
 )))
 RECENT = "20250701"  # 比这更早的快照说明不了网站现在的情况
+LARGEST, SECONDS = 3_000_000, 60  # 每份最多读多少字节、多少秒
 WORKERS = 2  # 再多会被 Internet Archive 断开连接
 BAD = ("打不开", "验证页或错误页", "空白")
 _pause = threading.Event()
@@ -71,7 +72,7 @@ def judge(status: int, kind: str, body: bytes) -> tuple[str, str, str]:
     page = archive.decode_html(body)
     title = re.search(r"<title[^>]*>([^<]*)", page, re.I)
     text = re.sub(r"\s+", " ", archive.page_text(body) or "").strip()
-    if archive.looks_blocked(body):
+    if len(archive.normalize(text)) < 500 and archive.looks_blocked(body):  # 正文长的只是提到了「登录」「验证」
         verdict = "验证页或错误页"
     else:
         verdict = "空白" if len(archive.normalize(text)) < 50 else "有正文"
@@ -85,7 +86,15 @@ def get(session: requests.Session, url: str, params: dict | None = None) -> requ
         while _pause.is_set():
             time.sleep(1)
         try:
-            reply = session.get(url, params=params, timeout=40)
+            reply = session.get(url, params=params, timeout=40, stream=True)
+            # 只读开头：视频、安装包不必整个下载，一直断续传来数据的连接也不能占住线程
+            body, deadline = b"", time.monotonic() + SECONDS
+            for part in reply.iter_content(65536):
+                body += part
+                if len(body) >= LARGEST or time.monotonic() > deadline:
+                    break
+            reply._content = body
+            reply.close()
             if reply.status_code not in (429, 502, 503, 504):
                 return reply
             problem = str(reply.status_code)
