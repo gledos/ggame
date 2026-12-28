@@ -730,6 +730,13 @@ def site_metadata(source: Source, html: str) -> None:
         if sent and not source.date:
             beijing = dt.datetime.fromisoformat(sent[1]).astimezone(dt.timezone(dt.timedelta(hours=8)))
             source.date = beijing.date().isoformat()
+    if re.search(r'\bid="?authorposton\d', html) and re.search(r"/thread-\d+-1-|[?&]tid=\d+(?!.*[?&]page=(?!1(?:&|$)))", source.url):
+        # Discuz 论坛：第一页第一层是楼主。识别库会把「发表于」当成作者
+        # 浏览器存下的网页会省掉属性的引号
+        poster = re.search(r'class="?authi"?>\s*<a\b[^>]*>([^<]+)</a>', html)
+        posted = re.search(r'\bid="?authorposton\d+"?[^>]*>(?:\s|&nbsp;|<[^>]*>|发表于|發表於)*?(?:<span title="|(?=\d))(\d{4})-(\d\d?)-(\d\d?)', html)
+        source.author = source.author or (unescape(poster[1]).strip() if poster else "")
+        source.date = source.date or (f"{posted[1]}-{int(posted[2]):02}-{int(posted[3]):02}" if posted else "")
     if host == "mp.weixin.qq.com":
         nickname = re.search(r'var nickname = htmlDecode\("([^"]*)"\)', html)
         created = re.search(r'var ct = "(\d{9,11})"', html)
@@ -749,6 +756,8 @@ def date_in_page(date: str, url: str, html: str) -> bool:
     except ValueError:
         return False
     y, m, d = day.year, day.month, day.day
+    # 指向别的网页的链接，网址里的日期是那一页的
+    html = re.sub(r"""(<a\b[^>]*?\bhref=)("[^"]*"|'[^']*'|[^\s>"']+)""", lambda m: m[0] if comparable_url(m[2].strip("\"'")) == comparable_url(url) else m[1], html, flags=re.I | re.S)
     html = re.sub(r"[\u4e00-\u9fff][AB]\d(?:\.[AB]\d)*-\d{8}", "", html)  # 页脚的经营许可证号，如「粤B2-20180425」
     if re.search(rf"(?<!\d){y}\s?(?:[-/.]|年)\s?0?{m}\s?(?:[-/.]|月)\s?0?{d}(?!\d)|(?<!\d){y}{m:02}{d:02}(?!\d)", url + "\n" + html):
         return True
@@ -777,6 +786,8 @@ def guess_metadata(source: Source, qwen: Qwen | None) -> None:
             source.title = source.title or (meta.title or "")
             source.author = source.author or clean_author(meta.author or "")
             found = meta.sitename or ""
+            if "Comsenz" in found:
+                found = ""  # 论坛程序的版权行
             if is_domain(found, source.url) or guessed_from_domain(found, source.url, html):
                 domain, found = found, site_from_title(html, source.title)
             source.site = source.site or found

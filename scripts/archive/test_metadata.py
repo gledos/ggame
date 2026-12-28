@@ -93,6 +93,29 @@ class Metadata(unittest.TestCase):
         source = self.guess("标题 - 示例网", author="作者：手写", site="example.org")
         self.assertEqual((source.author, source.site), ("作者：手写", "example.org"))
 
+    def test_forum_thread(self):
+        post = ('<div class="authi"><a href="u" class="xw1">{}</a></div><em id="authorposton{}">{}</em>')
+        for when in ('<span class="poston">发表于</span> 2022-10-6 15:34', '发表于 2022-10-6 15:34', '发表于 <span title="2022-10-6 15:34:01">3&nbsp;天前</span>'):
+            page = post.format("楼主", 1, when) + post.format("回帖人", 2, "发表于 2022-10-27 10:44")
+            source = archive.Source("https://bbs.example.org/thread-17-1-1.html")
+            archive.site_metadata(source, page)
+            self.assertEqual((source.author, source.date), ("楼主", "2022-10-06"), when)
+        source = archive.Source("https://bbs.example.org/thread-17-1-1.html")
+        archive.site_metadata(source, page.replace('"authi"', "authi").replace('"authorposton1"', "authorposton1"))
+        self.assertEqual((source.author, source.date), ("楼主", "2022-10-06"))
+        for url, author in (("https://bbs.example.org/thread-17-2-1.html", ""), ("https://bbs.example.org/forum.php?mod=viewthread&tid=17", "楼主"),
+                            ("https://bbs.example.org/forum.php?mod=viewthread&tid=17&page=2", ""), ("https://bbs.example.org/forum.php?tid=17&page=1", "楼主")):
+            source = archive.Source(url)
+            archive.site_metadata(source, page)
+            self.assertEqual(source.author, author, url)
+
+    def test_date_only_in_link(self):
+        link = '<a href="https://docs.example.org/notices/update-2026-11-19/">公告</a>'
+        self.assertFalse(archive.date_in_page("2026-11-19", self.url, link))
+        self.assertFalse(archive.date_in_page("2026-11-19", self.url, link.replace('"', "")))
+        self.assertTrue(archive.date_in_page("2026-11-19", self.url, link + "<p>2026年11月19日</p>"))
+        self.assertTrue(archive.date_in_page("2026-11-19", self.url, link.replace("公告", "2026-11-19")))
+
     def test_copy(self):
         with patch.object(sys, "argv", ["footnote.py", "TEST", "--copy"]), patch.object(sys, "platform", "darwin"), \
                 patch.object(footnote, "footnote", return_value=self.line), patch("subprocess.run") as run, \

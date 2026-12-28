@@ -14,16 +14,19 @@
 from __future__ import annotations
 
 import argparse
+import os
+import shutil
 import subprocess
 import sys
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
 
-def git(*args: str) -> str:
-    return subprocess.run(["git", "-c", "core.quotepath=off", *args], capture_output=True, text=True, errors="replace", check=True).stdout.strip()
+def git(*args: str, env: dict | None = None) -> str:
+    return subprocess.run(["git", "-c", "core.quotepath=off", *args], capture_output=True, text=True, errors="replace", check=True, env=env).stdout.strip()
 
 
 def main() -> None:
@@ -38,7 +41,10 @@ def main() -> None:
         raise SystemExit(f"找不到起点提交 {a.base}")
 
     # stash create 只生成一个临时提交，不动工作区，也不进 stash 列表
-    new = git("stash", "create") or git("rev-parse", "HEAD")
+    # 用索引的副本，免得同时跑两个检查时抢索引锁
+    with tempfile.TemporaryDirectory() as folder:
+        index = shutil.copy(git("rev-parse", "--path-format=absolute", "--git-path", "index"), folder)
+        new = git("stash", "create", env={**os.environ, "GIT_INDEX_FILE": index}) or git("rev-parse", "HEAD")
     print(f"起点 {git('log', '-1', '--format=%h %s', base)}")
     print(git("diff", "--stat=160", base, "--", "docs") or "docs/ 没有改动")
     if fresh := git("ls-files", "-o", "--exclude-standard", "--", "docs"):
