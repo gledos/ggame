@@ -1,7 +1,7 @@
 ---
 title: Notepad++
 description: "Windows 文本编辑器，作者侯今吾常用版本名称表达政治立场。2008 年抵制北京奥运后 SourceForge 被屏蔽一个月，2019 年声援维吾尔人后遭灌水和攻击，2020 年声援香港后下载页被大陆浏览器屏蔽。"
-date: "2026-12-28T11:35:47"
+date: "2026-12-28T11:44:06"
 tags:
 - 奥运
 - github
@@ -94,7 +94,7 @@ Notepad++ 是 Windows 上的自由源代码编辑器，由侯今吾（Don Ho）�
 
 ### 网站遭到攻击
 
-官网也在巴黎时间 12:30 到 13:30 遭到 DDoS 攻击，侯今吾说，攻击被托管方 [Cloudflare](../serviceprovider/Cloudflare.md) 的防护服务拦下。[^reg19]
+官网也在巴黎时间 12:30 到 13:30 遭到 DDoS 攻击，侯今吾说，攻击被托管商的防护服务拦下。The Register 注明，这家托管商是 [Cloudflare](../serviceprovider/Cloudflare.md)。[^reg19]
 据 iThome 报道，网站一度断线数小时。[^itw] 据维基百科，网站改用 Cloudflare 的防护后恢复访问。[^wiki]
 
 7.8.2 和 7.8.3 版沿用「Free Uyghur」的名称。[^itw]
@@ -127,13 +127,14 @@ iThome 转述 TechCrunch 的测试说，屏蔽来自大陆的浏览器：用腾�
 ## Boycott Beijing 2022
 
 2022年2月3日，北京冬奥会开幕前一天，8.3 版以「Boycott Beijing 2022」（抵制北京 2022）为名发布。
-侯今吾在公告里批评大陆在维吾尔人和香港问题上侵犯人权，说普通人虽然改变不了这些，但可以选择不看、不关注比赛。[^v83]
+侯今吾在公告里批评大陆在维吾尔人和香港问题上侵犯人权，说普通人也许无力改变这些，但可以选择不看、不关注比赛。[^v83]
 2月15日 的 8.3.1 版沿用了这个名称。[^wiki]
 
 ## NotepadFree
 
 2022年10月10日，知乎用户「Super桓」发布了自己修改的分支版本 NotepadFree，理由是 Notepad++ 官网夹带私货。
 这个版本修改了软件里的一些翻译和官网链接，重新编译后不再链接到官网。[^jGC7g]
+它把软件里的「Notepad++」字样换成「NotepadFree」，并去掉了「关于」页面里的官网链接。
 
 ## 声援台湾
 
@@ -144,10 +145,13 @@ iThome 转述 TechCrunch 的测试说，屏蔽来自大陆的浏览器：用腾�
 ## 更新通道被劫持
 
 2026年2月2日，侯今吾公告说，从 2025年6月 起，攻击者入侵了托管网站的服务器，把部分用户的更新请求转到自己的服务器，下发恶意更新。
-托管商说，攻击者持有的凭据到 2025年12月2日 才失效。
-公告还说，多名独立安全研究者评估，攻击者很可能是受大陆政府支持的组织，所以才会精心挑选目标。[^nphi]
+托管商说，攻击者从 2025年9月2日 起失去了对服务器的访问权，但手里的内部服务凭据到 12月2日 才失效，其间仍可能转走更新请求。
+安全专家则分析，攻击在 11月10日 已经停止。[^nphi]
+
+公告还说，多名独立安全研究者评估，攻击者很可能是受大陆政府支持的组织。侯今吾认为，这可以解释攻击为什么只挑选特定的目标。[^nphi]
 安全研究者 Kevin Beaumont 说，他接触到的少数受害者都与东亚有利益关联。[^npreg]
 
+事后，官网换了托管商。软件的更新组件从 8.8.9 版起，会校验安装包的证书和签名。[^nphi]
 侯今吾随后澄清，被利用的是自动更新组件，Notepad++ 软件本身没有被入侵，绝大多数用户没有受到影响。[^clar]
 
 ## Tiananmen Massacre Commemoration
@@ -209,7 +213,7 @@ iThome 转述 TechCrunch 的测试说，屏蔽来自大陆的浏览器：用腾�
 
 [^v79]: *[Notepad++ v7.9 : Stand with Hong Kong](https://notepad-plus-plus.org/news/v79-stand-with-hong-kong/)*, Notepad++, 2020-09-28.（参照 2026-12-28）
 
-[^gf]: *[Is https://notepad-plus-plus.org blocked in mainland China?](https://en.greatfire.org/https/notepad-plus-plus.org)*, GreatFire.（参照 2026-12-28）
+[^gf]: *[Is https://notepad-plus-plus.org blocked in mainland China?](https://en.greatfire.org/https/notepad-plus-plus.org)*, GreatFire, 2026-11-15.（参照 2026-12-28）
 
 [^gfd]: *[Is https://notepad-plus-plus.org/downloads blocked in mainland China?](https://en.greatfire.org/https/notepad-plus-plus.org/downloads)*, GreatFire, 2026-10-28.（参照 2026-12-28, [Internet Archive](https://web.archive.org/web/20261228033525/https://en.greatfire.org/https/notepad-plus-plus.org/downloads)）
 

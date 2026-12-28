@@ -1,7 +1,7 @@
 ---
 title: 领英
 description: "领英（LinkedIn）是微软旗下的职场社交网站。2011 年在大陆被短暂封锁，2014 年推出按当局要求审查内容的大陆版，2021 年先后暂停新用户注册、关闭社交功能，2023 年求职应用也停止服务。"
-date: "2026-12-28T11:35:22"
+date: "2026-12-28T11:47:26"
 tags:
 - gfw
 search_aliases: [LinkedIn, 领英职场, InCareer]
@@ -27,7 +27,7 @@ dateCreated: "2021-03-28T07:09:37"
 > |        | 2021-03-09[^lupd] 暂停新用户注册 |
 > |        | 2021-10-14[^rcl] 宣布年内关闭大陆版 |
 > |        | 2021-12[^lic] 推出「领英职场」 |
-> |        | <-2023-08-09[^lfor] 「领英职场」停运 |
+> |        | <-2023-08-09[^cna] 「领英职场」停运 |
 > | App Store（大陆） | 没有上架 |
 > | GFW 状态 | [](https://en.greatfire.org/https/www.linkedin.com "GreatFire，2026-12-11 检测"){.gfw-ok} not blocked |
 >
@@ -44,14 +44,14 @@ LinkedIn（领英）是一家职场社交网站，创建于 2003 年，用户在
 此前有用户在网站上传播在大陆聚集抗议的消息。路透社报道时说，不清楚这是不是政府管控造成的，LinkedIn 也拒绝透露屏蔽来自哪里。[^licbanri]
 2月25日，LinkedIn 说服务正在恢复。[^20110]
 
-当时 LinkedIn 正准备上市。3月11日，它在招股文件里新增了一项风险，说政府最近短暂屏蔽过它的网站，以后可能屏蔽更久，甚至永久屏蔽。[^79275]
+当时 LinkedIn 正准备上市。据美国之音报道，3月11日，它在招股文件里新增了一项风险，说政府最近短暂屏蔽过它的网站，以后可能屏蔽更久，甚至永久屏蔽。[^79275]
 
 ## 大陆版的内容审查
 
 2014年2月，领英推出简体中文版网站。CEO Jeff Weiner 在公告里承认，在大陆运营的条件是接受政府的审查要求。[^pulse] 3月6日 起正式开放注册。[^wiki]
 
-领英用软件算法和人工审阅，审查当局认为政治敏感的内容。内容被屏蔽的用户会收到邮件，说帖子含有「在中国遭到禁止的内容」，「将不会被LinkedIn在中国的会员看到」。[^c09chinasocial]
-中文版也不能创建或加入群组，不能发表长文章。[^c09chinasocial][^66568986]
+领英当时用软件算法和人工审阅，审查当局认为政治敏感的内容。内容被屏蔽的用户会收到邮件，说帖子含有「在中国遭到禁止的内容」，「将不会被LinkedIn在中国的会员看到」。[^c09chinasocial]
+中文版当时也不能创建或加入群组，不能发表长文章。[^c09chinasocial][^66568986]
 
 2014年6月 初，六四事件 25 周年前后，香港立法会议员莫乃光等人收到通知，称自己发布的天安门相关内容被屏蔽。领英解释说，通知是误发给少数香港用户的，它没有在大陆以外屏蔽内容。[^lcnbc]
 
@@ -59,7 +59,7 @@ LinkedIn（领英）是一家职场社交网站，创建于 2003 年，用户在
 
 2019年1月，六四事件的学生领袖周锋锁说，自己的领英主页在大陆被屏蔽。《南华早报》报道后，领英恢复了主页，称这是误封。[^lcom]
 
-据领英的透明度报告，2020 年上半年大陆当局提出 18 次删除内容的要求，领英执行了 16 次；下半年提出 24 次，执行了 22 次。[^lihk]
+HKFP 转述领英的透明度报告说，2020 年上半年大陆当局提出 18 次删除内容的要求，领英执行了 16 次；下半年提出 24 次，执行了 22 次。[^lihk]
 
 ## 大陆用户必须验证电话号码
 
@@ -69,7 +69,7 @@ LinkedIn（领英）是一家职场社交网站，创建于 2003 年，用户在
 ## 2021 年暂停大陆新用户注册 { #2021年暂停大陆新用户注册 }
 
 2021年3月9日，领英声明「暂时」停止大陆新用户注册，以确保遵守当地法律。[^lupd][^nyt21]
-《纽约时报》援引知情人士说，互联网监管机构当月批评领英高管没有管好政治内容，因为在两会期间发现了不可接受的帖子。领英被要求自我评估并提交报告，暂停新用户注册 30 天。[^nyt21]
+《纽约时报》援引知情人士说，互联网监管机构当月批评领英高管没有管好政治内容，因为在两会期间发现了不可接受的帖子。领英被要求自我评估并提交报告。一名知情人士说，领英还被迫暂停大陆新用户注册 30 天，期限可能会根据政府的判断改变。[^nyt21]
 
 当时的注册页面写着「我们目前暂停中国境内的新用户注册，以确保平台提供的所有内容和服务均符合当地的法律和法规」。
 
@@ -84,7 +84,7 @@ LinkedIn（领英）是一家职场社交网站，创建于 2003 年，用户在
 
 2021年6月，印度媒体 Business Today 转述《华尔街日报》的报道说，最近几周至少有 10 人的领英主页在大陆被屏蔽，其中有研究生和学者。[^libt]
 牛津大学学生 Eyck Freymann 接到通知，说他主页的经历部分含有「被禁止」的内容，但没有说明是哪些。他认为是因为里面写了「Tiananmen Square massacre」（天安门屠杀）。[^libt]
-以色列学者 Roie Yellinek 认为，自己被屏蔽是因为研究了大陆当局如何改善自己在以色列的形象。[^libt]
+以色列学者 Roie Yellinek 认为，自己被屏蔽是因为研究了大陆当局如何重塑自己在以色列的形象。[^libt]
 同月，瑞典作家、摄影师 Jojje Olsson 的主页也被屏蔽，他在主页的教育经历里提到了六四事件。[^lihk][^lvoa]
 
 ## 屏蔽外国记者的主页
@@ -106,7 +106,7 @@ Allen-Ebrahimian 说，按领英的提议删改，内容就会从整个互联网
 > Given this, we've made the decision to sunset the current localized version of LinkedIn, which is how people in China access LinkedIn's global social media platform, later this year.
 
 当晚 22:58，领英的新浪微博发文「辟谣」，说「微软将关闭领英中国服务」是不实消息，自己只是调整战略。
-但同一封信里也写明，新产品「不再涵盖用户原创内容的发布与互动功能」，与英文公告的意思一致。
+但同一封信里也写明，新产品「不再涵盖用户原创内容的发布与互动功能」。
 
 > [!quote]+ 领英的微博[^KCK4HbxAQ]
 >
@@ -140,9 +140,10 @@ Allen-Ebrahimian 说，按领英的提议删改，内容就会从整个互联网
 ## 求职应用停止服务
 
 2021年12月，领英推出大陆专用的求职应用 InCareer（领英职场），用户可以找工作、和招聘方联系，不能发布动态。[^lic][^dw]
-2023年5月，领英宣布这项服务将在 8月9日 停止，理由是竞争激烈、宏观经济环境困难。领英还将裁掉大陆的产品和工程团队，剩下的业务只帮助企业招聘海外人才和培训。[^lfor]
+2023年5月，领英宣布这项服务将在 8月9日 停止，理由是竞争激烈、宏观经济环境困难。领英还将裁掉大陆的产品和工程团队，剩下的业务将专注于帮助大陆的企业使用领英的人才和培训服务。[^lfor]
+8月9日，领英职场正式关闭。[^cna]
 
-据 GreatFire 检测，领英国际版网站在大陆没有被封锁。[^gf] LinkedIn 在 App Store 大陆区的应用页面打不开。[^app]
+据 GreatFire 检测，`https://www.linkedin.com` 在大陆没有被封锁，近期的 3 次有效检测都连接正常；`https://cn.linkedin.com`、`https://www.linkedin.com/feed` 等部分地址时通时断。[^gf] LinkedIn 在 App Store 大陆区的应用页面打不开。[^app]
 
 ## 相关内容
 
@@ -161,7 +162,7 @@ Allen-Ebrahimian 说，按领英的提议删改，内容就会从整个互联网
 
 [^lic]: Mohak Shroff, *[Introducing InCareer: LinkedIn's new app to help professionals in China find jobs](https://www.linkedin.com/blog/member/product/linkedin-s-new-app-to-help-professionals-in-china-find-jobs)*, LinkedIn, 2021-12-13.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261222171148/https://www.linkedin.com/blog/member/product/linkedin-s-new-app-to-help-professionals-in-china-find-jobs)）
 
-[^lfor]: Nicholas Gordon, *[LinkedIn shuts service in China, lays off employees](https://fortune.com/2023/05/09/linkedin-china-shuts-down-incareer-ends-layoffs/)*, Fortune, 2023-05-09.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261222170724/https://fortune.com/2023/05/09/linkedin-china-shuts-down-incareer-ends-layoffs/)）
+[^cna]: 《[LinkedIn退出中國 西方社群媒體在中國消失](https://www.cna.com.tw/news/acn/202308090022.aspx)》, 中央通訊社, 2023-08-09.（参照 2026-12-28, [Internet Archive](https://web.archive.org/web/20230809044735/https://www.cna.com.tw/news/acn/202308090022.aspx)）
 
 [^sina]: 《[领英中国关闭互动功能，将专注“连接职业机会”](https://finance.sina.com.cn/tech/2021-10-14/doc-iktzscyx9717218.shtml)》, 新浪科技, 2021-10-14.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20211015022142/https://finance.sina.com.cn/tech/2021-10-14/doc-iktzscyx9717218.shtml)）
 
@@ -197,6 +198,8 @@ Allen-Ebrahimian 说，按领英的提议删改，内容就会从整个互联网
 
 [^KCK4HbxAQ]: 领英, 「[【领英官方辟谣：不实消息 \#微软将关闭领英中国服务# 】](https://www.weibo.com/3705837112/KCK4HbxAQ)」, 新浪微博, 2021-10-14.（参照 2026-12-23）
 
-[^gf]: *[Is https://www.linkedin.com blocked in mainland China?](https://en.greatfire.org/https/www.linkedin.com)*, GreatFire.（参照 2026-12-28, [Internet Archive](https://web.archive.org/web/20261228033141/https://en.greatfire.org/https/www.linkedin.com)）
+[^lfor]: Nicholas Gordon, *[LinkedIn shuts service in China, lays off employees](https://fortune.com/2023/05/09/linkedin-china-shuts-down-incareer-ends-layoffs/)*, Fortune, 2023-05-09.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20261222170724/https://fortune.com/2023/05/09/linkedin-china-shuts-down-incareer-ends-layoffs/)）
+
+[^gf]: *[Is https://www.linkedin.com blocked in mainland China?](https://en.greatfire.org/https/www.linkedin.com)*, GreatFire, 2026-12-11.（参照 2026-12-28, [Internet Archive](https://web.archive.org/web/20261228033141/https://en.greatfire.org/https/www.linkedin.com)）
 
 [^app]: 打开 App Store 大陆区的 [LinkedIn 应用页面](https://apps.apple.com/cn/app/id288429040)。（参照 2026-12-28）
