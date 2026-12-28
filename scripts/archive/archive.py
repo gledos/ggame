@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["trafilatura>=2.0"]
+# dependencies = ["trafilatura>=2.0", "playwright>=1.55", "cryptography>=45"]
 # ///
 """把一个脚注来源（以及它的附件）存档，存进 Zotero，并生成脚注。
 
@@ -35,6 +35,7 @@ import hashlib
 import json
 import os
 import re
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -53,6 +54,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import footnote as footnote_mod  # noqa: E402
 from metadata import clean_author, decode_html, fallback_title, guessed_from_domain, is_domain, is_site_itself, missing_fields, site_from_title, url_date
 import zotero_local as zot  # noqa: E402
+from chrome import ChromeError, HeadlessTab, cookie_hosts, headless_page, login_url, read_cookies  # noqa: E402
 from machine_lock import browser_env, machine_lock  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -84,6 +86,7 @@ BLOCK_MARKERS = (
     "环境异常", "完成验证", "请完成验证", "安全验证", "人机验证", "验证码", "请登录", "登录后查看", "扫码登录", "阅读权限", "没有权限",
     "captcha", "are you a robot", "verify you are human", "just a moment", "access denied",
     "安全风控策略", "request was rejected",  # 哔哩哔哩 412
+    "请求存在异常", "当前网络存在风险", "当前笔记暂时无法浏览",  # 知乎、小红书
     "请稍候", "請稍候", "sign in to continue", "log in to continue", "enable javascript", "403 forbidden", "404 not found",
 )
 
@@ -149,7 +152,10 @@ def fetch(url: str, headers: dict | None = None, tries: int = 3, timeout: int = 
 
 def looks_blocked(body: bytes) -> bool:
     """下载到的是验证页、登录页之类，而不是正文。"""
-    text = (page_text(body) or decode_html(body)[:5000]).lower()
+    html = decode_html(body)
+    if re.search(r"<title[^>]*>[^<]*你访问的页面不见了", html):  # 小红书：正文只剩页脚的备案信息
+        return True
+    text = (page_text(body) or html[:5000]).lower()
     return len(normalize(text)) < 2000 and any(m in text for m in BLOCK_MARKERS)
 
 
@@ -254,7 +260,7 @@ SINGLEFILE_OPTIONS = {
 }
 
 
-def singlefile_snapshot(tab: BrowserTab) -> bytes:
+def singlefile_snapshot(tab: BrowserTab | HeadlessTab) -> bytes:
     """把标签页里的网页用 SingleFile 存成单个 HTML 文件；做不到时返回空。"""
     library = AB_EXTENSIONS[1] / "lib" / "single-file.js"
     if not library.exists():
@@ -266,6 +272,28 @@ def singlefile_snapshot(tab: BrowserTab) -> bytes:
     except (OSError, RuntimeError, subprocess.TimeoutExpired):
         return b""
     return content.encode() if isinstance(content, str) and content.startswith("<!DOCTYPE") else b""
+
+
+def headless_fetch(url: str) -> bytes:
+    """用无窗口的 Chrome 打开网页，存成单个 HTML 文件。先不带账号，被拦才带上那个网站的登录；还是不行就返回空。"""
+    url = login_url(url)
+    for login in (False, True):
+        try:
+            cookies = read_cookies(cookie_hosts(url)) if login else []
+            if login and not cookies:
+                break
+            with headless_page(cookies) as page:
+                tab = HeadlessTab(page)
+                tab.open(url)
+                if tab.eval("!!window._cf_chl_opt"):
+                    continue
+                body = singlefile_snapshot(tab) or page.content().encode()
+        except (OSError, RuntimeError, sqlite3.Error, subprocess.TimeoutExpired) as error:
+            log(f"  无窗口 Chrome 打不开：{error if isinstance(error, ChromeError) else type(error).__name__}")
+            continue
+        if not looks_blocked(body) and len(normalize(page_text(body))) >= 50:
+            return body
+    return b""
 
 
 def browser_fetch(url: str) -> bytes:
@@ -997,9 +1025,12 @@ def download_original(source: Source) -> bool:
         if not refused:
             source.notes.append(f"原网页下载失败：{error}")
     if refused or (source.body is not None and not is_pdf(source.body, source.content_type) and looks_blocked(source.body)):
-        log(f"原网页拦截了脚本下载，改用 agent-browser 打开：{source.url}")
+        log(f"原网页拦截了脚本下载，改用 Chrome 打开：{source.url}")
         try:
-            rendered = browser_fetch(source.url)
+            rendered = headless_fetch(source.url)
+            if not rendered:
+                log("  无窗口 Chrome 读不到正文，改用 agent-browser 的窗口")
+                rendered = browser_fetch(source.url)
             source.body = rendered if rendered and not looks_blocked(rendered) else None
         except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:
             log(f"  浏览器打开失败：{error}")

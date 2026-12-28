@@ -25,12 +25,9 @@ import asyncio
 import contextlib
 import copy
 import datetime as dt
-import hashlib
 import html
 import json
-import os
 import re
-import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -42,6 +39,7 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from chrome import ChromeError, direct, headless_page, read_cookies  # noqa: E402
 from machine_lock import machine_lock  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -68,7 +66,6 @@ COLUMN = re.compile(r"https?://(?:www\.)?bilibili\.com/read/(?:mobile/)?cv(\d+)"
 NGA = re.compile(r"https?://(?:[\w-]+\.)?(?:nga\.cn|nga\.178\.com|ngabbs\.com|ngacn\.cc)/read\.php\?(?:.*&)?(pid|tid)=(\d+)")
 # 手机号、身份证号。命中就停下，不把号码打印出来。
 PRIVATE = re.compile(r"(?<!\d)(?:1[3-9]\d{9}|\d{17}[\dXx])(?!\d)")
-PROXIES = ("HTTPS_PROXY", "HTTP_PROXY", "ALL_PROXY", "https_proxy", "http_proxy", "all_proxy")
 SITES = {"xiaohongshu.com": "小红书", "xhslink.com": "小红书", "rednote.com": "小红书", "weibo.com": "微博", "weibo.cn": "微博",
          "zhihu.com": "知乎", "x.com": "X", "twitter.com": "Twitter", "douyin.com": "抖音", "bilibili.com": "哔哩哔哩",
          "weixin.qq.com": "微信", "douban.com": "豆瓣", "tieba.baidu.com": "百度贴吧", "coolapk.com": "酷安", "nga.cn": "NGA", "facebook.com": "Facebook", "threads.com": "Threads",
@@ -143,65 +140,26 @@ def public_url(url: str) -> str:
 # ---------------------------------------------------------------- 解析
 
 
-@contextlib.contextmanager
-def direct():
-    """国内网站直连，不走代理变量。"""
-    saved = {name: os.environ.pop(name) for name in PROXIES if name in os.environ}
-    try:
-        yield
-    finally:
-        os.environ.update(saved)
-
-
 def beijing(seconds: float) -> str:
     return dt.datetime.fromtimestamp(seconds, BEIJING).strftime("%Y-%m-%d %H:%M")
 
 
-def chrome_cookies(hosts: tuple[str, ...], profile: str = "Default") -> dict[str, str]:
+def chrome_cookies(hosts: tuple[str, ...]) -> dict[str, str]:
     """从本机 Chrome 读指定域名的 Cookie，只留在内存里。"""
-    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
-
-    asked = subprocess.run(["/usr/bin/security", "find-generic-password", "-w", "-s", "Chrome Safe Storage"],
-                           capture_output=True, timeout=120)
-    if asked.returncode:
-        fail("钥匙串没有允许读取 Chrome 的 Cookie。")
-    key = hashlib.pbkdf2_hmac("sha1", asked.stdout.strip(), b"saltysalt", 1003, 16)
-    database = Path.home() / "Library/Application Support/Google/Chrome" / profile / "Cookies"
-    con = sqlite3.connect(f"{database.as_uri()}?mode=ro", uri=True, timeout=5)
     try:
-        rows = con.execute(f"SELECT host_key, name, value, encrypted_value FROM cookies WHERE host_key IN "
-                           f"({','.join('?' * len(hosts))})", hosts).fetchall()
-    finally:
-        con.close()
-    jar = {}
-    for host, name, value, secret in rows:
-        if secret[:3] == b"v10":
-            cipher = Cipher(algorithms.AES(key), modes.CBC(b" " * 16)).decryptor()
-            raw = cipher.update(secret[3:]) + cipher.finalize()
-            raw = raw[:-raw[-1]].removeprefix(hashlib.sha256(host.encode()).digest())
-            value = raw.decode("utf-8", "replace")
-        if value:
-            jar[name] = value
-    return jar
+        return {item["name"]: item["value"] for item in read_cookies(hosts)}
+    except ChromeError as error:
+        fail(str(error))
 
 
 @contextlib.contextmanager
 def chrome_page(what: str, cookies: dict[str, str] | None = None, domain: str = ""):
     """正式版 Chrome 的无窗口临时会话，用完就关。cookies 只给 domain。"""
-    from playwright.sync_api import Error, sync_playwright
-
     try:
-        with direct(), sync_playwright() as play:
-            browser = play.chromium.launch(channel="chrome", headless=True)
-            try:
-                context = browser.new_context(locale="zh-CN")
-                if cookies:
-                    context.add_cookies([{"name": k, "value": v, "domain": domain, "path": "/"} for k, v in cookies.items()])
-                yield context.new_page()
-            finally:
-                browser.close()
-    except Error as error:
-        fail(f"{what}没有打开（{type(error).__name__}）。")
+        with headless_page([{"name": k, "value": v, "domain": domain, "path": "/"} for k, v in (cookies or {}).items()]) as page:
+            yield page
+    except ChromeError as error:
+        fail(f"{what}没有打开（{error}）。")
 
 
 def author_and_date(raw: dict) -> tuple[str, str]:

@@ -25,7 +25,7 @@ class ZoteroOnly(unittest.TestCase):
         self.env = self.enterContext(patch.object(archive, "load_env", return_value={}))
         self.fetch = self.enterContext(patch.object(archive, "fetch"))
         self.read = self.enterContext(patch.object(archive.footnote_mod, "fetch"))
-        for name in ("ia_save", "ia_existing", "tweet_snapshots", "at_save", "browser_fetch"):
+        for name in ("ia_save", "ia_existing", "tweet_snapshots", "at_save", "headless_fetch", "browser_fetch"):
             self.enterContext(patch.object(archive, name, side_effect=AssertionError(name)))
 
     def run_cli(self, *args):
