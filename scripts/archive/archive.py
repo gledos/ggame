@@ -31,10 +31,13 @@ import contextlib
 import datetime as dt
 import gzip
 import hashlib
+import http.client
 import json
 import os
 import re
+import socket
 import sqlite3
+import ssl
 import subprocess
 import sys
 import tempfile
@@ -135,6 +138,15 @@ def ascii_url(url: str) -> str:
     return urllib.parse.urlunsplit((parts.scheme, netloc, path, query, fragment))
 
 
+# Python 3.13 起默认多查几项证书格式，台湾有的网站（ETtoday）不合格；签发机构、域名和有效期照样检查
+TLS = ssl.create_default_context()
+TLS.verify_flags &= ~ssl.VERIFY_X509_STRICT
+
+
+def straight(request: urllib.request.Request, timeout: float):
+    return urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPSHandler(context=TLS)).open(request, timeout=timeout)
+
+
 def open_direct_first(request: urllib.request.Request, timeout: float, retry: bool = True):
     """先直连，连不上再走代理（环境变量或系统设置里的）。代理常常断线，直连多半更快（2026-12-28）。
 
@@ -143,11 +155,11 @@ def open_direct_first(request: urllib.request.Request, timeout: float, retry: bo
     host = urllib.parse.urlsplit(request.full_url).hostname or ""
     proxied = bool(urllib.request.getproxies().get(request.type)) and not urllib.request.proxy_bypass(host)
     if not proxied:
-        return urllib.request.build_opener(urllib.request.ProxyHandler({})).open(request, timeout=timeout)
+        return straight(request, timeout)
     if host not in PROXY_HOSTS:
         copy = urllib.request.Request(request.full_url, request.data, dict(request.header_items()), method=request.get_method())
         try:
-            return urllib.request.build_opener(urllib.request.ProxyHandler({})).open(copy, timeout=min(timeout, 45))
+            return straight(copy, min(timeout, 45))
         except urllib.error.HTTPError:
             raise  # 已经连上了，是网站自己的回答
         except urllib.error.URLError as error:
@@ -158,7 +170,7 @@ def open_direct_first(request: urllib.request.Request, timeout: float, retry: bo
             if not retry:
                 raise
             PROXY_HOSTS.add(host)
-    return urllib.request.urlopen(request, timeout=timeout)
+    return urllib.request.urlopen(request, timeout=timeout, context=TLS)
 
 
 def fetch(url: str, headers: dict | None = None, tries: int = 3, timeout: int = 60) -> tuple[bytes, str]:
@@ -179,17 +191,29 @@ def fetch(url: str, headers: dict | None = None, tries: int = 3, timeout: int = 
             if error.code < 500 and error.code != 429:
                 raise
             last = error
-        except OSError as error:
+        except (OSError, http.client.HTTPException) as error:  # 后者是传到一半断了
             last = error
+            if isinstance(getattr(error, "reason", None), (socket.gaierror, ssl.SSLCertVerificationError)):
+                break  # 域名不存在、证书不对，再试也一样
         if attempt < tries - 1:
             time.sleep(5 * (attempt + 1))
     raise OSError(f"下载失败：{url}（{last}）")
 
 
+GONE_TITLE = re.compile(r"\W*(?:(?:404|error|出错了?|抱歉|对不起|[您你]访问的|该|此)\W*)*(?:条目|页面|网页|文章|内容|帖子|主题|视频|page)?\s*"
+                        r"(?:不存在|未找到|没有找到|已被删除|已删除|not found|404)\W*(?:\s*[-_|–—·].*)?", re.I)
+
+
+def looks_gone(body: bytes | None) -> bool:
+    """网站正常返回，标题却写着「条目不存在」「Page not found」：原来的内容已经不在了。"""
+    title = re.search(r"<title[^>]*>([^<]*)</title>", decode_html(body), re.I) if body and body[:5] != b"%PDF-" else None
+    return bool(title and GONE_TITLE.fullmatch(unescape(title[1]).strip()))
+
+
 def looks_blocked(body: bytes) -> bool:
     """下载到的是验证页、登录页之类，而不是正文。"""
     html = decode_html(body)
-    if re.search(r"<title[^>]*>[^<]*你访问的页面不见了", html):  # 小红书：正文只剩页脚的备案信息
+    if re.search(r"<title[^>]*>[^<]*(?:你访问的页面不见了|Sina Visitor System)", html):  # 小红书、微博的验证页，脚本或页脚很长
         return True
     if "CF_APP_WAF" in html or "aliyun_waf" in html:  # 阿里云防火墙的验证页（虎嗅），全是脚本，没有提示文字
         return True
@@ -676,6 +700,8 @@ def verify(original: bytes | None, snapshot: bytes, content_type: str, qwen: Qwe
         return Verdict("ok" if same else "incomplete", f"YouTube 视频页，标题「{saved['title']}」、频道「{saved['author']}」都在；视频可能过几周才存好，"
                        f"查看：https://web.archive.org/web/2oe_/http://wayback-fakeurl.archive.org/yt/{saved['id']}" if same else "存成了别的 YouTube 视频")
 
+    if looks_gone(snapshot) and not looks_gone(original):
+        return Verdict("incomplete", "存档是「页面不存在」之类的提示页")
     snap_text = page_text(snapshot)
     orig_text = page_text(original) if original else ""
     lowered_snap, lowered_orig = snap_text.lower(), orig_text.lower()
@@ -939,6 +965,16 @@ def site_metadata(source: Source, html: str) -> None:
         source.site = source.site or "GreatFire"
         tested = re.search(r"last test(?:ed)?(?: on)? (\d{4}-\d\d-\d\d)", html)
         source.date = source.date or (tested[1] if tested else "")
+    if tweet := TWEET_URL.match(source.url):
+        # 发布时间写在推文编号里；通用识别会读到注册日期之类
+        sent = dt.datetime.fromtimestamp(tweet_time(int(tweet[2])), dt.timezone(dt.timedelta(hours=8)))
+        source.date = source.date or sent.date().isoformat()
+        source.site = source.site or ("Twitter" if footnote_mod.old_tweet(source.url) else "X")
+        head = re.search(r"<title[^>]*>\s*(?:\(\d+\) )?(.+?) (?:on|在) (?:Twitter|X)(?:\s*[:：]\s*[\"“](.+?)[\"”]\s*(?:/ (?:Twitter|X))?\s*)?</title>", unescape(html), re.S)
+        if head:
+            source.author = source.author or head[1].strip()
+            text = re.sub(r"\s*https?://t\.co/\S+", "", head[2] or "").strip()
+            source.title = source.title or re.sub(r"\s+", " ", text if len(text) <= 60 else text[:60] + "……")
     if message := re.search(r"^https?://t\.me/s/([^/?#]+)/(\d+)", source.url):
         # 频道页一次列出许多条消息，日期用网址里那一条的
         sent = re.search(rf'href="https://t\.me/{re.escape(message[1])}/{message[2]}"[^>]*>\s*<time datetime="([^"]+)"', html, re.I)
@@ -1184,6 +1220,10 @@ def readable_url(url: str) -> str:
 def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh: bool = False,
             window: bool = False) -> None:
     gone = download_original(source, window)
+    if not fresh and looks_gone(source.body):  # 要引用这张提示页本身时用 --fresh
+        gone = source.dead = True
+        source.body = None
+        source.notes.append("原网页只剩「页面不存在」之类的提示，按已经失效处理；要存这张提示页就加 --fresh")
     if keys is None:  # --zotero-only 也跳过旧快照查询，包括推文。
         return
 
@@ -1245,6 +1285,8 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
                 source.verdict = Verdict("incomplete", str(error))
             except (RuntimeError, OSError) as error:
                 source.verdict = Verdict("incomplete", str(error))
+                if source.body is None and "resolve host" in str(error):
+                    gone = source.dead = True  # 两边都找不到这个域名，archive.today 只找旧快照
             if source.verdict.status == "incomplete":
                 if submit:
                     source.notes.append(f"Internet Archive 存档不可用：{source.verdict.reason}")
