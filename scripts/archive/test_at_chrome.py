@@ -3,11 +3,15 @@
 # dependencies = ["trafilatura>=2.0"]
 # ///
 """离线运行：uv run scripts/archive/test_at_chrome.py"""
+import contextlib
 import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import archive
+import machine_lock
 
 URL = "https://example.org/news/1"
 TEXT = "这是一段用来核对的正文，写了活动时间和处理结果。" * 8
@@ -56,10 +60,38 @@ class FakeTab:
 
 
 class ArchiveToday(unittest.TestCase):
+    @contextlib.contextmanager
+    def lock(self, _name, **_options):
+        yield
+
+    def test_other_tab_solves_the_captcha(self):
+        @contextlib.contextmanager
+        def busy(_name):
+            now.append(60)  # 等别的标签页验证了一分钟
+            yield
+        now, self.lock = [0], busy
+        with patch.object(archive.time, "monotonic", lambda: now[-1]):
+            links = self.save([(HOME + "submit/?url=x", "archive.is", "验证页")], [(HOME + "AbCdE", "新闻", saved())])
+        self.assertEqual(links[1], "https://archive.today/AbCdE")
+        self.assertEqual((self.notify.call_count, self.tab.opened[1]), (0, HOME + "submit/?url=x"))
+
+    def test_lock_lets_three_in(self):
+        """锁按文件算，所以在同一进程里绕开嵌套计数也能测。"""
+        with tempfile.TemporaryDirectory() as folder, patch.object(machine_lock, "LOCK_FOLDER", Path(folder)), \
+                contextlib.redirect_stderr(None), contextlib.ExitStack() as held:
+            def take():
+                machine_lock._held.clear()
+                return machine_lock.machine_lock("chrome", wait=0, slots=3)
+            for _ in range(3):
+                held.enter_context(take())
+            with self.assertRaises(TimeoutError):
+                held.enter_context(take())
+
     def save(self, *visits, original=TEXT, **options):
         self.tab, self.notes = FakeTab(*visits), []
         with (patch.object(archive, "ChromeTab", return_value=self.tab), patch.object(archive.time, "sleep"),
-              patch.object(archive, "log"), patch.object(archive, "notify") as self.notify):
+              patch.object(archive, "log"), patch.object(archive, "notify") as self.notify,
+              patch.object(archive, "machine_lock", self.lock)):
             return archive.at_save(URL, original, self.notes, **options)
 
     def test_captcha_notifies_once_and_reads_once(self):
