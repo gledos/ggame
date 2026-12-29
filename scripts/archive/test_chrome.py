@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 import archive
+import capture
 import chrome
 
 URL = "https://bbs.example.org/read?tid=1"
@@ -26,10 +27,10 @@ class HeadlessFetch(unittest.TestCase):
 
         tab = MagicMock()
         tab.eval.return_value = cloudflare
-        with (patch.object(archive, "headless_page", session), patch.object(archive, "HeadlessTab", return_value=tab),
-              patch.object(archive, "read_cookies", return_value=list(cookies)) as self.read, patch.object(archive, "log"),
-              patch.object(archive, "singlefile_snapshot", side_effect=bodies)):
-            return archive.headless_fetch(URL)
+        with (patch.object(capture, "headless_page", session), patch.object(capture, "HeadlessTab", return_value=tab),
+              patch.object(capture, "read_cookies", return_value=list(cookies)) as self.read, patch.object(capture, "log"),
+              patch.object(capture, "singlefile_snapshot", side_effect=bodies)):
+            return capture.headless_fetch(URL)
 
     def test_account_is_not_used_when_not_needed(self):
         self.assertEqual(self.fetch(GOOD), GOOD)

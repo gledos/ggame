@@ -1,0 +1,133 @@
+"""Internet Archive：查旧快照，提交新的，取回快照原文。"""
+
+from __future__ import annotations
+
+import gzip
+import json
+import re
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+import sites
+from download import ascii_url, fetch, log, open_direct_first
+from sites import SiteRefused
+
+# 2023年6月30日 起 Twitter 要求登录才能看推文，此后 Internet Archive 基本存不到推文正文。
+TWEET_ARCHIVABLE_BEFORE = 1688083200  # 2023-06-30 00:00 UTC
+TWEET_URL = re.compile(r"https?://(?:www\.|mobile\.)?(?:twitter|x)\.com/([^/?#]+)/status(?:es)?/(\d+)")
+
+
+class ExcludedFromWayback(RuntimeError):
+    """网站要求 Wayback Machine 排除它：旧快照看不到，存了新的也打不开。"""
+
+    def __init__(self) -> None:
+        super().__init__("这个网站已被 Wayback Machine 排除，旧的看不到，新的也打不开")
+
+
+class SnapshotUnreachable(RuntimeError):
+    """快照存上了，只是现在打不开。"""
+
+
+def ia_save(url: str, keys: dict) -> str:
+    """用 SPN2 API 存档，返回存档地址。"""
+    auth = {"Authorization": f"LOW {keys['IA_ACCESS_KEY']}:{keys['IA_SECRET_KEY']}", "Accept": "application/json"}
+    data = urllib.parse.urlencode({"url": url, "capture_all": "1", "skip_first_archive": "1"}).encode()
+    for attempt in range(3):
+        try:
+            request = urllib.request.Request("https://web.archive.org/save", data=data, headers=auth, method="POST")
+            with open_direct_first(request, 60, retry=False) as response:
+                job = json.load(response)
+            break
+        except OSError as error:
+            if attempt == 2:
+                raise RuntimeError(f"提交到 Internet Archive 失败：{error}") from error
+            time.sleep(10)
+    if not job.get("job_id"):
+        raise RuntimeError(f"Internet Archive 拒绝了提交：{job.get('message') or job}")
+    deadline = time.time() + 300  # 正常一两分钟；再等多半也存不成
+    while time.time() < deadline:
+        time.sleep(6)
+        try:
+            body, _ = fetch(f"https://web.archive.org/save/status/{job['job_id']}", auth, tries=2)
+        except OSError:
+            continue
+        status = json.loads(body)
+        if status.get("status") == "success":
+            return f"https://web.archive.org/web/{status['timestamp']}/{ascii_url(status.get('original_url') or url)}"
+        if status.get("status") == "error":
+            reason = str(status.get("message") or status.get("status_ext"))
+            busy = sites.BUSY.search(reason)
+            raise (RuntimeError if busy else SiteRefused)(f"Internet Archive 存档出错：{reason}")
+    raise RuntimeError("Internet Archive 存档超时（5 分钟）。")
+
+
+def ia_existing(url: str) -> list[str]:
+    """Internet Archive 里已有的快照，从旧到新。查询失败时当作没有。"""
+    query = urllib.parse.urlencode({"url": url, "output": "json", "filter": "statuscode:200",
+                                    "fl": "timestamp,original", "collapse": "digest"})
+    try:
+        body, _ = fetch(f"https://web.archive.org/cdx/search/cdx?{query}", tries=2, timeout=30)
+        rows = json.loads(body or b"[]")[1:]
+    except (OSError, ValueError) as error:
+        if isinstance(error, urllib.error.HTTPError) and error.code == 403:  # 查询接口只给 403，原因写在快照页上
+            try:
+                fetch(f"https://web.archive.org/web/2/{url}", tries=1, timeout=30)
+            except OSError as reason:
+                if excluded(reason):
+                    raise ExcludedFromWayback() from reason
+        log(f"  旧快照没查成，当作没有：{error}")
+        return []
+    return [f"https://web.archive.org/web/{t}/{ascii_url(o)}" for t, o in rows]
+
+
+def tweet_time(tweet_id: int) -> int:
+    """推文 ID（Snowflake）里的发布时间，Unix 秒。"""
+    return ((tweet_id >> 22) + 1288834974657) // 1000
+
+
+def tweet_snapshots(url: str) -> list[str]:
+    """登录墙之前发布的推文：到 Internet Archive 找 twitter.com、x.com 等几种地址的已有快照。
+    账号改过名时，旧用户名下的快照找不到，需要手动查。"""
+    match = TWEET_URL.match(url)
+    if not match or tweet_time(int(match.group(2))) >= TWEET_ARCHIVABLE_BEFORE:
+        return []
+    user, tweet = match.groups()
+    found: list[str] = []
+    for host in ("twitter.com", "mobile.twitter.com", "x.com"):
+        found += [s for s in ia_existing(f"https://{host}/{user}/status/{tweet}") if s not in found]
+    return found[:8]
+
+
+def excluded(error: OSError) -> bool:
+    if not isinstance(error, urllib.error.HTTPError) or error.code != 403:
+        return False
+    body = error.read()
+    if body[:2] == b"\x1f\x8b":
+        body = gzip.decompress(body)
+    return b"excluded from the Wayback Machine" in body
+
+
+def fetch_new_snapshot(archive_url: str, waits: tuple[int, ...] = (5, 10, 20, 30, 30)) -> tuple[bytes, str]:
+    """刚存好的快照常常要过一会儿才能取到；在那之前 Wayback 返回它自己的提示页，不要拿去核对。"""
+    for wait in (*waits, 0):
+        try:
+            snapshot, snap_type = fetch(ia_raw(archive_url), tries=1)
+            if b"<title>Wayback Machine</title>" not in snapshot[:3000]:
+                return snapshot, snap_type
+        except OSError as error:  # 忙的时候常返回 503，不等于没存上
+            if excluded(error):
+                raise ExcludedFromWayback() from error
+            # 404 可能只是还没就绪；403、412 等是网站当时给 Internet Archive 的回答，已经存成这样了
+            if isinstance(error, urllib.error.HTTPError) and 400 <= error.code < 500 and error.code not in (404, 408, 429):
+                raise SiteRefused(f"存下的是出错页（HTTP {error.code}）") from error
+            log(f"  {error}")
+        if wait:
+            log(f"  快照还没就绪，{wait} 秒后重取")
+            time.sleep(wait)
+    raise SnapshotUnreachable("已经存好，但暂时取不到，没有核对正文")
+
+
+def ia_raw(archive_url: str) -> str:
+    return re.sub(r"(/web/\d+)/", r"\1id_/", archive_url, count=1)
