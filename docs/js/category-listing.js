@@ -132,7 +132,34 @@
     if (listing && states.has(listing)) save(listing, { ...stateOf(listing), y: scrollY });
   }, true);
 
+  let banners;
+  function initBanners() {
+    banners?.abort();
+    const images = document.querySelectorAll(".gg-entry__banner img");
+    if (!images.length) return;
+    banners = new AbortController();
+    const { signal } = banners;
+    for (const img of images) {
+      const banner = img.parentElement;
+      const art = img.classList.contains("gg-entry__art");
+      const failed = () => (art ? banner : img).remove();
+      const loaded = () => {
+        if (!art || banner.dataset.scene !== "birch") return;
+        import("./search-birch.js").then(({ mount }) => mount(banner, signal, img))
+          .catch(() => { /* 保留静态背景 */ });
+      };
+      if (img.complete) {
+        if (img.naturalWidth) loaded();
+        else failed();
+      } else {
+        img.addEventListener("load", loaded, { once: true, signal });
+        img.addEventListener("error", failed, { once: true, signal });
+      }
+    }
+  }
+
   function restore() {
+    initBanners();
     const listing = find(), back = traversed;
     traversed = false;
     if (!listing) return;

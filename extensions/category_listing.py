@@ -97,6 +97,35 @@ def render_section_map():
     return f'<script type="application/json" id="gg-sections">{data}</script>'
 
 
+def entry_banner(meta, root=""):
+    banner = meta.get("search_banner")
+    if not isinstance(banner, dict):
+        return ""
+    scene = str(banner.get("scene", ""))
+    if not re.fullmatch(r"[a-z0-9-]+", scene):
+        return ""
+    assets = root + "assets/search/"
+    art, logo = f"{scene}.webp", f"{scene}-logo.webp"
+    if scene == "birch":
+        art, logo = "birch.jpg", "minecraft-logo.png"
+    classes = ["gg-entry__banner"]
+    if banner.get("position") == "right":
+        classes.append("logo-right")
+    if banner.get("shadow") is False:
+        classes.append("no-shadow")
+    width = banner.get("width")
+    style = f' style="width:{width}%"' if type(width) in (int, float) and 0 < width <= 100 else ""
+    return (f'<div class="{" ".join(classes)}" data-scene="{scene}" aria-hidden="true">'
+            f'<img class="gg-entry__art off-glb" loading="lazy" alt="" src="{assets}{art}">'
+            f'<img class="gg-entry__logo off-glb" loading="lazy" alt="" src="{assets}{logo}"{style}></div>')
+
+
+def entry_content(meta, root=""):
+    banner = entry_banner(meta, root)
+    description = "" if banner else f'<p>{escape(str(meta.get("description") or ""))}</p>'
+    return banner, description
+
+
 def render_recent(limit):
     """Newest dated entries across all category folders, for the home page."""
     entries = []
@@ -116,13 +145,13 @@ def render_recent(limit):
         section = escape(section_info.get("title") or relative.parts[0])
         title = escape(str(meta.get("title_full") or meta.get("title") or path.stem))
         url = quote(relative.with_suffix(".html").as_posix())
-        desc = escape(str(meta.get("description") or ""))
+        banner, desc = entry_content(meta)
         day = escape(date.partition("T")[0])
         group = escape(section_info.get("group", "other"))
-        cards.append(f'<div class="blog-post" data-group="{group}">{section_icon(section_info)}'
+        cards.append(f'<div class="blog-post" data-group="{group}">{banner}{section_icon(section_info)}'
                      f'<div class="gg-entry__body"><small class="post-section">{section}'
                      f'<time datetime="{escape(date)}">{day}</time></small>'
-                     f'<h3><a href="{url}">{title}</a></h3><p>{desc}</p></div></div>')
+                     f'<h3><a href="{url}">{title}</a></h3>{desc}</div></div>')
     return ('<div class="category-listing recent-updates"><div data-blog-page="1">'
             + "".join(cards) + '</div></div>')
 
@@ -215,10 +244,11 @@ def render_listing(category):
             f'<a class="gg-tag-chip gg-tag-chip--dense" href="../tags.html#{tag_slug(tag)}">'
             f'{escape(str(tag))}</a>' for tag in meta.get("tags") or []
         )
-        desc = escape(str(meta.get("description") or ""))
-        cards.append(f'<div class="blog-post" data-date="{escape(date)}" data-created="{escape(created)}"><div class="gg-entry__body">'
+        banner, desc = entry_content(meta, "../")
+        cards.append(f'<div class="blog-post" data-date="{escape(date)}" data-created="{escape(created)}">'
+                     f'{banner}<div class="gg-entry__body">'
                      f'<small class="post-section"><time datetime="{escape(date)}">{escape(date.partition(" ")[0])}</time></small>'
-                     f'<h3><a href="{url}">{title}</a></h3><p>{desc}</p>'
+                     f'<h3><a href="{url}">{title}</a></h3>{desc}'
                      f'<div class="post-tags">{tags}</div></div></div>')
     button, panel = render_filter(entries)
     tools = ('<div class="gg-listing__tools"><div class="gg-button-group gg-button-group--s" role="group" aria-label="排序">'

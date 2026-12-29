@@ -39,6 +39,56 @@
     background-color: var(--gg-state-hover);
 }
 
+.category-listing .blog-post:has(> .gg-entry__banner) {
+    flex-wrap: wrap;
+    row-gap: .5rem;
+    align-content: start;
+}
+
+.gg-entry__banner {
+    position: relative;
+    flex: 0 0 100%;
+    aspect-ratio: 3.1;
+    overflow: hidden;
+    border-radius: var(--gg-list-radius);
+    background: var(--gg-surface-container-highest);
+    pointer-events: none;
+}
+
+.gg-entry__banner .gg-entry__art,
+.gg-entry__banner canvas,
+.gg-entry__banner::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gg-entry__banner[data-scene="birch"] .gg-entry__art { object-position: center 90%; }
+
+.gg-entry__banner::after {
+    content: "";
+    background: linear-gradient(28deg, #081817ee, #09191a80 23%, transparent 49%);
+}
+
+.gg-entry__banner .gg-entry__logo {
+    position: absolute;
+    z-index: 1;
+    bottom: 9%;
+    left: 3%;
+    width: 45%;
+    max-width: 94%;
+    max-height: 82%;
+    object-fit: contain;
+    object-position: left bottom;
+    filter: drop-shadow(0 2px 3px #0009);
+}
+
+.gg-entry__banner.logo-right::after { transform: scaleX(-1); }
+.gg-entry__banner.logo-right .gg-entry__logo { left: auto; right: 3%; object-position: right bottom; }
+.gg-entry__banner.no-shadow .gg-entry__logo { filter: none; }
+
 .category-listing .gg-entry__body {
     min-width: 0;
     flex: 1;

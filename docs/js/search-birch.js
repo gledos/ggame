@@ -16,8 +16,8 @@ async function loadImage() {
   }
 }
 
-async function mount(entry, signal) {
-  const art = await (image ??= loadImage());
+async function mount(entry, signal, artwork) {
+  const art = artwork ?? await (image ??= loadImage());
   if (signal.aborted) return;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const reduced = () => motion.matches || document.documentElement.hasAttribute("data-gg-reduce");
@@ -196,8 +196,9 @@ async function mount(entry, signal) {
     update();
   });
   // 关闭时保留最后一帧。再打开时直接在原画布上继续绘制。
-  if (!canvas.parentElement) entry.prepend(canvas);
-  visible = true;
+  if (artwork) artwork.after(canvas);
+  else if (!canvas.parentElement) entry.prepend(canvas);
+  visible = !artwork;
   update();
   size.observe(canvas);
   intersection.observe(canvas);
@@ -210,7 +211,8 @@ async function mount(entry, signal) {
   }, { once: true });
   const flowers = [[164, 563], [181, 537], [422, 535], [471, 542], [804, 456], [1211, 496], [1233, 573], [1282, 490]];
   const cooldown = flowers.map(() => -1);
-  entry.addEventListener("pointermove", (e) => {
+  const target = entry.closest(".blog-post") || entry;
+  target.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse" || reduced()) return;
     const rect = canvas.getBoundingClientRect(), k = W / rect.width;
     const x = (e.clientX - rect.left) * k, y = top + (e.clientY - rect.top) * k;
