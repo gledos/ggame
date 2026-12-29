@@ -52,6 +52,7 @@ import trafilatura
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import footnote as footnote_mod  # noqa: E402
+import box  # noqa: E402
 from box import SCREEN, BoxTab  # noqa: E402
 import sites  # noqa: E402
 from metadata import clean_author, decode_html, fallback_title, guessed_from_domain, is_domain, is_site_itself, missing_fields, site_from_title, url_date
@@ -664,7 +665,7 @@ def check_at_original(url: str, long_link: str, saved_from: list[str]) -> None:
         raise ArchiveMismatch(f"快照对不上：请求的是 {url}，得到的是 {originals[0] if originals else long_link}，没有采用")
 
 
-AT_HOME = "https://archive.ph/"  # 虚拟屏幕里的验证记录按域名保存，不要换
+AT_HOME = box.HOME
 AT_SNAPSHOT = re.compile(r"https?://archive\.[a-z]+/(?:[A-Za-z0-9]{4,6}|\d{4}[\d.\-]+/.+)")
 
 
@@ -699,7 +700,11 @@ def check_at_content(original: str, saved: str) -> str:
 
 
 class CaptchaNeeded(RuntimeError):
-    """要 Lia 做人机验证。不等也不弹通知，由会话在对话里告诉 Lia。"""
+    """要 Lia 做人机验证。不弹通知，由会话在对话里告诉 Lia；这一条先不写脚注，免得漏掉 archive.today。"""
+
+    def __str__(self) -> str:
+        return (f"archive.today 要人机验证，这一条还没有存完。请在对话里告诉 Lia 打开 {SCREEN} 点一次，"
+                "同时在后台用原来的命令加 --wait 重跑，通过后会自动接着存")
 
 
 def at_mementos(url: str) -> list[str]:
@@ -728,10 +733,9 @@ def at_wait(tab: BoxTab, deadline: float) -> tuple[str, dict, bool]:
             continue
         if loading or current == "about:blank" or not steady:
             continue
-        host = urllib.parse.urlsplit(current).hostname
-        if title == host or re.match("Just a moment|请稍候", title):  # 人机验证页的标题只有域名
+        if box.is_captcha(current, title):
             tab.keep()
-            raise CaptchaNeeded(f"要人机验证：请 Lia 打开 {SCREEN} 点一次，然后重新运行")
+            raise CaptchaNeeded()
         if not AT_SNAPSHOT.fullmatch(current):
             if steady < 8:  # 可能还要跳转
                 continue
@@ -1165,6 +1169,8 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
             log(f"archive.today：{source.url}")
             original = "" if gone or not source.body or is_pdf(source.body, source.content_type) else page_text(source.body)
             source.at = at_save(source.url, original, source.notes, fresh=fresh and not gone, existing_only=gone)
+        except CaptchaNeeded:
+            raise
         except ArchiveMismatch as error:
             source.mismatch = True
             source.notes.append(f"archive.today {error}")
@@ -1190,6 +1196,7 @@ def main() -> None:
     parser.add_argument("--zotero-folder", help="Zotero 文件夹（ggame_mac 之下），默认按页面路径")
     parser.add_argument("--skip-at", action="store_true", help="不使用 archive.today")
     parser.add_argument("--fresh", action="store_true", help="不沿用旧快照，直接存新的（检测结果、首页等会变的网页）")
+    parser.add_argument("--wait", action="store_true", help="先等 Lia 通过 archive.today 的人机验证（最多 12 小时）再存，放在后台运行")
     parser.add_argument("--window", action="store_true", help="无窗口 Chrome 读不到正文时，改用 agent-browser 的窗口（会打断正在用电脑的人）")
     parser.add_argument("--no-qwen", action="store_true", help="不使用本地 Qwen")
     parser.add_argument("--related", action="store_true", help="输出「相关链接」提示框里的一行，而不是脚注")
@@ -1197,6 +1204,8 @@ def main() -> None:
     mode.add_argument("--zotero-only", action="store_true", help="只下载原文和附件存进 Zotero 并生成脚注，不查找或提交网络存档")
     mode.add_argument("--no-zotero", action="store_true", help="只存档和核对，不写 Zotero、不生成脚注（测试用）")
     args = parser.parse_args()
+    if args.wait:
+        box.wait()
 
     if not args.no_zotero:
         footnote_mod.open_zotero()  # 先确认能用，免得存完档才发现写不进去
@@ -1210,7 +1219,11 @@ def main() -> None:
     attachments = [Source(readable_url(u), title) for u, title in zip(args.attach, args.attach_title + [""] * len(args.attach))]
     try:
         for source in [main_source, *attachments]:
-            process(source, keys, qwen, args.skip_at, args.fresh, args.window)
+            try:
+                process(source, keys, qwen, args.skip_at, args.fresh, args.window)
+            except CaptchaNeeded as error:
+                print(f"archive.py: {error}", file=sys.stderr)
+                sys.exit(3)
         guess_metadata(main_source, qwen)
         for source in attachments:
             source.author = source.author or main_source.author

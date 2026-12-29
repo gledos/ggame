@@ -31,7 +31,7 @@ class ReuseSnapshot(unittest.TestCase):
     def download(_source, _window=False):
         return False
 
-    def run_process(self, existing, verdicts, save=NEW, failures=None, policy=("可", "可"), **options):
+    def run_process(self, existing, verdicts, save=NEW, failures=None, policy=("可", "可"), at=None, **options):
         """verdicts：快照网址 → 核对结论。"""
         self.source = archive.Source(URL, "", "", "", "")
         self.source.body, self.source.content_type = b"original", "text/html"
@@ -41,7 +41,7 @@ class ReuseSnapshot(unittest.TestCase):
               patch.object(archive.footnote_mod, "policy_entry", return_value=(*policy, "")),
               patch.object(archive, "ia_existing", side_effect=[existing]),
               patch.object(archive, "ia_save", side_effect=[save]) as self.save,
-              patch.object(archive, "at_save", return_value=("long", "short")) as self.at,
+              patch.object(archive, "at_save", return_value=("long", "short"), side_effect=at) as self.at,
               patch.object(archive, "at_mementos", return_value=[]),
               patch.object(archive.time, "sleep"),
               patch.object(archive, "fetch", side_effect=self.fake_fetch(raw, failures or {})),
@@ -153,6 +153,10 @@ class ReuseSnapshot(unittest.TestCase):
                 with self.assertRaises(archive.urllib.error.HTTPError):
                     archive.fetch(url)
         self.assertEqual(seen, [archive.ARCHIVE_UA, archive.UA])
+
+    def test_captcha_is_not_swallowed(self):
+        with self.assertRaises(archive.CaptchaNeeded):
+            self.run_process([], {NEW: BAD}, at=archive.CaptchaNeeded())
 
     def test_mac_window_only_when_asked(self):
         for window in (False, True):

@@ -59,6 +59,12 @@ def main():
             elif act == "keep":  # 停在验证页：留一个标签页给 Lia，多的关掉
                 keep = page["id"] in waiting() and len(waiting()) == 1
                 result = "ok"
+            elif act == "alone":  # 关掉别的停在验证页的标签页，Lia 只要看这一个
+                for other in waiting():
+                    if other != page["id"]:
+                        ask(f"/json/close/{other}")
+                call("Page.bringToFront")  # 只是虚拟屏幕里的前后，和 Mac 无关
+                result = "ok"
             print(json.dumps(result), flush=True)
     finally:
         if not keep:
