@@ -36,7 +36,7 @@ website 即网站，一些网站相关的内容会被收录到此版块（文件
 2017年3月23日，运营了 18 年的搜狐社区宣布将于 4月20日 关闭，提醒用户自行保存主帖和礼物箱等资料。
 关停前登录社区、浏览公告帖的用户还能领到一枚「搜狐社区纪念勋章」。[^36161] 4月20日，[月光博客](月光博客.md) 在 [Twitter](Twitter.md) 上记录了搜狐社区的关停。[^38720]
 
-[^36161]: 《[搜狐社区发布停止服务公告](https://www.36kr.com/newsflashes/3277567836161)》, 36氪, 2017-03-23.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20261221122406/https://www.36kr.com/newsflashes/3277567836161)）
+[^36161]: 《[搜狐社区发布停止服务公告](https://www.36kr.com/newsflashes/3277567836161)》, 36氪, 2017-03-23.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20261221122413/https://www.36kr.com/newsflashes/3277567836161)）
 
 [^38720]: 月光博客, 「[运营18年的搜狐社区今日关停，搜狐社区建立于1999年……](https://twitter.com/williamlong/status/855240487179038720)」, Twitter, 2017-04-20.（参照 2026-12-21, [Internet Archive](https://web.archive.org/web/20210805052102/https://twitter.com/williamlong/status/855240487179038720)）
 
