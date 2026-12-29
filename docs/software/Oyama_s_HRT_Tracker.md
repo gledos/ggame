@@ -114,7 +114,7 @@ Kira HRT Tracker 的界面和思路分叉自 Oyama's HRT Tracker，可以导入�
 
 [^pr412]: SmirnovaOyama, *[feat: maintained by everyone on this planet, fork and run your own by SmirnovaOyama · Pull Request #412 · SmirnovaOyama/Oyama-s-HRT-Tracker](https://github.com/SmirnovaOyama/Oyama-s-HRT-Tracker/pull/412)*, GitHub, 2026-12-28.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261229114834/https://github.com/SmirnovaOyama/Oyama-s-HRT-Tracker/pull/412)）
 
-[^pr414]: SmirnovaOyama, *[docs: remove the deployment guides by SmirnovaOyama · Pull Request #414 · SmirnovaOyama/Oyama-s-HRT-Tracker](https://github.com/SmirnovaOyama/Oyama-s-HRT-Tracker/pull/414)*, GitHub, 2026-12-28.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261229114823/https://github.com/SmirnovaOyama/Oyama-s-HRT-Tracker/pull/414)）
+[^pr414]: SmirnovaOyama, *[docs: remove the deployment guides by SmirnovaOyama · Pull Request #414 · SmirnovaOyama/Oyama-s-HRT-Tracker](https://github.com/SmirnovaOyama/Oyama-s-HRT-Tracker/pull/414)*, GitHub, 2026-12-29.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261229114823/https://github.com/SmirnovaOyama/Oyama-s-HRT-Tracker/pull/414)）
 
 [^irouk]: SmirnovaOyama, *[GitHub - SmirnovaOyama/journal-mahiro-uk: Harm-reduction reference and dose journal](https://github.com/SmirnovaOyama/journal-mahiro-uk)*, GitHub, 2026-11-25.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261229114837/https://github.com/SmirnovaOyama/journal-mahiro-uk)）
 
