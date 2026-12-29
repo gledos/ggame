@@ -724,7 +724,7 @@ class ChromeTab:
         """是否还在加载，现在的网址和标题。"""
         return tuple(json.loads(self._run("state")))
 
-    def html(self, wait: float = 10) -> str:
+    def html(self, wait: float = 30) -> str:
         path = Path(self._folder.name).resolve() / f"{time.time_ns()}.html"
         self._run("save", str(path))
         size, deadline = -1, time.time() + wait
@@ -1158,6 +1158,11 @@ def ia_keeps_failing(url: str) -> bool:
     return len(failed) >= IA_FAILURES
 
 
+def readable_url(url: str) -> str:
+    """酷安动态的网页版只写着「请用酷安手机APP扫码查看详情」，换成能看到正文的 Coolapk1s；其它网址不变。"""
+    return re.sub(r"^https?://(?:www\.)?coolapk(?:1s)?\.com/feed/(\d+).*", r"https://www.coolapk1s.com/feed/\1", url)
+
+
 def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh: bool = False) -> None:
     gone = download_original(source)
     if keys is None:  # --zotero-only 也跳过旧快照查询，包括推文。
@@ -1261,8 +1266,8 @@ def main() -> None:
     qwen = Qwen({} if args.no_qwen else load_env("archive.env"))
     accessed = dt.date.today().isoformat()
 
-    main_source = Source(args.url, args.title, args.author, args.site, args.date)
-    attachments = [Source(u, title) for u, title in zip(args.attach, args.attach_title + [""] * len(args.attach))]
+    main_source = Source(readable_url(args.url), args.title, args.author, args.site or ("酷安" if "coolapk1s.com/feed/" in readable_url(args.url) else ""), args.date)
+    attachments = [Source(readable_url(u), title) for u, title in zip(args.attach, args.attach_title + [""] * len(args.attach))]
     try:
         for source in [main_source, *attachments]:
             process(source, keys, qwen, args.skip_at, args.fresh)
