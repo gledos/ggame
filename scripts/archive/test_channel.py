@@ -53,18 +53,19 @@ class Channel(unittest.TestCase):
             bot.return_value.channel = "@test"
             telegram.main()
 
-    def test_public_copy_never_uses_the_login(self):
-        self.queue(source=self.source(body=HTML.replace("<p>", "<p>我的账号名").encode()))
-        self.browser.assert_called_once_with(embed=True)  # 不带 Cookie
-        self.assertIs(self.snapshot.call_args.kwargs["insertSingleFileComment"], False)
+    def test_login_copy_is_the_last_resort(self):
+        mine = HTML.replace("<p>", "<p>我的账号名").encode()
+        self.queue(source=self.source(body=mine))
+        self.browser.assert_called_once_with(embed=True)
         self.assertNotIn("我的账号名", Path(channel_queue.every()[0]["file"]).read_text(encoding="utf-8"))
+        self.queue(saved="<!DOCTYPE html><html><body>请登录</body></html>", source=self.source(body=mine))
+        self.assertEqual(Path(channel_queue.every()[0]["file"]).read_bytes(), mine)
 
-    def test_login_only_page_gets_no_file(self):
-        for saved in ("<!DOCTYPE html><html><body>请登录</body></html>", HTML.replace(TEXT, "推荐阅读另外一些完全无关的文章，看看大家在说什么。" * 8)):
-            source = self.queue(saved=saved)
-            self.assertEqual(channel_queue.every(), [])
-            self.assertIn("没有可以发到频道的单页文件", source.notes[-1])
-        source = self.source()
+    def test_nothing_readable_gets_no_file(self):
+        source = self.queue(saved="", source=self.source(body=None))
+        self.assertEqual(channel_queue.every(), [])
+        self.assertIn("没有可以发到频道的单页文件", source.notes[-1])
+        source = self.source(body=None)
         source.url = "https://weibo.com/1/A"  # telegram.py 自己能取正文，照样列入
         self.queue(saved="", source=source)
         self.assertEqual(channel_queue.every()[0]["file"], "")
@@ -74,8 +75,6 @@ class Channel(unittest.TestCase):
         with patch.object(archive, "public_page", side_effect=[b"<!DOCTYPE html><html><body>Just a moment</body></html>", HTML.encode()]) as page:
             self.assertEqual(archive.public_copy(source), (HTML.encode(), ".html"))
             self.assertEqual(page.call_args_list[1].args, (URL, source.body, "text/html"))
-        with patch.object(archive, "public_page", side_effect=[b""]):  # 登录后得到的 body 不能拿来公开
-            self.assertEqual(archive.public_copy(self.source())[0], b"")
 
     def test_lazy_images_are_loaded_and_scripts_dropped(self):
         page = archive.still_page(b'<script>go()</script><img class="a" src="blank.gif" data-src="/real.jpg"><img src="/b.jpg" loading="lazy" srcset="x 2x">')

@@ -363,8 +363,7 @@ def public_page(url: str, body: bytes = b"", content_type: str = "") -> bytes:
 def public_copy(source: Source) -> tuple[bytes, str]:
     """可以公开的单页文件和扩展名；没有时返回空内容和原因。
 
-    手上的 source.body 可能是登录后打开的，里面有账号名、头像，所以另开一个没登录的会话重新存。
-    这样被网站拦住、而 body 是不带账号直接下载的，就用 body。"""
+    先用没登录的会话重新存，图片更全；存不成就用手上的 body，登录后打开的也可以（Lia 说账号名露出来没关系）。"""
     if source.body and is_pdf(source.body, source.content_type):
         return source.body, ".pdf"  # PDF 都是不带账号直接下载的
     original, why = page_text(source.body) if source.body else "", ""
@@ -381,6 +380,8 @@ def public_copy(source: Source) -> tuple[bytes, str]:
             why = "没登录时看到的和存下的原文对不上"
         else:
             return body, ".html"
+    if source.body and not source.plain:
+        return source.body, ".html"
     return b"", why
 
 
