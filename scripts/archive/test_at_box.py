@@ -76,7 +76,9 @@ class ArchiveToday(unittest.TestCase):
 
     tries = 1
 
-    def save(self, *visits, original=TEXT, mementos=("https://archive.md/2023/x",), **options):
+    def save(self, *visits, original=TEXT, mementos=None, **options):
+        if mementos is None:  # 一上来就在存新的，说明以前没有
+            mementos = () if "/wip/" in visits[0][0][0] else ("https://archive.md/2023/x",)
         self.tab, self.notes = FakeTab(*visits), []
         with (patch.object(archive, "BoxTab", return_value=self.tab) as self.box, patch.object(archive.time, "sleep"),
               patch.object(archive, "log"), patch.object(archive, "at_mementos", return_value=list(mementos)),
@@ -156,7 +158,7 @@ class ArchiveToday(unittest.TestCase):
 
     def test_gone_page_only_looks_for_old_snapshots(self):
         self.save([(f"{HOME}20230102030405/{URL}", "新闻", OLD)], original="", existing_only=True)
-        self.assertEqual(self.tab.opened, [f"{HOME}newest/{URL}"])
+        self.assertEqual(self.tab.opened, [f"{HOME}2023/x"])
         self.assertIn("2023.01.02", self.notes[0])
         with self.assertRaisesRegex(RuntimeError, "没有找到旧快照"):
             self.save([(f"{HOME}newest/{URL}", "没有结果", "")], original="", existing_only=True)
@@ -166,7 +168,7 @@ class ArchiveToday(unittest.TestCase):
 
     def test_previous_page_is_not_taken(self):
         with self.assertRaisesRegex(RuntimeError, "对不上"):
-            self.save([(HOME + "AbCdE", "新闻", OLD)])
+            self.save([(HOME + "AbCdE", "新闻", OLD)], mementos=())
 
     def test_rejects_other_pages_and_error_pages(self):
         with self.assertRaises(archive.ArchiveMismatch):
@@ -191,13 +193,64 @@ class ArchiveToday(unittest.TestCase):
         self.assertEqual(len(self.tab.opened), 3)
         self.assertIs(self.remember.call_args.args[2], False)
 
+    def test_other_pages_are_only_looked_up_before_saving(self):
+        def run(*visits, mementos=("x",)):
+            self.tab, plans = FakeTab(*visits), [None, (1, "")]
+            with (patch.object(archive, "BoxTab", return_value=self.tab), patch.object(archive.time, "sleep"), patch.object(archive, "log"),
+                  patch.object(archive, "at_mementos", return_value=list(mementos)), patch.object(archive, "survey") as survey,
+                  patch.object(archive.sites, "at_plan", side_effect=lambda _: plans.pop(0)), patch.object(archive.sites, "remember")):
+                archive.at_save(URL, TEXT, [])
+            return survey.call_count
+        good = [(HOME + "OldOn", "新闻", saved("OldOn"))]
+        self.assertEqual(run(good), 0)
+        new = [(HOME + "wip/AbCdE", "", ""), (HOME + "AbCdE", "新闻", saved())]
+        self.assertEqual(run([(HOME + "OldOn", "新闻", OLD)], new), 1)
+        self.assertEqual(run(new, mementos=()), 1)
+
+    def test_empty_address_falls_back_to_the_old_copy(self):
+        empty = [(HOME + "AbCdE", "", "<html><body><h1>Not Found (yet?)</h1></body></html>")]
+        links = self.save([(HOME + "OldOn", "新闻", OLD)], [(HOME + "wip/AbCdE", "", ""), *empty], *[empty] * 4)
+        self.assertEqual(links[1], "https://archive.today/OldOn")
+        self.assertIn(HOME + "AbCdE", self.notes[-1])
+        links = self.save([(HOME + "wip/AbCdE", "", ""), *empty], [(HOME + "AbCdE", "新闻", saved())], mementos=())
+        self.assertEqual(links[1], "https://archive.today/AbCdE")  # 晚一点才出来
+
+    def test_older_copy_is_used_when_the_newest_is_an_empty_shell(self):
+        shell = [(HOME + "NewOn", "", saved("NewOn", text="知乎，让每一次点击都充满意义 —— 欢迎来到知乎，发现问题背后的世界。\n0%\n10%"))]
+        old = [(HOME + "OldOn", "新闻", saved("OldOn", "2024.01.02-030405"))]
+        links = self.save(shell, old, original=TEXT * 9, mementos=("https://archive.md/1/x", "https://archive.md/3/x"))
+        self.assertEqual(links[1], "https://archive.today/OldOn")
+        self.assertEqual(self.tab.opened, [HOME + "3/x", HOME + "1/x"])
+        self.assertEqual(self.notes, [])
+
+    def test_copy_from_today_is_not_submitted_again(self):
+        now = archive.dt.datetime.now(archive.dt.UTC).strftime("%Y.%m.%d-%H%M%S")
+        links = self.save([(HOME + "NowOn", "新闻", saved("NowOn", now, text="完全不同的内容，讲的是另外一件事情。" * 9))])
+        self.assertEqual((links[1], len(self.tab.opened), len(self.notes)), ("https://archive.today/NowOn", 1, 1))
+
+    def test_rate_limited_lookup_reads_the_list_instead(self):
+        with patch.object(archive, "fetch", return_value=(b"<h1>Too Many Requests</h1>", "text/html")), self.assertRaises(OSError):
+            archive.at_mementos(URL)
+        listing = "".join(f'<a href="{HOME}{code}">{text}</a>' for code, text in
+                          (("OldOn", "18 May 2022 20:31"), ("NewOn", "code 403<br>29 Dec 2026 08:04"), ("OldOn", "标题"), ("HelpX", "说明")))
+        self.assertEqual(archive.copies(listing), [HOME + "OldOn"])
+        self.tab = FakeTab([(HOME + URL, "列表", listing)], [(HOME + "OldOn", "新闻", saved("OldOn"))])
+        with (patch.object(archive, "BoxTab", return_value=self.tab), patch.object(archive.time, "sleep"), patch.object(archive, "log"),
+              patch.object(archive, "at_mementos", side_effect=OSError("太频繁")), patch.object(archive.sites, "at_plan", return_value=(0, "停手"))):
+            self.assertEqual(archive.at_save(URL, TEXT, [])[1], "https://archive.today/OldOn")
+
+    def test_error_code_in_the_site_list_counts_as_blocked(self):
+        html = (f'<html><body><div id="row0"><a href="{HOME}Ab001"><div>code 403</div><div>28 Dec 2026 07:13</div></a>'
+                f'<a href="{HOME}Ab001">问题 - 知乎</a><a href="{HOME}https://a.org/1">https://a.org/1</a></div></body></html>')
+        self.assertEqual(archive.tally(archive.listed(html), archive.dt.date(2026, 12, 29))["bad"], 1)
+
     def test_hopeless_site_is_not_submitted(self):
         self.tries = 0
         with self.assertRaises(RuntimeError):
             self.save(mementos=())
         self.box.assert_not_called()
         self.assertEqual(self.save([(HOME + "OldOn", "新闻", saved("OldOn"))])[1], "https://archive.today/OldOn")
-        self.assertIn("/newest/", self.tab.opened[0])
+        self.assertIn("/2023/x", self.tab.opened[0])
 
     def test_listing_is_counted(self):
         def row(n, title, page, day="28 Dec 2026"):
@@ -227,7 +280,7 @@ class ArchiveToday(unittest.TestCase):
     def test_old_snapshot_is_kept_when_the_new_one_is_blocked(self):
         links = self.save([(HOME + "OldOn", "新闻", OLD)], [(HOME + "wip/AbCdE", "", ""), (HOME + "AbCdE", "新闻", saved(text="请稍候"))])
         self.assertEqual(links[1], "https://archive.today/OldOn")
-        self.assertIn("沿用那份旧快照", self.notes[-1])
+        self.assertIn("沿用旧快照", self.notes[-1])
 
     def test_page_text_leaves_out_scripts(self):
         self.assertNotIn("hidden", archive.at_page(saved())["text"])

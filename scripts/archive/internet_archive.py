@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import concurrent.futures
 import gzip
 import json
 import re
@@ -10,6 +11,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import images
 import sites
 from download import ascii_url, fetch, log, open_direct_first
 from sites import SiteRefused
@@ -127,6 +129,30 @@ def fetch_new_snapshot(archive_url: str, waits: tuple[int, ...] = (5, 10, 20, 30
             log(f"  快照还没就绪，{wait} 秒后重取")
             time.sleep(wait)
     raise SnapshotUnreachable("已经存好，但暂时取不到，没有核对正文")
+
+
+def lost_images(archive_url: str, body: bytes, new: bool = False) -> tuple[int, int]:
+    """抽查正文里的图，返回 (缺了几张, 查了几张)。只有明确的 404 才算缺，忙的时候取不到的不算。"""
+    _, _, _, _, stamp, page = archive_url.split("/", 5)
+    links = images.in_article(body, page)
+    links = links if len(links) <= 3 else [links[0], links[len(links) // 2], links[-1]]
+
+    def lost(link: str) -> bool | None:
+        for wait in (10, 0) if new else (0,):  # 刚存的图可能还没就绪，隔一会儿再查一次
+            try:
+                fetch(f"https://web.archive.org/web/{stamp}im_/{ascii_url(link)}", tries=1, timeout=8)
+                return False
+            except urllib.error.HTTPError as error:
+                if error.code != 404:
+                    return None
+            except OSError:
+                return None
+            time.sleep(wait)
+        return True
+
+    with concurrent.futures.ThreadPoolExecutor(3) as pool:
+        answers = [answer for answer in pool.map(lost, links) if answer is not None]
+    return sum(answers), len(answers)
 
 
 def ia_raw(archive_url: str) -> str:

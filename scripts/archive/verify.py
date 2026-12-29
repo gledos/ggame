@@ -61,12 +61,20 @@ class Qwen:
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "temperature": 0,
             "reasoning_effort": "none",
+            "max_tokens": 500,  # 只要一句话；不限的话偶尔会输出个没完
         }
-        request = urllib.request.Request(self.base + "/chat/completions", data=json.dumps(body).encode(), headers=self._headers())
-        with LOCAL.open(request, timeout=300) as response:
-            content = json.load(response)["choices"][0]["message"]["content"] or ""
-        content = re.sub(r"<think>.*?</think>", "", content, flags=re.S).strip()
-        return json.loads(content[content.find("{"): content.rfind("}") + 1])
+        # 普通模式在标题里有引号时会写坏 JSON，偶尔也会空着，坏了就换 JSON 模式再问一次
+        for extra in ({}, {"response_format": {"type": "json_object"}}):
+            request = urllib.request.Request(self.base + "/chat/completions", data=json.dumps(body | extra).encode(), headers=self._headers())
+            with LOCAL.open(request, timeout=60) as response:
+                content = json.load(response)["choices"][0]["message"]["content"] or ""
+            content = re.sub(r"<think>.*?</think>", "", content, flags=re.S).strip()
+            try:
+                return json.loads(content[content.find("{"): content.rfind("}") + 1])
+            except ValueError:
+                if extra:
+                    raise
+        raise ValueError("Qwen 没有回答")
 
     def close(self) -> None:
         """服务常驻，不需要关闭。"""
@@ -107,9 +115,10 @@ def verify(original: bytes | None, snapshot: bytes, content_type: str, qwen: Qwe
         ratio = coverage(orig_text, snap_text)
         if ratio >= 0.85 and len(normalize(snap_text)) >= 150:  # 很短又一样的，可能两边都是验证页，交给 Qwen 看
             return Verdict("ok", f"正文覆盖 {ratio:.0%}")
-        if ratio < 0.4:
+        if ratio < 0.4 and len(normalize(orig_text)) >= 200:
             return Verdict("incomplete", f"正文覆盖只有 {ratio:.0%}")
-        reason = f"正文覆盖 {ratio:.0%}"
+        # 只读到一两行的，常是没认出正文、读成了导航和推荐，不能单凭它否定快照
+        reason = f"正文覆盖 {ratio:.0%}" + ("，但现在的网页只读到很少的文字" if ratio < 0.4 else "")
     else:
         reason = "现在的网页读不到正文，无法对照"
 

@@ -138,6 +138,18 @@ class Channel(unittest.TestCase):
         self.assertEqual(footnote.add_telegram(self.page, URL, "https://t.me/test/1"), "")
         self.assertEqual(self.page.read_text(encoding="utf-8"), before)
 
+    def test_lost_images_add_a_second_copy(self):
+        line = f"[^a]: 《[题]({URL})》.（参照 2026-12-29, [Archive Today](https://archive.today/1/x), [Zotero](https://z.org/1)）\n"
+        self.page.write_text(line, encoding="utf-8")
+        source = self.source()
+        source.at, source.lost = ("long", "short"), "archive.today 漏了 2 张图"
+        self.queue(source=source)
+        self.assertEqual(channel_queue.every()[0]["why"], source.lost)
+        for _ in range(2):  # 重跑不会再加一次
+            footnote.add_telegram(self.page, URL, "https://t.me/test/1", beside=True)
+        self.assertIn("[Zotero](https://z.org/1), [Telegram 转存](https://t.me/test/1)）", self.page.read_text(encoding="utf-8"))
+        self.assertEqual(self.page.read_text(encoding="utf-8").count("t.me/test/1"), 1)
+
     def test_new_footnote_keeps_the_note(self):
         data = {"url": "https://weibo.com/1/A", "title": "题", "accessDate": "2026-12-29"}
         child = [{"title": "Telegram 转存", "linkMode": "linked_url", "url": "https://t.me/test/1"}]

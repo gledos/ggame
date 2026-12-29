@@ -75,6 +75,12 @@ def url_date(url: str) -> str:
     return ""
 
 
+def published_date(page: str) -> str:
+    """网页头部明确写着的首次发布时间（中国政府网等）。"""
+    match = re.search(r'<meta name="?firstpublishedtime"? content="?(\d{4}-\d\d-\d\d)', page, re.I)
+    return date_value(match[1]) if match else ""
+
+
 def citation(line: str):
     """只识别带参照日期、原文链接在前的脚注和相关链接。"""
     line = re.sub(r"^\s*(?:\[\^[^\]]+\]:|>\s*\+)\s*", "", line, count=1)
@@ -109,6 +115,8 @@ def valid_name(value: str) -> bool:
 
 def clean_author(value: str) -> str:
     """去掉作者名前的「作者：」「文／」等标示。识别库会把有的冒号改成分号。"""
+    if re.match(r"\s*(?:责任编辑|责编|编辑|校对|审核)\s*[:：;；/／]", value):
+        return ""  # 编辑不是作者
     return re.sub(r"^\s*(?:(?:本文)?作者|记者|撰文|文)\s*[:：;；/／]\s*", "", value).strip()
 
 

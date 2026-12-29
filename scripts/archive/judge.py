@@ -15,13 +15,14 @@ BLOCK_MARKERS = (
     "环境异常", "完成验证", "请完成验证", "安全验证", "人机验证", "验证码", "请登录", "登录后查看", "扫码登录", "阅读权限", "没有权限",
     "captcha", "are you a robot", "verify you are human", "just a moment", "access denied",
     "正在进行安全检测",  # 36氪
+    "blocked by network security",  # Reddit
     "安全风控策略", "request was rejected",  # 哔哩哔哩 412
     "请求存在异常", "当前网络存在风险", "当前笔记暂时无法浏览",  # 知乎、小红书
     "请稍候", "請稍候", "sign in to continue", "log in to continue", "enable javascript", "403 forbidden", "404 not found",
 )
 
-GONE_TITLE = re.compile(r"\W*(?:(?:404|error|出错了?|抱歉|对不起|[您你]访问的|该|此)\W*)*(?:条目|页面|网页|文章|内容|帖子|主题|视频|page)?\s*"
-                        r"(?:不存在|未找到|没有找到|已被删除|已删除|not found|404)\W*(?:\s*[-_|–—·].*)?", re.I)
+GONE_TITLE = re.compile(r"\W*(?:(?:404|error|出错了?|很?抱歉|对不起|[您你](?:要)?访问的|该|此)\W*)*(?:条目|页面|网页|文章|内容|帖子|主题|视频|page)?\s*"
+                        r"(?:(?:不存在|未找到|没有找到|已被删除|已删除|not found|404)(?:或者?|、|/)?)+\W*(?:\s*[-_|–—·].*)?", re.I)
 
 
 def normalize(text: str) -> str:
@@ -42,7 +43,13 @@ def coverage(original: str, snapshot: str) -> float:
 def page_text(body: bytes) -> str:
     # 有的网页（中国政府网的页头）中途多写了 </html>，解析器读到那里就停，正文全丢；这两种结束标签本来就可以省略
     html = re.sub(r"(?i)</(?:html|body)\s*>", "", decode_html(body))
-    return trafilatura.extract(html, include_comments=False, include_tables=True, favor_recall=True) or ""
+    text = trafilatura.extract(html, include_comments=False, include_tables=True, favor_recall=True) or ""
+    # 微信的短文没有标题，全文写在 og:title 里，由脚本显示；识别库只读到「微信扫一扫」之类
+    if len(normalize(text)) < 200 and "mp.weixin.qq.com" in html:
+        short = re.search(r'<meta property="?og:title"? content="([^"]{60,})"', html)
+        if short:
+            return unescape(short[1]).replace("\\n", "\n")
+    return text
 
 
 def is_pdf(body: bytes, content_type: str) -> bool:
@@ -75,8 +82,14 @@ def youtube_video(html: str) -> dict:
 
 def looks_gone(body: bytes | None) -> bool:
     """网站正常返回，标题却写着「条目不存在」「Page not found」：原来的内容已经不在了。"""
-    title = re.search(r"<title[^>]*>([^<]*)</title>", decode_html(body), re.I) if body and body[:5] != b"%PDF-" else None
-    return bool(title and GONE_TITLE.fullmatch(unescape(title[1]).strip()))
+    if not body or body[:5] == b"%PDF-":
+        return False
+    html = decode_html(body)
+    # 有的网站（国家新闻出版署）<title> 只写站名，提示写在正文里；识别库会把它当成文章标题
+    titles = [unescape(t) for t in re.findall(r"<title[^>]*>([^<]*)</title>", html, re.I)[:1]]
+    if re.search("不存在|未找到|没有找到|删除|not found|404", html, re.I) and (meta := trafilatura.extract_metadata(html)):
+        titles.append(meta.title or "")
+    return any(GONE_TITLE.fullmatch(title.strip()) for title in titles)
 
 
 def is_shell(body: bytes | None, content_type: str) -> bool:

@@ -12,6 +12,7 @@ from pathlib import Path
 
 from chrome import ChromeError, HeadlessTab, cookie_hosts, headless_page, login_url, read_cookies
 from download import ascii_url, log
+import images
 from judge import looks_blocked, normalize, page_text
 from machine_lock import browser_env, machine_lock
 
@@ -128,6 +129,8 @@ def singlefile_snapshot(tab: BrowserTab | HeadlessTab, **options) -> bytes:
     script = (library.read_text(encoding="utf-8") + "\n;(async () => (await singlefile.getPageData("
               + json.dumps(SINGLEFILE_OPTIONS | options) + ")).content)()")
     try:
+        with contextlib.suppress(OSError, RuntimeError, subprocess.TimeoutExpired):
+            tab.eval(images.LOAD, timeout=30)
         content = tab.eval(script, timeout=300)
     except (OSError, RuntimeError, subprocess.TimeoutExpired):
         return b""
