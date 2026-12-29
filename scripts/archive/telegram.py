@@ -8,13 +8,10 @@
     uv run scripts/archive/telegram.py 原网址 [--dry-run] [--author 作者] [--date 2026-12-28]
 
 --dry-run 只解析、下载并预览，不发送。同一网址发过就直接给出原来的消息网址，要再发一次加 --force。
-小红书只认带 xsec_token 的链接（App 或网页上复制的完整链接），登录也打不开不带参数的。只有普通链接时加
---search 笔记标题，脚本搜索后从结果里找出同一条笔记的完整链接。发到频道的网址会去掉这些参数。
-知乎、NGA 和小红书搜索需要登录，运行时从本机 Chrome 读取这个网站的 Cookie，钥匙串会询问；Cookie 不写文件、不显示。
+小红书只认带 xsec_token 的链接（App 或网页上复制的完整链接），登录也打不开不带参数的。发到频道的网址会去掉这些参数。
+小红书不用 Lia 的账号，也不读它的 Cookie：它警告过第三方脚本。知乎、NGA 需要登录，运行时从本机 Chrome 读取这个网站的 Cookie，钥匙串会询问；Cookie 不写文件、不显示。
 两种网络存档都没存成的来源由 archive.py 列入待发清单（--queue 列出，--discard 去掉）。上面列的网站照常发正文和图片，
 其它网站发没登录时存下的单页文件。清单里的要先 --dry-run 给 Lia 看过才能发，发完自动写进 Zotero 和条目的脚注。
-
-小红书搜索用正式版 Chrome 的无窗口临时会话：agent-browser 的测试版 Chrome 不信任小红书的证书（2026-12-28）。
 
 本机设置（主文件夹 .secrets/telegram.env）：
     TOKEN_FILE   含 bot 密钥的文件，里面有一行 TELEGRAM_BOT_TOKEN=…
@@ -187,43 +184,6 @@ def author_and_date(raw: dict) -> tuple[str, str]:
 
 def needs_token(url: str) -> bool:
     return any(on_site(url, domain) for domain in ("xiaohongshu.com", "rednote.com")) and "xsec_token=" not in url
-
-
-def pick_note(links: list[str], note: str) -> str:
-    """从搜索结果的链接里找出同一条笔记，返回带 xsec_token 的网址。"""
-    for link in links:
-        parts = urllib.parse.urlsplit(link)
-        token = urllib.parse.parse_qs(parts.query).get("xsec_token")
-        if parts.path.rstrip("/").endswith("/" + note) and token:
-            query = urllib.parse.urlencode({"xsec_token": token[0], "xsec_source": "pc_search"})
-            return f"https://www.xiaohongshu.com/explore/{note}?{query}"
-    return ""
-
-
-def search_links(title: str, note: str) -> list[str]:
-    """登录状态下搜索标题，返回结果里的笔记链接。"""
-    cookies = chrome_cookies((".xiaohongshu.com", "www.xiaohongshu.com"))
-    if "web_session" not in cookies:
-        fail("Chrome 里没有登录小红书。")
-    links: list[str] = []
-    with chrome_page("小红书搜索页", cookies, ".xiaohongshu.com") as page:
-        page.goto("https://www.xiaohongshu.com/search_result?keyword=" + urllib.parse.quote(title),
-                  wait_until="domcontentloaded", timeout=30000)
-        for _ in range(8):
-            page.wait_for_timeout(1500)
-            links = page.evaluate("[...document.querySelectorAll('a[href*=\"xsec_token=\"]')].map(a => a.href)")
-            if pick_note(links, note):
-                break
-    return links
-
-
-def search_note(url: str, title: str) -> str:
-    note = urllib.parse.urlsplit(url).path.rstrip("/").rsplit("/", 1)[-1]
-    if not re.fullmatch(r"[0-9a-f]{24}", note):
-        fail("网址里没有小红书笔记编号。")
-    links = search_links(title, note)
-    return pick_note(links, note) or fail(
-        f"搜到 {len(links)} 个链接，没有这条笔记。换个更准确的标题再试，也可能已经删除，或登录已经过期。")
 
 
 def drop_link_cards(status: dict, known: set[str]) -> None:
@@ -853,7 +813,6 @@ def wait_and_retry(bot: Bot) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="把一个网页的正文、图片和视频转存到 Telegram 频道。")
     parser.add_argument("url", nargs="?", help="原网址")
-    parser.add_argument("--search", metavar="标题", help="小红书普通链接：用标题搜索出带 xsec_token 的链接")
     parser.add_argument("--title", help="覆盖标题")
     parser.add_argument("--author", help="覆盖作者")
     parser.add_argument("--date", help="覆盖发布日期")
@@ -892,9 +851,7 @@ def main() -> None:
     if item and not item["previewed"] and not args.dry_run:
         fail("这一条还没有预览。先加 --dry-run，给 Lia 看过、同意了再发。")
     if needs_token(args.url):
-        if not args.search:
-            fail("小红书要用带 xsec_token 的完整链接；只有普通链接时加 --search 笔记标题。")
-        args.url = search_note(args.url, args.search)
+        fail("小红书要用带 xsec_token 的完整链接，请在 App 或网页上复制。")
     with tempfile.TemporaryDirectory(prefix="ggame-telegram-") as folder:
         post = parse(args.url, item, Path(folder))
         for name in ("title", "author", "date"):

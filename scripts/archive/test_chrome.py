@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["trafilatura>=2.0", "ruamel.yaml>=0.18"]
+# dependencies = ["trafilatura>=2.0", "cryptography>=45", "ruamel.yaml>=0.18"]
 # ///
 """离线运行：uv run scripts/archive/test_chrome.py"""
 import contextlib
@@ -47,6 +47,14 @@ class HeadlessFetch(unittest.TestCase):
         self.assertEqual(self.fetch(LOGIN, cookies=()), b"")
         self.assertEqual(self.sessions, [False])
         self.assertEqual(self.fetch(cloudflare=True), b"")
+
+    def test_cookies_of_xiaohongshu_are_never_read(self):
+        with patch.object(chrome.sqlite3, "connect", side_effect=AssertionError("读了 Cookie 数据库")) as database:
+            for url in ("https://www.xiaohongshu.com/explore/1", "https://xiaohongshu.com/", "https://www.rednote.com/explore/1", "http://xhslink.com/a"):
+                self.assertEqual(chrome.read_cookies(chrome.cookie_hosts(url)), [], url)
+            database.assert_not_called()
+            with self.assertRaises(AssertionError):  # 别的网站照常读
+                chrome.read_cookies(chrome.cookie_hosts("https://www.zhihu.com/question/1"))
 
     def test_missing_note_is_not_taken_as_text(self):
         footer = f"<html><head><title>小红书 - 你访问的页面不见了</title></head><body><p>{'备案信息' * 40}</p></body></html>".encode()

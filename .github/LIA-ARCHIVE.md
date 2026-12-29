@@ -37,7 +37,9 @@ python3 scripts/archive/machine_lock.py browser -- 命令 参数…
 
 自动识别的作者、网站、日期会列在输出里，不对时加 `--author`、`--site`、`--date`、`--title` 重跑；已经建立的条目和链接不会重复建立。
 
-能用正式版 Chrome 就用 Chrome：脚本开无窗口的临时会话，需要登录时只读取那个网站的 Cookie，用完就关。Lia 的账号登录在 Chrome 里（知乎、小红书、NGA 等），不用再到别处登录。NGA 的账号登录在 `bbs.nga.cn`，别的 NGA 域名都换成它。
+能用正式版 Chrome 就用 Chrome：脚本开无窗口的临时会话，需要登录时只读取那个网站的 Cookie，用完就关。Lia 的账号登录在 Chrome 里（知乎、NGA 等），不用再到别处登录。NGA 的账号登录在 `bbs.nga.cn`，别的 NGA 域名都换成它。
+
+**小红书不用 Lia 的账号**：它把第三方脚本当成违规，警告过账号。不读取、不复制它的 Cookie，也不在 `ggame-archive` 窗口里登录后用脚本打开。不登录看不到的就跳过。
 
 Chrome 不合适时才用 agent-browser 的 `ggame-archive` 会话：要用 Zotero Connector 或 SingleFile 扩展，以及无窗口的 Chrome 打不开网页、要 Lia 当面通过验证时。`ggame-archive` 会话启动时加载 `~/.agent-browser/extensions/` 里的 Zotero Connector 和 SingleFile。要登录才能看、或拦截脚本的网页，`archive.py` 先用无窗口的 Chrome 打开（先不带账号，被拦才带上那个网站的登录）；还读不到正文（例如 Cloudflare 验证页）就跳过原文，照样找旧快照。确实需要时先问 Lia，加 `--window` 才在这个窗口里打开，停在人机验证时发通知等人完成，再用 SingleFile 存成单个 HTML 文件，附进 Zotero 条目。
 
@@ -95,8 +97,8 @@ uv run scripts/archive/telegram.py 原网址
 +   同一网址只发一次，记录在 `~/.local/share/ggame-archive/telegram.json`。
 +   发完正文会再回复一条原链接，留下 Telegram 自己抓取的预览。暂时没有预览时先留着，过 3 分钟、半小时、一天各重抓一次，一直没有才删掉。脚本会在后台等一小时内的重试，其余的下次运行时接着做，也可以运行 `telegram.py --retry-previews`。
 +   预览是登录页、出错页的网站，以后不再发链接。只是没有预览的，从没成功过、又连着三条都等不到，才不再发。要再试加 `--preview`。
-+   小红书只认带 `xsec_token` 的链接，登录也打不开普通链接。只有普通链接时加 `--search 笔记标题`，脚本会搜索出同一条笔记的完整链接。
-+   知乎、NGA 和小红书搜索用本机 Chrome 的登录状态，钥匙串会询问。请求算在 Lia 的账号上，一次存一条，不要批量跑。
++   小红书只认带 `xsec_token` 的链接，登录也打不开普通链接。只有普通链接时，请 Lia 从 App 或网页上复制完整链接。
++   知乎和 NGA 用本机 Chrome 的登录状态，钥匙串会询问。请求算在 Lia 的账号上，一次存一条，不要批量跑。
 +   单个文件最大 50 MB，超过的不上传，消息里会注明。
 
 **待发清单**：两种网络存档都没存成，或者漏了图的来源，`archive.py` 会自动列入，放在 `~/.local/share/ggame-archive/channel/`。加了 `--skip-at`、还没试过 archive.today 的不列，后来存成的自动移走。

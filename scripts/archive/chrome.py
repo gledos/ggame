@@ -1,6 +1,7 @@
 """正式版 Chrome 的无窗口临时会话。
 
 会话是全新的，和 Lia 正在用的 Chrome 不共用任何东西；需要登录时，只把目标网站的 Cookie 读进内存再放进去，用完就关。
+小红书除外：它把第三方脚本当成违规，警告过 Lia 的账号，任何时候都不读它的 Cookie。
 archive.today 不走这里：它不认无窗口的浏览器，用虚拟屏幕（见 box.py）。
 """
 
@@ -17,6 +18,7 @@ import urllib.parse
 from pathlib import Path
 
 PROXIES = ("HTTPS_PROXY", "HTTP_PROXY", "ALL_PROXY", "https_proxy", "http_proxy", "all_proxy")
+NO_COOKIES = ("xiaohongshu.com", "rednote.com", "xhslink.com")  # 小红书
 
 
 class ChromeError(RuntimeError):
@@ -46,7 +48,10 @@ def cookie_hosts(url: str) -> tuple[str, ...]:
 
 
 def read_cookies(hosts: tuple[str, ...], profile: str = "Default") -> list[dict]:
-    """从本机 Chrome 读指定域名的 Cookie，只留在内存里。"""
+    """从本机 Chrome 读指定域名的 Cookie，只留在内存里。小红书的一律不读，当作没有登录。"""
+    hosts = tuple(host for host in hosts if not f".{host.lstrip('.')}".endswith(tuple("." + site for site in NO_COOKIES)))
+    if not hosts:
+        return []
     from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
     database = Path.home() / "Library/Application Support/Google/Chrome" / profile / "Cookies"

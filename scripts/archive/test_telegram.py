@@ -76,15 +76,6 @@ class Telegram(unittest.TestCase):
         self.assertEqual(telegram.weibo_desktop({"user": {"idstr": "12"}, "mblogid": "Ab"}), "https://weibo.com/12/Ab")
         self.assertEqual(telegram.weibo_desktop({"author": {}}), "")
 
-    def test_search_returns_only_the_same_note(self):
-        base = "https://www.xiaohongshu.com/search_result/"
-        links = [base + "b" * 24 + "?xsec_token=B", base + "a" * 24 + "?xsec_token=A%3D&xsec_source="]
-        plain = "https://www.xiaohongshu.com/explore/" + "a" * 24
-        with patch.object(telegram, "search_links", return_value=links):
-            self.assertEqual(telegram.search_note(plain, "标题"), plain + "?xsec_token=A%3D&xsec_source=pc_search")
-        with patch.object(telegram, "search_links", return_value=links[:1]), self.assertRaisesRegex(SystemExit, "没有这条笔记"):
-            telegram.search_note(plain, "标题")
-
     GOOD = '<div class="link_preview_title" dir="auto">甲：今天的<b>公告</b>全文在这里…</div>'
     LOGIN = '<div class="link_preview_title">你访问的页面不见了，请登录</div>'
 
@@ -174,8 +165,8 @@ class Telegram(unittest.TestCase):
             post = telegram.parse_facebook("https://www.facebook.com/a/posts/1", self.folder)
         self.assertEqual((post.author, post.date, post.text), ("碧藍", "2020-04-04 00:52", '第一行\n"第二行"'))
 
-    def test_plain_xiaohongshu_link_needs_search(self):
-        with self.assertRaisesRegex(SystemExit, "--search"):
+    def test_plain_xiaohongshu_link_is_refused(self):
+        with self.assertRaisesRegex(SystemExit, "xsec_token"):
             self.run_main(self.post(url="https://www.xiaohongshu.com/explore/" + "a" * 24))
 
     def test_nga_code_becomes_plain_text(self):
