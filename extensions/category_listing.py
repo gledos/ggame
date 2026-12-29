@@ -120,10 +120,18 @@ def entry_banner(meta, root=""):
             f'<img class="gg-entry__logo off-glb" loading="lazy" alt="" src="{assets}{logo}"{style}></div>')
 
 
-def entry_content(meta, root=""):
+def entry_content(meta, title, root=""):
     banner = entry_banner(meta, root)
-    description = "" if banner else f'<p>{escape(str(meta.get("description") or ""))}</p>'
-    return banner, description
+    if banner:
+        return banner, f'<span>{title}</span>', ""
+    return "", title, f'<p>{escape(str(meta.get("description") or ""))}</p>'
+
+
+def entry_tags(meta, root):
+    return "".join(
+        f'<a class="gg-tag-chip gg-tag-chip--dense" href="{root}tags.html#{tag_slug(tag)}">'
+        f'{escape(str(tag))}</a>' for tag in meta.get("tags") or []
+    )
 
 
 def render_recent(limit):
@@ -145,13 +153,15 @@ def render_recent(limit):
         section = escape(section_info.get("title") or relative.parts[0])
         title = escape(str(meta.get("title_full") or meta.get("title") or path.stem))
         url = quote(relative.with_suffix(".html").as_posix())
-        banner, desc = entry_content(meta)
+        banner, title, desc = entry_content(meta, title)
+        icon = "" if banner else section_icon(section_info)
+        tags = f'<div class="post-tags">{entry_tags(meta, "")}</div>' if banner else ""
         day = escape(date.partition("T")[0])
         group = escape(section_info.get("group", "other"))
-        cards.append(f'<div class="blog-post" data-group="{group}">{banner}{section_icon(section_info)}'
+        cards.append(f'<div class="blog-post" data-group="{group}">{banner}{icon}'
                      f'<div class="gg-entry__body"><small class="post-section">{section}'
                      f'<time datetime="{escape(date)}">{day}</time></small>'
-                     f'<h3><a href="{url}">{title}</a></h3>{desc}</div></div>')
+                     f'<h3><a href="{url}">{title}</a></h3>{desc}{tags}</div></div>')
     return ('<div class="category-listing recent-updates"><div data-blog-page="1">'
             + "".join(cards) + '</div></div>')
 
@@ -240,11 +250,8 @@ def render_listing(category):
         created = timestamp(meta.get("dateCreated") or meta["date"])
         title = escape(str(meta.get("title_full") or meta.get("title") or path.stem))
         url = quote(path.relative_to(folder).with_suffix(".html").as_posix())
-        tags = "".join(
-            f'<a class="gg-tag-chip gg-tag-chip--dense" href="../tags.html#{tag_slug(tag)}">'
-            f'{escape(str(tag))}</a>' for tag in meta.get("tags") or []
-        )
-        banner, desc = entry_content(meta, "../")
+        tags = entry_tags(meta, "../")
+        banner, title, desc = entry_content(meta, title, "../")
         cards.append(f'<div class="blog-post" data-date="{escape(date)}" data-created="{escape(created)}">'
                      f'{banner}<div class="gg-entry__body">'
                      f'<small class="post-section"><time datetime="{escape(date)}">{escape(date.partition(" ")[0])}</time></small>'

@@ -142,7 +142,7 @@
     for (const img of images) {
       const banner = img.parentElement;
       const art = img.classList.contains("gg-entry__art");
-      const failed = () => (art ? banner : img).remove();
+      const failed = () => banner.remove();
       const loaded = () => {
         if (!art || banner.dataset.scene !== "birch") return;
         import("./search-birch.js").then(({ mount }) => mount(banner, signal, img))
