@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import archive
+import archive_today as archive
 import batch
 import box
 import machine_lock
@@ -74,11 +74,13 @@ class ArchiveToday(unittest.TestCase):
             with self.assertRaises(TimeoutError):
                 held.enter_context(take())
 
+    tries = 1
+
     def save(self, *visits, original=TEXT, mementos=("https://archive.md/2023/x",), **options):
         self.tab, self.notes = FakeTab(*visits), []
         with (patch.object(archive, "BoxTab", return_value=self.tab) as self.box, patch.object(archive.time, "sleep"),
               patch.object(archive, "log"), patch.object(archive, "at_mementos", return_value=list(mementos)),
-              patch.object(archive.sites, "remember") as self.remember):
+              patch.object(archive.sites, "at_plan", return_value=(self.tries, "")), patch.object(archive.sites, "remember") as self.remember):
             return archive.at_save(URL, original, self.notes, **options)
 
     def test_new_snapshot_is_read_once(self):
@@ -146,8 +148,11 @@ class ArchiveToday(unittest.TestCase):
         self.assertEqual(len(self.tab.opened), 2)
 
     def test_saving_again_must_give_a_new_snapshot(self):
+        again = [(HOME + "OldOn", "新闻", OLD)], [(HOME + "OldOn", "新闻", OLD)]
+        self.assertEqual(self.save(*again)[1], "https://archive.today/OldOn")
+        self.assertIn("没有存成新快照", self.notes[-1])
         with self.assertRaisesRegex(RuntimeError, "没有存成新快照"):
-            self.save([(HOME + "OldOn", "新闻", OLD)], [(HOME + "OldOn", "新闻", OLD)])
+            self.save(*again, fresh=True)
 
     def test_gone_page_only_looks_for_old_snapshots(self):
         self.save([(f"{HOME}20230102030405/{URL}", "新闻", OLD)], original="", existing_only=True)
@@ -170,19 +175,54 @@ class ArchiveToday(unittest.TestCase):
             self.save([(HOME + "wip/AbCdE", "", ""), (HOME + "AbCdE", "新闻", saved(text="Access denied"))])
         self.assertIs(self.remember.call_args.args[2], False)
 
-    def test_wechat_block_page_is_saved_again(self):
-        """微信随机拦 archive.today：看标题认出验证页，最多存三次，存成了不记作失败。"""
-        wechat = "https://mp.weixin.qq.com/s/abc"
-        def visit(code, blocked):
-            html = saved(code, f"2026.12.28-08000{code[-1]}", url=wechat, text="环境异常" if blocked else TEXT)
-            title = "Weixin Official Accounts Platform" if blocked else "文章"
-            return [(HOME + "wip/" + code, "", ""), (HOME + code, title, html.replace("<html>", f"<html><head><title>{title}</title></head>"))]
-        with patch(f"{__name__}.URL", wechat):
-            self.assertEqual(self.save(visit("AbCd1", True), visit("AbCd2", True), visit("AbCd3", False))[1], "https://archive.today/AbCd3")
-            self.remember.assert_called_once_with("at", wechat, True, "")
-            with self.assertRaisesRegex(RuntimeError, "微信的验证页"):
-                self.save(*(visit(f"AbCd{i}", True) for i in range(1, 5)))
+    def blocked(self, code, url=URL, title="Weixin Official Accounts Platform", text="环境异常"):
+        html = saved(code, f"2026.12.28-08000{code[-1]}", url=url, text=text).replace("<html>", f"<html><head><title>{title}</title></head>")
+        return [(HOME + "wip/" + code, "", ""), (HOME + code, title, html)]
+
+    def test_blocked_copy_is_saved_again_under_another_address(self):
+        self.tries = 3
+        captcha = "https://example.org/captcha?target=x"  # 微信会跳到验证码网址
+        links = self.save(self.blocked("AbCd1", captcha), self.blocked("AbCd2", captcha), self.blocked("AbCd3", archive.variant(URL, 3), "文章", TEXT))
+        self.assertEqual(links[1], "https://archive.today/AbCd3")
+        self.assertEqual(["_r%3D" in u for u in self.tab.opened], [False, True, True])
+        self.remember.assert_called_once_with("at", URL, True, "")
+        with self.assertRaisesRegex(RuntimeError, "验证页或错误页"):
+            self.save(*(self.blocked(f"AbCd{i}") for i in range(1, 5)))
         self.assertEqual(len(self.tab.opened), 3)
+        self.assertIs(self.remember.call_args.args[2], False)
+
+    def test_hopeless_site_is_not_submitted(self):
+        self.tries = 0
+        with self.assertRaises(RuntimeError):
+            self.save(mementos=())
+        self.box.assert_not_called()
+        self.assertEqual(self.save([(HOME + "OldOn", "新闻", saved("OldOn"))])[1], "https://archive.today/OldOn")
+        self.assertIn("/newest/", self.tab.opened[0])
+
+    def test_listing_is_counted(self):
+        def row(n, title, page, day="28 Dec 2026"):
+            return (f'<div id="row{n}"><a href="{HOME}Ab{n:03}"><div>{day} 07:13</div></a><a href="{HOME}Ab{n:03}">{title}</a>'
+                    f'<a href="{HOME}{page}">{page}</a></div>')
+        html = "<html><body>" + "".join([
+            row(0, "Weixin Official Accounts Platform", "https://a.org/1"), row(1, "一篇文章", "https://a.org/2"),
+            row(2, "另一篇", "https://a.org/mp/captcha?x"), row(3, "", "https://a.org/3"), row(4, "旧文章", "https://a.org/4", "1 Jan 2024"),
+            *(row(n, "首页", f"https://a.org/{n}") for n in (5, 6, 7))]) + "</body></html>"
+        self.assertEqual(archive.tally(archive.listed(html), archive.dt.date(2026, 12, 29)), {"good": 1, "bad": 2, "unsure": 3})
+
+    def test_plan_uses_local_records_first(self):
+        real = archive.sites
+        with tempfile.TemporaryDirectory() as folder, patch.object(real, "RESULTS", Path(folder) / "r.jsonl"):
+            self.assertIsNone(real.at_plan(URL))
+            for good, bad, unsure, tries in ((9, 0, 0, 1), (11, 9, 0, 3), (1, 1, 0, 4), (0, 10, 0, 0), (0, 3, 0, 4), (0, 0, 9, 4), (0, 0, 0, 1)):
+                real.remember_survey(URL, {"good": good, "bad": bad, "unsure": unsure})
+                self.assertEqual(real.at_plan(URL)[0], tries, (good, bad, unsure))
+            for page in "ab":
+                real.remember("at", f"https://example.org/{page}", False, "验证页")
+            self.assertEqual(real.at_plan(URL)[0], 0)
+
+    def test_long_title_about_captchas_is_an_article(self):
+        self.assertFalse(archive.blocked_title("多地居民反映收不到短信验证码，运营商回应称系统正在升级维护中"))
+        self.assertTrue(archive.blocked_title("百度安全验证"))
 
     def test_old_snapshot_is_kept_when_the_new_one_is_blocked(self):
         links = self.save([(HOME + "OldOn", "新闻", OLD)], [(HOME + "wip/AbCdE", "", ""), (HOME + "AbCdE", "新闻", saved(text="请稍候"))])
@@ -194,7 +234,7 @@ class ArchiveToday(unittest.TestCase):
 
     def test_never_touches_mac_windows(self):
         """存 archive.today 不能控制 Mac 上的浏览器，那样会抢走前台、打断输入法。"""
-        for name in ("archive.py", "box.py", "box/tab.py"):
+        for name in ("archive.py", "archive_today.py", "box.py", "box/tab.py"):
             text = (Path(archive.__file__).parent / name).read_text(encoding="utf-8")
             self.assertNotIn("Application(", text)
             self.assertNotIn("Google Chrome.app", text)

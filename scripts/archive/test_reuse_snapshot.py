@@ -11,6 +11,8 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import archive
+import archive_today
+import download
 import sites
 from archive import Verdict
 
@@ -42,7 +44,7 @@ class ReuseSnapshot(unittest.TestCase):
               patch.object(archive, "ia_existing", side_effect=[existing]),
               patch.object(archive, "ia_save", side_effect=[save]) as self.save,
               patch.object(archive, "at_save", return_value=("long", "short"), side_effect=at) as self.at,
-              patch.object(archive, "at_mementos", return_value=[]),
+              patch.object(archive_today, "at_mementos", return_value=[]),
               patch.object(archive.time, "sleep"),
               patch.object(archive, "fetch", side_effect=self.fake_fetch(raw, failures or {})),
               patch.object(archive, "verify", side_effect=lambda body, snap, *a: verdicts[snap.decode()])):
@@ -148,11 +150,11 @@ class ReuseSnapshot(unittest.TestCase):
         def answer(request, _timeout):
             seen.append(request.get_header("User-agent"))
             raise archive.urllib.error.HTTPError(request.full_url, 404, "", None, None)
-        with patch.object(archive, "open_direct_first", side_effect=answer):
+        with patch.object(download, "open_direct_first", side_effect=answer):
             for url in ("https://web.archive.org/web/2id_/https://a.org/", "https://notarchive.org/"):
                 with self.assertRaises(archive.urllib.error.HTTPError):
                     archive.fetch(url)
-        self.assertEqual(seen, [archive.ARCHIVE_UA, archive.UA])
+        self.assertEqual(seen, [download.ARCHIVE_UA, download.UA])
 
     def test_captcha_is_not_swallowed(self):
         with self.assertRaises(archive.CaptchaNeeded):
@@ -285,10 +287,10 @@ class ReuseSnapshot(unittest.TestCase):
     def test_at_error_page_is_rejected(self):
         page = "错误号: 412 自动验证失败，请重新刷新页面 由于触发哔哩哔哩安全风控策略，该次访问请求被拒绝。"
         with self.assertRaises(RuntimeError):
-            archive.check_at_content("", page)
+            archive_today.check_at_content("", page)
         text = "这是一段足够长的正文，用来核对快照。" * 4
-        self.assertEqual(archive.check_at_content(text, "网页存档 " + text), "")
-        self.assertIn("0%", archive.check_at_content(text, "另一篇完全不同的文章，什么也对不上。" * 5))
+        self.assertEqual(archive_today.check_at_content(text, "网页存档 " + text), "")
+        self.assertIn("0%", archive_today.check_at_content(text, "另一篇完全不同的文章，什么也对不上。" * 5))
 
     def open_zotero(self, *ready, code=0):
         module = archive.footnote_mod

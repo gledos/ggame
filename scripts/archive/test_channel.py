@@ -11,6 +11,7 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import archive
+import archive_today as at
 import channel_queue
 import footnote
 import sites
@@ -146,10 +147,10 @@ class Channel(unittest.TestCase):
 
 class Refused(unittest.TestCase):
     def test_status_is_read_from_the_progress_page(self):
-        self.assertEqual(archive.at_refused(WIP.format(403, URL), URL), 403)
-        self.assertEqual(archive.at_refused(WIP.format(403, URL + "/style.css"), URL), 0)
-        self.assertEqual(archive.at_refused(WIP.format(403, URL) + WIP.format(200, URL), URL), 0)  # 验证页后来放行了
-        self.assertEqual(archive.at_refused(WIP.format(404, URL), URL), 0)
+        self.assertEqual(at.at_refused(WIP.format(403, URL), URL), 403)
+        self.assertEqual(at.at_refused(WIP.format(403, URL + "/style.css"), URL), 0)
+        self.assertEqual(at.at_refused(WIP.format(403, URL) + WIP.format(200, URL), URL), 0)  # 验证页后来放行了
+        self.assertEqual(at.at_refused(WIP.format(404, URL), URL), 0)
 
     def test_refusal_is_remembered_and_ends_early(self):
         clock = iter(range(0, 100000))
@@ -158,12 +159,12 @@ class Refused(unittest.TestCase):
         tab.state.return_value = (True, "https://archive.ph/wip/AbCdE", "")
         tab.html.return_value = WIP.format(403, URL)
         with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stderr(None), \
-                patch.object(sites, "RESULTS", Path(folder) / "r.jsonl"), patch.object(archive, "BoxTab", return_value=tab), \
-                patch.object(archive.time, "sleep"), patch.object(archive.time, "time", side_effect=lambda: next(clock)):
+                patch.object(sites, "RESULTS", Path(folder) / "r.jsonl"), patch.object(at, "BoxTab", return_value=tab), \
+                patch.object(at.time, "sleep"), patch.object(at.time, "time", side_effect=lambda: next(clock)):
             for page in "12":
                 tab.html.return_value = WIP.format(403, URL + page)
-                with self.assertRaisesRegex(archive.SiteRefused, "403"):
-                    archive.at_save(URL + page, TEXT)
+                with self.assertRaisesRegex(at.SiteRefused, "403"):
+                    at.at_save(URL + page, TEXT)
             rows = sites.RESULTS.read_text(encoding="utf-8")
         self.assertEqual(rows.count('"service": "at"'), 2)
 

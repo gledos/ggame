@@ -12,6 +12,7 @@ from __future__ import annotations
 import collections
 import datetime as dt
 import json
+import math
 import re
 import sys
 import time
@@ -25,6 +26,10 @@ NAMES = {"ia": "Internet Archive", "at": "Archive Today"}
 FAILURES, SURE, RETRY_DAYS = 2, 3, 30
 # 这些是临时故障，不能说明网站存不了
 BUSY = re.compile(r"job failed|try again|limit|too many|overload|respond in time|timed? ?out", re.I)
+
+
+class SiteRefused(RuntimeError):
+    """网站不让存档服务抓，或者抓到的就是 403 之类的出错页，再试也一样。"""
 
 
 def site_of(url: str) -> str:
@@ -63,6 +68,39 @@ def stopped(service: str, url: str) -> str:
         return ""
     urls = failing().get((service, site_of(url)))
     return f"{site_of(url)} 最近连着 {len(urls)} 个网址在 {NAMES[service]} 存坏（{list(urls.values())[-1]}），不再提交；要强制重存加 --fresh" if urls else ""
+
+
+# ---------------------------------------------------------------- archive.today 的方案
+
+SURVEY_DAYS, SURVEY_MIN = 7, 4
+
+
+def surveys() -> Path:
+    return RESULTS.with_name("at-surveys.jsonl")
+
+
+def remember_survey(url: str, count: dict[str, int]) -> None:
+    surveys().parent.mkdir(parents=True, exist_ok=True)
+    with surveys().open("a", encoding="utf-8") as out:
+        out.write(json.dumps({"site": site_of(url), **count, "time": int(time.time())}, ensure_ascii=False) + "\n")
+
+
+def at_plan(url: str) -> tuple[int, str] | None:
+    """(最多存几次, 不存的原因)。本地没有近期记录时返回 None，要先去看同域名的快照。"""
+    if why := stopped("at", url):
+        return 0, why
+    rows = [json.loads(line) for line in surveys().read_text(encoding="utf-8").splitlines()] if surveys().exists() else []
+    rows = [row for row in rows if row["site"] == site_of(url) and time.time() - row["time"] < SURVEY_DAYS * 86400]
+    if not rows:
+        return None
+    good, bad, unsure = (rows[-1][name] for name in ("good", "bad", "unsure"))
+    total = good + bad + unsure
+    if total >= SURVEY_MIN and bad / total >= 0.9:
+        return 0, f"archive.today 上 {site_of(url)} 近期的 {total} 份快照有 {bad} 份是验证页，不再提交；要强制存加 --fresh"
+    if not bad + unsure:
+        return 1, ""
+    share = min((bad + unsure) / total, 0.8)
+    return min(4, max(2, math.ceil(math.log(0.1) / math.log(share)))), ""  # 存到大约九成把握
 
 
 def write() -> list[str]:
