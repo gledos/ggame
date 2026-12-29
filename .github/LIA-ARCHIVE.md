@@ -65,6 +65,7 @@ uv run scripts/archive/archive.py 原网址 --page docs/game/Minecraft.md --zote
 ## 网络存档
 
 +   以 Internet Archive 为主；Archive Today 只在 Internet Archive 存不了或存不全时使用。
++   老脚注只有 Archive Today 的，说明当时 Internet Archive 就用不了。补存时直接用 Archive Today，不再试 Internet Archive；Archive Today 也存不了就不做网络存档。
 +   两种都存不了的网站，只存 Zotero，并记入 [`scripts/archive/archive_unavailable.txt`](../scripts/archive/archive_unavailable.txt)，
     以后不再尝试。只有一种存不了时，也记下来，注明是哪一种（例如 YouTube 只用 Internet Archive，视频文件由它在后台慢慢存）。
 +   清单中的「否」只表示现在存不了、不提交新的。以前存的可能有正文，也可能是空壳，要看具体网页，所以 Internet Archive 的旧快照每次都会找，核对过才用。archive.today 的旧快照用 `archive.today/timemap/网址` 查，不开浏览器也不用验证；标「否」时只在提示里列出来，要打开看过再用。
