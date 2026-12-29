@@ -42,10 +42,92 @@ export class RepoCounts {
   }
 }
 
-export default {
-  async fetch(request, env) {
+const publicKey = "MCowBQYDK2VwAyEAPNMAURcs6nPdGywmXOoeGZu6uS1d/PpCPdx83Xr2+pU=";
+const dayAt = time => new Date(time + 8 * hour).toISOString().slice(0, 10);
+const bytes = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
+
+function referral(request, url, response) {
+  if (request.method !== "GET" || response.status !== 200 ||
+      !/^text\/html\b/i.test(response.headers.get("content-type") || "") ||
+      !(url.pathname === "/" || url.pathname.endsWith(".html"))) return;
+  const h = request.headers;
+  const ua = h.get("user-agent") || "";
+  const bot = url.hostname === "localhost" ? undefined : request.cf?.botManagement;
+  if (request.cf?.verifiedBotCategory || bot?.verifiedBot || (bot?.score > 0 && bot.score < 30) ||
+      !/(Chrome|Firefox|Safari|CriOS|FxiOS|Edg)\//i.test(ua) ||
+      /bot|spider|crawl|fetch|preview|headless|scrap|lighthouse|monitor|python|curl|wget|slurp|scanner|selenium|playwright|phantom|prerender|puppeteer|gpt|claude|perplexity|facebookexternalhit/i.test(ua) ||
+      h.get("sec-fetch-mode") !== "navigate" || h.get("sec-fetch-dest") !== "document" ||
+      /prefetch|prerender/i.test([h.get("purpose"), h.get("sec-purpose")].join(" "))) return;
+  const ref = new URL(h.get("referer"));
+  const source = ref.hostname.replace(/\.$/, "");
+  if (!/^https?:$/.test(ref.protocol) || source === url.hostname.replace(/\.$/, "") ||
+      source.length > 253 || !/^[a-z0-9.-]+\.[a-z]{2,63}$/.test(source) ||
+      /(?:^|[.-])\d{1,3}(?:[.-]\d{1,3}){3}(?:[.-]|$)/.test(source)) return;
+  const path = decodeURIComponent(url.pathname);
+  if (path.length > 512 || /[\x00-\x1f?#]|(?:\d{1,3}\.){3}\d{1,3}|(?:[0-9a-f]*:){2}/i.test(path)) return;
+  return { source, path };
+}
+
+const store = env => env.REFERRALS.get(env.REFERRALS.idFromName("external"));
+async function record(request, url, response, env) {
+  if (!request.headers.has("referer")) return;
+  const row = referral(request, url, response);
+  if (row) await store(env).fetch("https://internal/count", {
+    method: "POST", body: JSON.stringify(row)
+  });
+}
+
+async function exportCounts(request, url, env) {
+  const deny = () => new Response(null, { status: 403, headers: { "Cache-Control": "no-store" } });
+  const stamp = request.headers.get("X-Time");
+  const sig = request.headers.get("X-Signature");
+  if (request.method !== "GET" || !/^\d{10}$/.test(stamp) ||
+      Math.abs(Date.now() - Number(stamp) * 1000) > 60000 || sig?.length !== 88 ||
+      !/^\?since=\d{4}-\d\d-\d\d&after=\d{1,15}$/.test(url.search)) return deny();
+  try {
+    const key = await crypto.subtle.importKey("spki", bytes(publicKey), "Ed25519", false, ["verify"]);
+    const message = new TextEncoder().encode(stamp + "\n" + url.pathname + url.search);
+    if (!await crypto.subtle.verify("Ed25519", key, bytes(sig), message)) return deny();
+  } catch { return deny(); }
+  return store(env).fetch("https://internal/read" + url.search);
+}
+
+export class Referrals {
+  constructor(state) {
+    this.sql = state.storage.sql;
+    this.sql.exec("CREATE TABLE IF NOT EXISTS referrals (id INTEGER PRIMARY KEY, day TEXT, source TEXT, path TEXT, hits INTEGER, UNIQUE(day,source,path))");
+  }
+
+  async fetch(request) {
     const url = new URL(request.url);
-    if (url.pathname !== "/api/repo") return env.ASSETS.fetch(request);
+    const today = dayAt(Date.now());
+    if (this.cleaned !== today) {
+      this.sql.exec("DELETE FROM referrals WHERE day < ?", dayAt(Date.now() - 30 * 24 * hour));
+      this.cleaned = today;
+    }
+    if (request.method === "POST") {
+      const { source, path } = await request.json();
+      this.sql.exec("INSERT INTO referrals(day,source,path,hits) VALUES(?,?,?,1) ON CONFLICT(day,source,path) DO UPDATE SET hits=hits+1",
+        today, source, path);
+      return new Response(null, { status: 204 });
+    }
+    const rows = this.sql.exec("SELECT id,day,source,path,hits FROM referrals WHERE day>=? AND id>? ORDER BY id LIMIT 500",
+      url.searchParams.get("since"), Number(url.searchParams.get("after"))).toArray();
+    return Response.json(rows, { headers: { "Cache-Control": "private, no-store" } });
+  }
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (url.pathname === "/api/referrals") return exportCounts(request, url, env);
+    if (url.pathname !== "/api/repo") {
+      const response = await env.ASSETS.fetch(request);
+      if (ctx && (url.hostname === "ggame.gledos.science" || url.hostname === "localhost")) {
+        ctx.waitUntil(record(request, url, response, env).catch(() => {}));
+      }
+      return response;
+    }
     if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET" } });
     const repo = env.REPO.get(env.REPO.idFromName("gledos/ggame"));
     return repo.fetch(url.origin + "/api/repo");

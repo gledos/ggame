@@ -46,3 +46,46 @@ test("仓库计数不转发访客信息，其他地址交给静态站点", async
   assert.deepEqual(await worker.fetch(request, env), ["https://example.org/api/repo"]);
   assert.equal(await worker.fetch(new Request("https://example.org/ads.txt"), env), "static");
 });
+
+test("来源统计只交给独立对象域名和入口路径，忽略站内、预览和爬虫", async () => {
+  const writes = [];
+  const pending = [];
+  const ctx = { waitUntil: promise => pending.push(promise) };
+  const send = async (headers = {}, cf = {}, status = 200) => {
+    const request = new Request("https://ggame.gledos.science/game/%E6%B5%8B%E8%AF%95.html?secret=x", {
+      headers: { Referer: "https://example.org/private?key=x", "CF-Connecting-IP": "192.0.2.1",
+        Cookie: "secret=x", "User-Agent": "Mozilla/5.0 Chrome/123", "Sec-Fetch-Mode": "navigate",
+        "Sec-Fetch-Dest": "document", ...headers }
+    });
+    request.cf = cf;
+    const response = new Response(null, { status, headers: { "Content-Type": "text/html; charset=utf-8" } });
+    const env = {
+      ASSETS: { fetch: () => response },
+      REFERRALS: { idFromName: n => n, get: () => ({ fetch: (...args) => writes.push(args) }) }
+    };
+    assert.equal(await worker.fetch(request, env, ctx), response);
+  };
+  await send();
+  for (const Referer of ["", "bad", "https://ggame.gledos.science./", "http://192.0.2.1/",
+    "http://[2001:db8::1]/", "https://192-0-2-1.example.org/", "ftp://example.org"]) await send({ Referer });
+  await send({ "User-Agent": "Mozilla/5.0 Chrome/125 Googlebot" });
+  await send({ "Sec-Fetch-Dest": "iframe" });
+  await send({ "Sec-Purpose": "prefetch" });
+  await send({}, { verifiedBotCategory: "Page Preview" });
+  await send({}, { botManagement: { score: 1 } });
+  await send({}, {}, 404);
+  await Promise.all(pending);
+  assert.deepEqual(writes, [["https://internal/count", {
+    method: "POST", body: JSON.stringify({ source: "example.org", path: "/game/测试.html" })
+  }]]);
+});
+
+test("匿名、过期或伪造的导出请求均不访问存储", async () => {
+  for (const time of ["", "1000000000", String(Math.floor(Date.now()/1000))]) {
+    const req = new Request("https://ggame.gledos.science/api/referrals?since=2026-12-28&after=0",
+      { headers: { "X-Time": time, "X-Signature": btoa("x".repeat(64)) } });
+    const response = await worker.fetch(req, {});
+    assert.equal(response.status, 403);
+    assert.equal(response.headers.get("cache-control"), "no-store");
+  }
+});
