@@ -39,7 +39,5 @@ irm.cninfo.com.cn	否	可	深交所互动易，Internet Archive 存下的是空�
 developer.unity.cn/projects	否	可	Unity 中国社区的文章，Internet Archive 存下的是空白页（2026-12-29 查 2025、2026 年共 4 份）；Archive Today 能存
 developer.huawei.com/consumer/cn/doc	否	可	华为开发者文档，Internet Archive 只存到空壳（2026-12-29 查 2024、2025 年共 3 份）；Archive Today 能存
 36kr.com	否	可	36氪，Internet Archive 2026 年抓到的多半是验证页，少数有正文（2026-12-29 查 60 份的大小，打开两份）；Archive Today 能存
-www.gov.cn	否	可	自动登记：Internet Archive 连着 3 个网址存坏，存档几乎没有正文（2026-12-29）
-www.huxiu.com	否	可	自动登记：Internet Archive 连着 6 个网址存坏，正文覆盖只有 0%（2026-12-29）
 kotaku.com	否	可	自动登记：Internet Archive 连着 3 个网址存坏，HTTP Error 403: Forbidden（2026-12-29）
 t.bilibili.com	否	否	哔哩哔哩动态，Internet Archive 抓到 412（两个网址）；动态用 telegram.py 转存（2026-12-29）

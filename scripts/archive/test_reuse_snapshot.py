@@ -28,7 +28,7 @@ class ReuseSnapshot(unittest.TestCase):
         self.addCleanup(results.stop)
 
     @staticmethod
-    def download(_source):
+    def download(_source, _window=False):
         return False
 
     def run_process(self, existing, verdicts, save=NEW, failures=None, policy=("可", "可"), **options):
@@ -42,6 +42,7 @@ class ReuseSnapshot(unittest.TestCase):
               patch.object(archive, "ia_existing", side_effect=[existing]),
               patch.object(archive, "ia_save", side_effect=[save]) as self.save,
               patch.object(archive, "at_save", return_value=("long", "short")) as self.at,
+              patch.object(archive, "at_mementos", return_value=[]),
               patch.object(archive.time, "sleep"),
               patch.object(archive, "fetch", side_effect=self.fake_fetch(raw, failures or {})),
               patch.object(archive, "verify", side_effect=lambda body, snap, *a: verdicts[snap.decode()])):
@@ -118,7 +119,7 @@ class ReuseSnapshot(unittest.TestCase):
         self.assertEqual(fetch.call_count, 1)
 
     def test_dead_page_is_not_submitted(self):
-        def dead(source):
+        def dead(source, _window=False):
             source.body, source.dead = None, True
             return True
         with patch.object(ReuseSnapshot, "download", dead):
@@ -140,6 +141,31 @@ class ReuseSnapshot(unittest.TestCase):
             self.assertEqual(archive.footnote_mod.archive_policy("https://other.new.org/x"), ("可", "可"))
             self.assertEqual(sites.stopped("ia", "https://good.org/x"), "")
             self.assertEqual(archive.footnote_mod.archive_policy("https://old.org/x"), ("否", "否"))
+
+    def test_archive_sites_get_an_honest_agent(self):
+        """Internet Archive 对假装浏览器的程序回 503。"""
+        seen = []
+        def answer(request, _timeout):
+            seen.append(request.get_header("User-agent"))
+            raise archive.urllib.error.HTTPError(request.full_url, 404, "", None, None)
+        with patch.object(archive, "open_direct_first", side_effect=answer):
+            for url in ("https://web.archive.org/web/2id_/https://a.org/", "https://notarchive.org/"):
+                with self.assertRaises(archive.urllib.error.HTTPError):
+                    archive.fetch(url)
+        self.assertEqual(seen, [archive.ARCHIVE_UA, archive.UA])
+
+    def test_mac_window_only_when_asked(self):
+        for window in (False, True):
+            source = archive.Source(url=URL)
+            refused = archive.urllib.error.HTTPError(URL, 403, "", None, None)
+            with (patch.object(archive, "fetch", side_effect=refused), patch.object(archive, "headless_fetch", return_value=b""),
+                  patch.object(archive, "browser_fetch", return_value=b"") as browser, patch.object(archive, "log")):
+                self.assertEqual(archive.download_original(source, window), window)
+            self.assertEqual(browser.call_count, int(window))
+
+    def test_firewall_page_is_not_the_original(self):
+        page = '<html><script>var x = {appkey: "CF_APP_WAF", token: "a"}</script></html>'
+        self.assertTrue(archive.looks_blocked(page.encode()))
 
     def test_old_failures_expire(self):
         with patch.object(sites.time, "time", return_value=0):

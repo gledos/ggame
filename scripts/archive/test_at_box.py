@@ -2,9 +2,8 @@
 # requires-python = ">=3.12"
 # dependencies = ["trafilatura>=2.0"]
 # ///
-"""离线运行：uv run scripts/archive/test_at_chrome.py"""
+"""离线运行：uv run scripts/archive/test_at_box.py"""
 import contextlib
-import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -15,7 +14,7 @@ import machine_lock
 
 URL = "https://example.org/news/1"
 TEXT = "这是一段用来核对的正文，写了活动时间和处理结果。" * 8
-HOME = "https://archive.is/"
+HOME = "https://archive.ph/"
 
 
 def saved(code="AbCdE", day="2026.12.28-080000", url=URL, text=TEXT):
@@ -32,7 +31,7 @@ class FakeTab:
     """每次打开网页，依次停在一组 (网址, 标题, 网页)；同一状态会连续出现几次。"""
 
     def __init__(self, *visits):
-        self.visits, self.opened, self.shown, self.reads, self.now = list(visits), [], 0, 0, []
+        self.visits, self.opened, self.kept, self.reads, self.now = list(visits), [], 0, 0, []
 
     def __enter__(self):
         return self
@@ -44,8 +43,8 @@ class FakeTab:
         self.opened.append(url)
         self.now = [step for step in self.visits.pop(0) for _ in range(4)]
 
-    def show(self):
-        self.shown += 1
+    def keep(self):
+        self.kept += 1
 
     def state(self):
         if len(self.now) > 1:
@@ -60,45 +59,46 @@ class FakeTab:
 
 
 class ArchiveToday(unittest.TestCase):
-    @contextlib.contextmanager
-    def lock(self, _name, **_options):
-        yield
-
-    def test_other_tab_solves_the_captcha(self):
-        @contextlib.contextmanager
-        def busy(_name):
-            now.append(60)  # 等别的标签页验证了一分钟
-            yield
-        now, self.lock = [0], busy
-        with patch.object(archive.time, "monotonic", lambda: now[-1]):
-            links = self.save([(HOME + "submit/?url=x", "archive.is", "验证页")], [(HOME + "AbCdE", "新闻", saved())])
-        self.assertEqual(links[1], "https://archive.today/AbCdE")
-        self.assertEqual((self.notify.call_count, self.tab.opened[1]), (0, HOME + "submit/?url=x"))
-
     def test_lock_lets_three_in(self):
         """锁按文件算，所以在同一进程里绕开嵌套计数也能测。"""
         with tempfile.TemporaryDirectory() as folder, patch.object(machine_lock, "LOCK_FOLDER", Path(folder)), \
                 contextlib.redirect_stderr(None), contextlib.ExitStack() as held:
             def take():
                 machine_lock._held.clear()
-                return machine_lock.machine_lock("chrome", wait=0, slots=3)
+                return machine_lock.machine_lock("archive-today", wait=0, slots=3)
             for _ in range(3):
                 held.enter_context(take())
             with self.assertRaises(TimeoutError):
                 held.enter_context(take())
 
-    def save(self, *visits, original=TEXT, **options):
+    def save(self, *visits, original=TEXT, mementos=("https://archive.md/2023/x",), **options):
         self.tab, self.notes = FakeTab(*visits), []
-        with (patch.object(archive, "ChromeTab", return_value=self.tab), patch.object(archive.time, "sleep"),
-              patch.object(archive, "log"), patch.object(archive, "notify") as self.notify,
-              patch.object(archive, "machine_lock", self.lock), patch.object(archive.sites, "remember") as self.remember):
+        with (patch.object(archive, "BoxTab", return_value=self.tab) as self.box, patch.object(archive.time, "sleep"),
+              patch.object(archive, "log"), patch.object(archive, "at_mementos", return_value=list(mementos)),
+              patch.object(archive.sites, "remember") as self.remember):
             return archive.at_save(URL, original, self.notes, **options)
 
-    def test_captcha_notifies_once_and_reads_once(self):
-        links = self.save([(HOME + "submit/?url=x", "archive.is", "验证页"), (HOME + "wip/AbCdE", "", ""), (HOME + "AbCdE", "新闻", saved())])
+    def test_new_snapshot_is_read_once(self):
+        links = self.save([(HOME + "wip/AbCdE", "", ""), (HOME + "AbCdE", "新闻", saved())])
         self.assertEqual(links, (f"https://archive.today/2026.12.28-080000/{URL}", "https://archive.today/AbCdE"))
-        self.assertEqual((self.notify.call_count, self.tab.shown, self.tab.reads, self.notes), (1, 1, 1, []))
+        self.assertEqual((self.tab.kept, self.tab.reads, self.notes), (0, 1, []))
         self.remember.assert_called_once_with("at", URL, True, "")
+
+    def test_captcha_stops_at_once_and_is_not_a_failure(self):
+        with self.assertRaisesRegex(archive.CaptchaNeeded, "127.0.0.1:6080"):
+            self.save([(HOME + "submit/?url=x", "archive.ph", "验证页")])
+        self.assertEqual(self.tab.kept, 1)
+        self.remember.assert_not_called()
+
+    def test_mementos_come_from_the_timemap(self):
+        listing = (f'<{URL}>; rel="original",\n<http://archive.md/timegate/{URL}>; rel="timegate",\n'
+                   f'<http://archive.md/20230102030405/{URL}>; rel="first memento"; datetime="x",\n'
+                   f'<http://archive.md/20240102030405/{URL}>; rel="last memento"; datetime="x"')
+        with patch.object(archive, "fetch", return_value=(listing.encode(), "")):
+            self.assertEqual(archive.at_mementos(URL), [f"https://archive.md/{y}0102030405/{URL}" for y in (2023, 2024)])
+        missing = archive.urllib.error.HTTPError(URL, 404, "", None, None)
+        with patch.object(archive, "fetch", side_effect=missing):
+            self.assertEqual(archive.at_mementos(URL), [])
 
     def test_matching_old_snapshot_is_reused(self):
         self.save([(HOME + "OldOn", "新闻", saved("OldOn", "2023.01.02-030405"))])
@@ -124,6 +124,9 @@ class ArchiveToday(unittest.TestCase):
         self.assertIn("2023.01.02", self.notes[0])
         with self.assertRaisesRegex(RuntimeError, "没有找到旧快照"):
             self.save([(f"{HOME}newest/{URL}", "没有结果", "")], original="", existing_only=True)
+        with self.assertRaisesRegex(RuntimeError, "没有找到旧快照"):
+            self.save(original="", existing_only=True, mementos=())
+        self.box.assert_not_called()  # 查到没有就不启动虚拟屏幕
 
     def test_previous_page_is_not_taken(self):
         with self.assertRaisesRegex(RuntimeError, "对不上"):
@@ -136,18 +139,15 @@ class ArchiveToday(unittest.TestCase):
             self.save([(HOME + "wip/AbCdE", "", ""), (HOME + "AbCdE", "新闻", saved(text="Access denied"))])
         self.assertIs(self.remember.call_args.args[2], False)
 
-    def test_closed_tab_stops_at_once(self):
-        with self.assertRaises(archive.ChromeTabClosed):
-            self.save([archive.ChromeTabClosed("关了")])
-
     def test_page_text_leaves_out_scripts(self):
         self.assertNotIn("hidden", archive.at_page(saved())["text"])
 
-    def test_picks_the_everyday_chrome(self):
-        main = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-        listing = f"  11 {main} --headless --user-data-dir=/tmp/x\n  12 {main} --user-data-dir=/tmp/y\n  13 {main}\n"
-        with patch.object(archive.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, listing, "")):
-            self.assertEqual(archive.chrome_pid(), "13")
+    def test_never_touches_mac_windows(self):
+        """存 archive.today 不能控制 Mac 上的浏览器，那样会抢走前台、打断输入法。"""
+        for name in ("archive.py", "box.py", "box/tab.py"):
+            text = (Path(archive.__file__).parent / name).read_text(encoding="utf-8")
+            self.assertNotIn("Application(", text)
+            self.assertNotIn("Google Chrome.app", text)
 
 
 if __name__ == "__main__":

@@ -20,7 +20,7 @@ import time
 from pathlib import Path
 
 LOCK_FOLDER = Path.home() / ".cache" / "ggame-archive"
-NAMES = {"browser": "ggame-archive 浏览器窗口", "zotero": "Zotero", "chrome": "Chrome 里的存档标签页", "captcha": "archive.today 的人机验证", "telegram": "Telegram 转存"}
+NAMES = {"browser": "ggame-archive 浏览器窗口", "zotero": "Zotero", "archive-today": "archive.today 的标签页", "box": "archive.today 的虚拟屏幕", "telegram": "Telegram 转存"}
 WAIT = 3600  # 最多等多久（秒）：前面的人可能在等人机验证（最长 15 分钟）
 
 # agent-browser 把这些变量当成启动参数；和窗口启动时不同就会重启浏览器，关掉已经打开的网页，只列标签页也会

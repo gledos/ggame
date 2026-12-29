@@ -1,7 +1,7 @@
 """正式版 Chrome 的无窗口临时会话。
 
 会话是全新的，和 Lia 正在用的 Chrome 不共用任何东西；需要登录时，只把目标网站的 Cookie 读进内存再放进去，用完就关。
-archive.today 不走这里：它的人机验证只认通过验证的那个浏览器（见 archive.py 的 ChromeTab）。
+archive.today 不走这里：它不认无窗口的浏览器，用虚拟屏幕（见 box.py）。
 """
 
 from __future__ import annotations

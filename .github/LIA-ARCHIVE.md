@@ -8,7 +8,7 @@
 
 1.  下载原网页，先查 Internet Archive 已有的快照，从最老的查起（最老三份，再加最新一份），正文对得上就直接沿用，不再存新的。
 2.  没有合用的旧快照，才用 Internet Archive 的 API 存新的。旧的、新的都要和原网页比较正文，确认不是验证页、登录页或空白页；拿不准时交给本机的 Qwen 服务判断。
-3.  两样都不行时，在 Lia 平时用的 Chrome 里开一个后台标签页，提交 archive.today，用完关掉。Chrome 要先开着。遇到人机验证会切到那一页并发通知，需要人点一下。archive.today 已有旧快照时，和现在的正文对得上就沿用；对不上就存新的，并在提示里列出旧快照。原网页已经打不开时只找旧快照。
+3.  两样都不行时，在虚拟屏幕里提交 archive.today（见下面的「虚拟屏幕」）。archive.today 已有旧快照时，和现在的正文对得上就沿用；对不上就存新的，并在提示里列出旧快照。原网页已经打不开时只找旧快照。
 4.  在 Zotero 建文件夹和条目，加本地快照（网页或 PDF）和存档链接。
 5.  打印脚注。
 
@@ -24,7 +24,7 @@ python3 scripts/archive/batch.py docs/路径/页面.md 结果文件夹 键=网�
 
 联网优先直连，连不上才走代理，`archive.py` 会自动换。查 Internet Archive 时不要几个进程同时猛查，会被断开连接。
 
-几个会话可以同时运行 `archive.py`。浏览器窗口和 Zotero 都只有一份，archive.today 最多同时开三个标签页，脚本用 `scripts/archive/machine_lock.py` 自动排队。几个标签页都要人机验证时，只有一个会通知，通过后其它的自动重新打开。agent-browser 里始终在同一个专用标签页（`ggame-archive-tab`）里跳转，不会盖掉别的标签页，也不会每次都把窗口抢到前台。archive.today 的快照会核对原网址，对不上时不采用，并以错误退出；存成验证页、出错页的也不采用，正文差得多时会提醒。在脚本以外手动操作 `ggame-archive` 窗口时也要排队，把要执行的命令写进一个脚本再运行：
+几个会话可以同时运行 `archive.py`。浏览器窗口和 Zotero 都只有一份，archive.today 最多同时开三个标签页，脚本用 `scripts/archive/machine_lock.py` 自动排队。agent-browser 里始终在同一个专用标签页（`ggame-archive-tab`）里跳转，不会盖掉别的标签页，但新开、关闭、切换标签页会把窗口抢到前台。archive.today 的快照会核对原网址，对不上时不采用，并以错误退出；存成验证页、出错页的也不采用，正文差得多时会提醒。在脚本以外手动操作 `ggame-archive` 窗口时也要排队，把要执行的命令写进一个脚本再运行：
 
 ```sh
 python3 scripts/archive/machine_lock.py browser -- 命令 参数…
@@ -38,7 +38,15 @@ python3 scripts/archive/machine_lock.py browser -- 命令 参数…
 
 能用正式版 Chrome 就用 Chrome：脚本开无窗口的临时会话，需要登录时只读取那个网站的 Cookie，用完就关。Lia 的账号登录在 Chrome 里（知乎、小红书、NGA 等），不用再到别处登录。NGA 的账号登录在 `bbs.nga.cn`，别的 NGA 域名都换成它。
 
-Chrome 不合适时才用 agent-browser 的 `ggame-archive` 会话：要用 Zotero Connector 或 SingleFile 扩展，以及无窗口的 Chrome 打不开网页、要 Lia 当面通过验证时。archive.today 不走无窗口会话，因为一定会遇到人机验证。脚本读 archive.today 的网页靠 Chrome 的「存网页」，每存一条，下载记录里会多一两个数字文件名，文件已经自动删除。`ggame-archive` 会话启动时加载 `~/.agent-browser/extensions/` 里的 Zotero Connector 和 SingleFile。要登录才能看、或拦截脚本的网页，`archive.py` 先用无窗口的 Chrome 打开（先不带账号，被拦才带上那个网站的登录）；还读不到正文（例如 Cloudflare 验证页），才在这个窗口里打开，停在人机验证时发通知等人完成，再用 SingleFile 存成单个 HTML 文件，附进 Zotero 条目。
+Chrome 不合适时才用 agent-browser 的 `ggame-archive` 会话：要用 Zotero Connector 或 SingleFile 扩展，以及无窗口的 Chrome 打不开网页、要 Lia 当面通过验证时。`ggame-archive` 会话启动时加载 `~/.agent-browser/extensions/` 里的 Zotero Connector 和 SingleFile。要登录才能看、或拦截脚本的网页，`archive.py` 先用无窗口的 Chrome 打开（先不带账号，被拦才带上那个网站的登录）；还读不到正文（例如 Cloudflare 验证页）就跳过原文，照样找旧快照。确实需要时先问 Lia，加 `--window` 才在这个窗口里打开，停在人机验证时发通知等人完成，再用 SingleFile 存成单个 HTML 文件，附进 Zotero 条目。
+
+**不能打断 Lia 用电脑。** 后台任务不控制 Mac 上的浏览器窗口：窗口跳到最前面一次，输入法里没上屏的字就没了。
+
+**虚拟屏幕**：archive.today 不认无窗口的浏览器，所以在 OrbStack 里开一个普通的有窗口 Chromium，Mac 上看不到它的窗口。不作任何伪装，里面没有账号。第一次用，或改过 `scripts/archive/box/` 之后，运行 `python3 scripts/archive/box.py build`（约 1.2 GB，下载前先问 Lia）。平时由 `archive.py` 自动启动，没人用满 10 分钟自己关掉。
+
+archive.today 要人机验证时，脚本马上停下这一条，输出网址，不等也不弹通知。会话在对话里把网址告诉 Lia：在平时的浏览器里打开 <http://127.0.0.1:6080/vnc_lite.html>，点里面的验证，通过后关掉网页，再重新运行。验证记录会留着，重启后还在。验证页最多留两小时，过后先运行 `python3 scripts/archive/box.py start`。
+
+Internet Archive 对假装浏览器的程序一律回 503，下载它的快照要如实写程序标识，`archive.py` 已经这样做。手写脚本时不要用浏览器的 User-Agent。
 
 人工操作专用窗口前告诉 Lia，先排队，不另开、关闭或切换标签页。
 遇到人机验证时，确认验证页停在专用标签页再通知 Lia，保留页面给她操作。先处理其它工作，稍后重试原先的读取或存档任务。
@@ -59,7 +67,7 @@ uv run scripts/archive/archive.py 原网址 --page docs/game/Minecraft.md --zote
 +   以 Internet Archive 为主；Archive Today 只在 Internet Archive 存不了或存不全时使用。
 +   两种都存不了的网站，只存 Zotero，并记入 [`scripts/archive/archive_unavailable.txt`](../scripts/archive/archive_unavailable.txt)，
     以后不再尝试。只有一种存不了时，也记下来，注明是哪一种（例如 YouTube 只用 Internet Archive，视频文件由它在后台慢慢存）。
-+   清单中的「否」只表示现在存不了、不提交新的。以前存的可能有正文，也可能是空壳，要看具体网页，所以 Internet Archive 的旧快照每次都会找，核对过才用。archive.today 的旧快照查起来可能要人机验证，标「否」时不自动查，提示里会给出查询网址。
++   清单中的「否」只表示现在存不了、不提交新的。以前存的可能有正文，也可能是空壳，要看具体网页，所以 Internet Archive 的旧快照每次都会找，核对过才用。archive.today 的旧快照用 `archive.today/timemap/网址` 查，不开浏览器也不用验证；标「否」时只在提示里列出来，要打开看过再用。
 +   清单按域名匹配，子域名也算；只有一部分存不了时可以写到路径，例如 `example.com/search`。几行都符合时用写得最细的一行，与先后无关。
 +   存不了的网站由脚本自己发现，不用等人登记。每次新存的结果都记在 `~/.local/share/ggame-archive/site-results.jsonl`，几个会话共用。同一网站连着两个不同网址存坏（以前存成过的要三个），就不再往那一边提交：Internet Archive 只找旧快照，archive.today 跳过。存好一次就重新计算，30 天后也会再试，加 `--fresh` 可以强制提交。断网、超时、对方太忙和原网页已经不在的不算。
 +   `python3 scripts/archive/sites.py` 列出已经停手的网站。加 `--write` 把坏满三个网址的写进清单，一批存完后运行一次，和条目一起提交。清单里写明能存的网站不会被自动推翻。
