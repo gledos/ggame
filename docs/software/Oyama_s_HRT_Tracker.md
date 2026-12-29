@@ -24,7 +24,7 @@ tags:
 > | 平台 | :material-web: 网页 |
 > | 官网 | [hrt.mahiro.uk](https://hrt.mahiro.uk) |
 > | 时间线 | C(2025-12-08)[^table] 首次发布 |
-> |        | B(2026-12-28) 停止服务 |
+> |        | E(2026-12-28) 停止服务 |
 >
 > </div>
 
