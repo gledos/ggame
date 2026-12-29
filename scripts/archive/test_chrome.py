@@ -10,6 +10,7 @@ from unittest.mock import MagicMock, patch
 import archive
 import capture
 import chrome
+import site_rules
 
 URL = "https://bbs.example.org/read?tid=1"
 GOOD = ("<!DOCTYPE html><html><body><article><p>" + "帖子正文，写了事情的经过。" * 30 + "</p></article></body></html>").encode()
@@ -63,8 +64,8 @@ class HeadlessFetch(unittest.TestCase):
 
     def test_nga_goes_to_the_domain_with_the_login(self):
         for host in ("ngabbs.com", "nga.178.com", "bbs.nga.cn"):
-            self.assertEqual(chrome.login_url(f"https://{host}/read.php?tid=1"), "https://bbs.nga.cn/read.php?tid=1")
-        self.assertEqual(chrome.login_url(URL), URL)
+            self.assertEqual(site_rules.login_url(f"https://{host}/read.php?tid=1"), "https://bbs.nga.cn/read.php?tid=1")
+        self.assertEqual(site_rules.login_url(URL), URL)
 
 
 if __name__ == "__main__":

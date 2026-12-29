@@ -9,22 +9,9 @@ import hashlib
 import json
 import re
 import shutil
-import urllib.parse
 from pathlib import Path
 
 FOLDER = Path.home() / ".local/share/ggame-archive/channel"
-# telegram.py 能直接取到正文、图片的网站
-SITES = {"xiaohongshu.com": "小红书", "xhslink.com": "小红书", "rednote.com": "小红书", "weibo.com": "微博", "weibo.cn": "微博",
-         "zhihu.com": "知乎", "x.com": "X", "twitter.com": "Twitter", "douyin.com": "抖音", "bilibili.com": "哔哩哔哩",
-         "weixin.qq.com": "微信", "douban.com": "豆瓣", "tieba.baidu.com": "百度贴吧", "coolapk.com": "酷安", "coolapk1s.com": "酷安",
-         "nga.cn": "NGA", "nga.178.com": "NGA", "ngabbs.com": "NGA", "facebook.com": "Facebook", "threads.com": "Threads",
-         "toutiao.com": "今日头条", "bgm.tv": "Bangumi", "bangumi.tv": "Bangumi", "youtube.com": "YouTube", "instagram.com": "Instagram"}
-
-
-def site_name(url: str) -> str:
-    """认识的网站返回名称，否则返回空。"""
-    host = (urllib.parse.urlsplit(url).hostname or "").lower()
-    return next((name for domain, name in SITES.items() if host == domain or host.endswith("." + domain)), "")
 
 
 def place(url: str) -> Path:

@@ -190,10 +190,15 @@ TWITTER_RENAMED = 1690070400  # 2023-07-23 00:00 UTC
 TWEET_URL = re.compile(r"https?://(?:www\.|mobile\.)?(?:twitter|x)\.com/([^/?#]+)/status(?:es)?/(\d+)(.*)")
 
 
+def tweet_time(tweet_id: int) -> int:
+    """推文 ID（Snowflake）里的发布时间，Unix 秒。"""
+    return ((tweet_id >> 22) + 1288834974657) // 1000
+
+
 def old_tweet(url: str) -> str:
     """改名前的推文返回 twitter.com 网址，其余返回空。"""
     match = TWEET_URL.match(url)
-    if not match or ((int(match.group(2)) >> 22) + 1288834974657) // 1000 >= TWITTER_RENAMED:
+    if not match or tweet_time(int(match.group(2))) >= TWITTER_RENAMED:
         return ""
     return f"https://twitter.com/{match.group(1)}/status/{match.group(2)}{match.group(3)}"
 

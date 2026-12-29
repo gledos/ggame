@@ -10,7 +10,6 @@ from __future__ import annotations
 import contextlib
 import hashlib
 import os
-import re
 import sqlite3
 import subprocess
 import time
@@ -33,11 +32,6 @@ def direct():
         yield
     finally:
         os.environ.update(saved)
-
-
-def login_url(url: str) -> str:
-    """NGA 的账号登录在 bbs.nga.cn，别的域名都换成它；其它网站不变。"""
-    return re.sub(r"^https?://(?:(?:bbs\.)?nga\.178\.com|(?:bbs\.)?ngabbs\.com|(?:bbs|g|www)\.nga\.cn|nga\.cn)(?=/)", "https://bbs.nga.cn", url)
 
 
 def cookie_hosts(url: str) -> tuple[str, ...]:

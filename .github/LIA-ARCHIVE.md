@@ -128,6 +128,11 @@ uv run scripts/archive/telegram.py 原网址 --discard
 
 酷安用 Coolapk1s，Facebook 用 facebed，X 用 FxTwitter，哔哩哔哩专栏的链接预览用 vxbilibili，都是别人维护的服务，停用时要另找。
 
+## 增加或修改网站规则
+
+怎么整理网址、怎么认标题和日期、怎么取正文，都写在 [`scripts/archive/site_rules/`](../scripts/archive/site_rules/__init__.py)，一个网站一个文件，`archive.py` 和 `telegram.py` 共用。加网站的步骤写在 `__init__.py` 开头。不要在别的脚本里按域名另写判断。
+能不能网络存档写在 `archive_unavailable.yml`，链接旁的图标写在 `scripts/link_icons.py`。
+
 ## Zotero 文件夹
 
 本地 Zotero 的 `ggame_mac` 文件夹对应 `docs/`，子文件夹与页面路径一致，脚本会自动建立：

@@ -187,8 +187,8 @@ class ReuseSnapshot(unittest.TestCase):
 
     def test_coolapk_feed_uses_the_readable_mirror(self):
         for url in ("https://www.coolapk.com/feed/36285885", "https://coolapk1s.com/feed/36285885?shareKey=x"):
-            self.assertEqual(archive.readable_url(url), "https://www.coolapk1s.com/feed/36285885")
-        self.assertEqual(archive.readable_url("https://www.coolapk.com/apk/1"), "https://www.coolapk.com/apk/1")
+            self.assertEqual(archive.site_rules.open_url(url), "https://www.coolapk1s.com/feed/36285885")
+        self.assertEqual(archive.site_rules.open_url("https://www.coolapk.com/apk/1"), "https://www.coolapk.com/apk/1")
 
     def test_most_specific_entry_wins(self):
         with tempfile.TemporaryDirectory() as folder:

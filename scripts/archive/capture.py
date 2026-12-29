@@ -10,11 +10,12 @@ import subprocess
 import time
 from pathlib import Path
 
-from chrome import ChromeError, HeadlessTab, cookie_hosts, headless_page, login_url, read_cookies
+from chrome import ChromeError, HeadlessTab, cookie_hosts, headless_page, read_cookies
 from download import ascii_url, log
 import images
 from judge import looks_blocked, normalize, page_text
 from machine_lock import browser_env, machine_lock
+import site_rules
 
 AB_SESSION = "ggame-archive"
 AB_PROFILE = Path.home() / ".agent-browser" / "profiles" / "ggame-archive"
@@ -139,7 +140,7 @@ def singlefile_snapshot(tab: BrowserTab | HeadlessTab, **options) -> bytes:
 
 def headless_fetch(url: str) -> bytes:
     """用无窗口的 Chrome 打开网页，存成单个 HTML 文件。先不带账号，被拦才带上那个网站的登录；还是不行就返回空。"""
-    url = login_url(url)
+    url = site_rules.login_url(url)
     for login in (False, True):
         try:
             cookies = read_cookies(cookie_hosts(url)) if login else []

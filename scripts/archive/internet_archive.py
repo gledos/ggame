@@ -14,11 +14,11 @@ import urllib.request
 import images
 import sites
 from download import ascii_url, fetch, log, open_direct_first
+from footnote import TWEET_URL, tweet_time
 from sites import SiteRefused
 
 # 2023年6月30日 起 Twitter 要求登录才能看推文，此后 Internet Archive 基本存不到推文正文。
 TWEET_ARCHIVABLE_BEFORE = 1688083200  # 2023-06-30 00:00 UTC
-TWEET_URL = re.compile(r"https?://(?:www\.|mobile\.)?(?:twitter|x)\.com/([^/?#]+)/status(?:es)?/(\d+)")
 
 
 class ExcludedFromWayback(RuntimeError):
@@ -84,18 +84,13 @@ def ia_existing(url: str) -> list[str]:
     return [f"https://web.archive.org/web/{t}/{ascii_url(o)}" for t, o in rows]
 
 
-def tweet_time(tweet_id: int) -> int:
-    """推文 ID（Snowflake）里的发布时间，Unix 秒。"""
-    return ((tweet_id >> 22) + 1288834974657) // 1000
-
-
 def tweet_snapshots(url: str) -> list[str]:
     """登录墙之前发布的推文：到 Internet Archive 找 twitter.com、x.com 等几种地址的已有快照。
     账号改过名时，旧用户名下的快照找不到，需要手动查。"""
     match = TWEET_URL.match(url)
     if not match or tweet_time(int(match.group(2))) >= TWEET_ARCHIVABLE_BEFORE:
         return []
-    user, tweet = match.groups()
+    user, tweet = match.group(1, 2)
     found: list[str] = []
     for host in ("twitter.com", "mobile.twitter.com", "x.com"):
         found += [s for s in ia_existing(f"https://{host}/{user}/status/{tweet}") if s not in found]

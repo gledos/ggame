@@ -13,6 +13,8 @@
 两种网络存档都没存成的来源由 archive.py 列入待发清单（--queue 列出，--discard 去掉）。上面列的网站照常发正文和图片，
 其它网站发没登录时存下的单页文件。清单里的要先 --dry-run 给 Lia 看过才能发，发完自动写进 Zotero 和条目的脚注。
 
+各网站怎么整理网址、取正文，写在 site_rules/，一个网站一个文件；其它网站用 parsehub（parsehub_post.py）。
+
 本机设置（主文件夹 .secrets/telegram.env）：
     TOKEN_FILE   含 bot 密钥的文件，里面有一行 TELEGRAM_BOT_TOKEN=…
     CHANNEL      频道，例如 @ggame_archive
@@ -21,9 +23,7 @@
 from __future__ import annotations
 
 import argparse
-import asyncio
 import contextlib
-import copy
 import datetime as dt
 import html
 import json
@@ -32,8 +32,6 @@ import subprocess
 import sys
 import tempfile
 import time
-import urllib.parse
-from dataclasses import dataclass, field
 from pathlib import Path
 
 import requests
@@ -42,49 +40,22 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import channel_queue  # noqa: E402
 import footnote  # noqa: E402
 import zotero_local as zot  # noqa: E402
-from chrome import ChromeError, direct, headless_page, read_cookies  # noqa: E402
+import site_rules  # noqa: E402
 from machine_lock import machine_lock  # noqa: E402
+from parsehub_post import parse_with_parsehub  # noqa: E402
+from post import BEIJING, Post, fail  # noqa: E402
+from site_rules import public_url  # noqa: E402
+from site_rules.base import host_of  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 LEDGER = Path.home() / ".local" / "share" / "ggame-archive" / "telegram.json"
 PREVIEWS = LEDGER.with_name("telegram-previews.json")  # 各网站的链接预览：{"域名": true 成功过，false 不再试，数字是失败过几条}
 PENDING = LEDGER.with_name("telegram-pending.json")  # 等着重新抓预览的消息
 RETRY_AFTER = (180, 1800, 86400)  # 没有预览时，过 3 分钟、半小时、一天各重试一次
-BILI_VIDEO = re.compile(r"bilibili\.com/video/(BV[A-Za-z0-9]{10}|av\d+)")
 NO_PREVIEW = {"bbs.nga.cn"}  # 没登录一律 403，Telegram 抓不到（2026-12-28）
 GIVE_UP = 3  # 从没成功过的网站，这么多条都等不到预览，以后就不再发链接
-BEIJING = dt.timezone(dt.timedelta(hours=8))
-BROWSER = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0 Safari/537.36"
-COLUMN_JS = """() => {
-    const text = s => document.querySelector(s)?.innerText?.trim() || "";
-    const body = document.querySelector(".opus-module-content, #read-article-holder");
-    return {title: text(".opus-module-title, .title-container .title"), author: text(".opus-module-author__name, .up-name"),
-            date: text(".opus-module-author__pub, .publish-text"), text: body?.innerText || "",
-            images: [...(body?.querySelectorAll("img") || [])].map(i => i.dataset.src || i.src)
-                .filter(u => /hdslb\\.com\\/bfs\\/(article|new_dyn)/.test(u)).map(u => u.split("@")[0])};
-}"""
 TEXT_LIMIT, CAPTION_LIMIT, ALBUM = 4096, 1024, 10
 PHOTO_BYTES, FILE_BYTES = 10_000_000, 50_000_000  # Bot API 的上传上限
-TWEET = re.compile(r"https?://(?:www\.|mobile\.)?(?:twitter|x)\.com/([^/?#]+)/status(?:es)?/(\d+)")
-COOLAPK = re.compile(r"https?://(?:www\.)?coolapk(?:1s)?\.com/feed/(\d+)")
-COLUMN = re.compile(r"https?://(?:www\.)?bilibili\.com/read/(?:mobile/)?cv(\d+)")
-NGA = re.compile(r"https?://(?:[\w-]+\.)?(?:nga\.cn|nga\.178\.com|ngabbs\.com|ngacn\.cc)/read\.php\?(?:.*&)?(pid|tid)=(\d+)")
-
-
-@dataclass
-class Post:
-    url: str
-    title: str = ""
-    author: str = ""
-    date: str = ""
-    text: str = ""
-    files: list[Path] = field(default_factory=list)
-    notes: list[str] = field(default_factory=list)
-    preview: str = ""  # 用来生成预览的网址，默认和 url 相同
-
-
-def fail(message: str) -> None:
-    sys.exit(f"telegram.py: {message}")
 
 
 def secrets_folder() -> Path:
@@ -101,404 +72,8 @@ def load_env(path: Path) -> dict[str, str]:
     return {key.strip(): value.strip().strip("'\"") for key, value in pairs}
 
 
-# ---------------------------------------------------------------- 网址
-
-
-def host_of(url: str) -> str:
-    return (urllib.parse.urlsplit(url).hostname or "").lower()
-
-
-def on_site(url: str, domain: str) -> bool:
-    host = host_of(url)
-    return host == domain or host.endswith("." + domain)
-
-
 def site_name(url: str) -> str:
-    return channel_queue.site_name(url) or host_of(url).removeprefix("www.")
-
-
-def public_url(url: str) -> str:
-    """发到频道和用来查重的网址：这几个网站的查询参数只有分享和跟踪信息，全部去掉。"""
-    if match := TWEET.match(url):
-        return f"https://x.com/{match[1]}/status/{match[2]}"
-    if NGA.match(url):
-        query = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query))
-        kind = "pid" if query.get("pid") else "tid"  # 同时有 pid 时指的是那一层
-        return f"https://bbs.nga.cn/read.php?{kind}={query[kind]}"
-    if match := COOLAPK.match(url):
-        return f"https://www.coolapk.com/feed/{match[1]}"
-    parts = urllib.parse.urlsplit(url)
-    path = parts.path
-    if on_site(url, "xiaohongshu.com"):
-        path = path.replace("/discovery/item/", "/explore/")
-    elif not any(on_site(url, domain) for domain in ("weibo.com", "weibo.cn", "zhihu.com")):
-        return urllib.parse.urlunsplit(parts._replace(fragment=""))
-    return urllib.parse.urlunsplit(("https", parts.netloc, path.rstrip("/"), "", ""))
-
-
-# ---------------------------------------------------------------- 解析
-
-
-def beijing(seconds: float) -> str:
-    return dt.datetime.fromtimestamp(seconds, BEIJING).strftime("%Y-%m-%d %H:%M")
-
-
-def chrome_cookies(hosts: tuple[str, ...]) -> dict[str, str]:
-    """从本机 Chrome 读指定域名的 Cookie，只留在内存里。"""
-    try:
-        return {item["name"]: item["value"] for item in read_cookies(hosts)}
-    except ChromeError as error:
-        fail(str(error))
-
-
-@contextlib.contextmanager
-def chrome_page(what: str, cookies: dict[str, str] | None = None, domain: str = ""):
-    """正式版 Chrome 的无窗口临时会话，用完就关。cookies 只给 domain。"""
-    try:
-        with headless_page([{"name": k, "value": v, "domain": domain, "path": "/"} for k, v in (cookies or {}).items()]) as page:
-            yield page
-    except ChromeError as error:
-        fail(f"{what}没有打开（{error}）。")
-
-
-def author_and_date(raw: dict) -> tuple[str, str]:
-    """从小红书、微博、知乎的原始数据里取作者和发布时间；parsehub 的结果里没有这两项。"""
-    note = ((raw.get("noteData") or {}).get("data") or {}).get("noteData")
-    if not note and isinstance(raw.get("note"), dict):
-        detail = raw["note"]
-        note = ((detail.get("noteDetailMap") or {}).get(detail.get("firstNoteId")) or {}).get("note")
-    data = note or raw.get("thread") or raw
-    person = data.get("user") or data.get("author") or {}
-    author = next((person[k] for k in ("nickname", "nickName", "screen_name", "name_show", "name") if person.get(k)), "")
-    stamp = next((data[k] for k in ("time", "created_time", "created", "created_at", "create_time") if data.get(k)), "")
-    if isinstance(stamp, str) and not stamp.isdigit():
-        try:
-            return author, dt.datetime.strptime(stamp, "%a %b %d %H:%M:%S %z %Y").astimezone(BEIJING).strftime("%Y-%m-%d %H:%M")
-        except ValueError:
-            return author, ""
-    seconds = int(stamp or 0)
-    if not seconds:
-        return author, ""
-    return author, beijing(seconds / 1000 if seconds > 10**11 else seconds)
-
-
-def needs_token(url: str) -> bool:
-    return any(on_site(url, domain) for domain in ("xiaohongshu.com", "rednote.com")) and "xsec_token=" not in url
-
-
-def drop_link_cards(status: dict, known: set[str]) -> None:
-    """去掉微博里 parsehub 不认识的附加卡片（例如网页链接），否则整条解析失败。"""
-    for item in (status, status.get("retweeted_status") or {}):
-        if item.get("page_info") and item["page_info"].get("object_type") not in known:
-            del item["page_info"]
-
-
-def weibo_text(status: dict) -> str:
-    """微博原文和转发的原微博。parsehub 会改写话题标签，也不带转发的文字，所以用原始数据。"""
-    text = status.get("text_raw") or ""
-    if source := status.get("retweeted_status"):
-        text += f"\n\n转发 {(source.get('user') or {}).get('screen_name', '')}：\n{source.get('text_raw') or ''}"
-    return text.strip()
-
-
-def weibo_desktop(status: dict) -> str:
-    """微博电脑版网址：手机版 m.weibo.cn 没有 Telegram 预览。"""
-    user, number = (status.get("user") or {}).get("idstr"), status.get("mblogid")
-    return f"https://weibo.com/{user}/{number}" if user and number else ""
-
-
-@contextlib.contextmanager
-def capture_raw(found: list[dict]):
-    """记下 parsehub 取到的原始数据。库改了内部名称时只是取不到作者和日期，不影响正文。"""
-    from parsehub.provider_api import bilibili, tieba, weibo, xhs, zhihu
-
-    undo = []
-
-    def keep(value):
-        if isinstance(value, dict):
-            found.append(copy.deepcopy(value))  # parsehub 会就地改写
-
-    parse_dynamic = bilibili.BiliDynamic.__dict__.get("parse")
-    if isinstance(parse_dynamic, classmethod):
-        def new_parse(cls, data):
-            modules = ((data.get("item") or {}).get("modules") or {}) if isinstance(data, dict) else {}
-            keep({"author": (writer := modules.get("module_author") or {}), "created": writer.get("pub_ts")})
-            return parse_dynamic.__func__(cls, data)
-        bilibili.BiliDynamic.parse = classmethod(new_parse)
-        undo.append((bilibili.BiliDynamic, "parse", parse_dynamic))
-
-    def wrap(cls, name, of_argument=False):
-        old = getattr(cls, name, None)
-        if old is None:
-            return
-        if of_argument:
-            def new(self, data):
-                keep(data)
-                return old(self, data)
-        else:
-            async def new(self, *args):
-                result = await old(self, *args)
-                keep(result)
-                if name == "statuses_show":
-                    drop_link_cards(result, {kind.value for kind in weibo.MediaType})
-                return result
-        setattr(cls, name, new)
-        undo.append((cls, name, old))
-
-    wrap(xhs.XHSAPI, "_XHSAPI__parse", of_argument=True)
-    wrap(weibo.WeiboAPI, "statuses_show")
-    wrap(tieba.TieBa, "fetch_post_data")
-    for name in ("_answers", "_zl", "_pin"):
-        wrap(zhihu.ZhihuAPI, name)
-    try:
-        yield
-    finally:
-        for cls, name, old in undo:
-            setattr(cls, name, old)
-
-
-def plain(markdown: str) -> str:
-    """知乎正文是 Markdown，图片另外发，这里只留位置。"""
-    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "〔图〕", markdown)
-    return re.sub(r"\n{3,}", "\n\n", text).strip()
-
-
-def parse_with_parsehub(url: str, folder: Path) -> Post:
-    from loguru import logger
-    from parsehub import ParseHub
-
-    logger.remove()  # 它的日志可能带 Cookie
-    cookie = None
-    if on_site(url, "zhihu.com"):
-        cookie = chrome_cookies((".zhihu.com", "www.zhihu.com", "zhuanlan.zhihu.com"))
-        if "z_c0" not in cookie:
-            fail("Chrome 里没有登录知乎。")
-    url = re.sub(r"^https?://(?:www\.)?threads\.net/", "https://www.threads.com/", url)  # 旧域名，parsehub 不认识
-    raw: list[dict] = []
-
-    async def run() -> tuple[object, list[Path], str]:
-        result = await asyncio.wait_for(ParseHub().parse(url, cookie=cookie), 90)
-        files, problem = [], ""
-        if result.media:
-            try:
-                media = (await asyncio.wait_for(result.download(folder), 600)).media
-                for item in media if isinstance(media, (list, tuple)) else [media]:  # 按原来的顺序
-                    files += [Path(p) for p in (item.path, getattr(item, "video_path", None)) if p]  # 实况照片另有视频
-            except Exception as error:  # noqa: BLE001
-                problem = type(error).__name__
-        return result, files, problem
-
-    try:
-        with direct(), capture_raw(raw):
-            result, files, problem = asyncio.run(run())
-    except Exception as error:  # noqa: BLE001
-        reason = str(error)
-        for value in (cookie or {}).values():
-            if len(value) > 5:
-                reason = reason.replace(value, "〈已隐去〉")
-        fail(f"没有解析成功：{type(error).__name__} {reason[:200]}")
-    text = getattr(result, "markdown_content", "") or result.content or ""
-    post = Post(public_url(getattr(result, "raw_url", "") or url), result.title or "", text=plain(text))
-    if match := BILI_VIDEO.search(post.url) or BILI_VIDEO.search(url):
-        bili_video(post, match[1])
-    elif raw:
-        post.author, post.date = author_and_date(raw[-1])
-        post.text = weibo_text(raw[-1]) or post.text
-        post.preview = weibo_desktop(raw[-1])
-    post.files = files
-    if problem:
-        post.notes.append(f"图片或视频没有下载完整（{problem}）")
-    return post
-
-
-def bili_video(post: Post, number: str) -> None:
-    """补上哔哩哔哩视频的标题、作者、日期和简介，公开接口，不用登录。取不到时不影响正文。"""
-    query = {"bvid": number} if number.startswith("BV") else {"aid": number[2:]}
-    with contextlib.suppress(requests.RequestException, ValueError), direct():
-        data = requests.get("https://api.bilibili.com/x/web-interface/view", params=query, timeout=20,
-                            headers={"User-Agent": BROWSER, "Referer": "https://www.bilibili.com/"}).json().get("data")
-        if data:
-            post.title, post.author, post.date = data["title"], data["owner"]["name"], beijing(data["pubdate"])
-            post.text = (data.get("desc") or "").strip() or post.text
-
-
-def strip_html(text: str) -> str:
-    text = re.sub(r"<br\s*/?>", "\n", text)
-    return html.unescape(re.sub(r"</?[a-zA-Z][^>]*>", "", text)).strip()
-
-
-def download(post: Post, folder: Path, items: list[tuple[str, str]]) -> None:
-    """按顺序下载，失败的写进消息的注。"""
-    for index, (link, suffix) in enumerate(items):
-        path = folder / f"{index:02d}{suffix}"
-        try:
-            with requests.get(link, timeout=60, stream=True, headers={"User-Agent": BROWSER, "Referer": post.url}) as body:
-                body.raise_for_status()
-                with path.open("wb") as out:
-                    for chunk in body.iter_content(1 << 16):
-                        out.write(chunk)
-            post.files.append(path)
-        except requests.RequestException as error:
-            path.unlink(missing_ok=True)
-            post.notes.append(f"第 {index + 1} 个图片或视频没有下载成功（{type(error).__name__}）")
-
-
-def download_in_chrome(post: Post, folder: Path, items: list[tuple[str, str]]) -> None:
-    """有的图片服务器只接受浏览器，用 Chrome 逐个打开再存下。"""
-    from playwright.sync_api import Error
-
-    with chrome_page("图片") as page:
-        for index, (link, suffix) in enumerate(items):
-            try:
-                reply = page.goto(link, referer=post.url, timeout=30000)
-                if not reply or not reply.ok or not reply.headers.get("content-type", "").startswith("image/"):
-                    raise ValueError(reply.status if reply else "没有回复")
-                path = folder / f"{index:02d}{suffix}"
-                path.write_bytes(reply.body())
-                post.files.append(path)
-            except (Error, ValueError) as error:
-                post.notes.append(f"第 {index + 1} 张图片没有下载成功（{error if isinstance(error, ValueError) else type(error).__name__}）")
-
-
-def parse_tweet(url: str, folder: Path) -> Post:
-    """推文用 FxTwitter 的公开接口，不需要账号。"""
-    user, number = TWEET.match(url).groups()
-    reply = requests.get(f"https://api.fxtwitter.com/{user}/status/{number}", timeout=30,
-                         headers={"User-Agent": "ggame-archive"})
-    try:
-        tweet = reply.json().get("tweet")
-    except ValueError:
-        tweet = None
-    if not tweet:
-        fail(f"FxTwitter 没有返回推文（{reply.status_code}）。")
-    text = tweet.get("text") or ""
-    media = list((tweet.get("media") or {}).get("all") or [])
-    if quote := tweet.get("quote"):
-        text += f"\n\n引用 {quote['author']['name']}（@{quote['author']['screen_name']}）：\n{quote.get('text') or ''}"
-        media += (quote.get("media") or {}).get("all") or []
-    post = Post(public_url(tweet.get("url") or url), "", f"{tweet['author']['name']}（@{tweet['author']['screen_name']}）",
-                beijing(tweet["created_timestamp"]), text.strip())
-    download(post, folder, [(item["url"], ".jpg" if item["type"] == "photo" else ".mp4") for item in media])
-    post.preview = post.url.replace("https://x.com/", "https://fxtwitter.com/", 1)  # x.com 的预览常常没有正文
-    return post
-
-
-def parse_coolapk(url: str, folder: Path) -> Post:
-    """酷安用 Coolapk1s 的网页，不需要分享参数。"""
-    mirror = f"https://www.coolapk1s.com/feed/{COOLAPK.match(url)[1]}"
-    with direct():
-        reply = requests.get(mirror, headers={"User-Agent": BROWSER}, timeout=30)
-    found = re.search(r'id="__NEXT_DATA__"[^>]*>(.*?)</script>', reply.text, re.S)
-    feed = json.loads(found[1])["props"]["pageProps"].get("feed") if found else None
-    if not feed:
-        fail(f"Coolapk1s 没有这条动态，可能已经删除（{reply.status_code}）。")
-    post = Post(public_url(url), feed.get("message_title") or "", feed.get("username") or "",
-                beijing(feed["dateline"]) if feed.get("dateline") else "", preview=mirror)
-    images = [image for image in feed.get("picArr") or [] if image]
-    blocks = json.loads(feed.get("message_raw_output") or "[]") or []  # 图文混排的长文
-    if blocks:
-        post.text = "\n\n".join(strip_html(b.get("message") or "") if b.get("type") == "text" else "〔图〕" for b in blocks).strip()
-        images = images or [b["url"] for b in blocks if b.get("type") == "image" and b.get("url")]
-    post.text = post.text or strip_html(feed.get("message") or "")
-    with direct():
-        download(post, folder, [(image, Path(image).suffix or ".jpg") for image in images])
-    return post
-
-
-def plain_nga(text: str) -> str:
-    """NGA 的论坛代码转成纯文字。"""
-    text = strip_html(text)
-    text = re.sub(r"\[(img|flash|album)[^\]]*\].*?\[/\1\]", "〔图〕", text, flags=re.S)
-    text = re.sub(r"\[url=([^\]]+)\](.*?)\[/url\]", lambda m: m[2] if m[1] == m[2] else f"{m[2]}（{m[1]}）", text, flags=re.S)
-    text = re.sub(r"\[s:[^:\]]*:([^\]]+)\]", r"[\1]", text)
-    text = re.sub(r"\[quote\]", "\n引用：", text).replace("[/quote]", "\n")
-    text = re.sub(r"\[/?(?:b|i|u|del|url|h|size|color|font|align|list|\*|table|tr|td\d*|collapse|pid|tid|uid|code|l|r|dice|randomblock)(?:[= ][^\]]*)?\]", "", text)
-    return re.sub(r"\n{3,}", "\n\n", text).strip()
-
-
-def parse_nga(url: str, folder: Path) -> Post:
-    """NGA 要登录，账号登录在 bbs.nga.cn，别的域名都换成它。只取主楼，网址有 pid 时取那一层。"""
-    cookies = chrome_cookies((".nga.cn", "bbs.nga.cn"))
-    if "ngaPassportCid" not in cookies:
-        fail("Chrome 里没有登录 NGA（bbs.nga.cn）。")
-    clean = public_url(url)
-    with direct():
-        reply = requests.get(clean + "&__output=11", cookies=cookies, headers={"User-Agent": BROWSER}, timeout=30)
-    try:
-        data = json.loads(reply.content.decode("gb18030", "replace"), strict=False)["data"]
-    except (ValueError, KeyError, TypeError):
-        fail(f"NGA 没有返回帖子（{reply.status_code}）。")
-    floors = data.get("__R") or {}
-    floor = next(iter(floors.values() if isinstance(floors, dict) else floors), None)
-    if not floor:
-        reason = data.get("__MESSAGE") or {}
-        reason = (reason[1] if isinstance(reason, list) else reason.get("1")) if len(reason) > 1 else reply.status_code
-        fail(f"NGA 没有这个帖子：{reason}")
-    writer = (data.get("__U") or {}).get(str(floor.get("authorid"))) or {}
-    title = html.unescape(str(floor.get("subject") or (data.get("__T") or {}).get("subject") or ""))
-    if floor.get("lou"):
-        title = f"{title}（{floor['lou']} 楼）"
-    post = Post(clean, title, str(writer.get("username") or ""), str(floor.get("postdate") or ""), plain_nga(str(floor.get("content") or "")))
-    files = floor.get("attachs") or []
-    images = [item["attachurl"] for item in (files.values() if isinstance(files, dict) else files) if item.get("type") == "img"]
-    images = images or re.findall(r"\[img\]\./(.+?)(?:\.(?:thumb|medium)\.jpg)?\[/img\]", str(floor.get("content") or ""))
-    if images:
-        download_in_chrome(post, folder, [(f"https://img.nga.cn/attachments/{image}", Path(image).suffix or ".jpg") for image in images])
-    return post
-
-
-def parse_facebook(url: str, folder: Path) -> Post:
-    """Facebook 公开帖子用 facebed 的预览页，不需要账号。"""
-    parts = urllib.parse.urlsplit(url)
-    mirror = urllib.parse.urlunsplit(("https", "www.facebed.com", parts.path, parts.query, ""))
-    page = requests.get(mirror, headers={"User-Agent": "TelegramBot (like TwitterBot)"}, timeout=40).text
-    meta: dict[str, list[str]] = {}
-    for name, value in re.findall(r'<meta property="(og:[\w:]+)" content="([^"]*)"', page):
-        meta.setdefault(name, []).append(html.unescape(value))
-    text = "".join(meta.get("og:description", []))
-    if not text and not meta.get("og:image"):
-        fail("facebed 没有取到这条帖子，可能要登录或已经删除。")
-    when = re.search(r"(\d{4}/\d\d/\d\d \d\d:\d\d):\d\d UTC([+-]\d\d)", "".join(meta.get("og:site_name", [])))
-    date = dt.datetime.strptime(when[1] + when[2] + "00", "%Y/%m/%d %H:%M%z").astimezone(BEIJING).strftime("%Y-%m-%d %H:%M") if when else ""
-    post = Post(urllib.parse.urlunsplit(parts._replace(fragment="")), "", "".join(meta.get("og:title", [])), date, text.strip(), preview=mirror)
-    download(post, folder, [(link, ".jpg") for link in meta.get("og:image", [])] + [(link, ".mp4") for link in meta.get("og:video", [])[:1]])
-    return post
-
-
-def parse_column(url: str, folder: Path) -> Post:
-    """哔哩哔哩专栏：用 Chrome 打开网页取全文，parsehub 不支持专栏，图文接口又只有摘要。"""
-    from playwright.sync_api import Error
-
-    page_url = f"https://www.bilibili.com/read/cv{COLUMN.match(url)[1]}"
-    data: dict = {}
-    with chrome_page("专栏网页") as page:
-        page.goto(page_url, wait_until="domcontentloaded", timeout=30000)
-        for second in range(1, 25):
-            page.wait_for_timeout(1000)
-            if second % 8 == 0:  # 有时只出来一个空壳，重新加载就好
-                page.goto(page_url, wait_until="domcontentloaded", timeout=30000)
-            if "/read/error" in page.url:
-                fail("这篇专栏不存在或已经删除。")
-            with contextlib.suppress(Error):  # 正在跳转时读不到
-                data = page.evaluate(COLUMN_JS)
-            if data.get("text"):
-                break
-    if not data.get("text"):
-        fail("专栏网页里没有找到正文，可能已经删除，或要人机验证。")
-    when = re.search(r"(\d{4})年(\d\d)月(\d\d)日(?: (\d\d:\d\d))?", data["date"])
-    post = Post(page_url, data["title"], data["author"], f"{when[1]}-{when[2]}-{when[3]} {when[4] or ''}".strip() if when else "", data["text"].strip())
-    post.preview = page_url.replace("www.bilibili.com", "www.vxbilibili.com")  # 哔哩哔哩给 Telegram 的是验证码页
-    with direct():
-        download(post, folder, [(link, Path(urllib.parse.urlsplit(link).path).suffix or ".jpg") for link in data["images"]])
-    return post
-
-
-def parser_for(url: str):
-    for matches, parse in ((TWEET.match(url), parse_tweet), (COOLAPK.match(url), parse_coolapk), (COLUMN.match(url), parse_column), (NGA.match(url), parse_nga),
-                           (on_site(url, "facebook.com") and not re.search(r"/videos/|/reel/|/share/[vr]/|/watch", url), parse_facebook)):
-        if matches:
-            return parse
-    return parse_with_parsehub
+    return site_rules.site_name(url) or host_of(url).removeprefix("www.")
 
 
 # ---------------------------------------------------------------- 待发清单
@@ -523,10 +98,10 @@ def page_post(item: dict) -> Post:
 
 def parse(url: str, item: dict | None, folder: Path) -> Post:
     """认识的网站取正文和图片；不认识的，或没有取到时，用清单里的单页文件。"""
-    if item and item["file"] and not channel_queue.site_name(url):
+    if item and item["file"] and not site_rules.site_name(url):
         return page_post(item)
     try:
-        return parser_for(url)(url, folder)
+        return (site_rules.poster(url) or parse_with_parsehub)(url, folder)
     except SystemExit as error:
         if not item or not item["file"]:
             raise
@@ -850,8 +425,8 @@ def main() -> None:
         return
     if item and not item["previewed"] and not args.dry_run:
         fail("这一条还没有预览。先加 --dry-run，给 Lia 看过、同意了再发。")
-    if needs_token(args.url):
-        fail("小红书要用带 xsec_token 的完整链接，请在 App 或网页上复制。")
+    if why := site_rules.problem(args.url):
+        fail(why)
     with tempfile.TemporaryDirectory(prefix="ggame-telegram-") as folder:
         post = parse(args.url, item, Path(folder))
         for name in ("title", "author", "date"):

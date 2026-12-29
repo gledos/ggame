@@ -27,6 +27,7 @@
     archive_today.py     看同域名近期能不能存，再提交、重试
     verify.py            核对快照和原文，拿不准时问 Qwen
     sites.py             哪些网站存不了，什么时候停手
+    site_rules/          各网站的专门规则：网址、标题、日期，一个网站一个文件
 
 本机设置放在主文件夹的 .secrets/（不进 git；在工作树里运行时也读主文件夹的）：
     ia-s3.env    IA_ACCESS_KEY=…、IA_SECRET_KEY=…
@@ -59,12 +60,13 @@ import channel_queue  # noqa: E402
 import images  # noqa: E402
 from capture import browser_fetch, headless_fetch, public_page  # noqa: E402
 from internet_archive import (ExcludedFromWayback, SnapshotUnreachable, fetch_new_snapshot, ia_existing, ia_raw, ia_save, lost_images,  # noqa: E402
-                              tweet_snapshots, tweet_time, TWEET_URL)
+                              tweet_snapshots)
 from verify import Qwen, Verdict, verify  # noqa: E402
 from archive_today import ArchiveMismatch, CaptchaNeeded, at_old_note, at_save  # noqa: E402
 from download import comparable_url, fetch, log  # noqa: E402
-from judge import (bilibili_video, coverage, is_pdf, is_shell, looks_blocked, looks_gone, normalize, page_text,  # noqa: E402
+from judge import (coverage, is_pdf, is_shell, looks_blocked, looks_gone, normalize, page_text,  # noqa: E402
                    )
+import site_rules  # noqa: E402
 import sites  # noqa: E402
 from sites import SiteRefused  # noqa: E402
 from metadata import clean_author, decode_html, fallback_title, guessed_from_domain, is_domain, is_site_itself, missing_fields, published_date, site_from_title, url_date
@@ -136,7 +138,7 @@ def queue_for_channel(source: Source, page: Path) -> None:
         return
     log(f"另存可以公开的单页文件：{source.url}")
     body, kind = public_copy(source)
-    if not body and not channel_queue.site_name(source.url):
+    if not body and not site_rules.site_name(source.url):
         source.notes.append(f"没有可以发到频道的单页文件：{kind}")
         return
     info = {"title": source.title, "author": source.author, "date": source.date, "key": source.key, "page": str(page.resolve()), "why": source.lost}
@@ -146,9 +148,6 @@ def queue_for_channel(source: Source, page: Path) -> None:
 
 
 # ---------------------------------------------------------------- 元数据与 Zotero
-
-
-XHS_NOTE = re.compile(r"^https?://www\.xiaohongshu\.com/(?:explore|discovery/item)/([0-9a-f]{24})\b.*$")
 
 
 @dataclass
@@ -173,70 +172,15 @@ class Source:
 
     @property
     def cited(self) -> str:
-        """写进 Zotero 和脚注的网址。小红书要带 xsec_token 才打得开，但那是临时的访问参数，不写进去。"""
-        return XHS_NOTE.sub(r"https://www.xiaohongshu.com/explore/\1", self.url)
+        """写进 Zotero 和脚注的网址，不含临时的访问参数。"""
+        return site_rules.cited_url(self.url)
 
 
 def site_metadata(source: Source, html: str) -> None:
-    """常见网站的专门规则，优先于通用识别。"""
-    host = urllib.parse.urlsplit(source.url).hostname or ""
-    if host == "bilibili.com" or host.endswith(".bilibili.com"):
-        if video := bilibili_video(html):
-            source.title = source.title or video["title"]
-            source.author = source.author or video["author"]
-            source.site = source.site or "哔哩哔哩"
-            source.date = source.date or video["date"]
-    if host == "greatfire.org" or host.endswith(".greatfire.org"):
-        # 检测页会不断更新，日期用最近一次检测的，不用「从某天起受干扰」的那个
-        source.site = source.site or "GreatFire"
-        tested = re.search(r"last test(?:ed)?(?: on)? (\d{4}-\d\d-\d\d)", html)
-        source.date = source.date or (tested[1] if tested else "")
-    if tweet := TWEET_URL.match(source.url):
-        # 发布时间写在推文编号里；通用识别会读到注册日期之类
-        sent = dt.datetime.fromtimestamp(tweet_time(int(tweet[2])), dt.timezone(dt.timedelta(hours=8)))
-        source.date = source.date or sent.date().isoformat()
-        source.site = source.site or ("Twitter" if footnote_mod.old_tweet(source.url) else "X")
-        head = re.search(r"<title[^>]*>\s*(?:\(\d+\) )?(.+?) (?:on|在) (?:Twitter|X)(?:\s*[:：]\s*[\"“](.+?)[\"”]\s*(?:/ (?:Twitter|X))?\s*)?</title>", unescape(html), re.S)
-        if head:
-            source.author = source.author or head[1].strip()
-            text = re.sub(r"\s*https?://t\.co/\S+", "", head[2] or "").strip()
-            source.title = source.title or re.sub(r"\s+", " ", text if len(text) <= 60 else text[:60] + "……")
-    if note := XHS_NOTE.match(source.url):
-        # 笔记编号前 8 位是发布时间，网页上只写「昨天」「2 天前」；没有标题的笔记，og:title 是用制表符分段的全文
-        sent = dt.datetime.fromtimestamp(int(note[1][:8], 16), dt.timezone(dt.timedelta(hours=8)))
-        source.date = source.date or sent.date().isoformat()
-        source.site = source.site or "小红书"
-        if title := re.search(r'<meta property="?og:title"? content="([^"]*)"', html):
-            text = re.split(r"\s*[\t\n]\s*", re.sub(r"\s*- 小红书$", "", unescape(title[1])).strip())[0]
-            source.title = source.title or (text if len(text) <= 100 else text[:60] + "……")
-    if message := re.search(r"^https?://t\.me/s/([^/?#]+)/(\d+)", source.url):
-        # 频道页一次列出许多条消息，日期用网址里那一条的
-        sent = re.search(rf'href="https://t\.me/{re.escape(message[1])}/{message[2]}"[^>]*>\s*<time datetime="([^"]+)"', html, re.I)
-        if sent and not source.date:
-            beijing = dt.datetime.fromisoformat(sent[1]).astimezone(dt.timezone(dt.timedelta(hours=8)))
-            source.date = beijing.date().isoformat()
-    if re.search(r'\bid="?authorposton\d', html) and re.search(r"/thread-\d+-1-|[?&]tid=\d+(?!.*[?&]page=(?!1(?:&|$)))", source.url):
-        # Discuz 论坛：第一页第一层是楼主。识别库会把「发表于」当成作者
-        # 浏览器存下的网页会省掉属性的引号
-        poster = re.search(r'class="?authi"?>\s*<a\b[^>]*>([^<]+)</a>', html)
-        posted = re.search(r'\bid="?authorposton\d+"?[^>]*>(?:\s|&nbsp;|<[^>]*>|发表于|發表於)*?(?:<span title="|(?=\d))(\d{4})-(\d\d?)-(\d\d?)', html)
-        source.author = source.author or (unescape(poster[1]).strip() if poster else "")
-        source.date = source.date or (f"{posted[1]}-{int(posted[2]):02}-{int(posted[3]):02}" if posted else "")
-    if host == "store.steampowered.com" and (title := re.search(r'<meta property="?og:title"? content="([^"]*)"', html)):
-        # 打折时标题前面会多一句「Save 70% on」
-        source.title = source.title or re.sub(r"^Save \d+% on |^立省 \d+%\s*[-–]?\s*", "", unescape(title[1])).strip()
-    if host == "mp.weixin.qq.com":
-        nickname = (re.search(r'var nickname = htmlDecode\("([^"]+)"\)', html)
-                    or re.search(r"\bnick_name: '([^'\\]+)',\s*round_head_img", html))
-        created = re.search(r'var ct = "(\d{9,11})"', html)
-        title = re.search(r'<meta property="og:title" content="([^"]*)"', html)
-        source.author = source.author or (nickname.group(1) if nickname else "")
-        source.site = source.site or "微信公众号"
-        if created and not source.date:
-            stamp = dt.datetime.fromtimestamp(int(created.group(1)), dt.timezone(dt.timedelta(hours=8)))
-            source.date = stamp.date().isoformat()
-        text = unescape(title.group(1)).split("\\n")[0].strip() if title else ""
-        source.title = source.title or (text if len(text) <= 100 else text[:60] + "……")  # 短文没有标题，这里是全文
+    """常见网站的专门规则（site_rules/），优先于通用识别。已经有的不改。"""
+    for name, value in site_rules.metadata(source.url, html).items():
+        if not getattr(source, name):
+            setattr(source, name, value)
 
 
 def date_in_page(date: str, url: str, html: str) -> bool:
@@ -473,11 +417,6 @@ def spread(items: list[str], count: int) -> list[str]:
     return [items[round(i * (len(items) - 1) / (count - 1))] for i in range(count)]
 
 
-def readable_url(url: str) -> str:
-    """酷安动态的网页版只写着「请用酷安手机APP扫码查看详情」，换成能看到正文的 Coolapk1s；其它网址不变。"""
-    return re.sub(r"^https?://(?:www\.)?coolapk(?:1s)?\.com/feed/(\d+).*", r"https://www.coolapk1s.com/feed/\1", url)
-
-
 def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh: bool = False,
             window: bool = False) -> None:
     gone = download_original(source, window)
@@ -630,8 +569,8 @@ def main() -> None:
     qwen = Qwen({} if args.no_qwen else load_env("archive.env"))
     accessed = dt.date.today().isoformat()
 
-    main_source = Source(readable_url(args.url), args.title, args.author, args.site or ("酷安" if "coolapk1s.com/feed/" in readable_url(args.url) else ""), args.date)
-    attachments = [Source(readable_url(u), title) for u, title in zip(args.attach, args.attach_title + [""] * len(args.attach))]
+    main_source = Source(site_rules.open_url(args.url), args.title, args.author, args.site or site_rules.find(args.url).default_site, args.date)
+    attachments = [Source(site_rules.open_url(u), title) for u, title in zip(args.attach, args.attach_title + [""] * len(args.attach))]
     try:
         for source in [main_source, *attachments]:
             try:

@@ -12,9 +12,11 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
+import parsehub_post
 import requests
 import telegram
 from PIL import Image
+from site_rules import coolapk, facebook, nga, weibo
 
 
 class FakeBot(telegram.Bot):
@@ -56,25 +58,25 @@ class Telegram(unittest.TestCase):
 
     def test_author_and_date(self):
         note = {"user": {"nickName": "薯"}, "time": 1698750000000}
-        self.assertEqual(telegram.author_and_date({"noteData": {"data": {"noteData": note}}}), ("薯", "2023-10-31 19:00"))
+        self.assertEqual(parsehub_post.author_and_date({"noteData": {"data": {"noteData": note}}}), ("薯", "2023-10-31 19:00"))
         detail = {"note": {"firstNoteId": "a", "noteDetailMap": {"a": {"note": note}}}}
-        self.assertEqual(telegram.author_and_date(detail), ("薯", "2023-10-31 19:00"))
+        self.assertEqual(parsehub_post.author_and_date(detail), ("薯", "2023-10-31 19:00"))
         weibo = {"user": {"screen_name": "博"}, "created_at": "Thu May 27 19:08:31 +0800 2021"}
-        self.assertEqual(telegram.author_and_date(weibo), ("博", "2021-05-27 19:08"))
-        self.assertEqual(telegram.author_and_date({"author": {"name": "知"}, "created_time": 1698750000}), ("知", "2023-10-31 19:00"))
-        self.assertEqual(telegram.author_and_date({"thread": {"author": {"name_show": "吧"}, "create_time": 1698750000}}), ("吧", "2023-10-31 19:00"))
-        self.assertEqual(telegram.author_and_date({}), ("", ""))
+        self.assertEqual(parsehub_post.author_and_date(weibo), ("博", "2021-05-27 19:08"))
+        self.assertEqual(parsehub_post.author_and_date({"author": {"name": "知"}, "created_time": 1698750000}), ("知", "2023-10-31 19:00"))
+        self.assertEqual(parsehub_post.author_and_date({"thread": {"author": {"name_show": "吧"}, "create_time": 1698750000}}), ("吧", "2023-10-31 19:00"))
+        self.assertEqual(parsehub_post.author_and_date({}), ("", ""))
 
     def test_weibo_keeps_repost_and_drops_link_cards(self):
         status = {"text_raw": "#话题# 甲", "page_info": {"object_type": "webpage"},
                   "retweeted_status": {"text_raw": "乙", "user": {"screen_name": "丙"}, "page_info": {"object_type": "video"}}}
-        telegram.drop_link_cards(status, {"video"})
+        weibo.drop_link_cards(status, {"video"})
         self.assertNotIn("page_info", status)
         self.assertIn("page_info", status["retweeted_status"])
-        self.assertEqual(telegram.weibo_text(status), "#话题# 甲\n\n转发 丙：\n乙")
-        self.assertEqual(telegram.weibo_text({"title": "知乎"}), "")
-        self.assertEqual(telegram.weibo_desktop({"user": {"idstr": "12"}, "mblogid": "Ab"}), "https://weibo.com/12/Ab")
-        self.assertEqual(telegram.weibo_desktop({"author": {}}), "")
+        self.assertEqual(weibo.weibo_text(status), "#话题# 甲\n\n转发 丙：\n乙")
+        self.assertEqual(weibo.weibo_text({"title": "知乎"}), "")
+        self.assertEqual(weibo.weibo_desktop({"user": {"idstr": "12"}, "mblogid": "Ab"}), "https://weibo.com/12/Ab")
+        self.assertEqual(weibo.weibo_desktop({"author": {}}), "")
 
     GOOD = '<div class="link_preview_title" dir="auto">甲：今天的<b>公告</b>全文在这里…</div>'
     LOGIN = '<div class="link_preview_title">你访问的页面不见了，请登录</div>'
@@ -157,12 +159,12 @@ class Telegram(unittest.TestCase):
         feed = {"username": "甲", "dateline": 1698750000, "message": '<a href="/t/x">#话题#</a>\n一 &lt; 二', "picArr": [], "message_raw_output": "[]"}
         page = '<script id="__NEXT_DATA__" type="application/json">' + json.dumps({"props": {"pageProps": {"feed": feed}}}) + "</script>"
         with patch.object(telegram.requests, "get", return_value=MagicMock(text=page)):
-            post = telegram.parse_coolapk("https://coolapk1s.com/feed/7", self.folder)
+            post = coolapk.post("https://coolapk1s.com/feed/7", self.folder)
         self.assertEqual((post.url, post.author, post.date, post.text), ("https://www.coolapk.com/feed/7", "甲", "2023-10-31 19:00", "#话题#\n一 < 二"))
         page = ('<meta property="og:title" content="碧藍"/><meta property="og:description" content="第一行\n&quot;第二行&quot;"/>'
                 '<meta property="og:site_name" content="facebed\n⌚ 2020/04/03 23:52:04 UTC+07"/>')
         with patch.object(telegram.requests, "get", return_value=MagicMock(text=page)):
-            post = telegram.parse_facebook("https://www.facebook.com/a/posts/1", self.folder)
+            post = facebook.post("https://www.facebook.com/a/posts/1", self.folder)
         self.assertEqual((post.author, post.date, post.text), ("碧藍", "2020-04-04 00:52", '第一行\n"第二行"'))
 
     def test_plain_xiaohongshu_link_is_refused(self):
@@ -171,14 +173,14 @@ class Telegram(unittest.TestCase):
 
     def test_nga_code_becomes_plain_text(self):
         text = "[quote][b]甲[/b]：一[/quote]二[s:ac:晕]<br/>[img]./a.jpg[/img][url=https://e.org]链接[/url] a &lt; b [国服相关]"
-        self.assertEqual(telegram.plain_nga(text), "引用：甲：一\n二[晕]\n〔图〕链接（https://e.org） a < b [国服相关]")
+        self.assertEqual(nga.plain(text), "引用：甲：一\n二[晕]\n〔图〕链接（https://e.org） a < b [国服相关]")
 
     def test_nga_reads_the_first_floor_and_reports_deleted_posts(self):
         def read(data):
             reply = MagicMock(content=json.dumps({"data": data}, ensure_ascii=False).encode("gb18030"), status_code=200)
-            with (patch.object(telegram, "chrome_cookies", return_value={"ngaPassportCid": "x"}), patch.object(telegram, "download_in_chrome") as get,
+            with (patch("post.chrome_cookies", return_value={"ngaPassportCid": "x"}), patch("post.download_in_chrome") as get,
                   patch.object(telegram.requests, "get", return_value=reply)):
-                return telegram.parse_nga("https://ngabbs.com/read.php?tid=35", self.folder), get.call_args.args[2]
+                return nga.post("https://ngabbs.com/read.php?tid=35", self.folder), get.call_args.args[2]
         floor = {"authorid": 5, "subject": "题", "postdate": "2021-01-28 16:52", "lou": 0, "content": "文", "attachs": [{"attachurl": "m/a.png", "type": "img"}]}
         post, files = read({"__U": {"5": {"username": "甲"}}, "__R": [floor]})
         self.assertEqual((post.title, post.author, post.date, post.text), ("题", "甲", "2021-01-28 16:52", "文"))

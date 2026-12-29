@@ -121,8 +121,8 @@ class Channel(unittest.TestCase):
     def test_known_site_falls_back_to_the_file(self):
         self.queue()
         item = channel_queue.every()[0]
-        with patch.object(channel_queue, "site_name", return_value="微博"), \
-                patch.object(telegram, "parser_for", return_value=MagicMock(side_effect=SystemExit("没有解析成功"))):
+        with patch.object(telegram.site_rules, "site_name", return_value="微博"), \
+                patch.object(telegram.site_rules, "poster", return_value=MagicMock(side_effect=SystemExit("没有解析成功"))):
             self.assertEqual(telegram.parse(URL, item, self.folder).files, [Path(item["file"])])
             with self.assertRaises(SystemExit):
                 telegram.parse(URL, None, self.folder)
