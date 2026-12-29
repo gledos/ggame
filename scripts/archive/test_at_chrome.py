@@ -91,13 +91,14 @@ class ArchiveToday(unittest.TestCase):
         self.tab, self.notes = FakeTab(*visits), []
         with (patch.object(archive, "ChromeTab", return_value=self.tab), patch.object(archive.time, "sleep"),
               patch.object(archive, "log"), patch.object(archive, "notify") as self.notify,
-              patch.object(archive, "machine_lock", self.lock)):
+              patch.object(archive, "machine_lock", self.lock), patch.object(archive.sites, "remember") as self.remember):
             return archive.at_save(URL, original, self.notes, **options)
 
     def test_captcha_notifies_once_and_reads_once(self):
         links = self.save([(HOME + "submit/?url=x", "archive.is", "验证页"), (HOME + "wip/AbCdE", "", ""), (HOME + "AbCdE", "新闻", saved())])
         self.assertEqual(links, (f"https://archive.today/2026.12.28-080000/{URL}", "https://archive.today/AbCdE"))
         self.assertEqual((self.notify.call_count, self.tab.shown, self.tab.reads, self.notes), (1, 1, 1, []))
+        self.remember.assert_called_once_with("at", URL, True, "")
 
     def test_matching_old_snapshot_is_reused(self):
         self.save([(HOME + "OldOn", "新闻", saved("OldOn", "2023.01.02-030405"))])
@@ -133,6 +134,7 @@ class ArchiveToday(unittest.TestCase):
             self.save([(HOME + "AbCdE", "新闻", saved(url="https://example.org/other"))])
         with self.assertRaisesRegex(RuntimeError, "验证页或错误页"):
             self.save([(HOME + "wip/AbCdE", "", ""), (HOME + "AbCdE", "新闻", saved(text="Access denied"))])
+        self.assertIs(self.remember.call_args.args[2], False)
 
     def test_closed_tab_stops_at_once(self):
         with self.assertRaises(archive.ChromeTabClosed):

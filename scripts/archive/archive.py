@@ -52,6 +52,7 @@ import trafilatura
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import footnote as footnote_mod  # noqa: E402
+import sites  # noqa: E402
 from metadata import clean_author, decode_html, fallback_title, guessed_from_domain, is_domain, is_site_itself, missing_fields, site_from_title, url_date
 import zotero_local as zot  # noqa: E402
 from chrome import ChromeError, HeadlessTab, cookie_hosts, headless_page, login_url, read_cookies  # noqa: E402
@@ -92,8 +93,11 @@ BLOCK_MARKERS = (
 )
 
 
+STARTED = time.monotonic()
+
+
 def log(message: str) -> None:
-    print(message, file=sys.stderr, flush=True)
+    print(f"[{time.monotonic() - STARTED:.0f} 秒] {message}", file=sys.stderr, flush=True)  # 看得出时间花在哪一步
 
 
 def load_env(name: str) -> dict:
@@ -398,7 +402,7 @@ def ia_save(url: str, keys: dict) -> str:
             time.sleep(10)
     if not job.get("job_id"):
         raise RuntimeError(f"Internet Archive 拒绝了提交：{job.get('message') or job}")
-    deadline = time.time() + 600
+    deadline = time.time() + 300  # 正常一两分钟；再等多半也存不成
     while time.time() < deadline:
         time.sleep(6)
         try:
@@ -409,8 +413,10 @@ def ia_save(url: str, keys: dict) -> str:
         if status.get("status") == "success":
             return f"https://web.archive.org/web/{status['timestamp']}/{ascii_url(status.get('original_url') or url)}"
         if status.get("status") == "error":
-            raise RuntimeError(f"Internet Archive 存档出错：{status.get('message') or status.get('status_ext')}")
-    raise RuntimeError("Internet Archive 存档超时（10 分钟）。")
+            reason = str(status.get("message") or status.get("status_ext"))
+            busy = re.search(r"job failed|try again|limit|too many|overload", reason, re.I)  # 是 Internet Archive 自己的问题
+            raise (RuntimeError if busy else SiteRefused)(f"Internet Archive 存档出错：{reason}")
+    raise RuntimeError("Internet Archive 存档超时（5 分钟）。")
 
 
 def ia_existing(url: str) -> list[str]:
@@ -459,7 +465,7 @@ class ExcludedFromWayback(RuntimeError):
     """网站要求 Wayback Machine 排除它：旧快照看不到，存了新的也打不开。"""
 
     def __init__(self) -> None:
-        super().__init__("这个网站已被 Wayback Machine 排除，旧的看不到，新的也打不开；请记进 archive_unavailable.txt")
+        super().__init__("这个网站已被 Wayback Machine 排除，旧的看不到，新的也打不开")
 
 
 def excluded(error: OSError) -> bool:
@@ -471,13 +477,17 @@ def excluded(error: OSError) -> bool:
     return b"excluded from the Wayback Machine" in body
 
 
+class SiteRefused(RuntimeError):
+    """网站不让 Internet Archive 抓，或者抓到的就是 403 之类的出错页，再试也一样。"""
+
+
 class SnapshotUnreachable(RuntimeError):
     """快照存上了，只是现在打不开。"""
 
 
-def fetch_new_snapshot(archive_url: str, tries: int = 6, wait: int = 20) -> tuple[bytes, str]:
+def fetch_new_snapshot(archive_url: str, waits: tuple[int, ...] = (5, 10, 20, 30, 30)) -> tuple[bytes, str]:
     """刚存好的快照常常要过一会儿才能取到；在那之前 Wayback 返回它自己的提示页，不要拿去核对。"""
-    for attempt in range(tries):
+    for wait in (*waits, 0):
         try:
             snapshot, snap_type = fetch(ia_raw(archive_url), tries=1)
             if b"<title>Wayback Machine</title>" not in snapshot[:3000]:
@@ -485,8 +495,11 @@ def fetch_new_snapshot(archive_url: str, tries: int = 6, wait: int = 20) -> tupl
         except OSError as error:  # 忙的时候常返回 503，不等于没存上
             if excluded(error):
                 raise ExcludedFromWayback() from error
+            # 404 可能只是还没就绪；403、412 等是网站当时给 Internet Archive 的回答，已经存成这样了
+            if isinstance(error, urllib.error.HTTPError) and 400 <= error.code < 500 and error.code not in (404, 408, 429):
+                raise SiteRefused(f"存下的是出错页（HTTP {error.code}）") from error
             log(f"  {error}")
-        if attempt < tries - 1:
+        if wait:
             log(f"  快照还没就绪，{wait} 秒后重取")
             time.sleep(wait)
     raise SnapshotUnreachable("已经存好，但暂时取不到，没有核对正文")
@@ -582,6 +595,8 @@ def verify(original: bytes | None, snapshot: bytes, content_type: str, qwen: Qwe
         return Verdict("ok" if same else "incomplete",
                        "视频页的标题和作者" + ("一致，简介也在；视频本身存不到" if same else "与现在的不一致"))
 
+    if content_type.startswith(("image/", "video/", "audio/")):
+        return Verdict("ok", "图片或影音文件，没有正文可以核对")
     if saved := youtube_video(decode_html(snapshot)):  # 页面文字很少，视频文件由 Internet Archive 在后台慢慢存
         now = youtube_video(decode_html(original)) if original else {}
         same = not now or now["id"] == saved["id"]
@@ -876,7 +891,13 @@ def at_save(url: str, original: str = "", notes: list[str] | None = None, fresh:
             if not page.get("s") or not page.get("l") or fix(page["l"]) == old:
                 raise RuntimeError("没有存成新快照")
             check_at_original(url, page["l"], page["from"])
-            reminder, broken, made = check_at_content(original, page["text"]), None, True
+            made = True
+            try:
+                reminder, broken = check_at_content(original, page["text"]), None
+            except RuntimeError as error:
+                reminder, broken = str(error), error
+        if made and original:  # 没有原文对照时，正文里提到「验证码」也会误判，不算数
+            sites.remember("at", url, not reminder, reminder)
         if broken:
             raise broken
         if reminder:
@@ -904,6 +925,7 @@ class Source:
     verdict: Verdict | None = None
     notes: list[str] = field(default_factory=list)
     mismatch: bool = False
+    dead: bool = False  # 原网址返回 404 或 410
     key: str = ""
 
 
@@ -1085,6 +1107,7 @@ def download_original(source: Source) -> bool:
         refused = code in (401, 403)
         # 其它 4xx 说明原网页已经不在了，archive.today 只会存下错误页
         gone = 400 <= code < 500 and not refused
+        source.dead = code in (404, 410)
         if not refused:
             source.notes.append(f"原网页下载失败：{error}")
     if refused or (source.body is not None and not is_pdf(source.body, source.content_type) and looks_blocked(source.body)):
@@ -1145,40 +1168,6 @@ def reuse_snapshot(source: Source, candidates: list[str], qwen: Qwen, reason: st
     return False
 
 
-IA_RESULTS = Path.home() / ".local/share/ggame-archive/ia-results.jsonl"
-IA_FAILURES, IA_RETRY_DAYS = 2, 90  # 连着几个不同网址存坏就先不提交；多少天后再试
-
-
-def site_of(url: str) -> str:
-    return (urllib.parse.urlsplit(url).hostname or "").removeprefix("www.")
-
-
-def remember_ia(url: str, saved: bool) -> None:
-    """记下新存的快照有没有正文。只记看到了快照的，断网、超时不算。"""
-    IA_RESULTS.parent.mkdir(parents=True, exist_ok=True)
-    row = {"site": site_of(url), "url": url, "saved": saved, "time": int(time.time())}
-    with IA_RESULTS.open("a", encoding="utf-8") as out:  # 每次只追加一行，几个会话同时存也不会互相覆盖
-        out.write(json.dumps(row, ensure_ascii=False) + "\n")
-
-
-def ia_keeps_failing(url: str) -> bool:
-    """这个网站最近连着几个网址都存坏了，还没登记进名单。"""
-    if not IA_RESULTS.exists():
-        return False
-    failed: set[str] = set()
-    for line in IA_RESULTS.read_text(encoding="utf-8").split("\n"):
-        if not line.strip():
-            continue
-        row = json.loads(line)
-        if row["site"] != site_of(url):
-            continue
-        if row["saved"]:
-            failed.clear()
-        elif time.time() - row["time"] < IA_RETRY_DAYS * 86400:
-            failed.add(row["url"])
-    return len(failed) >= IA_FAILURES
-
-
 def spread(items: list[str], count: int) -> list[str]:
     """从头到尾均匀挑 count 个，头尾都在内。"""
     if len(items) <= count:
@@ -1201,10 +1190,13 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
     ia_skip = ia_policy == "略"
     submit = ia_policy == "可"  # 存不了的网站只是不提交新的，以前存的仍可能有正文，都要找
     at_blocked = at_policy in ("否", "略")
-    if submit and not fresh and ia_keeps_failing(source.url):
-        submit = False
-        source.notes.append(f"{site_of(source.url)} 最近连着 {IA_FAILURES} 个网址在 Internet Archive 都没存到正文，这次不提交；"
-                            "请看一下是不是整个网站都存不了，是就记进 archive_unavailable.txt，不是就加 --fresh 重跑")
+    if not fresh:
+        if submit and (stop := sites.stopped("ia", source.url)):
+            submit = False
+            source.notes.append(stop)
+        if not at_blocked and (stop := sites.stopped("at", source.url)):
+            at_blocked = True
+            source.notes.append(stop)
 
     existing: list[str] = []
     if ia_skip:
@@ -1218,20 +1210,25 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
             ia_skip = True
     if not ia_skip and not submit:
         # 这些网站的旧快照有好有坏，从头到尾均匀挑几份核对；没核对过的不采用，留给 archive.today
-        if fresh or not reuse_snapshot(source, spread(existing, 8), qwen, "沿用已有的快照；", ("ok", "uncertain"), unchecked=False):
+        if fresh or not reuse_snapshot(source, spread(existing, 5), qwen, "沿用已有的快照；", ("ok", "uncertain"), unchecked=False):
             source.notes.append(f"Internet Archive 没有核对过能用的旧快照，不提交新的{why}")
     elif not ia_skip:
         # 越老的越接近发布时的样子。最老的几份常是验证页时，再试最新的一份；对得上就不存新的
         if fresh or not reuse_snapshot(source, list(dict.fromkeys(existing[:3] + existing[-1:])), qwen, "沿用已有的快照；", ("ok",)):
-            if existing and not fresh:
+            if source.dead:
+                source.notes.append("原网页已经不在了，Internet Archive 也没有对得上的旧快照，不提交新的")
+                submit = False
+            elif existing and not fresh:
                 source.notes.append(f"已有的旧快照对不上现在的网页，改存新的；引用的是旧内容时请手动改用旧快照：最老 {existing[0]} 最新 {existing[-1]}")
             try:
+                if not submit:
+                    raise RuntimeError("没有提交")
                 log(f"Internet Archive 存新快照：{source.url}")
                 source.ia = ia_save(source.url, keys)
                 snapshot, snap_type = fetch_new_snapshot(source.ia)
                 source.verdict = verify(source.body, snapshot, snap_type or source.content_type, qwen)
                 if source.verdict.status in ("ok", "incomplete"):
-                    remember_ia(source.url, source.verdict.status == "ok")
+                    sites.remember("ia", source.url, source.verdict.status == "ok", source.verdict.reason)
                 if source.body is None and source.verdict.status == "ok":
                     source.body, source.content_type = snapshot, snap_type
             except SnapshotUnreachable as error:
@@ -1239,10 +1236,14 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
                 source.verdict = Verdict("incomplete", "存到了别的网址，又没法核对") if moved else Verdict("unchecked", str(error))
                 if not moved:
                     source.notes.append(f"过一会儿打开看一下存全了没有：{source.ia}")
+            except (SiteRefused, ExcludedFromWayback) as error:
+                sites.remember("ia", source.url, False, str(error))
+                source.verdict = Verdict("incomplete", str(error))
             except (RuntimeError, OSError) as error:
                 source.verdict = Verdict("incomplete", str(error))
             if source.verdict.status == "incomplete":
-                source.notes.append(f"Internet Archive 存档不可用：{source.verdict.reason}")
+                if submit:
+                    source.notes.append(f"Internet Archive 存档不可用：{source.verdict.reason}")
                 source.ia = ""
                 reuse_snapshot(source, existing[:8], qwen, "沿用已有的快照；", ("ok", "uncertain"))
 
@@ -1263,7 +1264,7 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
         if at_blocked and not submit:
             source.notes.append(f"两种网络存档都不提交，只存进 Zotero；archive.today 有没有旧快照要自己看：{AT_HOME}newest/{source.url}")
         else:
-            source.notes.append("两种网络存档都没有成功；只存进 Zotero。确认存不了的话，把网站记进 archive_unavailable.txt")
+            source.notes.append("两种网络存档都没有成功；只存进 Zotero")
 
 
 def main() -> None:
