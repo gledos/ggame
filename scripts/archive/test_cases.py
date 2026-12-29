@@ -5,6 +5,8 @@
 """用真实链接试出来的特殊情况。离线运行：uv run scripts/archive/test_cases.py"""
 import contextlib
 import http.client
+import io
+import json
 import socket
 import unittest
 import urllib.error
@@ -12,6 +14,7 @@ from unittest.mock import MagicMock, patch
 
 import archive
 import download
+import verify
 from metadata import clean_author
 
 TEXT = "这是一段正文，写了活动时间和处理结果。" * 10
@@ -87,6 +90,18 @@ class Cases(unittest.TestCase):
             self.assertEqual(clean_author(name), wanted)
         steam = self.meta("https://store.steampowered.com/app/1/", '<html><head><meta property="og:title" content="Save 70% on Game IV on Steam"></head><body></body></html>')
         self.assertEqual(steam.title, "Game IV on Steam")
+
+    def test_qwen_is_asked_again(self):
+        def reply(text):
+            return contextlib.nullcontext(io.BytesIO(json.dumps({"choices": [{"message": {"content": text}}]}).encode()))
+        good = reply('{"complete": true}')
+        for first in (TimeoutError("timed out"), reply("   "), reply('{"title": "他说"好""}')):
+            with (patch.object(verify, "LOCAL") as service, patch.object(verify, "machine_lock", return_value=contextlib.nullcontext()),
+                  patch.object(verify, "log")):
+                service.open.side_effect = [first, good]
+                self.assertEqual(verify.Qwen({"QWEN_BASE": "http://x", "QWEN_MODEL": "m"}).ask("s", "u"), {"complete": True})
+                self.assertEqual(service.open.call_count, 2)
+            good = reply('{"complete": true}')
 
     def test_missing_domain_only_looks_for_old_copies(self):
         source = archive.Source("https://no.example/a")
