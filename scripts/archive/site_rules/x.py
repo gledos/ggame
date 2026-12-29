@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import re
-from html import unescape
+from html import escape, unescape
 
 from footnote import TWEET_URL, old_tweet, tweet_time
 from site_rules.base import Site, without_fragment
@@ -23,8 +23,10 @@ def metadata(url: str, html: str) -> dict[str, str]:
     sent = dt.datetime.fromtimestamp(tweet_time(int(tweet[2])), dt.timezone(dt.timedelta(hours=8)))
     found = {"date": sent.date().isoformat(), "site": "Twitter" if old_tweet(url) else "X"}
     head = re.search(r"<title[^>]*>\s*(?:\(\d+\) )?(.+?) (?:on|在) (?:Twitter|X)(?:\s*[:：]\s*[\"“](.+?)[\"”]\s*(?:/ (?:Twitter|X))?\s*)?</title>", unescape(html), re.S)
+    head = head or re.search(r"<title[^>]*>\s*(?:\(\d+\) )?X 上的 (.+?)[:：]\s*[\"“「](.+?)[\"”」]\s*/ X\s*</title>", unescape(html), re.S)
     if head:
         text = re.sub(r"\s*https?://t\.co/\S+", "", head[2] or "").strip()
+        text = re.sub(r"^(?:@\w+\s+)+(?=\S)", "", text)  # 回复开头的 @ 对方
         found |= {"author": head[1].strip(), "title": re.sub(r"\s+", " ", text if len(text) <= 60 else text[:60] + "……")}
     return found
 
@@ -56,5 +58,30 @@ def post(url: str, folder):
     return made
 
 
-RULES = {"public_url": public_url, "metadata": metadata, "post": post, "post_pattern": TWEET_URL}
+def page(url: str) -> bytes:
+    """X 不让无窗口浏览器打开，用上面取到的推文拼一份单页 HTML。锁推、已删除的取不到，返回空。"""
+    import tempfile
+    from base64 import b64encode
+    from pathlib import Path
+
+    import requests
+
+    if not TWEET_URL.match(url):
+        return b""
+    with tempfile.TemporaryDirectory() as folder:
+        try:
+            made = post(url, Path(folder))
+        except (SystemExit, requests.RequestException, KeyError, TypeError):
+            return b""
+        images = "".join(f'<img src="data:image/jpeg;base64,{b64encode(path.read_bytes()).decode()}">' for path in made.files if path.suffix == ".jpg")
+        videos = sum(path.suffix != ".jpg" for path in made.files)
+    name = re.sub(r"（@\w+）$", "", made.author)
+    notes = [*made.notes, *([f"有 {videos} 段视频没有放进来"] if videos else [])]
+    text = "".join(f"<p>{escape(line)}</p>" for line in made.text.splitlines() if line.strip())
+    return (f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{escape(name)} on X: "{escape(made.text)}" / X</title></head><body>'
+            f"<article>{text}{images}</article><footer>{escape(made.author)}　{made.date}（北京时间）　{escape(made.url)}<br>"
+            f"正文和图片取自 FxTwitter 的公开接口。{escape('；'.join(notes))}</footer></body></html>").encode()
+
+
+RULES = {"public_url": public_url, "metadata": metadata, "post": post, "post_pattern": TWEET_URL, "page": page, "untitled": True}
 SITES = [Site("X", ("x.com",), **RULES), Site("Twitter", ("twitter.com",), **RULES)]

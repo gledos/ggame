@@ -23,6 +23,8 @@ class Site:
 
     # 存档：(网址, 网页) → title、author、site、date 里读得到的几项
     metadata: Callable[[str, str], dict[str, str]] | None = None
+    page: Callable[[str], bytes] | None = None  # 网页打不开的网站：另外取正文，拼成单页 HTML；取不到时返回空
+    untitled: bool = False  # 帖子没有标题：Zotero 里存成论坛帖子，脚注用「」括正文开头
 
     # 频道转存
     problem: Callable[[str], str] | None = None  # 这个网址不能转存的原因，能转存时为空

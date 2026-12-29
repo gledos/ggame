@@ -21,6 +21,9 @@ BLOCK_MARKERS = (
     "请稍候", "請稍候", "sign in to continue", "log in to continue", "enable javascript", "403 forbidden", "404 not found",
 )
 
+# 正文里顺带一提的登录，如「如果您使用账户，请登录，以便……」。登录页没有别的内容，见 looks_blocked()
+OPTIONAL_LOGIN = re.compile(r"(?:如果|如|若)[您你]?(?:使用|已经?有|已注册)[^，,。\n]{0,8}(?:账户|账号|帐户|帐号)[，,]?\s*请登录[^。\n]*")
+
 GONE_TITLE = re.compile(r"\W*(?:(?:404|error|出错了?|很?抱歉|对不起|[您你](?:要)?访问的|该|此)\W*)*(?:条目|页面|网页|文章|内容|帖子|主题|视频|page)?\s*"
                         r"(?:(?:不存在|未找到|没有找到|已被删除|已删除|not found|404)(?:或者?|、|/)?)+\W*(?:\s*[-_|–—·].*)?", re.I)
 
@@ -115,4 +118,7 @@ def looks_blocked(body: bytes) -> bool:
     if "CF_APP_WAF" in html or "aliyun_waf" in html:  # 阿里云防火墙的验证页（虎嗅），全是脚本，没有提示文字
         return True
     text = (page_text(body) or html[:5000]).lower()
+    rest = OPTIONAL_LOGIN.sub("", text)
+    if len(normalize(rest)) >= 100:
+        text = rest
     return len(normalize(text)) < 2000 and any(m in text for m in BLOCK_MARKERS)

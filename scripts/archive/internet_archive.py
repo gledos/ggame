@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import concurrent.futures
+import datetime as dt
 import gzip
 import json
 import re
@@ -32,10 +33,12 @@ class SnapshotUnreachable(RuntimeError):
     """快照存上了，只是现在打不开。"""
 
 
-def ia_save(url: str, keys: dict) -> str:
-    """用 SPN2 API 存档，返回存档地址。"""
+def ia_save(url: str, keys: dict, fresh: bool = False) -> str:
+    """用 SPN2 API 存档，返回存档地址。同一网址不久前存过时，它可能直接给出那一份，见 minutes_old()。
+    fresh=True 时要求新存，它不一定照办。"""
     auth = {"Authorization": f"LOW {keys['IA_ACCESS_KEY']}:{keys['IA_SECRET_KEY']}", "Accept": "application/json"}
-    data = urllib.parse.urlencode({"url": url, "capture_all": "1", "skip_first_archive": "1"}).encode()
+    options = {"url": url, "capture_all": "1", "skip_first_archive": "1"} | ({"if_not_archived_within": "60"} if fresh else {})
+    data = urllib.parse.urlencode(options).encode()
     for attempt in range(3):
         try:
             request = urllib.request.Request("https://web.archive.org/save", data=data, headers=auth, method="POST")
@@ -63,6 +66,13 @@ def ia_save(url: str, keys: dict) -> str:
             busy = sites.BUSY.search(reason)
             raise (RuntimeError if busy else SiteRefused)(f"Internet Archive 存档出错：{reason}")
     raise RuntimeError("Internet Archive 存档超时（5 分钟）。")
+
+
+def minutes_old(archive_url: str, submitted: float) -> int:
+    """快照比提交的时间早了几分钟；是这次新存的就返回 0。"""
+    stamp = re.search(r"/web/(\d{14})", archive_url)
+    taken = dt.datetime.strptime(stamp[1], "%Y%m%d%H%M%S").replace(tzinfo=dt.timezone.utc).timestamp() if stamp else submitted
+    return round((submitted - taken) / 60) if taken < submitted - 120 else 0
 
 
 def ia_existing(url: str) -> list[str]:

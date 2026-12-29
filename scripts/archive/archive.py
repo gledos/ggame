@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["trafilatura>=2.0", "playwright>=1.55", "cryptography>=45", "ruamel.yaml>=0.18"]
+# dependencies = ["trafilatura>=2.0", "playwright>=1.55", "cryptography>=45", "ruamel.yaml>=0.18", "requests>=2.32"]
 # ///
 """把一个脚注来源（以及它的附件）存档，存进 Zotero，并生成脚注。
 
@@ -58,8 +58,9 @@ import footnote as footnote_mod  # noqa: E402
 import box  # noqa: E402
 import channel_queue  # noqa: E402
 import images  # noqa: E402
+import open_tab  # noqa: E402
 from capture import browser_fetch, headless_fetch, public_page  # noqa: E402
-from internet_archive import (ExcludedFromWayback, SnapshotUnreachable, fetch_new_snapshot, ia_existing, ia_raw, ia_save, lost_images,  # noqa: E402
+from internet_archive import (ExcludedFromWayback, SnapshotUnreachable, fetch_new_snapshot, ia_existing, ia_raw, ia_save, lost_images, minutes_old,  # noqa: E402
                               tweet_snapshots)
 from verify import Qwen, Verdict, verify  # noqa: E402
 from archive_today import ArchiveMismatch, CaptchaNeeded, at_old_note, at_save  # noqa: E402
@@ -168,6 +169,7 @@ class Source:
     plain: bool = False  # body 是不带账号直接下载的，可以公开
     key: str = ""
     snapshot: bytes = b""  # Internet Archive 那份快照的网页
+    stale: str = ""  # 加了 --fresh，Internet Archive 给的却是以前的快照
     lost: str = ""  # 网络存档漏了图，写明是哪一边、几张
 
     @property
@@ -281,9 +283,10 @@ def zotero_folder(page: Path, override: str | None) -> str:
     return "/".join(["ggame_mac", *relative.parent.parts, relative.stem])
 
 
-def save_to_zotero(source: Source, collection: str, accessed: str, publisher_default: str = "") -> str:
+def save_to_zotero(source: Source, collection: str, accessed: str, publisher_default: str = "", fresh: bool = False) -> str:
     existing = zot.find_item(collection, source.cited)
     pdf = bool(source.body and is_pdf(source.body, source.content_type))
+    untitled = site_rules.find(source.url).untitled
     fields = {
         "title": source.title,
         "creators": [{"creatorType": "author", "name": name.strip()} for name in re.split("[;；]", source.author) if name.strip()],
@@ -296,23 +299,28 @@ def save_to_zotero(source: Source, collection: str, accessed: str, publisher_def
             fields["publisher" if kind == "document" else "websiteTitle"] = source.site or publisher_default
             if source.title == fallback_title(source.url):
                 fields.pop("title")
-            changes = missing_fields(existing, fields)
+            changes = missing_fields(existing, fields, title_placeholder=True)  # 上次没读到标题、拿网址末尾代替的，换成真的
             if changes:
                 zot.update_metadata(existing, changes)
                 source.notes.append("已补齐 Zotero 字段 " + "、".join(changes))
     else:
-        fields.update(itemType="document" if pdf else "webpage", url=source.cited,
+        fields.update(itemType="forumPost" if untitled else "document" if pdf else "webpage", url=source.cited,
                       accessDate=accessed, collections=[collection], tags=[{"tag": "ggame"}])
-        fields["publisher" if pdf else "websiteTitle"] = source.site or publisher_default
+        fields["forumTitle" if untitled else "publisher" if pdf else "websiteTitle"] = source.site or publisher_default
         key = zot.create_item(fields)
     if source.ia:
         zot.add_link(key, zot.IA, source.ia)
     if source.at:
         zot.add_link(key, zot.AT, source.at[0])
         zot.add_link(key, zot.AT_SHORT, source.at[1])
-    if source.body and not zot.has_file(key):
+    again = fresh and bool(existing) and zot.has_file(key)
+    if again and source.body:
+        source.notes.append("Zotero 里已有旧的本地副本，新的另附一份")
+    if source.body and (again or not zot.has_file(key)):
         suffix = ".pdf" if pdf else ".html"
         name = re.sub(r'[\\/:*?"<>|\s]+', "_", source.title)[:80] or "snapshot"
+        if again:
+            name += dt.datetime.now().strftime("_%Y%m%d-%H%M%S")
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / f"{name}{suffix}"
             path.write_bytes(source.body)
@@ -326,6 +334,9 @@ def save_to_zotero(source: Source, collection: str, accessed: str, publisher_def
 def download_original(source: Source, window: bool = False) -> bool:
     """下载原文供本地快照和元数据使用，返回原网页是否已失效。"""
     gone = refused = False
+    if (special := site_rules.find(source.url).page) and (body := special(source.url)):
+        source.body, source.content_type, source.plain = body, "text/html", True
+        return False
     try:
         source.body, source.content_type = fetch(source.url)
         source.plain = True
@@ -410,6 +421,18 @@ def reuse_snapshot(source: Source, candidates: list[str], qwen: Qwen, reason: st
     return False
 
 
+def verify_rendered(source: Source, qwen: Qwen) -> Verdict | None:
+    """正文要运行脚本才有的网页，快照的源码只是空壳。用没登录的 Chrome 打开快照，再和原文核对；对不上返回空。"""
+    log("  快照的源码没有正文，用 Chrome 打开快照再核对")
+    try:
+        shown = public_page(re.sub(r"(/web/\d+)/", r"\1if_/", source.ia, count=1))
+    except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:
+        log(f"  快照打不开：{type(error).__name__}")
+        return None
+    verdict = verify(source.body, shown, "text/html", qwen) if shown else None
+    return Verdict("ok", "用浏览器打开快照核对；" + verdict.reason) if verdict and verdict.status == "ok" else None
+
+
 def spread(items: list[str], count: int) -> list[str]:
     """从头到尾均匀挑 count 个，头尾都在内。"""
     if len(items) <= count:
@@ -466,10 +489,15 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
                 if not submit:
                     raise RuntimeError("没有提交")
                 log(f"Internet Archive 存新快照：{source.url}")
-                source.ia = ia_save(source.url, keys)
+                submitted = time.time()
+                source.ia = ia_save(source.url, keys, fresh)
+                if fresh and (old := minutes_old(source.ia, submitted)):
+                    source.stale = f"Internet Archive 没有存新的，给的是 {old} 分钟前的快照。这期间网页改过就不能用，过几小时再加 --fresh 重跑"
                 snapshot, snap_type = fetch_new_snapshot(source.ia)
                 source.snapshot = snapshot
                 source.verdict = verify(source.body, snapshot, snap_type or source.content_type, qwen)
+                if source.verdict.status != "ok" and source.body and not source.plain and not is_pdf(source.body, source.content_type):
+                    source.verdict = verify_rendered(source, qwen) or source.verdict
                 # 快照明明有长篇正文却对不上，多半是手上的原文不对，不能怪网站
                 full = "正文覆盖" in source.verdict.reason and len(normalize(page_text(snapshot))) > 1000
                 if source.verdict.status == "ok" or source.verdict.status == "incomplete" and not full:
@@ -492,7 +520,8 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
                 if submit:
                     source.notes.append(f"Internet Archive 存档不可用：{source.verdict.reason}")
                 source.ia = ""
-                reuse_snapshot(source, existing[:8], qwen, "沿用已有的快照；", ("ok", "uncertain"))
+                if not fresh:
+                    reuse_snapshot(source, existing[:8], qwen, "沿用已有的快照；", ("ok", "uncertain"))
 
     needs_at = not source.ia or (source.verdict and source.verdict.status == "uncertain")
     if needs_at and not at_blocked and not skip_at:
@@ -537,6 +566,16 @@ def channel_step(source: Source, page: Path, skip_at: bool) -> None:
         queue_for_channel(source, page)
 
 
+def not_saved(source: Source, zotero_only: bool) -> str:
+    """哪些没有存成；batch.py 会把这一行显示出来。名单上本来就不存网络存档的网站不算。"""
+    lost = [] if source.body else ["Zotero 里没有正文"]
+    if not zotero_only and not source.ia and not source.at and "可" in footnote_mod.archive_policy(source.url):
+        lost.append("没有网络存档")
+    if source.ia and source.stale:
+        lost.append(source.stale)
+    return "、".join(lost) + f"（{source.url}）" if lost else ""
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="存档一个脚注来源，存进 Zotero，并生成脚注。")
     parser.add_argument("url", help="来源的原网址")
@@ -557,7 +596,10 @@ def main() -> None:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--zotero-only", action="store_true", help="只下载原文和附件存进 Zotero 并生成脚注，不查找或提交网络存档")
     mode.add_argument("--no-zotero", action="store_true", help="只存档和核对，不写 Zotero、不生成脚注（测试用）")
+    mode.add_argument("--open-tab", action="store_true", help="要登录才能看的（锁推等）：从 Lia 平时的 Chrome 里已经打开的标签页取正文，只存进 Zotero")
     args = parser.parse_args()
+    if args.open_tab:
+        args.zotero_only = True  # 只有 Lia 看得到的内容，不提交网络存档，也不列入频道
     if args.wait:
         box.wait()
 
@@ -572,7 +614,12 @@ def main() -> None:
     main_source = Source(site_rules.open_url(args.url), args.title, args.author, args.site or site_rules.find(args.url).default_site, args.date)
     attachments = [Source(site_rules.open_url(u), title) for u, title in zip(args.attach, args.attach_title + [""] * len(args.attach))]
     try:
-        for source in [main_source, *attachments]:
+        if args.open_tab:
+            try:
+                main_source.body, main_source.content_type = open_tab.read(args.url), "text/html"
+            except open_tab.TabError as error:
+                sys.exit(f"archive.py: {error}")
+        for source in attachments if args.open_tab else [main_source, *attachments]:
             try:
                 process(source, keys, qwen, args.skip_at, args.fresh, args.window)
             except CaptchaNeeded as error:
@@ -592,7 +639,7 @@ def main() -> None:
         with machine_lock("zotero"):
             collection = zot.ensure_collection(folder)
             for source in [main_source, *attachments]:
-                source.key = save_to_zotero(source, collection, accessed)
+                source.key = save_to_zotero(source, collection, accessed, fresh=args.fresh)
         if not args.zotero_only:
             for source in [main_source, *attachments]:
                 channel_step(source, args.page, args.skip_at)
@@ -607,6 +654,8 @@ def main() -> None:
             print(f"  Archive Today：{source.at[0]}（短链 {source.at[1]}）")
         for note in source.notes:
             print(f"  注意：{note}")
+        if missing := not_saved(source, args.zotero_only):
+            print(f"没有存成：{missing}")
     if not args.no_zotero:
         print("\n相关链接：" if args.related else "\n脚注：")
         print(footnote_mod.footnote(main_source.key, [s.key for s in attachments], args.page, args.related,

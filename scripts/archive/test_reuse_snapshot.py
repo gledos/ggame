@@ -32,6 +32,7 @@ class ReuseSnapshot(unittest.TestCase):
         results = patch.object(sites, "RESULTS", Path(folder.name) / "site-results.jsonl")
         results.start()
         self.addCleanup(results.stop)
+        self.rendered = self.enterContext(patch.object(archive, "verify_rendered", return_value=None))
 
     @staticmethod
     def download(_source, _window=False):

@@ -10,10 +10,10 @@
 
 from __future__ import annotations
 
-from site_rules import bilibili, coolapk, discuz, facebook, greatfire, nga, steam, telegram_channel, weibo, weixin, x, xiaohongshu, zhihu
+from site_rules import bilibili, coolapk, discuz, facebook, github, greatfire, nga, steam, telegram_channel, weibo, weixin, x, xiaohongshu, zhihu
 from site_rules.base import Site, host_of, without_fragment
 
-MODULES = (xiaohongshu, weibo, zhihu, x, bilibili, weixin, coolapk, nga, facebook, greatfire, telegram_channel, steam)
+MODULES = (xiaohongshu, weibo, zhihu, x, bilibili, weixin, coolapk, nga, facebook, github, greatfire, telegram_channel, steam)
 # 只有名字、没有专门规则的网站
 PLAIN = {"douyin.com": "抖音", "douban.com": "豆瓣", "tieba.baidu.com": "百度贴吧", "threads.com": "Threads", "toutiao.com": "今日头条",
          "bgm.tv": "Bangumi", "bangumi.tv": "Bangumi", "youtube.com": "YouTube", "instagram.com": "Instagram"}

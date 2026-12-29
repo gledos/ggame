@@ -289,7 +289,7 @@ def label_source(url: str) -> str:
 
 
 def existing_footnotes(page: Path | None) -> dict[str, str]:
-    if not page:
+    if not page or not page.exists():  # 先存来源、后建页面
         return {}
     text = page.read_text(encoding="utf-8")
     return dict(re.findall(r"^\[\^([^\]]+)\]:\s*(.*)$", text, flags=re.M))
@@ -304,7 +304,7 @@ def choose_label(url: str, existing: dict[str, str]) -> tuple[str, bool]:
         if first and url in (first.group(1), md_url(first.group(1)), first.group(2)):
             return label, True
     source = label_source(url)
-    for length in range(5, len(source) + 1):
+    for length in range(min(5, len(source)) or 1, len(source) + 1):
         label = source[-length:]
         if label not in existing:
             return label, False
