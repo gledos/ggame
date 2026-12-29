@@ -97,7 +97,7 @@ Android 用户当时仍可以从官网下载。[^nbc]
 
 [^gf]: 彩虹也Ok, 《[Blued被下架的原因，这几种“传言”可信不？Blued官方回应来了…](https://www.bluezz.net/2025/11/11/50496.html)》, 小蓝短视频-小蓝攻略, 2025-11-11.（参照 2026-12-28, [Internet Archive](https://web.archive.org/web/20261227173121/https://www.bluezz.net/2025/11/11/50496.html)）
 
-[^zz]: 下大垅, 《[传Blued极速版也被下架？实测真相来了！](https://www.bluezz.net/2025/11/18/50726.html)》, 小蓝短视频-小蓝攻略, 2025-11-18.（参照 2026-12-28, [Internet Archive](https://web.archive.org/web/20261227173013/https://www.bluezz.net/2025/11/18/50726.html)）
+[^zz]: 下大垅, 《[传Blued极速版也被下架？实测真相来了！](https://www.bluezz.net/2025/11/18/50726.html)》, 小蓝短视频-小蓝攻略, 2025-11-18.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261229032933/https://www.bluezz.net/2025/11/18/50726.html)）
 
 [^cdt]: 不忘初心, 《[流放地｜Blued系全部下架，会把多少通讯录吓直？](https://chinadigitaltimes.net/chinese/722832.html)》, 中国数字时代, 2025-11-22.（参照 2026-12-28, [Internet Archive](https://web.archive.org/web/20251123075425/https://chinadigitaltimes.net/chinese/722832.html)）
 

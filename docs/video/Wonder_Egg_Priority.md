@@ -93,7 +93,7 @@ dateCreated: "2021-02-18T05:28:25"
 
 [^ep7]: 《[14岁的放学后](https://bangumi.tv/ep/999862)》, Bangumi 番组计划.（参照 2026-12-25, [Internet Archive](https://web.archive.org/web/20261225074624/https://bangumi.tv/ep/999862)）
 
-[^ep8]: 《[欢快的朋友计划](https://bangumi.tv/ep/999863)》, Bangumi 番组计划.（参照 2026-12-25, [Internet Archive](https://web.archive.org/web/20261225074710/https://bangumi.tv/ep/999863)）
+[^ep8]: 《[欢快的朋友计划](https://bangumi.tv/ep/999863)》, Bangumi 番组计划.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261229034136/https://bangumi.tv/ep/999863)）
 
 [^ep10]: 《[告白](https://bangumi.tv/ep/999865)》, Bangumi 番组计划.（参照 2026-12-25, [Internet Archive](https://web.archive.org/web/20261225074730/https://bangumi.tv/ep/999865)）
 
