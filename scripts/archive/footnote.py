@@ -346,9 +346,16 @@ def footnote(key: str, attach: list[str], page: Path | None, related: bool = Fal
             body = existing[label]
             links = archive_links(children)
             if links and not re.search(r"web\.archive\.org/web/|https://archive\.(?:is|ph|today|li|md|vn|fo)/", body):
-                added = re.sub(r"（(参照 [\d-]+)）", lambda m: f"（{m[1]}, {', '.join(links)}）", body, count=1)
+                def fill(match: re.Match) -> str:
+                    """已经写着的频道转存链接留在最后，不重复。"""
+                    kept = [match[2]] if match[2] and match[2] not in links else []
+                    return f"（{match[1]}, {', '.join(links + kept)}）"
+
+                added = re.sub(r"（(参照 [\d-]+)(?:, (\[Telegram[^\]]*\]\([^)]+\)))?）", fill, body, count=1)
                 if added != body:
                     body = added if only_telegram(links) else added.replace("附言：无法保存到 Internet Archive 或 Archive Today。", "")
+                    if any("web.archive.org/web/" in link for link in links):
+                        body = body.replace("附言：无法保存到 Internet Archive。", "")
                     warn(f"页面里已有脚注 [^{label}]，但没有存档链接；下面这行已补上，用它替换原来那行。")
                     return f"[^{label}]: {body}"
             warn(f"这个来源在页面里已有脚注 [^{label}]，请沿用，不要新建。")

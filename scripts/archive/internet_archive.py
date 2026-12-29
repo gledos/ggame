@@ -14,7 +14,7 @@ import urllib.request
 
 import images
 import sites
-from download import ascii_url, fetch, log, open_direct_first
+from download import ARCHIVE_UA, ascii_url, fetch, log, open_direct_first
 from footnote import TWEET_URL, tweet_time
 from sites import SiteRefused
 
@@ -73,6 +73,25 @@ def minutes_old(archive_url: str, submitted: float) -> int:
     stamp = re.search(r"/web/(\d{14})", archive_url)
     taken = dt.datetime.strptime(stamp[1], "%Y%m%d%H%M%S").replace(tzinfo=dt.timezone.utc).timestamp() if stamp else submitted
     return round((submitted - taken) / 60) if taken < submitted - 120 else 0
+
+
+def first_capture(url: str, archive_url: str, submitted: float, waits: tuple[int, ...] = (0, 10, 20)) -> str:
+    """同一次存档里最早的那份快照；就是 archive_url 本身，或者找不到时返回空。
+
+    存一次会对同一网址抓好几份，状态接口给的是后来那份：可能是网页滚动时加载的片段（壹苹新闻网），
+    或换了语言的界面（哔哩哔哩）。最早那份才是网页本身。请求提交时刻的快照，Wayback 会转到离它最近的一份。"""
+    asked = dt.datetime.fromtimestamp(submitted, dt.timezone.utc).strftime("%Y%m%d%H%M%S")
+    for wait in waits:
+        time.sleep(wait)
+        request = urllib.request.Request(f"https://web.archive.org/web/{asked}id_/{ascii_url(url)}", headers={"User-Agent": ARCHIVE_UA})
+        try:
+            with open_direct_first(request, 30) as response:
+                found = re.match(r"https?://web\.archive\.org/web/(\d{14})id_/(.+)", response.geturl())
+        except OSError:
+            continue
+        if found and found[1] >= asked:  # 比提交还早的是以前的快照，新的还没就绪
+            return "" if f"/web/{found[1]}/" in archive_url else f"https://web.archive.org/web/{found[1]}/{found[2]}"
+    return ""
 
 
 def ia_existing(url: str) -> list[str]:

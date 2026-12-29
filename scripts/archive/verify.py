@@ -119,10 +119,12 @@ def verify(original: bytes | None, snapshot: bytes, content_type: str, qwen: Qwe
         ratio = coverage(orig_text, snap_text)
         if ratio >= 0.85 and len(normalize(snap_text)) >= 150:  # 很短又一样的，可能两边都是验证页，交给 Qwen 看
             return Verdict("ok", f"正文覆盖 {ratio:.0%}")
-        if ratio < 0.4 and len(normalize(orig_text)) >= 200:
+        # 快照里的话原文都有、只是短一截的，常是少了每次都不同的推荐内容（TapTap），交给 Qwen 看正文在不在
+        part = len(normalize(snap_text)) >= 150 and coverage(snap_text, orig_text) >= 0.9
+        if ratio < 0.4 and len(normalize(orig_text)) >= 200 and not part:
             return Verdict("incomplete", f"正文覆盖只有 {ratio:.0%}")
         # 只读到一两行的，常是没认出正文、读成了导航和推荐，不能单凭它否定快照
-        reason = f"正文覆盖 {ratio:.0%}" + ("，但现在的网页只读到很少的文字" if ratio < 0.4 else "")
+        reason = f"正文覆盖 {ratio:.0%}" + ("" if ratio >= 0.4 else "，缺的可能是推荐内容" if part else "，但现在的网页只读到很少的文字")
     else:
         reason = "现在的网页读不到正文，无法对照"
 
@@ -130,7 +132,7 @@ def verify(original: bytes | None, snapshot: bytes, content_type: str, qwen: Qwe
         try:
             answer = qwen.ask(
                 "你负责检查网页存档是否完整。只回答 JSON：{\"complete\": true 或 false, \"reason\": \"一句中文理由\"}。"
-                "存档是验证页、登录页、错误页，或缺少正文主体时，complete 为 false。导航、广告、评论缺失不算不完整。",
+                "存档是验证页、登录页、错误页，或缺少正文主体时，complete 为 false。导航、广告、评论，以及网页下方推荐的其它帖子或文章缺失，都不算不完整。",
                 f"【原网页正文】\n{orig_text[:6000] or '（下载失败）'}\n\n【存档正文】\n{snap_text[:6000]}",
             )
             return Verdict("ok" if answer.get("complete") else "incomplete", f"{reason}；Qwen：{answer.get('reason', '')}")

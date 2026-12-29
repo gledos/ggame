@@ -57,6 +57,59 @@ class Saving(unittest.TestCase):
         with patch.object(archive.footnote_mod, "archive_policy", return_value=("可", "可")):
             self.assertIn("35 分钟前", archive.not_saved(source, False))
 
+    def test_first_capture_of_the_same_save(self):
+        submitted, url = 1798551855, "https://a.example/"  # 2026-12-29 13:44:15 UTC
+        late = "https://web.archive.org/web/20261229134432/" + url
+
+        def ask(*stamps):
+            replies = [contextlib.nullcontext(MagicMock(geturl=lambda s=s: f"https://web.archive.org/web/{s}id_/{url}")) for s in stamps]
+            with patch.object(internet_archive, "open_direct_first", side_effect=replies), patch.object(internet_archive.time, "sleep"):
+                return internet_archive.first_capture(url, late, submitted)
+
+        early = "https://web.archive.org/web/20261229134417/" + url
+        self.assertEqual(ask("20261229134417"), early)
+        self.assertEqual(ask("20261228000000", "20261229134417"), early)  # 新的还没就绪，先给了以前的
+        self.assertEqual(ask("20261229134432"), "")
+        self.assertEqual(ask(*["20261228000000"] * 3), "")
+
+    def test_earlier_capture_is_used_when_the_reported_one_is_a_fragment(self):
+        good = f"<html><body><article><p>{'这一段写了演唱会的经过。' * 30}</p></article></body></html>".encode()
+        other = f"<html><body><article><p>{'别的新闻里的另外一件事。' * 30}</p></article></body></html>".encode()
+        late, early = (f"https://web.archive.org/web/{t}/https://a.example/1" for t in ("20261229134432", "20261229134417"))
+        for earlier, expected in ((good, early), (other, "")):
+            source = archive.Source("https://a.example/1", body=good, content_type="text/html", plain=True)
+            with (patch.object(archive, "download_original", return_value=False), patch.object(archive.footnote_mod, "policy_entry", return_value=("可", "否", "")),
+                  patch.object(archive, "ia_existing", return_value=[]), patch.object(archive, "ia_save", return_value=late), patch.object(archive.sites, "stopped", return_value=""),
+                  patch.object(archive.sites, "remember") as remember, patch.object(archive, "fetch_new_snapshot", return_value=(other, "text/html")),
+                  patch.object(archive, "first_capture", return_value=early), patch.object(archive, "fetch", return_value=(earlier, "text/html")),
+                  patch.object(archive, "lost_images", return_value=(0, 0)), patch.object(archive, "at_old_note", return_value="")):
+                archive.process(source, {}, MagicMock(), False)
+            self.assertEqual(source.ia, expected)
+            if expected:
+                self.assertTrue(remember.call_args[0][2])
+
+    def test_snapshot_without_the_recommendations_is_left_to_qwen(self):
+        def page(*parts):
+            return f"<html><body><article>{''.join(f'<p>{part}</p>' for part in parts)}</article></body></html>".encode()
+        article = [f"第{n}段写了官网上线和封测预约的具体情况。" for n in range(12)]
+        extra = [f"推荐帖子{n}说的是另一个游戏的更新内容。" for n in range(40)]
+        for complete, expected in ((True, "ok"), (False, "incomplete")):
+            qwen = MagicMock()
+            qwen.ask.return_value = {"complete": complete, "reason": ""}
+            self.assertEqual(verify(page(*article, *extra), page(*article), "text/html", qwen).status, expected)
+            qwen.ask.assert_called_once()
+        qwen = MagicMock()
+        self.assertEqual(verify(page(*article, *extra), page(*[f"别的新闻第{n}段，和原来的网页没有关系。" for n in range(12)]), "text/html", qwen).status, "incomplete")
+        qwen.ask.assert_not_called()
+
+    def test_site_names_and_default_accounts(self):
+        long = "米津玄師 official site「REISSUE RECORDS」 | ハチ（ Hachi ）/ 米津 玄師（Kenshi Yonezu）1991年3月10日生まれ。徳島県出身。"
+        self.assertEqual(archive.short_site(long), "米津玄師 official site「REISSUE RECORDS」")
+        self.assertEqual(archive.short_site("甲 | 乙"), "甲 | 乙")
+        self.assertEqual(archive.short_site("长" * 80), "")
+        for name, expected in (("Admin R2Xnmlin", ""), ("admin", ""), ("管理员", ""), ("Adminton Lee", "Adminton Lee"), ("洪素津", "洪素津")):
+            self.assertEqual(archive.clean_author(name), expected)
+
     def test_github_dates_are_in_beijing_time(self):
         base = "https://github.com/a/b"
         for path, html in (("/pull/414", '<a class="Link--secondary js-timestamp"><relative-time datetime="2026-12-28T16:51:36Z" class="x">'),
@@ -98,6 +151,23 @@ class Saving(unittest.TestCase):
 
     def test_footnote_before_the_page_exists(self):
         self.assertEqual(footnote.existing_footnotes(Path("/没有/这一页.md")), {})
+
+    def test_archive_link_is_added_next_to_the_channel_link(self):
+        url, channel = "https://a.example/12345", "[Telegram 转存](https://t.me/ggame_archive/33)"
+        snapshot = "[Internet Archive](https://web.archive.org/web/20261229132802/https://a.example/12345)"
+        old = f"[^12345]: 甲, 《[乙]({url})》, 丙.（参照 2026-12-29, {channel}）附言：无法保存到 Internet Archive 或 Archive Today。\n"
+        with tempfile.TemporaryDirectory() as folder:
+            page = Path(folder) / "a.md"
+            page.write_text(old, encoding="utf-8")
+            for links in ([snapshot], [snapshot, channel]):
+                with patch.object(footnote, "fetch", return_value=({"url": url}, {}, [])), patch.object(footnote, "archive_links", return_value=links):
+                    self.assertEqual(footnote.footnote("K", [], page), f"[^12345]: 甲, 《[乙]({url})》, 丙.（参照 2026-12-29, {snapshot}, {channel}）")
+
+        with tempfile.TemporaryDirectory() as folder:  # 只写了一种存不了的旧附言
+            page = Path(folder) / "a.md"
+            page.write_text(f"[^12345]: 《[乙]({url})》.（参照 2026-12-23）附言：无法保存到 Internet Archive。\n", encoding="utf-8")
+            with patch.object(footnote, "fetch", return_value=({"url": url}, {}, [])), patch.object(footnote, "archive_links", return_value=[snapshot]):
+                self.assertEqual(footnote.footnote("K", [], page), f"[^12345]: 《[乙]({url})》.（参照 2026-12-23, {snapshot}）")
 
     def test_short_labels_get_a_number_only_when_taken(self):
         self.assertEqual(footnote.choose_label("https://github.com/a/b/pull/409", {}), ("409", False))

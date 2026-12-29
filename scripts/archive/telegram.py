@@ -438,7 +438,8 @@ def main() -> None:
         for note in post.notes:
             print(f"注意：{note}")
         if not (post.author and post.date):
-            print("注意：没有取到作者或日期，正式发送前核对原网页，用 --author、--date 补上。")
+            missing = "、".join(word for word, value in (("作者", post.author), ("日期", post.date)) if not value)
+            print(f"注意：没有取到{missing}" + ("，网页上有的话，发送时用 --author、--date 补上。" if args.dry_run else "，照样发出。"))
         if args.dry_run:
             if item and item["file"] and post.files == [Path(item["file"])]:
                 print(f"单页文件：{item['file']}\n开头：{page_words(post.files[0])[:200]}")

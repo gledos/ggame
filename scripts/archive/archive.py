@@ -38,6 +38,7 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime as dt
 import re
 import subprocess
@@ -60,7 +61,7 @@ import channel_queue  # noqa: E402
 import images  # noqa: E402
 import open_tab  # noqa: E402
 from capture import browser_fetch, headless_fetch, public_page  # noqa: E402
-from internet_archive import (ExcludedFromWayback, SnapshotUnreachable, fetch_new_snapshot, ia_existing, ia_raw, ia_save, lost_images, minutes_old,  # noqa: E402
+from internet_archive import (ExcludedFromWayback, SnapshotUnreachable, fetch_new_snapshot, first_capture, ia_existing, ia_raw, ia_save, lost_images, minutes_old,  # noqa: E402
                               tweet_snapshots)
 from verify import Qwen, Verdict, verify  # noqa: E402
 from archive_today import ArchiveMismatch, CaptchaNeeded, at_old_note, at_save  # noqa: E402
@@ -70,7 +71,7 @@ from judge import (coverage, is_pdf, is_shell, looks_blocked, looks_gone, normal
 import site_rules  # noqa: E402
 import sites  # noqa: E402
 from sites import SiteRefused  # noqa: E402
-from metadata import clean_author, decode_html, fallback_title, guessed_from_domain, is_domain, is_site_itself, missing_fields, published_date, site_from_title, url_date
+from metadata import clean_author, decode_html, fallback_title, guessed_from_domain, is_domain, is_site_itself, missing_fields, published_date, short_site, site_from_title, url_date
 import zotero_local as zot  # noqa: E402
 from chrome import ChromeError  # noqa: E402
 from machine_lock import machine_lock  # noqa: E402
@@ -233,7 +234,7 @@ def guess_metadata(source: Source, qwen: Qwen | None) -> None:
                 source.title = source.title or found
             if not re.search(r"://(?:www\.)?zhihu\.com/question/", source.url):  # 读到的是某个答主，还带着头衔和「关注」
                 source.author = source.author or clean_author(meta.author or "")
-            found = meta.sitename or ""
+            found = short_site(meta.sitename or "")
             if "Comsenz" in found:
                 found = ""  # 论坛程序的版权行
             if is_domain(found, source.url) or guessed_from_domain(found, source.url, html):
@@ -496,6 +497,15 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
                 snapshot, snap_type = fetch_new_snapshot(source.ia)
                 source.snapshot = snapshot
                 source.verdict = verify(source.body, snapshot, snap_type or source.content_type, qwen)
+                if source.verdict.status != "ok" and (first := first_capture(source.url, source.ia, submitted)):
+                    log(f"  对不上，改看同一次存档里较早的一份：{first}")
+                    with contextlib.suppress(OSError):
+                        earlier, kind = fetch(ia_raw(first), tries=2, timeout=30)
+                        verdict = verify(source.body, earlier, kind or source.content_type, qwen)
+                        if verdict.status == "ok" or verdict.status == "uncertain" and source.verdict.status == "incomplete":
+                            source.ia, source.verdict = first, verdict
+                            snapshot, snap_type = earlier, kind
+                            source.snapshot = snapshot
                 if source.verdict.status != "ok" and source.body and not source.plain and not is_pdf(source.body, source.content_type):
                     source.verdict = verify_rendered(source, qwen) or source.verdict
                 # 快照明明有长篇正文却对不上，多半是手上的原文不对，不能怪网站

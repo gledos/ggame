@@ -115,6 +115,8 @@ def valid_name(value: str) -> bool:
 
 def clean_author(value: str) -> str:
     """去掉作者名前的「作者：」「文／」等标示。识别库会把有的冒号改成分号。"""
+    if re.match(r"\s*(?:admin|administrator|webmaster|管理员)\b", value, re.I):
+        return ""  # 建站程序的默认账号，不是作者
     if re.match(r"\s*(?:责任编辑|责编|编辑|校对|审核)\s*[:：;；/／]", value):
         return ""  # 编辑不是作者
     return re.sub(r"^\s*(?:(?:本文)?作者|记者|撰文|文)\s*[:：;；/／]\s*", "", value).strip()
@@ -149,6 +151,14 @@ def site_from_title(page: str, title: str) -> str:
     # 只剩一段才是网站名，「标题_栏目_网站」分不清哪段是，不取
     rest = re.fullmatch(r"\s*[-–—_|｜•·]+\s*([^-–—_|｜•·]+)", full[len(title):])
     return rest[1].strip() if rest and valid_name(rest[1]) and len(rest[1].strip()) <= 35 else ""
+
+
+def short_site(name: str) -> str:
+    """有的网站把整段简介写进网站名：太长时只取「|」前面的，还是太长就不用。"""
+    name = name.strip()
+    if len(name) > 40:
+        name = re.split(r"\s*[|｜]\s*", name)[0].strip()
+    return name if len(name) <= 60 else ""
 
 
 def fallback_title(url: str) -> str:
