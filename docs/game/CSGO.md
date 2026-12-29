@@ -4,6 +4,9 @@ description: "CSGO（反恐精英：全球攻势）由 Valve 开发、完美世�
 date: "2026-12-26T19:32:09"
 tags:
 - steam
+search_aliases: [CS2, "CS:GO", Counter-Strike 2, 反恐精英2, 反恐精英：全球攻势]
+search_banner:
+  scene: cs2
 dateCreated: "2021-09-28T23:09:13"
 ---
 

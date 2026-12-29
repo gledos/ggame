@@ -2,6 +2,12 @@
 title: "Blue Archive"
 description: "《蔚蓝档案》是 Nexon 旗下 NAT Games 开发的校园美少女手游，国际版更新中 CG 全身像被裁剪引发玩家不满，Google Play 评分一度跌至 1.9。简中服存在多处和谐与措辞修改，官方也曾发布反和谐内容。"
 date: "2026-12-26T19:32:09"
+search_aliases: [蔚蓝档案, 碧蓝档案, 蔚藍檔案]
+search_banner:
+  scene: blue-archive
+  position: right
+  width: 39
+  shadow: false
 dateCreated: "2022-11-14T21:57:06"
 ---
 
