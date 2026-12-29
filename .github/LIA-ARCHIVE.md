@@ -63,6 +63,7 @@ uv run scripts/archive/archive.py 原网址 --page docs/game/Minecraft.md --zote
 +   清单按域名匹配，子域名也算；只有一部分存不了时可以写到路径，例如 `example.com/search`。几行都符合时用写得最细的一行，与先后无关。
 +   没登记的网站，连着两个不同网址在 Internet Archive 存坏，脚本就不再提交，只找旧快照，并提醒登记；90 天后会再试。只是那两个网页有问题时，加 `--fresh` 照常提交，存好一次就重新计算。记录在 `~/.local/share/ggame-archive/ia-results.jsonl`。
 +   排查旧快照时发现整个网站存不了，直接登记，不用另列清单给 Lia。
++   酷安动态的网页版只写着用 App 扫码，`archive.py` 会自动换成 Coolapk1s 的网址再存，脚注也链接那里。
 +   清单中的「略」表示主动跳过该服务。SteamGridDB 的标志来源只保存到 Zotero，无需网络存档。维基百科、维基文库和维基共享资源的页面通常也不需要存档。
 
 ## Telegram 转存

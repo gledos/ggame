@@ -69,6 +69,11 @@ class ReuseSnapshot(unittest.TestCase):
         self.save.assert_called_once()
         self.assertFalse(archive.ia_keeps_failing(URL))
 
+    def test_coolapk_feed_uses_the_readable_mirror(self):
+        for url in ("https://www.coolapk.com/feed/36285885", "https://coolapk1s.com/feed/36285885?shareKey=x"):
+            self.assertEqual(archive.readable_url(url), "https://www.coolapk1s.com/feed/36285885")
+        self.assertEqual(archive.readable_url("https://www.coolapk.com/apk/1"), "https://www.coolapk.com/apk/1")
+
     def test_old_failures_expire(self):
         with patch.object(archive.time, "time", return_value=0):
             for page in "ab":
