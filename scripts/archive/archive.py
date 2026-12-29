@@ -52,6 +52,7 @@ import trafilatura
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import footnote as footnote_mod  # noqa: E402
+from box import SCREEN, BoxTab  # noqa: E402
 import sites  # noqa: E402
 from metadata import clean_author, decode_html, fallback_title, guessed_from_domain, is_domain, is_site_itself, missing_fields, site_from_title, url_date
 import zotero_local as zot  # noqa: E402
@@ -75,6 +76,7 @@ def secrets_folder() -> Path:
 
 SECRETS = secrets_folder()
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0 Safari/537.36"
+ARCHIVE_UA = "archive-client/1.0"  # Internet Archive 对假装浏览器的程序一律回 503，如实写就正常（2026-12-29 各测六次）
 LOCAL = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 AB_SESSION = "ggame-archive"
 AB_PROFILE = Path.home() / ".agent-browser" / "profiles" / "ggame-archive"
@@ -163,7 +165,9 @@ def fetch(url: str, headers: dict | None = None, tries: int = 3, timeout: int = 
     last = None
     url = ascii_url(url)
     for attempt in range(tries):
-        request = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip", **(headers or {})})
+        host = urllib.parse.urlsplit(url).hostname or ""
+        agent = ARCHIVE_UA if re.search(r"(^|\.)archive\.(org|today)$", host) else UA
+        request = urllib.request.Request(url, headers={"User-Agent": agent, "Accept-Encoding": "gzip", **(headers or {})})
         try:
             with open_direct_first(request, timeout) as response:
                 body = response.read()
@@ -185,6 +189,8 @@ def looks_blocked(body: bytes) -> bool:
     """下载到的是验证页、登录页之类，而不是正文。"""
     html = decode_html(body)
     if re.search(r"<title[^>]*>[^<]*你访问的页面不见了", html):  # 小红书：正文只剩页脚的备案信息
+        return True
+    if "CF_APP_WAF" in html or "aliyun_waf" in html:  # 阿里云防火墙的验证页（虎嗅），全是脚本，没有提示文字
         return True
     text = (page_text(body) or html[:5000]).lower()
     return len(normalize(text)) < 2000 and any(m in text for m in BLOCK_MARKERS)
@@ -658,118 +664,8 @@ def check_at_original(url: str, long_link: str, saved_from: list[str]) -> None:
         raise ArchiveMismatch(f"快照对不上：请求的是 {url}，得到的是 {originals[0] if originals else long_link}，没有采用")
 
 
-AT_HOME = "https://archive.is/"  # Lia 平时在 Chrome 里用这个域名，验证状态按域名保存
+AT_HOME = "https://archive.ph/"  # 虚拟屏幕里的验证记录按域名保存，不要换
 AT_SNAPSHOT = re.compile(r"https?://archive\.[a-z]+/(?:[A-Za-z0-9]{4,6}|\d{4}[\d.\-]+/.+)")
-CHROME_TAB = r"""function run([pid, act, id, target]) {
-  const chrome = Application(parseInt(pid))
-  const windows = chrome.windows().filter(w => w.mode() === 'normal')
-  if (act === 'new') {
-    if (!windows.length) { chrome.Window().make(); windows.push(chrome.windows[0]) }
-    const w = windows[0], before = new Set(w.tabs.id().map(String)), active = w.activeTab().id()
-    w.tabs.push(chrome.Tab({url: target}))
-    // 新标签页不一定排在最后，只能靠编号认；认不准就不动，免得误关别人的标签页
-    const ids = w.tabs.id(), added = ids.filter(x => !before.has(String(x)))
-    w.activeTabIndex = ids.indexOf(active) + 1
-    return added.length === 1 ? String(added[0]) : 'unsure'
-  }
-  for (const w of windows) {
-    const n = w.tabs.id().map(String).indexOf(id)
-    if (n < 0) continue
-    const tab = w.tabs.byId(w.tabs.id()[n])
-    if (act === 'open') tab.url = target
-    if (act === 'state') return JSON.stringify([tab.loading(), tab.url(), tab.title()])
-    if (act === 'save') chrome.save(tab, {in: Path(target), as: 'only html'})
-    if (act === 'show') w.activeTabIndex = n + 1
-    if (act === 'close') tab.close()
-    return 'ok'
-  }
-  return 'gone'
-}"""
-
-
-def chrome_pid() -> str:
-    """Lia 正在用的 Chrome 的进程号。
-
-    脚本开着无窗口的 Chrome 时，按程序名找会找到那一个（2026-12-28 实测），所以要认准进程。
-    """
-    listing = subprocess.run(["ps", "axo", "pid=,command="], capture_output=True, text=True, check=True).stdout
-    for line in listing.splitlines():
-        pid, _, command = line.strip().partition(" ")
-        if (re.match(r"/Applications/Google Chrome\.app/Contents/MacOS/Google Chrome(?: |$)", command.strip())
-                and "--headless" not in command and "--user-data-dir" not in command):
-            return pid
-    raise RuntimeError("Chrome 没有打开，请先打开平时用的 Chrome")
-
-
-AT_TABS = 3  # archive.today 最多同时存几条，再多容易被它限制
-
-
-class ChromeTab:
-    """Lia 平时用的 Chrome 里的一个后台标签页，用完关掉，不动别的标签页，也不抢前台。
-
-    archive.today 的人机验证在这里点一次就过，在 agent-browser 里常要点几次（2026-12-28）。
-    只用 Chrome 自带的 AppleScript 命令，网页内容靠「存网页」读取，不需要打开「允许 Apple 事件的 JavaScript」。
-    每读一次，Chrome 的下载记录里就多一条，所以先用 state() 看网址和标题，最后才读网页。
-    """
-
-    def __enter__(self) -> ChromeTab:
-        self._lock = machine_lock("chrome", slots=AT_TABS)
-        self._lock.__enter__()
-        try:
-            self._pid = chrome_pid()
-            self._folder = tempfile.TemporaryDirectory(prefix="ggame-chrome-")
-            self._id = self._run("new", target="about:blank", tab="")
-            if not self._id.isdigit():
-                raise RuntimeError("认不出新开的标签页，没有继续；请看一下 Chrome 里有没有多出空白标签页")
-        except BaseException:
-            self._lock.__exit__(None, None, None)
-            raise
-        return self
-
-    def __exit__(self, *_exc) -> None:
-        try:
-            with contextlib.suppress(RuntimeError, subprocess.TimeoutExpired):
-                self._run("close")
-            self._folder.cleanup()
-        finally:
-            self._lock.__exit__(None, None, None)
-
-    def _run(self, act: str, target: str = "", tab: str | None = None) -> str:
-        result = subprocess.run(["osascript", "-l", "JavaScript", "-", self._pid, act, self._id if tab is None else tab, target],
-                                input=CHROME_TAB, capture_output=True, text=True, timeout=60)
-        answer = result.stdout.strip()
-        if result.returncode:
-            raise RuntimeError(f"Chrome 标签页 {act} 失败：{result.stderr.strip()[:200]}")
-        if answer == "gone":
-            raise ChromeTabClosed("Chrome 里的存档标签页被关掉了")
-        return answer
-
-    def open(self, url: str) -> None:
-        self._run("open", ascii_url(url))
-
-    def show(self) -> None:
-        """在它所在的窗口里切到这一页，不把 Chrome 抢到前台。"""
-        self._run("show")
-
-    def state(self) -> tuple[bool, str, str]:
-        """是否还在加载，现在的网址和标题。"""
-        return tuple(json.loads(self._run("state")))
-
-    def html(self, wait: float = 30) -> str:
-        path = Path(self._folder.name).resolve() / f"{time.time_ns()}.html"
-        self._run("save", str(path))
-        size, deadline = -1, time.time() + wait
-        while time.time() < deadline:  # 存网页是异步的，等文件大小不再变
-            time.sleep(0.5)
-            now = path.stat().st_size if path.exists() else -1
-            if now > 0 and now == size:
-                return decode_html(path.read_bytes())
-            size = now
-        raise RuntimeError("Chrome 没有存下网页")
-
-
-class ChromeTabClosed(RuntimeError):
-    """存档用的标签页被人关掉了，不再继续。"""
 
 
 def at_page(html: str) -> dict:
@@ -802,17 +698,28 @@ def check_at_content(original: str, saved: str) -> str:
     return ""
 
 
-def at_wait(tab: ChromeTab, deadline: float) -> tuple[str, dict, bool]:
+class CaptchaNeeded(RuntimeError):
+    """要 Lia 做人机验证。不等也不弹通知，由会话在对话里告诉 Lia。"""
+
+
+def at_mementos(url: str) -> list[str]:
+    """archive.today 已有的快照，从旧到新。用它的 TimeMap 查，不开浏览器，也不用人机验证。"""
+    try:
+        body, _ = fetch(f"https://archive.today/timemap/{url}", tries=2, timeout=25)
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return []
+        raise
+    return [re.sub(r"^http:", "https:", link) for link in
+            re.findall(r'<([^>]+)>;\s*rel="[^"]*\bmemento\b[^"]*"', body.decode("utf-8", "replace"))]
+
+
+def at_wait(tab: BoxTab, deadline: float) -> tuple[str, dict, bool]:
     """等到出现存档页，返回 (网址, 网页内容, 是不是新存的)。没有存档页时内容是空的。"""
-    with contextlib.ExitStack() as captcha:
-        return _at_wait(tab, deadline, captcha)
-
-
-def _at_wait(tab: ChromeTab, deadline: float, captcha: contextlib.ExitStack) -> tuple[str, dict, bool]:
-    notified = made = queued = False
+    made = False
     last, steady, misread = None, 0, 0
     while time.time() < deadline:
-        time.sleep(3)
+        time.sleep(1)
         now = loading, current, title = tab.state()
         steady = steady + 1 if now == last else 0
         last = now
@@ -823,26 +730,10 @@ def _at_wait(tab: ChromeTab, deadline: float, captcha: contextlib.ExitStack) -> 
             continue
         host = urllib.parse.urlsplit(current).hostname
         if title == host or re.match("Just a moment|请稍候", title):  # 人机验证页的标题只有域名
-            if not queued:  # 几个标签页同时要验证时，只让一个去通知，通过后其它的重新打开就行
-                started = time.monotonic()
-                captcha.enter_context(machine_lock("captcha"))
-                queued, waited = True, time.monotonic() - started
-                if waited > 1:
-                    deadline += waited
-                    last, steady = None, 0
-                    tab.open(current)
-                    continue
-            if not notified:
-                tab.show()
-                notify("请在 Chrome 里完成 archive.today 的人机验证")
-                log("archive.today 要求人机验证，等你在 Chrome 的标签页里完成……")
-                notified = True
-            continue
-        if queued:
-            captcha.close()
-            queued = False
+            tab.keep()
+            raise CaptchaNeeded(f"要人机验证：请 Lia 打开 {SCREEN} 点一次，然后重新运行")
         if not AT_SNAPSHOT.fullmatch(current):
-            if steady < 3:  # 可能还要跳转
+            if steady < 8:  # 可能还要跳转
                 continue
             return current, at_page(tab.html()) if "/submit" in current else {}, made
         page = at_page(tab.html())
@@ -858,9 +749,17 @@ def _at_wait(tab: ChromeTab, deadline: float, captcha: contextlib.ExitStack) -> 
     raise RuntimeError("archive.today 存档超时（15 分钟）。")
 
 
+def at_old_note(url: str) -> str:
+    try:
+        old = at_mementos(url)
+    except OSError as error:
+        return f"archive.today 的旧快照暂时查不到（{error}）"
+    return f"archive.today 有旧快照，没有核对，能用就引用：{old[-1]}" if old else "archive.today 没有旧快照"
+
+
 def at_save(url: str, original: str = "", notes: list[str] | None = None, fresh: bool = False,
             existing_only: bool = False) -> tuple[str, str]:
-    """在 Chrome 里提交到 archive.today，返回 (完整地址, 短地址)。original 是原网页正文，用来核对。
+    """在虚拟屏幕里提交到 archive.today，返回 (完整地址, 短地址)。original 是原网页正文，用来核对。
 
     已有旧快照时：和 original 对得上就用旧的；对不上，或 fresh，就存新的（等于点提示里的「again」）。
     existing_only 只找旧快照，不提交，用于原网页已经打不开时。
@@ -868,7 +767,9 @@ def at_save(url: str, original: str = "", notes: list[str] | None = None, fresh:
     notes = [] if notes is None else notes
     quoted = urllib.parse.quote(url, safe="")
     fix = lambda u: re.sub(r"^https?://archive\.[a-z]+/", "https://archive.today/", u)  # noqa: E731
-    with ChromeTab() as tab:
+    if existing_only and not at_mementos(url):
+        raise RuntimeError("没有找到旧快照")
+    with BoxTab() as tab:
         deadline = time.time() + 900
         tab.open(f"{AT_HOME}newest/{url}" if existing_only else f"{AT_HOME}submit/?url={quoted}")
         current, page, made = at_wait(tab, deadline)
@@ -896,7 +797,8 @@ def at_save(url: str, original: str = "", notes: list[str] | None = None, fresh:
                 reminder, broken = check_at_content(original, page["text"]), None
             except RuntimeError as error:
                 reminder, broken = str(error), error
-        if made and original:  # 没有原文对照时，正文里提到「验证码」也会误判，不算数
+        full = "只对上原网页" in reminder and len(normalize(page["text"])) > 1000  # 多半是手上的原文不对
+        if made and original and not full:  # 没有原文对照时，正文里提到「验证码」也会误判，不算数
             sites.remember("at", url, not reminder, reminder)
         if broken:
             raise broken
@@ -905,6 +807,8 @@ def at_save(url: str, original: str = "", notes: list[str] | None = None, fresh:
         if not made and not original:
             day = re.search(r"/(\d{4}\.\d\d\.\d\d)-", page["l"])
             notes.append(f"沿用 archive.today {day[1] if day else ''} 的旧快照，没有原文可以核对，请打开看一下")
+        elif not original:
+            notes.append("archive.today 存了新的，没有原文可以核对，请打开看一下")
         return fix(page["l"]), fix(page["s"])
 
 
@@ -1096,7 +1000,7 @@ def save_to_zotero(source: Source, collection: str, accessed: str, publisher_def
 # ---------------------------------------------------------------- 主流程
 
 
-def download_original(source: Source) -> bool:
+def download_original(source: Source, window: bool = False) -> bool:
     """下载原文供本地快照和元数据使用，返回原网页是否已失效。"""
     gone = refused = False
     try:
@@ -1114,7 +1018,7 @@ def download_original(source: Source) -> bool:
         log(f"原网页拦截了脚本下载，改用 Chrome 打开：{source.url}")
         try:
             rendered = headless_fetch(source.url)
-            if not rendered:
+            if not rendered and window:
                 log("  无窗口 Chrome 读不到正文，改用 agent-browser 的窗口")
                 rendered = browser_fetch(source.url)
             source.body = rendered if rendered and not looks_blocked(rendered) else None
@@ -1122,8 +1026,11 @@ def download_original(source: Source) -> bool:
             log(f"  浏览器打开失败：{error}")
             source.body = None
         if source.body is None:
-            source.notes.append("原网页在浏览器里也打不开正文；Zotero 里没有本地快照，需要手动补")
-            gone = gone or refused  # 浏览器也被拒绝，archive.today 多半也只会存下错误页
+            if window:
+                source.notes.append("原网页在浏览器里也打不开正文；Zotero 里没有本地快照，需要手动补")
+                gone = gone or refused  # 浏览器也被拒绝，archive.today 多半也只会存下错误页
+            else:
+                source.notes.append("无窗口 Chrome 读不到原网页的正文；加 --window 可以改用 agent-browser 的窗口，会打断正在用电脑的人，先问 Lia")
         else:
             source.content_type = "text/html"
     return gone
@@ -1180,8 +1087,9 @@ def readable_url(url: str) -> str:
     return re.sub(r"^https?://(?:www\.)?coolapk(?:1s)?\.com/feed/(\d+).*", r"https://www.coolapk1s.com/feed/\1", url)
 
 
-def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh: bool = False) -> None:
-    gone = download_original(source)
+def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh: bool = False,
+            window: bool = False) -> None:
+    gone = download_original(source, window)
     if keys is None:  # --zotero-only 也跳过旧快照查询，包括推文。
         return
 
@@ -1227,7 +1135,9 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
                 source.ia = ia_save(source.url, keys)
                 snapshot, snap_type = fetch_new_snapshot(source.ia)
                 source.verdict = verify(source.body, snapshot, snap_type or source.content_type, qwen)
-                if source.verdict.status in ("ok", "incomplete"):
+                # 快照明明有长篇正文却对不上，多半是手上的原文不对，不能怪网站
+                full = "正文覆盖" in source.verdict.reason and len(normalize(page_text(snapshot))) > 1000
+                if source.verdict.status == "ok" or source.verdict.status == "incomplete" and not full:
                     sites.remember("ia", source.url, source.verdict.status == "ok", source.verdict.reason)
                 if source.body is None and source.verdict.status == "ok":
                     source.body, source.content_type = snapshot, snap_type
@@ -1262,7 +1172,7 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
             source.notes.append(f"archive.today 失败：{error}")
     if not source.ia and not source.at:
         if at_blocked and not submit:
-            source.notes.append(f"两种网络存档都不提交，只存进 Zotero；archive.today 有没有旧快照要自己看：{AT_HOME}newest/{source.url}")
+            source.notes.append(f"两种网络存档都不提交，只存进 Zotero；{at_old_note(source.url)}")
         else:
             source.notes.append("两种网络存档都没有成功；只存进 Zotero")
 
@@ -1280,6 +1190,7 @@ def main() -> None:
     parser.add_argument("--zotero-folder", help="Zotero 文件夹（ggame_mac 之下），默认按页面路径")
     parser.add_argument("--skip-at", action="store_true", help="不使用 archive.today")
     parser.add_argument("--fresh", action="store_true", help="不沿用旧快照，直接存新的（检测结果、首页等会变的网页）")
+    parser.add_argument("--window", action="store_true", help="无窗口 Chrome 读不到正文时，改用 agent-browser 的窗口（会打断正在用电脑的人）")
     parser.add_argument("--no-qwen", action="store_true", help="不使用本地 Qwen")
     parser.add_argument("--related", action="store_true", help="输出「相关链接」提示框里的一行，而不是脚注")
     mode = parser.add_mutually_exclusive_group()
@@ -1299,7 +1210,7 @@ def main() -> None:
     attachments = [Source(readable_url(u), title) for u, title in zip(args.attach, args.attach_title + [""] * len(args.attach))]
     try:
         for source in [main_source, *attachments]:
-            process(source, keys, qwen, args.skip_at, args.fresh)
+            process(source, keys, qwen, args.skip_at, args.fresh, args.window)
         guess_metadata(main_source, qwen)
         for source in attachments:
             source.author = source.author or main_source.author
