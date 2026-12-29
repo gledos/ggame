@@ -106,6 +106,7 @@
 
 .gg-entry__banner[data-scene="birch"] .gg-entry__art { object-position: center 90%; }
 
+.gg-entry__banner[data-scene^="full-"]::after { content: none; }
 .gg-entry__banner::after {
     content: "";
     background: linear-gradient(28deg, #081817aa, transparent 44%);

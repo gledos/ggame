@@ -116,7 +116,7 @@ def asset_folder(banner):
 
 def render(config):
     banner = config["banner"]
-    art, logo = banner_assets(banner["scene"])
+    art, *logos = banner_assets(banner["scene"])
     width = banner.get("width", 45)
     if type(width) not in (int, float) or not 0 < width <= 100:
         raise ValueError(f"{art} 的标志宽度无效：{width}")
@@ -124,16 +124,17 @@ def render(config):
     assets = asset_folder(banner)
     image = Image.new("RGB", (1200, 630), "#e6efff")
     header = ImageOps.fit(Image.open(assets / art).convert("RGB"), (1200, 387))
-    header.paste("#081817", (0, 0, 1200, 387), ImageOps.mirror(gradient()) if right else gradient())
-    mark = Image.open(assets / logo).convert("RGBA")
-    scale = min(width * 11.16 / mark.width, 311 / mark.height)
-    mark = mark.resize(tuple(max(1, round(n * scale)) for n in mark.size), Image.Resampling.LANCZOS)
-    x, y = 1158 - mark.width if right else 42, 349 - mark.height
-    if banner.get("shadow", True):
-        mask = Image.new("L", header.size)
-        mask.paste(mark.getchannel("A").point(lambda a: a * .6), (x, y + 4))
-        header.paste("black", (0, 0, *header.size), mask.filter(ImageFilter.GaussianBlur(6)))
-    header.paste(mark, (x, y), mark)
+    if logos:
+        header.paste("#081817", (0, 0, 1200, 387), ImageOps.mirror(gradient()) if right else gradient())
+        mark = Image.open(assets / logos[0]).convert("RGBA")
+        scale = min(width * 11.16 / mark.width, 311 / mark.height)
+        mark = mark.resize(tuple(max(1, round(n * scale)) for n in mark.size), Image.Resampling.LANCZOS)
+        x, y = 1158 - mark.width if right else 42, 349 - mark.height
+        if banner.get("shadow", True):
+            mask = Image.new("L", header.size)
+            mask.paste(mark.getchannel("A").point(lambda a: a * .6), (x, y + 4))
+            header.paste("black", (0, 0, *header.size), mask.filter(ImageFilter.GaussianBlur(6)))
+        header.paste(mark, (x, y), mark)
     image.paste(header)
     draw = ImageDraw.Draw(image)
     face, lines = fit_title(config["title"])

@@ -437,8 +437,10 @@
     }, { once: true });
     link.dataset.scene = scene;
     title.classList.add("logo-title");
-    title.after(logo);
-    logo.src = asset("assets/search/" + (animated ? "minecraft-logo.png" : scene + "-logo.webp"));
+    if (!scene.startsWith("full-")) {
+      title.after(logo);
+      logo.src = asset("assets/search/" + (animated ? "minecraft-logo.png" : scene + "-logo.webp"));
+    }
     if (animated) {
       startBanner();
       return;

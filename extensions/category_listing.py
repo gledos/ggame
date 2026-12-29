@@ -104,7 +104,7 @@ def entry_banner(meta, root=""):
     if not isinstance(banner, dict):
         return ""
     scene = banner.get("scene")
-    art, logo = banner_assets(scene)
+    art, *logos = banner_assets(scene)
     assets = root + "assets/search/"
     classes = ["gg-entry__banner"]
     if banner.get("position") == "right":
@@ -113,9 +113,11 @@ def entry_banner(meta, root=""):
         classes.append("no-shadow")
     width = banner.get("width")
     style = f' style="width:{width}%"' if type(width) in (int, float) and 0 < width <= 100 else ""
+    mark = (f'<img class="gg-entry__logo off-glb" loading="lazy" alt="" src="{assets}{logos[0]}"{style}>'
+            if logos else "")
     return (f'<div class="{" ".join(classes)}" data-scene="{scene}" aria-hidden="true">'
             f'<img class="gg-entry__art off-glb" loading="lazy" alt="" src="{assets}{art}">'
-            f'<img class="gg-entry__logo off-glb" loading="lazy" alt="" src="{assets}{logo}"{style}></div>')
+            f'{mark}</div>')
 
 
 def render_card(path, meta, folder, section=None):

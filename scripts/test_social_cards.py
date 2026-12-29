@@ -85,7 +85,7 @@ class SocialCardTests(unittest.TestCase):
             lettering("标题", "甲\n乙\n丙", font)
 
     def test_images(self):
-        for scene in ["birch", "blue-archive"]:
+        for scene in ["birch", "blue-archive", "full-ajian"]:
             with self.subTest(scene=scene):
                 data = render({"banner": {"scene": scene}, "title": "横幅",
                                "site": "游戏和谐 Wiki", "url": "https://ggame.gledos.science/"})

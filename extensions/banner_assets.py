@@ -7,6 +7,8 @@ import re
 def banner_assets(scene):
     if not isinstance(scene, str) or not re.fullmatch(r"[a-z0-9-]+", scene):
         raise ValueError(f"横幅名称无效：{scene}")
+    if scene.startswith("full-"):
+        return (f"{scene}.webp",)
     if scene == "birch":
         return "birch.jpg", "minecraft-logo.png"
     return f"{scene}.webp", f"{scene}-logo.webp"
