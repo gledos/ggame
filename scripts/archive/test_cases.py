@@ -11,6 +11,7 @@ import urllib.error
 from unittest.mock import MagicMock, patch
 
 import archive
+import download
 
 TEXT = "这是一段正文，写了活动时间和处理结果。" * 10
 
@@ -25,12 +26,12 @@ class Cases(unittest.TestCase):
         self.sleep = self.enterContext(patch.object(archive.time, "sleep"))
 
     def test_broken_download_is_an_ordinary_failure(self):
-        with patch.object(archive, "open_direct_first", side_effect=http.client.IncompleteRead(b"x", 9)) as get, self.assertRaises(OSError):
+        with patch.object(download, "open_direct_first", side_effect=http.client.IncompleteRead(b"x", 9)) as get, self.assertRaises(OSError):
             archive.fetch("https://example.org/a.pdf")
         self.assertEqual(get.call_count, 3)
 
     def test_missing_domain_is_not_retried(self):
-        with patch.object(archive, "open_direct_first", side_effect=urllib.error.URLError(socket.gaierror(8, "x"))) as get, self.assertRaises(OSError):
+        with patch.object(download, "open_direct_first", side_effect=urllib.error.URLError(socket.gaierror(8, "x"))) as get, self.assertRaises(OSError):
             archive.fetch("https://no.example/")
         self.assertEqual(get.call_count, 1)
 

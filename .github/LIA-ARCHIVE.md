@@ -72,6 +72,8 @@ uv run scripts/archive/archive.py 原网址 --page docs/game/Minecraft.md --zote
 +   清单中的「否」只表示现在存不了、不提交新的。以前存的可能有正文，也可能是空壳，要看具体网页，所以 Internet Archive 的旧快照每次都会找，核对过才用。archive.today 的旧快照用 `archive.today/timemap/网址` 查，不开浏览器也不用验证；标「否」时只在提示里列出来，要打开看过再用。
 +   清单按域名匹配，子域名也算；只有一部分存不了时可以写到路径，例如 `example.com/search`。几行都符合时用写得最细的一行，与先后无关。
 +   存不了的网站由脚本自己发现，不用等人登记。每次新存的结果都记在 `~/.local/share/ggame-archive/site-results.jsonl`，几个会话共用。同一网站连着两个不同网址存坏（以前存成过的要三个），就不再往那一边提交：Internet Archive 只找旧快照，archive.today 跳过。存好一次就重新计算，30 天后也会再试，加 `--fresh` 可以强制提交。原网站拒绝 archive.today 时，从进度页的状态码看出来，一分半钟后放弃并记下，不等到超时。断网、超时、对方太忙和原网页已经不在的不算。
++   提交 archive.today 之前，脚本先看这个网站近期能不能存：本地 7 天内有记录就用，没有才打开一次 `archive.today/域名`，只看标题，结果记在 `~/.local/share/ggame-archive/at-surveys.jsonl`。近 90 天都正常就存一次；有一部分是验证页（例如微信）就最多存 2–4 次；至少 4 份、九成以上是验证页就不提交，只找旧快照。
++   同一网址短时间内重存，archive.today 只会给回刚才那份，所以存成验证页时加一个无关参数（`_r=2`）再存。都没存成就沿用没被拦的旧快照，并提醒打开看。
 +   `python3 scripts/archive/sites.py` 列出已经停手的网站。加 `--write` 把坏满三个网址的写进清单，一批存完后运行一次，和条目一起提交。清单里写明能存的网站不会被自动推翻。
 +   输出每行开头是已用的秒数，觉得慢时看停在哪一步。
 +   排查旧快照时发现整个网站存不了，直接登记，不用另列清单给 Lia。

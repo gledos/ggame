@@ -31,13 +31,10 @@ import contextlib
 import datetime as dt
 import gzip
 import hashlib
-import http.client
 import json
 import os
 import re
-import socket
 import sqlite3
-import ssl
 import subprocess
 import sys
 import tempfile
@@ -49,15 +46,18 @@ from dataclasses import dataclass, field
 from html import unescape
 from pathlib import Path
 
-import lxml.html
 import trafilatura
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import footnote as footnote_mod  # noqa: E402
 import box  # noqa: E402
 import channel_queue  # noqa: E402
-from box import SCREEN, BoxTab  # noqa: E402
+from archive_today import ArchiveMismatch, CaptchaNeeded, at_old_note, at_save  # noqa: E402
+from download import ascii_url, comparable_url, fetch, log, open_direct_first  # noqa: E402
+from judge import (BLOCK_MARKERS, bilibili_video, coverage, is_pdf, is_shell, looks_blocked, looks_gone, normalize, page_text,  # noqa: E402
+                   youtube_video)
 import sites  # noqa: E402
+from sites import SiteRefused  # noqa: E402
 from metadata import clean_author, decode_html, fallback_title, guessed_from_domain, is_domain, is_site_itself, missing_fields, site_from_title, url_date
 import zotero_local as zot  # noqa: E402
 from chrome import ChromeError, HeadlessTab, cookie_hosts, headless_page, login_url, read_cookies  # noqa: E402
@@ -79,32 +79,12 @@ def secrets_folder() -> Path:
 
 
 SECRETS = secrets_folder()
-UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0 Safari/537.36"
-ARCHIVE_UA = "archive-client/1.0"  # Internet Archive 对假装浏览器的程序一律回 503，如实写就正常（2026-12-29 各测六次）
 LOCAL = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 AB_SESSION = "ggame-archive"
 AB_PROFILE = Path.home() / ".agent-browser" / "profiles" / "ggame-archive"
 # agent-browser 启动时加载的扩展（从 Chrome 网上应用店下载后解压）：Zotero Connector，以及 SingleFile。
 # SingleFile 的库也用来把网页存成单个 HTML 文件（图片、样式都内嵌），见 singlefile_snapshot()。
 AB_EXTENSIONS = [Path.home() / ".agent-browser" / "extensions" / name for name in ("zotero-connector", "singlefile")]
-
-# 存档里出现、原网页里没有的这些字样，说明存到的是验证页、登录页或错误页。
-PROXY_HOSTS: set[str] = set()  # 直连不上的网站
-BLOCK_MARKERS = (
-    "环境异常", "完成验证", "请完成验证", "安全验证", "人机验证", "验证码", "请登录", "登录后查看", "扫码登录", "阅读权限", "没有权限",
-    "captcha", "are you a robot", "verify you are human", "just a moment", "access denied",
-    "正在进行安全检测",  # 36氪
-    "安全风控策略", "request was rejected",  # 哔哩哔哩 412
-    "请求存在异常", "当前网络存在风险", "当前笔记暂时无法浏览",  # 知乎、小红书
-    "请稍候", "請稍候", "sign in to continue", "log in to continue", "enable javascript", "403 forbidden", "404 not found",
-)
-
-
-STARTED = time.monotonic()
-
-
-def log(message: str) -> None:
-    print(f"[{time.monotonic() - STARTED:.0f} 秒] {message}", file=sys.stderr, flush=True)  # 看得出时间花在哪一步
 
 
 def load_env(name: str) -> dict:
@@ -121,111 +101,6 @@ def load_env(name: str) -> dict:
 
 def notify(message: str) -> None:
     subprocess.run(["osascript", "-e", f'display notification "{message}" with title "ggame 存档"'], capture_output=True)
-
-
-# ---------------------------------------------------------------- 下载
-
-
-def ascii_url(url: str) -> str:
-    """把网址里的中文等字符按 UTF-8 百分号编码（域名用 IDNA）；已经编码的部分不动。"""
-    if url.isascii() and " " not in url:
-        return url
-    parts = urllib.parse.urlsplit(url)
-    netloc = parts.netloc
-    if not netloc.isascii():
-        netloc = netloc.encode("idna").decode()
-    safe = "%/:=&?~#+!$,;'@()*[]"
-    path, query, fragment = (urllib.parse.quote(part, safe=safe) for part in (parts.path, parts.query, parts.fragment))
-    return urllib.parse.urlunsplit((parts.scheme, netloc, path, query, fragment))
-
-
-# Python 3.13 起默认多查几项证书格式，台湾有的网站（ETtoday）不合格；签发机构、域名和有效期照样检查
-TLS = ssl.create_default_context()
-TLS.verify_flags &= ~ssl.VERIFY_X509_STRICT
-
-
-def straight(request: urllib.request.Request, timeout: float):
-    return urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPSHandler(context=TLS)).open(request, timeout=timeout)
-
-
-def open_direct_first(request: urllib.request.Request, timeout: float, retry: bool = True):
-    """先直连，连不上再走代理（环境变量或系统设置里的）。代理常常断线，直连多半更快（2026-12-28）。
-
-    retry=False 用于提交：连接已经建立时不换路重发，免得重复提交。
-    """
-    host = urllib.parse.urlsplit(request.full_url).hostname or ""
-    proxied = bool(urllib.request.getproxies().get(request.type)) and not urllib.request.proxy_bypass(host)
-    if not proxied:
-        return straight(request, timeout)
-    if host not in PROXY_HOSTS:
-        copy = urllib.request.Request(request.full_url, request.data, dict(request.header_items()), method=request.get_method())
-        try:
-            return straight(copy, min(timeout, 45))
-        except urllib.error.HTTPError:
-            raise  # 已经连上了，是网站自己的回答
-        except urllib.error.URLError as error:
-            if not retry and isinstance(error.reason, TimeoutError):
-                raise
-            PROXY_HOSTS.add(host)  # 这次运行里，这个网站以后直接走代理
-        except (TimeoutError, ConnectionError):
-            if not retry:
-                raise
-            PROXY_HOSTS.add(host)
-    return urllib.request.urlopen(request, timeout=timeout, context=TLS)
-
-
-def fetch(url: str, headers: dict | None = None, tries: int = 3, timeout: int = 60) -> tuple[bytes, str]:
-    """下载网址（先直连，不行再走代理），返回 (内容, Content-Type)。"""
-    last = None
-    url = ascii_url(url)
-    for attempt in range(tries):
-        host = urllib.parse.urlsplit(url).hostname or ""
-        agent = ARCHIVE_UA if re.search(r"(^|\.)archive\.(org|today)$", host) else UA
-        request = urllib.request.Request(url, headers={"User-Agent": agent, "Accept-Encoding": "gzip", **(headers or {})})
-        try:
-            with open_direct_first(request, timeout) as response:
-                body = response.read()
-                if response.headers.get("Content-Encoding") == "gzip" or body[:2] == b"\x1f\x8b":
-                    body = gzip.decompress(body)
-                return body, response.headers.get("Content-Type", "")
-        except urllib.error.HTTPError as error:
-            if error.code < 500 and error.code != 429:
-                raise
-            last = error
-        except (OSError, http.client.HTTPException) as error:  # 后者是传到一半断了
-            last = error
-            if isinstance(getattr(error, "reason", None), (socket.gaierror, ssl.SSLCertVerificationError)):
-                break  # 域名不存在、证书不对，再试也一样
-        if attempt < tries - 1:
-            time.sleep(5 * (attempt + 1))
-    raise OSError(f"下载失败：{url}（{last}）")
-
-
-GONE_TITLE = re.compile(r"\W*(?:(?:404|error|出错了?|抱歉|对不起|[您你]访问的|该|此)\W*)*(?:条目|页面|网页|文章|内容|帖子|主题|视频|page)?\s*"
-                        r"(?:不存在|未找到|没有找到|已被删除|已删除|not found|404)\W*(?:\s*[-_|–—·].*)?", re.I)
-
-
-def looks_gone(body: bytes | None) -> bool:
-    """网站正常返回，标题却写着「条目不存在」「Page not found」：原来的内容已经不在了。"""
-    title = re.search(r"<title[^>]*>([^<]*)</title>", decode_html(body), re.I) if body and body[:5] != b"%PDF-" else None
-    return bool(title and GONE_TITLE.fullmatch(unescape(title[1]).strip()))
-
-
-def is_shell(body: bytes | None, content_type: str) -> bool:
-    """下载到的网页只有脚本，没有正文。"""
-    return bool(body and "html" in content_type and b"<script" in body.lower() and not looks_blocked(body) and not looks_gone(body)
-                and not youtube_video(decode_html(body)) and len(normalize(page_text(body))) < 50)
-
-
-def looks_blocked(body: bytes) -> bool:
-    """下载到的是验证页、登录页之类，而不是正文。"""
-    html = decode_html(body)
-    if re.search(r"<title[^>]*>[^<]*(?:你访问的页面不见了|Sina Visitor System|Weixin Official Accounts Platform)", html):  # 小红书、微博的验证页，脚本或页脚很长
-        return True
-    if "CF_APP_WAF" in html or "aliyun_waf" in html:  # 阿里云防火墙的验证页（虎嗅），全是脚本，没有提示文字
-        return True
-    text = (page_text(body) or html[:5000]).lower()
-    return len(normalize(text)) < 2000 and any(m in text for m in BLOCK_MARKERS)
 
 
 # ---------------------------------------------------------------- agent-browser 窗口
@@ -453,40 +328,6 @@ def browser_fetch(url: str) -> bytes:
         return f"<!DOCTYPE html>\n{html}".encode() if html else b""
 
 
-def is_pdf(body: bytes, content_type: str) -> bool:
-    return body[:5] == b"%PDF-" or "pdf" in content_type
-
-
-def bilibili_video(html: str) -> dict:
-    """哔哩哔哩视频页的标题、简介、作者和发布日期；不是视频页就返回空字典。
-    通用识别读到的是旁边的推荐视频和合集名，每次打开都不一样，不能用来核对。"""
-    title = re.search(r"<title[^>]*>([^<]*)_哔哩哔哩_bilibili</title>", html)
-    about = re.search(r'<meta[^>]*\bname="description"[^>]*\bcontent="([^"]*?), 视频播放量 .*?视频作者 (.*?), 作者简介', html, re.S)
-    if not title or not about:
-        return {}
-    found = {"title": title[1], "about": about[1], "author": about[2], "date": ""}
-    if stamp := re.search(r'"uploadDate":"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)[^"]*Z"', html):
-        day = dt.datetime.fromisoformat(stamp[1]) + dt.timedelta(hours=8)  # 原来是 UTC
-        found["date"] = day.date().isoformat()
-    return {key: unescape(value).strip() for key, value in found.items()}
-
-
-def youtube_video(html: str) -> dict:
-    """YouTube 视频页的标题、频道和视频编号；不是视频页，或视频已经看不了，就返回空字典。"""
-    video = re.search(r'<meta[^>]*\bproperty="og:url"[^>]*\bcontent="[^"]*[?&;]v=([\w-]{11})|<link rel="canonical" href="[^"]*[?&;]v=([\w-]{11})', html)
-    title = re.search(r'<meta[^>]*\b(?:name="title"|property="og:title")[^>]*\bcontent="([^"]+)"', html)
-    author = re.search(r'"(?:ownerChannelName|author)":"((?:[^"\\]|\\.)+)"', html)
-    if not video or not title or not author:
-        return {}
-    return {"id": video[1] or video[2], "title": unescape(title[1]).strip(), "author": json.loads(f'"{author[1]}"').strip()}
-
-
-def page_text(body: bytes) -> str:
-    # 有的网页（中国政府网的页头）中途多写了 </html>，解析器读到那里就停，正文全丢；这两种结束标签本来就可以省略
-    html = re.sub(r"(?i)</(?:html|body)\s*>", "", decode_html(body))
-    return trafilatura.extract(html, include_comments=False, include_tables=True, favor_recall=True) or ""
-
-
 # ---------------------------------------------------------------- Internet Archive
 
 
@@ -581,10 +422,6 @@ def excluded(error: OSError) -> bool:
     return b"excluded from the Wayback Machine" in body
 
 
-class SiteRefused(RuntimeError):
-    """网站不让 Internet Archive 抓，或者抓到的就是 403 之类的出错页，再试也一样。"""
-
-
 class SnapshotUnreachable(RuntimeError):
     """快照存上了，只是现在打不开。"""
 
@@ -614,21 +451,6 @@ def ia_raw(archive_url: str) -> str:
 
 
 # ---------------------------------------------------------------- 核对
-
-
-def normalize(text: str) -> str:
-    """去掉空白和引号再比较：同一篇文章前后存的，弯引号和直引号常常不同。"""
-    return re.sub(r"[\s\"'“”‘’「」『』]+", "", text).lower()
-
-
-def coverage(original: str, snapshot: str) -> float:
-    """原网页正文里的句段，有多少出现在存档里。"""
-    snap = normalize(snapshot)
-    pieces = [normalize(p) for p in re.split(r"[\n。！？!?]", original)]
-    pieces = [p for p in pieces if len(p) >= 10]
-    if not pieces:
-        return 1.0 if normalize(original) in snap else 0.0
-    return sum(p in snap for p in pieces) / len(pieces)
 
 
 @dataclass
@@ -738,219 +560,6 @@ def verify(original: bytes | None, snapshot: bytes, content_type: str, qwen: Qwe
         except (OSError, ValueError, KeyError) as error:
             reason += f"；Qwen 判断失败（{error}）"
     return Verdict("uncertain", reason + "，需要人工看一下")
-
-
-# ---------------------------------------------------------------- archive.today（Chrome）
-
-
-class ArchiveMismatch(RuntimeError):
-    """archive.today 给出的快照不是请求的网址。"""
-
-
-def comparable_url(url: str) -> str:
-    """比较两个网址是否指同一个网页：不管协议、www.、编码写法、结尾的斜杠和 # 后面的部分。"""
-    parts = urllib.parse.urlsplit(ascii_url(url.strip()))
-    host = (parts.hostname or "").removeprefix("www.")
-    port = f":{parts.port}" if parts.port not in (None, 80, 443) else ""
-    query = f"?{urllib.parse.unquote(parts.query)}" if parts.query else ""
-    return host + port + urllib.parse.unquote(parts.path).rstrip("/") + query
-
-
-def check_at_original(url: str, long_link: str, saved_from: list[str]) -> None:
-    """快照的原网址（写在完整地址里，或快照页顶部「Saved from」「Redirected from」）要和请求的一致，否则报错。"""
-    match = re.match(r"https?://archive\.[a-z]+/[\d.\-]+/(.+)", long_link)
-    originals = [o for o in [match.group(1) if match else "", *saved_from] if o]
-    if comparable_url(url) not in {comparable_url(o) for o in originals}:
-        raise ArchiveMismatch(f"快照对不上：请求的是 {url}，得到的是 {originals[0] if originals else long_link}，没有采用")
-
-
-AT_HOME = box.HOME
-AT_SNAPSHOT = re.compile(r"https?://archive\.[a-z]+/(?:[A-Za-z0-9]{4,6}|\d{4}[\d.\-]+/.+)")
-
-
-def at_page(html: str) -> dict:
-    """从 archive.today 的网页里取短地址、完整地址、原网址、正文和已有存档的链接。"""
-    if not html.strip():
-        return {}
-    tree = lxml.html.document_fromstring(html)
-    title = " ".join(tree.xpath("string(//title)").split())
-    value = lambda name: next(iter(tree.xpath(f'//*[@id="{name}"]/@value')), "")  # noqa: E731
-    for node in tree.xpath("//script | //style"):
-        node.drop_tree()
-    content = next(iter(tree.xpath('//*[@id="CONTENT"]')), None)
-    return {
-        "title": title, "s": value("SHARE_SHORTLINK"), "l": value("SHARE_LONGLINK"),
-        "from": [v for v in tree.xpath('//*[@id="HEADER"]//input/@value') if re.match("https?:", v)],
-        "old": [h for h in tree.xpath("//a/@href") if re.fullmatch(r"https?://archive\.[a-z]+/[A-Za-z0-9]{4,6}", h)],
-        "text": "\n".join(t.strip() for t in (content if content is not None else tree).itertext() if isinstance(t, str) and t.strip()),
-    }
-
-
-def check_at_content(original: str, saved: str) -> str:
-    """archive.today 存下的是验证页、出错页就报错；和原网页差得多，返回一句提醒。"""
-    lowered = saved.lower()
-    hits = [m for m in BLOCK_MARKERS if m in lowered and m not in original.lower()]
-    if hits and len(normalize(saved)) < 2000:
-        raise RuntimeError(f"存下的像是验证页或错误页（出现「{hits[0]}」），没有采用")
-    if len(normalize(saved)) < 50:
-        return "archive.today 的快照几乎没有文字，打开看一下存全了没有"
-    if original and (ratio := coverage(original, saved)) < 0.4:
-        return f"archive.today 的快照只对上原网页正文的 {ratio:.0%}，打开看一下存全了没有"
-    return ""
-
-
-class CaptchaNeeded(RuntimeError):
-    """要 Lia 做人机验证。不弹通知，由会话在对话里告诉 Lia；这一条先不写脚注，免得漏掉 archive.today。"""
-
-    def __str__(self) -> str:
-        return (f"archive.today 要人机验证，这一条还没有存完。请在对话里告诉 Lia 打开 {SCREEN} 点一次，"
-                "同时在后台用原来的命令加 --wait 重跑，通过后会自动接着存")
-
-
-def at_mementos(url: str) -> list[str]:
-    """archive.today 已有的快照，从旧到新。用它的 TimeMap 查，不开浏览器，也不用人机验证。"""
-    try:
-        body, _ = fetch(f"https://archive.today/timemap/{url}", tries=2, timeout=25)
-    except urllib.error.HTTPError as error:
-        if error.code == 404:
-            return []
-        raise
-    return [re.sub(r"^http:", "https:", link) for link in
-            re.findall(r'<([^>]+)>;\s*rel="[^"]*\bmemento\b[^"]*"', body.decode("utf-8", "replace"))]
-
-
-def at_refused(progress: str, url: str) -> int:
-    """进度页（/wip/）列着每个请求的状态码。原网址最后一次得到 401、403、412、451 之类时返回状态码，否则返回 0。"""
-    text = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", progress)))
-    codes = [int(m[1]) for m in re.finditer(r"\b([1-5]\d\d) \S+/\S+ \d+ GET (\S+)", text) if comparable_url(m[2]) == comparable_url(url)]
-    return codes[-1] if codes and 400 <= codes[-1] < 500 and codes[-1] not in (404, 408, 410, 429) else 0
-
-
-AT_REFUSED_WAIT = 90  # 有的验证页过一会儿自己放行，被拒绝后再等这么久（秒）
-
-
-def at_wait(tab: BoxTab, deadline: float, url: str = "") -> tuple[str, dict, bool]:
-    """等到出现存档页，返回 (网址, 网页内容, 是不是新存的)。没有存档页时内容是空的。
-    原网址一直拒绝 archive.today 时抛出 SiteRefused，不用等到超时。"""
-    made, polls, refused_at = False, 0, 0.0
-    last, steady, misread = None, 0, 0
-    while time.time() < deadline:
-        time.sleep(1)
-        now = loading, current, title = tab.state()
-        steady = steady + 1 if now == last else 0
-        last = now
-        if "/wip/" in current:
-            made = True
-            polls += 1
-            if url and polls % 15 == 0:
-                code = at_refused(tab.html(), url)
-                refused_at = (refused_at or time.time()) if code else 0.0
-                if code and time.time() - refused_at >= AT_REFUSED_WAIT:
-                    raise SiteRefused(f"原网站拒绝了 archive.today（HTTP {code}）")
-            continue
-        if loading or current == "about:blank" or not steady:
-            continue
-        if box.is_captcha(current, title):
-            tab.keep()
-            raise CaptchaNeeded()
-        if not AT_SNAPSHOT.fullmatch(current):
-            if steady < 8:  # 可能还要跳转
-                continue
-            return current, at_page(tab.html()) if "/submit" in current else {}, made
-        page = at_page(tab.html())
-        # 刚跳转时可能读到上一页，所以网页里写的地址要和标签页的网址一致
-        # 日期有 2023.09.22-061933 和 20230922061933 两种写法
-        path = lambda u: re.sub(r"^/[\d.\-]{14,}(?=/)", lambda m: re.sub(r"[.\-]", "", m[0]),  # noqa: E731
-                                urllib.parse.unquote(urllib.parse.urlsplit(u).path).rstrip("/"))
-        if path(current) in {path(page.get("s", "")), path(page.get("l", "").partition("?")[0])}:
-            return current, page, made
-        misread += 1
-        if misread >= 4:
-            raise RuntimeError(f"读到的网页和标签页的网址对不上：{current}")
-    raise RuntimeError("archive.today 存档超时（15 分钟）。")
-
-
-def at_old_note(url: str) -> str:
-    try:
-        old = at_mementos(url)
-    except OSError as error:
-        return f"archive.today 的旧快照暂时查不到（{error}）"
-    return f"archive.today 有旧快照，没有核对，能用就引用：{old[-1]}" if old else "archive.today 没有旧快照"
-
-
-# 随机拦 archive.today 的网站：同一网址重存几次多半能成。微信约有一半存成验证页（2026-12-29）
-AT_FLAKY, AT_TRIES = re.compile(r"https?://mp\.weixin\.qq\.com/"), 3
-
-
-def judge_at(original: str, page: dict) -> tuple[str, RuntimeError | None]:
-    """(提醒, 不能采用的原因)。验证页看标题就知道。"""
-    try:
-        if page.get("title") == "Weixin Official Accounts Platform":
-            raise RuntimeError("存下的是微信的验证页，没有采用")
-        return check_at_content(original, page["text"]), None
-    except RuntimeError as error:
-        return str(error), error
-
-
-def at_save(url: str, original: str = "", notes: list[str] | None = None, fresh: bool = False,
-            existing_only: bool = False) -> tuple[str, str]:
-    """在虚拟屏幕里提交到 archive.today，返回 (完整地址, 短地址)。original 是原网页正文，用来核对。
-
-    已有旧快照时：和 original 对得上就用旧的；对不上，或 fresh，就存新的（等于点提示里的「again」）。
-    existing_only 只找旧快照，不提交，用于原网页已经打不开时。
-    """
-    notes = [] if notes is None else notes
-    quoted = urllib.parse.quote(url, safe="")
-    fix = lambda u: re.sub(r"^https?://archive\.[a-z]+/", "https://archive.today/", u)  # noqa: E731
-    if existing_only and not at_mementos(url):
-        raise RuntimeError("没有找到旧快照")
-    with BoxTab() as tab:
-        deadline = time.time() + 900  # 重存也算在里面
-        tab.open(f"{AT_HOME}newest/{url}" if existing_only else f"{AT_HOME}submit/?url={quoted}")
-        try:
-            current, page, made = at_wait(tab, deadline, url)
-        except SiteRefused as error:
-            sites.remember("at", url, False, str(error))
-            raise
-        if not page.get("s") and page.get("old") and not existing_only:
-            tab.open(page["old"][0])  # 列出了已有的存档：打开最新的那份
-            current, page, _ = at_wait(tab, deadline)
-        if not page.get("s") or not page.get("l"):
-            raise RuntimeError("没有找到旧快照" if existing_only else f"没有得到存档页，停在 {current}")
-        check_at_original(url, page["l"], page["from"])
-        reminder, broken = judge_at(original, page)
-        saves, spare = int(made), None
-        while not existing_only and (not made and (fresh or reminder) or broken and saves < AT_TRIES and AT_FLAKY.match(url)):
-            old = fix(page["l"])
-            log(f"archive.today 的{f'第 {saves} 份存成了验证页，重存' if made else '旧快照按要求不用，存新的' if fresh else '旧快照对不上，存新的'}")
-            if not made and not broken:
-                spare = None if fresh else page
-                notes.append(f"archive.today 另有旧快照，引用旧内容时请改用：{old}")
-            tab.open(f"{AT_HOME}submit/?url={quoted}&anyway=1")
-            _, page, _ = at_wait(tab, deadline)
-            if spare and (not page.get("s") or not page.get("l")):
-                break
-            if not page.get("s") or not page.get("l") or fix(page["l"]) == old:
-                raise RuntimeError("没有存成新快照")
-            check_at_original(url, page["l"], page["from"])
-            made, saves = True, saves + 1
-            reminder, broken = judge_at(original, page)
-        full = "只对上原网页" in reminder and len(normalize(page["text"])) > 1000  # 多半是手上的原文不对
-        if made and original and not full:  # 没有原文对照时，正文里提到「验证码」也会误判，不算数
-            sites.remember("at", url, not reminder, reminder)
-        if spare and (broken or not page.get("s") or not page.get("l")):
-            notes.append("archive.today 新存的不能用，沿用那份旧快照；它和现在的网页对不上，请打开看有没有所引的内容")
-            return fix(spare["l"]), fix(spare["s"])
-        if broken:
-            raise broken
-        if reminder:
-            notes.append(reminder)
-        if not made and not original:
-            day = re.search(r"/(\d{4}\.\d\d\.\d\d)-", page["l"])
-            notes.append(f"沿用 archive.today {day[1] if day else ''} 的旧快照，没有原文可以核对，请打开看一下")
-        elif not original:
-            notes.append("archive.today 存了新的，没有原文可以核对，请打开看一下")
-        return fix(page["l"]), fix(page["s"])
 
 
 # ---------------------------------------------------------------- 元数据与 Zotero

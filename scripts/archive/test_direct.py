@@ -8,7 +8,7 @@ import urllib.error
 import urllib.request
 from unittest.mock import MagicMock, patch
 
-import archive
+import download
 
 
 class DirectFirst(unittest.TestCase):
@@ -18,9 +18,9 @@ class DirectFirst(unittest.TestCase):
         request = urllib.request.Request("https://example.org/a", data=b"x", headers={"Authorization": "k"})
         with (patch.object(urllib.request, "build_opener", return_value=opener), patch.object(urllib.request, "urlopen", return_value="代理") as self.proxy,
               patch.object(urllib.request, "getproxies", return_value={"https": "http://127.0.0.1:1"} if proxies is None else proxies),
-              patch.object(urllib.request, "proxy_bypass", return_value=False), patch.object(archive, "PROXY_HOSTS", set()) as self.hosts):
+              patch.object(urllib.request, "proxy_bypass", return_value=False), patch.object(download, "PROXY_HOSTS", set()) as self.hosts):
             try:
-                return archive.open_direct_first(request, 60, retry)
+                return download.open_direct_first(request, 60, retry)
             finally:
                 self.sent = opener.open.call_args.args[0]
 
