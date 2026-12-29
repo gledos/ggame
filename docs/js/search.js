@@ -409,10 +409,69 @@
     ui.input.focus();
     ui.input.select();
     if (moved || !state.results.length) search(ui.input.value);
+    else startBanner();
+  }
+
+  let banner;
+  function stopBanner() {
+    banner?.abort();
+    banner = null;
+  }
+
+  function showBanner(link, meta) {
+    const scene = meta.banner;
+    if (!/^[a-z0-9-]+$/.test(scene)) return;
+    const animated = scene === "birch";
+    const title = link.querySelector(".v");
+    const logo = new Image();
+    logo.alt = "";
+    logo.className = "banner-logo";
+    const width = Number(meta.banner_width);
+    if (width > 0 && width <= 100) logo.style.width = width + "%";
+    if (meta.banner_shadow === "false") logo.classList.add("no-shadow");
+    if (meta.banner_position === "right") link.classList.add("logo-right");
+    logo.addEventListener("load", () => logo.classList.add("ready"), { once: true });
+    logo.addEventListener("error", () => {
+      logo.remove();
+      title.classList.remove("logo-title");
+    }, { once: true });
+    link.dataset.scene = scene;
+    title.classList.add("logo-title");
+    title.after(logo);
+    logo.src = asset("assets/search/" + (animated ? "minecraft-logo.png" : scene + "-logo.webp"));
+    if (animated) {
+      startBanner();
+      return;
+    }
+    const art = new Image();
+    art.alt = "";
+    art.className = "banner-art";
+    art.addEventListener("error", () => {
+      art.remove();
+      logo.remove();
+      title.classList.remove("logo-title");
+      link.classList.remove("logo-right");
+      delete link.dataset.scene;
+    }, { once: true });
+    link.prepend(art);
+    art.src = asset("assets/search/" + scene + ".webp");
+  }
+
+  function startBanner() {
+    const link = ui.list.querySelector('a[data-scene="birch"]');
+    if (!link || banner || !isOpen()) return;
+    banner = new AbortController();
+    const { signal } = banner;
+    import(asset("js/search-birch.js")).then(({ mount }) => {
+      if (!signal.aborted) return mount(link, signal);
+    }).catch(() => {
+      if (!signal.aborted) stopBanner();
+    });
   }
 
   function close() {
     if (!isOpen()) return;
+    stopBanner();
     ui.backdrop.classList.add("x");
     ui.panel.classList.add("g");
     const delay = document.documentElement.hasAttribute("data-gg-reduce") || matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 250;
@@ -480,6 +539,7 @@
   }
 
   async function runSearch(query, seq) {
+    stopBanner();
     state.results = [];
     state.pending = false;
     state.query = query.trim();
@@ -605,6 +665,13 @@
     state.shown += batch.length;
     const html = pages.map((page, i) => batch[i].section ? renderSection(page, batch[i].section) : renderPage(page, batch[i].id)).join("");
     ui.list.insertAdjacentHTML("beforeend", html);
+    if (first && !batch[0].section) {
+      const meta = pages[0].meta;
+      const names = [meta.title, ...(meta.banner_aliases || "").split("|")];
+      if (meta.banner && state.text && names.some(name => name && norm(name) === norm(state.text))) {
+        showBanner(ui.list.querySelector("a"), meta);
+      }
+    }
     ui.input.setAttribute("aria-expanded", "true");
     if (state.active === -1 && ui.list.querySelector("a")) setActive(0);
     if (state.enter) {                  // 结果出来之前就按了回车
