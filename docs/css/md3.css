@@ -234,6 +234,26 @@
 .md-typeset .gg-btn--filled:is(:hover, :focus-visible) { color: var(--gg-on-primary); }
 .md-typeset .gg-btn--tonal:is(:hover, :focus-visible) { color: var(--gg-on-tertiary-container); }
 
+/* X 帖子加载按钮。图标与正文的 X 链接共用本站文件。 */
+.md-typeset .gg-btn--x {
+    --gg-fill: #000;
+    color: #fff;
+    height: var(--gg-btn-s);
+    border-radius: calc(var(--gg-btn-s) / 2);
+    margin-top: .5rem;
+    padding: 0 .9rem;
+    cursor: pointer;
+}
+[data-md-color-scheme=slate] .md-typeset .gg-btn--x { --gg-fill: #fff; color: #000; }
+.md-typeset .gg-btn--x:disabled { cursor: progress; }
+.md-typeset .gg-btn--x::before {
+    content: "";
+    width: 1.1em;
+    height: 1.1em;
+    background: currentcolor;
+    mask: url("icons/simple-x.svg") center / contain no-repeat;
+}
+
 /* 文字按钮：蓝色文字，悬停出现蓝色的状态层。标签页的「清除筛选」「展开其余 N 篇」也用它（<button>、<summary>） */
 .md-typeset .gg-text-btn {
     display: inline-flex;
