@@ -30,6 +30,8 @@ class VersionTest(unittest.TestCase):
         expected = html.replace("b.js", "b.js?v=456").replace("a.svg", "a.svg?v=123")
         self.assertEqual(rewrite(html, "game/index.html", versions), (expected, 2))
         self.assertEqual(rewrite("url(icons/a.svg)", "css/x.css", versions), ("url(icons/a.svg?v=123)", 1))
+        script = 'import("./b.js"); import "../js/b.js"; asset("js/b.js")'
+        self.assertEqual(rewrite(script, "js/a.js", versions), (script.replace("b.js", "b.js?v=456"), 3))
         unchanged = expected + '"https://example.org/js/b.js" "/js/b.js#anchor"'
         self.assertEqual(rewrite(unchanged, "index.html", versions), (unchanged, 0))
 

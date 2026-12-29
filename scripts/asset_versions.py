@@ -7,8 +7,8 @@
 改写三类文件里的引用，顺序有讲究，因为被引用的文件要先定下内容才能算哈希：
 1. CSS 里引用的 css/ 下其它文件（md3.css 的 shapes/*.svg），按 CSS 文件自己的位置解析；
 2. JS 里写在字符串里的 css/ 地址（search.js 往 Shadow DOM 里加的 search-dialog.css），
-   按站点根目录解析（search.js 的 asset() 就是这样拼地址的）。引用别的 js/ 文件的（image-viewer.js）
-   最后处理，等被引用的文件先有版本；
+   按站点根目录解析（search.js 的 asset() 就是这样拼地址的）；"./x.js" 这样的相对地址按 JS 文件自己的位置解析。
+   被别的 JS 引用的先处理，隔几层都行，不能互相引用；
 3. 所有 HTML 页面，按页面自己的位置解析。
 最后检查 HTML、JS 里还有没有漏改的 css/、js/ 引用，有就让构建失败：漏改的文件会被浏览器缓存一年。
 
@@ -28,6 +28,8 @@ REF = re.compile(r"""(["'(])([^"'()\s?#<>]+\.[A-Za-z0-9]+)(?=["')])""")
 # 漏改检查：css/xxx.css、js/xxx.js 后面没跟 ?v=
 #（只看紧跟在引号、url( 后面的，正文里提到 docs/css/md3.css 之类的文字不算）
 BARE = re.compile(r"""["'(](?:\.\./|\./|/)*((?:css|js)/[\w./-]+\.(?:css|js))(?=["')])""")
+# JS 里用相对地址引用的脚本、样式，如 import("./x.js")，同样不能漏
+RELATIVE = re.compile(r"""["'](\.{1,2}/[\w./-]+\.(?:css|js))["']""")
 
 
 def digest(path: Path) -> str:
@@ -38,6 +40,14 @@ def digest(path: Path) -> str:
 AUDIO_SCRIPTS = re.compile(
     r'(<script src="[^"]*js/video\.js")></script>\s*<script src="([^"]*js/audio\.js)"></script>'
 )
+
+
+def target(ref: str, base: str) -> str:
+    """base 这个文件里写的地址指向哪个站内文件，不在本站时返回空。"""
+    if base.endswith(".js") and not ref.startswith("."):
+        base = ""  # JS 里的 css/、js/ 从站点根目录写起
+    url = urlsplit(urljoin("https://site/" + base, ref))
+    return url.path.lstrip("/") if url.netloc == "site" else ""
 
 
 def rewrite(text: str, base: str, versions: dict[str, str]) -> tuple[str, int]:
@@ -51,10 +61,7 @@ def rewrite(text: str, base: str, versions: dict[str, str]) -> tuple[str, int]:
         # CSS 中的 icons/*.svg 等相对路径仍按当前文件位置解析。
         if base.endswith(".html") and "css/" not in ref and "js/" not in ref:
             return m[0]
-        url = urlsplit(urljoin("https://site/" + base, ref))
-        if url.netloc != "site":
-            return m.group(0)
-        version = versions.get(url.path.lstrip("/"))
+        version = versions.get(target(ref, base))
         if not version:
             return m.group(0)
         count += 1
@@ -76,16 +83,20 @@ def main() -> None:
                 f.write_text(text, encoding="utf-8")
     versions.update({rel(f): digest(f) for f in files if f.suffix == ".css"})
 
-    # 2. JS 里的 css/、js/ 地址按站点根目录解析。引用别的 JS 的放后面；只支持一层，再多一层会被最后的漏改检查拦下
-    scripts = {f: f.read_text(encoding="utf-8") for f in files if f.suffix == ".js"}
-    names = {rel(f) for f in scripts}
-    nested = lambda f: any(m in names for m in BARE.findall(scripts[f]))
-    for group in ([f for f in scripts if not nested(f)], [f for f in scripts if nested(f)]):
-        for f in group:
-            text, n = rewrite(scripts[f], "", versions)
+    # 2. JS：引用的文件都定下版本了才轮到它
+    scripts = {rel(f): f.read_text(encoding="utf-8") for f in files if f.suffix == ".js"}
+    uses = {name: {to for _, ref in REF.findall(text) if (to := target(ref, name)) in scripts and to != name} for name, text in scripts.items()}
+    while uses:
+        ready = [name for name, needs in uses.items() if not needs & uses.keys()]
+        if not ready:
+            raise SystemExit(f"这些 JS 互相引用，算不出版本号：{'、'.join(uses)}")
+        for name in ready:
+            text, n = rewrite(scripts[name], name, versions)
             if n:
-                f.write_text(text, encoding="utf-8")
-        versions.update({rel(f): digest(f) for f in group})
+                (SITE / name).write_text(text, encoding="utf-8")
+        for name in ready:
+            versions[name] = digest(SITE / name)
+            del uses[name]
 
     # 3. HTML
     pages = refs = 0
@@ -107,7 +118,9 @@ def main() -> None:
         missed += [f"{path}：{m}" for m in BARE.findall(text) if m in versions]
     for f in files:
         if f.suffix == ".js":
-            missed += [f"{rel(f)}：{m}" for m in BARE.findall(f.read_text(encoding="utf-8")) if m in versions]
+            text = f.read_text(encoding="utf-8")
+            missed += [f"{rel(f)}：{m}" for m in BARE.findall(text) if m in versions]
+            missed += [f"{rel(f)}：{m}" for m in RELATIVE.findall(text) if target(m, rel(f)) in versions]
 
     if missed:
         raise SystemExit(f"有 {len(missed)} 处 css/、js/ 引用没加上版本号（会被缓存一年），检查 scripts/asset_versions.py：\n"
