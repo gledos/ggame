@@ -1,9 +1,3 @@
-/* 移除 cookie overlay 模糊效果 */
-
-.md-consent__overlay {
-    display: none;
-}
-
 /* GFW 状态：GreatFire 图标 + 彩色圆点，只有这两样可以点击，后面的文字不是链接。
    圆点颜色沿用 GreatFire 网站的配色。
    写法：[](https://en.greatfire.org/https/example.com "GreatFire，2026-12-17 查询"){.gfw-blocked} blocked
@@ -437,7 +431,7 @@ rt {
 }
 
 /* 存档和无脚本页面仅显示能直接使用的入口。 */
-html:is(.no-js, [data-gg-archive]) :is(.gg-consent-link, .gg-counter, [data-gg-random]),
+html:is(.no-js, [data-gg-archive]) :is(.gg-counter, [data-gg-random]),
 html[data-gg-archive] :is(.gg-listing__tools, .gg-listing__more),
 html.no-js :is(.gg-settings-open, .gg-tags__tools) { display: none !important; }
 

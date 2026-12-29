@@ -28,11 +28,11 @@ uv run scripts/check_site.py
 python3 scripts/serve-preview.py
 ```
 
-构建脚本使用 uv 创建隔离环境，并为本地 Markdown 扩展 `extensions/category_listing.py`、`extensions/inline_callouts.py` 设置导入路径。静态文件生成于 `site/`。预览地址是 <http://127.0.0.1:8765/>，要换端口就写在命令后面，例如 `python3 scripts/serve-preview.py 8766`。预览默认不弹 Cookie 提示，不加载统计和广告，也没有首页的游客计数器，免得挡住自动化测试、计入访问量；要看和线上一样的页面，加 `--live`。几个工作树同时预览时用 `--auto`：在后台启动，从 8900～8999 自动找空端口，打印网址就返回，重复运行给出同一个网址，两小时没人访问或工作树被删掉时自己退出；`--here` 查这个工作树的网址，`--stop` 关掉它，`--list` 列出全部。这些只在预览服务器发出网页时处理，`site/` 里的文件不变。用一个不存在的深层地址可以测试自定义 404；预览服务应返回 HTTP 404 并显示 `overrides/404.html` 的内容。修改源文件后重新构建，再刷新预览。
+构建脚本使用 uv 创建隔离环境，并为本地 Markdown 扩展 `extensions/category_listing.py`、`extensions/inline_callouts.py` 设置导入路径。静态文件生成于 `site/`。预览地址是 <http://127.0.0.1:8765/>，要换端口就写在命令后面，例如 `python3 scripts/serve-preview.py 8766`。预览默认隐藏首页游客计数器，加 `--live` 可保留。两种模式都只显示仓库链接，测试 Star 和 Fork 计数用 [Wrangler](maintaining/发布.md)。几个工作树同时预览时用 `--auto`：在后台启动，从 8900～8999 自动找空端口，打印网址就返回，重复运行给出同一个网址，两小时没人访问或工作树被删掉时自己退出；`--here` 查这个工作树的网址，`--stop` 关掉它，`--list` 列出全部。这些只在预览服务器发出网页时处理，`site/` 里的文件不变。用一个不存在的深层地址可以测试自定义 404；预览服务应返回 HTTP 404 并显示 `overrides/404.html` 的内容。修改源文件后重新构建，再刷新预览。
 
 `mkdocs.yml` 末尾的「试过但没有采用的设置」注释记着以前试用过的插件和扩展，不参与构建。停用某个设置时，把它移到那里并写明原因，不要留在正文中间注释掉。
 
-默认预览发 `Cache-Control: no-store`。测加载速度和即时换页时用 `python3 scripts/serve-preview.py --auto --cache`，按 `site/_headers` 的目录规则缓存静态文件，HTML 等其余文件用 ETag 重新验证，内容没变就回 304。它只模拟浏览器缓存，统计等仍由 `--live` 控制。两种缓存模式可同时启动，用 `--here --cache` 查缓存版地址，`--stop` 会关掉当前工作树的全部自动预览。手动指定端口时给缓存版单独用一个端口，避免浏览器沿用长缓存。构建后运行 `python3 scripts/test_preview_cache.py` 检查缓存头和模式切换。
+默认预览发 `Cache-Control: no-store`。测加载速度和即时换页时用 `python3 scripts/serve-preview.py --auto --cache`，按 `site/_headers` 的目录规则缓存静态文件，HTML 等其余文件用 ETag 重新验证，内容没变就回 304。它只模拟浏览器缓存，游客计数器仍由 `--live` 控制。两种缓存模式可同时启动，用 `--here --cache` 查缓存版地址，`--stop` 会关掉当前工作树的全部自动预览。手动指定端口时给缓存版单独用一个端口，避免浏览器沿用长缓存。构建后运行 `python3 scripts/test_preview_cache.py` 检查缓存头和模式切换。
 
 ## 页面和导航
 

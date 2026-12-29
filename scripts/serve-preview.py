@@ -2,9 +2,7 @@
 
 python3 scripts/serve-preview.py [端口] [--live] [--cache]，默认 8765。
 
-默认发出的网页关掉三样东西，其它功能照常：Cookie 提示（会挡住自动化测试的点击）、
-Google 统计和广告、首页的游客计数器。只改发出去的内容，site/ 里的文件不动。
-加 --live 保留以上三项。加 --cache 模拟线上缓存，两项可独立使用。
+默认隐藏首页游客计数器。加 --live 保留计数器。加 --cache 模拟线上缓存，两项可独立使用。
 
 几个工作树同时预览时，不用自己挑端口：
     --auto  在后台启动，自动找一个空端口，打印网址就返回；这个工作树已经有了就给出原来的网址。
@@ -39,20 +37,11 @@ IDLE = 2 * 60 * 60             # --auto 的服务多久没人访问就退出（�
 WHOAMI = "/__preview"          # 问一个端口：你是哪个工作树的
 VERSION = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
 
-# 放在主题的统计代码前面。读同意记录时总是得到空对象，等于全部拒绝，也不会弹出提示；
-# 做法和 overrides/partials/archive-init.html 的存档模式一样，但不关掉灯箱、播放器等功能。
-ANALYTICS = b'<script id="__analytics">'
-QUIET = b"""<script>(() => {
-  const get = window.__md_get;
-  window.__md_get = (key, ...args) => key === "__consent" ? {} : get(key, ...args);
-})();</script>
-<style>#__consent:not(:target) { display: none !important; }</style>
-"""
 COUNTER = re.compile(rb"<template data-gg-live>(?:(?!</template>).)*count\.getloli\.com.*?</template>", re.S)
 
 
 def quiet(page):
-    return COUNTER.sub(b"", page.replace(ANALYTICS, QUIET + ANALYTICS, 1))
+    return COUNTER.sub(b"", page)
 
 
 class PreviewServer(ThreadingHTTPServer):
@@ -70,6 +59,10 @@ class PreviewHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path == WHOAMI:
             return self.whoami()
+        if self.path == "/api/repo":  # 本地预览不连接 GitHub
+            self.send_response(HTTPStatus.NO_CONTENT)
+            self.end_headers()
+            return
         PreviewHandler.seen = time.time()
         super().do_GET()
 
@@ -251,7 +244,7 @@ def show_all():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="在本机预览 site/")
     parser.add_argument("port", nargs="?", type=int, default=8765, help="端口，默认 8765")
-    parser.add_argument("--live", action="store_true", help="和线上一样：保留 Cookie 提示、统计和游客计数器")
+    parser.add_argument("--live", action="store_true", help="和线上一样：保留游客计数器")
     parser.add_argument("--cache", action="store_true", help="按 site/_headers 缓存静态资源，其他文件用 ETag 重新验证")
     what = parser.add_mutually_exclusive_group()
     what.add_argument("--auto", action="store_true", help="在后台启动，自动找空端口，打印网址")
