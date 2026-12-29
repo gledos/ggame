@@ -12,6 +12,7 @@ from __future__ import annotations
 import collections
 import datetime as dt
 import json
+import re
 import sys
 import time
 import urllib.parse
@@ -22,6 +23,8 @@ import footnote
 RESULTS = Path.home() / ".local/share/ggame-archive/site-results.jsonl"
 NAMES = {"ia": "Internet Archive", "at": "Archive Today"}
 FAILURES, SURE, RETRY_DAYS = 2, 3, 30
+# 这些是临时故障，不能说明网站存不了
+BUSY = re.compile(r"job failed|try again|limit|too many|overload|respond in time|timed? ?out", re.I)
 
 
 def site_of(url: str) -> str:
@@ -49,7 +52,7 @@ def failing() -> dict[tuple[str, str], dict[str, str]]:
         if row["saved"]:
             failed.pop(key, None)
             worked.add(key)
-        elif time.time() - row["time"] < RETRY_DAYS * 86400:
+        elif time.time() - row["time"] < RETRY_DAYS * 86400 and not BUSY.search(row["reason"]):
             failed[key][row["url"]] = row["reason"]
     return {key: urls for key, urls in failed.items() if len(urls) >= (SURE if key in worked else FAILURES)}
 

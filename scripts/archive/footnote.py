@@ -27,6 +27,7 @@ UNAVAILABLE = Path(__file__).resolve().parent / "archive_unavailable.txt"
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 IA, AT, AT_SHORT = "Internet Archive", "Archive Today", "Archive Today（短链）"
+TELEGRAM = "Telegram 转存"
 UNTITLED_TYPES = {"forumPost"}
 SITE_FIELDS = ("websiteTitle", "forumTitle", "blogTitle", "publicationTitle", "publisher", "institution")
 
@@ -212,7 +213,37 @@ def archive_links(children: list[dict]) -> list[str]:
             warn("Archive Today 只有完整地址，缺少短地址（链接附件「Archive Today（短链）」）。")
     elif links.get(AT_SHORT):
         warn("只有 Archive Today 短地址，脚注需要完整地址；请补上链接附件「Archive Today」。")
+    if links.get(TELEGRAM):
+        out.append(f"[{TELEGRAM}]({md_url(links[TELEGRAM])})")
     return out
+
+
+def only_telegram(links: list[str]) -> bool:
+    """没有网络存档，至多有频道的转存。"""
+    return all(link.startswith(f"[{TELEGRAM}]") for link in links)
+
+
+def add_telegram(page: Path, url: str, link: str) -> str:
+    """把频道的消息网址写进页面里这个来源的脚注，返回改好的那几行；没有可以改的返回空。
+    只改括号里只有参照日期的：已经有别的存档链接的，由人决定怎么写。"""
+    if not page.is_file():
+        return ""
+    text, changed = page.read_text(encoding="utf-8"), []
+    forms = {form for form in (url, md_url(url), old_tweet(url), old_tweet(url) and md_url(old_tweet(url))) if form}
+
+    def edit(match: re.Match) -> str:
+        first = re.search(r"\]\((\S+?)(?: \"[^\"]+\")?\)", match[0])
+        if not first or first[1] not in forms:
+            return match[0]
+        line = re.sub(r"([（(]参照 [\d-]+)([）)])", lambda m: f"{m[1]}, [{TELEGRAM}]({md_url(link)}){m[2]}", match[0], count=1)
+        if line != match[0]:
+            changed.append(line)
+        return line
+
+    text = re.sub(r"^\[\^[^\]]+\]: .*$", edit, text, flags=re.M)
+    if changed:
+        page.write_text(text, encoding="utf-8")
+    return "\n".join(changed)
 
 
 def policy_entry(url: str) -> tuple[str, str, str]:
@@ -283,7 +314,7 @@ def attachment_part(key: str, *, zotero_only: bool = False) -> str:
     links = archive_links(children)
     if links:
         text += "（" + ", ".join(links) + "）"
-    elif not zotero_only:
+    if only_telegram(links) and not zotero_only:
         warn(f"附件「{title}」还没有网络存档。")
     return text
 
@@ -307,7 +338,7 @@ def footnote(key: str, attach: list[str], page: Path | None, related: bool = Fal
             if links and not re.search(r"web\.archive\.org/web/|https://archive\.(?:is|ph|today|li|md|vn|fo)/", body):
                 added = re.sub(r"（(参照 [\d-]+)）", lambda m: f"（{m[1]}, {', '.join(links)}）", body, count=1)
                 if added != body:
-                    body = added.replace("附言：无法保存到 Internet Archive 或 Archive Today。", "")
+                    body = added if only_telegram(links) else added.replace("附言：无法保存到 Internet Archive 或 Archive Today。", "")
                     warn(f"页面里已有脚注 [^{label}]，但没有存档链接；下面这行已补上，用它替换原来那行。")
                     return f"[^{label}]: {body}"
             warn(f"这个来源在页面里已有脚注 [^{label}]，请沿用，不要新建。")
@@ -334,7 +365,7 @@ def footnote(key: str, attach: list[str], page: Path | None, related: bool = Fal
         parts = [attachment_part(k, zotero_only=zotero_only) for k in attach]
         line += "附件：" + ("".join("<br>" + part for part in parts) if len(parts) > 1 else parts[0])
 
-    if not links and not zotero_only:
+    if only_telegram(links) and not zotero_only:
         status = archive_policy(url)
         if set(status) == {"否"}:
             line += "附言：无法保存到 Internet Archive 或 Archive Today。"
