@@ -40,39 +40,34 @@
 }
 
 .category-listing .blog-post:has(> .gg-entry__banner) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    flex-direction: column;
+    align-self: start;
+    align-items: stretch;
+    gap: 0;
     padding: 0;
     margin-block: .15rem;
-    background: none;
+    background: var(--gg-surface-container);
     isolation: isolate;
     overflow: hidden;
 }
 
 .gg-entry__banner {
-    grid-area: 1 / 1;
-    width: 100%;
     aspect-ratio: 3.1;
-    align-self: stretch;
     position: relative;
+    overflow: hidden;
+    border-radius: 0 0 var(--gg-radius-s) var(--gg-radius-s);
     background: #25433e;
     pointer-events: none;
 }
 
 .category-listing .gg-entry__banner + .gg-entry__body {
-    grid-area: 1 / 1;
     z-index: 1;
     flex-flow: row wrap;
     align-items: center;
-    align-content: start;
-    justify-content: space-between;
     gap: .2rem;
-    padding: .4rem .65rem 18%;
-}
-
-.gg-entry__banner + .gg-entry__body :is(.post-section, time) {
-    color: white;
-    text-shadow: 0 1px 3px #000;
+    padding: .2rem .55rem;
+    min-height: 1rem;
+    box-sizing: content-box;
 }
 
 .category-listing .gg-entry__banner + .gg-entry__body .post-tags {
@@ -82,16 +77,11 @@
 }
 
 .gg-entry__banner + .gg-entry__body .post-tags a {
-    --gg-fill: #10161dc9;
-    border-color: #ffffff65;
-    color: white;
-    height: 1.1rem;
+    --gg-fill: var(--gg-secondary-container);
+    color: var(--gg-on-secondary-container);
+    border: 0;
+    height: 1rem;
     padding-inline: .3rem;
-}
-
-.gg-entry__banner + .gg-entry__body .post-tags a:is(:hover, :focus-visible) {
-    background: #10161d;
-    border-color: white;
 }
 
 /* 标题保留为整张卡片的链接和读屏名称。 */
@@ -118,8 +108,7 @@
 
 .gg-entry__banner::after {
     content: "";
-    background: linear-gradient(#09121edd, transparent 43%),
-                linear-gradient(28deg, #081817ee, #09191a80 23%, transparent 49%);
+    background: linear-gradient(28deg, #081817aa, transparent 44%);
 }
 
 .gg-entry__banner .gg-entry__logo {
@@ -129,7 +118,7 @@
     left: 3%;
     width: 45%;
     max-width: 94%;
-    max-height: 54%;
+    max-height: 66%;
     background: transparent;
     object-fit: contain;
     object-position: left bottom;
@@ -257,7 +246,6 @@ html:not([data-gg-archive]) .gg-listing[data-gg-initial] .blog-post:nth-child(n 
    里面的样式会变成真的样式；也不能用 html.no-js：它在页面末尾才去掉，加载时会先显示全部再收起。 */
 @media (scripting: none) {
     html .gg-listing[data-gg-initial] .blog-post:nth-child(n) { display: flex !important; }
-    html .gg-listing[data-gg-initial] .blog-post:has(> .gg-entry__banner) { display: grid !important; }
     .md-typeset .gg-listing :is(.gg-listing__tools, .gg-listing__more) { display: none; }
 }
 
