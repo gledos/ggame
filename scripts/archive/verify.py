@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from download import log
+from machine_lock import machine_lock
 from judge import BLOCK_MARKERS, bilibili_video, coverage, is_pdf, looks_gone, normalize, page_text, youtube_video
 from metadata import decode_html
 
@@ -55,7 +56,9 @@ class Qwen:
         return self._ready
 
     def ask(self, system: str, user: str) -> dict:
-        # system 固定放最前面、每次不变，让服务复用前缀缓存；只用一路并发。
+        # system 固定放最前面、每次不变，让服务复用前缀缓存。
+        # 服务一次只处理一条，几个来源一起问时后面的会等到超时，所以在这边排队。
+        # 单独问最慢约 8 秒（正文 1.2 万字，2026-12-29 实测），15 秒没有回答就是卡住了，再问一次。
         body = {
             "model": self.model,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
@@ -63,18 +66,19 @@ class Qwen:
             "reasoning_effort": "none",
             "max_tokens": 500,  # 只要一句话；不限的话偶尔会输出个没完
         }
-        # 普通模式在标题里有引号时会写坏 JSON，偶尔也会空着，坏了就换 JSON 模式再问一次
-        for extra in ({}, {"response_format": {"type": "json_object"}}):
-            request = urllib.request.Request(self.base + "/chat/completions", data=json.dumps(body | extra).encode(), headers=self._headers())
-            with LOCAL.open(request, timeout=60) as response:
-                content = json.load(response)["choices"][0]["message"]["content"] or ""
-            content = re.sub(r"<think>.*?</think>", "", content, flags=re.S).strip()
-            try:
-                return json.loads(content[content.find("{"): content.rfind("}") + 1])
-            except ValueError:
-                if extra:
-                    raise
-        raise ValueError("Qwen 没有回答")
+        # 普通模式在标题里有引号时会写坏 JSON，偶尔也会空着，第二次换成 JSON 模式
+        with machine_lock("qwen", wait=120):
+            for extra, seconds in (({}, 15), ({"response_format": {"type": "json_object"}}, 30)):
+                request = urllib.request.Request(self.base + "/chat/completions", data=json.dumps(body | extra).encode(), headers=self._headers())
+                try:
+                    with LOCAL.open(request, timeout=seconds) as response:
+                        content = json.load(response)["choices"][0]["message"]["content"] or ""
+                    content = re.sub(r"<think>.*?</think>", "", content, flags=re.S).strip()
+                    return json.loads(content[content.find("{"): content.rfind("}") + 1])
+                except (TimeoutError, ValueError) as error:
+                    failed = error
+                    log(f"  Qwen {'没有回答' if isinstance(error, TimeoutError) else '的回答读不懂'}{'' if extra else '，再问一次'}")
+            raise failed
 
     def close(self) -> None:
         """服务常驻，不需要关闭。"""
