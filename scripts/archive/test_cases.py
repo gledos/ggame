@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["trafilatura>=2.0", "playwright>=1.55", "cryptography>=45"]
+# dependencies = ["trafilatura>=2.0", "playwright>=1.55", "cryptography>=45", "ruamel.yaml>=0.18"]
 # ///
 """用真实链接试出来的特殊情况。离线运行：uv run scripts/archive/test_cases.py"""
 import contextlib

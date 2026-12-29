@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["trafilatura>=2.0"]
+# dependencies = ["trafilatura>=2.0", "ruamel.yaml>=0.18"]
 # ///
 """uv run scripts/archive/test_metadata.py"""
 import io

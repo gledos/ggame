@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["trafilatura>=2.0"]
+# dependencies = ["trafilatura>=2.0", "ruamel.yaml>=0.18"]
 # ///
 """先沿用旧快照、没有才存新的。离线运行：uv run scripts/archive/test_reuse_snapshot.py"""
 import gzip
@@ -140,8 +140,8 @@ class ReuseSnapshot(unittest.TestCase):
             sites.remember("ia", f"https://www.new.org/{page}", False, "空白")
             sites.remember("ia", f"https://good.org/{page}", False, "空白")
             sites.remember("at", f"https://old.org/{page}", False, "验证页")
-        names = Path(sites.RESULTS).with_name("names.txt")
-        names.write_text("# 说明\nold.org\t否\t可\t登录\ngood.org\t可\t否\t人工确认能存\n", encoding="utf-8")
+        names = Path(sites.RESULTS).with_name("names.yml")
+        names.write_text("# 说明\nold.org:\n  Internet Archive: 否\n  Archive Today: 可\n  说明:\n  - 登录\ngood.org:\n  Internet Archive: 可\n  Archive Today: 否\n  说明:\n  - 人工确认能存\n", encoding="utf-8")
         with patch.object(archive.footnote_mod, "UNAVAILABLE", names):
             self.assertEqual((len(sites.write()), sites.write()), (2, []))
             self.assertEqual(archive.footnote_mod.archive_policy("https://www.new.org/x"), ("否", "可"))
@@ -192,8 +192,8 @@ class ReuseSnapshot(unittest.TestCase):
 
     def test_most_specific_entry_wins(self):
         with tempfile.TemporaryDirectory() as folder:
-            names = Path(folder) / "names.txt"
-            names.write_text("# 说明\nb.com\t可\t否\t大站\nshow.b.com/platform\t否\t否\t票务\nshow.b.com\t旧\t可\t\n", encoding="utf-8")
+            names = Path(folder) / "names.yml"
+            names.write_text("# 说明\nb.com:\n  Internet Archive: 可\n  Archive Today: 否\n  说明:\n  - 大站\nshow.b.com/platform:\n  Internet Archive: 否\n  Archive Today: 否\n  说明:\n  - 票务\nshow.b.com:\n  Internet Archive: 旧\n  Archive Today: 可\n", encoding="utf-8")
             with patch.object(archive.footnote_mod, "UNAVAILABLE", names):
                 entry = archive.footnote_mod.policy_entry
                 self.assertEqual(entry("https://www.b.com/x"), ("可", "否", "大站"))

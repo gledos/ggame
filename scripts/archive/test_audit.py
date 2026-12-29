@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["trafilatura>=2.0", "requests>=2.32"]
+# dependencies = ["trafilatura>=2.0", "requests>=2.32", "ruamel.yaml>=0.18"]
 # ///
 """离线运行：uv run scripts/archive/test_audit.py"""
 import tempfile

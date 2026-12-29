@@ -1,10 +1,14 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["ruamel.yaml>=0.18"]
+# ///
 """记住哪些网站存不了，几个会话、几个工作树共用，不用等人登记。
 
 archive.py 每存一次就记一笔。同一网站连着两个不同网址存坏（以前存成过的要三个），
 就不再往那一边提交；存好一次就重新算，30 天后也会再试。
 
-    python3 scripts/archive/sites.py            列出已经自动停手的网站
-    python3 scripts/archive/sites.py --write    把坏满三个网址的写进 archive_unavailable.txt，随下次提交进仓库
+    uv run scripts/archive/sites.py            列出已经自动停手的网站
+    uv run scripts/archive/sites.py --write    把坏满三个网址的写进 archive_unavailable.yml，随下次提交进仓库
 """
 
 from __future__ import annotations
@@ -18,6 +22,8 @@ import sys
 import time
 import urllib.parse
 from pathlib import Path
+
+from ruamel.yaml import YAML
 
 import footnote
 
@@ -104,28 +110,22 @@ def at_plan(url: str) -> tuple[int, str] | None:
 
 
 def write() -> list[str]:
-    """写进名单。按出问题的主机名写：www.gov.cn 存不了，不能连带其它政府网站的子域名。"""
-    listed, added = footnote.UNAVAILABLE, []
+    """写进名单，保留注释和格式。按出问题的主机名写：www.gov.cn 存不了，不能连带其它政府网站的子域名。"""
+    yaml, added = YAML(), []  # 默认就是缩进两个空格、列表的 - 和键对齐
+    yaml.width = 10 ** 6  # 长说明不折行
+    listed = yaml.load(footnote.UNAVAILABLE.read_text(encoding="utf-8"))
     for (service, _), urls in sorted(failing().items(), key=lambda item: item[0][1]):
-        column, url = 1 if service == "ia" else 2, list(urls)[-1]
-        policy = footnote.policy_entry(url)
-        if len(urls) < SURE or policy[column - 1] != "可" or (service == "ia" and policy[2]):
+        name, url = NAMES[service], list(urls)[-1]
+        ia, at, note = footnote.policy_entry(url)
+        if len(urls) < SURE or (ia if service == "ia" else at) != "可" or (service == "ia" and note):
             continue
         host = urllib.parse.urlsplit(url).hostname
-        why = f"自动登记：{NAMES[service]} 连着 {len(urls)} 个网址存坏，{urls[url]}（{dt.date.today()}）"
-        lines = listed.read_text(encoding="utf-8").rstrip("\n").split("\n")
-        at = next((i for i, line in enumerate(lines) if line.split("\t")[0] == host), None)
-        if at is None:
-            cells = [host, *policy[:2], f"{policy[2]}；{why}".lstrip("；")]
-            lines.append("")
-            at = len(lines) - 1
-        else:
-            cells = lines[at].split("\t")
-            cells[3] = f"{cells[3]}；{why}"
-        cells[column] = "否"
-        lines[at] = "\t".join(cells)
-        listed.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        added.append(f"{host}（{NAMES[service]}）")
+        entry = listed.setdefault(host, {"Internet Archive": ia, "Archive Today": at, "说明": note.split("；") if note else []})
+        entry[name] = "否"
+        entry["说明"].append(f"自动登记：{name} 连着 {len(urls)} 个网址存坏，{urls[url]}（{dt.date.today()}）")
+        with footnote.UNAVAILABLE.open("w", encoding="utf-8") as out:
+            yaml.dump(listed, out)
+        added.append(f"{host}（{name}）")
     return added
 
 

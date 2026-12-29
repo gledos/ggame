@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["requests>=2.32", "pillow>=11", "zhconv>=1.4"]
+# dependencies = ["requests>=2.32", "pillow>=11", "zhconv>=1.4", "ruamel.yaml>=0.18"]
 # ///
 """离线运行：uv run scripts/archive/test_telegram.py"""
 import io

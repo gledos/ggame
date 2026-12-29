@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["trafilatura>=2.0", "playwright>=1.55", "cryptography>=45"]
+# dependencies = ["trafilatura>=2.0", "playwright>=1.55", "cryptography>=45", "ruamel.yaml>=0.18"]
 # ///
 """把一个脚注来源（以及它的附件）存档，存进 Zotero，并生成脚注。
 
@@ -17,6 +17,15 @@
    两样都没存成的，另存一份没登录的单页文件，列入 ggame Archive 频道的待发清单，由 telegram.py 发。
 4. 在 Zotero 的 ggame_mac/<页面路径> 建条目，加本地快照和存档链接。
 5. 打印脚注。
+
+各步的代码：
+    download.py          直连、代理和重试
+    capture.py           用 Chrome 打开网页，存成单页文件
+    judge.py             看网页是正文、验证页、失效提示还是空壳
+    internet_archive.py  查旧快照、提交、取回
+    archive_today.py     看同域名近期能不能存，再提交、重试
+    verify.py            核对快照和原文，拿不准时问 Qwen
+    sites.py             哪些网站存不了，什么时候停手
 
 本机设置放在主文件夹的 .secrets/（不进 git；在工作树里运行时也读主文件夹的）：
     ia-s3.env    IA_ACCESS_KEY=…、IA_SECRET_KEY=…

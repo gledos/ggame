@@ -1,4 +1,8 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["ruamel.yaml>=0.18"]
+# ///
 """从本机 Zotero 条目生成 ggame 脚注。
 
 用法：
@@ -21,9 +25,11 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from ruamel.yaml import YAML
+
 API = "http://127.0.0.1:23119/api/users/0"
 ROOT = Path(__file__).resolve().parents[2]
-UNAVAILABLE = Path(__file__).resolve().parent / "archive_unavailable.txt"
+UNAVAILABLE = Path(__file__).resolve().parent / "archive_unavailable.yml"
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 IA, AT, AT_SHORT = "Internet Archive", "Archive Today", "Archive Today（短链）"
@@ -248,19 +254,16 @@ def add_telegram(page: Path, url: str, link: str) -> str:
 
 def policy_entry(url: str) -> tuple[str, str, str]:
     """返回 Internet Archive、Archive Today 的存档策略（可、否、略）和说明。
-    名单可以写到路径（show.bilibili.com/platform）；几行都符合时用写得最细的一行，与先后无关。"""
+    名单可以写到路径（show.bilibili.com/platform）；几条都符合时用写得最细的一条，与先后无关。"""
     parts = urllib.parse.urlsplit(url)
     host, path = parts.hostname or "", parts.path.rstrip("/") + "/"
     best, found = (-1, -1), ("可", "可", "")
-    for line in UNAVAILABLE.read_text(encoding="utf-8").splitlines():
-        if not line.strip() or line.startswith("#"):
-            continue
-        site, ia, at, note, *_ = line.split("\t") + ["", "", "", ""]
-        domain, _, folder = site.strip().rstrip("/").partition("/")
+    for site, entry in YAML(typ="safe").load(UNAVAILABLE.read_text(encoding="utf-8")).items():
+        domain, _, folder = site.rstrip("/").partition("/")
         if not (host == domain or host.endswith("." + domain)) or not path.startswith(f"/{folder}/" if folder else "/"):
             continue
         if (len(domain), len(folder)) > best:
-            best, found = (len(domain), len(folder)), (ia.strip(), at.strip(), note.strip())
+            best, found = (len(domain), len(folder)), (entry["Internet Archive"], entry["Archive Today"], "；".join(entry.get("说明") or []))
     return found
 
 
