@@ -48,14 +48,37 @@ class ReuseSnapshot(unittest.TestCase):
         self.save.assert_not_called()
         self.at.assert_not_called()
 
-    def test_old_only_site_is_never_submitted(self):
-        self.run_process([OLD], {OLD: OK}, policy=("旧", "可"))
+    def test_listed_site_still_uses_old_snapshots(self):
+        self.run_process([OLDER, OLD], {OLDER: BAD, OLD: OK}, policy=("否", "否"))
         self.assertEqual(self.source.ia, OLD)
-        for existing, verdicts in ([], {}), ([OLD], {OLD: BAD}):
-            self.run_process(existing, verdicts, policy=("旧", "可"))
-            self.assertEqual(self.source.ia, "")
+        for existing, verdicts, failures in ([], {}, {}), ([OLD], {OLD: BAD}, {}), ([OLD], {OLD: OK}, {OLD: 99}):
+            self.run_process(existing, verdicts, failures=failures, policy=("否", "可"))
+            self.assertEqual(self.source.ia, "")  # 取不到、没核对过的也不采用
             self.save.assert_not_called()
             self.at.assert_called_once()
+
+    def test_youtube_is_checked_by_video_not_by_text(self):
+        def page(video, extra=""):
+            return (f'<html><head><link rel="canonical" href="https://www.youtube.com/watch?v={video}"><meta name="title" content="标题 &amp; 甲">'
+                    f'</head><body><script>var x={{"ownerChannelName":"频道\\u0026乙"}}</script>{extra}</body></html>').encode()
+        qwen = MagicMock()
+        qwen.available.return_value = False
+        check = lambda original, saved: archive.verify(original, saved, "text/html", qwen).status  # noqa: E731
+        self.assertEqual(archive.youtube_video(page("abcdefghijk").decode()), {"id": "abcdefghijk", "title": "标题 & 甲", "author": "频道&乙"})
+        self.assertEqual((check(page("abcdefghijk"), page("abcdefghijk")), check(None, page("abcdefghijk"))), ("ok", "ok"))
+        self.assertEqual(check(page("abcdefghijk"), page("zzzzzzzzzzz")), "incomplete")
+        self.assertEqual(check(page("abcdefghijk"), b"<html><title>YouTube</title><body></body></html>"), "incomplete")
+
+    def test_spread_covers_both_ends(self):
+        self.assertEqual(archive.spread(list("abc"), 8), list("abc"))
+        picked = archive.spread(list(range(100)), 8)
+        self.assertEqual((len(set(picked)), picked[0], picked[-1]), (8, 0, 99))
+
+    def test_empty_page_today_does_not_reject_old_snapshot(self):
+        shell, old = b"<html><body><p>Sina Visitor System</p></body></html>", ("<html><body><article><p>" + "旧快照里保存着完整的正文内容。" * 40 + "</p></article></body></html>").encode()
+        qwen = MagicMock()
+        qwen.available.return_value = False
+        self.assertEqual(archive.verify(shell, old, "text/html", qwen).status, "uncertain")
 
     def test_site_that_keeps_failing_is_not_submitted(self):
         archive.remember_ia("https://www.example.org/a", False)

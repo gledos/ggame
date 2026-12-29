@@ -363,6 +363,16 @@ def bilibili_video(html: str) -> dict:
     return {key: unescape(value).strip() for key, value in found.items()}
 
 
+def youtube_video(html: str) -> dict:
+    """YouTube 视频页的标题、频道和视频编号；不是视频页，或视频已经看不了，就返回空字典。"""
+    video = re.search(r'<meta[^>]*\bproperty="og:url"[^>]*\bcontent="[^"]*[?&;]v=([\w-]{11})|<link rel="canonical" href="[^"]*[?&;]v=([\w-]{11})', html)
+    title = re.search(r'<meta[^>]*\b(?:name="title"|property="og:title")[^>]*\bcontent="([^"]+)"', html)
+    author = re.search(r'"(?:ownerChannelName|author)":"((?:[^"\\]|\\.)+)"', html)
+    if not video or not title or not author:
+        return {}
+    return {"id": video[1] or video[2], "title": unescape(title[1]).strip(), "author": json.loads(f'"{author[1]}"').strip()}
+
+
 def page_text(body: bytes) -> str:
     # 有的网页（中国政府网的页头）中途多写了 </html>，解析器读到那里就停，正文全丢；这两种结束标签本来就可以省略
     html = re.sub(r"(?i)</(?:html|body)\s*>", "", decode_html(body))
@@ -572,6 +582,12 @@ def verify(original: bytes | None, snapshot: bytes, content_type: str, qwen: Qwe
         return Verdict("ok" if same else "incomplete",
                        "视频页的标题和作者" + ("一致，简介也在；视频本身存不到" if same else "与现在的不一致"))
 
+    if saved := youtube_video(decode_html(snapshot)):  # 页面文字很少，视频文件由 Internet Archive 在后台慢慢存
+        now = youtube_video(decode_html(original)) if original else {}
+        same = not now or now["id"] == saved["id"]
+        return Verdict("ok" if same else "incomplete", f"YouTube 视频页，标题「{saved['title']}」、频道「{saved['author']}」都在；视频可能过几周才存好，"
+                       f"查看：https://web.archive.org/web/2oe_/http://wayback-fakeurl.archive.org/yt/{saved['id']}" if same else "存成了别的 YouTube 视频")
+
     snap_text = page_text(snapshot)
     orig_text = page_text(original) if original else ""
     lowered_snap, lowered_orig = snap_text.lower(), orig_text.lower()
@@ -580,7 +596,7 @@ def verify(original: bytes | None, snapshot: bytes, content_type: str, qwen: Qwe
         return Verdict("incomplete", f"存档像是验证页或错误页（出现「{hits[0]}」）")
     if len(normalize(snap_text)) < 50:
         return Verdict("incomplete", "存档几乎没有正文")
-    if orig_text:
+    if len(normalize(orig_text)) >= 50:  # 现在的网页只剩空壳时没法对照，不能拿它否定旧快照
         ratio = coverage(orig_text, snap_text)
         if ratio >= 0.85:
             return Verdict("ok", f"正文覆盖 {ratio:.0%}")
@@ -588,7 +604,7 @@ def verify(original: bytes | None, snapshot: bytes, content_type: str, qwen: Qwe
             return Verdict("incomplete", f"正文覆盖只有 {ratio:.0%}")
         reason = f"正文覆盖 {ratio:.0%}"
     else:
-        reason = "原网页下载失败，无法对照"
+        reason = "现在的网页读不到正文，无法对照"
 
     if qwen.available():
         try:
@@ -1090,9 +1106,11 @@ def download_original(source: Source) -> bool:
     return gone
 
 
-def reuse_snapshot(source: Source, candidates: list[str], qwen: Qwen, reason: str, statuses: tuple[str, ...]) -> bool:
+def reuse_snapshot(source: Source, candidates: list[str], qwen: Qwen, reason: str, statuses: tuple[str, ...],
+                   unchecked: bool = True) -> bool:
     """逐个核对已有的快照，第一个结论在 statuses 里的就采用。暂时取不到的（常见 503）隔一会儿再试一次。
-    都没有对上、又有取不到的，用其中最老的一份并注明待核对：Internet Archive 忙的时候存新的也核对不了。"""
+    都没有对上、又有取不到的，用其中最老的一份并注明待核对：Internet Archive 忙的时候存新的也核对不了。
+    unchecked=False 时没核对过的不采用，只在提示里列出。"""
     queue, retried, unreachable = [(url, False) for url in candidates], False, []
     while queue:
         existing, again = queue.pop(0)
@@ -1117,6 +1135,9 @@ def reuse_snapshot(source: Source, candidates: list[str], qwen: Qwen, reason: st
         if source.body is None:
             source.body, source.content_type = snapshot, snap_type
         return True
+    if unreachable and not unchecked:
+        source.notes.append(f"Internet Archive 有旧快照，但暂时取不到，没有核对，过一会儿打开看一下：{unreachable[0]}")
+        return False
     if unreachable:
         source.ia, source.verdict = unreachable[0], Verdict("unchecked", "沿用已有的快照，但暂时取不到，没有核对正文")
         source.notes.append(f"过一会儿打开看一下有没有所引的内容，没有就加 --fresh 重跑：{source.ia}")
@@ -1158,6 +1179,13 @@ def ia_keeps_failing(url: str) -> bool:
     return len(failed) >= IA_FAILURES
 
 
+def spread(items: list[str], count: int) -> list[str]:
+    """从头到尾均匀挑 count 个，头尾都在内。"""
+    if len(items) <= count:
+        return items
+    return [items[round(i * (len(items) - 1) / (count - 1))] for i in range(count)]
+
+
 def readable_url(url: str) -> str:
     """酷安动态的网页版只写着「请用酷安手机APP扫码查看详情」，换成能看到正文的 Coolapk1s；其它网址不变。"""
     return re.sub(r"^https?://(?:www\.)?coolapk(?:1s)?\.com/feed/(\d+).*", r"https://www.coolapk1s.com/feed/\1", url)
@@ -1170,29 +1198,29 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
 
     ia_policy, at_policy, why = footnote_mod.policy_entry(source.url)
     why = f"：{why}" if why else ""
-    ia_blocked = ia_policy in ("否", "略")
-    old_only = ia_policy == "旧"  # 现在存不了，以前存的还能用
+    ia_skip = ia_policy == "略"
+    submit = ia_policy == "可"  # 存不了的网站只是不提交新的，以前存的仍可能有正文，都要找
     at_blocked = at_policy in ("否", "略")
-    if ia_policy == "可" and not fresh and ia_keeps_failing(source.url):
-        old_only = True
+    if submit and not fresh and ia_keeps_failing(source.url):
+        submit = False
         source.notes.append(f"{site_of(source.url)} 最近连着 {IA_FAILURES} 个网址在 Internet Archive 都没存到正文，这次不提交；"
                             "请看一下是不是整个网站都存不了，是就记进 archive_unavailable.txt，不是就加 --fresh 重跑")
 
-    if ia_blocked:
+    existing: list[str] = []
+    if ia_skip:
         source.notes.append(f"Internet Archive 按名单跳过{why}")
-        reuse_snapshot(source, tweet_snapshots(source.url), qwen,
-                       "推文发布时 Internet Archive 还能存 Twitter，沿用旧快照；", ("ok", "uncertain"))
     else:
         log(f"Internet Archive 查旧快照：{source.url}")
         try:
-            existing = ia_existing(source.url)
+            existing = tweet_snapshots(source.url) or ia_existing(source.url)
         except ExcludedFromWayback as error:
             source.notes.append(f"Internet Archive：{error}")
-            ia_blocked = True
-    if not ia_blocked and old_only:
-        if not existing or fresh or not reuse_snapshot(source, list(dict.fromkeys(existing[:3] + existing[-3:])), qwen, "沿用已有的快照；", ("ok", "uncertain")):
-            source.notes.append(f"Internet Archive 没有合用的旧快照，也不提交新的{why}")
-    elif not ia_blocked:
+            ia_skip = True
+    if not ia_skip and not submit:
+        # 这些网站的旧快照有好有坏，从头到尾均匀挑几份核对；没核对过的不采用，留给 archive.today
+        if fresh or not reuse_snapshot(source, spread(existing, 8), qwen, "沿用已有的快照；", ("ok", "uncertain"), unchecked=False):
+            source.notes.append(f"Internet Archive 没有核对过能用的旧快照，不提交新的{why}")
+    elif not ia_skip:
         # 越老的越接近发布时的样子。最老的几份常是验证页时，再试最新的一份；对得上就不存新的
         if fresh or not reuse_snapshot(source, list(dict.fromkeys(existing[:3] + existing[-1:])), qwen, "沿用已有的快照；", ("ok",)):
             if existing and not fresh:
@@ -1232,8 +1260,8 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
         except (RuntimeError, OSError, subprocess.TimeoutExpired) as error:
             source.notes.append(f"archive.today 失败：{error}")
     if not source.ia and not source.at:
-        if ia_blocked and at_blocked:
-            source.notes.append("按 archive_unavailable.txt 跳过两种网络存档；只存进 Zotero")
+        if at_blocked and not submit:
+            source.notes.append(f"两种网络存档都不提交，只存进 Zotero；archive.today 有没有旧快照要自己看：{AT_HOME}newest/{source.url}")
         else:
             source.notes.append("两种网络存档都没有成功；只存进 Zotero。确认存不了的话，把网站记进 archive_unavailable.txt")
 
