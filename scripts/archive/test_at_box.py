@@ -170,6 +170,25 @@ class ArchiveToday(unittest.TestCase):
             self.save([(HOME + "wip/AbCdE", "", ""), (HOME + "AbCdE", "新闻", saved(text="Access denied"))])
         self.assertIs(self.remember.call_args.args[2], False)
 
+    def test_wechat_block_page_is_saved_again(self):
+        """微信随机拦 archive.today：看标题认出验证页，最多存三次，存成了不记作失败。"""
+        wechat = "https://mp.weixin.qq.com/s/abc"
+        def visit(code, blocked):
+            html = saved(code, f"2026.12.28-08000{code[-1]}", url=wechat, text="环境异常" if blocked else TEXT)
+            title = "Weixin Official Accounts Platform" if blocked else "文章"
+            return [(HOME + "wip/" + code, "", ""), (HOME + code, title, html.replace("<html>", f"<html><head><title>{title}</title></head>"))]
+        with patch(f"{__name__}.URL", wechat):
+            self.assertEqual(self.save(visit("AbCd1", True), visit("AbCd2", True), visit("AbCd3", False))[1], "https://archive.today/AbCd3")
+            self.remember.assert_called_once_with("at", wechat, True, "")
+            with self.assertRaisesRegex(RuntimeError, "微信的验证页"):
+                self.save(*(visit(f"AbCd{i}", True) for i in range(1, 5)))
+        self.assertEqual(len(self.tab.opened), 3)
+
+    def test_old_snapshot_is_kept_when_the_new_one_is_blocked(self):
+        links = self.save([(HOME + "OldOn", "新闻", OLD)], [(HOME + "wip/AbCdE", "", ""), (HOME + "AbCdE", "新闻", saved(text="请稍候"))])
+        self.assertEqual(links[1], "https://archive.today/OldOn")
+        self.assertIn("沿用那份旧快照", self.notes[-1])
+
     def test_page_text_leaves_out_scripts(self):
         self.assertNotIn("hidden", archive.at_page(saved())["text"])
 

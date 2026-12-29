@@ -93,6 +93,7 @@ PROXY_HOSTS: set[str] = set()  # 直连不上的网站
 BLOCK_MARKERS = (
     "环境异常", "完成验证", "请完成验证", "安全验证", "人机验证", "验证码", "请登录", "登录后查看", "扫码登录", "阅读权限", "没有权限",
     "captcha", "are you a robot", "verify you are human", "just a moment", "access denied",
+    "正在进行安全检测",  # 36氪
     "安全风控策略", "request was rejected",  # 哔哩哔哩 412
     "请求存在异常", "当前网络存在风险", "当前笔记暂时无法浏览",  # 知乎、小红书
     "请稍候", "請稍候", "sign in to continue", "log in to continue", "enable javascript", "403 forbidden", "404 not found",
@@ -210,10 +211,16 @@ def looks_gone(body: bytes | None) -> bool:
     return bool(title and GONE_TITLE.fullmatch(unescape(title[1]).strip()))
 
 
+def is_shell(body: bytes | None, content_type: str) -> bool:
+    """下载到的网页只有脚本，没有正文。"""
+    return bool(body and "html" in content_type and b"<script" in body.lower() and not looks_blocked(body) and not looks_gone(body)
+                and not youtube_video(decode_html(body)) and len(normalize(page_text(body))) < 50)
+
+
 def looks_blocked(body: bytes) -> bool:
     """下载到的是验证页、登录页之类，而不是正文。"""
     html = decode_html(body)
-    if re.search(r"<title[^>]*>[^<]*(?:你访问的页面不见了|Sina Visitor System)", html):  # 小红书、微博的验证页，脚本或页脚很长
+    if re.search(r"<title[^>]*>[^<]*(?:你访问的页面不见了|Sina Visitor System|Weixin Official Accounts Platform)", html):  # 小红书、微博的验证页，脚本或页脚很长
         return True
     if "CF_APP_WAF" in html or "aliyun_waf" in html:  # 阿里云防火墙的验证页（虎嗅），全是脚本，没有提示文字
         return True
@@ -712,7 +719,7 @@ def verify(original: bytes | None, snapshot: bytes, content_type: str, qwen: Qwe
         return Verdict("incomplete", "存档几乎没有正文")
     if len(normalize(orig_text)) >= 50:  # 现在的网页只剩空壳时没法对照，不能拿它否定旧快照
         ratio = coverage(orig_text, snap_text)
-        if ratio >= 0.85:
+        if ratio >= 0.85 and len(normalize(snap_text)) >= 150:  # 很短又一样的，可能两边都是验证页，交给 Qwen 看
             return Verdict("ok", f"正文覆盖 {ratio:.0%}")
         if ratio < 0.4:
             return Verdict("incomplete", f"正文覆盖只有 {ratio:.0%}")
@@ -766,12 +773,13 @@ def at_page(html: str) -> dict:
     if not html.strip():
         return {}
     tree = lxml.html.document_fromstring(html)
+    title = " ".join(tree.xpath("string(//title)").split())
     value = lambda name: next(iter(tree.xpath(f'//*[@id="{name}"]/@value')), "")  # noqa: E731
     for node in tree.xpath("//script | //style"):
         node.drop_tree()
     content = next(iter(tree.xpath('//*[@id="CONTENT"]')), None)
     return {
-        "s": value("SHARE_SHORTLINK"), "l": value("SHARE_LONGLINK"),
+        "title": title, "s": value("SHARE_SHORTLINK"), "l": value("SHARE_LONGLINK"),
         "from": [v for v in tree.xpath('//*[@id="HEADER"]//input/@value') if re.match("https?:", v)],
         "old": [h for h in tree.xpath("//a/@href") if re.fullmatch(r"https?://archive\.[a-z]+/[A-Za-z0-9]{4,6}", h)],
         "text": "\n".join(t.strip() for t in (content if content is not None else tree).itertext() if isinstance(t, str) and t.strip()),
@@ -870,6 +878,20 @@ def at_old_note(url: str) -> str:
     return f"archive.today 有旧快照，没有核对，能用就引用：{old[-1]}" if old else "archive.today 没有旧快照"
 
 
+# 随机拦 archive.today 的网站：同一网址重存几次多半能成。微信约有一半存成验证页（2026-12-29）
+AT_FLAKY, AT_TRIES = re.compile(r"https?://mp\.weixin\.qq\.com/"), 3
+
+
+def judge_at(original: str, page: dict) -> tuple[str, RuntimeError | None]:
+    """(提醒, 不能采用的原因)。验证页看标题就知道。"""
+    try:
+        if page.get("title") == "Weixin Official Accounts Platform":
+            raise RuntimeError("存下的是微信的验证页，没有采用")
+        return check_at_content(original, page["text"]), None
+    except RuntimeError as error:
+        return str(error), error
+
+
 def at_save(url: str, original: str = "", notes: list[str] | None = None, fresh: bool = False,
             existing_only: bool = False) -> tuple[str, str]:
     """在虚拟屏幕里提交到 archive.today，返回 (完整地址, 短地址)。original 是原网页正文，用来核对。
@@ -883,7 +905,7 @@ def at_save(url: str, original: str = "", notes: list[str] | None = None, fresh:
     if existing_only and not at_mementos(url):
         raise RuntimeError("没有找到旧快照")
     with BoxTab() as tab:
-        deadline = time.time() + 900
+        deadline = time.time() + 900  # 重存也算在里面
         tab.open(f"{AT_HOME}newest/{url}" if existing_only else f"{AT_HOME}submit/?url={quoted}")
         try:
             current, page, made = at_wait(tab, deadline, url)
@@ -896,27 +918,29 @@ def at_save(url: str, original: str = "", notes: list[str] | None = None, fresh:
         if not page.get("s") or not page.get("l"):
             raise RuntimeError("没有找到旧快照" if existing_only else f"没有得到存档页，停在 {current}")
         check_at_original(url, page["l"], page["from"])
-        try:
-            reminder, broken = check_at_content(original, page["text"]), None
-        except RuntimeError as error:
-            reminder, broken = str(error), error
-        if not made and not existing_only and (fresh or reminder):
+        reminder, broken = judge_at(original, page)
+        saves, spare = int(made), None
+        while not existing_only and (not made and (fresh or reminder) or broken and saves < AT_TRIES and AT_FLAKY.match(url)):
             old = fix(page["l"])
-            log(f"archive.today 的旧快照{'按要求不用' if fresh else '对不上'}，存新的")
-            notes.append(f"archive.today 另有旧快照，引用旧内容时请改用：{old}")
+            log(f"archive.today 的{f'第 {saves} 份存成了验证页，重存' if made else '旧快照按要求不用，存新的' if fresh else '旧快照对不上，存新的'}")
+            if not made and not broken:
+                spare = None if fresh else page
+                notes.append(f"archive.today 另有旧快照，引用旧内容时请改用：{old}")
             tab.open(f"{AT_HOME}submit/?url={quoted}&anyway=1")
             _, page, _ = at_wait(tab, deadline)
+            if spare and (not page.get("s") or not page.get("l")):
+                break
             if not page.get("s") or not page.get("l") or fix(page["l"]) == old:
                 raise RuntimeError("没有存成新快照")
             check_at_original(url, page["l"], page["from"])
-            made = True
-            try:
-                reminder, broken = check_at_content(original, page["text"]), None
-            except RuntimeError as error:
-                reminder, broken = str(error), error
+            made, saves = True, saves + 1
+            reminder, broken = judge_at(original, page)
         full = "只对上原网页" in reminder and len(normalize(page["text"])) > 1000  # 多半是手上的原文不对
         if made and original and not full:  # 没有原文对照时，正文里提到「验证码」也会误判，不算数
             sites.remember("at", url, not reminder, reminder)
+        if spare and (broken or not page.get("s") or not page.get("l")):
+            notes.append("archive.today 新存的不能用，沿用那份旧快照；它和现在的网页对不上，请打开看有没有所引的内容")
+            return fix(spare["l"]), fix(spare["s"])
         if broken:
             raise broken
         if reminder:
@@ -1143,6 +1167,11 @@ def download_original(source: Source, window: bool = False) -> bool:
         source.dead = code in (404, 410)
         if not refused:
             source.notes.append(f"原网页下载失败：{error}")
+    if not refused and is_shell(source.body, source.content_type):
+        log(f"原网页要运行脚本才有正文，改用 Chrome 打开：{source.url}")
+        if rendered := headless_fetch(source.url):
+            source.body, source.plain = rendered, False
+        return gone
     if refused or (source.body is not None and not is_pdf(source.body, source.content_type) and looks_blocked(source.body)):
         log(f"原网页拦截了脚本下载，改用 Chrome 打开：{source.url}")
         source.plain = False
