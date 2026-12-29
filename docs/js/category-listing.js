@@ -56,7 +56,7 @@
       const value = card => card.dataset[state.order];
       cards.sort((a, b) => (value(a) < value(b) ? 1 : value(a) > value(b) ? -1 : 0) * (state.ascending ? -1 : 1));
       list.append(...cards);
-      for (const card of cards) {     // 行首的日期跟着排序方式变
+      for (const card of cards) {     // 卡片底部的日期跟着排序方式变
         const time = card.querySelector("time");
         time.dateTime = value(card);
         time.textContent = value(card).split(" ")[0];
