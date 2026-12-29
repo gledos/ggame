@@ -72,8 +72,6 @@ TWEET = re.compile(r"https?://(?:www\.|mobile\.)?(?:twitter|x)\.com/([^/?#]+)/st
 COOLAPK = re.compile(r"https?://(?:www\.)?coolapk(?:1s)?\.com/feed/(\d+)")
 COLUMN = re.compile(r"https?://(?:www\.)?bilibili\.com/read/(?:mobile/)?cv(\d+)")
 NGA = re.compile(r"https?://(?:[\w-]+\.)?(?:nga\.cn|nga\.178\.com|ngabbs\.com|ngacn\.cc)/read\.php\?(?:.*&)?(pid|tid)=(\d+)")
-# 手机号、身份证号。命中就停下，不把号码打印出来。
-PRIVATE = re.compile(r"(?<!\d)(?:1[3-9]\d{9}|\d{17}[\dXx])(?!\d)")
 
 
 @dataclass
@@ -551,7 +549,7 @@ def queued(url: str) -> dict | None:
 
 
 def page_words(path: Path) -> str:
-    """单页文件里看得到的全部文字，用来查号码和预览；不是网页时返回空。"""
+    """单页文件里看得到的文字，用来预览；不是网页时返回空。"""
     if path.suffix != ".html":
         return ""
     body = re.sub(r"(?is)<(script|style|svg|head)\b.*?</\1>|<!--.*?-->", " ", path.read_text(encoding="utf-8", errors="replace"))
@@ -865,7 +863,6 @@ def main() -> None:
     parser.add_argument("--queue", action="store_true", help="列出两种网络存档都没存成、等着发的来源")
     parser.add_argument("--discard", action="store_true", help="这个网址不发了，从待发清单里去掉")
     parser.add_argument("--background", action="store_true", help=argparse.SUPPRESS)
-    parser.add_argument("--allow-numbers", action="store_true", help="已看过，正文里像手机号、证件号的数字可以公开")
     args = parser.parse_args()
 
     if args.background:
@@ -899,7 +896,6 @@ def main() -> None:
         args.url = search_note(args.url, args.search)
     with tempfile.TemporaryDirectory(prefix="ggame-telegram-") as folder:
         post = parse(args.url, item, Path(folder))
-        words = " ".join(page_words(path) for path in post.files)
         for name in ("title", "author", "date"):
             if getattr(args, name) is not None:
                 setattr(post, name, getattr(args, name))
@@ -912,13 +908,11 @@ def main() -> None:
             print(f"注意：{note}")
         if not (post.author and post.date):
             print("注意：没有取到作者或日期，正式发送前核对原网页，用 --author、--date 补上。")
-        if not args.allow_numbers and PRIVATE.search(f"{post.title}\n{post.text}\n{words}"):
-            fail("正文里有像手机号或证件号的数字，没有发送。看过确认可以公开时加 --allow-numbers。")
         if args.dry_run:
             if item:
                 channel_queue.write(item | {"previewed": True})
                 if item["file"] and post.files == [Path(item["file"])]:
-                    print(f"单页文件：{item['file']}\n开头：{words[:200]}")
+                    print(f"单页文件：{item['file']}\n开头：{page_words(post.files[0])[:200]}")
             print("只预览，没有发送。")
             return
         bot = open_bot()
