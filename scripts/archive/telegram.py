@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["parsehub==2.4.15", "cryptography>=45", "requests>=2.32", "playwright>=1.55", "zhconv>=1.4"]
+# dependencies = ["parsehub==2.4.15", "cryptography>=45", "requests>=2.32", "playwright>=1.55", "zhconv>=1.4", "ruamel.yaml>=0.18"]
 # ///
 """把小红书、微博、知乎、X 等不便存档的内容转存到 Telegram 频道，打印消息网址。
 

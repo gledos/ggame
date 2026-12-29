@@ -16,9 +16,11 @@ launcher.parent.mkdir(parents=True, exist_ok=True)
 marker = "# ggame-footnote launcher"
 if launcher.exists() and marker not in launcher.read_text():
     sys.exit(f"已有其它命令，未覆盖 {launcher}")
-for filename in ("footnote.py", "archive_unavailable.txt"):
+for filename in ("footnote.py", "archive_unavailable.yml"):
     shutil.copyfile(source / filename, dest / filename)
-cmd = shlex.join([sys.executable, "-I", "-X", "utf8", str(dest / "footnote.py")])
+uv = shutil.which("uv") or sys.exit("找不到 uv")
+(dest / "archive_unavailable.txt").unlink(missing_ok=True)  # 旧格式的名单
+cmd = shlex.join([uv, "run", "-q", "--script", str(dest / "footnote.py")])
 launcher.write_text(f'#!/bin/sh\n{marker}\nexec {cmd} "$@"\n')
 launcher.chmod(0o755)
 menu = source / "zotero-menu"

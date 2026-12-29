@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["trafilatura>=2.0", "playwright>=1.55", "cryptography>=45", "requests>=2.32", "pillow", "zhconv>=1.4"]
+# dependencies = ["trafilatura>=2.0", "playwright>=1.55", "cryptography>=45", "requests>=2.32", "pillow", "zhconv>=1.4", "ruamel.yaml>=0.18"]
 # ///
 """两种网络存档都没存成时，单页文件怎样列入待发、发到频道、写进脚注。离线运行：uv run scripts/archive/test_channel.py"""
 import contextlib

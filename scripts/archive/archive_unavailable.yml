@@ -1,0 +1,221 @@
+# 无法网络存档的网站
+# 「否」表示现在存不了，不提交新的；Internet Archive 的旧快照每次都会找，核对有正文就用。
+# 「略」表示按需要主动跳过，旧的也不找；「可」表示尝试存档。
+# 两种都不尝试时只存 Zotero；只有两种都「否」时脚注加附言。
+# 按域名（含子域名）匹配，也可以写到路径（example.com/search）；几条都符合时用写得最细的一条，与先后无关。
+# 缩进两个空格，列表的 - 和上一行的键对齐。
+
+weibo.com:
+  Internet Archive: 否
+  Archive Today: 否
+  说明:
+  - 需要登录
+weibo.cn:
+  Internet Archive: 否
+  Archive Today: 否
+  说明:
+  - 需要登录
+x.com:
+  Internet Archive: 否
+  Archive Today: 否
+  说明:
+  - 需要登录
+twitter.com:
+  Internet Archive: 否
+  Archive Today: 否
+  说明:
+  - 需要登录
+facebook.com:
+  Internet Archive: 否
+  Archive Today: 否
+  说明:
+  - 需要登录
+mp.weixin.qq.com:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - Internet Archive 只存到微信的验证页（2026-12-17）
+steamgriddb.com:
+  Internet Archive: 否
+  Archive Today: 略
+  说明:
+  - Internet Archive 的三张标志详情页缺少正文
+  - 素材来源无需另存 Archive Today（2026-12-20）
+ds.163.com:
+  Internet Archive: 否
+  Archive Today: 否
+  说明:
+  - 网易大神动态，Lia 实测 Internet Archive 和 Archive Today 都存不了（2026-12-21）
+wikipedia.org:
+  Internet Archive: 略
+  Archive Today: 略
+  说明:
+  - 维基百科，页面有历史版本，通常不需要存档（2026-12-22）
+wikisource.org:
+  Internet Archive: 略
+  Archive Today: 略
+  说明:
+  - 维基文库，页面有历史版本，通常不需要存档（2026-12-22）
+commons.wikimedia.org:
+  Internet Archive: 略
+  Archive Today: 略
+  说明:
+  - 维基共享资源，页面有历史版本，通常不需要存档（2026-12-22）
+bilibili.com:
+  Internet Archive: 可
+  Archive Today: 否
+  说明:
+  - Archive Today 存成 412 出错页，或被带到英文站（2026-12-28 试了三个视频）
+  - Internet Archive 能存标题、简介和作者
+hongkongfp.com:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - 已被 Wayback Machine 排除，存了也打不开（2026-12-28）
+xiaohongshu.com:
+  Internet Archive: 否
+  Archive Today: 否
+  说明:
+  - Internet Archive 存成「你访问的页面不见了」，Archive Today 存成滑块验证页
+  - 笔记用 telegram.py 转存（2026-12-28）
+nga.cn:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - Internet Archive 抓到的全是 403（2026-12-28 查 2026 年的 75 份）
+ngabbs.com:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - 同 nga.cn
+nga.178.com:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - 同 nga.cn
+tieba.baidu.com:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - Internet Archive 从 2025 年 9 月起抓到的都是 403，2025 年 7 月以前的可用（2026-12-28）
+zhihu.com:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - Internet Archive 近两年只有一份，是 403
+  - 2022 年以前的可用（2026-12-28 查 26 个网址）
+toutiao.com:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - Internet Archive 存下的是空白页（2026-12-28 查 2026 年的两份）
+coolapk.com:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - Internet Archive 得到 567 或跳转（2026-12-28 查 10 个网址）
+coolapk.com/feed:
+  Internet Archive: 否
+  Archive Today: 否
+  说明:
+  - 网页版只写着用 App 扫码
+  - 动态要存 Coolapk1s 的页面，archive.py 会自动换网址，也可用 telegram.py 转存（2026-12-29）
+youtube.com:
+  Internet Archive: 可
+  Archive Today: 略
+  说明:
+  - 只用 Internet Archive：标题、频道和简介在网页快照里，视频文件由它在后台慢慢存，可能晚几周（2026-12-29 抽查 6 个，3 个有视频文件）
+youtu.be:
+  Internet Archive: 可
+  Archive Today: 略
+  说明:
+  - 同 youtube.com
+msn.com:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - Internet Archive 存下的是空白页（2026-12-28 看了 2025 年的两份；2026 年 12 份的大小几乎一样，应该也是空壳）
+cde.org.cn:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - Internet Archive 抓到的多是 403 或 202 验证页（2026-12-28 查 2026 年的新闻页索引）
+support.xbox.com:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - Internet Archive 存下的是空白页（2026-12-28 查 2022、2025 年的两份）
+  - Archive Today 能存（2026-12-29）
+telegra.ph:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - 已被 Wayback Machine 排除，存了也打不开（2026-12-28）
+kiwifarms.net:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - 同 telegra.ph，打开是 403（2026-12-28）
+i.redd.it:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - Reddit 图床，打开是 403（2026-12-28）
+realmebbs.com:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - realme 社区，Internet Archive 存下的是空白页（2026-12-29 查 2024、2026 年共 5 份）
+  - Archive Today 能存
+show.bilibili.com:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - 会员购，Internet Archive 2026 年的两份是空白页，2024 年的有些能看
+  - Archive Today 能存（2026-12-29）
+irm.cninfo.com.cn:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - 深交所互动易，Internet Archive 存下的是空白页（2026-12-29 查 2023、2026 年共 4 份）
+  - Archive Today 能存
+developer.unity.cn/projects:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - Unity 中国社区的文章，Internet Archive 存下的是空白页（2026-12-29 查 2025、2026 年共 4 份）
+  - Archive Today 能存
+developer.huawei.com/consumer/cn/doc:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - 华为开发者文档，Internet Archive 只存到空壳（2026-12-29 查 2024、2025 年共 3 份）
+  - Archive Today 能存
+36kr.com:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - 36氪，Internet Archive 2026 年抓到的多半是验证页，少数有正文（2026-12-29 查 60 份的大小，打开两份）
+  - Archive Today 能存
+kotaku.com:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - '自动登记：Internet Archive 连着 3 个网址存坏，HTTP Error 403: Forbidden（2026-12-29）'
+t.bilibili.com:
+  Internet Archive: 否
+  Archive Today: 否
+  说明:
+  - 哔哩哔哩动态，Internet Archive 抓到 412（两个网址）
+  - 动态用 telegram.py 转存（2026-12-29）
+imgur.com:
+  Internet Archive: 否
+  Archive Today: 可
+  说明:
+  - Internet Archive 存不了
+  - Archive Today 能存到图片，存完要打开看图在不在（2026-12-29）
+v2ex.com:
+  Internet Archive: 否
+  Archive Today: 否
+  说明:
+  - Internet Archive 和 Archive Today 都被拒绝（403），各试了 876921、877307 两帖（2026-12-29）

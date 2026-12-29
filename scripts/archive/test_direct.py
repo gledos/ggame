@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["trafilatura>=2.0"]
+# dependencies = ["trafilatura>=2.0", "ruamel.yaml>=0.18"]
 # ///
 """优先直连、不行才走代理。离线运行：uv run scripts/archive/test_direct.py"""
 import unittest

@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["trafilatura>=2.0", "requests>=2.32"]
+# dependencies = ["trafilatura>=2.0", "requests>=2.32", "ruamel.yaml>=0.18"]
 # ///
 """排查站内的 Internet Archive 链接：打不开、空白、存成验证页或错误页的列出来。只读，不提交、不改条目。
 
