@@ -20,7 +20,7 @@ import time
 from pathlib import Path
 
 LOCK_FOLDER = Path.home() / ".cache" / "ggame-archive"
-NAMES = {"browser": "ggame-archive 浏览器窗口", "zotero": "Zotero", "chrome": "Chrome 里的存档标签页", "telegram": "Telegram 转存"}
+NAMES = {"browser": "ggame-archive 浏览器窗口", "zotero": "Zotero", "chrome": "Chrome 里的存档标签页", "captcha": "archive.today 的人机验证", "telegram": "Telegram 转存"}
 WAIT = 3600  # 最多等多久（秒）：前面的人可能在等人机验证（最长 15 分钟）
 
 # agent-browser 把这些变量当成启动参数；和窗口启动时不同就会重启浏览器，关掉已经打开的网页，只列标签页也会
@@ -35,8 +35,8 @@ def browser_env() -> dict[str, str]:
 
 
 @contextlib.contextmanager
-def machine_lock(name: str, wait: float = WAIT):
-    """占用 name，等不到时抛出 TimeoutError。同一进程里可以嵌套。"""
+def machine_lock(name: str, wait: float = WAIT, slots: int = 1):
+    """占用 name，等不到时抛出 TimeoutError。同一进程里可以嵌套。slots 是最多几个进程同时用。"""
     if _held.get(name):
         _held[name] += 1
         try:
@@ -45,15 +45,19 @@ def machine_lock(name: str, wait: float = WAIT):
             _held[name] -= 1
         return
     LOCK_FOLDER.mkdir(parents=True, exist_ok=True)
-    with (LOCK_FOLDER / f"{name}.lock").open("a+") as handle:
-        deadline, told = time.monotonic() + wait, False
-        while True:
-            try:
-                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                break
-            except BlockingIOError:
+    with contextlib.ExitStack() as files:
+        handles = [files.enter_context((LOCK_FOLDER / f"{name}{f'-{slot}' if slot > 1 else ''}.lock").open("a+"))
+                   for slot in range(1, slots + 1)]
+        deadline, told, taken = time.monotonic() + wait, False, None
+        while taken is None:
+            for handle in handles:
+                with contextlib.suppress(BlockingIOError):
+                    fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    taken = handle
+                    break
+            else:
                 if time.monotonic() >= deadline:
-                    raise TimeoutError(f"等了 {wait:.0f} 秒，{NAMES.get(name, name)}还在被别的进程使用") from None
+                    raise TimeoutError(f"等了 {wait:.0f} 秒，{NAMES.get(name, name)}还在被别的进程使用")
                 if not told:
                     print(f"{NAMES.get(name, name)}正在被别的进程使用，排队等待……", file=sys.stderr, flush=True)
                     told = True
@@ -63,7 +67,7 @@ def machine_lock(name: str, wait: float = WAIT):
             yield
         finally:
             _held[name] = 0
-            fcntl.flock(handle, fcntl.LOCK_UN)
+            fcntl.flock(taken, fcntl.LOCK_UN)
 
 
 def main() -> None:

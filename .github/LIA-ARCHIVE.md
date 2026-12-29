@@ -24,7 +24,7 @@ python3 scripts/archive/batch.py docs/路径/页面.md 结果文件夹 键=网�
 
 联网优先直连，连不上才走代理，`archive.py` 会自动换。查 Internet Archive 时不要几个进程同时猛查，会被断开连接。
 
-几个会话可以同时运行 `archive.py`。浏览器窗口、archive.today 的标签页和 Zotero 都只有一份，脚本用 `scripts/archive/machine_lock.py` 自动排队。agent-browser 里始终在同一个专用标签页（`ggame-archive-tab`）里跳转，不会盖掉别的标签页，也不会每次都把窗口抢到前台。archive.today 的快照会核对原网址，对不上时不采用，并以错误退出；存成验证页、出错页的也不采用，正文差得多时会提醒。在脚本以外手动操作 `ggame-archive` 窗口时也要排队，把要执行的命令写进一个脚本再运行：
+几个会话可以同时运行 `archive.py`。浏览器窗口和 Zotero 都只有一份，archive.today 最多同时开三个标签页，脚本用 `scripts/archive/machine_lock.py` 自动排队。几个标签页都要人机验证时，只有一个会通知，通过后其它的自动重新打开。agent-browser 里始终在同一个专用标签页（`ggame-archive-tab`）里跳转，不会盖掉别的标签页，也不会每次都把窗口抢到前台。archive.today 的快照会核对原网址，对不上时不采用，并以错误退出；存成验证页、出错页的也不采用，正文差得多时会提醒。在脚本以外手动操作 `ggame-archive` 窗口时也要排队，把要执行的命令写进一个脚本再运行：
 
 ```sh
 python3 scripts/archive/machine_lock.py browser -- 命令 参数…

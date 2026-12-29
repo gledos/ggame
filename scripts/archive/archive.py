@@ -670,6 +670,9 @@ def chrome_pid() -> str:
     raise RuntimeError("Chrome 没有打开，请先打开平时用的 Chrome")
 
 
+AT_TABS = 3  # archive.today 最多同时存几条，再多容易被它限制
+
+
 class ChromeTab:
     """Lia 平时用的 Chrome 里的一个后台标签页，用完关掉，不动别的标签页，也不抢前台。
 
@@ -679,7 +682,7 @@ class ChromeTab:
     """
 
     def __enter__(self) -> ChromeTab:
-        self._lock = machine_lock("chrome")
+        self._lock = machine_lock("chrome", slots=AT_TABS)
         self._lock.__enter__()
         try:
             self._pid = chrome_pid()
@@ -770,7 +773,12 @@ def check_at_content(original: str, saved: str) -> str:
 
 def at_wait(tab: ChromeTab, deadline: float) -> tuple[str, dict, bool]:
     """等到出现存档页，返回 (网址, 网页内容, 是不是新存的)。没有存档页时内容是空的。"""
-    notified = made = False
+    with contextlib.ExitStack() as captcha:
+        return _at_wait(tab, deadline, captcha)
+
+
+def _at_wait(tab: ChromeTab, deadline: float, captcha: contextlib.ExitStack) -> tuple[str, dict, bool]:
+    notified = made = queued = False
     last, steady, misread = None, 0, 0
     while time.time() < deadline:
         time.sleep(3)
@@ -784,12 +792,24 @@ def at_wait(tab: ChromeTab, deadline: float) -> tuple[str, dict, bool]:
             continue
         host = urllib.parse.urlsplit(current).hostname
         if title == host or re.match("Just a moment|请稍候", title):  # 人机验证页的标题只有域名
+            if not queued:  # 几个标签页同时要验证时，只让一个去通知，通过后其它的重新打开就行
+                started = time.monotonic()
+                captcha.enter_context(machine_lock("captcha"))
+                queued, waited = True, time.monotonic() - started
+                if waited > 1:
+                    deadline += waited
+                    last, steady = None, 0
+                    tab.open(current)
+                    continue
             if not notified:
                 tab.show()
                 notify("请在 Chrome 里完成 archive.today 的人机验证")
                 log("archive.today 要求人机验证，等你在 Chrome 的标签页里完成……")
                 notified = True
             continue
+        if queued:
+            captcha.close()
+            queued = False
         if not AT_SNAPSHOT.fullmatch(current):
             if steady < 3:  # 可能还要跳转
                 continue
