@@ -96,13 +96,15 @@ class Channel(unittest.TestCase):
         self.browser.assert_not_called()
         self.assertTrue(channel_queue.every()[0]["file"].endswith("题.pdf"))
 
-    def test_preview_then_send_then_footnote(self):
+    def test_dry_run_sends_nothing(self):
         self.queue()
-        with self.assertRaisesRegex(SystemExit, "还没有预览"):
-            self.telegram(URL)
         self.telegram(URL, "--dry-run")
         self.send.assert_not_called()
         self.assertIn("单页文件：", self.out.getvalue())
+        self.assertEqual(len(channel_queue.every()), 1)
+
+    def test_send_then_footnote(self):
+        self.queue()
         self.telegram(URL)
         post = self.send.call_args.args[1]
         self.assertEqual((post.title, post.author, [p.name for p in post.files]), ("题", "甲", ["题.html"]))

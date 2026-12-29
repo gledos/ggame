@@ -121,14 +121,13 @@ uv run scripts/archive/telegram.py 原网址
 
 ```sh
 uv run scripts/archive/telegram.py --queue
-uv run scripts/archive/telegram.py 原网址 --dry-run
 uv run scripts/archive/telegram.py 原网址
 uv run scripts/archive/telegram.py 原网址 --discard
 ```
 
 +   下表的网站照常发正文和图片，其它网站发单页 HTML 文件或 PDF。
 +   单页文件先用没登录的会话存，存不成就用登录后打开的那份。露出账号名没关系，不用检查。
-+   清单里的必须先 `--dry-run`，把标题、网址和单页文件给 Lia 看，同意后才发。不用看图，也不用检查号码、IP、账号名。
++   清单里的直接发，不用先预览，也不用问 Lia。缺作者、日期时用 `--author`、`--date` 补上。
 +   发完会把消息网址写进 Zotero 和条目的脚注。中途断了就重跑同一条命令，不会重复发。
 
 脚注仍链接原网址，在参照日期后写「[Telegram 转存](消息网址)」，和其它存档链接并列。因为漏图列入的，会接在已有的存档链接后面。待发清单以外的，要手动写。

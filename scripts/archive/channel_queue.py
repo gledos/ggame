@@ -19,7 +19,7 @@ def place(url: str) -> Path:
 
 
 def add(url: str, info: dict, body: bytes = b"", suffix: str = ".html") -> dict:
-    """列入待发。同一网址重新列入时换掉旧的，也要重新预览。"""
+    """列入待发。同一网址重新列入时换掉旧的。"""
     drop(url)
     folder = place(url)
     folder.mkdir(parents=True)
@@ -27,7 +27,7 @@ def add(url: str, info: dict, body: bytes = b"", suffix: str = ".html") -> dict:
     if body:
         name = (re.sub(r'[\\/:*?"<>|\s]+', "_", info.get("title", "")).strip("._")[:60] or "网页") + suffix
         (folder / name).write_bytes(body)
-    write({"url": url, "file": name, "previewed": False, **info})
+    write({"url": url, "file": name, **info})
     return read(folder)
 
 

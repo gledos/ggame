@@ -145,7 +145,7 @@ def queue_for_channel(source: Source, page: Path) -> None:
     info = {"title": source.title, "author": source.author, "date": source.date, "key": source.key, "page": str(page.resolve()), "why": source.lost}
     channel_queue.add(source.url, info, body, kind if body else "")
     source.notes.append("已列入 ggame Archive 频道待发" + ("" if body else f"（没有单页文件：{kind}）")
-                        + f"，先预览给 Lia 看：uv run scripts/archive/telegram.py '{source.url}' --dry-run")
+                        + f"，直接发：uv run scripts/archive/telegram.py '{source.url}'")
 
 
 # ---------------------------------------------------------------- 元数据与 Zotero

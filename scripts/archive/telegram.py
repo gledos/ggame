@@ -11,7 +11,7 @@
 小红书只认带 xsec_token 的链接（App 或网页上复制的完整链接），登录也打不开不带参数的。发到频道的网址会去掉这些参数。
 小红书不用 Lia 的账号，也不读它的 Cookie：它警告过第三方脚本。知乎、NGA 需要登录，运行时从本机 Chrome 读取这个网站的 Cookie，钥匙串会询问；Cookie 不写文件、不显示。
 两种网络存档都没存成的来源由 archive.py 列入待发清单（--queue 列出，--discard 去掉）。上面列的网站照常发正文和图片，
-其它网站发没登录时存下的单页文件。清单里的要先 --dry-run 给 Lia 看过才能发，发完自动写进 Zotero 和条目的脚注。
+其它网站发没登录时存下的单页文件。发完自动写进 Zotero 和条目的脚注。
 
 各网站怎么整理网址、取正文，写在 site_rules/，一个网站一个文件；其它网站用 parsehub（parsehub_post.py）。
 
@@ -410,7 +410,7 @@ def main() -> None:
         return
     if args.queue:
         for item in channel_queue.every():
-            print(f"{'已预览' if item['previewed'] else '未预览'}\t{item['title'] or '（无标题）'}\t{item['url']}\t{item['file'] or '没有单页文件'}\t{item.get('why') or '网络存档没存成'}")
+            print(f"{item['title'] or '（无标题）'}\t{item['url']}\t{item['file'] or '没有单页文件'}\t{item.get('why') or '网络存档没存成'}")
         return
     if not args.url:
         parser.error("要写原网址")
@@ -423,8 +423,6 @@ def main() -> None:
         if item:
             finish(item, old)
         return
-    if item and not item["previewed"] and not args.dry_run:
-        fail("这一条还没有预览。先加 --dry-run，给 Lia 看过、同意了再发。")
     if why := site_rules.problem(args.url):
         fail(why)
     with tempfile.TemporaryDirectory(prefix="ggame-telegram-") as folder:
@@ -442,10 +440,8 @@ def main() -> None:
         if not (post.author and post.date):
             print("注意：没有取到作者或日期，正式发送前核对原网页，用 --author、--date 补上。")
         if args.dry_run:
-            if item:
-                channel_queue.write(item | {"previewed": True})
-                if item["file"] and post.files == [Path(item["file"])]:
-                    print(f"单页文件：{item['file']}\n开头：{page_words(post.files[0])[:200]}")
+            if item and item["file"] and post.files == [Path(item["file"])]:
+                print(f"单页文件：{item['file']}\n开头：{page_words(post.files[0])[:200]}")
             print("只预览，没有发送。")
             return
         bot = open_bot()
