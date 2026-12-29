@@ -41,3 +41,4 @@ developer.huawei.com/consumer/cn/doc	否	可	华为开发者文档，Internet Ar
 36kr.com	否	可	36氪，Internet Archive 2026 年抓到的多半是验证页，少数有正文（2026-12-29 查 60 份的大小，打开两份）；Archive Today 能存
 kotaku.com	否	可	自动登记：Internet Archive 连着 3 个网址存坏，HTTP Error 403: Forbidden（2026-12-29）
 t.bilibili.com	否	否	哔哩哔哩动态，Internet Archive 抓到 412（两个网址）；动态用 telegram.py 转存（2026-12-29）
+imgur.com	否	可	Internet Archive 存不了；Archive Today 能存到图片，存完要打开看图在不在（2026-12-29）
