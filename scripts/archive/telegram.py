@@ -579,7 +579,7 @@ def finish(item: dict, link: str) -> None:
     if item["key"]:
         footnote.open_zotero()
         zot.add_link(item["key"], footnote.TELEGRAM, link)
-    if line := footnote.add_telegram(Path(item["page"]), item["url"], link):
+    if line := footnote.add_telegram(Path(item["page"]), item["url"], link, beside=bool(item.get("why"))):
         print(f"已写进 {item['page']}：\n{line}")
     else:
         print(f"条目里没有找到可以自动改的脚注，在参照日期后手动加上：[{footnote.TELEGRAM}]({link})")
@@ -875,7 +875,7 @@ def main() -> None:
         return
     if args.queue:
         for item in channel_queue.every():
-            print(f"{'已预览' if item['previewed'] else '未预览'}\t{item['title'] or '（无标题）'}\t{item['url']}\t{item['file'] or '没有单页文件'}")
+            print(f"{'已预览' if item['previewed'] else '未预览'}\t{item['title'] or '（无标题）'}\t{item['url']}\t{item['file'] or '没有单页文件'}\t{item.get('why') or '网络存档没存成'}")
         return
     if not args.url:
         parser.error("要写原网址")

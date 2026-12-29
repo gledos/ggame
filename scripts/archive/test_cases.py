@@ -12,6 +12,7 @@ from unittest.mock import MagicMock, patch
 
 import archive
 import download
+from metadata import clean_author
 
 TEXT = "这是一段正文，写了活动时间和处理结果。" * 10
 
@@ -43,6 +44,49 @@ class Cases(unittest.TestCase):
         qwen = MagicMock()
         self.assertEqual(archive.verify(None, page("条目不存在"), "text/html", qwen).status, "incomplete")
         self.assertEqual(archive.verify(page("条目不存在"), page("条目不存在"), "text/html", qwen).status, "ok")  # --fresh 要存提示页
+
+    def test_soft_404_written_in_the_body(self):
+        body = page("国家新闻出版署", "").replace(b"<body>", "<body><h1>很抱歉，您访问的页面不存在或已删除！</h1>".encode())
+        self.assertTrue(archive.looks_gone(body))
+        self.assertFalse(archive.looks_gone(page("新闻", TEXT + "原帖已删除。")))
+
+    def test_junk_original_does_not_reject_an_old_copy(self):
+        qwen = MagicMock()
+        qwen.ask.return_value = {"complete": True, "reason": "有正文"}
+        junk = page("新闻", "来源：某科技 作者：某人 编辑：某某 浏览：加载中 休闲娱乐 综合热点资讯 单机游戏下载 好物推荐 游戏联运平台入口 更多精彩内容请看首页推荐栏目")
+        self.assertEqual(archive.verify(junk, page("新闻", TEXT), "text/html", qwen).status, "ok")
+
+    def meta(self, url, html, qwen=None):
+        source = archive.Source(url)
+        source.body, source.content_type = html.encode(), "text/html"
+        archive.guess_metadata(source, qwen)
+        return source
+
+    def test_page_build_time_is_not_the_date(self):
+        head = '<html><head><title>通知</title><meta name="others" content="页面生成时间 2026-08-11 09:41:54"><script src="/a.js?t=20260811094154"></script>'
+        url = "https://www.gov.cn/zhengce/202308/content_1.htm"
+        self.assertEqual(self.meta(url, f"{head}</head><body><p>{TEXT}</p></body></html>").date, "")
+        self.assertEqual(self.meta(url, f'{head}<meta name="firstpublishedtime" content="2023-08-11-16:23:00"></head><body><p>{TEXT}</p></body></html>').date, "2023-08-11")
+
+    def test_wechat_note_has_no_title(self):
+        note = "今天的事情没有想到会发展到这个程度，很多陌生人来表示支持。" * 5
+        source = self.meta("https://mp.weixin.qq.com/s/x", f"<html><head><title></title><meta property=\"og:title\" content=\"{note}\\n\\n第二段\"></head>"
+                           "<body><a href='https://mp.weixin.qq.com'>微信扫一扫</a><script>a={nick_name: '某号',\n round_head_img: ''}</script></body></html>")
+        self.assertEqual((source.title, source.author), (note[:60] + "……", "某号"))
+        self.assertIn("第二段", archive.page_text(source.body))
+
+    def test_site_name_is_not_a_title(self):
+        html = f"<html><head><title>Reddit</title></head><body><p>{TEXT}</p></body></html>"
+        self.assertNotEqual(self.meta("https://www.reddit.com/r/a/comments/1/some_post", html).title, "Reddit")
+        head = html.replace("</head>", '<meta property="og:title" content="r/a - 某个帖子"></head>')
+        self.assertEqual(self.meta("https://www.reddit.com/r/a/comments/1/some_post", head).title, "某个帖子")
+        self.assertEqual(self.meta("https://www.reddit.com/", html).title, "Reddit")
+
+    def test_names_that_are_not_authors(self):
+        for name, wanted in (("责任编辑：甲", ""), ("作者：甲", "甲"), ("编辑部", "编辑部")):
+            self.assertEqual(clean_author(name), wanted)
+        steam = self.meta("https://store.steampowered.com/app/1/", '<html><head><meta property="og:title" content="Save 70% on Game IV on Steam"></head><body></body></html>')
+        self.assertEqual(steam.title, "Game IV on Steam")
 
     def test_missing_domain_only_looks_for_old_copies(self):
         source = archive.Source("https://no.example/a")

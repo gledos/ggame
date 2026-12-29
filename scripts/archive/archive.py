@@ -14,13 +14,14 @@
    比较正文时拿不准的，交给本机常驻的 Qwen 服务判断。
 2. 没有合用的旧快照，才用 Internet Archive 的 Save Page Now API 存档（密钥在 .secrets/ia-s3.env），存完同样核对。
 3. 都不行时，在虚拟屏幕里提交到 archive.today（原网页已经 4xx 时不提交）。
-   两样都没存成的，另存一份没登录的单页文件，列入 ggame Archive 频道的待发清单，由 telegram.py 发。
+   两样都没存成，或者漏了图的，另存一份没登录的单页文件，列入 ggame Archive 频道的待发清单，由 telegram.py 发。
 4. 在 Zotero 的 ggame_mac/<页面路径> 建条目，加本地快照和存档链接。
 5. 打印脚注。
 
 各步的代码：
     download.py          直连、代理和重试
     capture.py           用 Chrome 打开网页，存成单页文件
+    images.py            截存前加载图片，存完查漏图
     judge.py             看网页是正文、验证页、失效提示还是空壳
     internet_archive.py  查旧快照、提交、取回
     archive_today.py     看同域名近期能不能存，再提交、重试
@@ -55,8 +56,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import footnote as footnote_mod  # noqa: E402
 import box  # noqa: E402
 import channel_queue  # noqa: E402
+import images  # noqa: E402
 from capture import browser_fetch, headless_fetch, public_page  # noqa: E402
-from internet_archive import (ExcludedFromWayback, SnapshotUnreachable, fetch_new_snapshot, ia_existing, ia_raw, ia_save,  # noqa: E402
+from internet_archive import (ExcludedFromWayback, SnapshotUnreachable, fetch_new_snapshot, ia_existing, ia_raw, ia_save, lost_images,  # noqa: E402
                               tweet_snapshots, tweet_time, TWEET_URL)
 from verify import Qwen, Verdict, verify  # noqa: E402
 from archive_today import ArchiveMismatch, CaptchaNeeded, at_old_note, at_save  # noqa: E402
@@ -65,7 +67,7 @@ from judge import (bilibili_video, coverage, is_pdf, is_shell, looks_blocked, lo
                    )
 import sites  # noqa: E402
 from sites import SiteRefused  # noqa: E402
-from metadata import clean_author, decode_html, fallback_title, guessed_from_domain, is_domain, is_site_itself, missing_fields, site_from_title, url_date
+from metadata import clean_author, decode_html, fallback_title, guessed_from_domain, is_domain, is_site_itself, missing_fields, published_date, site_from_title, url_date
 import zotero_local as zot  # noqa: E402
 from chrome import ChromeError  # noqa: E402
 from machine_lock import machine_lock  # noqa: E402
@@ -129,7 +131,7 @@ def public_copy(source: Source) -> tuple[bytes, str]:
 
 
 def queue_for_channel(source: Source, page: Path) -> None:
-    """两种网络存档都没存成的，列入频道待发清单。发不发由 Lia 看过再定。"""
+    """两种网络存档都没存成的，或者漏了图的，列入频道待发清单。发不发由 Lia 看过再定。"""
     if source.dead and not source.body:
         return
     log(f"另存可以公开的单页文件：{source.url}")
@@ -137,7 +139,7 @@ def queue_for_channel(source: Source, page: Path) -> None:
     if not body and not channel_queue.site_name(source.url):
         source.notes.append(f"没有可以发到频道的单页文件：{kind}")
         return
-    info = {"title": source.title, "author": source.author, "date": source.date, "key": source.key, "page": str(page.resolve())}
+    info = {"title": source.title, "author": source.author, "date": source.date, "key": source.key, "page": str(page.resolve()), "why": source.lost}
     channel_queue.add(source.url, info, body, kind if body else "")
     source.notes.append("已列入 ggame Archive 频道待发" + ("" if body else f"（没有单页文件：{kind}）")
                         + f"，先预览给 Lia 看：uv run scripts/archive/telegram.py '{source.url}' --dry-run")
@@ -163,6 +165,8 @@ class Source:
     dead: bool = False  # 原网址返回 404 或 410
     plain: bool = False  # body 是不带账号直接下载的，可以公开
     key: str = ""
+    snapshot: bytes = b""  # Internet Archive 那份快照的网页
+    lost: str = ""  # 网络存档漏了图，写明是哪一边、几张
 
 
 def site_metadata(source: Source, html: str) -> None:
@@ -202,8 +206,12 @@ def site_metadata(source: Source, html: str) -> None:
         posted = re.search(r'\bid="?authorposton\d+"?[^>]*>(?:\s|&nbsp;|<[^>]*>|发表于|發表於)*?(?:<span title="|(?=\d))(\d{4})-(\d\d?)-(\d\d?)', html)
         source.author = source.author or (unescape(poster[1]).strip() if poster else "")
         source.date = source.date or (f"{posted[1]}-{int(posted[2]):02}-{int(posted[3]):02}" if posted else "")
+    if host == "store.steampowered.com" and (title := re.search(r'<meta property="?og:title"? content="([^"]*)"', html)):
+        # 打折时标题前面会多一句「Save 70% on」
+        source.title = source.title or re.sub(r"^Save \d+% on |^立省 \d+%\s*[-–]?\s*", "", unescape(title[1])).strip()
     if host == "mp.weixin.qq.com":
-        nickname = re.search(r'var nickname = htmlDecode\("([^"]*)"\)', html)
+        nickname = (re.search(r'var nickname = htmlDecode\("([^"]+)"\)', html)
+                    or re.search(r"\bnick_name: '([^'\\]+)',\s*round_head_img", html))
         created = re.search(r'var ct = "(\d{9,11})"', html)
         title = re.search(r'<meta property="og:title" content="([^"]*)"', html)
         source.author = source.author or (nickname.group(1) if nickname else "")
@@ -211,7 +219,8 @@ def site_metadata(source: Source, html: str) -> None:
         if created and not source.date:
             stamp = dt.datetime.fromtimestamp(int(created.group(1)), dt.timezone(dt.timedelta(hours=8)))
             source.date = stamp.date().isoformat()
-        source.title = source.title or (title.group(1) if title else "")
+        text = unescape(title.group(1)).split("\\n")[0].strip() if title else ""
+        source.title = source.title or (text if len(text) <= 100 else text[:60] + "……")  # 短文没有标题，这里是全文
 
 
 def date_in_page(date: str, url: str, html: str) -> bool:
@@ -223,6 +232,8 @@ def date_in_page(date: str, url: str, html: str) -> bool:
     y, m, d = day.year, day.month, day.day
     # 指向别的网页的链接，网址里的日期是那一页的
     html = re.sub(r"""(<a\b[^>]*?\bhref=)("[^"]*"|'[^']*'|[^\s>"']+)""", lambda m: m[0] if comparable_url(m[2].strip("\"'")) == comparable_url(url) else m[1], html, flags=re.I | re.S)
+    # 网站重新生成网页的时间，和样式、脚本网址里的版本号，都不是发布日期
+    html = re.sub(r"页面生成时间[^\"'<>]*|\?[a-z]*=?\d{8,14}(?=[\"'\s>])", "", html)
     html = re.sub(r"[\u4e00-\u9fff][AB]\d(?:\.[AB]\d)*-\d{8}", "", html)  # 页脚的经营许可证号，如「粤B2-20180425」
     if re.search(rf"(?<!\d){y}\s?(?:[-/.]|年)\s?0?{m}\s?(?:[-/.]|月)\s?0?{d}(?!\d)|(?<!\d){y}{m:02}{d:02}(?!\d)", url + "\n" + html):
         return True
@@ -248,18 +259,28 @@ def guess_metadata(source: Source, qwen: Qwen | None) -> None:
         domain = ""  # 只读到域名时先留着，找不到网站名再用
         meta = trafilatura.extract_metadata(html)
         if meta:
-            source.title = source.title or (meta.title or "")
-            source.author = source.author or clean_author(meta.author or "")
+            if re.search(r"<title\b[^>]*>\s*[^<\s]|og:title", html):  # 都没有时，识别库会拿「相关视频」之类的小标题凑数
+                found = meta.title or ""
+                address = urllib.parse.urlsplit(source.url)
+                if address.path not in ("", "/") and found.lower() in (address.hostname or "").lower().split("."):
+                    # 识别库把站名「Reddit」当成了内页的标题，改看网页头部写的
+                    head = re.search(r'\bproperty="?og:title"? content="([^"]+)"', html)
+                    found = unescape(head[1]).strip() if head else ""
+                if (address.hostname or "").endswith("reddit.com"):
+                    found = re.sub(r"^r/\w+ - ", "", found)
+                source.title = source.title or found
+            if not re.search(r"://(?:www\.)?zhihu\.com/question/", source.url):  # 读到的是某个答主，还带着头衔和「关注」
+                source.author = source.author or clean_author(meta.author or "")
             found = meta.sitename or ""
             if "Comsenz" in found:
                 found = ""  # 论坛程序的版权行
             if is_domain(found, source.url) or guessed_from_domain(found, source.url, html):
                 domain, found = found, site_from_title(html, source.title)
             source.site = source.site or found
-            source.date = source.date or url_date(source.url)
+            source.date = source.date or url_date(source.url) or published_date(html)
             if not source.date and meta.date and date_in_page(meta.date, source.url, html):
                 source.date = meta.date
-        if qwen and not (source.author and source.site and source.date) and qwen.available():
+        if qwen and not (source.title and source.author and source.site and source.date) and qwen.available():
             try:
                 answer = qwen.ask(
                     "从网页正文开头提取引用信息，只回答 JSON：{\"title\": \"\", \"author\": \"\", \"site\": \"\", \"date\": \"YYYY-MM-DD\"}。"
@@ -391,8 +412,12 @@ def reuse_snapshot(source: Source, candidates: list[str], qwen: Qwen, reason: st
     都没有对上、又有取不到的，用其中最老的一份并注明待核对：Internet Archive 忙的时候存新的也核对不了。
     unchecked=False 时没核对过的不采用，只在提示里列出。"""
     queue, retried, unreachable = [(url, False) for url in candidates], False, []
+    deadline = time.monotonic() + 90  # Internet Archive 忙的时候每份都要等到超时，不值得一直等
     while queue:
         existing, again = queue.pop(0)
+        if time.monotonic() > deadline:
+            unreachable.append(existing)
+            continue
         if again and not retried:
             time.sleep(15)
             retried = True
@@ -409,10 +434,11 @@ def reuse_snapshot(source: Source, candidates: list[str], qwen: Qwen, reason: st
         verdict = verify(source.body, snapshot, snap_type or source.content_type, qwen)
         if verdict.status not in statuses:
             continue
+        source.snapshot = snapshot
         source.ia, source.verdict = existing, Verdict(verdict.status, reason + verdict.reason)
         source.notes.append(f"沿用已有的快照：{existing}")
-        if source.body is None:
-            source.body, source.content_type = snapshot, snap_type
+        if source.body is None or is_shell(source.body, source.content_type):
+            source.body, source.content_type = snapshot, snap_type  # 手上的没有正文，标题也常不全
         return True
     if unreachable and not unchecked:
         source.notes.append(f"Internet Archive 有旧快照，但暂时取不到，没有核对，过一会儿打开看一下：{unreachable[0]}")
@@ -487,6 +513,7 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
                 log(f"Internet Archive 存新快照：{source.url}")
                 source.ia = ia_save(source.url, keys)
                 snapshot, snap_type = fetch_new_snapshot(source.ia)
+                source.snapshot = snapshot
                 source.verdict = verify(source.body, snapshot, snap_type or source.content_type, qwen)
                 # 快照明明有长篇正文却对不上，多半是手上的原文不对，不能怪网站
                 full = "正文覆盖" in source.verdict.reason and len(normalize(page_text(snapshot))) > 1000
@@ -519,7 +546,9 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
         try:
             log(f"archive.today：{source.url}")
             original = "" if gone or not source.body or is_pdf(source.body, source.content_type) else page_text(source.body)
-            source.at = at_save(source.url, original, source.notes, fresh=fresh and not gone, existing_only=gone)
+            source.at = at_save(source.url, original, source.notes, fresh=fresh and not gone, existing_only=gone, lost=(lost := []))
+            if lost and not source.ia:
+                source.lost = f"archive.today 漏了 {lost[0]} 张图"
         except CaptchaNeeded:
             raise
         except ArchiveMismatch as error:
@@ -527,6 +556,14 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
             source.notes.append(f"archive.today {error}")
         except (RuntimeError, OSError, subprocess.TimeoutExpired) as error:
             source.notes.append(f"archive.today 失败：{error}")
+    if source.ia and source.snapshot[:5] != b"%PDF-":
+        missing, seen = lost_images(source.ia, source.snapshot, new=source.ia not in existing) if source.snapshot else (0, 0)
+        if missing:
+            source.lost = f"Internet Archive 漏了图：抽查 {seen} 张，缺 {missing} 张"
+    if source.lost:
+        source.notes.append(source.lost)
+    if source.body and not source.plain and (missing := images.missing_in(source.body)):
+        source.notes.append(f"本地副本也有 {missing} 张图没存下来，打开看一下")
     if not source.ia and not source.at:
         if at_blocked and not submit:
             source.notes.append(f"两种网络存档都不提交，只存进 Zotero；{at_old_note(source.url)}")
@@ -535,9 +572,11 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
 
 
 def channel_step(source: Source, page: Path, skip_at: bool) -> None:
-    """存成了就从频道待发清单里移走；两样都没存成就列入。"""
+    """存成了就从频道待发清单里移走；两样都没存成，或者漏了图，就列入。"""
     policy = footnote_mod.archive_policy(source.url)
-    if source.ia or source.at:
+    if source.lost:
+        queue_for_channel(source, page)
+    elif source.ia or source.at:
         channel_queue.drop(source.url)
     elif "略" not in policy and (not skip_at or policy[1] == "否"):  # --skip-at 时还没试过 archive.today，不算没存成
         queue_for_channel(source, page)

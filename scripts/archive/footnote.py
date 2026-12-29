@@ -229,9 +229,10 @@ def only_telegram(links: list[str]) -> bool:
     return all(link.startswith(f"[{TELEGRAM}]") for link in links)
 
 
-def add_telegram(page: Path, url: str, link: str) -> str:
+def add_telegram(page: Path, url: str, link: str, beside: bool = False) -> str:
     """把频道的消息网址写进页面里这个来源的脚注，返回改好的那几行；没有可以改的返回空。
-    只改括号里只有参照日期的：已经有别的存档链接的，由人决定怎么写。"""
+    只改括号里只有参照日期的：已经有别的存档链接的，由人决定怎么写。
+    beside=True（网络存档漏了图，频道补一份）时，写在已有的存档链接后面。"""
     if not page.is_file():
         return ""
     text, changed = page.read_text(encoding="utf-8"), []
@@ -241,7 +242,8 @@ def add_telegram(page: Path, url: str, link: str) -> str:
         first = re.search(r"\]\((\S+?)(?: \"[^\"]+\")?\)", match[0])
         if not first or first[1] not in forms:
             return match[0]
-        line = re.sub(r"([（(]参照 [\d-]+)([）)])", lambda m: f"{m[1]}, [{TELEGRAM}]({md_url(link)}){m[2]}", match[0], count=1)
+        others = r"(?:, \[[^\]]+\]\([^)\s]+\))*" if beside and f"[{TELEGRAM}]" not in match[0] else ""
+        line = re.sub(rf"([（(]参照 [\d-]+{others})([）)])", lambda m: f"{m[1]}, [{TELEGRAM}]({md_url(link)}){m[2]}", match[0], count=1)
         if line != match[0]:
             changed.append(line)
         return line
