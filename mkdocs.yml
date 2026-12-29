@@ -365,30 +365,6 @@ extra:
   - icon: material/rss
     link: /feed_rss_updated.xml
     name: 订阅更新（RSS）
-  analytics:
-    provider: google
-    property: G-6NFWGJL748
-  consent:
-    cookies:
-      github:
-        name: GitHub
-        checked: true
-      analytics:
-        name: Google Analytics
-        checked: true
-      custom:
-        name: Google AdSense
-        checked: true
-    title: Cookie 设置
-    description: >-
-      ggame 使用 Cookie 实现 Google 广告、分析和 GitHub 连接功能，请根据情况选择允许或拒绝这些 Cookie。<br>
-      （同意后再拒绝，不会删除 Cookie，只会阻止连接与运行第三方 JavaScript 资源。如果在意，仍需手动清理 Cookie）<br>
-      完成设置后，也可以在网站底部的「更改 Cookie 设置」重新调整。
-    actions:
-      - accept
-      - reject
-      - manage
-
 extra_css:
 - "css/home.css"
 - "css/credits.css"            # 致谢页的卡片墙
@@ -412,7 +388,7 @@ extra_javascript:
 - js/settings.js               # 阅读设置对话框
 - js/tag-facets.js            # 标签的分面筛选，标签页和板块首页的条目清单共用
 - js/category-listing.js       # 板块首页的条目清单：排序、标签筛选、显示更多
-- js/consent.js
+- js/live.js
 - js/sidebar-wrap.js
 - js/nav-lazy.js               # 侧栏导航按需补全、就地展开文件夹（数据在 site/nav/）
 - js/heimu.js                  # 黑幕：点击揭开、再点盖上（样式在 css/transition.css）
@@ -439,11 +415,11 @@ extra_javascript:
 
 copyright: >
   由 gledos Lia green 创作的内容，如果没有另外声明，均为 CC0 许可协议。<br>
-  本站使用 <a href="https://zensical.org/">Zensical</a> 生成，由 Cloudflare 托管。用到的开源项目见 <a href="/mkdocs/致谢.html">致谢</a>。<br>
-  <a class="gg-consent-link" href="#__consent">更改 Cookie 设置</a>
+  本站使用 <a href="https://zensical.org/">Zensical</a> 生成，由 Cloudflare 托管。用到的开源项目见 <a href="/mkdocs/致谢.html">致谢</a>。
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 试过但没有采用的设置
+# extra.analytics 和 extra.consent 已停用。取消 Google 统计与广告，仓库计数改由本站提供。
 #
 # 以下是迁移到 Zensical 之前，在 MkDocs / Material 上试用插件和扩展留下的记录，
 # 保留在这里备查，不参与构建。要重新启用某一项，把它移回上面对应的位置。
