@@ -11,6 +11,9 @@
 小红书只认带 xsec_token 的链接（App 或网页上复制的完整链接），登录也打不开不带参数的。只有普通链接时加
 --search 笔记标题，脚本搜索后从结果里找出同一条笔记的完整链接。发到频道的网址会去掉这些参数。
 知乎、NGA 和小红书搜索需要登录，运行时从本机 Chrome 读取这个网站的 Cookie，钥匙串会询问；Cookie 不写文件、不显示。
+两种网络存档都没存成的来源由 archive.py 列入待发清单（--queue 列出，--discard 去掉）。上面列的网站照常发正文和图片，
+其它网站发没登录时存下的单页文件。清单里的要先 --dry-run 给 Lia 看过才能发，发完自动写进 Zotero 和条目的脚注。
+
 小红书搜索用正式版 Chrome 的无窗口临时会话：agent-browser 的测试版 Chrome 不信任小红书的证书（2026-12-28）。
 
 本机设置（主文件夹 .secrets/telegram.env）：
@@ -39,6 +42,9 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import channel_queue  # noqa: E402
+import footnote  # noqa: E402
+import zotero_local as zot  # noqa: E402
 from chrome import ChromeError, direct, headless_page, read_cookies  # noqa: E402
 from machine_lock import machine_lock  # noqa: E402
 
@@ -68,10 +74,6 @@ COLUMN = re.compile(r"https?://(?:www\.)?bilibili\.com/read/(?:mobile/)?cv(\d+)"
 NGA = re.compile(r"https?://(?:[\w-]+\.)?(?:nga\.cn|nga\.178\.com|ngabbs\.com|ngacn\.cc)/read\.php\?(?:.*&)?(pid|tid)=(\d+)")
 # 手机号、身份证号。命中就停下，不把号码打印出来。
 PRIVATE = re.compile(r"(?<!\d)(?:1[3-9]\d{9}|\d{17}[\dXx])(?!\d)")
-SITES = {"xiaohongshu.com": "小红书", "xhslink.com": "小红书", "rednote.com": "小红书", "weibo.com": "微博", "weibo.cn": "微博",
-         "zhihu.com": "知乎", "x.com": "X", "twitter.com": "Twitter", "douyin.com": "抖音", "bilibili.com": "哔哩哔哩",
-         "weixin.qq.com": "微信", "douban.com": "豆瓣", "tieba.baidu.com": "百度贴吧", "coolapk.com": "酷安", "nga.cn": "NGA", "facebook.com": "Facebook", "threads.com": "Threads",
-         "toutiao.com": "今日头条", "bgm.tv": "Bangumi", "bangumi.tv": "Bangumi", "youtube.com": "YouTube", "instagram.com": "Instagram"}
 
 
 @dataclass
@@ -117,7 +119,7 @@ def on_site(url: str, domain: str) -> bool:
 
 
 def site_name(url: str) -> str:
-    return next((name for domain, name in SITES.items() if on_site(url, domain)), host_of(url).removeprefix("www."))
+    return channel_queue.site_name(url) or host_of(url).removeprefix("www.")
 
 
 def public_url(url: str) -> str:
@@ -541,6 +543,51 @@ def parser_for(url: str):
     return parse_with_parsehub
 
 
+# ---------------------------------------------------------------- 待发清单
+
+
+def queued(url: str) -> dict | None:
+    return next((item for item in channel_queue.every() if url == item["url"] or public_url(url) == public_url(item["url"])), None)
+
+
+def page_words(path: Path) -> str:
+    """单页文件里看得到的全部文字，用来查号码和预览；不是网页时返回空。"""
+    if path.suffix != ".html":
+        return ""
+    body = re.sub(r"(?is)<(script|style|svg|head)\b.*?</\1>|<!--.*?-->", " ", path.read_text(encoding="utf-8", errors="replace"))
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", body))).strip()
+
+
+def page_post(item: dict) -> Post:
+    return Post(public_url(item["url"]), item["title"], item["author"], item["date"], files=[Path(item["file"])],
+                notes=["附件是网页当时的样子，下载后用浏览器打开"])
+
+
+def parse(url: str, item: dict | None, folder: Path) -> Post:
+    """认识的网站取正文和图片；不认识的，或没有取到时，用清单里的单页文件。"""
+    if item and item["file"] and not channel_queue.site_name(url):
+        return page_post(item)
+    try:
+        return parser_for(url)(url, folder)
+    except SystemExit as error:
+        if not item or not item["file"]:
+            raise
+        print(f"{error}\n改用单页文件。")
+        return page_post(item)
+
+
+def finish(item: dict, link: str) -> None:
+    """发完以后：把消息网址写进 Zotero 和条目的脚注，再从清单里移走。中途失败时重跑同一条命令，会从这里接着做。"""
+    if item["key"]:
+        footnote.open_zotero()
+        zot.add_link(item["key"], footnote.TELEGRAM, link)
+    if line := footnote.add_telegram(Path(item["page"]), item["url"], link):
+        print(f"已写进 {item['page']}：\n{line}")
+    else:
+        print(f"条目里没有找到可以自动改的脚注，在参照日期后手动加上：[{footnote.TELEGRAM}]({link})")
+    channel_queue.drop(item["url"])
+
+
 # ---------------------------------------------------------------- 排版
 
 
@@ -815,6 +862,8 @@ def main() -> None:
     parser.add_argument("--force", action="store_true", help="发过也再发一次")
     parser.add_argument("--preview", action="store_true", help="这个网站以前没有链接预览，也再试一次")
     parser.add_argument("--retry-previews", action="store_true", help="只重试还没有链接预览的消息，不用写网址")
+    parser.add_argument("--queue", action="store_true", help="列出两种网络存档都没存成、等着发的来源")
+    parser.add_argument("--discard", action="store_true", help="这个网址不发了，从待发清单里去掉")
     parser.add_argument("--background", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--allow-numbers", action="store_true", help="已看过，正文里像手机号、证件号的数字可以公开")
     args = parser.parse_args()
@@ -827,17 +876,30 @@ def main() -> None:
             retry_previews(open_bot())
         print(f"还在等预览的：{len(read_json(PENDING))} 条")
         return
+    if args.queue:
+        for item in channel_queue.every():
+            print(f"{'已预览' if item['previewed'] else '未预览'}\t{item['title'] or '（无标题）'}\t{item['url']}\t{item['file'] or '没有单页文件'}")
+        return
     if not args.url:
         parser.error("要写原网址")
+    item = queued(args.url)
+    if args.discard:
+        print("已去掉" if item and channel_queue.drop(item["url"]) else "待发清单里没有这个网址")
+        return
     if not args.dry_run and not args.force and (old := read_json(LEDGER).get(public_url(args.url))):
         print(f"已经存过：{old}")
+        if item:
+            finish(item, old)
         return
+    if item and not item["previewed"] and not args.dry_run:
+        fail("这一条还没有预览。先加 --dry-run，给 Lia 看过、同意了再发。")
     if needs_token(args.url):
         if not args.search:
             fail("小红书要用带 xsec_token 的完整链接；只有普通链接时加 --search 笔记标题。")
         args.url = search_note(args.url, args.search)
     with tempfile.TemporaryDirectory(prefix="ggame-telegram-") as folder:
-        post = parser_for(args.url)(args.url, Path(folder))
+        post = parse(args.url, item, Path(folder))
+        words = " ".join(page_words(path) for path in post.files)
         for name in ("title", "author", "date"):
             if getattr(args, name) is not None:
                 setattr(post, name, getattr(args, name))
@@ -850,9 +912,13 @@ def main() -> None:
             print(f"注意：{note}")
         if not (post.author and post.date):
             print("注意：没有取到作者或日期，正式发送前核对原网页，用 --author、--date 补上。")
-        if not args.allow_numbers and PRIVATE.search(f"{post.title}\n{post.text}"):
+        if not args.allow_numbers and PRIVATE.search(f"{post.title}\n{post.text}\n{words}"):
             fail("正文里有像手机号或证件号的数字，没有发送。看过确认可以公开时加 --allow-numbers。")
         if args.dry_run:
+            if item:
+                channel_queue.write(item | {"previewed": True})
+                if item["file"] and post.files == [Path(item["file"])]:
+                    print(f"单页文件：{item['file']}\n开头：{words[:200]}")
             print("只预览，没有发送。")
             return
         bot = open_bot()
@@ -861,6 +927,8 @@ def main() -> None:
             ledger = read_json(LEDGER)
             if not args.force and (old := ledger.get(post.url)):
                 print(f"已经存过：{old}")
+                if item:
+                    finish(item, old)
                 return
             shown = len(post.notes)
             first = send(bot, post, saved)
@@ -880,6 +948,8 @@ def main() -> None:
     for note in post.notes:
         print(f"注意：{note}")
     print(f"Telegram 转存：{link}")
+    if item:
+        finish(item, link)
 
 
 if __name__ == "__main__":

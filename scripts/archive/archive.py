@@ -13,9 +13,8 @@
 1. 下载原网页，先查 Internet Archive 已有的快照，从最老的查起，正文对得上就直接沿用，不再存新的（要存当天的样子时加 --fresh）。
    比较正文时拿不准的，交给本机常驻的 Qwen 服务判断。
 2. 没有合用的旧快照，才用 Internet Archive 的 Save Page Now API 存档（密钥在 .secrets/ia-s3.env），存完同样核对。
-3. 都不行时，在 Lia 平时用的 Chrome 里开一个后台标签页，提交到 archive.today
-   （原网页已经 4xx 时不提交）；
-   遇到人机验证会发通知，等你在窗口里完成。
+3. 都不行时，在虚拟屏幕里提交到 archive.today（原网页已经 4xx 时不提交）。
+   两样都没存成的，另存一份没登录的单页文件，列入 ggame Archive 频道的待发清单，由 telegram.py 发。
 4. 在 Zotero 的 ggame_mac/<页面路径> 建条目，加本地快照和存档链接。
 5. 打印脚注。
 
@@ -53,6 +52,7 @@ import trafilatura
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import footnote as footnote_mod  # noqa: E402
 import box  # noqa: E402
+import channel_queue  # noqa: E402
 from box import SCREEN, BoxTab  # noqa: E402
 import sites  # noqa: E402
 from metadata import clean_author, decode_html, fallback_title, guessed_from_domain, is_domain, is_site_itself, missing_fields, site_from_title, url_date
@@ -298,13 +298,13 @@ SINGLEFILE_OPTIONS = {
 }
 
 
-def singlefile_snapshot(tab: BrowserTab | HeadlessTab) -> bytes:
+def singlefile_snapshot(tab: BrowserTab | HeadlessTab, **options) -> bytes:
     """把标签页里的网页用 SingleFile 存成单个 HTML 文件；做不到时返回空。"""
     library = AB_EXTENSIONS[1] / "lib" / "single-file.js"
     if not library.exists():
         return b""
     script = (library.read_text(encoding="utf-8") + "\n;(async () => (await singlefile.getPageData("
-              + json.dumps(SINGLEFILE_OPTIONS) + ")).content)()")
+              + json.dumps(SINGLEFILE_OPTIONS | options) + ")).content)()")
     try:
         content = tab.eval(script, timeout=300)
     except (OSError, RuntimeError, subprocess.TimeoutExpired):
@@ -332,6 +332,71 @@ def headless_fetch(url: str) -> bytes:
         if not looks_blocked(body) and len(normalize(page_text(body))) >= 50:
             return body
     return b""
+
+
+def still_page(body: bytes) -> bytes:
+    """去掉脚本，免得它跳去验证页或改掉正文；滚动到才加载的图片改成马上加载。"""
+    body = re.sub(rb"(?is)<script\b.*?</script\s*>|<meta[^>]+http-equiv=[\"']?refresh[^>]*>", b"", body)
+
+    def eager(match: re.Match) -> bytes:
+        tag = re.sub(rb"(?i)\sloading=[\"']?lazy[\"']?", b"", match[0])
+        if real := re.search(rb"(?i)\sdata-(?:src|original|lazy-src)=([\"'])(.+?)\1", tag):
+            tag = re.sub(rb"(?i)\ssrc=([\"']).*?\1", b"", tag)
+            tag = tag[:4] + b' src="' + real[2] + b'"' + tag[4:]
+        return tag
+
+    return re.sub(rb"(?i)<img\b[^>]*>", eager, body)
+
+
+def public_page(url: str, body: bytes = b"", content_type: str = "") -> bytes:
+    """用没登录的会话打开网页，存成单个 HTML 文件。给了 body 就显示它，不再向网站要网页，只另取图片和样式。"""
+    with headless_page(embed=True) as page:
+        if body:
+            shown = still_page(body)
+            page.route(lambda link: link.split("#")[0] == ascii_url(url).split("#")[0],
+                       lambda route: route.fulfill(status=200, body=shown, headers={"Content-Type": content_type or "text/html"}))
+        tab = HeadlessTab(page)
+        tab.open(ascii_url(url))
+        return singlefile_snapshot(tab, insertSingleFileComment=False)  # 注释里有存档时间和时区
+
+
+def public_copy(source: Source) -> tuple[bytes, str]:
+    """可以公开的单页文件和扩展名；没有时返回空内容和原因。
+
+    手上的 source.body 可能是登录后打开的，里面有账号名、头像，所以另开一个没登录的会话重新存。
+    这样被网站拦住、而 body 是不带账号直接下载的，就用 body。"""
+    if source.body and is_pdf(source.body, source.content_type):
+        return source.body, ".pdf"  # PDF 都是不带账号直接下载的
+    original, why = page_text(source.body) if source.body else "", ""
+    for again in (False, True) if source.body and source.plain else (False,):
+        try:
+            body = public_page(source.url, source.body, source.content_type) if again else public_page(source.url)
+        except (OSError, RuntimeError) as error:
+            why = f"没登录的会话打不开（{error if isinstance(error, ChromeError) else type(error).__name__}）"
+            continue
+        text = page_text(body) if body else ""
+        if not body or looks_blocked(body) or len(normalize(text)) < 50:
+            why = "没登录时看不到正文"
+        elif original and coverage(original, text) < 0.6:
+            why = "没登录时看到的和存下的原文对不上"
+        else:
+            return body, ".html"
+    return b"", why
+
+
+def queue_for_channel(source: Source, page: Path) -> None:
+    """两种网络存档都没存成的，列入频道待发清单。发不发由 Lia 看过再定。"""
+    if source.dead and not source.body:
+        return
+    log(f"另存可以公开的单页文件：{source.url}")
+    body, kind = public_copy(source)
+    if not body and not channel_queue.site_name(source.url):
+        source.notes.append(f"没有可以发到频道的单页文件：{kind}")
+        return
+    info = {"title": source.title, "author": source.author, "date": source.date, "key": source.key, "page": str(page.resolve())}
+    channel_queue.add(source.url, info, body, kind if body else "")
+    source.notes.append("已列入 ggame Archive 频道待发" + ("" if body else f"（没有单页文件：{kind}）")
+                        + f"，先预览给 Lia 看：uv run scripts/archive/telegram.py '{source.url}' --dry-run")
 
 
 def browser_fetch(url: str) -> bytes:
@@ -421,7 +486,7 @@ def ia_save(url: str, keys: dict) -> str:
             return f"https://web.archive.org/web/{status['timestamp']}/{ascii_url(status.get('original_url') or url)}"
         if status.get("status") == "error":
             reason = str(status.get("message") or status.get("status_ext"))
-            busy = re.search(r"job failed|try again|limit|too many|overload", reason, re.I)  # 是 Internet Archive 自己的问题
+            busy = sites.BUSY.search(reason)
             raise (RuntimeError if busy else SiteRefused)(f"Internet Archive 存档出错：{reason}")
     raise RuntimeError("Internet Archive 存档超时（5 分钟）。")
 
@@ -719,9 +784,20 @@ def at_mementos(url: str) -> list[str]:
             re.findall(r'<([^>]+)>;\s*rel="[^"]*\bmemento\b[^"]*"', body.decode("utf-8", "replace"))]
 
 
-def at_wait(tab: BoxTab, deadline: float) -> tuple[str, dict, bool]:
-    """等到出现存档页，返回 (网址, 网页内容, 是不是新存的)。没有存档页时内容是空的。"""
-    made = False
+def at_refused(progress: str, url: str) -> int:
+    """进度页（/wip/）列着每个请求的状态码。原网址最后一次得到 401、403、412、451 之类时返回状态码，否则返回 0。"""
+    text = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", progress)))
+    codes = [int(m[1]) for m in re.finditer(r"\b([1-5]\d\d) \S+/\S+ \d+ GET (\S+)", text) if comparable_url(m[2]) == comparable_url(url)]
+    return codes[-1] if codes and 400 <= codes[-1] < 500 and codes[-1] not in (404, 408, 410, 429) else 0
+
+
+AT_REFUSED_WAIT = 90  # 有的验证页过一会儿自己放行，被拒绝后再等这么久（秒）
+
+
+def at_wait(tab: BoxTab, deadline: float, url: str = "") -> tuple[str, dict, bool]:
+    """等到出现存档页，返回 (网址, 网页内容, 是不是新存的)。没有存档页时内容是空的。
+    原网址一直拒绝 archive.today 时抛出 SiteRefused，不用等到超时。"""
+    made, polls, refused_at = False, 0, 0.0
     last, steady, misread = None, 0, 0
     while time.time() < deadline:
         time.sleep(1)
@@ -730,6 +806,12 @@ def at_wait(tab: BoxTab, deadline: float) -> tuple[str, dict, bool]:
         last = now
         if "/wip/" in current:
             made = True
+            polls += 1
+            if url and polls % 15 == 0:
+                code = at_refused(tab.html(), url)
+                refused_at = (refused_at or time.time()) if code else 0.0
+                if code and time.time() - refused_at >= AT_REFUSED_WAIT:
+                    raise SiteRefused(f"原网站拒绝了 archive.today（HTTP {code}）")
             continue
         if loading or current == "about:blank" or not steady:
             continue
@@ -776,7 +858,11 @@ def at_save(url: str, original: str = "", notes: list[str] | None = None, fresh:
     with BoxTab() as tab:
         deadline = time.time() + 900
         tab.open(f"{AT_HOME}newest/{url}" if existing_only else f"{AT_HOME}submit/?url={quoted}")
-        current, page, made = at_wait(tab, deadline)
+        try:
+            current, page, made = at_wait(tab, deadline, url)
+        except SiteRefused as error:
+            sites.remember("at", url, False, str(error))
+            raise
         if not page.get("s") and page.get("old") and not existing_only:
             tab.open(page["old"][0])  # 列出了已有的存档：打开最新的那份
             current, page, _ = at_wait(tab, deadline)
@@ -834,6 +920,7 @@ class Source:
     notes: list[str] = field(default_factory=list)
     mismatch: bool = False
     dead: bool = False  # 原网址返回 404 或 410
+    plain: bool = False  # body 是不带账号直接下载的，可以公开
     key: str = ""
 
 
@@ -1009,6 +1096,7 @@ def download_original(source: Source, window: bool = False) -> bool:
     gone = refused = False
     try:
         source.body, source.content_type = fetch(source.url)
+        source.plain = True
     except OSError as error:
         code = error.code if isinstance(error, urllib.error.HTTPError) else 0
         # 401、403 多半是拦截脚本（Cloudflare 的验证页也是 403），网页还在，换浏览器打开
@@ -1020,6 +1108,7 @@ def download_original(source: Source, window: bool = False) -> bool:
             source.notes.append(f"原网页下载失败：{error}")
     if refused or (source.body is not None and not is_pdf(source.body, source.content_type) and looks_blocked(source.body)):
         log(f"原网页拦截了脚本下载，改用 Chrome 打开：{source.url}")
+        source.plain = False
         try:
             rendered = headless_fetch(source.url)
             if not rendered and window:
@@ -1183,6 +1272,15 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
             source.notes.append("两种网络存档都没有成功；只存进 Zotero")
 
 
+def channel_step(source: Source, page: Path, skip_at: bool) -> None:
+    """存成了就从频道待发清单里移走；两样都没存成就列入。"""
+    policy = footnote_mod.archive_policy(source.url)
+    if source.ia or source.at:
+        channel_queue.drop(source.url)
+    elif "略" not in policy and (not skip_at or policy[1] == "否"):  # --skip-at 时还没试过 archive.today，不算没存成
+        queue_for_channel(source, page)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="存档一个脚注来源，存进 Zotero，并生成脚注。")
     parser.add_argument("url", help="来源的原网址")
@@ -1239,6 +1337,9 @@ def main() -> None:
             collection = zot.ensure_collection(folder)
             for source in [main_source, *attachments]:
                 source.key = save_to_zotero(source, collection, accessed)
+        if not args.zotero_only:
+            for source in [main_source, *attachments]:
+                channel_step(source, args.page, args.skip_at)
 
     print(f"Zotero 文件夹：{folder}")
     for source in [main_source, *attachments]:

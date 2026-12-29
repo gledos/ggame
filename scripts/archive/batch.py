@@ -15,6 +15,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import box
+import channel_queue
 
 SCRIPT = Path(__file__).resolve().with_name("archive.py")
 FOOTNOTE = re.compile(r"^\[\^[^\]]+\]: .*$", re.M)
@@ -59,6 +60,8 @@ def main() -> None:
         for done in as_completed([pool.submit(archive, page, folder, *job) for job in jobs]):
             print(done.result(), flush=True)
             blocked = blocked or done.result().endswith(CAPTCHA)
+    if waiting := channel_queue.every():
+        print(f"频道待发清单里有 {len(waiting)} 条：uv run scripts/archive/telegram.py --queue")
     if blocked:
         print(f"请在对话里告诉 Lia 打开 {box.SCREEN} 点一次验证，同时在后台加 --wait 重跑这条命令")
         sys.exit(3)

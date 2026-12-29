@@ -76,15 +76,18 @@ def read_cookies(hosts: tuple[str, ...], profile: str = "Default") -> list[dict]
 
 
 @contextlib.contextmanager
-def headless_page(cookies: list[dict] = ()):
-    """打开一个无窗口临时会话，给出它的网页。"""
+def headless_page(cookies: list[dict] = (), embed: bool = False):
+    """打开一个无窗口临时会话，给出它的网页。
+    embed：关掉跨域限制，让 SingleFile 能把别的域名上的图片存进文件。只能用于不带账号的会话。"""
+    if embed and cookies:
+        raise ValueError("带账号的会话不能关掉跨域限制")
     from playwright.sync_api import Error, sync_playwright
 
     try:
         with direct(), sync_playwright() as play:
-            browser = play.chromium.launch(channel="chrome", headless=True)
+            browser = play.chromium.launch(channel="chrome", headless=True, args=["--disable-web-security"] if embed else [])
             try:
-                context = browser.new_context(locale="zh-CN")
+                context = browser.new_context(locale="zh-CN", bypass_csp=embed)
                 if cookies:
                     context.add_cookies(list(cookies))
                 yield context.new_page()

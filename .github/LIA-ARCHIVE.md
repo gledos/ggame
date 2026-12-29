@@ -10,7 +10,8 @@
 2.  没有合用的旧快照，才用 Internet Archive 的 API 存新的。旧的、新的都要和原网页比较正文，确认不是验证页、登录页或空白页；拿不准时交给本机的 Qwen 服务判断。
 3.  两样都不行时，在虚拟屏幕里提交 archive.today（见下面的「虚拟屏幕」）。archive.today 已有旧快照时，和现在的正文对得上就沿用；对不上就存新的，并在提示里列出旧快照。原网页已经打不开时只找旧快照。
 4.  在 Zotero 建文件夹和条目，加本地快照（网页或 PDF）和存档链接。
-5.  打印脚注。
+5.  两种网络存档都没存成时，列入 ggame Archive 频道的待发清单（见「Telegram 转存」）。
+6.  打印脚注。
 
 检测结果、网站首页这类会变的网页，要引用当天的样子时加 `--fresh`，跳过旧快照直接存新的，对 archive.today 也有效。输出提示「旧快照和现在的网页对不上」时，看引用的是哪个时候的内容，引用旧内容就改用旧快照。提示「暂时取不到，没有核对正文」时，是 Internet Archive 正忙，脚注先用着，交稿前打开那份快照核对一次。文章后来更新过、要引用的正是更新的部分时，先看沿用的旧快照里有没有那一段，没有就加 `--fresh`。
 
@@ -70,7 +71,7 @@ uv run scripts/archive/archive.py 原网址 --page docs/game/Minecraft.md --zote
     以后不再尝试。只有一种存不了时，也记下来，注明是哪一种（例如 YouTube 只用 Internet Archive，视频文件由它在后台慢慢存）。
 +   清单中的「否」只表示现在存不了、不提交新的。以前存的可能有正文，也可能是空壳，要看具体网页，所以 Internet Archive 的旧快照每次都会找，核对过才用。archive.today 的旧快照用 `archive.today/timemap/网址` 查，不开浏览器也不用验证；标「否」时只在提示里列出来，要打开看过再用。
 +   清单按域名匹配，子域名也算；只有一部分存不了时可以写到路径，例如 `example.com/search`。几行都符合时用写得最细的一行，与先后无关。
-+   存不了的网站由脚本自己发现，不用等人登记。每次新存的结果都记在 `~/.local/share/ggame-archive/site-results.jsonl`，几个会话共用。同一网站连着两个不同网址存坏（以前存成过的要三个），就不再往那一边提交：Internet Archive 只找旧快照，archive.today 跳过。存好一次就重新计算，30 天后也会再试，加 `--fresh` 可以强制提交。断网、超时、对方太忙和原网页已经不在的不算。
++   存不了的网站由脚本自己发现，不用等人登记。每次新存的结果都记在 `~/.local/share/ggame-archive/site-results.jsonl`，几个会话共用。同一网站连着两个不同网址存坏（以前存成过的要三个），就不再往那一边提交：Internet Archive 只找旧快照，archive.today 跳过。存好一次就重新计算，30 天后也会再试，加 `--fresh` 可以强制提交。原网站拒绝 archive.today 时，从进度页的状态码看出来，一分半钟后放弃并记下，不等到超时。断网、超时、对方太忙和原网页已经不在的不算。
 +   `python3 scripts/archive/sites.py` 列出已经停手的网站。加 `--write` 把坏满三个网址的写进清单，一批存完后运行一次，和条目一起提交。清单里写明能存的网站不会被自动推翻。
 +   输出每行开头是已用的秒数，觉得慢时看停在哪一步。
 +   排查旧快照时发现整个网站存不了，直接登记，不用另列清单给 Lia。
@@ -95,7 +96,21 @@ uv run scripts/archive/telegram.py 原网址
 +   知乎、NGA 和小红书搜索用本机 Chrome 的登录状态，钥匙串会询问。请求算在 Lia 的账号上，一次存一条，不要批量跑。
 +   单个文件最大 50 MB，超过的不上传，消息里会注明。
 
-脚注仍链接原网址，在参照日期后写「[Telegram 转存](消息网址)」，和其它存档链接并列。`footnote.py` 还不会自动加，要手动写。
+**待发清单**：两种网络存档都没存成的来源，`archive.py` 会自动列入，放在 `~/.local/share/ggame-archive/channel/`。加了 `--skip-at`、还没试过 archive.today 的不列，后来存成的自动移走。
+
+```sh
+uv run scripts/archive/telegram.py --queue
+uv run scripts/archive/telegram.py 原网址 --dry-run
+uv run scripts/archive/telegram.py 原网址
+uv run scripts/archive/telegram.py 原网址 --discard
+```
+
++   下表的网站照常发正文和图片，其它网站发单页 HTML 文件或 PDF。
++   单页文件由没登录的会话另存一份，不用 Zotero 里那份：那份可能是登录后打开的，带着账号名和头像。没登录时看不到正文的，不生成单页文件。
++   清单里的必须先 `--dry-run`，把标题、网址和单页文件给 Lia 看，同意后才发。注意网页上有没有显示访客的地区或 IP。
++   发完会把消息网址写进 Zotero 和条目的脚注。中途断了就重跑同一条命令，不会重复发。
+
+脚注仍链接原网址，在参照日期后写「[Telegram 转存](消息网址)」，和其它存档链接并列。待发清单以外的，或脚注里已经有别的存档链接的，要手动写。
 
 各网站的情况（2026-12-28 用站内的链接试过）：
 
