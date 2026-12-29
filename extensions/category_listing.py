@@ -120,18 +120,34 @@ def entry_banner(meta, root=""):
             f'<img class="gg-entry__logo off-glb" loading="lazy" alt="" src="{assets}{logo}"{style}></div>')
 
 
-def entry_content(meta, title, root=""):
+def render_card(path, meta, folder, section=None):
+    """首页传入板块资料，板块清单则需要排序用的两个时间戳。"""
+    root = "" if section is not None else "../"
+    url = quote(path.relative_to(folder).with_suffix(".html").as_posix())
+    title = escape(str(meta.get("title_full") or meta.get("title") or path.stem))
     banner = entry_banner(meta, root)
-    if banner:
-        return banner, f'<span>{title}</span>', ""
-    return "", title, f'<p>{escape(str(meta.get("description") or ""))}</p>'
-
-
-def entry_tags(meta, root):
-    return "".join(
+    description = "" if banner else escape(str(meta.get("description") or ""))
+    tags = "".join(
         f'<a class="gg-tag-chip gg-tag-chip--dense" href="{root}tags.html#{tag_slug(tag)}">'
         f'{escape(str(tag))}</a>' for tag in meta.get("tags") or []
     )
+    label = ""
+    if section is not None:
+        date = escape(str(meta["date"]))
+        attrs = f'data-group="{escape(section.get("group", "other"))}"'
+        name = escape(section.get("title") or path.relative_to(folder).parts[0])
+        label = f'{section_icon(section)}{name}'
+    else:
+        date = escape(timestamp(meta["date"]))
+        created = escape(timestamp(meta.get("dateCreated") or meta["date"]))
+        attrs = f'data-date="{date}" data-created="{created}"'
+    day = date.replace("T", " ").partition(" ")[0]
+    summary = f'<p>{description}</p>' if description else ""
+    chips = f'<div class="post-tags">{tags}</div>' if tags else ""
+    return (f'<div class="blog-post" {attrs}>{banner}'
+            f'<h3><a href="{url}"><span>{title}</span></a></h3>{summary}'
+            f'<div class="gg-entry__footer"><small class="post-section">{label}'
+            f'<time datetime="{date}">{day}</time></small>{chips}</div></div>')
 
 
 def render_recent(limit):
@@ -145,23 +161,9 @@ def render_recent(limit):
             continue
         entries.append((str(meta["date"]), path, meta))
     entries.sort(key=lambda entry: entry[0], reverse=True)
-    cards = []
     info = sections()
-    for date, path, meta in entries[:limit]:
-        relative = path.relative_to(DOCS)
-        section_info = info.get(relative.parts[0], {})
-        section = escape(section_info.get("title") or relative.parts[0])
-        title = escape(str(meta.get("title_full") or meta.get("title") or path.stem))
-        url = quote(relative.with_suffix(".html").as_posix())
-        banner, title, desc = entry_content(meta, title)
-        icon = "" if banner else section_icon(section_info)
-        tags = f'<div class="post-tags">{entry_tags(meta, "")}</div>' if banner else ""
-        day = escape(date.partition("T")[0])
-        group = escape(section_info.get("group", "other"))
-        cards.append(f'<div class="blog-post" data-group="{group}">{banner}{icon}'
-                     f'<div class="gg-entry__body"><small class="post-section">{section}'
-                     f'<time datetime="{escape(date)}">{day}</time></small>'
-                     f'<h3><a href="{url}">{title}</a></h3>{desc}{tags}</div></div>')
+    cards = [render_card(path, meta, DOCS, info.get(path.relative_to(DOCS).parts[0], {}))
+             for _, path, meta in entries[:limit]]
     return ('<div class="category-listing recent-updates"><div data-blog-page="1">'
             + "".join(cards) + '</div></div>')
 
@@ -244,19 +246,7 @@ def render_listing(category):
     排序、筛选、显示更多在 js/category-listing.js。"""
     folder = DOCS / category
     entries = listed_entries(category)
-    cards = []
-    for path, meta in entries:
-        date = timestamp(meta["date"])
-        created = timestamp(meta.get("dateCreated") or meta["date"])
-        title = escape(str(meta.get("title_full") or meta.get("title") or path.stem))
-        url = quote(path.relative_to(folder).with_suffix(".html").as_posix())
-        tags = entry_tags(meta, "../")
-        banner, title, desc = entry_content(meta, title, "../")
-        cards.append(f'<div class="blog-post" data-date="{escape(date)}" data-created="{escape(created)}">'
-                     f'{banner}<div class="gg-entry__body">'
-                     f'<small class="post-section"><time datetime="{escape(date)}">{escape(date.partition(" ")[0])}</time></small>'
-                     f'<h3><a href="{url}">{title}</a></h3>{desc}'
-                     f'<div class="post-tags">{tags}</div></div></div>')
+    cards = [render_card(path, meta, folder) for path, meta in entries]
     button, panel = render_filter(entries)
     tools = ('<div class="gg-listing__tools"><div class="gg-button-group gg-button-group--s" role="group" aria-label="排序">'
              f'<button type="button" aria-pressed="true" data-gg-order="date">最近更新{ARROW}</button>'
