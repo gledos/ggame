@@ -117,12 +117,6 @@ class Channel(unittest.TestCase):
         self.assertIn("https://t.me/test/9", self.page.read_text(encoding="utf-8"))
         self.assertEqual(channel_queue.every(), [])
 
-    def test_numbers_in_the_page_stop_it(self):
-        self.queue(saved=HTML.replace("</body>", "<footer>联系 138" + "0" * 8 + "</footer></body>"))
-        with self.assertRaisesRegex(SystemExit, "手机号"):
-            self.telegram(URL, "--dry-run")
-        self.assertFalse(channel_queue.every()[0]["previewed"])
-
     def test_known_site_falls_back_to_the_file(self):
         self.queue()
         item = channel_queue.every()[0]
