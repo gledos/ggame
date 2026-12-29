@@ -579,7 +579,8 @@ def finish(item: dict, link: str) -> None:
     if item["key"]:
         footnote.open_zotero()
         zot.add_link(item["key"], footnote.TELEGRAM, link)
-    if line := footnote.add_telegram(Path(item["page"]), item["url"], link, beside=bool(item.get("why"))):
+    if line := next(filter(None, (footnote.add_telegram(Path(item["page"]), url, link, beside=bool(item.get("why")))
+                                  for url in dict.fromkeys((item["url"], public_url(item["url"]))))), ""):  # 脚注里的小红书网址不带访问参数
         print(f"已写进 {item['page']}：\n{line}")
     else:
         print(f"条目里没有找到可以自动改的脚注，在参照日期后手动加上：[{footnote.TELEGRAM}]({link})")

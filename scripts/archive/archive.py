@@ -148,6 +148,9 @@ def queue_for_channel(source: Source, page: Path) -> None:
 # ---------------------------------------------------------------- 元数据与 Zotero
 
 
+XHS_NOTE = re.compile(r"^https?://www\.xiaohongshu\.com/(?:explore|discovery/item)/([0-9a-f]{24})\b.*$")
+
+
 @dataclass
 class Source:
     url: str
@@ -167,6 +170,11 @@ class Source:
     key: str = ""
     snapshot: bytes = b""  # Internet Archive 那份快照的网页
     lost: str = ""  # 网络存档漏了图，写明是哪一边、几张
+
+    @property
+    def cited(self) -> str:
+        """写进 Zotero 和脚注的网址。小红书要带 xsec_token 才打得开，但那是临时的访问参数，不写进去。"""
+        return XHS_NOTE.sub(r"https://www.xiaohongshu.com/explore/\1", self.url)
 
 
 def site_metadata(source: Source, html: str) -> None:
@@ -193,6 +201,14 @@ def site_metadata(source: Source, html: str) -> None:
             source.author = source.author or head[1].strip()
             text = re.sub(r"\s*https?://t\.co/\S+", "", head[2] or "").strip()
             source.title = source.title or re.sub(r"\s+", " ", text if len(text) <= 60 else text[:60] + "……")
+    if note := XHS_NOTE.match(source.url):
+        # 笔记编号前 8 位是发布时间，网页上只写「昨天」「2 天前」；没有标题的笔记，og:title 是用制表符分段的全文
+        sent = dt.datetime.fromtimestamp(int(note[1][:8], 16), dt.timezone(dt.timedelta(hours=8)))
+        source.date = source.date or sent.date().isoformat()
+        source.site = source.site or "小红书"
+        if title := re.search(r'<meta property="?og:title"? content="([^"]*)"', html):
+            text = re.split(r"\s*[\t\n]\s*", re.sub(r"\s*- 小红书$", "", unescape(title[1])).strip())[0]
+            source.title = source.title or (text if len(text) <= 100 else text[:60] + "……")
     if message := re.search(r"^https?://t\.me/s/([^/?#]+)/(\d+)", source.url):
         # 频道页一次列出许多条消息，日期用网址里那一条的
         sent = re.search(rf'href="https://t\.me/{re.escape(message[1])}/{message[2]}"[^>]*>\s*<time datetime="([^"]+)"', html, re.I)
@@ -322,7 +338,7 @@ def zotero_folder(page: Path, override: str | None) -> str:
 
 
 def save_to_zotero(source: Source, collection: str, accessed: str, publisher_default: str = "") -> str:
-    existing = zot.find_item(collection, source.url)
+    existing = zot.find_item(collection, source.cited)
     pdf = bool(source.body and is_pdf(source.body, source.content_type))
     fields = {
         "title": source.title,
@@ -341,7 +357,7 @@ def save_to_zotero(source: Source, collection: str, accessed: str, publisher_def
                 zot.update_metadata(existing, changes)
                 source.notes.append("已补齐 Zotero 字段 " + "、".join(changes))
     else:
-        fields.update(itemType="document" if pdf else "webpage", url=source.url,
+        fields.update(itemType="document" if pdf else "webpage", url=source.cited,
                       accessDate=accessed, collections=[collection], tags=[{"tag": "ggame"}])
         fields["publisher" if pdf else "websiteTitle"] = source.site or publisher_default
         key = zot.create_item(fields)

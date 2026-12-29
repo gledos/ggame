@@ -103,6 +103,13 @@ class Cases(unittest.TestCase):
                 self.assertEqual(service.open.call_count, 2)
             good = reply('{"complete": true}')
 
+    def test_xiaohongshu_note(self):
+        address = "https://www.xiaohongshu.com/explore/6b2fed8c000000001600be6c"
+        source = archive.Source(address + "?xsec_token=AB=&xsec_source=pc_feed")
+        archive.site_metadata(source, '<meta property=og:title content="第一段 有空格 \t 第二段 - 小红书">')
+        self.assertEqual((source.title, source.date, source.site, source.cited), ("第一段 有空格", "2026-12-27", "小红书", address))
+        self.assertEqual(archive.Source("https://a.org/1?xsec_token=1").cited, "https://a.org/1?xsec_token=1")
+
     def test_missing_domain_only_looks_for_old_copies(self):
         source = archive.Source("https://no.example/a")
         with (patch.object(archive, "download_original", return_value=False), patch.object(archive, "ia_existing", return_value=[]),
