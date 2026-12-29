@@ -11,6 +11,7 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 import archive
+import sites
 from archive import Verdict
 
 URL = "https://example.org/news/1"
@@ -22,9 +23,13 @@ class ReuseSnapshot(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
-        results = patch.object(archive, "IA_RESULTS", Path(folder.name) / "ia-results.jsonl")
+        results = patch.object(sites, "RESULTS", Path(folder.name) / "site-results.jsonl")
         results.start()
         self.addCleanup(results.stop)
+
+    @staticmethod
+    def download(_source):
+        return False
 
     def run_process(self, existing, verdicts, save=NEW, failures=None, policy=("可", "可"), **options):
         """verdicts：快照网址 → 核对结论。"""
@@ -32,7 +37,7 @@ class ReuseSnapshot(unittest.TestCase):
         self.source.body, self.source.content_type = b"original", "text/html"
         raw = {archive.ia_raw(url): url for url in verdicts}
         with (redirect_stderr(io.StringIO()),
-              patch.object(archive, "download_original", return_value=False),
+              patch.object(archive, "download_original", side_effect=type(self).download),
               patch.object(archive.footnote_mod, "policy_entry", return_value=(*policy, "")),
               patch.object(archive, "ia_existing", side_effect=[existing]),
               patch.object(archive, "ia_save", side_effect=[save]) as self.save,
@@ -81,8 +86,8 @@ class ReuseSnapshot(unittest.TestCase):
         self.assertEqual(archive.verify(shell, old, "text/html", qwen).status, "uncertain")
 
     def test_site_that_keeps_failing_is_not_submitted(self):
-        archive.remember_ia("https://www.example.org/a", False)
-        archive.remember_ia("https://www.example.org/a", False)  # 同一网址只算一次
+        sites.remember("ia", "https://www.example.org/a", False, "空白")
+        sites.remember("ia", "https://www.example.org/a", False, "空白")  # 同一网址只算一次
         self.run_process([], {NEW: BAD})
         self.save.assert_called_once()  # 这次又存坏，凑满两个网址
         self.run_process([], {})
@@ -90,19 +95,63 @@ class ReuseSnapshot(unittest.TestCase):
         self.at.assert_called_once()
         self.run_process([], {NEW: OK}, fresh=True)  # --fresh 照样提交，存好了就重新算
         self.save.assert_called_once()
-        self.assertFalse(archive.ia_keeps_failing(URL))
+        self.assertEqual(sites.stopped("ia", URL), "")
+
+    def test_site_that_worked_before_needs_three(self):
+        sites.remember("ia", "https://example.org/ok", True)
+        for page, stopped in ("a", False), ("b", False), ("c", True):
+            sites.remember("ia", f"https://example.org/{page}", False, "空白")
+            self.assertEqual(bool(sites.stopped("ia", URL)), stopped)
+
+    def test_archive_today_stops_too(self):
+        for page in "ab":
+            sites.remember("at", f"https://example.org/{page}", False, "验证页")
+        self.run_process([], {NEW: BAD})
+        self.at.assert_not_called()
+
+    def test_refused_snapshot_is_not_retried(self):
+        """存下的就是 403：只取一次，记下来，不当成「存好了，暂时取不到」。"""
+        refused = archive.urllib.error.HTTPError(NEW, 403, "Forbidden", None, io.BytesIO(b"no"))
+        with patch.object(archive, "fetch", side_effect=refused) as fetch, patch.object(archive.time, "sleep"):
+            with self.assertRaises(archive.SiteRefused):
+                archive.fetch_new_snapshot(NEW)
+        self.assertEqual(fetch.call_count, 1)
+
+    def test_dead_page_is_not_submitted(self):
+        def dead(source):
+            source.body, source.dead = None, True
+            return True
+        with patch.object(ReuseSnapshot, "download", dead):
+            self.run_process([], {})
+        self.save.assert_not_called()
+        self.assertEqual(self.at.call_args.kwargs["existing_only"], True)
+        self.assertFalse(sites.RESULTS.exists())  # 网页没了，不能怪网站
+
+    def test_learned_sites_are_written_to_the_list(self):
+        for page in "abc":
+            sites.remember("ia", f"https://www.new.org/{page}", False, "空白")
+            sites.remember("ia", f"https://good.org/{page}", False, "空白")
+            sites.remember("at", f"https://old.org/{page}", False, "验证页")
+        names = Path(sites.RESULTS).with_name("names.txt")
+        names.write_text("# 说明\nold.org\t否\t可\t登录\ngood.org\t可\t否\t人工确认能存\n", encoding="utf-8")
+        with patch.object(archive.footnote_mod, "UNAVAILABLE", names):
+            self.assertEqual((len(sites.write()), sites.write()), (2, []))
+            self.assertEqual(archive.footnote_mod.archive_policy("https://www.new.org/x"), ("否", "可"))
+            self.assertEqual(archive.footnote_mod.archive_policy("https://other.new.org/x"), ("可", "可"))
+            self.assertEqual(sites.stopped("ia", "https://good.org/x"), "")
+            self.assertEqual(archive.footnote_mod.archive_policy("https://old.org/x"), ("否", "否"))
+
+    def test_old_failures_expire(self):
+        with patch.object(sites.time, "time", return_value=0):
+            for page in "ab":
+                sites.remember("ia", f"https://example.org/{page}", False)
+            self.assertTrue(sites.stopped("ia", URL))
+        self.assertEqual(sites.stopped("ia", URL), "")
 
     def test_coolapk_feed_uses_the_readable_mirror(self):
         for url in ("https://www.coolapk.com/feed/36285885", "https://coolapk1s.com/feed/36285885?shareKey=x"):
             self.assertEqual(archive.readable_url(url), "https://www.coolapk1s.com/feed/36285885")
         self.assertEqual(archive.readable_url("https://www.coolapk.com/apk/1"), "https://www.coolapk.com/apk/1")
-
-    def test_old_failures_expire(self):
-        with patch.object(archive.time, "time", return_value=0):
-            for page in "ab":
-                archive.remember_ia(f"https://example.org/{page}", False)
-            self.assertTrue(archive.ia_keeps_failing(URL))
-        self.assertFalse(archive.ia_keeps_failing(URL))
 
     def test_most_specific_entry_wins(self):
         with tempfile.TemporaryDirectory() as folder:
