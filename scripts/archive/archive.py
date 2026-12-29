@@ -27,14 +27,8 @@
 from __future__ import annotations
 
 import argparse
-import contextlib
 import datetime as dt
-import gzip
-import hashlib
-import json
-import os
 import re
-import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -52,16 +46,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import footnote as footnote_mod  # noqa: E402
 import box  # noqa: E402
 import channel_queue  # noqa: E402
+from capture import browser_fetch, headless_fetch, public_page  # noqa: E402
+from internet_archive import (ExcludedFromWayback, SnapshotUnreachable, fetch_new_snapshot, ia_existing, ia_raw, ia_save,  # noqa: E402
+                              tweet_snapshots, tweet_time, TWEET_URL)
+from verify import Qwen, Verdict, verify  # noqa: E402
 from archive_today import ArchiveMismatch, CaptchaNeeded, at_old_note, at_save  # noqa: E402
-from download import ascii_url, comparable_url, fetch, log, open_direct_first  # noqa: E402
-from judge import (BLOCK_MARKERS, bilibili_video, coverage, is_pdf, is_shell, looks_blocked, looks_gone, normalize, page_text,  # noqa: E402
-                   youtube_video)
+from download import comparable_url, fetch, log  # noqa: E402
+from judge import (bilibili_video, coverage, is_pdf, is_shell, looks_blocked, looks_gone, normalize, page_text,  # noqa: E402
+                   )
 import sites  # noqa: E402
 from sites import SiteRefused  # noqa: E402
 from metadata import clean_author, decode_html, fallback_title, guessed_from_domain, is_domain, is_site_itself, missing_fields, site_from_title, url_date
 import zotero_local as zot  # noqa: E402
-from chrome import ChromeError, HeadlessTab, cookie_hosts, headless_page, login_url, read_cookies  # noqa: E402
-from machine_lock import browser_env, machine_lock  # noqa: E402
+from chrome import ChromeError  # noqa: E402
+from machine_lock import machine_lock  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -79,12 +77,6 @@ def secrets_folder() -> Path:
 
 
 SECRETS = secrets_folder()
-LOCAL = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-AB_SESSION = "ggame-archive"
-AB_PROFILE = Path.home() / ".agent-browser" / "profiles" / "ggame-archive"
-# agent-browser 启动时加载的扩展（从 Chrome 网上应用店下载后解压）：Zotero Connector，以及 SingleFile。
-# SingleFile 的库也用来把网页存成单个 HTML 文件（图片、样式都内嵌），见 singlefile_snapshot()。
-AB_EXTENSIONS = [Path.home() / ".agent-browser" / "extensions" / name for name in ("zotero-connector", "singlefile")]
 
 
 def load_env(name: str) -> dict:
@@ -99,171 +91,7 @@ def load_env(name: str) -> dict:
     return out
 
 
-def notify(message: str) -> None:
-    subprocess.run(["osascript", "-e", f'display notification "{message}" with title "ggame 存档"'], capture_output=True)
-
-
-# ---------------------------------------------------------------- agent-browser 窗口
-
-
-def launch_options() -> list[str]:
-    """第一次启动 ggame-archive 窗口时用的参数：显示窗口，加载登录状态和扩展。"""
-    AB_PROFILE.mkdir(parents=True, exist_ok=True)
-    # 不用 agent-browser 的 --extension：它会加上 --disable-extensions-except，Lia 就不能在窗口里从商店安装别的扩展
-    extensions = ",".join(str(path) for path in AB_EXTENSIONS if (path / "manifest.json").exists())
-    return ["--headed", "--profile", str(AB_PROFILE), *(["--args", f"--load-extension={extensions}"] if extensions else [])]
-
-
-SITE_CHALLENGE_WAIT = 180  # 来源网页自己的人机验证最多等多久（秒）
-
-
-class BrowserTab:
-    """ggame-archive 窗口里存档专用的一个标签页。
-
-    窗口只有一个，「当前标签页」也只有一个：几个进程同时用，就会读到别人的网页。所以整个使用期间占着
-    machine_lock，只在专用标签页里操作，不动别的标签页。新开、关闭、切换标签页都会把窗口抢到前台，
-    所以这个标签页一直留着，每次在里面跳转，用完换成空白页；它被关掉了才重新开一个。
-    """
-
-    label = "ggame-archive-tab"
-
-    def __enter__(self) -> BrowserTab:
-        self._lock = machine_lock("browser")
-        self._lock.__enter__()
-        try:
-            if not any(t.get("label") == self.label for t in self._tabs()):
-                # 窗口已经开着时不再带启动参数：和原来的不同会重启浏览器，关掉 Lia 打开的网页
-                options = None if self._running() else launch_options()
-                self._command("tab", "new", "--label", self.label, "about:blank", options=options, timeout=120)
-                if not any(t.get("label") == self.label for t in self._tabs()):
-                    raise RuntimeError("agent-browser 没能打开新标签页")
-            self.open("about:blank")  # 上次可能中途退出，别把留下的网页当成这次的
-        except BaseException:
-            self._lock.__exit__(None, None, None)
-            raise
-        return self
-
-    def __exit__(self, *_exc) -> None:
-        try:
-            with contextlib.suppress(OSError, RuntimeError, subprocess.TimeoutExpired):
-                self.open("about:blank")
-        finally:
-            self._lock.__exit__(None, None, None)
-
-    def _command(self, *args: str, options: list[str] | None = None, stdin: str | None = None, timeout: int = 90):
-        result = subprocess.run(["agent-browser", "--session", AB_SESSION, "--json", *(options or []), *args],
-                                input=stdin, capture_output=True, text=True, timeout=timeout, env=browser_env())
-        try:
-            answer = json.loads(result.stdout)
-        except ValueError:
-            answer = {}
-        if not answer.get("success"):
-            raise RuntimeError(f"agent-browser {args[0]} 失败：{str(answer.get('error') or result.stderr or result.stdout)[:200]}")
-        return answer.get("data") or {}
-
-    @staticmethod
-    def _running() -> bool:
-        listed = subprocess.run(["agent-browser", "session", "list"], capture_output=True, text=True, timeout=30,
-                                env=browser_env()).stdout
-        return AB_SESSION in listed.split()
-
-    def _tabs(self) -> list[dict]:
-        if not self._running():  # 窗口没开时不要为了列标签页去启动它（那样会缺启动参数）
-            return []
-        return self._command("tab", "list").get("tabs") or []
-
-    def _switch(self, tab: str) -> None:
-        """切换到指定的标签页（编号或标签）；已经是当前标签页时什么都不做。"""
-        current = next((t for t in self._command("tab", "list").get("tabs") or [] if t.get("active")), {})
-        if tab not in (current.get("tabId"), current.get("label")):
-            self._command("tab", tab)
-
-    def command(self, *args: str, **kwargs):
-        """在自己的标签页里执行；当前标签页被别人切走时才切回来。
-
-        每次切换标签页都会把窗口抢到前台，所以已经在自己的标签页就不切换。
-        """
-        self._switch(self.label)
-        return self._command(*args, **kwargs)
-
-    def open(self, url: str) -> None:
-        self.command("open", ascii_url(url), timeout=120)
-
-    def url(self) -> str:
-        return self.command("get", "url").get("url", "")
-
-    def eval(self, js: str, timeout: int = 90):
-        return self.command("eval", "--stdin", stdin=js, timeout=timeout).get("result")
-
-
-SINGLEFILE_OPTIONS = {
-    "removeHiddenElements": True, "removeUnusedStyles": True, "removeUnusedFonts": True, "compressHTML": True,
-    "removeAlternativeFonts": True, "removeAlternativeMedias": True, "removeAlternativeImages": True,
-    "groupDuplicateImages": True, "loadDeferredImages": True, "loadDeferredImagesMaxIdleTime": 1500,
-    "blockScripts": True, "saveFavicon": True, "insertSingleFileComment": True, "insertMetaCSP": True,
-}
-
-
-def singlefile_snapshot(tab: BrowserTab | HeadlessTab, **options) -> bytes:
-    """把标签页里的网页用 SingleFile 存成单个 HTML 文件；做不到时返回空。"""
-    library = AB_EXTENSIONS[1] / "lib" / "single-file.js"
-    if not library.exists():
-        return b""
-    script = (library.read_text(encoding="utf-8") + "\n;(async () => (await singlefile.getPageData("
-              + json.dumps(SINGLEFILE_OPTIONS | options) + ")).content)()")
-    try:
-        content = tab.eval(script, timeout=300)
-    except (OSError, RuntimeError, subprocess.TimeoutExpired):
-        return b""
-    return content.encode() if isinstance(content, str) and content.startswith("<!DOCTYPE") else b""
-
-
-def headless_fetch(url: str) -> bytes:
-    """用无窗口的 Chrome 打开网页，存成单个 HTML 文件。先不带账号，被拦才带上那个网站的登录；还是不行就返回空。"""
-    url = login_url(url)
-    for login in (False, True):
-        try:
-            cookies = read_cookies(cookie_hosts(url)) if login else []
-            if login and not cookies:
-                break
-            with headless_page(cookies) as page:
-                tab = HeadlessTab(page)
-                tab.open(url)
-                if tab.eval("!!window._cf_chl_opt"):
-                    continue
-                body = singlefile_snapshot(tab) or page.content().encode()
-        except (OSError, RuntimeError, sqlite3.Error, subprocess.TimeoutExpired) as error:
-            log(f"  无窗口 Chrome 打不开：{error if isinstance(error, ChromeError) else type(error).__name__}")
-            continue
-        if not looks_blocked(body) and len(normalize(page_text(body))) >= 50:
-            return body
-    return b""
-
-
-def still_page(body: bytes) -> bytes:
-    """去掉脚本，免得它跳去验证页或改掉正文；滚动到才加载的图片改成马上加载。"""
-    body = re.sub(rb"(?is)<script\b.*?</script\s*>|<meta[^>]+http-equiv=[\"']?refresh[^>]*>", b"", body)
-
-    def eager(match: re.Match) -> bytes:
-        tag = re.sub(rb"(?i)\sloading=[\"']?lazy[\"']?", b"", match[0])
-        if real := re.search(rb"(?i)\sdata-(?:src|original|lazy-src)=([\"'])(.+?)\1", tag):
-            tag = re.sub(rb"(?i)\ssrc=([\"']).*?\1", b"", tag)
-            tag = tag[:4] + b' src="' + real[2] + b'"' + tag[4:]
-        return tag
-
-    return re.sub(rb"(?i)<img\b[^>]*>", eager, body)
-
-
-def public_page(url: str, body: bytes = b"", content_type: str = "") -> bytes:
-    """用没登录的会话打开网页，存成单个 HTML 文件。给了 body 就显示它，不再向网站要网页，只另取图片和样式。"""
-    with headless_page(embed=True) as page:
-        if body:
-            shown = still_page(body)
-            page.route(lambda link: link.split("#")[0] == ascii_url(url).split("#")[0],
-                       lambda route: route.fulfill(status=200, body=shown, headers={"Content-Type": content_type or "text/html"}))
-        tab = HeadlessTab(page)
-        tab.open(ascii_url(url))
-        return singlefile_snapshot(tab, insertSingleFileComment=False)  # 注释里有存档时间和时区
+# ---------------------------------------------------------------- 频道待发
 
 
 def public_copy(source: Source) -> tuple[bytes, str]:
@@ -304,262 +132,6 @@ def queue_for_channel(source: Source, page: Path) -> None:
     channel_queue.add(source.url, info, body, kind if body else "")
     source.notes.append("已列入 ggame Archive 频道待发" + ("" if body else f"（没有单页文件：{kind}）")
                         + f"，先预览给 Lia 看：uv run scripts/archive/telegram.py '{source.url}' --dry-run")
-
-
-def browser_fetch(url: str) -> bytes:
-    """用 agent-browser 的窗口打开网页，存成单个 HTML 文件（给拦截脚本下载、或要登录才能看的网站用）。"""
-    with BrowserTab() as tab:
-        tab.open(url)
-        time.sleep(4)
-        start, told = time.time(), False
-        while tab.eval("!!window._cf_chl_opt"):  # Cloudflare 验证页才有这个变量；标题随浏览器语言变，不能拿来认
-            waited = time.time() - start
-            if waited > SITE_CHALLENGE_WAIT:
-                raise RuntimeError("网页停在人机验证，没有等到人来完成")
-            if waited > 8 and not told:  # 有时几秒后自己放行，不用惊动人
-                notify("请在 agent-browser 的窗口里完成网页的人机验证")
-                log("  网页要求人机验证，等你在 agent-browser 的窗口里完成……")
-                told = True
-            time.sleep(3)
-        snapshot = singlefile_snapshot(tab)
-        if snapshot:
-            return snapshot
-        html = tab.eval("document.documentElement.outerHTML")
-        return f"<!DOCTYPE html>\n{html}".encode() if html else b""
-
-
-# ---------------------------------------------------------------- Internet Archive
-
-
-def ia_save(url: str, keys: dict) -> str:
-    """用 SPN2 API 存档，返回存档地址。"""
-    auth = {"Authorization": f"LOW {keys['IA_ACCESS_KEY']}:{keys['IA_SECRET_KEY']}", "Accept": "application/json"}
-    data = urllib.parse.urlencode({"url": url, "capture_all": "1", "skip_first_archive": "1"}).encode()
-    for attempt in range(3):
-        try:
-            request = urllib.request.Request("https://web.archive.org/save", data=data, headers=auth, method="POST")
-            with open_direct_first(request, 60, retry=False) as response:
-                job = json.load(response)
-            break
-        except OSError as error:
-            if attempt == 2:
-                raise RuntimeError(f"提交到 Internet Archive 失败：{error}") from error
-            time.sleep(10)
-    if not job.get("job_id"):
-        raise RuntimeError(f"Internet Archive 拒绝了提交：{job.get('message') or job}")
-    deadline = time.time() + 300  # 正常一两分钟；再等多半也存不成
-    while time.time() < deadline:
-        time.sleep(6)
-        try:
-            body, _ = fetch(f"https://web.archive.org/save/status/{job['job_id']}", auth, tries=2)
-        except OSError:
-            continue
-        status = json.loads(body)
-        if status.get("status") == "success":
-            return f"https://web.archive.org/web/{status['timestamp']}/{ascii_url(status.get('original_url') or url)}"
-        if status.get("status") == "error":
-            reason = str(status.get("message") or status.get("status_ext"))
-            busy = sites.BUSY.search(reason)
-            raise (RuntimeError if busy else SiteRefused)(f"Internet Archive 存档出错：{reason}")
-    raise RuntimeError("Internet Archive 存档超时（5 分钟）。")
-
-
-def ia_existing(url: str) -> list[str]:
-    """Internet Archive 里已有的快照，从旧到新。查询失败时当作没有。"""
-    query = urllib.parse.urlencode({"url": url, "output": "json", "filter": "statuscode:200",
-                                    "fl": "timestamp,original", "collapse": "digest"})
-    try:
-        body, _ = fetch(f"https://web.archive.org/cdx/search/cdx?{query}", tries=2, timeout=30)
-        rows = json.loads(body or b"[]")[1:]
-    except (OSError, ValueError) as error:
-        if isinstance(error, urllib.error.HTTPError) and error.code == 403:  # 查询接口只给 403，原因写在快照页上
-            try:
-                fetch(f"https://web.archive.org/web/2/{url}", tries=1, timeout=30)
-            except OSError as reason:
-                if excluded(reason):
-                    raise ExcludedFromWayback() from reason
-        log(f"  旧快照没查成，当作没有：{error}")
-        return []
-    return [f"https://web.archive.org/web/{t}/{ascii_url(o)}" for t, o in rows]
-
-
-# 2023年6月30日 起 Twitter 要求登录才能看推文，此后 Internet Archive 基本存不到推文正文。
-TWEET_ARCHIVABLE_BEFORE = 1688083200  # 2023-06-30 00:00 UTC
-TWEET_URL = re.compile(r"https?://(?:www\.|mobile\.)?(?:twitter|x)\.com/([^/?#]+)/status(?:es)?/(\d+)")
-
-
-def tweet_time(tweet_id: int) -> int:
-    """推文 ID（Snowflake）里的发布时间，Unix 秒。"""
-    return ((tweet_id >> 22) + 1288834974657) // 1000
-
-
-def tweet_snapshots(url: str) -> list[str]:
-    """登录墙之前发布的推文：到 Internet Archive 找 twitter.com、x.com 等几种地址的已有快照。
-    账号改过名时，旧用户名下的快照找不到，需要手动查。"""
-    match = TWEET_URL.match(url)
-    if not match or tweet_time(int(match.group(2))) >= TWEET_ARCHIVABLE_BEFORE:
-        return []
-    user, tweet = match.groups()
-    found: list[str] = []
-    for host in ("twitter.com", "mobile.twitter.com", "x.com"):
-        found += [s for s in ia_existing(f"https://{host}/{user}/status/{tweet}") if s not in found]
-    return found[:8]
-
-
-class ExcludedFromWayback(RuntimeError):
-    """网站要求 Wayback Machine 排除它：旧快照看不到，存了新的也打不开。"""
-
-    def __init__(self) -> None:
-        super().__init__("这个网站已被 Wayback Machine 排除，旧的看不到，新的也打不开")
-
-
-def excluded(error: OSError) -> bool:
-    if not isinstance(error, urllib.error.HTTPError) or error.code != 403:
-        return False
-    body = error.read()
-    if body[:2] == b"\x1f\x8b":
-        body = gzip.decompress(body)
-    return b"excluded from the Wayback Machine" in body
-
-
-class SnapshotUnreachable(RuntimeError):
-    """快照存上了，只是现在打不开。"""
-
-
-def fetch_new_snapshot(archive_url: str, waits: tuple[int, ...] = (5, 10, 20, 30, 30)) -> tuple[bytes, str]:
-    """刚存好的快照常常要过一会儿才能取到；在那之前 Wayback 返回它自己的提示页，不要拿去核对。"""
-    for wait in (*waits, 0):
-        try:
-            snapshot, snap_type = fetch(ia_raw(archive_url), tries=1)
-            if b"<title>Wayback Machine</title>" not in snapshot[:3000]:
-                return snapshot, snap_type
-        except OSError as error:  # 忙的时候常返回 503，不等于没存上
-            if excluded(error):
-                raise ExcludedFromWayback() from error
-            # 404 可能只是还没就绪；403、412 等是网站当时给 Internet Archive 的回答，已经存成这样了
-            if isinstance(error, urllib.error.HTTPError) and 400 <= error.code < 500 and error.code not in (404, 408, 429):
-                raise SiteRefused(f"存下的是出错页（HTTP {error.code}）") from error
-            log(f"  {error}")
-        if wait:
-            log(f"  快照还没就绪，{wait} 秒后重取")
-            time.sleep(wait)
-    raise SnapshotUnreachable("已经存好，但暂时取不到，没有核对正文")
-
-
-def ia_raw(archive_url: str) -> str:
-    return re.sub(r"(/web/\d+)/", r"\1id_/", archive_url, count=1)
-
-
-# ---------------------------------------------------------------- 核对
-
-
-@dataclass
-class Verdict:
-    status: str  # ok / incomplete / uncertain / unchecked（存上了，暂时打不开）
-    reason: str
-
-
-class Qwen:
-    """本机常驻的 Qwen 4 服务（OpenAI 兼容接口），只用来判断存档是否完整、补元数据。
-
-    服务由维护者另外运行，这里绝不自己加载模型：再加载一份会挤爆内存。
-    设置见 .secrets/archive.env：QWEN_BASE、QWEN_MODEL、QWEN_KEY_FILE（密钥文件路径，运行时读取，不打印）。
-    """
-
-    def __init__(self, settings: dict):
-        self.base = settings.get("QWEN_BASE", "").rstrip("/")
-        self.model = settings.get("QWEN_MODEL", "")
-        self.key_file = Path(os.path.expanduser(settings.get("QWEN_KEY_FILE", ""))) if settings.get("QWEN_KEY_FILE") else None
-        self._ready: bool | None = None
-
-    def _headers(self) -> dict:
-        headers = {"Content-Type": "application/json"}
-        if self.key_file and self.key_file.exists():
-            headers["Authorization"] = "Bearer " + self.key_file.read_text(encoding="utf-8").strip()
-        return headers
-
-    def available(self) -> bool:
-        if self._ready is None:
-            self._ready = False
-            if self.base and self.model:
-                try:
-                    request = urllib.request.Request(self.base + "/models", headers=self._headers())
-                    with LOCAL.open(request, timeout=10) as response:
-                        self._ready = response.status == 200
-                except OSError as error:
-                    log(f"本地 Qwen 服务没有响应（{error}），这次不用 Qwen。")
-        return self._ready
-
-    def ask(self, system: str, user: str) -> dict:
-        # system 固定放最前面、每次不变，让服务复用前缀缓存；只用一路并发。
-        body = {
-            "model": self.model,
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-            "temperature": 0,
-            "reasoning_effort": "none",
-        }
-        request = urllib.request.Request(self.base + "/chat/completions", data=json.dumps(body).encode(), headers=self._headers())
-        with LOCAL.open(request, timeout=300) as response:
-            content = json.load(response)["choices"][0]["message"]["content"] or ""
-        content = re.sub(r"<think>.*?</think>", "", content, flags=re.S).strip()
-        return json.loads(content[content.find("{"): content.rfind("}") + 1])
-
-    def close(self) -> None:
-        """服务常驻，不需要关闭。"""
-
-
-def verify(original: bytes | None, snapshot: bytes, content_type: str, qwen: Qwen) -> Verdict:
-    if is_pdf(snapshot, content_type) or (original and is_pdf(original, "")):
-        if original is None:
-            return Verdict("ok" if snapshot[:5] == b"%PDF-" else "incomplete", "PDF（原文件下载失败，只检查了存档是 PDF）")
-        same = hashlib.sha256(original).digest() == hashlib.sha256(snapshot).digest()
-        return Verdict("ok" if same else "incomplete", "PDF 与原文件" + ("完全一致" if same else "不一致"))
-
-    video = bilibili_video(decode_html(original)) if original else {}
-    if video and (saved := bilibili_video(decode_html(snapshot))):
-        same = all(normalize(video[key]) == normalize(saved[key]) for key in ("title", "author"))
-        return Verdict("ok" if same else "incomplete",
-                       "视频页的标题和作者" + ("一致，简介也在；视频本身存不到" if same else "与现在的不一致"))
-
-    if content_type.startswith(("image/", "video/", "audio/")):
-        return Verdict("ok", "图片或影音文件，没有正文可以核对")
-    if saved := youtube_video(decode_html(snapshot)):  # 页面文字很少，视频文件由 Internet Archive 在后台慢慢存
-        now = youtube_video(decode_html(original)) if original else {}
-        same = not now or now["id"] == saved["id"]
-        return Verdict("ok" if same else "incomplete", f"YouTube 视频页，标题「{saved['title']}」、频道「{saved['author']}」都在；视频可能过几周才存好，"
-                       f"查看：https://web.archive.org/web/2oe_/http://wayback-fakeurl.archive.org/yt/{saved['id']}" if same else "存成了别的 YouTube 视频")
-
-    if looks_gone(snapshot) and not looks_gone(original):
-        return Verdict("incomplete", "存档是「页面不存在」之类的提示页")
-    snap_text = page_text(snapshot)
-    orig_text = page_text(original) if original else ""
-    lowered_snap, lowered_orig = snap_text.lower(), orig_text.lower()
-    hits = [m for m in BLOCK_MARKERS if m in lowered_snap and m not in lowered_orig]
-    if hits and len(normalize(snap_text)) < 2000:
-        return Verdict("incomplete", f"存档像是验证页或错误页（出现「{hits[0]}」）")
-    if len(normalize(snap_text)) < 50:
-        return Verdict("incomplete", "存档几乎没有正文")
-    if len(normalize(orig_text)) >= 50:  # 现在的网页只剩空壳时没法对照，不能拿它否定旧快照
-        ratio = coverage(orig_text, snap_text)
-        if ratio >= 0.85 and len(normalize(snap_text)) >= 150:  # 很短又一样的，可能两边都是验证页，交给 Qwen 看
-            return Verdict("ok", f"正文覆盖 {ratio:.0%}")
-        if ratio < 0.4:
-            return Verdict("incomplete", f"正文覆盖只有 {ratio:.0%}")
-        reason = f"正文覆盖 {ratio:.0%}"
-    else:
-        reason = "现在的网页读不到正文，无法对照"
-
-    if qwen.available():
-        try:
-            answer = qwen.ask(
-                "你负责检查网页存档是否完整。只回答 JSON：{\"complete\": true 或 false, \"reason\": \"一句中文理由\"}。"
-                "存档是验证页、登录页、错误页，或缺少正文主体时，complete 为 false。导航、广告、评论缺失不算不完整。",
-                f"【原网页正文】\n{orig_text[:6000] or '（下载失败）'}\n\n【存档正文】\n{snap_text[:6000]}",
-            )
-            return Verdict("ok" if answer.get("complete") else "incomplete", f"{reason}；Qwen：{answer.get('reason', '')}")
-        except (OSError, ValueError, KeyError) as error:
-            reason += f"；Qwen 判断失败（{error}）"
-    return Verdict("uncertain", reason + "，需要人工看一下")
 
 
 # ---------------------------------------------------------------- 元数据与 Zotero

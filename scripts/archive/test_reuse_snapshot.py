@@ -3,9 +3,11 @@
 # dependencies = ["trafilatura>=2.0"]
 # ///
 """先沿用旧快照、没有才存新的。离线运行：uv run scripts/archive/test_reuse_snapshot.py"""
+import gzip
 import io
 import tempfile
 import unittest
+import urllib.error
 from contextlib import redirect_stderr
 from pathlib import Path
 from unittest.mock import MagicMock, patch
@@ -13,8 +15,10 @@ from unittest.mock import MagicMock, patch
 import archive
 import archive_today
 import download
+import internet_archive
+import judge
 import sites
-from archive import Verdict
+from verify import Verdict
 
 URL = "https://example.org/news/1"
 NEW, OLD, OLDER = (f"https://web.archive.org/web/{t}/{URL}" for t in ("20261228000000", "20250101000000", "20240101000000"))
@@ -46,7 +50,8 @@ class ReuseSnapshot(unittest.TestCase):
               patch.object(archive, "at_save", return_value=("long", "short"), side_effect=at) as self.at,
               patch.object(archive_today, "at_mementos", return_value=[]),
               patch.object(archive.time, "sleep"),
-              patch.object(archive, "fetch", side_effect=self.fake_fetch(raw, failures or {})),
+              patch.object(archive, "fetch", side_effect=(reply := self.fake_fetch(raw, failures or {}))),
+              patch.object(internet_archive, "fetch", side_effect=reply),
               patch.object(archive, "verify", side_effect=lambda body, snap, *a: verdicts[snap.decode()])):
             archive.process(self.source, {"IA_ACCESS_KEY": "x"}, MagicMock(), False, **options)
 
@@ -72,7 +77,7 @@ class ReuseSnapshot(unittest.TestCase):
         qwen = MagicMock()
         qwen.available.return_value = False
         check = lambda original, saved: archive.verify(original, saved, "text/html", qwen).status  # noqa: E731
-        self.assertEqual(archive.youtube_video(page("abcdefghijk").decode()), {"id": "abcdefghijk", "title": "标题 & 甲", "author": "频道&乙"})
+        self.assertEqual(judge.youtube_video(page("abcdefghijk").decode()), {"id": "abcdefghijk", "title": "标题 & 甲", "author": "频道&乙"})
         self.assertEqual((check(page("abcdefghijk"), page("abcdefghijk")), check(None, page("abcdefghijk"))), ("ok", "ok"))
         self.assertEqual(check(page("abcdefghijk"), page("zzzzzzzzzzz")), "incomplete")
         self.assertEqual(check(page("abcdefghijk"), b"<html><title>YouTube</title><body></body></html>"), "incomplete")
@@ -114,10 +119,10 @@ class ReuseSnapshot(unittest.TestCase):
 
     def test_refused_snapshot_is_not_retried(self):
         """存下的就是 403：只取一次，记下来，不当成「存好了，暂时取不到」。"""
-        refused = archive.urllib.error.HTTPError(NEW, 403, "Forbidden", None, io.BytesIO(b"no"))
-        with patch.object(archive, "fetch", side_effect=refused) as fetch, patch.object(archive.time, "sleep"):
+        refused = urllib.error.HTTPError(NEW, 403, "Forbidden", None, io.BytesIO(b"no"))
+        with patch.object(internet_archive, "fetch", side_effect=refused) as fetch, patch.object(archive.time, "sleep"):
             with self.assertRaises(archive.SiteRefused):
-                archive.fetch_new_snapshot(NEW)
+                internet_archive.fetch_new_snapshot(NEW)
         self.assertEqual(fetch.call_count, 1)
 
     def test_dead_page_is_not_submitted(self):
@@ -149,11 +154,11 @@ class ReuseSnapshot(unittest.TestCase):
         seen = []
         def answer(request, _timeout):
             seen.append(request.get_header("User-agent"))
-            raise archive.urllib.error.HTTPError(request.full_url, 404, "", None, None)
+            raise urllib.error.HTTPError(request.full_url, 404, "", None, None)
         with patch.object(download, "open_direct_first", side_effect=answer):
             for url in ("https://web.archive.org/web/2id_/https://a.org/", "https://notarchive.org/"):
-                with self.assertRaises(archive.urllib.error.HTTPError):
-                    archive.fetch(url)
+                with self.assertRaises(urllib.error.HTTPError):
+                    download.fetch(url)
         self.assertEqual(seen, [download.ARCHIVE_UA, download.UA])
 
     def test_captcha_is_not_swallowed(self):
@@ -163,7 +168,7 @@ class ReuseSnapshot(unittest.TestCase):
     def test_mac_window_only_when_asked(self):
         for window in (False, True):
             source = archive.Source(url=URL)
-            refused = archive.urllib.error.HTTPError(URL, 403, "", None, None)
+            refused = urllib.error.HTTPError(URL, 403, "", None, None)
             with (patch.object(archive, "fetch", side_effect=refused), patch.object(archive, "headless_fetch", return_value=b""),
                   patch.object(archive, "browser_fetch", return_value=b"") as browser, patch.object(archive, "log")):
                 self.assertEqual(archive.download_original(source, window), window)
@@ -312,14 +317,14 @@ class ReuseSnapshot(unittest.TestCase):
 
     def test_zotero_refuses_scripts(self):
         module = archive.footnote_mod
-        refused = archive.urllib.error.HTTPError("u", 403, "no", None, None)
+        refused = urllib.error.HTTPError("u", 403, "no", None, None)
         with patch.object(module.OPENER, "open", side_effect=refused), self.assertRaises(SystemExit):
             module.zotero_ready()
 
     def test_excluded_site_skips_saving(self):
-        page = io.BytesIO(archive.gzip.compress(b"This URL has been excluded from the Wayback Machine."))
-        blocked = [archive.urllib.error.HTTPError("u", 403, "no", None, body) for body in (io.BytesIO(b""), page)]
-        with redirect_stderr(io.StringIO()), patch.object(archive, "fetch", side_effect=blocked), \
+        page = io.BytesIO(gzip.compress(b"This URL has been excluded from the Wayback Machine."))
+        blocked = [urllib.error.HTTPError("u", 403, "no", None, body) for body in (io.BytesIO(b""), page)]
+        with redirect_stderr(io.StringIO()), patch.object(internet_archive, "fetch", side_effect=blocked), \
              self.assertRaises(archive.ExcludedFromWayback):
             archive.ia_existing(URL)
         self.run_process(archive.ExcludedFromWayback(), {})

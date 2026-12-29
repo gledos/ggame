@@ -12,6 +12,7 @@ from unittest.mock import MagicMock, patch
 
 import archive
 import archive_today as at
+import capture
 import channel_queue
 import footnote
 import sites
@@ -41,8 +42,8 @@ class Channel(unittest.TestCase):
 
     def queue(self, saved=HTML, source=None, policy=("可", "可"), skip_at=False):
         source = source or self.source()
-        with (patch.object(archive, "headless_page") as self.browser, patch.object(archive, "HeadlessTab"),
-              patch.object(archive, "singlefile_snapshot", return_value=saved.encode()) as self.snapshot,
+        with (patch.object(capture, "headless_page") as self.browser, patch.object(capture, "HeadlessTab"),
+              patch.object(capture, "singlefile_snapshot", return_value=saved.encode()) as self.snapshot,
               patch.object(archive.footnote_mod, "archive_policy", return_value=policy)):
             archive.channel_step(source, self.page, skip_at)
         return source
@@ -78,7 +79,7 @@ class Channel(unittest.TestCase):
             self.assertEqual(page.call_args_list[1].args, (URL, source.body, "text/html"))
 
     def test_lazy_images_are_loaded_and_scripts_dropped(self):
-        page = archive.still_page(b'<script>go()</script><img class="a" src="blank.gif" data-src="/real.jpg"><img src="/b.jpg" loading="lazy" srcset="x 2x">')
+        page = capture.still_page(b'<script>go()</script><img class="a" src="blank.gif" data-src="/real.jpg"><img src="/b.jpg" loading="lazy" srcset="x 2x">')
         self.assertEqual(page, b'<img src="/real.jpg" class="a" data-src="/real.jpg"><img src="/b.jpg" srcset="x 2x">')
 
     def test_only_when_both_archives_failed(self):
