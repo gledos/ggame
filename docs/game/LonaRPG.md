@@ -7,7 +7,7 @@ tags:
 - steam
 - roc_flag
 search_aliases: [洛娜的世界]
-search_banner:
+banner:
   scene: lonarpg
   width: 30
 dateCreated: "2022-01-14T13:47:44"

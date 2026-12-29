@@ -8,7 +8,7 @@ tags:
 search_aliases: [我的世界, 当个创世神, 麦块, 网易我的世界, 我的世界中国版, 网易版, MCBBS, PCL2, 籽岷, 19w13a]
 dateCreated: "2020-10-10T09:00:29"
 page_assets: [mc-book]
-search_banner:
+banner:
   scene: birch
   aliases: [我的世界, 当个创世神, 麦块]
 ---

@@ -2,8 +2,14 @@
 title: しゅきぴ(Shukipi) - ＝LOVE
 description: "偶像团体＝LOVE 的歌曲《しゅきぴ》，副歌听起来像敏感词，2021 年起无法在网易云音乐等平台收听。到 2026 年，QQ音乐的九张专辑仍然缺少这首歌，网易云音乐只剩一个现场版。"
 date: "2026-12-24T18:26:09"
-search_aliases: [Shukipi, 喜翻你, イコラブ, Equal Love]
+search_aliases: [しゅきぴ, Shukipi, 喜翻你, イコラブ, Equal Love]
 dateCreated: "2021-05-19T14:28:23"
+banner:
+  infobox: true
+  style: vinyl
+  heading: Shukipi · ＝LOVE
+  subtitle: しゅきぴ
+  aliases: [しゅきぴ, Shukipi, 喜翻你]
 ---
 
 ## 简介

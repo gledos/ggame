@@ -4,6 +4,11 @@ description: "亚马逊的电子书阅读器。2009 年亚马逊远程删除用�
 date: "2026-12-26T19:32:09"
 search_aliases: [Amazon Kindle, 亚马逊Kindle, Kindle中国, Kindle商店, 泡面盖]
 dateCreated: "2021-07-08T17:39:49"
+banner:
+  scene: kindle
+  width: 34
+  shadow: false
+  aliases: [Amazon Kindle, 亚马逊Kindle, Kindle中国, Kindle商店]
 ---
 
 ## 简介

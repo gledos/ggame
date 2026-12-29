@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 from urllib.parse import quote
 
+from banner_assets import banner_assets, resolve_banner
+
 import yaml
 from pymdownx.slugs import slugify
 from markdown.extensions import Extension
@@ -98,16 +100,12 @@ def render_section_map():
 
 
 def entry_banner(meta, root=""):
-    banner = meta.get("search_banner")
+    banner = meta.get("banner")
     if not isinstance(banner, dict):
         return ""
-    scene = str(banner.get("scene", ""))
-    if not re.fullmatch(r"[a-z0-9-]+", scene):
-        return ""
+    scene = banner.get("scene")
+    art, logo = banner_assets(scene)
     assets = root + "assets/search/"
-    art, logo = f"{scene}.webp", f"{scene}-logo.webp"
-    if scene == "birch":
-        art, logo = "birch.jpg", "minecraft-logo.png"
     classes = ["gg-entry__banner"]
     if banner.get("position") == "right":
         classes.append("logo-right")
@@ -125,7 +123,7 @@ def render_card(path, meta, folder, section=None):
     root = "" if section is not None else "../"
     url = quote(path.relative_to(folder).with_suffix(".html").as_posix())
     title = escape(str(meta.get("title_full") or meta.get("title") or path.stem))
-    banner = entry_banner(meta, root)
+    banner = entry_banner(dict(meta, banner=resolve_banner(path, meta.get("title"), meta.get("banner"))), root)
     description = "" if banner else escape(str(meta.get("description") or ""))
     tags = "".join(
         f'<a class="gg-tag-chip gg-tag-chip--dense" href="{root}tags.html#{tag_slug(tag)}">'

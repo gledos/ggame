@@ -6,6 +6,11 @@ search_aliases: [喵斯快跑, MuseDash, PeroPeroGames, 心动网络]
 tags:
 - 反和谐
 dateCreated: "2022-08-31T15:16:29"
+banner:
+  scene: muse-dash
+  width: 42
+  shadow: false
+  aliases: [喵斯快跑, MuseDash]
 ---
 
 ## 简介

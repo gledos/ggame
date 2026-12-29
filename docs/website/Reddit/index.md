@@ -7,6 +7,10 @@ tags:
 - gfw
 dateCreated: "2021-01-05T14:17:15"
 search_aliases: [红迪]
+banner:
+  scene: reddit
+  width: 40
+  shadow: false
 ---
 
 ## 简介

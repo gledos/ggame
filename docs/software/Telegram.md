@@ -6,6 +6,10 @@ tags:
 - 即时通讯
 - gfw
 dateCreated: "2021-09-10T16:23:13"
+banner:
+  scene: telegram
+  width: 44
+  shadow: false
 ---
 
 ## 简介

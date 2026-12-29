@@ -20,7 +20,7 @@
 
 ## 构建和预览
 
-正文位于 `docs/`。站点使用 Zensical Modern，继续从 `mkdocs.yml` 读取配置。Python 版本为 3.12。直接依赖写在 `requirements.in`，`requirements.txt` 锁定构建用到的版本。升级时按锁文件顶部的命令重新生成，再按[升级 Zensical](maintaining/升级Zensical.md)逐项检查。在仓库根目录运行：
+正文位于 `docs/`。站点使用 Zensical Modern，继续从 `mkdocs.yml` 读取配置。Python 版本为 3.12。直接依赖写在 `requirements.in`，`requirements.txt` 锁定构建用到的版本。升级时按锁文件顶部的命令重新生成，再按[升级 Zensical](maintaining/升级Zensical.md)逐项检查。分享图使用系统中文字体，macOS 和 Windows 用自带字体，Ubuntu 请安装 `fonts-noto-cjk`。在仓库根目录运行：
 
 ```sh
 ./build-preview.sh
@@ -49,7 +49,35 @@ python3 scripts/serve-preview.py
 
 ## SEO
 
-`overrides/main.html` 生成标题、Open Graph / Twitter Card 和 JSON-LD（首页 WebSite，其余页面 Article 与面包屑）。页面可在 front matter 写 `seo_title` 整句覆盖标题。Zensical 的模板引擎是 minijinja：没有 `page.is_homepage`、`page.is_index`，也不能调用字符串方法（`.split()`、`.count()`），判断页面类型用 `page.url` 和过滤器。分享封面是 `docs/og-cover.png`（1200×630），像素画源文件在 `art/og-cover.px.js`。构建后 `scripts/sitemap_lastmod.py` 按 `date` 给 sitemap 写入 `lastmod`，`scripts/homepage_canonical.py` 把首页的 canonical 和 sitemap 地址改为站点根目录。RSS 和 JSON Feed 输出全文（`mkdocs.yml` 的 `abstract_chars_count: -1`，不加 `utm_` 参数）；构建后 `scripts/feed_fulltext.py` 把条目正文里的站内相对地址改成完整网址，并删除 HTML 注释，`scripts/check_site.py` 会检查这两点。正文没有标题的页面由 `overrides/partials/content.html` 用 `title` 补出 h1，正文里不要再写一级标题。为 SEO 处理过的条目在 front matter 后留有 `<!-- 2026-12-07 SEO：… -->` 注释，说明改了什么、哪些正文待补充。
+`overrides/main.html` 生成标题、Open Graph / Twitter Card 和 JSON-LD（首页 WebSite，其余页面 Article 与面包屑）。页面可在 front matter 写 `seo_title` 整句覆盖标题。Zensical 的模板引擎是 minijinja：没有 `page.is_homepage`、`page.is_index`，也不能调用字符串方法（`.split()`、`.count()`），判断页面类型用 `page.url` 和过滤器。未配置横幅时，分享封面是 `docs/og-cover.png`（1200×630），像素画源文件在 `art/og-cover.px.js`。构建后 `scripts/sitemap_lastmod.py` 按 `date` 给 sitemap 写入 `lastmod`，`scripts/homepage_canonical.py` 把首页的 canonical 和 sitemap 地址改为站点根目录。RSS 和 JSON Feed 输出全文（`mkdocs.yml` 的 `abstract_chars_count: -1`，不加 `utm_` 参数）；构建后 `scripts/feed_fulltext.py` 把条目正文里的站内相对地址改成完整网址，并删除 HTML 注释，`scripts/check_site.py` 会检查这两点。正文没有标题的页面由 `overrides/partials/content.html` 用 `title` 补出 h1，正文里不要再写一级标题。为 SEO 处理过的条目在 front matter 后留有 `<!-- 2026-12-07 SEO：… -->` 注释，说明改了什么、哪些正文待补充。
+
+### 批量找横幅素材
+
+在仓库根目录运行以下命令，按板块和条目列出信息框标志、封面和宽图的线索。已有横幅的条目排在最后。
+
+```sh
+mkdir -p social-preview
+PYTHONPATH=extensions uv run --python 3.12 --with-requirements requirements.txt python scripts/banner_candidates.py > social-preview/全站横幅.csv
+```
+
+脚本只读条目和 `media/image-sizes.csv`。表里的路径相对于本站媒体库根目录。宽图可能是截图，标志也可能带底色，选用前先看原图。
+背景的矢量源稿放在 `art/banners/`，导出图片和条目配置见[横幅](docs/mkdocs/横幅.md)，出处记在[来源表](maintaining/搜索.md#搜索横幅)。
+
+### 横幅分享图
+
+`build-preview.sh` 通过 `scripts/social_cards.py` 启动 Zensical，另一个线程同时读取源文件并提前制图。
+图片缓存在工作树根目录 `.social-cache/`。标题、站名、域名、画面设置、背景、标志、站标、字体、生成脚本或依赖版本改变时重新生成。
+单改正文和搜索别名不会重画。Zensical 完成后再按实际生成的 HTML 补齐未提前绘制的卡片，只复制当前页面用到的图片。
+要从头生成，清理本工作树的 `.social-cache/` 即可。
+
+开启 `banner.infobox` 时，`extensions/banner_assets.py` 读取信息框首图，用图址、标题、副标题和封面样式决定场景名。
+`scripts/infobox_banner.py` 首次从本站媒体库下载图片，生成背景和透明字标，缓存在 `.social-cache/infobox/`，构建完成后复制到 `site/assets/search/`。
+换图时用新网址。首图缺失、格式不支持或下载失败时检查条目和图片地址，脚本不会改用正文图片。
+
+条目配置 [横幅](docs/mkdocs/横幅.md) 后，模板把标题和 `banner` 写入临时 JSON。
+`scripts/social_cards.py` 和列表共用 `extensions/banner_assets.py` 选取背景与标志，用 Pillow 合成图片，把 1200 × 630 的 JPEG 放进
+`site/assets/social/`，按图片内容命名，替换 Open Graph、Twitter Card、Article 的图片地址并移除临时 JSON。
+标题按 Unicode 换行规则分行，按字宽缩放，最多两行。分享图右下角的域名用仓库自带的 Kosugi Maru 西文字体。站内搜索和条目列表仍分别加载背景和标志。改版后检查条目源码的三个地址是否一致，并打开图片核对标题、站标和游戏标志。
 
 ## 合并进来的大型文档分站
 

@@ -4,6 +4,11 @@ description: "纪念光州事件的韩国歌曲《님을 위한 행진곡》。�
 date: "2026-12-24T17:58:38"
 search_aliases: [光州之歌, 劳动者赞歌, 님을 위한 행진곡, 임을 위한 행진곡, March for the Beloved, 劳动与尊严]
 dateCreated: "2021-05-19T15:01:29"
+banner:
+  infobox: true
+  style: vinyl
+  subtitle: 님을 위한 행진곡
+  aliases: [光州之歌, 님을 위한 행진곡, 임을 위한 행진곡, March for the Beloved]
 ---
 
 ## 简介

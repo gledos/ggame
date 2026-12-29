@@ -30,9 +30,9 @@
     <span hidden data-pagefind-meta="path">{{ trail.names | join(" › ") }}</span>
     {#- front matter 的 search_aliases：搜这些词时本页排在最前 -#}
     {% if page.meta.search_aliases %}<span hidden data-pagefind-meta="aliases">{{ page.meta.search_aliases | join("|") | e }}</span>{% endif %}
-    {% set banner = page.meta.search_banner %}
+    {% set banner = page.meta.banner %}
     {% if banner %}
-      <span hidden data-pagefind-meta="banner">{{ banner.scene | e }}</span>
+      <span hidden data-pagefind-meta="banner">{{ "__infobox__" if banner.infobox else banner.scene | e }}</span>
       <span hidden data-pagefind-meta="banner_aliases">{{ banner.aliases | default(page.meta.search_aliases or []) | join("|") | e }}</span>
       {% if banner.position %}<span hidden data-pagefind-meta="banner_position">{{ banner.position | e }}</span>{% endif %}
       {% if banner.width %}<span hidden data-pagefind-meta="banner_width">{{ banner.width | e }}</span>{% endif %}

@@ -12,3 +12,8 @@ __pycache__/
 
 # wrangler dev 的本地缓存
 .wrangler/
+
+# 横幅分享图缓存，跨 Zensical 清理构建复用
+.social-cache/
+# 本地横幅候选表、试稿和预览图
+/social-preview/

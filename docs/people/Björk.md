@@ -4,6 +4,8 @@ description: "冰岛歌手 Björk 2008 年在上海演唱会上高喊「Tibet」
 date: "2026-12-23T17:50:15"
 search_aliases: [比约克, 碧玉, 比約克, Bjork]
 dateCreated: "2021-10-13T14:45:07"
+banner:
+  infobox: true
 ---
 
 ## 简介

@@ -5,6 +5,11 @@ date: "2026-12-26T19:32:09"
 icon: simple/cloudflare
 search_aliases: [CF, WARP, 假墙, 伪墙, 烈马团队, pages.dev, workers.dev]
 dateCreated: "2022-05-09T16:16:56"
+banner:
+  scene: cloudflare
+  width: 41
+  shadow: false
+  aliases: [CF]
 ---
 
 ## 简介

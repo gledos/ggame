@@ -4,6 +4,9 @@ description: "华为 2021 年发布的旗舰手机，受美国制裁影响只支
 date: "2026-12-23T23:17:22"
 search_aliases: [华为P50, P50 Pro, 改5G]
 dateCreated: "2021-08-15T10:59:37"
+banner:
+  infobox: true
+  aliases: [华为P50, P50 Pro]
 ---
 
 ## 简介

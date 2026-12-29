@@ -5,6 +5,10 @@ date: "2026-12-22T21:38:16"
 tags:
 - 信用卡
 dateCreated: "2022-11-15T23:56:37"
+banner:
+  scene: pixiv
+  width: 34
+  shadow: false
 ---
 
 ## 简介

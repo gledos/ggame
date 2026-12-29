@@ -12,7 +12,7 @@ if [ "${1:-}" = "--drafts" ]; then
     awk '/^draft_docs:/ { skip = 1; next } skip && /^[^ ]/ { skip = 0 } !skip' mkdocs.yml > "$CONFIG"
     trap 'rm -f .mkdocs-drafts.yml' EXIT
 fi
-uv run --isolated --python 3.12 --with-requirements requirements.txt zensical build --clean -f "$CONFIG"
+uv run --isolated --python 3.12 --with-requirements requirements.txt python scripts/social_cards.py "$CONFIG"
 python3 scripts/compact_llms_index.py
 python3 scripts/theme_vendor.py       # 保留图片链接，停用主题灯箱
 python3 scripts/tags_page.py          # 标签页：把 Zensical 的标签列表改写成筛选标签 + 分组列表

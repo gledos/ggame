@@ -3,6 +3,10 @@ title: Spotify
 description: "瑞典音乐、播客流媒体平台，没有在大陆开通服务。2020年2月 播客《剩余价值》被审查后，大陆用户一度无法播放；2022年5月 再次出现网络故障，冲上微博热搜，现在网页播放器已被屏蔽。"
 date: "2026-12-24T18:50:14"
 dateCreated: "2022-02-01T11:11:45"
+banner:
+  scene: spotify
+  width: 40
+  shadow: false
 ---
 
 ## 简介

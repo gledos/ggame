@@ -3,6 +3,10 @@ title: Notion
 description: "Notion 是集笔记、知识库、数据表格于一体的协作应用。2020年5月25日 被 GFW 封锁，约 24 小时后在大陆多数地区恢复，联合创始人 Ivan 向大陆用户发了说明邮件。条目还记录了抄袭它的「寒舟」。"
 date: "2026-12-27T17:39:56"
 dateCreated: "2023-01-29T13:47:15"
+banner:
+  scene: notion
+  width: 40
+  shadow: false
 ---
 
 ## 简介
