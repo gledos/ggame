@@ -4,12 +4,15 @@
 # ///
 """离线运行：uv run scripts/archive/test_at_box.py"""
 import contextlib
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 import archive
+import batch
+import box
 import machine_lock
 
 URL = "https://example.org/news/1"
@@ -89,6 +92,34 @@ class ArchiveToday(unittest.TestCase):
             self.save([(HOME + "submit/?url=x", "archive.ph", "验证页")])
         self.assertEqual(self.tab.kept, 1)
         self.remember.assert_not_called()
+
+    def test_wait_ends_when_lia_passes(self):
+        class Tab(FakeTab):
+            alone = FakeTab.keep
+        tab = Tab([(HOME + "newest/x", "archive.ph", ""), (HOME + "20260101/x", "Wikipedia", "")])
+        with patch.object(box, "BoxTab", return_value=tab), patch.object(box.time, "sleep"), contextlib.redirect_stderr(None):
+            box.wait()
+        self.assertEqual(tab.kept, 1)
+        self.assertFalse(box.is_captcha(HOME + "wip/AbCdE", "archive.ph"))
+
+    def test_batch_leaves_captcha_items_for_the_rerun(self):
+        """要验证的来源不能留下脚注，否则重跑时会被跳过，永远少一份存档。"""
+        codes = {"a": 3, "b": 0}
+        def run(command, stdout, **_options):
+            key = "a" if "https://a.org/" in command else "b"
+            if not codes[key]:
+                stdout.write(f"[^{key}]: 脚注\n")
+            return subprocess.CompletedProcess([], codes[key])
+        with tempfile.TemporaryDirectory() as folder, patch.object(batch.subprocess, "run", side_effect=run) as call, \
+                patch.object(box, "wait") as wait, contextlib.redirect_stdout(None):
+            jobs = ["docs/x.md", folder, "a=https://a.org/", "b=https://b.org/"]
+            with patch.object(batch.sys, "argv", ["batch.py", *jobs]), self.assertRaises(SystemExit) as stop:
+                batch.main()
+            self.assertEqual((stop.exception.code, call.call_count), (3, 2))
+            codes["a"] = 0
+            with patch.object(batch.sys, "argv", ["batch.py", "--wait", *jobs]):
+                batch.main()
+            self.assertEqual((wait.call_count, call.call_count), (1, 3))  # 只重跑没存的那条
 
     def test_mementos_come_from_the_timemap(self):
         listing = (f'<{URL}>; rel="original",\n<http://archive.md/timegate/{URL}>; rel="timegate",\n'

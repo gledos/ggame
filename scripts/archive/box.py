@@ -6,6 +6,7 @@ archive.today 不认无窗口的浏览器，用 Lia 平时的 Chrome 又会反�
 
     python3 scripts/archive/box.py build   安装或更新（约 1.2 GB，从 Debian 官方源下载）
     python3 scripts/archive/box.py start   启动，好让 Lia 打开虚拟屏幕
+    python3 scripts/archive/box.py wait    等 Lia 通过人机验证（最多 12 小时），不弹窗口
     python3 scripts/archive/box.py stop    马上关掉（没人用满 10 分钟会自己关）
 """
 
@@ -13,8 +14,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import subprocess
 import sys
+import time
+import urllib.parse
 from pathlib import Path
 
 from machine_lock import machine_lock
@@ -23,6 +27,8 @@ NAME = "ggame-atbox"
 SCREEN = "http://127.0.0.1:6080/vnc_lite.html"
 FILES = Path(__file__).resolve().parent / "box"
 TABS = 3  # 最多同时存几条，再多容易被 archive.today 限制
+
+HOME = "https://archive.ph/"  # 验证记录按域名保存，不要换
 
 
 class BoxError(RuntimeError):
@@ -106,9 +112,37 @@ class BoxTab:
     def html(self) -> str:
         return self._ask("html")
 
+    def alone(self) -> None:
+        self._ask("alone")
+
     def keep(self) -> None:
         """停在验证页，留着等 Lia。"""
         self._ask("keep")
+
+
+def is_captcha(url: str, title: str) -> bool:
+    """人机验证页的标题只有域名。正在存的页面（/wip/）标题也是空的或网址，不算。"""
+    return "/wip/" not in url and (title == urllib.parse.urlsplit(url).hostname or bool(re.match("Just a moment|请稍候", title)))
+
+
+def wait(hours: float = 12) -> None:
+    """等到不再要求人机验证。已经通过的马上返回。"""
+    with BoxTab() as tab:
+        tab.open(f"{HOME}submit/")  # 首页和 newest/ 不要验证，测不出来；不带网址就不会提交
+        deadline, last, told = time.time() + hours * 3600, None, False
+        while time.time() < deadline:
+            time.sleep(2)
+            now = loading, url, title = tab.state()
+            steady, last = now == last, now
+            if loading or url == "about:blank" or not steady:
+                continue
+            if not is_captcha(url, title):
+                return
+            if not told:
+                tab.alone()
+                print(f"等 Lia 在 {SCREEN} 里通过人机验证……", file=sys.stderr, flush=True)
+                told = True
+    raise BoxError(f"等了 {hours:.0f} 小时还没有通过人机验证")
 
 
 if __name__ == "__main__":
@@ -117,6 +151,8 @@ if __name__ == "__main__":
     elif sys.argv[1:] == ["start"]:
         start()
         print(SCREEN)
+    elif sys.argv[1:] == ["wait"]:
+        wait()
     elif sys.argv[1:] == ["stop"]:
         docker("stop", "-t", "15", NAME)
     else:
