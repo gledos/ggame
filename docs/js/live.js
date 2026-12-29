@@ -47,12 +47,14 @@
     if (!id || quote.querySelector("button")) return;
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "gg-text-btn";
-    button.textContent = "加载推文（连接 Twitter）";
+    button.className = "gg-btn gg-btn--x";
+    button.textContent = "加载帖子";
+    button.setAttribute("aria-label", "从 X 加载帖子");
     quote.append(document.createElement("br"), button);
     button.onclick = async () => {
+      button.removeAttribute("aria-label");
       button.disabled = true;
-      button.textContent = "正在加载推文…";
+      button.textContent = "正在加载…";
       const box = document.createElement("div");
       quote.after(box);
       let timer;
@@ -65,7 +67,7 @@
         quote.hidden = true;
       } catch {
         box.remove();
-        button.textContent = "推文加载失败，点击重试";
+        button.textContent = "加载失败，点击重试";
         button.disabled = false;
       } finally {
         clearTimeout(timer);
