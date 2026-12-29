@@ -58,6 +58,30 @@ class Cases(unittest.TestCase):
         archive.guess_metadata(source, None)
         self.assertEqual((source.title, source.author, source.site, source.date), ("今天的消息", "甲", "Twitter", "2021-03-16"))
 
+    def test_same_check_page_on_both_sides_is_not_a_match(self):
+        check = page("", "正在进行安全检测... 为保障您的访问安全，系统正在检测当前网络环境，该过程通常需要几秒钟，请耐心等待，完成后会自动跳转")
+        self.assertTrue(archive.looks_blocked(check))
+        other = page("", "系统正在确认当前网络环境是否正常，该过程通常需要几秒钟时间，请耐心等待，完成以后网页会自动跳转到您要看的内容")
+        qwen = MagicMock()
+        qwen.ask.return_value = {"complete": False, "reason": "提示页"}
+        self.assertEqual(archive.verify(other, other, "text/html", qwen).status, "incomplete")
+
+    def test_gbk_page_that_claims_utf8(self):
+        html = f'<html><meta charset="utf-8"><title>老网页</title><body><p>{TEXT}</p></body></html>'
+        self.assertIn(TEXT, archive.decode_html(html.encode("gb18030")))
+        self.assertIn("老网页", archive.decode_html(html.encode() + b"\xff\xfe"))  # 只有个别坏字节，仍按 UTF-8
+
+    def test_number_that_looks_like_an_old_date(self):
+        from metadata import url_date
+        self.assertEqual((url_date("https://a.com/topic/19300711"), url_date("https://a.com/20170711/1")), ("", "2017-07-11"))
+
+    def test_script_only_page_is_opened_in_chrome(self):
+        shell = b"<html><body><div id=app></div><script src=a.js></script></body></html>"
+        source = archive.Source("https://example.org/a")
+        with patch.object(archive, "fetch", return_value=(shell, "text/html")), patch.object(archive, "headless_fetch", return_value=page("题")):
+            archive.download_original(source)
+        self.assertIn(TEXT, archive.page_text(source.body))
+
     def test_weibo_visitor_page_is_blocked(self):
         self.assertTrue(archive.looks_blocked(page("Sina Visitor System", "<script>" + "var a = 1;" * 900 + "</script>")))
 

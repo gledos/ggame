@@ -42,6 +42,14 @@ def date_value(text: str) -> str:
     return ""
 
 
+def mostly_gbk(body: bytes) -> bool:
+    """没写编码，或写着 utf-8 其实是 GBK：按 GBK 解得开，而且汉字多。个别坏字节的 UTF-8 网页不算。"""
+    if body.decode("utf-8", "replace").count("\ufffd") < 20:
+        return False
+    text = body.decode("gb18030", "replace")
+    return text.count("\ufffd") <= len(text) // 1000 and len(re.findall(r"[的是在了不有和人我中]", text)) >= 5
+
+
 def decode_html(body: bytes) -> str:
     """按网页自己声明的编码解码。老的中文网页常是 GB2312、GBK 或 Big5。"""
     try:
@@ -50,7 +58,7 @@ def decode_html(body: bytes) -> str:
         pass
     declared = re.search(rb"charset\s*=\s*[\"']?\s*([\w-]+)", body[:4096], re.I)
     name = declared[1].decode("ascii", "replace").lower() if declared else ""
-    if name in ("gb2312", "gbk", "gb18030"):
+    if name in ("gb2312", "gbk", "gb18030") or name in ("", "utf-8", "utf8") and mostly_gbk(body):
         name = "gb18030"
     try:
         return body.decode(name or "utf-8", errors="replace")
@@ -62,7 +70,7 @@ def url_date(url: str) -> str:
     """网址路径里写明的发布日期，例如 /2018-04/27/、/2023/03/20/、/20260417/。比网页里的生成时间可靠。"""
     path = urllib.parse.urlsplit(url).path
     for match in re.finditer(r"/((?:19|20)\d\d)([-/]?)(\d\d)[-/]?(\d\d)(?=[/_.-]|$)", path):
-        if date := date_value(f"{match[1]}-{match[3]}-{match[4]}"):
+        if int(match[1]) >= 1995 and (date := date_value(f"{match[1]}-{match[3]}-{match[4]}")):  # 更早的是编号碰巧像日期
             return date
     return ""
 
