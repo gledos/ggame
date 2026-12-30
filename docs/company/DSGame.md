@@ -4,6 +4,9 @@ description: "成人游戏开发组 DSGame 制作过《Seek Girl》系列。2023
 date: "2026-12-23T17:50:15"
 search_aliases: [小白兔DSGAME, Seek Girl]
 dateCreated: "2023-05-24T22:53:26"
+banner:
+  scene: full-dsgame
+  aliases: [小白兔DSGAME]
 ---
 
 ## 简介

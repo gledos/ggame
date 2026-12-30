@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="kit.css">
+<meta name="source" content="条目引用的豆瓣书单，列出读秀编号有过显隐变动的图书 | https://www.douban.com/doulist/135314774/">
+<meta name="source" content="微信读书上的同版封面 | https://weread.qq.com/">
+<style>
+  :root { color: #1c3a5e; }
+  body { --bg: #eef1f4; }
+  .shelf { position: absolute; display: grid; }
+  .shelf i { display: block; position: relative; overflow: hidden; background: #dfe4ea; box-shadow: inset 0 0 0 3px #c9d1da; }
+  .shelf i:has(img) { box-shadow: 0 8px 18px #1c3a5e40; }
+  .shelf .gone { box-shadow: none; background: none; outline: 4px dashed #1c3a5e59; outline-offset: -4px; } .shelf .gone img { opacity: .16; filter: grayscale(1); }
+  .shelf img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .name { font-family: var(--serif); }
+  .wide .shelf { left: 452px; right: 0; top: 40px; grid-template-columns: repeat(4, 208px); gap: 24px; } .wide .shelf i { height: 320px; }
+  .wide .shelf { right: auto; }
+  .wide .name { font-size: 168px; }
+  .card .shelf { left: 500px; top: -60px; grid-template-columns: repeat(3, 216px); gap: 24px; } .card .shelf i { height: 330px; }
+  .card .name { font-size: 200px; }
+</style>
+<div class="shelf"><i><img src="src/b9.jpg"></i><i class="gone"><img src="src/b14.jpg"></i><i><img src="src/b7.jpg"></i><i class="only-wide"><img src="src/b13.jpg"></i><i class="only-card gone"><img src="src/b12.jpg"></i><i class="only-card"><img src="src/b13.jpg"></i><i class="only-card"><img src="src/b2.jpg"></i></div>
+<div class="text"><div class="name">读秀</div></div>
