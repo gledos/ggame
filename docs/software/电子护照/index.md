@@ -1,7 +1,7 @@
 ---
 title: 电子护照
 description: "健康码、行程码等报告健康状况的电子凭证。收录健康码演示、Fuck闽政通、trip-card、爱上健康宝等第三方模拟器，以及模拟索引的 GitHub 账号被封锁、通信行程卡下线、粤康码停止部分服务等经过。"
-date: "2026-12-30T12:09:36"
+date: "2026-12-30T12:21:54"
 search_aliases: [健康码, 行程码, 行程卡, 粤康码]
 dateCreated: "2022-10-09T11:41:32"
 banner:
@@ -94,9 +94,13 @@ health-code-index 是 ilovexjp 制作的健康码、行程卡模拟索引网页�
 >
 > 特此公告。
 
-2023年2月，粤康码发布公告，抗原自测、老幼助查、健康申报、电子证照和防疫工作台服务在 2月16日 11时 停止。[^c68898]
-公告称，服务上线以来按照《[中华人民共和国数据安全法](../../rule/普通法律/中华人民共和国数据安全法.md)》《[中华人民共和国个人信息保护法](../../rule/普通法律/中华人民共和国个人信息保护法.md)》等规定保障个人信息安全，停止后会「彻底删除、销毁服务相关所有数据」。[^c68898]
-不过粤康码的码面没有下线，核酸检测记录、疫苗接种信息查询等功能也照常使用。[^c80661]
+2023年2月 中旬，粤康码发布服务公告：
+
+> [!quote]+ 粤康码服务公告[^c68898]
+>
+> 按照国家新冠病毒感染防控政策措施优化调整要求，抗原自测、老幼助查、健康申报、电子证照、防疫工作台服务将于 2023 年 2 月 16 日11 时起停止服务。自服务上线以来，我们按照《[中华人民共和国数据安全法](../../rule/普通法律/中华人民共和国数据安全法.md)》《[中华人民共和国个人信息保护法](../../rule/普通法律/中华人民共和国个人信息保护法.md)》等法律法规有关规定，采取严格的技术和管理措施，依法依规保障个人信息安全。停止以上服务后，我们将按照有关法律法规规定，彻底删除、销毁服务相关所有数据，切实保障个人信息安全。
+
+公告发布时，粤康码的码面尚未下线，核酸检测记录、疫苗接种信息查询等功能也将照常使用。[^c80661]
 
 2023年2月20日，据界面新闻报道，记者咨询了 30 个省级行政区，绝大多数表示还不清楚会怎样处理健康码和其中的个人信息。浙江省正在起草停止服务的方案。[^jm2]
 
@@ -104,21 +108,23 @@ health-code-index 是 ilovexjp 制作的健康码、行程卡模拟索引网页�
 
 2023年12月1日，正值呼吸道疾病高发，有网友发图称，下线近一年的「绿码」在个别城市重现，图中是四川天府健康通和广东的粤康码。[^LGKL9]
 广州市长热线的工作人员说，自己查询时也能看到绿码，「(疫情)已经过去了，没有事」。[^LGKL9]
-不过粤康码在 2023年2月 停止的只是部分服务，当时码面没有下线。[^c80661]
-四川省防疫指挥部当时也表示，没有收到天府健康通是否停止使用的消息。[^jm2]
+
+实际情况是一些地区的健康码一直没有下线，在 2023年12月1日 仍能查到天府健康通和粤康码的绿码。[^LGKL9]
+顶端新闻称，粤康码早在 2023年2月16日 就已下线。[^LGKL9] 但当时停止的是抗原自测、健康申报等部分服务，[^c68898] 码面尚未下线。[^c80661]
+2023年2月，四川省防疫指挥部曾表示，没有收到天府健康通是否停止使用的消息。[^jm2]
 河南健康码则已经停用，在支付宝查询时会显示「您访问的应用河南健康码已停止服务」。[^LGKL9]
 
 [^c88162]: 马剑, 《[假“健康码”背后藏了什么“鬼”？](http://www.xinhuanet.com/2021-01/15/c_1126988162.htm)》, 新华网, 2021-01-15.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220525125004/http://www.xinhuanet.com/2021-01/15/c_1126988162.htm)）
 
 [^jm2]: 赵孟, 《[健康码何去何从？多省份调整使用功能，浙江正起草停止服务方案](https://www.jiemian.com/article/8935165.html)》, 界面新闻, 2023-02-20.（参照 2026-12-29）
 
-[^NNhP5]: 智慧收银, 《[各地健康码称呼](https://zhuanlan.zhihu.com/p/113553181)》, 知乎专栏, 2020-03-16.（参照 2026-12-29, [Archive Today](https://archive.ph/NNhP5)）
+[^NNhP5]: 智慧收银, 《[各地健康码称呼](https://zhuanlan.zhihu.com/p/113553181)》, 知乎专栏, 2020-03-16.（参照 2026-12-29, [Archive Today](https://archive.today/2022.10.09-035337/https://zhuanlan.zhihu.com/p/113553181 "https://archive.today/NNhP5")）
 
 [^nfzm]: 海阳, 《[健康码伪造案再现杭州：危险的“炫技”](https://new.qq.com/omn/20220127/20220127A00F8X00.html)》, 南方周末／腾讯新闻, 2022-01-27.（参照 2026-12-29）
 
-[^readme]: *[health-code-index](https://github.com/Capedvilla/health-code-index)*, GitHub.（参照 2026-12-29）
+[^readme]: *[health-code-index](https://github.com/Capedvilla/health-code-index)*, GitHub.（参照 2026-12-29）附言：原仓库 ilovexjp/health-code-index 已打不开，这里链接的是 Capedvilla 账号下的复刻。
 
-[^c689723]: 《[【立此存照】反抗极端防疫的“健康码模拟”项目遭Github官方封禁](https://chinadigitaltimes.net/chinese/689723.html)》, 中国数字时代, 2022-11-16.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20221117100427/https://chinadigitaltimes.net/chinese/689723.html)）
+[^c689723]: 既要又要还要, 《[【立此存照】反抗极端防疫的“健康码模拟”项目遭Github官方封禁](https://chinadigitaltimes.net/chinese/689723.html)》, 中国数字时代, 2022-11-16.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20221117100427/https://chinadigitaltimes.net/chinese/689723.html)）
 
 [^gh_ilovexjp]: ilovexjp, 「[早些时候，项目的 GitHub 账号 ilovexjp 整体遭到封锁……](https://t.me/gh_ilovexjp/31)」, Telegram, 2022-11-16.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20221116152328/https://t.me/s/gh_ilovexjp/31)）
 
@@ -128,10 +134,10 @@ health-code-index 是 ilovexjp 制作的健康码、行程卡模拟索引网页�
 
 [^gov]: 国务院应对新型冠状病毒肺炎疫情联防联控机制综合组, 《[关于进一步优化落实新冠肺炎疫情防控措施的通知](https://www.gov.cn/xinwen/2022-12/07/content_5730443.htm)》, 中国政府网, 2022-12-07.（参照 2026-12-29）
 
-[^YVr8g]: 通信行程卡, 《[关于下线“通信行程卡”服务的公告](https://mp.weixin.qq.com/s/7F_RwN1Hmx9Rk4im_yNcyA)》, 微信公众号, 2022-12-12.（参照 2026-12-29, [Archive Today](https://archive.ph/YVr8g)）
+[^YVr8g]: 通信行程卡, 《[关于下线“通信行程卡”服务的公告](https://mp.weixin.qq.com/s/7F_RwN1Hmx9Rk4im_yNcyA)》, 微信公众号, 2022-12-12.（参照 2026-12-29, [Archive Today](https://archive.today/2022.12.11-162903/https://mp.weixin.qq.com/s/7F_RwN1Hmx9Rk4im_yNcyA "https://archive.today/YVr8g")）附言：存档页显示的「2022-12-11 16:00」是 UTC，合北京时间 12月12日 0时。
 
-[^c68898]: 卢祥勇, 《[一省级健康码公告：多项服务将停止，数据彻底销毁](https://www.nbd.com.cn/articles/2023-02-14/2668898.html)》, 每经网, 2023-02-14.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20230214150359/https://www.nbd.com.cn/articles/2023-02-14/2668898.html)）
+[^c68898]: 卢祥勇, 《[一省级健康码公告：多项服务将停止，数据彻底销毁](https://www.nbd.com.cn/articles/2023-02-14/2668898.html)》, 每经网, 2023-02-14.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20230214150359/https://www.nbd.com.cn/articles/2023-02-14/2668898.html)）附言：每经网分段引述公告，末句写作「粤康码将按照有关法律法规规定」。
 
 [^c80661]: 张雯, 《[粤康码将关闭健康申报等服务入口 电子证照、核酸检测记录、疫苗接种信息查询等功能仍将正常使用](https://www.jiaoling.gov.cn/zzzs/bmdt/content/mpost_2480661.html)》, 蕉岭县人民政府门户网站, 2023-02-16.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20240202082136/https://www.jiaoling.gov.cn/zzzs/bmdt/content/mpost_2480661.html)）
 
-[^LGKL9]: 张逸菲, 《[呼吸道传染高发期，有城市“绿码”被曝重出江湖？工作人员回应](https://www.guancha.cn/politics/2023_12_01_717627.shtml)》, 顶端新闻／观察者网, 2023-12-01.（参照 2026-12-29, [Archive Today](http://archive.today/2023.12.03-073015/https://www.guancha.cn/politics/2023_12_01_717627.shtml)）
+[^LGKL9]: 张逸菲, 《[呼吸道传染高发期，有城市“绿码”被曝重出江湖？工作人员回应](https://www.guancha.cn/politics/2023_12_01_717627.shtml)》, 顶端新闻／观察者网, 2023-12-01.（参照 2026-12-29, [Archive Today](https://archive.today/2023.12.03-073015/https://www.guancha.cn/politics/2023_12_01_717627.shtml "https://archive.today/LGKL9")）
