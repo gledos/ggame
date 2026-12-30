@@ -1,7 +1,7 @@
 ---
 title: chonglangTV
 description: "冲浪TV (chonglangTV) 是 Reddit 上的中文版块，成员多自称「浪人」，2022 年发起「大翻译运动」。2022年3月2日，Reddit 以发布个人信息为由将它永久封禁，6 月又关闭后继版块 CLTV。"
-date: "2026-12-30T18:40:59"
+date: "2026-12-30T19:27:18"
 search_aliases: [冲浪TV, CLTV, 大翻译运动]
 dateCreated: "2022-03-14T16:07:02"
 banner:
@@ -55,7 +55,7 @@ Reddit 用户 HKKNNT 这样描述它的前身：
 
 2022年3月2日 凌晨，冲浪TV 被 Reddit 永久封禁，[^44155] 理由是「This subreddit was banned due to a violation of Reddit’s content policy against posting personal information.」（由于违反了 Reddit 禁止发布个人信息的内容政策，该版块被封禁。）[^ban]
 
-该封禁与当时的人肉搜索有关。2月28日，Twitter 用户「立党 lidang」发布了某交大校友的微信群截图，截图里有人支持侵略行为、屠杀平民。立党没有隐去当事人的微信备注和群名称，[^0743] 导致当事人被人肉搜索，相关信息又被放到了冲浪TV 上，随后版块就被封禁了。
+该封禁与 2022年2月28日 的网络暴力有关。这天，Twitter 用户「立党 lidang」发布了某交大校友的微信群截图，截图表示了微信群昵称「F10-致远-晋中姚二」支持侵略行为、屠杀平民。立党没有隐去当事人的微信备注和群名称，[^0743] 导致当事人被人肉搜索，相关信息又被放到了冲浪TV 上，随后版块就被封禁了。
 封禁后，立党说自己开盒当事人，「直接连累了reddit上的一个中文版块被关闭了」。[^31605]
 
 接受德国之声采访的成员则说，封禁与他们曝光一名微博用户的真实身份有关，该用户自称拒绝了从上海往乌克兰的汇款。[^TGTM]
@@ -98,7 +98,7 @@ Global Voices 也提到，一名亲俄的大陆用户在版块里被曝光了身
 
 [^0743]: 立党 lidang, 「[某交大校友的微信群](https://twitter.com/lidangzzz/status/1498012522770743300)」, Twitter, 2022-02-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220227191018/https://twitter.com/lidangzzz/status/1498012522770743300)）
 
-[^31605]: 立党 lidang, 「[没想到我开盒〇〇〇，直接连累了reddit上的一个中文版块被关闭了](https://twitter.com/lidangzzz/status/1498797082316050437)」, Twitter, 2022-03-02.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220301230807/https://twitter.com/lidangzzz/status/1498797082316050437)）
+[^31605]: 立党 lidang, 「[没想到我开盒姚天佑，直接连累了reddit上的一个中文版块被关闭了 😅](https://twitter.com/lidangzzz/status/1498797082316050437)」, Twitter, 2022-03-02.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220301230807/https://twitter.com/lidangzzz/status/1498797082316050437)）
 
 [^6010]: Nyanners单推人, 「[就是chonglangtv前几天有人收留了一个离家出走的17岁小姑娘……](https://twitter.com/joeywuyiqiu/status/1498864814155776010)」, Twitter, 2022-03-02.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220302033707/https://twitter.com/joeywuyiqiu/status/1498864814155776010)）
 
