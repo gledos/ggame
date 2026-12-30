@@ -1,7 +1,7 @@
 ---
 title: Kiwi Farms
 description: "Kiwi Farms 是美国的霸凌论坛。2021 年，模拟器开发者 Near 受论坛用户骚扰后自杀，DreamHost 停止提供域名服务；2022 年 Cloudflare 等多家服务商相继停止服务，论坛数次中断。"
-date: "2026-12-30T15:34:11"
+date: "2026-12-30T18:34:46"
 banner:
   scene: full-kiwi-farms
 tags:
@@ -94,7 +94,7 @@ Kiwi Farms 向英国访客显示「You are accessing this website from the Unite
 
 [^arxiv]: Anh V. Vu, Alice Hutchings, Ross Anderson, *[No Easy Way Out: the Effectiveness of Deplatforming an Extremist Forum to Suppress Hate and Harassment](https://arxiv.org/html/2304.07037v7)*, arXiv, 2024-04-13.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20250625222101/https://arxiv.org/html/2304.07037v7)）
 
-[^nzh]: NZ Herald, *[Christchurch mosque shootings: Website Kiwi Farms refuses to surrender data linked to accused](https://www.nzherald.co.nz/northern-advocate/news/christchurch-mosque-shootings-website-kiwi-farms-refuses-to-surrender-data-linked-to-accused/YYMW2OF5GE3C7EYAMJAPSDANKI)*, The New Zealand Herald, 2019-03-19.（参照 2026-12-30）
+[^nzh]: NZ Herald, *[Christchurch mosque shootings: Website Kiwi Farms refuses to surrender data linked to accused](https://www.nzherald.co.nz/northern-advocate/news/christchurch-mosque-shootings-website-kiwi-farms-refuses-to-surrender-data-linked-to-accused/YYMW2OF5GE3C7EYAMJAPSDANKI)*, The New Zealand Herald, 2019-03-19.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230073439/https://www.nzherald.co.nz/northern-advocate/news/christchurch-mosque-shootings-website-kiwi-farms-refuses-to-surrender-data-linked-to-accused/YYMW2OF5GE3C7EYAMJAPSDANKI/)）
 
 [^nhub]: *[Kiwi Farms operator Josh Moon doubles down on rebuttal to help New Zealand police with Christchurch terror attack investigation](https://newshub.co.nz/home/new-zealand/2019/03/kiwi-farms-operator-josh-moon-doubles-down-on-rebuttal-to-help-new-zealand-police-with-christchurch-terror-attack-investigation.html)*, Newshub, 2019-03-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20190319095310/https://www.newshub.co.nz/home/new-zealand/2019/03/kiwi-farms-operator-josh-moon-doubles-down-on-rebuttal-to-help-new-zealand-police-with-christchurch-terror-attack-investigation.html)）
 
@@ -112,4 +112,4 @@ Kiwi Farms 向英国访客显示「You are accessing this website from the Unite
 
 [^kdown]: Cindy Harper, *[UK Tries to Wield Censorship Laws Globally, Clashing With Gab and Kiwi Farms Over Free Speech and Jurisdiction](https://reclaimthenet.org/uk-censorship-laws-gab-and-kiwi-farms)*, Reclaim The Net, 2025-03-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20250328202301/https://reclaimthenet.org/uk-censorship-laws-gab-and-kiwi-farms)）
 
-[^lator]: Reuters, *[US court dismisses 4chan’s case against Britain’s media regulator](https://kelo.com/2026/09/16/us-court-dismisses-4chans-case-against-britains-media-regulator/)*, KELO-AM, 2026-09-16.（参照 2026-12-30）
+[^lator]: Reuters, *[US court dismisses 4chan’s case against Britain’s media regulator](https://kelo.com/2026/09/16/us-court-dismisses-4chans-case-against-britains-media-regulator/)*, KELO-AM, 2026-09-16.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230073735/https://kelo.com/2026/09/16/us-court-dismisses-4chans-case-against-britains-media-regulator/)）

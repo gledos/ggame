@@ -1,7 +1,7 @@
 ---
 title: Tumblr
 description: "Tumblr 是美国的微博客平台，2011 年曾在大陆被封锁数周，2016年5月 因陆家嘴不雅视频再次被 GFW 封锁。2018 年，它从 App Store 下架后宣布禁止成人内容，2022 年又部分放宽。"
-date: "2026-12-30T15:34:11"
+date: "2026-12-30T18:34:46"
 dateCreated: "2022-06-30T17:03:20"
 banner:
   scene: full-tumblr
@@ -76,7 +76,7 @@ Tumblr 用算法配合人工审核查找违规内容，用户很快发现大量�
 
 [^wiki]: *[Tumblr](https://en.wikipedia.org/wiki/Tumblr)*, Wikipedia.（参照 2026-12-30）
 
-[^27159]: 脑极体, 《[11岁的Tumblr，开启艰难禁黄之路](https://www.tmtpost.com/3627159.html)》, 钛媒体, 2018-12-05.（参照 2026-12-30）
+[^27159]: 脑极体, 《[11岁的Tumblr，开启艰难禁黄之路](https://www.tmtpost.com/3627159.html)》, 钛媒体, 2018-12-05.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20181205071426/http://www.tmtpost.com/3627159.html)）
 
 [^rsary]: Catherine Shu, *[Tumblr blocked in China before Tiananmen Square massacre anniversary](https://techcrunch.com/2016/06/01/tumblr-blocked-in-china-before-tiananmen-square-massacre-anniversary/)*, TechCrunch, 2016-06-01.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20160602200529/http://techcrunch.com/2016/06/01/tumblr-blocked-in-china-before-tiananmen-square-massacre-anniversary/)）
 
@@ -84,12 +84,12 @@ Tumblr 用算法配合人工审核查找违规内容，用户很快发现大量�
 
 [^2623]: williamlong, 《[Tumblr终于还是被封了](https://www.williamlong.info/weibo/archives/2623.html)》, 月光微博客, 2016-05-27.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210731054933/https://www.williamlong.info/weibo/archives/2623.html)）
 
-[^ocked]: *[Enforcing new policy, Tumblr no longer blocked](https://www.thejakartapost.com/life/2018/12/27/enforcing-new-policy-tumblr-no-longer-blocked)*, The Jakarta Post, 2018-12-27.（参照 2026-12-30）
+[^ocked]: *[Enforcing new policy, Tumblr no longer blocked](https://www.thejakartapost.com/life/2018/12/27/enforcing-new-policy-tumblr-no-longer-blocked)*, The Jakarta Post, 2018-12-27.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230090021/https://www.thejakartapost.com/life/2018/12/27/enforcing-new-policy-tumblr-no-longer-blocked)）
 
-[^eporn]: Sarah Perez, *[Tumblr booted from App Store due to child porn](https://techcrunch.com/2018/11/19/tumblr-booted-from-app-store-due-to-child-porn)*, TechCrunch, 2018-11-19.（参照 2026-12-30）
+[^eporn]: Sarah Perez, *[Tumblr booted from App Store due to child porn](https://techcrunch.com/2018/11/19/tumblr-booted-from-app-store-due-to-child-porn)*, TechCrunch, 2018-11-19.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20181120150803/https://techcrunch.com/2018/11/19/tumblr-booted-from-app-store-due-to-child-porn/)）
 
-[^ement]: Brian Heater, *[Tumblr’s back in the App Store following porn ban announcement](https://techcrunch.com/2018/12/13/tumblrs-back-in-the-app-store-following-porn-ban-announcement)*, TechCrunch, 2018-12-13.（参照 2026-12-30）
+[^ement]: Brian Heater, *[Tumblr’s back in the App Store following porn ban announcement](https://techcrunch.com/2018/12/13/tumblrs-back-in-the-app-store-following-porn-ban-announcement)*, TechCrunch, 2018-12-13.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20181214120948/https://techcrunch.com/2018/12/13/tumblrs-back-in-the-app-store-following-porn-ban-announcement/)）
 
-[^apple]: Amanda Silberling, *[Tumblr is at war with Apple over ‘mature’ content on its app again](https://techcrunch.com/2021/12/29/tumblr-ios-tags-ban-apple/)*, TechCrunch, 2021-12-29.（参照 2026-12-30）
+[^apple]: Amanda Silberling, *[Tumblr is at war with Apple over ‘mature’ content on its app again](https://techcrunch.com/2021/12/29/tumblr-ios-tags-ban-apple/)*, TechCrunch, 2021-12-29.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20211229194929/https://techcrunch.com/2021/12/29/tumblr-ios-tags-ban-apple/)）
 
-[^unity]: *[User Guidelines](https://www.tumblr.com/policy/en/community)*, Tumblr.（参照 2026-12-30）
+[^unity]: *[User Guidelines](https://www.tumblr.com/policy/en/community)*, Tumblr.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230085449/https://www.tumblr.com/policy/en/user-guidelines)）

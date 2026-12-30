@@ -1,7 +1,7 @@
 ---
 title: chonglangTV
 description: "冲浪TV (chonglangTV) 是 Reddit 上的中文版块，成员自称「浪人」，2022 年发起「大翻译运动」。2022年3月2日，Reddit 以发布个人信息为由将它永久封禁，6 月又关闭了后继版块 CLTV。"
-date: "2026-12-30T15:34:12"
+date: "2026-12-30T18:34:46"
 search_aliases: [冲浪TV, CLTV, 大翻译运动]
 dateCreated: "2022-03-14T16:07:02"
 banner:
@@ -79,19 +79,19 @@ Reddit 用户 HKKNNT 这样描述它的前身：
 >
 > +   Nokia\_5230, 《[Reddit 第二大中文sub已经被封](https://web.archive.org/web/20220601020051/https://www.reddit.com/r/China_irl/comments/v20cm9/reddit_第二大中文sub已经被封/)》, r/China_irl, 2022-06-01. (参照 2022-06-02).
 
-[^logo]: 网友提供的截图，取自《[聲援烏克蘭Reddit中文社區 「衝浪TV」遭封殺　疑涉中共長臂審查](https://www.rfa.org/cantonese/news/reddit-03042022114155.html)》, 自由亞洲電台, 2022-03-04.（参照 2026-12-30）
+[^logo]: 网友提供的截图，取自《[聲援烏克蘭Reddit中文社區 「衝浪TV」遭封殺　疑涉中共長臂審查](https://www.rfa.org/cantonese/news/reddit-03042022114155.html)》, 自由亞洲電台, 2022-03-04.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220305075616/https://www.rfa.org/cantonese/news/reddit-03042022114155.html)）
 
 [^gTV]: [冲浪TV](https://old.reddit.com/r/chonglangTV/) 的侧栏, Reddit, 2021-12-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20211218043242/https://old.reddit.com/r/chonglangTV/)）
 
 [^n171wj]: [deleted], 《[谈点历史](https://old.reddit.com/r/CLTV/comments/n171wj/谈点历史/)》, Reddit／r/CLTV, 2021-04-29.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220109185648/https://old.reddit.com/r/CLTV/comments/n171wj/谈点历史/)）
 
-[^44155]: 吳亦桐, 程文, 《[聲援烏克蘭Reddit中文社區 「衝浪TV」遭封殺　疑涉中共長臂審查](https://www.rfa.org/cantonese/news/reddit-03042022114155.html)》, 自由亞洲電台, 2022-03-04.（参照 2026-12-30）
+[^44155]: 吳亦桐, 程文, 《[聲援烏克蘭Reddit中文社區 「衝浪TV」遭封殺　疑涉中共長臂審查](https://www.rfa.org/cantonese/news/reddit-03042022114155.html)》, 自由亞洲電台, 2022-03-04.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220305075616/https://www.rfa.org/cantonese/news/reddit-03042022114155.html)）
 
 [^sf5qow]: HKKNNT, 《[冲浪TV这个华语Reddit社区到底是啥？？](https://old.reddit.com/r/China_irl/comments/sf5qow/冲浪tv这个华语reddit社区到底是啥/hunwxei/)》的回帖, Reddit／r/China_irl, 2022-01-29.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220129013522/https://old.reddit.com/r/China_irl/comments/sf5qow/冲浪tv这个华语reddit社区到底是啥/hunwxei/)）
 
 [^TGTM]: 刘文, 《[大翻译运动：告诉世界中国人怎么看战争](https://www.dw.com/zh/大翻译运动告诉世界中国人怎么看战争/a-61105169)》, 德国之声, 2022-03-12.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220604160116/https://www.dw.com/zh/大翻译运动告诉世界中国人怎么看战争/a-61105169)）
 
-[^gv]: Oiwan Lam, *[The Chinese great translation movement: Exposing Chinese propaganda or spreading hate?](https://globalvoices.org/2022/03/22/the-chinese-great-translation-movement-exposing-chinese-propaganda-or-spreading-hate/)*, Global Voices, 2022-03-22.（参照 2026-12-30）
+[^gv]: Oiwan Lam, *[The Chinese great translation movement: Exposing Chinese propaganda or spreading hate?](https://globalvoices.org/2022/03/22/the-chinese-great-translation-movement-exposing-chinese-propaganda-or-spreading-hate/)*, Global Voices, 2022-03-22.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220322043838/https://globalvoices.org/2022/03/22/the-chinese-great-translation-movement-exposing-chinese-propaganda-or-spreading-hate/)）
 
 [^ban]: *[Reddit - Dive into anything](https://www.reddit.com/r/chonglangTV/)*, Reddit／r/chonglangTV, 2022-03-02.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220301165544/https://www.reddit.com/r/chonglangTV/)）
 
