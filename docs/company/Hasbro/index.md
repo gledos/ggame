@@ -1,7 +1,7 @@
 ---
 title: Hasbro
 description: "孩之宝（Hasbro）是美国的玩具和桌游公司，旗下有地产大亨、龙与地下城、万智牌和 Nerf 等品牌。《万智牌》的中文卡牌曾经不画骷髅，《万智牌：竞技场》大陆版也改动了许多卡图，2024 年起简体中文卡牌暂停推出。"
-date: "2026-12-30T16:45:00"
+date: "2026-12-30T19:10:00"
 search_aliases: [孩之宝, 万智牌, 万智牌：竞技场, MTG Arena, 地产大亨, 小马宝莉, 威世智]
 dateCreated: "2022-05-25T11:58:21"
 banner:
@@ -17,7 +17,7 @@ banner:
 >
 > | 名称 | Hasbro<br>孩之宝 |
 > | --- | --- |
-> | 曾用名 | Hassenfeld Brothers（1923—1968） |
+> | 曾用名 | Hassenfeld Brothers（1923—1968）<br>Hasbro Industries（1968—1984）<br>Hasbro Bradley（1984—1985） |
 > | 类型 | 玩具、桌游公司 |
 > | 成立时间 | 1923-12-06 |
 > | 总部 | 美国罗德岛州波塔基特（正迁往波士顿） |
@@ -36,16 +36,16 @@ Hasbro（孩之宝）是一家美国的跨国玩具和棋类游戏公司，1923�
 公司总部长期位于罗德岛州的波塔基特。2025年9月8日，孩之宝宣布把总部迁往波士顿。[^wgbh] 2026年10月8日，它向州政府递交通知，波塔基特的 587 名员工要么随公司搬迁，要么离职，新址的工作从 2027年1月4日 开始。孩之宝说，这既不是新公告，也不是裁员通知，2025年9月1日 就已把搬迁的事告知员工。[^warn]
 
 孩之宝还与探索传播（Discovery）联手推出电视节目以推广其产品。
-双方各占一半股份的儿童频道 The Hub 在 2010年10月 开播，2014年10月13日 改名为 Discovery Family Channel，孩之宝的持股降到 40%。[^hub]
+双方各占一半股份的儿童频道 The Hub 在 2010年10月 开播，2014年10月13日 改名为 Discovery Family Channel，孩之宝的持股降到 40%。[^hub][^wiki]
 
 ## 万智牌
 
 ### 中文卡牌不画骷髅
 
-《万智牌》（Magic: The Gathering）由孩之宝的子公司威世智（Wizards of the Coast）出版。
+《万智牌》（Magic: The Gathering）由孩之宝的子公司威世智（Wizards of the Coast）出版。[^tencent]
 
 2002年3月13日，威世智官网解释了中文卡牌为什么会有不同的卡图：中国政府严格管制媒体，《万智牌》的卡图也不例外，露骨的性和暴力画面、人的骷髅都不能出现在卡牌上。
-卡图往往要完全重画，有时稍加修改就能通过。中文版的 *Unworthy Dead* 给骷髅补上了血肉，这张图后来又用在中文第六版的 *Drudge Skeletons* 上。《万智牌》通常不会让两张不同的牌共用一张图。[^skeletons]
+卡图往往要完全重画，有时稍加修改就能通过。中文版的 *Unworthy Dead* 给骷髅补上了血肉，这张图后来又用在中文第六版的 *Drudge Skeletons* 上。按规矩，《万智牌》不同的牌从不共用一张图。威世智说，政府介入时，规矩有时只好打破。[^skeletons]
 
 《万智牌》网站 Magic Untapped 说，骷髅在大陆并没有被真正禁止，但审查严格，威世智不想冒险，选了更稳妥的做法。
 这个网站还说，2008 年审查逐渐放松，从那年的系列 *Shards of Alara* 开始，中文卡牌上出现了骷髅，也没有引起什么反应。[^untapped]
@@ -60,7 +60,7 @@ Hasbro（孩之宝）是一家美国的跨国玩具和棋类游戏公司，1923�
 >
 > 左边是大陆版，右边是原版。
 >
-> ![Bankrupt in Blood 的卡图对比，原版的血和骷髅头在大陆版里变成金币和一名老者](https://media.gledos.science/ggame/company/Hasbro/mtga-bankrupt-in-blood.jxl){ width="600" data-footnote="mtgazone" }
+> ![Bankrupt in Blood 的卡图对比，原版有血、骷髅头和金币，大陆版去掉了血和骷髅头，只留下金币，另画了一名老者](https://media.gledos.science/ggame/company/Hasbro/mtga-bankrupt-in-blood.jxl){ width="600" data-footnote="mtgazone" }
 >
 > ![Rotting Regisaur 的卡图对比，原版露出骨头的腐烂恐龙在大陆版里长出了皮肉](https://media.gledos.science/ggame/company/Hasbro/mtga-rotting-regisaur.jxl){ width="600" data-footnote="mtgazone" }
 
@@ -89,7 +89,7 @@ Hasbro（孩之宝）是一家美国的跨国玩具和棋类游戏公司，1923�
 
 [^msa]: *[Hasbro Global Modern Slavery Statement, Fiscal Year 2025](https://downloads.modern-slavery-statement-registry.service.gov.uk/pdf-published/zCz8G7nw/2026/Hasbro%20Modern%20Slavery%20Statment%20FY2025.pdf)*, Hasbro, 2026.（参照 2026-12-30）
 
-[^wgbh]: *[Pass go and collect 700 jobs: Hasbro announces HQ move to Boston](https://www.wgbh.org/news/local/2025-09-08/pass-go-and-collect-700-jobs-hasbro-announces-hq-move-to-boston)*, GBH, 2025-09-08.（参照 2026-12-30）
+[^wgbh]: Sam Drysdale, Colin A. Young, *[Pass go and collect 700 jobs: Hasbro announces HQ move to Boston](https://www.wgbh.org/news/local/2025-09-08/pass-go-and-collect-700-jobs-hasbro-announces-hq-move-to-boston)*, GBH, 2025-09-08.（参照 2026-12-30）
 
 [^warn]: Wheeler Cowperthwaite, *[Hasbro tells nearly 600 RI workers to work in Boston or quit](https://finance.yahoo.com/small-business/articles/hasbro-tells-nearly-600-ri-163536823.html)*, The Providence Journal（Yahoo Finance 转载）, 2026-10-13.（参照 2026-12-30）
 
@@ -103,7 +103,7 @@ Hasbro（孩之宝）是一家美国的跨国玩具和棋类游戏公司，1923�
 
 [^mtgazone]: DotGG, *[MTG Arena China Features New Card Artwork](https://mtgazone.com/mtg-arena-china-features-new-card-artwork/)*, MTG Arena Zone, 2022-08-25.（参照 2026-12-30）附言：页面标注的日期是 2022-08-25，但排在它前面的一篇是 2020年1月 的赛季介绍，文中的首批系列也只到 Core Set 2020。
 
-[^17173]: 《[国服被腾讯雪藏！《万智牌：竞技场》本月外服上线，但锁国区](https://news.17173.com/content/05092023/143455460.shtml)》, 17173, 2023-05-09.（参照 2026-12-30）
+[^17173]: 橘皮茶, 《[国服被腾讯雪藏！《万智牌：竞技场》本月外服上线，但锁国区](https://news.17173.com/content/05092023/143455460.shtml)》, 17173, 2023-05-09.（参照 2026-12-30）
 
 [^nochinese]: saralolita, 《[万智牌：没有中文，还能走多远？](https://news.qq.com/rain/a/20250406A06YF400)》, 腾讯新闻, 2025-04-06.（参照 2026-12-30）
 
