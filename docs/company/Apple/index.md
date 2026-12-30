@@ -1,7 +1,7 @@
 ---
 title: Apple
 description: "苹果在大陆不提供 FaceTime 音频等功能，隐藏中华民国国旗 emoji，iCloud 由云上贵州运营，Safari 使用腾讯安全浏览。2024 年起，部分地区无法激活 FaceTime 和 iMessage。"
-date: "2026-12-30T19:29:02"
+date: "2026-12-30T19:45:56"
 banner:
   scene: full-apple
 tags:
@@ -674,13 +674,16 @@ Apple 智能（Apple Intelligence）是苹果设备的生成式人工智能功�
 2026年12月15日，iOS 27.3 发布，Apple 智能的首批功能在大陆上线，包括实时翻译、写作工具、视觉智能、照片消除工具和智绘表情。
 用户可以选择在 Siri、写作工具和视觉智能里使用阿里巴巴的千问。这次更新不包含新一代的 Siri AI。[^41823]
 
-## 相关内容
+## 设计上的隔离
 
-<span id="设计上的隔离"></span>
+GreatFire 于 2013 年开始监控 Apple 的审查制度。2019 年，它启动了 AppleCensorship 项目以及 App Store Monitor (ASM)，以跟踪在 App Store 中不可用的 iOS App。
+
+2024年6月20日，AppleCensorship 与 ARTICLE 19 ASIA 合作，发布了报告：「[Isolation by Design: Censorship in Apple’s App Store in China and Human Rights Implications](../../research/isolation_by_design.md)」（设计上的隔离：苹果应用商店在中国的审查制度及其对人权的影响）。[^24049]
+
+## 相关内容
 
 > [!abstract]+ 相关链接
 >
-> +   [设计上的隔离](../../research/isolation_by_design.md)：AppleCensorship 和 ARTICLE 19 在 2024年6月20日 发布的报告，研究大陆 App Store 的审查。
 > +   [App Store](App_Store.md)：大陆区下架的 App 和上架要求。
 > +   [禁止 CallKit](../../technology/WAPI.md#禁止-callkit)
 > +   [Safe Browsing](../../serviceprovider/Safe_Browsing.md)
@@ -896,5 +899,7 @@ Apple 智能（Apple Intelligence）是苹果设备的生成式人工智能功�
 [^95m1014]: Marcus Mendes, *[Apple Intelligence reportedly coming to China in December, but without Siri AI](https://9to5mac.com/2026/10/14/apple-intelligence-reportedly-coming-to-china-in-december-but-without-siri-ai/)*, 9to5Mac, 2026-10-14.（参照 2026-12-30）
 
 [^41823]: 《[iOS / iPadOS 27.3 推送：中国用户迎来 Apple 智能首秀，阿里千问成苹果 AI 入华关键伙伴](https://www.ithome.com/1/041/823.htm)》, IT之家, 2026-12-15.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261216204022/https://www.ithome.com/1/041/823.htm)）
+
+[^24049]: *[New Report Unveils App Censorship in China’s Apple App Store Amid Recent Developments](https://www.appcensorship.org/news/new-report-unveils-app-censorship-in-chinas-apple-app-store-amid-recent-developments)*, AppCensorship, 2024-06-20.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240625224049/https://www.appcensorship.org/news/new-report-unveils-app-censorship-in-chinas-apple-app-store-amid-recent-developments)）
 
 [^logo]: *[File:Apple logo black.svg](https://commons.wikimedia.org/wiki/File:Apple_logo_black.svg)*, Wikimedia Commons, 2026-07-14.（参照 2026-12-30）
