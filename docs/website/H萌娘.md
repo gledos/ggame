@@ -4,6 +4,8 @@ description: "H萌娘是以 ACG、色情和政治文化为主题的百科，收�
 date: "2026-12-23T16:34:08"
 search_aliases: [hmoegirl, H萌]
 dateCreated: "2022-10-09T12:26:55"
+banner:
+  scene: full-hmoegirl
 ---
 
 ## 简介

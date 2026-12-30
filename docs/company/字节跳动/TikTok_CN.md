@@ -4,6 +4,8 @@ description: "抖音自 2016 年上线以来，多次出现粤语等方言直播
 date: "2025-06-12T23:37:59"
 dateCreated: "2020-12-16T07:50:29"
 icon: simple/tiktok
+banner:
+  scene: full-douyin
 ---
 
 ## 简介
