@@ -102,6 +102,6 @@ def text(old: str, new: str, listing: str, folders: list[str], names: list[str])
         lost += [f"    +   {page.split('/')[-1]}：{sentence}（找不到：{gone}）" for sentence, gone in lost_claims(show(old, path), show(new, now))]
     print(REMINDER, file=sys.stderr)
     before = [f"'{page}'" for page in pages if f"docs/{page}.md" in modified]
-    command = f"cd '{root}' && python3 scripts/editorial/check.py {old[:10]} --old {' '.join(before)}" if before else "（都是新页，没有旧稿，这一节跳过）"
+    command = f"cd '{root}' && python3 '{Path(__file__).resolve().with_name('check.py')}' {old[:10]} --old {' '.join(before)}" if before else "（都是新页，没有旧稿，这一节跳过）"
     return TEXT.format(command=command, pages="\n".join(where), listing=Path(listing).resolve(), folders="、".join(str(Path(f).resolve()) for f in folders),
                        lost="\n".join(lost) or "    （没有）")

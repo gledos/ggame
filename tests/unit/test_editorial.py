@@ -1,5 +1,6 @@
 """交稿检查里「旧说法」和「依据」的判断。例子都是编的。"""
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -138,7 +139,7 @@ class CheckCommandTest(unittest.TestCase):
         self.assertIn("厂商没有回应", out)
         self.assertNotIn("########", out)
         command = next(line.strip() for line in out.splitlines() if " --old " in line)
-        listed = subprocess.run(["sh", "-c", command.replace("scripts/editorial/check.py", str(SCRIPTS / "check.py"))], capture_output=True, text=True).stdout
+        listed = subprocess.run(["sh", "-c", command], capture_output=True, text=True).stdout
         self.assertIn("官网被 GFW 封锁，厂商没有回应。", listed)
 
     def test_brief_prefers_the_exact_page_name(self):
@@ -182,6 +183,14 @@ class CheckCommandTest(unittest.TestCase):
         self.assertIn("机器核对：1 句，1 条摘句，0 处要看", out)
         self.assertIn("旧说法：1 处要看", out)
         self.assertIn(str(self.root.resolve() / "docs/a/index.md") + "（已并入这页）", self.check("快照", "--brief"))
+
+    def test_touched_but_unchanged_files_are_no_changes(self):
+        """刚切换分支、合并完时，文件只有修改时间变了。"""
+        self.git("checkout", "-q", "--", "docs")
+        os.utime(self.page, (1, 1))
+        out = self.check("快照")
+        self.assertIn("docs/ 没有改动", out)
+        self.assertNotIn("Traceback", out.partition("########")[0])
 
     def test_missing_folder_is_an_error(self):
         self.assertIn("没有这个文件或目录：没有", self.check("没有", "--brief"))
