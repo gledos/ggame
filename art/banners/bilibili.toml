@@ -1,0 +1,8 @@
+sources = ["条目里哔哩哔哩用的《幻界战线》封面、信息框标志 | https://ggame.gledos.science/website/哔哩哔哩弹幕网.html"]
+logo = "media/website/哔哩哔哩弹幕网/Bilibili_Logo_Blue.svg"
+object = "media/website/哔哩哔哩弹幕网/bilibili.jxl"
+round = 0.08
+color = "#fb7299"  # 官方品牌粉，标志文件是蓝色版
+tone = 56  # 压到 45 就成了玫红
+wide = [920, 36, 340]
+card = 400

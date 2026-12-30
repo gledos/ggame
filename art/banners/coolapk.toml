@@ -1,0 +1,8 @@
+sources = ["Coolapk-Fan 发布的系统维护截图，2022-08-02，照截图重排 | https://t.me/s/coolapkfan/1321"]
+name = "酷安"
+lines = [{ text = "抱歉，系统维护期间" }, { text = "暂不支持该操作" }]
+fill = "#2f3336"
+ink = "#fff"
+color = "media/software/酷安/logo.jxl"
+wide = 56
+card = 60

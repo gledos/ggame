@@ -1,0 +1,9 @@
+sources = [
+  "《1984》封面，豆瓣读书，2022-04-23 | https://web.archive.org/web/20220423063824/https://book.douban.com/subject/4820710/",
+  "条目信息框标志 | https://ggame.gledos.science/website/豆瓣网.html",
+]
+logo = "media/website/豆瓣网/Douban_logo.svg"
+object = "src/cover-l.jpg"
+round = 0.08
+wide = [920, 36, 360]
+card = [901, 150, 470]

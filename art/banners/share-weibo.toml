@@ -1,0 +1,5 @@
+sources = ["条目所用的 Share 图标，照原图描摹 | https://ggame.gledos.science/software/Share.html"]
+name = "Share"
+object = "src/icon.svg"
+wide = 324
+card = 450

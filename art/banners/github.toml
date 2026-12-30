@@ -1,0 +1,7 @@
+sources = ["GitHub 官方图标库的图标和字标 | https://github.com/primer/octicons"]
+logo = "src/wordmark.svg"
+object = "src/mark.svg"
+tint = true
+color = "#1f2328"  # GitHub 网页的字色，标志是黑白的
+wide = 324
+card = 450
