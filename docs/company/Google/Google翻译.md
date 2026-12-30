@@ -1,7 +1,7 @@
 ---
 title: Google翻译
 description: "Google 的翻译服务。2014 年 Google 在大陆被大规模干扰后，.cn 域名的网页版仍可使用，2017 年手机应用也不再需要代理。2022年9月，Google 以使用率低为由停止大陆服务。"
-date: "2026-12-30T18:41:38"
+date: "2026-12-30T18:58:52"
 dateCreated: "2022-09-29T15:41:05"
 icon: material/google-translate
 banner:
@@ -29,14 +29,14 @@ banner:
 > </div>
 
 Google 翻译是 Google 提供的翻译服务，可以翻译文字和网页，2006年4月 推出，[^tr10] 当时用自己开发的统计翻译系统支持阿拉伯文和英文互译。[^smt06]
-其他多数语言起初使用 SYSTRAN 引擎，巴别鱼、美国在线和雅虎也用这个引擎。2007年10月，网站上的 25 个语言对全部改用 Google 自己的系统，
-此前只有阿拉伯文、中文和俄文使用。[^gos07]
+其他多数语言起初使用 SYSTRAN 引擎。2007年10月，网站上的 25 个语言对全部改用 Google 自己的系统，
+此前只有阿拉伯文、中文和俄文使用。[^gos07] 巴别鱼、美国在线和雅虎也使用过 SYSTRAN 引擎。
 
 ## 2014 年封锁后仍可使用
 
 <span id="网络问题"></span>
-2014年5月27日 起，Google 的所有服务（各个 IP 段）在大陆被大规模干扰。翻译和地图的网页版有 `.cn` 域名的入口，并且使用专门设在大陆的服务器和 IP 地址，
-所以仍然能正常使用。[^2014b]
+2014年5月27日 起，Google 的所有服务（各个 IP 段）在大陆被大规模干扰至今。[^2014b] GreatFire 在 6月1日 称，受影响的产品包括翻译。[^gf14]
+但翻译和地图的网页版有 `.cn` 域名的入口，并且使用专门设在大陆的服务器和 IP 地址，所以当时仍然能正常使用。[^2014b][^tc17]
 
 ## 手机应用不再需要代理
 
@@ -44,18 +44,21 @@ Google 翻译是 Google 提供的翻译服务，可以翻译文字和网页，20
 Android 用户可以从 `translate.google.cn` 下载应用，iOS 用户可以从 App Store 下载。[^google_29]
 
 此后，大陆用户不用代理就能使用这款应用。在此之前，应用要连上代理才能翻译，[^tc17] 但下载离线翻译包后可以离线翻译。
+也有离线功能在大陆可能用不了的说法，见 [Google](index.md#限制大陆用户使用的功能)。
 Google 向 TechCrunch 确认，应用由它在大陆的合资公司维护，要服从政府提出的要求和审查。[^tc17]
 
 ## 停止大陆服务
 
 2022年9月29日，有 V2EX 用户发现，打开 `translate.google.cn` 有时会看到跳转提示页，上面写着「translate.google.com.hk 请收藏我们的网址」。
 Chrome 内置的翻译使用 `translate.googleapis.com`，这个域名原来会分配大陆的服务器地址，能够直连，发帖时已不再分配，内置翻译随之失效。
-手动把域名指向大陆服务器的 IP 地址，还可以继续使用。当天有用户说前几天就见过这个跳转提示，也有用户表示仍能正常访问。[^883802]
+手动把域名指向大陆服务器的 IP 地址，还可以继续使用。当天有用户说前几天就见过这个跳转提示，
+也有用户说 Chrome 内置的网页翻译这几天都用不了，还有用户表示 `translate.google.cn` 仍能正常访问。[^883802]
 
 2022年10月1日，Google 发言人告诉 TechCrunch，Google 已经停止大陆的 Google 翻译，原因是「使用率低」（due to low usage）。
-TechCrunch 引述《南华早报》转引的 Similarweb 数据称，这项服务当年 8 月约有 5350 万次访问。据报道，受影响的还有阅读器 KOReader 等应用的翻译功能。[^tc22]
+TechCrunch 引述《南华早报》转引的 Similarweb 数据称，这项服务当年 8 月约有 5350 万次访问。据报道，受影响的还有阅读器 KOReader 等应用的翻译功能。
+TechCrunch 在收到答复以前推测，如果不是技术问题，这次停用可能与 10月16日 召开的中共二十大有关。[^tc22] 其他说法见 [Google](index.md#2022年大规模封锁)。
 
-此后，大陆的网址会把用户引到香港版，香港版在大陆不能访问。[^cnbc22] `translate.google.cn` 现在只显示上述提示页。[^tcn]
+大陆的网址改为把用户引到香港版，香港版在大陆不能访问。[^tc22][^cnbc22] `translate.google.cn` 现在只显示上述提示页。[^tcn]
 
 ## 相关内容
 
@@ -73,6 +76,8 @@ TechCrunch 引述《南华早报》转引的 Similarweb 数据称，这项服务
 [^gos07]: Alex Chitu, *[Google Switches to Its Own Translation System](https://googlesystem.blogspot.com/2007/10/google-translate-switches-to-googles.html)*, Google Operating System, 2007-10-22.（参照 2026-12-30）
 
 [^2014b]: 《[2014年中国大陆屏蔽谷歌服务事件](https://zh.wikipedia.org/wiki/2014年中国大陆屏蔽谷歌服务事件)》, 维基百科, 2022-05-05.（参照 2022-09-29）
+
+[^gf14]: *[Google disrupted prior to Tiananmen Anniversary; Mirror sites enable uncensored access to information](https://en.greatfire.org/blog/2014/jun/google-disrupted-prior-tiananmen-anniversary-mirror-sites-enable-uncensored-access)*, GreatFire, 2014-06-01.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20140603091308/https://en.greatfire.org/blog/2014/jun/google-disrupted-prior-tiananmen-anniversary-mirror-sites-enable-uncensored-access)）
 
 [^google_29]: Google, 《[Google 翻译更新了](https://china.googleblog.com/2017/03/google_29.html)》, Google 黑板报, 2017-03-29.（参照 2022-09-29, [Internet Archive](https://web.archive.org/web/20220815040727/https://china.googleblog.com/2017/03/google_29.html)）
 
