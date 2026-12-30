@@ -1,7 +1,7 @@
 ---
 title: AMD
 description: "AMD 是美国的半导体公司。2022年12月 RX 7900 系列显卡在大陆首发时没有公版，爆料者称原因是包装标着「Made in Taiwan」，不符合海关对台湾产地标签的要求。"
-date: "2026-12-30T19:48:33"
+date: "2026-12-30T20:29:34"
 search_aliases: [Advanced Micro Devices, 超威半导体, 超微半导体, 超威, RX 7900]
 dateCreated: "2022-12-15T23:13:22"
 banner:
@@ -80,7 +80,7 @@ IT之家两天后写道，「有消息称这是因为公版型号包装的印刷
 
 [^WyUbe]: 中正评测, 「[某厂新卡，下个月中旬上……](https://t.bilibili.com/730882633711484950)」, 哔哩哔哩, 2022-11-21.（参照 2026-12-30, [Archive Today](https://archive.is/WyUbe)）
 
-[^ch6oX]: 孤城Hardware, 「[Radeon 7900XT/XTX 公版因为某个小岛的问题无法在大陆销售](https://www.weibo.com/5394952951/MikFAhUZd)」, 新浪微博, 2022-12-05.（参照 2026-12-30, [Archive Today](https://archive.is/ch6oX)）
+[^ch6oX]: 孤城·Hardware, 「[Radeon 7900XT/XTX 公版因为某个小岛的问题无法在大陆销售](https://www.weibo.com/5394952951/MikFAhUZd)」, 新浪微博, 2022-12-06.（参照 2026-12-30, [Archive Today](https://archive.is/ch6oX)）
 
 [^it_114]: 孤城, 《[消息称 AMD RX 7900 系列国行首发无公版，非公量少恐加价](https://www.ithome.com/0/659/114.htm)》, IT之家, 2022-12-06.（参照 2022-12-15, [Internet Archive](https://web.archive.org/web/20221207112207/https://www.ithome.com/0/659/114.htm)）
 
