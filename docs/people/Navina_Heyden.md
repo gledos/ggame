@@ -3,6 +3,8 @@ title: 海雯娜NavinaHeyden
 description: "德国博主海雯娜常在推特支持大陆官方立场。2021年6月她开通新浪微博，几天后就因内容「政治敏感」被禁言三天，哔哩哔哩也以「不适宜内容」为由退回她的多个视频。"
 date: "2026-12-22T20:59:48"
 dateCreated: "2021-07-10T15:03:27"
+banner:
+  scene: full-navina-heyden
 ---
 
 ## 简介

@@ -3,6 +3,8 @@ title: 回形针PAPERCLIP
 description: "科普视频频道回形针在 2020 年因砍伐森林的视频和地图问题受到批评，2021 年 6 月因前员工的言论停更，7 月 14 日在多个平台的账号被封。"
 date: "2026-12-23T16:52:52"
 dateCreated: "2021-07-16T16:15:29"
+banner:
+  scene: full-paperclip
 ---
 
 ## 简介

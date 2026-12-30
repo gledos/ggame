@@ -7,7 +7,7 @@ tags:
 - 微信公众号
 dateCreated: "2020-12-02T15:15:38"
 banner:
-  infobox: true
+  scene: full-scott-morrison
   aliases: [莫里森, Scott Morrison]
 ---
 

@@ -7,7 +7,7 @@ tags:
 - youtuber
 dateCreated: "2021-01-19T15:22:09"
 banner:
-  infobox: true
+  scene: full-uncle-roger
 ---
 
 ## 简介

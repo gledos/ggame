@@ -5,6 +5,7 @@ date: "2026-12-23T12:41:04"
 dateCreated: "2020-11-29T14:46:03"
 banner:
   infobox: true
+  focus: [50, 25]
 ---
 
 ## 简介
