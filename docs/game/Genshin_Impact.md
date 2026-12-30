@@ -4,6 +4,9 @@ description: "米哈游的开放世界游戏。大陆版在 2022 年替换了四
 date: "2026-12-26T19:32:09"
 search_aliases: [Genshin Impact, 米哈游, miHoYo, 尘歌壶, 闲替衣装, mhyprot2]
 dateCreated: "2020-10-10T09:06:36"
+banner:
+  scene: full-genshin-impact
+  aliases: [Genshin Impact]
 ---
 
 ## 简介

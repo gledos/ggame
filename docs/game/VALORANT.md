@@ -4,8 +4,7 @@ description: "拳头公司FPS游戏《VALORANT》大陆版定名《无畏契约�
 date: "2023-05-05T10:33:02"
 search_aliases: [无畏契约, 瓦罗兰特, 特戰英豪]
 banner:
-  scene: valorant
-  width: 42
+  scene: full-valorant
 dateCreated: "2023-01-23T18:41:55"
 ---
 

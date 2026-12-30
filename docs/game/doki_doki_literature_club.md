@@ -4,6 +4,9 @@ description: "免费的心理恐怖视觉小说，简称 DDLC。2018年 受「�
 date: "2026-12-26T19:32:09"
 search_aliases: [Doki Doki Literature Club, DDLC, 心跳文学社, 多多理财, 科里斯]
 dateCreated: "2021-07-08T15:12:39"
+banner:
+  scene: full-ddlc
+  aliases: [Doki Doki Literature Club, DDLC, 心跳文学社]
 ---
 
 ## 简介

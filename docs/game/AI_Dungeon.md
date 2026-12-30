@@ -3,6 +3,8 @@ title: "AI Dungeon"
 description: "《AI Dungeon》是由玩家和人工智能共同续写故事的文字冒险游戏，曾被玩家诱导生成儿童色情内容。2021 年，开发商 Latitude 增加了严格的内容过滤系统，描述笔记本电脑的文字也会触发警告。"
 date: "2026-12-23T17:09:15"
 dateCreated: "2021-07-29T22:52:19"
+banner:
+  scene: full-ai-dungeon
 ---
 
 ## 简介

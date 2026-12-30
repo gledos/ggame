@@ -3,6 +3,8 @@ title: Roblox
 description: "Roblox 简中名《罗布乐思》，腾讯代理后锁区。2022 年泄露文件显示腾讯要求审查阿克塞钦、藏南、南海和台湾的地图内容。"
 date: "2022-07-27T20:15:19"
 dateCreated: "2021-10-30T16:15:19"
+banner:
+  scene: full-roblox
 ---
 
 ## 简介
