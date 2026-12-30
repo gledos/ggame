@@ -1,7 +1,7 @@
 ---
 title: Google
 description: "美国的互联网公司。记录 2002 年被大陆封锁、2006 年推出 Google.cn 和遭域名劫持、2010 年停止审查、敏感词提醒、2014 年全面封锁、蜻蜓计划、2022 年大规模封锁、内容过滤和 Gmail 封锁。"
-date: "2026-12-30T18:42:25"
+date: "2026-12-30T18:58:52"
 dateCreated: "2022-09-11T21:40:29"
 icon: material/google
 banner:
@@ -29,7 +29,7 @@ banner:
 >
 > </div>
 
-Google 是美国的互联网公司，1998 年由拉里·佩奇和谢尔盖·布林创办，总部在加州山景城，[^about] 2015年8月 宣布重组，此后成为 Alphabet 的子公司。[^midphoto]
+Google 是美国的跨国科技公司。1998 年由拉里·佩奇和谢尔盖·布林创办，总部在加州山景城，[^about] 2015年8月 宣布重组，此后成为 Alphabet 的子公司。[^midphoto]
 业务包括互联网搜索、广告和云计算，主要利润来自广告。
 
 它的产品有电子邮箱 [Gmail](#gmail)、视频网站 [YouTube](Youtube.md)、[Google翻译](Google翻译.md) 和手机系统 Android 等。
@@ -38,10 +38,10 @@ Google 是美国的互联网公司，1998 年由拉里·佩奇和谢尔盖·布�
 
 2000 年，Google 开始提供中文版。这个网站大约有 10% 的时间无法访问，速度缓慢，也不可靠，似乎是因为大陆的互联网服务提供商大量过滤内容。[^abdc0]
 
-2002年8月 月底左右，`google.com` 在大陆被封锁，[^13853][^93277] 当时中共十六大即将召开。[^13853] Google 称正在与中国当局合作解决。[^13853]
+2002年8月 月底左右，`google.com` 在大陆被封锁，[^13853][^93277] 当时中共十六大即将召开。[^13853][^93277] Google 称正在与中国当局合作解决。[^13853]
 海外的中国民主党异议人士在 BBS 上说，Google 被封，是因为有人通过它进入已被取缔的网页。[^93277]
 
-大约两周后，`google.com` 基本恢复访问。[^abdc0] 但网页快照继续被封禁，原因可能是用户能依靠快照阅读被 GFW 封禁的网站。
+大约两周内，`google.com` 基本恢复访问。[^abdc0] 但网页快照继续被封禁，原因可能是用户能依靠快照阅读被 GFW 封禁的网站。
 这属于 [依附的自由](../../theme/突破网络审查主题.md#依附的自由)。
 
 > [!note]+ 谷歌快照
@@ -62,19 +62,23 @@ Google 没有在 `Google.cn` 提供 Gmail 和 Blogger，称要等到有把握保
 
 ## 2006 年域名劫持
 
-2006年6月23日 深夜，Google 的 `google.cn` 和微软 MSN 的 `msn.com.cn` 被指向买麦网 `www.com.cn`。[^09465][^06402]
+2006年6月23日 深夜，Google 的 `google.cn` 和微软 MSN 的 `msn.com.cn` 被指向买麦网 `www.com.cn`。[^09465]
+新浪科技写的是 24 日早晨的某些时段，[^06402] Google 中国的技术人员则说，当天凌晨 `google.cn` 还没有问题。[^00542]
 这两个域名都在中国万网注册，买麦网是万网旗下的公司。[^06402]
 
 6月24日 上午，买麦网总经理周锚对新浪科技说，由于是周末，还没有技术人员去检查具体原因。[^00542] 新浪科技当天发稿时，
 一些地区的指向错误已经恢复。[^06402]
 
 当天下午，新浪科技引述中国互联网络信息中心（[CNNIC](../../serviceprovider/CNNIC.md)）工程师的说法，称事故可能由万网的 DNS 解析错误引起，
-万网在上午 10 点 29 分已经修正。万网则称还在调查原因。大部分地区已经恢复，但仍有网友反映 `google.cn` 指向错误。[^06438]
+万网在上午 10 点 29 分已经修正。万网则称还在调查原因。大部分地区已经恢复，但仍有网友反映 `google.cn` 指向错误。
+新浪科技还说，`www.google.com` 在大陆也被指向买麦网，在美国可以正常访问。[^06438]
 
 6月26日，万网公布进展。同时是万网副总裁的周锚称，这是黑客所为，黑客以非法入侵的手段篡改了域名的解析地址，受影响的有 6 个 CN 域名，
-在 6月24日 上午 9 点以前已经恢复，万网已把此事上报北京市公安局。[^09465]
+在 6月24日 上午 9 点以前已经恢复，万网已把此事上报北京市公安局。
+报道的标题说公安局已经立案调查，导语写的是公安部。[^09465]
 周锚还说，黑客利用了万网的系统漏洞，漏洞已经修补，不排除是竞争对手所为。
-月光博客的作者认为这个解释牵强，推测要么是竞争对手所为，要么是万网自己干的，并称域名拖到周六下午才改回来。[^00545]
+月光博客的作者认为这个解释牵强，推测要么是竞争对手所为，要么是万网自己干的。作者设想，如果是后者，
+万网可以用放假没有上班当理由拖延，到周六下午才改回来。[^00545]
 此后，这件事没有后续消息。
 
 > [!note]+ 隐瞒数据泄露
@@ -110,7 +114,7 @@ Google 称，这些攻击以及大陆对 Facebook、Twitter、YouTube 等网站�
 Google 称，中国政府在讨论中十分明确地表示，自我审查是不可谈判的法律要求。它认为转到香港「完全符合法律要求」，希望中国政府尊重这一决定，
 同时也知道大陆用户的访问随时可能被阻止。[^g100323]
 
-2010年6月28日，Google 称中国官员认为自动跳转不可接受，如果继续，6月30日 到期的 ICP 执照就不能续期。
+美国时间 2010年6月28日，Google 称中国官员认为自动跳转不可接受，如果继续，6月30日 到期的 ICP 执照就不能续期。
 Google 于是取消自动跳转，在 `Google.cn` 放置链接到 `Google.com.hk` 的页面，音乐、文字翻译等不需要过滤的服务仍留在 `Google.cn`。
 7月9日，Google 称 ICP 执照已经续期。[^blog10]
 
@@ -234,7 +238,8 @@ iPhone 有许多功能不向大陆用户提供，包括但不限于 eSIM、FaceT
 Google 几乎不再为大陆的个人用户提供服务，大陆的 Android 用户同样缺少一些功能。
 
 <ruby>Google 助理<rt>Google Assistant</rt></ruby> 是 Android 上的语音助手。2021年8月，有知乎用户说，自己的国行小米手机不能用「Ok Google」唤醒它，
-系统提示「不适用于此设备」。网上有把系统语言改成英文的办法，这名用户试过，没有效果。
+系统提示「不适用于此设备」。网上有把系统语言改成英文的办法，这名用户试过，没有效果，
+后来又看到有人说，可能是因为手机系统 MIUI 是国行版，并认为国际版和 Pixel 等国外机型没有问题。
 评论里也有一加和 realme 手机的用户遇到类似问题。[^47052]
 
 据用户测试，手机里插着大陆的 SIM 卡时，Google app 的 Google Now Feed（信息流，后来改名 Discover）可能打不开，
@@ -244,7 +249,8 @@ Google 几乎不再为大陆的个人用户提供服务，大陆的 Android 用�
 同月，博主说适配后的新版模块在 Android 11 上工作正常。[^12209]
 
 Google 翻译的手机应用可能无法在大陆离线使用，有开发者制作了强制它离线翻译的 Xposed 模块 [Telionslate](https://github.com/Xposed-Modules-Repo/com.ailr.SeemNetOfTranslate)。
-新版应用的离线功能可能已经正常。
+新版应用的离线功能可能已经正常。2017年3月，Google 介绍 5.8 版时说，用户可以下载语言包，开启离线翻译。[^google_29]
+另见 [Google翻译](Google翻译.md#手机应用不再需要代理)。
 
 ## AlphaGo
 
@@ -253,7 +259,8 @@ Google 翻译的手机应用可能无法在大陆离线使用，有开发者制�
 自由亚洲电台报道，比赛前 4 天，多家网络媒体收到国家互联网信息办公室的禁令，原定的网站直播取消。报道中不得出现 Google 的名字和标识，
 需要提到研发公司时，只能写 DeepMind。体育栏目可以挂棋谱，用文字直播代替视频直播，不设嘉宾同步解读，解说不能超出棋局本身。
 禁令没有标注来源，[有关部门](../../censorship/index.md#有关部门) 也没有公开说明。
-一名媒体高管对该台说，这是因为 Google 已经被「封杀出局」，不让它借比赛宣传。律师隋牧青认为，官方怕 Google 在大陆的影响扩散。
+一名媒体高管对该台说，只有少量网站以「截取」的名义零星播出，没有直接播，这是因为 Google 已经被「封杀出局」，不让它借比赛宣传。
+律师隋牧青认为，官方怕 Google 在大陆的影响扩散。
 另有业内人士说，官方担心引发民众对 7 年前封杀 Google 的追忆。[^93054]
 
 ## 蜻蜓计划
@@ -296,8 +303,8 @@ Google 称这不是新的进展，它早已表示没有在大陆推出搜索的�
 gfw-report 在 10月1日 则称，`google.com.*` 不在封锁规则里。[^nb128]
 
 2024年2月1日，gfw-report 重新测试了当初受影响的 1147 个域名，方法是从境外向大陆联通的一个 IP 地址发送 DNS 查询。
-结果只剩 47 个仍被污染，`*.google.com` 已经不在 DNS 污染的规则里。
-仍被污染的有 `google.com`、`accounts.google.com`、`docs.google.com`、`drive.google.com` 和 `play.google.com` 等。[^nb128]
+结果有 47 个被污染，`*.google.com` 已经不在 DNS 污染的规则里。
+被污染的有 `google.com`、`accounts.google.com`、`docs.google.com`、`drive.google.com` 和 `play.google.com` 等。[^nb128]
 
 ## 内容过滤问题
 
@@ -324,6 +331,7 @@ gfw-report 在 10月1日 则称，`google.com.*` 不在封锁规则里。[^nb128
     搜索「共产党」一词，现在往往主要显示 .cn 的网站以及官媒，[^TJFZe] 但之前还会显示大量外媒的报导。[^WfVz3]
 
 发帖人猜测，这是 Google 的配置问题，可能是为了压缩中文内容数据库的成本。后来发帖人发现，给网址添加 `filter=0` 参数，就能显示全部内容。
+发帖人还发现，用大陆地区版本搜索一些敏感词时，视频结果排除了国外视频网站，并猜测这可能是 [蜻蜓计划](#蜻蜓计划) 的遗留。
 也有用户称搜索没有任何问题。[^884763]
 
 ## Gmail
@@ -427,13 +435,15 @@ Google 检查后认为问题不在自己，「这是一次来自政府的封堵�
 
 [^12209]: plum, 《[如何在中国大陆境内调教 Android 11 的 Google](https://plumz.me/archives/12209/)》, Plum's Blog, 2020-10-27.（参照 2021-07-25, [Internet Archive](https://web.archive.org/web/20210306153012/https://plumz.me/archives/12209/)）
 
+[^google_29]: Google, 《[Google 翻译更新了](https://china.googleblog.com/2017/03/google_29.html)》, Google 黑板报, 2017-03-29.（参照 2022-09-29, [Internet Archive](https://web.archive.org/web/20220815040727/https://china.googleblog.com/2017/03/google_29.html)）
+
 [^93054]: 黃小山、程文, 《[封殺谷歌致人機圍棋大賽成敏感事件](https://www.rfa.org/cantonese/features/hottopic/Alphago-05242017093054.html)》, Radio Free Asia, 2017-05-24.（参照 2023-12-10, [Internet Archive](https://web.archive.org/web/20210117225019/https://www.rfa.org/cantonese/features/hottopic/Alphago-05242017093054.html)）
 
 [^int18]: Ryan Gallagher, *[Google Plans to Launch Censored Search Engine in China, Leaked Documents Reveal](https://theintercept.com/2018/08/01/google-china-search-engine-censorship/)*, The Intercept, 2018-08-01.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261223214846/https://theintercept.com/2018/08/01/google-china-search-engine-censorship/)）
 
 [^buzz19]: Davey Alba, *[A Google VP Told The US Senate The Company Has “Terminated” The Chinese Search App Dragonfly](https://www.buzzfeednews.com/article/daveyalba/google-project-dragonfly-terminated-senate-hearing)*, BuzzFeed News, 2019-07-16.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20190717025342/https://www.buzzfeednews.com/article/daveyalba/google-project-dragonfly-terminated-senate-hearing)）
 
-[^nb128]: gfw-report, *[The Great Firewall of China has blocked google.com and all its subdomains](https://github.com/net4people/bbs/issues/128)*, GitHub／net4people/bbs, 2022-10-01.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20221002155034/https://github.com/net4people/bbs/issues/128)）附言：备用域名和 2024 年的测试见帖子后面的评论，存档只到 2022年10月2日。
+[^nb128]: gfw-report, *[The Great Firewall of China has blocked google.com and all its subdomains](https://github.com/net4people/bbs/issues/128)*, GitHub／net4people/bbs, 2022-10-01.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20221002155034/https://github.com/net4people/bbs/issues/128)）附言：备用域名和 2024 年的测试见帖子后面的评论，存档只到 2022年10月2日。gfw-report 在评论里把测试日期写成 2023年2月1日，评论发布于 2024年2月1日。
     2024 年的评论正文把测试日期写作 2023年2月1日，这里按评论的发布时间写。
 
 [^883802]: 872517414, 《[谷歌翻译疑似退出中国内地市场](https://www.v2ex.com/t/883802)》, V2EX, 2022-09-29.（参照 2022-09-29, [Internet Archive](https://web.archive.org/web/20220929071309/https://www.v2ex.com/t/883802)）
