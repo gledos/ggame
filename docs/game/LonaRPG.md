@@ -8,8 +8,7 @@ tags:
 - roc_flag
 search_aliases: [洛娜的世界]
 banner:
-  scene: lonarpg
-  width: 30
+  scene: full-lonarpg
 dateCreated: "2022-01-14T13:47:44"
 ---
 

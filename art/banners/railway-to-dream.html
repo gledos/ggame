@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="kit.css">
+<meta name="source" content="Steam 商店库横图和标志，站名见商店页截图里的对白 | https://store.steampowered.com/app/1294060/">
+<style>
+  /* 条目记录的是游戏里的虚构地名，玄武站、春申站都在其中。 */
+  .art { --x: 100%; }
+  .shade { --ink: #e9f0f8; --shade: .9; --reach: 56%; }
+  .card .shade { --to: 28deg; --reach: 54%; }
+  .lock { position: absolute; }
+  .wide .lock { width: 540px; left: 48px; top: 40px; }
+  .card .lock { width: 530px; left: 48px; bottom: 34px; }
+  .way { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 22px; color: #16315c; font: 900 54px/1 var(--sans); white-space: nowrap; }
+  .way svg { width: 74px; height: 30px; }
+</style>
+<img class="art" src="src/hero.jpg"><div class="shade"></div>
+<div class="lock" data-keep><img class="logo" src="src/logo.png?trim">
+<div class="way">玄武站<svg viewBox="0 0 74 30"><path d="M0 15h60M46 3l16 12-16 12" fill="none" stroke="#c8102e" stroke-width="7"/></svg>春申站</div></div>

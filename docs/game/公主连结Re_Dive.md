@@ -4,6 +4,9 @@ description: "哔哩哔哩代理的手游《公主连结 Re:Dive》在 2021年9�
 date: "2026-12-23T17:20:52"
 search_aliases: [公主连结, 公主连接, 超异域公主连结, 公主連結, PCR, Princess Connect, プリコネ, 佩可莉姆, 佩可, 品级, 吃货]
 dateCreated: "2021-10-14T16:39:38"
+banner:
+  scene: full-priconne
+  aliases: [公主连结, 公主连接, 超异域公主连结, 公主連結, PCR, Princess Connect, プリコネ]
 ---
 
 ## 简介

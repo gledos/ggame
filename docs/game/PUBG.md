@@ -4,6 +4,9 @@ description: "韩国大逃杀游戏《绝地求生》没有取得大陆版号。
 date: "2026-12-23T16:47:46"
 search_aliases: [绝地求生, 大逃杀, 吃鸡, 吃鸡行动, 吃鸡游戏, 天天吃鸡, 刺激战场, 全军出击, 和平精英, PUBG Mobile, 旭日旗, 731部队, 绿血, PCL]
 dateCreated: "2021-10-16T09:42:30"
+banner:
+  scene: full-pubg
+  aliases: [绝地求生, 吃鸡, PUBG Mobile]
 ---
 
 ## 简介

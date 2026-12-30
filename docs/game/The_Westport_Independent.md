@@ -2,6 +2,8 @@
 title: 西港独立社
 description: "模拟报社审查机制的游戏《西港独立社》在优酷搜索不到任何视频，百度仅有约5万条结果，而谷歌可搜到77万条，显示搜索结果存在明显差异。"
 date: "2021-06-26T23:09:15"
+banner:
+  scene: full-westport-independent
 tags:
 - 关键词
 dateCreated: "2021-06-26T23:09:15"

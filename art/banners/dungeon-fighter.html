@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="kit.css">
+<meta name="source" content="条目里的技能图标效果图，左为原版，右为国服改版 | https://ggame.gledos.science/game/地下城与勇士.html">
+<meta name="source" content="国服标志 | https://baike.baidu.com/item/地下城與勇士 創新世紀/62714112">
+<style>
+  /* 图标原本 28 像素见方，去掉一圈边框后按整像素放大。--c 是列，--r 是行。 */
+  body { --bg: #f1e3c4; }
+  .set { position: absolute; display: grid; grid-template-columns: repeat(var(--n), var(--s)); background: #0d0b0a; }
+  .set i { --p: calc(var(--s) / 26); width: var(--s); height: var(--s); image-rendering: pixelated; background-size: calc(var(--p) * 672) auto;
+    background-position: calc(var(--p) * -1 * (var(--c) * 28 + 1)) calc(var(--p) * -1 * (var(--r) * 28 + 1)); }
+  .old i { background-image: url("media/ShareX/game_地下城与勇士_技能图标反和谐-效果图.jxl"); }
+  .new i { background-image: url("media/ShareX/game_地下城与勇士_技能图标官方和谐-效果图.jxl"); }
+  .wide .set { --n: 2; --s: 200px; top: 0; } .wide .new { right: 0; } .wide .old { right: 412px; }
+  .card .set { --n: 3; --s: 198px; bottom: 0; } .card .new { right: 0; } .card .old { left: 0; }
+  .logo { position: absolute; }
+  .wide .logo { width: 380px; left: 24px; top: 124px; }
+  .card .logo { width: 560px; right: 36px; top: 16px; }
+</style>
+<div class="set old"><i style="--c:2;--r:4"></i><i style="--c:14;--r:7"></i><i class="only-card" style="--c:0;--r:0"></i><i style="--c:4;--r:0"></i><i style="--c:20;--r:10"></i><i class="only-card" style="--c:22;--r:10"></i></div>
+<div class="set new"><i style="--c:2;--r:4"></i><i style="--c:14;--r:7"></i><i class="only-card" style="--c:0;--r:0"></i><i style="--c:4;--r:0"></i><i style="--c:20;--r:10"></i><i class="only-card" style="--c:22;--r:10"></i></div>
+<img class="logo" src="src/logo.png?trim">
