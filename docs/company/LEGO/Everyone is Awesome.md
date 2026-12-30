@@ -1,7 +1,7 @@
 ---
 title: Everyone is Awesome
 description: "Everyone is Awesome 是乐高首款 LGBTQ 骄傲月积木，2021年6月1日开售。同年9月，它开始在大陆被下架，微博帖子称原因是「敏感话题」。2023年2月，乐高大陆官网仍有商品页，标为缺货。"
-date: "2026-12-30T18:52:00"
+date: "2026-12-30T19:10:00"
 banner:
   scene: full-everyone-is-awesome
 tags:
@@ -40,12 +40,12 @@ Everyone is Awesome 是乐高的一款「彩虹」主题积木，标注年龄为
 ## <span id="禁止彩虹积木"></span>在大陆下架
 
 2021年9月，这款积木开始在大陆被下架。[^247094324]
-9月16日，有人在豆瓣小组发帖《（）下架乐高🌈人仔套装》，正文只写了「不知道说什么好」。有人回复说，建议顺便下架彩虹糖。[^247094324]
+9月16日，有人在豆瓣小组发帖《（）下架乐高🌈人仔套装》，正文只写了「不知道说什么好」。有人回复说，建议顺便下架彩虹糖，也有人引用「敏感话题」的说法嘲讽。[^247094324]
 
 第二天，乐高资讯网站 Brick Fanatics 根据网友发来的截图报道，新浪微博上一条已经删除的帖子说，商店和网络平台都下架了这款积木，原因是「敏感话题」。
 原版在网上的商品页据说已全部消失，消息刚传出时还涨过价。Reddit 上有人说，淘宝在卖仿制品，名字改成了「Everyone is Excellent」「Everyone is Unique」之类。这篇报道没有确认下架的消息。[^bf]
 
-在乐高大陆官网 2021年10月、2022年7月 和 2023年2月 的快照里，「百变人物」的商品页都能打开，网页数据里都标为缺货。介绍里提到彩虹颜色的背景和「我们周围世界的多样性」，没有出现 LGBT 字样。[^legocn]
+在乐高大陆官网 2021年10月、2022年7月 和 2023年2月 的快照里，「百变人物」的商品页都能打开，网页数据里都标为缺货。介绍里提到彩虹颜色的背景和「我们周围世界的多样性」，没有出现 LGBT 字样。[^legocn] 没有核对别的商品是否也标为缺货。
 
 ## 相关内容
 
@@ -62,4 +62,4 @@ Everyone is Awesome 是乐高的一款「彩虹」主题积木，标注年龄为
 
 [^247094324]: rayo cósmico, 《[（）下架乐高🌈人仔套装](https://www.douban.com/group/topic/247094324/)》, 豆瓣小组, 2021-09-16.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210916154405/https://www.douban.com/group/topic/247094324/)）
 
-[^bf]: Chris Wharfe, *[LEGO 40516 Everyone is Awesome allegedly banned in China](https://www.brickfanatics.com/lego-everyone-is-awesome-banned-in-china/)*, Brick Fanatics, 2021-09-17.（参照 2026-12-30）
+[^bf]: Chris Wharfe, *[LEGO 40516 Everyone is Awesome allegedly banned in China](https://www.brickfanatics.com/lego-everyone-is-awesome-banned-in-china/)*, Brick Fanatics, 2021-09-17.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20211022221738/https://www.brickfanatics.com/lego-everyone-is-awesome-banned-in-china/)）
