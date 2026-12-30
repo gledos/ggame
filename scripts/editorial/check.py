@@ -23,6 +23,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.append(str(HERE.parent))
+import eco  # noqa: E402
 
 
 def git(*args: str, env: dict | None = None) -> str:
@@ -33,7 +35,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("base")
     ap.add_argument("--evidence", nargs=2, metavar=("依据", "快照目录"))
-    ap.add_argument("--qwen", action="store_true", help="依据再让本机 Qwen 逐句判断")
+    ap.add_argument("--qwen", action="store_true", help="依据再让本机 Qwen 逐句判断；eco 关着时跳过")
     a = ap.parse_args()
     try:
         base = git("rev-parse", "--verify", "-q", a.base + "^{commit}")
@@ -67,7 +69,7 @@ def main() -> None:
             print(f"\n######## {name}\n{done.stdout.strip() or '没有问题'}", flush=True)
             if done.returncode:
                 failed.append(name)
-    skipped = [n for n, ran in (("依据", a.evidence), ("本机附加检查", local.exists())) if not ran]
+    skipped = [n for n, ran in (("依据", a.evidence), ("Qwen 逐句判断（eco 关着，改由子 agent 核对）", not a.qwen or eco.enabled()), ("本机附加检查", local.exists())) if not ran]
     print("\n没有跑：" + "、".join(skipped) if skipped else "\n全部项目都跑了。")
     print("要改：" + "、".join(failed) if failed else "没有「错」。「要看」的还需逐条判断。")
     sys.exit(bool(failed))

@@ -16,7 +16,7 @@
 | 平台、引擎、商店的图标和写法 | [平台和商店](../docs/mkdocs/平台和商店.md) |
 | 脚注 | [脚注格式](../docs/mkdocs/脚注格式.md) |
 | 图片、视频、音频在条目里的写法 | [图片和媒体](../docs/mkdocs/图片和媒体.md) |
-| 分支、写稿步骤、旧稿处理、交稿检查、增改规则 | 本文 |
+| 分支、eco 开关、写稿步骤、旧稿处理、交稿检查、增改规则 | 本文 |
 | 存档脚本、Zotero、本机设置 | [存档与 Zotero](LIA-ARCHIVE.md) |
 | 压缩和上传媒体 | [图片、视频等媒体](LIA-MEDIA.md) |
 | 模板、构建、SEO、发布 | [维护说明](../MAINTAINING.md)，各组件在 `maintaining/` |
@@ -55,6 +55,14 @@ python3 scripts/editorial/rules.py 书籍
     1.  本地 `master` 没有领先的提交时，`git pull --ff-only origin master`。
     2.  有领先的提交时，先用 `git diff master origin/master` 核对内容，建好备份分支，问过 Lia 再对齐。
     3.  确认已合并、没有未发布成果、没有工作树占用，再清理旧分支。不能只看分支名或提交号。
+
+## eco 开关
+
+识图、OCR、翻译、长材料初筛和逐句核对依据交给谁，由 eco 决定。动手前运行 `python3 scripts/eco.py` 看现在是开是关，以它为准，不看别处写的「先用 Qwen」。只有 Lia 要求时才用 `on`、`off` 切换。
+
++   **开着**：先用本机 Qwen，命令是 `python3 scripts/eco.py ask`，参数和 `qwen4-ask` 相同。
++   **关着**：开只读子 agent，按难度选模型。找词、摘录、转写截图用小模型（Haiku），翻译、读长材料、核对依据用中等模型（Sonnet），来源互相矛盾、难判断的自己看。让它交回原文摘句和位置，不要只给结论。
++   **带私人手机号、证件号、住址的材料**：开关都只用本机 Qwen，运行 `python3 scripts/eco.py ask --private`，不给子 agent，也不输出到对话。
 
 ## 写条目
 
@@ -108,7 +116,7 @@ python3 scripts/archive/tab_group.py ggame_群组名
     python3 scripts/editorial/check.py 起点提交 --evidence 依据.json 快照文本目录 --qwen
     ```
 
-    没有依据的格式修订省略 `--evidence` 和 `--qwen`。「错」改到零，「要看」逐条判断。脚本不出声不等于没问题：它不保证每句话都登记了依据，也只认提示框里的引文。
+    没有依据的格式修订省略 `--evidence` 和 `--qwen`。eco 关着时 `--qwen` 会跳过，改开子 agent 逐句核对依据。「错」改到零，「要看」逐条判断。脚本不出声不等于没问题：它不保证每句话都登记了依据，也只认提示框里的引文。
 2.  通读新旧两稿，逐项看：
     +   标题、摘要、日期、标签、内链和旧锚点。`dateCreated` 没变，`date` 只按内容变化更新。
     +   每处新增的限定词和日期变化，结合全部来源判断。

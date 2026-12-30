@@ -32,7 +32,7 @@
 本机设置放在主文件夹的 .secrets/（不进 git；在工作树里运行时也读主文件夹的）：
     ia-s3.env    IA_ACCESS_KEY=…、IA_SECRET_KEY=…
     archive.env  QWEN_BASE、QWEN_MODEL、QWEN_KEY_FILE：本机常驻 Qwen 服务的地址、模型名和密钥文件（可选；
-                 不设或服务没响应就不用 Qwen，拿不准的交给人看）
+                 不设、服务没响应或 eco 关着就不用 Qwen，拿不准的交给人看）
 """
 
 from __future__ import annotations
@@ -601,7 +601,7 @@ def main() -> None:
     parser.add_argument("--fresh", action="store_true", help="不沿用旧快照，直接存新的（检测结果、首页等会变的网页）")
     parser.add_argument("--wait", action="store_true", help="先等 Lia 通过 archive.today 的人机验证（最多 12 小时）再存，放在后台运行")
     parser.add_argument("--window", action="store_true", help="无窗口 Chrome 读不到正文时，改用 agent-browser 的窗口（会打断正在用电脑的人）")
-    parser.add_argument("--no-qwen", action="store_true", help="不使用本地 Qwen")
+    parser.add_argument("--no-qwen", action="store_true", help="这次不用本机 Qwen；eco 关着时本来就不用")
     parser.add_argument("--related", action="store_true", help="输出「相关链接」提示框里的一行，而不是脚注")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--zotero-only", action="store_true", help="只下载原文和附件存进 Zotero 并生成脚注，不查找或提交网络存档")

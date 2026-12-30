@@ -28,7 +28,7 @@ git status -sb
 
 1.  读[维护者工作流程](.github/LIA-WORKFLOW.md)，按其中的[按任务读](.github/LIA-WORKFLOW.md#按任务读)决定还要读什么。写稿、交稿检查、存档和媒体都从那里进入。
 2.  规则只有一个出处，见[规则写在哪里](.github/LIA-WORKFLOW.md#规则写在哪里)。Lia 提出新要求时，按[增改规则](.github/LIA-WORKFLOW.md#增改规则)写进出处，不要只存进自己的记忆或交接。
-3.  识图、OCR、翻译和外部材料初筛先用本机 Qwen。规则、样稿、旧稿和关键原文亲自读，事实判断和写作由写稿者负责。
+3.  识图、OCR、翻译和外部材料初筛，按 [eco 开关](.github/LIA-WORKFLOW.md#eco-开关)用本机 Qwen 或子 agent。规则、样稿、旧稿和关键原文亲自读，事实判断和写作由写稿者负责。
 
 ## 公共检查
 

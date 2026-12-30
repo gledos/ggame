@@ -1,8 +1,8 @@
 """核对条目依据：python3 scripts/editorial/evidence.py 依据.json 快照文本目录 [--qwen]（在工作树根目录运行）
 依据是 [{"page": "板块/页面", "text": "条目里的句子", "ev": [["快照名", "摘句"], …]}, …]，存在仓库外。
 1. 每句仍在条目里；2. 每条摘句逐字出现在快照文本里；3. 句中的数字都能在摘句里找到；
-4. 直角引号里的话（引语）能在摘句里找到；5. --qwen：本机 Qwen 逐句判断有没有说过头。"""
-import json,re,sys,pathlib,subprocess
+4. 直角引号里的话（引语）能在摘句里找到；5. --qwen：本机 Qwen 逐句判断有没有说过头（eco 关着时跳过）。"""
+import json,os,re,sys,pathlib,subprocess
 from concurrent.futures import ThreadPoolExecutor
 ev=json.load(open(sys.argv[1])); D=pathlib.Path(sys.argv[2])
 sq=lambda x:re.sub(r'[\s\u200b]+','',x)
@@ -26,7 +26,10 @@ for e in ev:
     for c in re.findall(r'「([^」]{5,})」',txt):
         if q(c) not in q(allq): say(e,f'引语与原文不同：{c[:40]}')
 print(f'机器核对：{len(ev)} 句，{sum(len(e["ev"]) for e in ev)} 条摘句，{bad} 处要看')
-if '--qwen' in sys.argv:
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import eco
+if '--qwen' in sys.argv and not eco.enabled(): print(f'Qwen：{eco.OFF}，没有逐句判断，改由子 agent 核对')
+elif '--qwen' in sys.argv:
     def ask(e):
         m=('判断【句子】是否完全被【原文摘句】支持。只看有没有编造、夸大、张冠李戴、因果或时间弄错；省略细节、简繁转换、同义改写都算支持。'
            '支持就只答「支持」；否则答「存疑：」加一句理由。\n【句子】'+strip(e['text'])+'\n【原文摘句】\n'+'\n'.join('- '+x[1] for x in e['ev']))

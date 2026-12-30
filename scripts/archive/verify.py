@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import re
+import sys
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
@@ -14,6 +15,9 @@ from download import log
 from machine_lock import machine_lock
 from judge import BLOCK_MARKERS, bilibili_video, coverage, is_pdf, looks_gone, normalize, page_text, youtube_video
 from metadata import decode_html
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+import eco  # noqa: E402
 
 LOCAL = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
@@ -28,7 +32,7 @@ class Qwen:
     """本机常驻的 Qwen 4 服务（OpenAI 兼容接口），只用来判断存档是否完整、补元数据。
 
     服务由维护者另外运行，这里绝不自己加载模型：再加载一份会挤爆内存。
-    设置见 .secrets/archive.env：QWEN_BASE、QWEN_MODEL、QWEN_KEY_FILE（密钥文件路径，运行时读取，不打印）。
+    eco 关着时不用（见 scripts/eco.py）。设置见 .secrets/archive.env：QWEN_BASE、QWEN_MODEL、QWEN_KEY_FILE（密钥文件路径，运行时读取，不打印）。
     """
 
     def __init__(self, settings: dict):
@@ -46,7 +50,9 @@ class Qwen:
     def available(self) -> bool:
         if self._ready is None:
             self._ready = False
-            if self.base and self.model:
+            if self.base and self.model and not eco.enabled():
+                log(f"{eco.OFF}，拿不准的留给人看。")
+            elif self.base and self.model:
                 try:
                     request = urllib.request.Request(self.base + "/models", headers=self._headers())
                     with LOCAL.open(request, timeout=10) as response:
