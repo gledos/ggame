@@ -1,4 +1,5 @@
 """为有横幅的条目生成静态分享图，更新 HTML 里的图片地址。"""
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 import hashlib
 from io import BytesIO
@@ -7,12 +8,13 @@ from pathlib import Path
 import re
 import shutil
 from tempfile import NamedTemporaryFile
+import time
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 from uniseg.graphemecluster import grapheme_clusters
 from uniseg.linebreak import line_break_units
 
-from banner_assets import banner_assets, resolve_banner
+from banner_assets import asset_url, banner_assets, resolve_banner
 from wiki_content import is_draft, read_meta
 
 from . import infobox_banner
@@ -115,33 +117,37 @@ def badge(image, site):
     return image
 
 
-def files(banner):
-    """制图要读的文件：分享卡底图，或背景加标志。"""
-    scene = banner["scene"]
-    if banner.get("infobox"):
-        folder = CACHE / "infobox" / common_key().hexdigest()
-        return [folder / name for name in (*banner_assets(scene), f"{scene}-card.webp")]
-    if scene.startswith("full-"):
-        return [ROOT / "art/cards" / f"{scene.removeprefix('full-')}.avif"]
-    return [DOCS / "assets/search" / name for name in banner_assets(scene)]
+def infobox_files(scene):
+    """由信息框首图生成的宽幅和分享卡。"""
+    folder = CACHE / "infobox" / common_key().hexdigest()
+    return [folder / name for name in (*banner_assets(scene), f"{scene}-card.webp")]
+
+
+downloads = {}  # prepare() 提前下载的底图
+
+
+def read_media(name):
+    early = downloads.pop(name, None)
+    return Image.open(BytesIO(early.result() if early else infobox_banner.read_bytes(asset_url(name))))
 
 
 def render(config):
     banner = config["banner"]
-    paths = files(banner)
-    if banner.get("infobox") or len(paths) == 1:
-        image = Image.open(paths[-1]).convert("RGB")
+    scene = banner["scene"]
+    if banner.get("infobox") or scene.startswith("full-"):
+        image = Image.open(infobox_files(scene)[1]) if banner.get("infobox") else read_media(f"{scene}.avif")
+        image = image.convert("RGB")
         if image.size != SIZE:
-            raise ValueError(f"{paths[-1].name} 应为 1200 × 630，现在是 {image.size}")
+            raise ValueError(f"{scene} 的分享卡应为 1200 × 630，现在是 {image.size}")
     else:
         width = banner.get("width", 45)
         if type(width) not in (int, float) or not 0 < width <= 100:
-            raise ValueError(f"{banner['scene']} 的标志宽度无效：{width}")
+            raise ValueError(f"{scene} 的标志宽度无效：{width}")
         right = banner.get("position") == "right"
-        art, logo = paths
-        image = ImageOps.fit(Image.open(art).convert("RGB"), SIZE, Image.Resampling.LANCZOS)
+        art, logo = map(read_media, banner_assets(scene))
+        image = ImageOps.fit(art.convert("RGB"), SIZE, Image.Resampling.LANCZOS)
         image.paste("#081817", (0, 0, *SIZE), ImageOps.mirror(gradient()) if right else gradient())
-        mark = Image.open(logo).convert("RGBA")
+        mark = logo.convert("RGBA")
         scale = min(min(width * 1.3, 90) * 12 / mark.width, 330 / mark.height)
         mark = mark.resize(tuple(max(1, round(n * scale)) for n in mark.size), Image.Resampling.LANCZOS)
         x, y = 1144 - mark.width if right else 56, 574 - mark.height
@@ -166,22 +172,28 @@ def common_key():
     return key
 
 
-def card(config):
-    # 标题已经画在素材里，正文和搜索别名也不影响分享图。
+def cached(config):
+    """返回缓存文件夹和已经画好的图。标题已经画在素材里，正文和搜索别名也不影响分享图。
+    媒体库的文件不会原名替换，按名称判断，不用下载。"""
     banner = config["banner"]
     key = common_key().copy()
     layout = {k: banner[k] for k in ("scene", "position", "width", "shadow") if k in banner}
     key.update(json.dumps([config["site"], layout], sort_keys=True).encode())
-    paths = files(banner)
     if banner.get("infobox"):
+        paths = infobox_files(banner["scene"])
         infobox_banner.generate(config, paths, font, fit_title)
-    for path in paths:
-        key.update(hashlib.sha256(path.read_bytes()).digest())
+        for path in paths:
+            key.update(hashlib.sha256(path.read_bytes()).digest())
     folder = CACHE / key.hexdigest()
+    return folder, next((file for file in folder.glob("*.jpg")
+                         if re.fullmatch(r"[0-9a-f]{16}", file.stem) and file.stat().st_size), None)
+
+
+def card(config):
+    folder, ready = cached(config)
+    if ready:
+        return ready, False
     folder.mkdir(parents=True, exist_ok=True)
-    for cached in folder.glob("*.jpg"):
-        if re.fullmatch(r"[0-9a-f]{16}", cached.stem) and cached.stat().st_size:
-            return cached, False
     image = render(config)
     dest = folder / (hashlib.sha256(image).hexdigest()[:16] + ".jpg")
     with NamedTemporaryFile(dir=folder, delete=False) as temp:
@@ -192,18 +204,25 @@ def card(config):
 
 def prepare(settings):
     """与 Zensical 并行，只读源文件，把图片先画进缓存。草稿及特殊页面留给最终 HTML 核对。"""
-    for path in DOCS.rglob("*.md"):
-        if is_draft(path):
-            continue
-        meta = read_meta(path) or {}
-        if meta.get("title") and meta.get("banner"):
-            card(dict(title=meta["title"], banner=resolve_banner(path, meta["title"], meta["banner"]),
-                      site=settings["site_name"], url=settings["site_url"]))
+    configs = [dict(title=meta["title"], banner=resolve_banner(path, meta["title"], meta["banner"]),
+                    site=settings["site_name"], url=settings["site_url"])
+               for path in DOCS.rglob("*.md") if not is_draft(path)
+               and (meta := read_meta(path) or {}).get("title") and meta.get("banner")]
+    with ThreadPoolExecutor(8) as pool:
+        for config in configs:
+            scene = config["banner"]["scene"]
+            if scene.startswith("full-") and not cached(config)[1]:
+                name = f"{scene}.avif"
+                downloads[name] = pool.submit(infobox_banner.read_bytes, asset_url(name))
+                time.sleep(.05)  # 媒体库限制每 10 秒 300 次请求
+        for config in configs:
+            card(config)
 
 
 def run(site):
     output = site.root / "assets/social"
     output.mkdir(exist_ok=True)
+    (site.root / "assets/search").mkdir(exist_ok=True)
     count = created = 0
     for page in site:
         match = CONFIG.search(page.html)
@@ -211,16 +230,16 @@ def run(site):
             continue
         config = json.loads(match[1])
         source = (DOCS / page.path).with_suffix(".md")
+        written = "__infobox__" if config["banner"].get("infobox") else config["banner"]["scene"]
         banner = config["banner"] = resolve_banner(source, config["title"], config["banner"])
-        cached, fresh = card(config)
-        shutil.copyfile(cached, output / cached.name)
+        image, fresh = card(config)
+        shutil.copyfile(image, output / image.name)
         html = page.html[:match.start()] + page.html[match.end():]
         if banner.get("infobox"):
-            art = files(banner)[0]
+            art = infobox_files(banner["scene"])[0]
             shutil.copyfile(art, site.root / "assets/search" / art.name)
-            html = html.replace('data-pagefind-meta="banner">__infobox__<',
-                                f'data-pagefind-meta="banner">{banner["scene"]}<')
-        page.html = html.replace("assets/social/__card__.jpg", "assets/social/" + cached.name)
+        html = html.replace(f'data-pagefind-meta="banner">{written}<', f'data-pagefind-meta="banner">{banner["scene"]}<')
+        page.html = html.replace("assets/social/__card__.jpg", "assets/social/" + image.name)
         count += 1
         created += fresh
     return f"{count} 张分享图，{created} 张没有提前画好"

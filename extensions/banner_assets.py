@@ -1,7 +1,13 @@
 """列表与分享图使用同一套横幅素材。"""
+from functools import lru_cache
 import hashlib
 import json
+from pathlib import Path
 import re
+
+MEDIA = "https://media.gledos.science/ggame/"
+ART = Path(__file__).resolve().parents[1] / "art/banners"
+VERSION = re.compile(r'<meta name="version" content="([0-9a-f]{8})">')
 
 
 def banner_assets(scene):
@@ -14,15 +20,32 @@ def banner_assets(scene):
     return f"{scene}.webp", f"{scene}-logo.webp"
 
 
+def asset_url(name, root=""):
+    """信息框横幅由构建生成，其余图片都在媒体库。"""
+    return f"{root}assets/search/{name}" if name.startswith("infobox-") else f"{MEDIA}banner/{name}"
+
+
+@lru_cache(maxsize=None)
+def versioned(scene):
+    """媒体库的文件缓存一年，所以文件名带版本。版本由 render.py 写在源稿里。"""
+    source = ART / f"{scene.removeprefix('full-')}.html"
+    version = source.is_file() and VERSION.search(source.read_text(encoding="utf-8"))
+    if not version:
+        raise ValueError(f"横幅 {scene} 缺源稿或版本，请运行 scripts/banners/render.py")
+    return f"{scene}-{version[1]}"
+
+
 INFOBOX = re.compile(r"^> \[!summary\b[^\n]*\n(?:>[^\n]*\n?)*", re.M)
 FIRST_IMAGE = re.compile(r"!\[[^\]\n]*\]\(([^\s]+?)\)(?=\s|[{\[]|$)", re.M)
-MEDIA = "https://media.gledos.science/ggame/"
 
 
 def resolve_banner(path, title, banner):
     """自动横幅只取信息框首图。列表、搜索和制图都用同一组文件名。"""
-    if not banner or banner.get("infobox") is not True:
+    if not banner:
         return banner
+    if banner.get("infobox") is not True:
+        scene = str(banner.get("scene", ""))
+        return dict(banner, scene=versioned(scene)) if scene.startswith("full-") else banner
     if "scene" in banner:
         raise ValueError(f"{path}：横幅的 infobox 和 scene 只能选一个")
     box = INFOBOX.search(path.read_text(encoding="utf-8"))

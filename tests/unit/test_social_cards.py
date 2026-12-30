@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from PIL import Image
 
-from banner_assets import resolve_banner
+from banner_assets import resolve_banner, versioned
 from sitebuild import social_cards
 from sitebuild.infobox_banner import background, lettering
 from sitebuild.site import DOCS, ROOT
@@ -37,7 +37,8 @@ class SocialCardTests(unittest.TestCase):
         self.assertTrue(fit_title("斯科特·约翰·莫里森", ROOM, SIZES)[1][0].endswith("·"))
 
     def test_cache(self):
-        with TemporaryDirectory() as folder, patch.object(social_cards, "CACHE", Path(folder)):
+        with TemporaryDirectory() as folder, patch.object(social_cards, "CACHE", Path(folder)), \
+                patch.object(social_cards, "read_media", lambda name: Image.new("RGBA", (300, 100), "red")):
             config = dict(title="Blue Archive", site="游戏和谐 Wiki", url="https://ggame.gledos.science/",
                           banner={"scene": "birch"})
             first, fresh = social_cards.card(config)
@@ -97,25 +98,21 @@ class SocialCardTests(unittest.TestCase):
             lettering(blank, "#ffffff", "标题", "甲\n乙\n丙", font, fit_title)
 
     def test_designed_banners(self):
-        """每个 full- 横幅的宽幅、分享卡、源稿和出处齐全，没有多余文件，一个场景只给一个条目用。"""
+        """每个 full- 横幅的源稿、版本和出处齐全，没有多余源稿，一个场景只给一个条目用。成品在媒体库。"""
         used = [scene[5:] for path in DOCS.rglob("*.md")
                 if (scene := str(((read_meta(path) or {}).get("banner") or {}).get("scene", ""))).startswith("full-")]
         self.assertEqual(sorted(used), sorted(set(used)))
         self.assertEqual(set(used), {file.stem for file in (ROOT / "art/banners").glob("*.html")})
-        self.assertEqual(set(used), {file.stem for file in (ROOT / "art/cards").glob("*.avif")})
-        self.assertEqual(set(used), {file.stem[5:] for file in (DOCS / "assets/search").glob("full-*.webp")})
         for name in used:
             with self.subTest(scene=name):
                 source = (ROOT / f"art/banners/{name}.html").read_text(encoding="utf-8")
                 self.assertRegex(source, r'<meta name="source" content="[^"|]+ \| https?://[^"]+">|content="本站绘制">')
-                with Image.open(DOCS / f"assets/search/full-{name}.webp") as wide:
-                    self.assertEqual(wide.size, (1240, 400))
-                with Image.open(ROOT / f"art/cards/{name}.avif") as card:
-                    self.assertEqual(card.size, (1200, 630))
+                self.assertRegex(versioned(f"full-{name}"), rf"^full-{name}-[0-9a-f]{{8}}$")
 
     def test_images(self):
-        for scene in ["birch", "full-ajian"]:
-            with self.subTest(scene=scene):
+        plate = Image.new("RGB", (1200, 630), "navy")
+        for scene in ["birch", "full-ajian-1a2b3c4d"]:
+            with self.subTest(scene=scene), patch.object(social_cards, "read_media", return_value=plate):
                 data = render({"banner": {"scene": scene}, "title": "横幅",
                                "site": "游戏和谐 Wiki", "url": "https://ggame.gledos.science/"})
                 with Image.open(BytesIO(data)) as image:

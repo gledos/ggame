@@ -5,7 +5,7 @@ import json
 import re
 from urllib.parse import quote
 
-from banner_assets import banner_assets, resolve_banner
+from banner_assets import asset_url, banner_assets, resolve_banner
 from wiki_content import DOCS, entry_pages, is_draft, read_meta, sections
 
 from pymdownx.slugs import slugify
@@ -49,7 +49,6 @@ def entry_banner(meta, root=""):
         return ""
     scene = banner.get("scene")
     art, *logos = banner_assets(scene)
-    assets = root + "assets/search/"
     classes = ["gg-entry__banner"]
     if banner.get("position") == "right":
         classes.append("logo-right")
@@ -57,10 +56,11 @@ def entry_banner(meta, root=""):
         classes.append("no-shadow")
     width = banner.get("width")
     style = f' style="width:{width}%"' if type(width) in (int, float) and 0 < width <= 100 else ""
-    mark = (f'<img class="gg-entry__logo off-glb" loading="lazy" alt="" src="{assets}{logos[0]}"{style}>'
+    mark = (f'<img class="gg-entry__logo off-glb" loading="lazy" alt="" src="{asset_url(logos[0], root)}"{style}>'
             if logos else "")
+    cors = ' crossorigin="anonymous"' if scene == "birch" else ""  # 动画要读像素
     return (f'<div class="{" ".join(classes)}" data-scene="{scene}" aria-hidden="true">'
-            f'<img class="gg-entry__art off-glb" loading="lazy" alt="" src="{assets}{art}">'
+            f'<img class="gg-entry__art off-glb" loading="lazy" alt="" src="{asset_url(art, root)}"{cors}>'
             f'{mark}</div>')
 
 

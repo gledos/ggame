@@ -236,10 +236,11 @@ def main():
         if description in descriptions:
             errors.append(f"{rel}：description 和 {descriptions[description]} 的完全相同。每页的摘要要不同，写出本页独有的内容。")
         descriptions[description] = rel
-    stray = [f.relative_to(ROOT).as_posix() for f in sorted((ROOT / "docs/src").rglob("*"))
+    stray = [f.relative_to(ROOT).as_posix() for folder in ("docs/src", "docs/assets/search")
+             for f in sorted((ROOT / folder).rglob("*"))
              if f.is_file() and f.name != ".DS_Store" and "[HD]" not in f.parts]
     for f in stray:
-        errors.append(f"{f}：条目的图片、视频等文件不放进仓库，上传到 media.gledos.science（见 .github/LIA-MEDIA.md）。")
+        errors.append(f"{f}：条目的图片、视频和横幅不放进仓库，上传到 media.gledos.science（见 .github/LIA-MEDIA.md）。")
 
     for feed in sorted(SITE.glob("feed_rss_*.xml")):
         text = html.unescape("".join(re.findall(r"<item>.*?</item>", feed.read_text(encoding="utf-8"), re.S)))

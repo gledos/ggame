@@ -422,6 +422,7 @@
     const scene = meta.banner;
     if (!/^[a-z0-9-]+$/.test(scene)) return;
     const animated = scene === "birch";
+    const media = "https://media.gledos.science/ggame/banner/";
     const title = link.querySelector(".v");
     const logo = new Image();
     logo.alt = "";
@@ -439,7 +440,7 @@
     title.classList.add("logo-title");
     if (!/^(full|infobox)-/.test(scene)) {
       title.after(logo);
-      logo.src = asset("assets/search/" + (animated ? "minecraft-logo.png" : scene + "-logo.webp"));
+      logo.src = media + (animated ? "minecraft-logo.png" : scene + "-logo.webp");
     }
     if (animated) {
       startBanner();
@@ -456,7 +457,8 @@
       delete link.dataset.scene;
     }, { once: true });
     link.prepend(art);
-    art.src = asset("assets/search/" + scene + ".webp");
+    // 信息框横幅由构建生成，其余在媒体库
+    art.src = (scene.startsWith("infobox-") ? asset("assets/search/") : media) + scene + ".webp";
   }
 
   function startBanner() {

@@ -2,8 +2,9 @@ import { Alea, createNoise2D } from "./search-noise.js";
 let image;
 async function loadImage() {
   const art = new Image();
+  art.crossOrigin = "anonymous"; // 要读像素
   for (const ext of ["jxl", "jpg"]) {
-    art.src = new URL("../assets/search/birch." + ext, import.meta.url);
+    art.src = "https://media.gledos.science/ggame/banner/birch." + ext;
     try {
       await art.decode();
       return art;

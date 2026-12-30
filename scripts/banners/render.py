@@ -10,8 +10,13 @@ uv run scripts/banners/render.py --sheet 图 场景名…  另拼一张对照图
 HTML 里的 src/ 指向主签出同级 ggame-media/sources/ggame/banner/场景名/，
 media/ 指向本站媒体库 ggame/，本机没有时联网读取。JXL 会先转成 PNG。
 标志四周有透明边时在网址后面加 ?trim，例如 src/logo.png?trim。
+
+成品存进 ggame-media/files/ggame/banner/，文件名带版本，例如 full-muse-dash-1a2b3c4d.webp（宽幅）
+和同名的 .avif（分享卡）。版本由两张图的内容算出，写回 HTML。确认后上传，网站才能显示：
+../ggame-media/upload.py files/ggame/banner
 """
 import argparse
+import hashlib
 from io import BytesIO
 from pathlib import Path
 import re
@@ -32,6 +37,8 @@ MAIN = Path(subprocess.check_output(
     ["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=ROOT, text=True).strip()).parent
 MEDIA = MAIN.parent / "ggame-media"
 SIZES = {"wide": (1240, 400), "card": (1200, 630)}
+OUTPUT = MEDIA / "files/ggame/banner"
+VERSION = re.compile(r'<meta name="version" content="([0-9a-f]{8})">')
 SOURCE = re.compile(r'<meta name="source" content="([^"]+)">')
 CHECK = """async () => {
   await document.fonts.ready;
@@ -51,8 +58,25 @@ CHECK = """async () => {
 }"""
 
 
+def save(scene, wide, card):
+    """按内容取版本，写回源稿。旧版只删本机的，已经上传的留在媒体库。"""
+    source = ART / f"{scene}.html"
+    html = source.read_text(encoding="utf-8")
+    version = hashlib.sha256(wide + card).hexdigest()[:8]
+    line = f'<meta name="version" content="{version}">'
+    html = VERSION.sub(line, html) if VERSION.search(html) else html.replace('<meta name="source"', line + '\n<meta name="source"', 1)
+    source.write_text(html, encoding="utf-8")
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    for old in OUTPUT.glob(f"full-{scene}-*"):
+        if re.fullmatch(rf"full-{re.escape(scene)}-[0-9a-f]{{8}}", old.stem) and version not in old.stem:
+            old.unlink()
+    (OUTPUT / f"full-{scene}-{version}.webp").write_bytes(wide)
+    (OUTPUT / f"full-{scene}-{version}.avif").write_bytes(card)
+
+
 def outputs(scene):
-    return {"wide": ROOT / f"docs/assets/search/full-{scene}.webp", "card": ROOT / f"art/cards/{scene}.avif"}
+    version = VERSION.search((ART / f"{scene}.html").read_text(encoding="utf-8"))[1]
+    return {"wide": OUTPUT / f"full-{scene}-{version}.webp", "card": OUTPUT / f"full-{scene}-{version}.avif"}
 
 
 def body(file_bytes, suffix, trim):
@@ -100,6 +124,8 @@ def render(scenes):
             if not SOURCE.search(html):
                 print(f"{scene}：缺 <meta name=\"source\" …>", file=sys.stderr)
                 failed = True
+                continue
+            images = []
             for kind, (w, h) in SIZES.items():
                 page = browser.new_page(viewport={"width": w, "height": h})
                 page.route("http://banner/**", lambda route, _, scene=scene: serve(route, scene))
@@ -110,12 +136,13 @@ def render(scenes):
                     failed = True
                 image = Image.open(BytesIO(page.screenshot())).convert("RGB")
                 page.close()
-                dest = outputs(scene)[kind]
-                dest.parent.mkdir(parents=True, exist_ok=True)
+                out = BytesIO()
                 if kind == "wide":
-                    image.save(dest, "WEBP", quality=76, method=6)
+                    image.save(out, "WEBP", quality=76, method=6)
                 else:
-                    image.save(dest, "AVIF", quality=60, speed=3, max_threads=2)
+                    image.save(out, "AVIF", quality=60, speed=3, max_threads=2)
+                images.append(out.getvalue())
+            save(scene, *images)
         browser.close()
     return failed
 
