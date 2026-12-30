@@ -2,7 +2,7 @@
 title: DIYgod
 description: "DIYgod 是个人博客，原来的域名 diygod.me 在 2021年7月31日 被 GFW 封锁。leohearts.com 在 7月29日 左右被封锁，兔子鮮笙也在 7月31日 说域名 tuzi.moe 被封锁。"
 website: diygod.me
-date: "2026-12-30T15:25:16"
+date: "2026-12-30T18:38:59"
 banner:
   scene: full-diygod
 tags:
@@ -30,18 +30,20 @@ DIYgod 是 [RSSHub](../serviceprovider/index.md#rsshub) 的发起人，[^SSHub] 
 
 ## 封锁
 
-2021年7月31日，DIYgod 发推说，博客 diygod.me 「喜提 GFW 认证」，也就是被 GFW 封锁。[^diy]
+2021年7月31日，DIYgod 的博客 diygod.me 被 GFW 封锁。DIYgod 当天发推说：「恭喜著名博客 http://diygod.me 喜提 GFW 认证」。[^diy]
 GreatFire 也从这一天开始有这个域名在大陆受到干扰的记录。[^gfme]
 
 现在访问 diygod.me 会跳转到 diygod.cc。[^redirect] GreatFire 最早在 2023年11月11日 记录到 diygod.cc 在大陆受到干扰。[^gfcc]
 
 ## 同一时间的其他博客
 
-+   2021年7月29日 左右，Leohearts 的博客 leohearts.com 被 GFW 封锁。
+DIYgod 的推文下，有两人回复说自己的网站也被封锁：
+
++   2021年7月29日 左右，Leohearts 的博客 [leohearts.com](https://leohearts.com/) 被 GFW 封锁。
     博主「芋头Leohearts」 7月31日 说，博客「在两天前也被封了443」。[^leo] 443 是 HTTPS 使用的端口。
 +   2021年7月31日，Usagi Ryuu 兔子鮮笙说，网站域名 tuzi.moe 「也喜提 GFW 认证」，没有说是哪天被封锁的。[^tuzi]
 
-[^SSHub]: DIYgod, *[RSSHub](https://github.com/DIYgod/RSSHub)*, GitHub.（参照 2026-12-30）
+[^SSHub]: DIYgod, *[RSSHub](https://github.com/DIYgod/RSSHub)*, GitHub.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261229092823/https://github.com/diygod/rsshub)）
 
 [^diy]: DIYgod, 「[恭喜著名博客 http://diygod.me 喜提 GFW 认证](https://twitter.com/DIYgod/status/1421410263551467520)」, Twitter, 2021-07-31.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210731123231/https://twitter.com/DIYgod/status/1421410263551467520)）
 
