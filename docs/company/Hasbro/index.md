@@ -3,6 +3,8 @@ title: Hasbro
 description: "孩之宝（Hasbro）为美国跨国玩具和棋类游戏公司，总部位于罗德岛州，旗下拥有地产大亨、龙与地下城等知名品牌，大部分产品在东亚制造。"
 date: "2022-05-25T11:58:21"
 dateCreated: "2022-05-25T11:58:21"
+banner:
+  scene: full-hasbro
 ---
 
 ## 简介

@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="kit.css">
+<meta name="source" content="机核 App 的商店图「电台节目」和图里的「GCORES 机核」标志 | https://apps.apple.com/cn/app/id1095283476">
+<meta name="source" content="机核 App 图标里的「核」字 | https://www.gcores.com/">
+<style>
+  body { --bg: #ff0050; }
+  .he { position: absolute; opacity: .2; }
+  /* 商店图 1242 × 2208，只取手机。 */
+  .phone { position: absolute; overflow: hidden; width: calc(832px * var(--s)); height: calc(1706px * var(--s)); border-radius: calc(150px * var(--s)); box-shadow: 0 20px 60px #7a002666; transform: rotate(var(--r, 0deg)); }
+  .phone img { position: absolute; width: calc(1242px * var(--s)); left: calc(-205px * var(--s)); top: calc(-405px * var(--s)); }
+  /* 标志 654 × 80，「GCORES」和「机核」分成两行。 */
+  .mark { position: absolute; overflow: hidden; width: calc(var(--w) * var(--k)); height: calc(80px * var(--k)); }
+  .mark img { position: absolute; width: calc(654px * var(--k)); left: calc(var(--l) * var(--k) * -1); top: 0; }
+  .en { --l: 0px; --w: 430px; } .cn { --l: 456px; --w: 198px; }
+  .wide .he { width: 660px; left: 250px; top: -130px; }
+  .wide .phone { --s: .62; --r: 8deg; right: 96px; top: 40px; }
+  .wide .cn { --k: 2.05; left: 56px; top: 176px; } .wide .en { --k: .944; left: 56px; top: 70px; }
+  .card .he { width: 1000px; left: -180px; top: -60px; }
+  .card .phone { --s: .82; --r: 8deg; right: 8px; top: 56px; }
+  .card .cn { --k: 2.1; left: 56px; bottom: 56px; } .card .en { --k: .967; left: 56px; bottom: 246px; }
+</style>
+<img class="he" src="src/he.png"><div class="phone"><img src="src/store1.png"></div>
+<div class="mark en" data-keep><img src="src/wordmark.png"></div><div class="mark cn" data-keep><img src="src/wordmark.png"></div>

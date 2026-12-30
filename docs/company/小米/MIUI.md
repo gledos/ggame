@@ -2,6 +2,8 @@
 title: MIUI
 description: "MIUI 是小米基于 Android 的手机系统，2015 年 11 月起开始对部分机型施加 Bootloader 锁，用户需申请解锁权限方可刷机。页面还收录了浏览器 blackurl、论坛关闭港台版本、内置软件黑名单等多项限制与审查记录。"
 date: "2025-03-27T23:17:45"
+banner:
+  scene: full-miui
 tags:
 - operating-system
 - dns

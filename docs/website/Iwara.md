@@ -4,6 +4,8 @@ description: "Iwara 是以 MMD 投稿为主的视频网站。R-18 域名 ecchi.i
 date: "2026-12-23T17:00:28"
 search_aliases: [Trollvids, ecchi.iwara.tv]
 dateCreated: "2021-08-21T13:17:30"
+banner:
+  scene: full-iwara
 ---
 
 ## 简介

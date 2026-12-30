@@ -4,6 +4,8 @@ description: "GoDaddy 是域名注册及网站托管上市公司。条目记录 
 date: "2020-10-07T04:03:33"
 dateCreated: "2020-10-07T04:03:33"
 icon: simple/godaddy
+banner:
+  scene: full-godaddy
 ---
 
 ## 2010年5月 GoDaddy 主机遭封锁

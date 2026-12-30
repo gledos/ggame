@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="kit.css">
+<meta name="source" content="2022 年 3 月 App Store 里的 MOJi辞書 图标 | https://apps.apple.com/cn/app/id1021094295">
+<style>
+  body { --bg: #fff; }
+  /* 图标 1024 × 1024，两侧把最边上的一列像素拉长，接成整幅海面。 */
+  .icon, .ext { position: absolute; top: var(--t); height: var(--s); }
+  .icon { left: var(--l); width: var(--s); }
+  .ext { background: url(src/icon.png) 0 0 / 102400% 100%; }
+  .ext.l { left: 0; width: calc(var(--l) + 1px); } .ext.r { left: calc(var(--l) + var(--s) - 1px); right: 0; background-position: 100% 0; }
+  .wide { --s: 492px; --t: -12px; --l: 690px; }
+  .card { --s: 720px; --t: -96px; --l: 456px; }
+  .wide .name { color: #1d2a33; font-size: 112px; white-space: nowrap; } .wide .text { top: 44%; }
+  .card .name { font-size: 112px; white-space: nowrap; } .card .text { bottom: 20px; }
+</style>
+<div class="ext l"></div><div class="ext r"></div><img class="icon" src="src/icon.png">
+<div class="text"><div class="name">MOJi辞書</div></div>
