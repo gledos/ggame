@@ -1,7 +1,7 @@
 ---
 title: Microsoft Bing
 description: "微软的搜索引擎，大陆版按要求删除搜索结果。本页记录 2009 年、2014 年和 2021 年波及大陆以外的审查，2019 年和 2021 年大范围无法访问，以及搜索建议先后被暂停 30 天、7 天和 15 天。"
-date: "2026-12-30T18:40:02"
+date: "2026-12-30T19:01:23"
 search_aliases: [必应, 微软必应, Bing]
 dateCreated: "2021-12-17T23:44:06"
 banner:
@@ -33,12 +33,13 @@ banner:
 2020 年由 Bing 改名为 Microsoft Bing。[^erica]
 
 面向大陆以外的必应是 `www.bing.com`，大陆版是 `cn.bing.com`。[^zhwiki]
-大陆版又分「国内版」和「国际版」两个选项。<ruby>公民实验室<rt>Citizen Lab</rt></ruby> 测试发现，后者仍属于大陆地区的必应，只是一般会把字母当成英文而不是拼音。[^erica]
+大陆版又分「国内版」和「国际版」两个选项。<ruby>公民实验室<rt>Citizen Lab</rt></ruby> 把两者都算作大陆地区的必应，没有找到说明两者区别的文档，测试发现「国际版」一般把字母当成英文，「国内版」更容易当成拼音。[^erica]
 下文的「国际版」除另有说明外，都指面向大陆以外的必应。
 
 ## 2009 年简体中文审查
 
-2009年6月，《纽约时报》专栏作者 <ruby>尼古拉斯·克里斯托夫<rt>Nicholas Kristof</rt></ruby> 发现，用简体字在必应搜索，得到的是审查过的结果，在美国、台湾和香港搜索也一样，例如搜天安门只有广场的漂亮照片。用英文或繁体字搜索，结果是正常的。
+2009年6月 必应推出后，就开始审查简体中文的搜索结果。
+同月，《纽约时报》专栏作者 <ruby>尼古拉斯·克里斯托夫<rt>Nicholas Kristof</rt></ruby> 发现，用简体字在必应搜索，得到的是审查过的结果，在美国、台湾和香港搜索也一样，例如搜天安门只有广场的漂亮照片。用英文或繁体字搜索，结果是正常的。
 微软先说据他们所知没有这回事。克里斯托夫核实后，告诉微软怎样看到这些结果，微软承认存在，但称是无意的错误，答应修复。[^macc]
 
 2009年11月20日，克里斯托夫再次撰文，说审查仍在继续，图片搜索尤其明显。
@@ -49,7 +50,7 @@ banner:
 <span id="进一步研究-bing-国际版简体中文审查"></span>
 <span id="greatfire-的研究"></span>
 
-## 2014 年大陆以外的审查
+## 2014 年 GreatFire 的测试
 
 2014年2月11日，反审查组织 GreatFire 发表文章，称必应在大陆以外也审查了部分搜索结果。
 GreatFire 分别在美国和大陆，用国际版 Bing 和大陆版「必应」搜索同一批词。当时打开哪个版本由浏览器的 Cookie 决定，与域名无关。[^bpccg]
@@ -72,12 +73,12 @@ GreatFire 分别在美国和大陆，用国际版 Bing 和大陆版「必应」�
 | site:nytimes.com<br>（纽约时报） | 搜索结果正常<br>无审查提示 | 搜索结果正常<br>无审查提示 | 部分搜索结果<br>通用删除提示 | 部分搜索结果<br>部分审查提示 |
 | site:dongtaiwang.com<br>（动态网） | 搜索结果正常<br>无审查提示 | 搜索结果正常<br>无审查提示 | 少量搜索结果<br>通用删除提示 | 少量搜索结果<br>部分审查提示 |
 
-※ 没有任何来自 freeweibo.com 的结果。搜索「freeweibo」时也不显示它的主页，而且没有审查提示。自由微博是 GreatFire 创建的网站，可以搜索新浪微博上被屏蔽的内容。[^bpccg]
+※ 没有任何来自 freeweibo.com 的结果。搜索「freeweibo」时也不显示它的主页，而且没有审查提示。自由微博是 GreatFire 创建的网站，提供匿名、不受屏蔽的新浪微博搜索。[^bpccg]
 
 ※※ 关闭安全搜索后，提示会消失，但仍不显示自由微博的主页。[^bpccg]
 
-GreatFire 在发表前问过微软是不是技术错误，微软回复「We have no comment on this topic」（对此不予置评）。[^scale]
-同日，《卫报》也在美国用简体中文搜索「达赖喇嘛」，排在最前面的是中央电视台纪录片的资料，接着是两条百度百科，与英文搜索的结果完全不同。[^guard]
+GreatFire 在发表前把研究结果报告给微软，要求解释，并问是不是技术错误。[^bpccg] 微软回复「We have no comment on this topic」（对此不予置评）。[^scale]
+2月11日，《卫报》也在美国用简体中文搜索「达赖喇嘛」，排在最前面的是中央电视台纪录片的资料，接着是两条百度百科，与英文搜索的结果完全不同。[^guard]
 
 文章发表后，微软回应称，系统错误使部分搜索误出现了删除提示，大陆以外的搜索结果本身没有改动。
 微软还说，自由微博的主页不在结果里，是因为以前被标为低质量或成人内容，复查后认为可以收录。
@@ -91,7 +92,7 @@ GreatFire 在发表前问过微软是不是技术错误，微软回复「We have
 
 据维基百科，2014年8月21日 起，大陆用户打开国际版必应，会被强制跳转到大陆版，使用加密连接时则显示 404 错误。微软没有回应。[^zhwiki]
 
-2017 年上半年，`global.bing.com` 也开始跳转到 `cn.bing.com`。[^zhwiki]
+2017 年上半年，大陆用户打开 `global.bing.com` 也开始跳转到 `cn.bing.com`。[^zhwiki]
 8月1日，大陆版必应开始区分「国内版」和「国际版」，可以在搜索栏上方切换。[^63275547][^zhwiki] 这个「国际版」仍在 `cn.bing.com` 下运行，同样受到审查。[^zhwiki]
 实际切换到「国际版」后，只能搜索到一点英文的网页。
 知乎用户对这个国际版的评价不一：有人说英文搜索结果接近 Google，也有人说它是「被阉割的产物」，不如以前能在语言选项里切换的英文版。[^63275547]
@@ -108,7 +109,7 @@ GreatFire 在发表前问过微软是不是技术错误，微软回复「We have
 
 2014年2月，GreatFire 希望微软公布必应的透明度报告，统计全球被删除的搜索结果。[^bpccg]
 
-2015年10月，微软开始公布各国政府要求删除内容的数量。2015 年上半年，大陆提出 165 项，几乎是其他国家总和的八倍。[^pcworld][^msgov]
+2015年10月，微软开始公布各国政府要求删除内容的数量。2015 年上半年，大陆提出 165 项，几乎是其他国家总和的八倍。[^pcworld][^msgov] PCWorld 说，微软收到的各类删除要求主要针对必应。[^pcworld]
 此后每半年公布一次，数字合计了必应、OneDrive、Bing Ads 和 MSN 等服务。2025 年 7～12 月，大陆提出 384 项，微软处理了其中 351 项，占 91%。[^msgov]
 报告的网页只列出各国的总数，没有单列必应，仍无法查证每一条被删除的结果具体违反了哪一条法律，也无法知道必应一年移除了多少个结果，其中违反某条法律的占比是多少。[^msgov]
 
@@ -130,7 +131,7 @@ GreatFire 在发表前问过微软是不是技术错误，微软回复「We have
 
 ## 2019 年无法访问
 
-2019年1月22日，自媒体「新闻实验室」的方可成发表《搜索引擎百度已死》，说百度搜索结果的第一页有一半以上指向百度自家的产品，尤其是内容「质量堪忧」的百家号。[^sebd]
+2019年1月22日，自媒体「新闻实验室」的方可成发表《搜索引擎百度已死》，说百度搜索结果的第一页基本上有一半以上指向百度自家的产品，尤其是内容「质量堪忧」的百家号。[^sebd]
 
 2019年1月23日 下午，大陆开始大范围打不开 `cn.bing.com`，页面显示服务器拒绝连接，二级域名仍可以访问。[^172] 当时可用的备用网址是 `www2.bing.com` 和 `www4.bing.com`。[^zhwiki]
 
@@ -146,7 +147,7 @@ GreatFire 在发表前问过微软是不是技术错误，微软回复「We have
 同日，微软发言人确认必应在大陆无法访问，表示「正在积极应对，以确定下一步相关措施」。[^172][^cmbcb]
 微软总裁 <ruby>布拉德·史密斯<rt>Brad Smith</rt></ruby> 在达沃斯接受采访时说，这种情况不是第一次发生，有时是因为意见分歧，有时是因为与中国政府的协商困难，这次的原因还在查。[^80292]
 
-1月24日 21 时左右，部分地区开始恢复，[^172][^zhwiki] 1月25日 基本恢复。
+1月24日 21 时左右，部分地区开始恢复，[^172][^zhwiki] 1月25日 基本完全恢复。
 
 1月28日，中央社转述路透社的报道，知情人士称无法访问是技术错误，不是被封锁。一名微软人士说，从技术上看，情形与被中国政府封锁的网站类似，但微软事先没有收到通知，这次中断也不是中国政府的意思。
 中国当局和微软都没有就此评论。[^80177] 微软没有公布调查报告。
@@ -158,7 +159,7 @@ GreatFire 在发表前问过微软是不是技术错误，微软回复「We have
 2021年6月4日 是六四事件 32 周年。路透社报道称，当天美国、德国、新加坡等地的用户在必应搜索「Tank man」（坦克人），找不到图片。[^nktan][^dwtank] 《纽约时报》援引大陆以外的用户说，图片和视频搜索都没有相关内容，文本搜索仍有结果。[^nyttank]
 DuckDuckGo 等使用微软搜索数据的搜索引擎也受到影响。[^nktan][^dwtank]
 
-微软称这是「意外的人为差错」，但没有说明是什么差错、怎么发生的。[^05315] 微软承认问题几小时后，搜索结果里还只有其他地方的坦克图片。[^nktan] 到 6月5日 早些时候，图片和视频已经重新出现。受影响的地区有多大，当时并不清楚。[^nyttank]
+微软称这是「意外的人为差错」，[^nyttank] 但没有说明是什么差错、怎么发生的。[^05315] 微软承认问题几小时后，搜索结果里还只有其他地方的坦克图片。[^nktan] 到 6月5日 早些时候，图片和视频已经重新出现。受影响的地区有多大，当时并不清楚。[^nyttank]
 
 这件事导致必应在全球受到一些抵制。6月7日，文本编辑器 [Notepad++](../../software/notepad_plus_plus.md) 发布新版，从「在互联网上搜索」功能里移除了必应。提交记录引用了路透社对此事的报道，说搜索引擎不做本职工作而去审查，结果就不再可靠。[^06657c8][^v8]
 
@@ -172,20 +173,20 @@ DuckDuckGo 等使用微软搜索数据的搜索引擎也受到影响。[^nktan][
 
 ### 2021 年关闭 30 天搜索建议并出现网络故障
 
-2021年12月16日 17:30 左右，V2EX 有用户发帖说打不开 `cn.bing.com`。[^822647] 17:56 的测速显示，联通多数还能访问，电信和移动不容易连上。[^17CE_12_16] 20:52，另一名 V2EX 用户也说联通正常，电信和移动连不上。[^822688]
+2021年12月16日 17:36，V2EX 有用户发帖说打不开 `cn.bing.com`。[^822647] 17:56 的测速显示，联通多数还能访问，电信和移动不容易连上。[^17CE_12_16] 20:52，另一名 V2EX 用户也说联通正常，电信和移动连不上，[^822688] 也有人说联通后来同样打不开。[^822647]
 12月17日 傍晚，V2EX 有用户说恢复了，次日清晨又有人说打不开。[^822647]
 
 大陆版必应的网页底部添加了名为「搜索建议暂时关闭」的链接，指向 `cn.bing.com/cnlegal`，添加的时间不清楚。维基百科写的是 12月15日 开始暂停，[^zhwiki] 12月16日 20:21，已有 Reddit 用户发帖提到。[^rhpn14]
-这个页面只有大陆 IP 能打开，用其他地区的 IP 访问会出现熊猫错误，也有 V2EX 用户说开着代理会跳转到国际版。[^822647]
+这个页面只有大陆 IP 能打开，用其他地区的 IP 访问会出现熊猫错误。故障当晚，有 V2EX 用户说不用代理打不开这个页面，开了代理又会跳转到国际版，要从 `www4.bing.com/cnlegal` 看。[^822647]
 内容是一段英文：
 
-> [!quote]+ `cn.bing.com/cnlegal` 的提示（2021年12月16日）[^bcng]
+> [!quote]+ `cn.bing.com/cnlegal` 的提示（2021年12月16日）[^822647][^bcng]
 >
 > Bing China has been required by the relevant government agency to suspend the search auto suggestion feature in mainland China for 30 days under PRC laws. Bing is a global search platform and remains committed to respect the rule of law and users’ right to access information and to help users find information to the greatest extent feasible under applicable laws.
 
 大意是，相关政府机构依照中华人民共和国法律，要求必应中国在大陆暂停搜索建议功能 30 天。
 
-12月18日 上午，备用网址 `www4.bing.com`[^822647] 和 `www2.bing.com` 也出现了访问故障，有 V2EX 用户说联通仍正常，电信不行。[^822647] 12:30 左右，大陆基本恢复访问。[^213]
+12月18日 上午，备用网址 `www4.bing.com`[^822647] 和 `www2.bing.com` 也出现了访问故障。当天上午，V2EX 有用户说联通仍能访问，电信不行。[^822647] 12:30 左右，大陆基本恢复访问。[^213]
 2022年1月17日，IT之家报道，搜索建议功能已经恢复。[^98911][^56437]
 
 > [!abstract]+ 相关链接
@@ -206,7 +207,8 @@ DuckDuckGo 等使用微软搜索数据的搜索引擎也受到影响。[^nktan][
 
 ### 2024 年关闭 15 天搜索建议
 
-2024年2月3日，必应贴吧有人发帖问为什么没有搜索建议了，网页左下角又出现了「搜索建议暂时关闭」链接。[^98763] 次日有知乎用户记下了提示内容：
+2024年2月3日，必应贴吧有人发帖说，这几天突然没有搜索建议了。网页左下角又出现了「搜索建议暂时关闭」链接。[^98763] 维基百科写的是 2月2日 起暂停。[^zhwiki]
+2月4日，有知乎用户记下了提示内容：
 
 > [!quote]+ `cn.bing.com/cnlegal` 的提示（2024年2月4日）[^34410]
 >
@@ -251,7 +253,7 @@ Windows 自带的搜索和使用必应数据的 DuckDuckGo 同样如此。[^eric
 
 [^erica]: Jeffrey Knockel, Lotus Ruan, *[Bada Bing, Bada Boom: Microsoft Bing’s Chinese Political Censorship of Autosuggestions in North America](https://citizenlab.ca/2022/05/bada-bing-bada-boom-microsoft-bings-chinese-political-censorship-autosuggestions-north-america/)*, The Citizen Lab, 2022-05-19.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230075221/https://citizenlab.ca/research/bada-bing-bada-boom-microsoft-bings-chinese-political-censorship-autosuggestions-north-america/)）
 
-[^zhwiki]: 《[Microsoft Bing](https://zh.wikipedia.org/wiki/Microsoft_Bing#网络审查)》, 维基百科.（参照 2026-12-30）附言：2014年8月21日 开始跳转一说，暂无其他资料证明。
+[^zhwiki]: 《[Microsoft Bing](https://zh.wikipedia.org/wiki/Microsoft_Bing#网络审查)》, 维基百科.（参照 2026-12-30）附言：2014年8月21日 开始跳转一说，暂无其他资料证明。上线日期，信息框写 2009年6月1日，正文写 6月3日。
 
 [^macc]: Nicholas Kristof, *[Microsoft and Chinese Censorship](http://kristof.blogs.nytimes.com/2009/06/24/microsoft-and-chinese-censorship/)*, The New York Times, 2009-06-24.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20100710232333/http://kristof.blogs.nytimes.com/2009/06/24/microsoft-and-chinese-censorship/)）
 
@@ -261,7 +263,7 @@ Windows 自带的搜索和使用必应数据的 DuckDuckGo 同样如此。[^eric
 
 [^bpccg]: percy, 《[Bing在全球实行中国式审查](https://zh.greatfire.org/blog/2014/feb/bing-practicing-chinese-censorship-globally)》, GreatFire, 2014-02-11.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20140221150345/https://zh.greatfire.org/blog/2014/feb/bing-practicing-chinese-censorship-globally)）
 
-[^scale]: *[No error here: Microsoft deploying Chinese censorship on global scale](https://zh.greatfire.org/blog/2014/feb/no-error-here-microsoft-deploying-chinese-censorship-global-scale)*, GreatFire, 2014-02-12.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20140701175719/https://zh.greatfire.org/blog/2014/feb/no-error-here-microsoft-deploying-chinese-censorship-global-scale)）
+[^scale]: percy, *[No error here: Microsoft deploying Chinese censorship on global scale](https://zh.greatfire.org/blog/2014/feb/no-error-here-microsoft-deploying-chinese-censorship-global-scale)*, GreatFire, 2014-02-12.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20140701175719/https://zh.greatfire.org/blog/2014/feb/no-error-here-microsoft-deploying-chinese-censorship-global-scale)）
 
 [^guard]: Dominic Rushe, *[Bing censoring Chinese language search results for users in the US](https://www.theguardian.com/technology/2014/feb/11/bing-censors-chinese-language-search-results)*, The Guardian, 2014-02-11.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230080549/https://www.theguardian.com/technology/2014/feb/11/bing-censors-chinese-language-search-results)）
 
