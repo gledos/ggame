@@ -1,7 +1,7 @@
 ---
 title: RSS Reader Prime
 description: "RSS Reader Prime 是个人开发的 iOS 阅读器。前身 Reader 在 2018年12月 被 Apple 要求下架，Prime 在 2020年3月 退出 App Store 大陆区，后来在其他地区也下架。"
-date: "2026-12-30T12:20:58"
+date: "2026-12-30T13:09:53"
 tags:
 - rss
 dateCreated: "2020-10-06T14:20:08"
@@ -24,13 +24,13 @@ search_aliases: [Reader SP]
 > | 平台 | :material-apple-ios: iOS |
 > | 首次发布 | 2019-03（大陆、美国）[^eader] |
 > | 类型 | RSS 阅读器 |
-> | 前身 | Reader（悦读） |
+> | 前身 | Reader（悦读）[^eader] |
 > | 大陆状态 | 2020-03-31 从 App Store 大陆区下架 |
-> | App Store | 其他地区随后也下架 |
+> | App Store | 2020-06-26 前其他地区也下架[^32888] |
 >
 > </div>
 
-RSS Reader Prime 是一款 iOS 上的 RSS 阅读器，作者是秋刀鱼片，前身是 Reader。[^eader]
+RSS Reader Prime 是一款 iOS 上的 RSS 阅读器，作者是秋刀鱼片，前身是 Reader（中文名悦读）。[^eader]
 
 ## Reader 下架
 
@@ -54,11 +54,10 @@ RSS Reader Prime 是一款 iOS 上的 RSS 阅读器，作者是秋刀鱼片，�
 >
 > 由于国内政策问题，RSS Reader Prime即日起在App Store中国区无限期下架，感谢各位用户的长期支持，Prime仍然可以通过其他地区App Store下载安装和获取更新，没有其他地区Apple账号的朋友可以通过官方的TestFlight应用安装内测版本继续使用，再次感谢。
 
-下架是因为无法提供合法资质证明文件。
-3月 月底，开发者账号又因为内测版本的新功能带有 RSS 源而被删除。[^eader]
+据 TSBBLOG 记载，下架是因为无法提供合法资质证明文件。3月 月底，内测版本的新功能带有 RSS 源，开发者账号因此被 App Store 大陆区删除。[^eader]
 
 破音特委屈在知乎发布了同一公告，并以应用作者的身份回复读者说，
-Reeder 没有被下架，首先是因为它没有内置订阅源，其次可能是因为没有人举报。[^32888]
+Reeder 没有被下架，首先是因为它没有内置订阅源，其次可能是因为没有人举报，最后还开玩笑说，「可能是因为网信办的人看不懂英文」。[^32888]
 
 2020年6月 中旬，开发者说会注册新的开发者账号重新上架，没有说明具体时间。[^eader]
 下旬，破音特委屈回答读者说：「我账号被封了，全线下架了。以后再上架我会通知大家。」[^32888]

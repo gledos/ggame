@@ -1,7 +1,7 @@
 ---
 title: 电子护照
 description: "健康码、行程码等报告健康状况的电子凭证。收录健康码演示、Fuck闽政通、trip-card、爱上健康宝等第三方模拟器，以及模拟索引的 GitHub 账号被封锁、通信行程卡下线、粤康码停止部分服务等经过。"
-date: "2026-12-30T12:41:40"
+date: "2026-12-30T13:18:37"
 search_aliases: [健康码, 行程码, 行程卡, 粤康码]
 dateCreated: "2022-10-09T11:41:32"
 banner:
@@ -63,12 +63,11 @@ banner:
 ## 第三方模拟器
 
 除了官方的健康码，还有个人开发者用 Android 或网页技术制作模拟器。
-[健康码演示](Health_Code_Demo.md) 的开发者因涉嫌寻衅滋事罪，被采取刑事强制措施。[^c88162]
+不过这么做可能会被追究寻衅滋事罪，[健康码演示](Health_Code_Demo.md) 的开发者就因涉嫌这一罪名，被采取刑事强制措施。[^c88162]
+所以 2022 年出现了通过 Telegram 或 ProtonMail 联系、用 USDT 交易的商业化模拟器。
 
 2022年1月12日，杭州市西湖区警方通报了另一起案件：29 岁的李某某制作了一个网站，能显示高仿的杭州健康码。网站已关停，李某某被公安机关控制。[^nfzm]
-1月24日，《南方周末》记者看到 GitHub 上仍有模拟北京、山东、福建、江苏等地健康码的程序，向 GitHub 投诉，截至发稿没有得到答复。[^nfzm]
-
-2022 年还出现了通过 Telegram 或 ProtonMail 联系、用 USDT 交易的商业化模拟器。
+1月24日，《南方周末》记者看到 GitHub 上仍有模拟北京、山东、福建、江苏等地健康码的程序。记者向 GitHub 投诉，截至发稿没有得到答复。[^nfzm]
 
 ### trip-card {: data-search-aliases="通信大数据行程卡模拟, 行程卡模拟" }
 
@@ -90,8 +89,8 @@ trip-card 是 ilovexjp 制作的通信大数据行程卡模拟网页，手机号
 网页改由 Netlify 托管，备份放在仓库的 Release 里。[^c4bc27][^gh]
 2022年7月17日，作者又加上了 Cloudflare 托管的网址。[^ca343]
 
-2022年11月16日，作者的 GitHub 账号整体遭到封锁，[^gh_ilovexjp] 这个仓库也随之打不开了，经过见 [健康码模拟索引被 GitHub 封锁](#健康码模拟索引被-github-封锁)。
-截至 2026年12月，Cloudflare 上的网页只显示「网页 Demo 已迁移」，请用户前往作者的索引页面。[^demo]
+2022年11月16日，作者的 GitHub 账号整体遭到封锁，[^gh_ilovexjp][^c689723] 经过见 [健康码模拟索引被 GitHub 封锁](#健康码模拟索引被-github-封锁)。
+如今这个仓库已经打不开，[^c4bc27] Cloudflare 上的网页只显示「网页 Demo 已迁移」，请用户前往作者的索引页面。[^demo]
 
 ### 爱上健康宝 {: data-search-aliases="dc.android.covid19" }
 
@@ -108,14 +107,14 @@ trip-card 是 ilovexjp 制作的通信大数据行程卡模拟网页，手机号
 >
 > </div>
 
-爱上健康宝是一款开源的 Android 应用，包名为 dc.android.covid19。
-作者删除了自己的仓库，他人复刻的仓库也被 GitHub 以违反服务条款为由禁用。2022年10月9日 时，打开 ilovexjp/health 仓库只能看到下面的提示：
+爱上健康宝是一款模拟健康码的开源 Android 应用，包名为 dc.android.covid19。
+作者删除了自己的仓库，时间不明，他人复刻的仓库也被 GitHub 以违反服务条款为由禁用。2022年10月9日 时，打开 ilovexjp/health 仓库只能看到下面的提示：
 
 > [!quote]+ This repository has been disabled.[^health]
 >
 > Access to this repository has been disabled by GitHub Staff due to a violation of GitHub's terms of service. If you are the owner of the repository, you may reach out to GitHub Support for more information.
 
-2022年11月16日，ilovexjp 的 GitHub 账号整体遭到封锁，[^gh_ilovexjp] 这个仓库的页面也打不开了。
+2022年11月16日，ilovexjp 的 GitHub 账号整体遭到封锁。[^gh_ilovexjp][^c689723] 如今这个仓库的页面也已经打不开。[^health]
 
 ## 健康码模拟索引被 GitHub 封锁
 
@@ -123,15 +122,15 @@ health-code-index 是 ilovexjp 制作的健康码、行程卡模拟索引网页�
 说明里写道：「GitHub 曾以违反 TOS（服务条款）为由删除我们的仓库及 GitHub Pages，所以目前源码只放在 Releases 中」。[^readme]
 
 2022年11月16日，作者在 Telegram 频道说，项目的 GitHub 账号 ilovexjp 整体遭到封锁，GitHub 给出的理由是「a violation of our Terms of Service」（违反服务条款），当时还没有回应查询请求。[^gh_ilovexjp][^c689723]
-次日，源代码改在 Codeberg 公开，网页留在 Cloudflare。[^tg32]
-11月21日，作者声明项目没有任何收费服务，「收费提供本项目代码的都是骗子」。[^tg34]
+次日，作者说，未压缩的代码已在 Codeberg 公开，还请使用 Netlify 版网页的人迁移到 Cloudflare 版。[^tg32]
+11月21日，作者声明项目没有任何收费服务，只接受自愿捐赠，「收费提供本项目代码的都是骗子」。[^tg34]
 
 ## 官方服务停止
 
 2022年12月7日，国务院联防联控机制综合组发布通知，除养老院、医疗机构、中小学等特殊场所外，不再查验健康码，也不再对跨地区流动人员查验健康码。[^gov]
 重要机关、大型企业和一些特定场所，可以由属地自行确定防控措施。[^gov]
 
-2022年12月12日 0时，「通信行程卡」的微信公众号发布了下线公告：
+2022年12月12日 0时，「通信行程卡」的官方微信公众号发布了下线公告：[^ifeng]
 
 > [!quote]+ 关于下线“通信行程卡”服务的公告[^YVr8g]
 >
@@ -145,18 +144,21 @@ health-code-index 是 ilovexjp 制作的健康码、行程卡模拟索引网页�
 >
 > 按照国家新冠病毒感染防控政策措施优化调整要求，抗原自测、老幼助查、健康申报、电子证照、防疫工作台服务将于 2023 年 2 月 16 日11 时起停止服务。自服务上线以来，我们按照《[中华人民共和国数据安全法](../../rule/普通法律/中华人民共和国数据安全法.md)》《[中华人民共和国个人信息保护法](../../rule/普通法律/中华人民共和国个人信息保护法.md)》等法律法规有关规定，采取严格的技术和管理措施，依法依规保障个人信息安全。停止以上服务后，我们将按照有关法律法规规定，彻底删除、销毁服务相关所有数据，切实保障个人信息安全。
 
-公告发布时，粤康码的码面尚未下线，核酸检测记录、疫苗接种信息查询等功能也将照常使用。[^c80661]
+据 2月16日 的报道，「码面」，即健康码本身，没有受到影响，仍然能够使用，核酸检测记录、疫苗接种信息查询等功能也将照常使用。
+电子证照只是关闭了粤康码里的入口，在粤省事等平台上仍可使用。[^c80661]
 
-2023年2月20日，据界面新闻报道，记者咨询了 30 个省级行政区，绝大多数表示还不清楚会怎样处理健康码和其中的个人信息。浙江省正在起草停止服务的方案。[^jm2]
+据界面新闻 2023年2月20日 报道，记者咨询了 30 个省级行政区，绝大多数表示还不清楚会怎样处理健康码和其中的个人信息。
+杭州市疫情防控指挥部有关人士说，浙江省有关部门正在起草停止服务的方案，但停止时间还没有确定。[^jm2]
 
 ## 绿码「重出江湖」的流言
 
 2023年12月1日，正值呼吸道疾病高发，有网友发图称，下线近一年的「绿码」在个别城市重现，图中是四川天府健康通和广东的粤康码。[^LGKL9]
 广州市长热线的工作人员说，自己查询时也能看到绿码，「(疫情)已经过去了，没有事」。[^LGKL9]
 
-实际情况是一些地区的健康码一直没有下线，在 2023年12月1日 仍能查到天府健康通和粤康码的绿码。[^LGKL9]
+实际情况是一些地区的健康码一直没有下线。
+2023年12月1日，广州有市民在粤省事里仍能查到粤康码的绿码，网友的图片里，天府健康通也显示绿码。[^LGKL9]
 顶端新闻称，粤康码早在 2023年2月16日 就已下线。[^LGKL9] 但当时停止的是抗原自测、健康申报等部分服务，[^c68898] 码面尚未下线。[^c80661]
-2023年2月，四川省防疫指挥部曾表示，没有收到天府健康通是否停止使用的消息。[^jm2]
+2023年2月，四川省防疫指挥部曾表示，暂时没有收到天府健康通是否停止使用的消息。[^jm2]
 河南健康码则已经停用，在支付宝查询时会显示「您访问的应用河南健康码已停止服务」。[^LGKL9]
 
 [^c88162]: 马剑, 《[假“健康码”背后藏了什么“鬼”？](http://www.xinhuanet.com/2021-01/15/c_1126988162.htm)》, 新华网, 2021-01-15.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220525125004/http://www.xinhuanet.com/2021-01/15/c_1126988162.htm)）
@@ -173,9 +175,9 @@ health-code-index 是 ilovexjp 制作的健康码、行程卡模拟索引网页�
 
 [^ca343]: ilovexjp, *[Update README.md · kloudmuka/trash@65ca343](https://github.com/kloudmuka/trash/commit/65ca343)*, GitHub, 2022-07-17.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230043806/https://github.com/kloudmuka/trash/commit/65ca343)）附言：原仓库 ilovexjp/trip-card 已打不开，这里链接的是同一个提交在复刻仓库里的页面。
 
-[^demo]: 《[网页 Demo 已迁移](https://tripcard.pages.dev)》, ilovexjp.（参照 2026-12-29）
+[^demo]: 《[网页 Demo 已迁移](https://tripcard.pages.dev)》, ilovexjp.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230043806/https://tripcard.pages.dev/)）
 
-[^health]: *[ilovexjp/health](https://github.com/ilovexjp/health)*, GitHub.（参照 2022-10-09）
+[^health]: *[ilovexjp/health](https://github.com/ilovexjp/health)*, GitHub.（参照 2022-10-09）附言：2026-12-29 查看时，页面已打不开。
 
 [^readme]: *[health-code-index](https://github.com/Capedvilla/health-code-index)*, GitHub.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230043918/https://github.com/Capedvilla/health-code-index)）附言：原仓库 ilovexjp/health-code-index 已打不开，这里链接的是 Capedvilla 账号下的复刻。
 
@@ -183,11 +185,13 @@ health-code-index 是 ilovexjp 制作的健康码、行程卡模拟索引网页�
 
 [^gh_ilovexjp]: ilovexjp, 「[早些时候，项目的 GitHub 账号 ilovexjp 整体遭到封锁……](https://t.me/gh_ilovexjp/31)」, Telegram, 2022-11-16.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20221116152328/https://t.me/s/gh_ilovexjp/31)）
 
-[^tg32]: ilovexjp, 「[陕西一码通模拟 现在可用……](https://t.me/gh_ilovexjp/32)」, Telegram, 2022-11-17.（参照 2026-12-29）
+[^tg32]: ilovexjp, 「[陕西一码通模拟 现在可用……](https://t.me/gh_ilovexjp/32)」, Telegram, 2022-11-17.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230043849/https://t.me/gh_ilovexjp/32)）
 
 [^tg34]: ilovexjp, 「[项目没有任何“收费服务”，只接受 自愿捐赠……](https://t.me/gh_ilovexjp/34)」, Telegram, 2022-11-21.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230043930/https://t.me/gh_ilovexjp/34)）
 
 [^gov]: 国务院应对新型冠状病毒肺炎疫情联防联控机制综合组, 《[关于进一步优化落实新冠肺炎疫情防控措施的通知](https://www.gov.cn/xinwen/2022-12/07/content_5730443.htm)》, 中国政府网, 2022-12-07.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20221208215717/http://www.gov.cn/xinwen/2022-12/07/content_5730443.htm)）
+
+[^ifeng]: 《[别了！通信行程卡](https://news.ifeng.com/c/8LfSGDcfyjV)》, 中国新闻网／凤凰网, 2022-12-12.（参照 2026-12-30）
 
 [^YVr8g]: 通信行程卡, 《[关于下线“通信行程卡”服务的公告](https://mp.weixin.qq.com/s/7F_RwN1Hmx9Rk4im_yNcyA)》, 微信公众号, 2022-12-12.（参照 2026-12-29, [Archive Today](https://archive.today/2022.12.11-162903/https://mp.weixin.qq.com/s/7F_RwN1Hmx9Rk4im_yNcyA "https://archive.today/YVr8g")）附言：存档页显示的「2022-12-11 16:00」是 UTC，合北京时间 12月12日 0时。
 
