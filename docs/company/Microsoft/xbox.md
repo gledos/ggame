@@ -2,7 +2,7 @@
 title: "Xbox"
 site_logo: material/microsoft-xbox-controller-off
 description: "Xbox 是微软的游戏机。条目记录 Xbox 360 测试机用来追查泄密的隐藏序列号，Xbox 进入大陆的经过，国行主机的锁区和切换外服的方法，2020 年的国服实名认证，以及 2026 年主机重置后无法登录的情况。"
-date: "2026-12-30T03:46:58"
+date: "2026-12-30T03:58:06"
 banner:
   scene: full-xbox-region
 tags:
@@ -343,9 +343,9 @@ Xbox 社群里讨论此事的帖子也被删除，只剩下公告。[^51926][^jV
 > +   [国行Xbox已经要求实名认证 - 第2页](https://archive.is/deTGs "https://wap.a9vg.com/thread-8686071-2-1.html"), A9VG电玩部落论坛.
 > +   [国行Xbox已经要求实名认证 - 第5页](https://archive.is/p3yS8 "https://bbs.a9vg.com/thread-8686071-5-1.html"), A9VG电玩部落论坛.
 > +   [关于Xbox One国行接入实名认证系统 目前预览系统无法运行游戏解决方案 - 第4页](https://archive.is/epgbB "https://bbs.a9vg.com/thread-8686075-4-1.html"), A9VG电玩部落论坛.
-> +   [出现一部分网络问题](https://archive.is/M3D4A), 百度贴吧/xbox吧.
-> +   IT之家, [消息称 Xbox 国行已确定将接入实名认证系……](https://archive.is/D2AAX), 新浪微博.
-> +   [国行XBOX已要求实名认证](https://archive.is/c3R6y), NGA玩家社区.
+> +   [xbox吧](https://archive.is/M3D4A "https://tieba.baidu.com/f?kw=xbox"), 百度贴吧. 附言：2020年9月19日 的帖子列表。
+> +   IT之家, [消息称 Xbox 国行已确定将接入实名认证系统](https://archive.is/D2AAX "https://weibo.com/1826017320/Jkada8XqP"), 新浪微博, 2020-09-11.
+> +   [国行XBOX已要求实名认证](https://archive.is/c3R6y "https://bbs.nga.cn/read.php?tid=23300011"), NGA玩家社区, 2020-09-10.
 
 ## 重置后的百视通认证
 
