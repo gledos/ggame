@@ -1,13 +1,13 @@
 ---
 title: Inoreader
 description: "RSS 阅读器 Inoreader 在 2017 年 10 月从 App Store 大陆区下架，2020 年 4 月起又无法在大陆直接访问，官方称这是继 2014 年后第二次被完全封锁。"
-date: "2026-12-22T11:28:44"
-banner:
-  scene: full-inoreader
+date: "2026-12-29T19:53:15"
 tags:
 - rss
 - gfw
 dateCreated: "2020-10-06T15:23:57"
+banner:
+  scene: full-inoreader
 ---
 
 ## 简介
@@ -24,7 +24,7 @@ dateCreated: "2020-10-06T15:23:57"
 > | 平台 | 网页<br>:material-apple-ios: iOS<br>:material-android: Android |
 > | 官网 | [inoreader.com](https://www.inoreader.com) |
 > | 大陆状态 | 2017-10 从 App Store 大陆区下架 |
-> | GFW 状态 | [](https://en.greatfire.org/https/www.inoreader.com "GreatFire，2026-12-22 查询"){.gfw-blocked} blocked |
+> | GFW 状态 | [](https://en.greatfire.org/https/www.inoreader.com "GreatFire，2026-12-29 查询"){.gfw-blocked} blocked |
 >
 > </div>
 
@@ -46,7 +46,11 @@ Inoreader 是一款 RSS 阅读器，可以在网页和手机上订阅、同步�
 
 ## 无法访问
 
+2014年6月 下旬和 10月 上旬，GreatFire 都检测到 Inoreader 在大陆被屏蔽。其间的 7 月、8 月，检测结果互相矛盾，此后大多没有检测到封锁。[^eader]
+
 2020年4月2日，[V2EX](../website/V2EX.md) 上有多名用户说无法打开 Inoreader，手机应用也加载不出内容，有人指出是 DNS 劫持。[^58526][^58579]
+有人直接打开它的 IP 地址，或者修改 hosts 文件，仍然能够访问。
+一名用户说，Inoreader 开设了中国疫情专区，不知道封锁是不是因为这个。[^58579]
 
 当天，Inoreader 在 Twitter 上确认，这是继 2014 年之后第二次被防火长城完全封锁：
 
@@ -58,20 +62,22 @@ Inoreader 是一款 RSS 阅读器，可以在网页和手机上订阅、同步�
 >
 > 我们正遭遇 2014 年以来第二次被中国防火长城完全封锁。如果你在中国打开 http://inoreader.com 时看到白屏，那就是我们被审查了！这种事我们经历过，会过去的。保重身体！
 
-2014 年那次封锁的详情未知。
+从这天起，GreatFire 的检测结果一直是被屏蔽。[^eader]
 
-2020年6月，有知乎用户写信询问后，官方提供了备用域名 `innoreader.com`，比原域名多一个字母 n。[^58831]
+2020年6月2日，一名知乎用户说，写信询问后，官方提供了备用域名 `innoreader.com`，比原域名多一个字母 n，自己测试有效。[^58831]
 
 ## 相关内容
 
 > [!abstract]+ 相关链接
 >
 > +   《[如何看待最近多款RSS阅读器从国区App Store 下架？](https://www.zhihu.com/question/67349651)》, 知乎, 2017-10-30.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006135334/https://www.zhihu.com/question/67349651)）
-> +   《[358. inoreader打不开了](http://www.winature.com/?p=2534)》, 一介大叔.（参照 2026-12-22, [Archive Today](https://archive.today/2020.10.06-152335/http://www.winature.com/?p=2534 "https://archive.today/g8TJB")）
+> +   ningqun, 《[358. inoreader打不开了](http://www.winature.com/?p=2534)》, 一介大叔, 2020-04-07.（参照 2026-12-22, [Archive Today](https://archive.today/2020.10.06-152335/http://www.winature.com/?p=2534 "https://archive.today/g8TJB")）
 
 [^33057]: Inoreader, 「[We received notice from @Apple that our app is removed from the Chinese @AppStore. …](https://twitter.com/Inoreader/status/922363626329133057)」, Twitter, 2017-10-23.（参照 2026-12-22, [Archive Today](https://archive.today/2017.10.24-145403/https://twitter.com/Inoreader/status/922363626329133057 "https://archive.today/vJ7ea")）
 
 [^54239]: 《[苹果从中国区应用商店下架 RSS 类应用](https://www.solidot.org/story?sid=54239)》, Solidot, 2017-10-24.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20171212000434/https://www.solidot.org/story?sid=54239)）
+
+[^eader]: *[Is https://www.inoreader.com blocked in mainland China?](https://en.greatfire.org/https/www.inoreader.com)*, GreatFire, 2026-06-12.（参照 2026-12-29）附言：日期是最近一次检测的时间。
 
 [^58526]: 《[RSS 站， inoreader，是炸了吗？](https://v2ex.com/t/658526)》, V2EX, 2020-04-02.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006151452/https://v2ex.com/t/658526)）
 
