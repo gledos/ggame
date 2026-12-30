@@ -66,6 +66,7 @@ jobs:
           sparse-checkout: |
             wrangler.jsonc
             worker.mjs
+            worker-entry.mjs
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v5
         with:

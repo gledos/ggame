@@ -7,8 +7,6 @@ body:has(.gg-curtain) label[for="__toc"] { visibility: hidden; }
   display: flow-root;
 }
 .gg-masked [inert] { pointer-events: none; }
-/* 文字包好且样式加载后才显示面板和编号。 */
-.gg-masked .gg-ink-ready { visibility: visible !important; }
 .gg-masked .gg-ink,
 .gg-masked img {
   color: transparent;

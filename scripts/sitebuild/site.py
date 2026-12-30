@@ -7,6 +7,8 @@ from pathlib import Path
 
 import yaml
 
+from wiki_content import read_meta
+
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs"
 SITE = ROOT / "site"
@@ -40,14 +42,16 @@ def split_article(html: str) -> tuple[str, str, str] | None:
 
 class Page:
     """一个网页。path 是站内路径，如 game/index.html。"""
-    __slots__ = ("path", "_html", "changed")
+    __slots__ = ("path", "_html", "changed", "reading_password", "no_crawl")
 
     def __init__(self, path: str, html: str, changed: bool = False):
         self.path, self._html, self.changed = path, html, changed
-
-    @property
-    def no_crawl(self):
-        return '<meta name="robots" content="noindex, nofollow, nosnippet, noimageindex">' in self.html
+        source = DOCS / Path(path).with_suffix(".md")
+        meta = (read_meta(source) or {}) if source.is_file() else {}
+        self.reading_password = meta.get("reading_password")
+        if "reading_password" in meta and (not isinstance(self.reading_password, str) or not self.reading_password.strip()):
+            raise BuildError(f"{path} 的 reading_password 应为非空字符串，请用引号包住口令")
+        self.no_crawl = bool(self.reading_password or meta.get("no_crawl"))
 
     @property
     def html(self) -> str:
@@ -71,6 +75,10 @@ class Site:
     def url(self) -> str:
         """站点根地址，以 / 结尾。"""
         return self.config["site_url"].rstrip("/") + "/"
+
+    @property
+    def excluded_urls(self):
+        return {self.url + page.path for page in self if page.no_crawl}
 
     def __iter__(self):
         return iter(self.pages.values())

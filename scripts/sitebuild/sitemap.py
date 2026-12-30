@@ -70,7 +70,7 @@ def run(site):
     index = f"{site.url}index.html"
     xml = add_lastmod(file.read_text(encoding="utf-8"), last_modified())
     xml = replace_once(xml, f"<loc>{index}</loc>", f"<loc>{site.url}</loc>", "站点地图")
-    excluded = {site.url + page.path for page in site if page.no_crawl}
+    excluded = site.excluded_urls
     xml = re.sub(r"<url>\s*<loc>([^<]+)</loc>.*?</url>\s*",
                  lambda m: "" if unquote(m[1]) in excluded else m[0], xml, flags=re.S)
     home = site["index.html"]

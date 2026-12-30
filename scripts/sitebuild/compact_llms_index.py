@@ -21,10 +21,11 @@ ENTRY = """
 
 def run(site):
     index = site.root / "llms.txt"
-    intro, section, _ = index.read_text(encoding="utf-8").partition("\n## 全站条目\n")
+    text = index.read_text(encoding="utf-8")
+    intro, section, _ = text.partition("\n## 全站条目\n")
     if not section:
         raise BuildError("Zensical 生成的 llms.txt 里没有「全站条目」一节，检查 mkdocs.yml 的 llmstxt 设置")
-    lines = index.read_text(encoding="utf-8").splitlines(keepends=True)
+    lines = text.splitlines(keepends=True)
     for page in site:
         if not page.no_crawl:
             continue

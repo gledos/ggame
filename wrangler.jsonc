@@ -7,7 +7,7 @@
   "compatibility_date": "2026-12-18",
   // gledos.science 所在的 Cloudflare 账户；账户 ID 不是机密，令牌才是（存在 GitHub 的 cloudflare 环境里）
   "account_id": "8c8084d9701e1b1730f76ad2feb4140a",
-  "main": "worker.mjs",
+  "main": "worker-entry.mjs",
   "observability": { "enabled": false },
   "durable_objects": {
     "bindings": [{ "name": "REPO", "class_name": "RepoCounts" }, { "name": "REFERRALS", "class_name": "Referrals" }]

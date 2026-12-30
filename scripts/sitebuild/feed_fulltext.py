@@ -91,6 +91,6 @@ def run(site):
     feeds = sorted(site.root.glob("feed_rss_*.xml")) + sorted(site.root.glob("feed_json_*.json"))
     if not feeds:
         raise BuildError("site/ 里没有订阅文件，检查 mkdocs.yml 的 rss 设置")
-    excluded = {site.url + page.path for page in site if page.no_crawl}
+    excluded = site.excluded_urls
     count = sum(fix_rss(path, excluded) if path.suffix == ".xml" else fix_json(path, excluded) for path in feeds)
     return f"{len(feeds)} 份订阅，{count} 个站内地址改为完整网址"

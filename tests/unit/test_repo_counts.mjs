@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import worker, { RepoCounts } from "../../worker.mjs";
+import { createWorker, RepoCounts } from "../../worker.mjs";
+
+const worker = createWorker(["/people/示例.html", "/game/另一篇.html"]);
 
 test("各地共用一天的计数，刷新失败时保留旧值，一小时后再试", async t => {
   const storage = new Map();
@@ -90,9 +92,9 @@ test("匿名、过期或伪造的导出请求均不访问存储", async () => {
   }
 });
 
-test("阿健页拒绝声明身份的爬虫，不影响普通阅读和其他条目", async () => {
+test("禁抓清单中的页面拒绝声明身份的爬虫，不影响普通阅读和其他条目", async () => {
   const env = { ASSETS: { fetch: () => new Response("ok") } };
-  const get = (ua, path = "/people/阿健.html?x=1", cf = {}) => {
+  const get = (ua, path = "/people/示例.html?x=1", cf = {}) => {
     const req = new Request("https://example.org" + path, { headers: { "User-Agent": ua } });
     req.cf = cf;
     return worker.fetch(req, env);
@@ -105,5 +107,6 @@ test("阿健页拒绝声明身份的爬虫，不影响普通阅读和其他条�
   }
   assert.equal((await get("Mozilla/5.0", undefined, { verifiedBotCategory: "Search Engine Crawler" })).status, 403);
   assert.equal((await get("Mozilla/5.0 Chrome/125")).status, 200);
+  assert.equal((await get("Googlebot", "/game/另一篇.html")).status, 403);
   assert.equal((await get("Googlebot", "/people/index.html")).status, 200);
 });

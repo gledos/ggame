@@ -11,7 +11,7 @@
 | 跨浏览器性能、视觉、图片回归及报告模板 | [浏览器测试](maintaining/浏览器测试.md) |
 | 配色、字号、圆角、按钮、目录、阅读设置、代码字体、链接图标、站标和网站图标 | [外观](maintaining/外观.md) |
 | 首页、最近更新、板块条目清单、标签页 | [首页和列表](maintaining/首页和列表.md) |
-| 信息框、背景说明、时间线筛选、黑幕、单页专用组件、排版测试页 | [条目组件](maintaining/条目组件.md) |
+| 信息框、背景说明、时间线筛选、黑幕、[阅读黑幕与构建时加密](maintaining/条目组件.md#阅读黑幕)、单页专用组件、排版测试页 | [条目组件](maintaining/条目组件.md) |
 | 图片排版、图片查看器、对比滑块、视频和音频播放器 | [图片和媒体](maintaining/图片和媒体.md) |
 | 横幅、分享卡的设计和制作 | [横幅和分享卡](maintaining/横幅.md) |
 | 搜索框、索引、同义词 | [搜索](maintaining/搜索.md) |
@@ -45,7 +45,7 @@ python3 scripts/serve-preview.py
 
 新页面开头必填的字段、草稿（文件名以 `_` 开头）的写法见 [新建页面](docs/mkdocs/新建页面.md)。站点默认描述和作者署名在 `mkdocs.yml`，页面级字段优先。摘要也会出现在板块的「最近更新」卡片里；怎么写摘要见 [写作规范](docs/mkdocs/写作规范.md#摘要)。
 
-2026-12-19 起站内搜索改用 Pagefind，正文全部收录。条目里已有的 `{data-search-exclude}` 不再起作用，不用删，也不必再加。
+2026-12-19 起站内搜索改用 Pagefind，默认收录全文，[禁止抓取的页面](maintaining/发布.md#单页禁止抓取)除外。条目里已有的 `{data-search-exclude}` 不再起作用，不用删，也不必再加。
 
 验证脚本逐条读取 sitemap，检查生成的 HTML、canonical 和摘要。新增文章宜保留既有的 `.html` 路径和中文标题锚点。板块页的最近更新列表由 `extensions/category_listing.py` 读取条目元数据生成，导航保留 `navigation.prune`。
 
@@ -73,4 +73,4 @@ PYTHONPATH=extensions uv run --python 3.12 --with-requirements requirements.txt 
 
 ## Markdown 阅读入口
 
-构建时，Zensical 的 `llmstxt` 配置从已渲染的页面生成公开 Markdown。构建脚本将完整条目索引保存为 `llms-pages.txt`，再为 `llms.txt` 写入简短的板块入口。HTML 页头通过 `describedby` 和 `alternate` 提供索引和当前页 Markdown 的地址。`docs/robots.txt` 声明生产站点地图，注释中的索引地址供直接阅读。
+构建时，Zensical 的 `llmstxt` 配置从已渲染的页面生成公开 Markdown。构建脚本会移除[禁止抓取的页面](maintaining/发布.md#单页禁止抓取)对应的副本和索引项。构建脚本将完整条目索引保存为 `llms-pages.txt`，再为 `llms.txt` 写入简短的板块入口。HTML 页头通过 `describedby` 和 `alternate` 提供索引和当前页 Markdown 的地址。`docs/robots.txt` 声明生产站点地图，注释中的索引地址供直接阅读。

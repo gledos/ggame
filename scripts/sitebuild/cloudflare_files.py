@@ -1,4 +1,4 @@
-"""生成部署到 Cloudflare Workers 静态资源时用的三个文件，写进 site/。
+"""生成部署到 Cloudflare Workers 时用的文件，写进 site/。
 
 - site/_headers：缓存。带哈希的主题文件、Pagefind 索引分片一年不变（immutable）；
   自己写的 css/、js/ 由 asset_versions.py 在引用处加了 ?v=内容哈希，也缓存一年；HTML 和其它文件用 Cloudflare 默认值
@@ -10,9 +10,11 @@
 - site/_redirects：wrangler.jsonc 关掉了 html_handling（否则 /xxx.html 会被重定向到 /xxx，
   和本站所有链接、canonical、站点地图都对不上），所以首页 / 要显式指到 index.html，
   文件夹地址（/game/）重定向到 /game/index.html，和以前在 GitHub Pages 上的行为一致。
-- site/.assetsignore：不上传的文件（macOS 的 .DS_Store、只给 check_site.py 核对域名用的 CNAME）。
+- site/no-crawl.json：Worker 打包用的禁抓路径，与 robots.txt 共用来源。
+- site/.assetsignore：不上传的文件（.DS_Store、检查域名用的 CNAME 和打包用的 no-crawl.json）。
 """
 
+import json
 from pathlib import PurePosixPath
 from urllib.parse import quote
 
@@ -73,11 +75,10 @@ def run(site):
     (site.root / "_headers").write_text(HEADERS, encoding="utf-8")
 
     robots = site.root / "robots.txt"
-    rules = []
-    for page in site:
-        if page.no_crawl:
-            for suffix in (".html", ".md"):
-                rules.append(f"Disallow: /{quote(PurePosixPath(page.path).with_suffix(suffix).as_posix())}")
+    blocked = ["/" + page.path for page in site if page.no_crawl]
+    (site.root / "no-crawl.json").write_text(json.dumps(blocked, ensure_ascii=False), encoding="utf-8")
+    rules = [f"Disallow: {quote(PurePosixPath(path).with_suffix(ext).as_posix())}"
+             for path in blocked for ext in (".html", ".md")]
     if rules:
         text = robots.read_text(encoding="utf-8")
         if text.count("User-agent: *\n") != 1:
@@ -94,5 +95,5 @@ def run(site):
         lines.append(f"/{encoded} /{encoded}/index.html 301")
     (site.root / "_redirects").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    (site.root / ".assetsignore").write_text(".DS_Store\nCNAME\n", encoding="utf-8")
+    (site.root / ".assetsignore").write_text(".DS_Store\nCNAME\nno-crawl.json\n", encoding="utf-8")
     return f"_headers、_redirects（{len(lines) - 1} 条）、.assetsignore"

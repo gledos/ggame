@@ -6,20 +6,25 @@
   const error = dialog.querySelector('[role="alert"]');
   const mask = curtain.nextElementSibling;
   const body = mask.firstElementChild;
-  // 用行内元素跟随原文换行。先收集文字节点，避免遍历时重复处理。
-  const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
-  const nodes = [];
-  while (walker.nextNode()) {
-    const node = walker.currentNode;
-    if (node.data.trim() && !node.parentElement.closest("svg, script, style, .footnote-ref, .footnote-backref")) nodes.push(node);
+  // 构建端依次写入盐、随机数和带认证标签的密文。
+  async function unlock(password) {
+    const bytes = Uint8Array.from(atob(curtain.dataset.sealed), c => c.charCodeAt(0));
+    const raw = await crypto.subtle.importKey("raw", new TextEncoder().encode(password),
+      "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey({
+      name: "PBKDF2", salt: bytes.slice(0, 16), iterations: 600000, hash: "SHA-256"
+    }, raw, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const plain = await crypto.subtle.decrypt({
+      name: "AES-GCM", iv: bytes.slice(16, 28)
+    }, key, bytes.slice(28));
+    return JSON.parse(new TextDecoder().decode(plain));
   }
-  for (const node of nodes) {
-    const ink = document.createElement("span");
-    ink.className = "gg-ink";
-    node.replaceWith(ink);
-    ink.append(node);
+  // 主题升级时核对 document$，让新正文像即时换页一样初始化。
+  function mountContent() {
+    window.document$?.next?.(document);
+    window.ggAnnounce?.("正文已解锁");
   }
-  body.classList.add("gg-ink-ready");
+  const blocks = "h2, p, li, tr, summary, img";
   mask.onkeydown = event => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
@@ -27,11 +32,15 @@
     }
   };
   dialog.querySelector("button").onclick = () => dialog.close();
+  const submit = dialog.querySelector('[type="submit"]');
+  let attempt = 0;
   let anchor;
   mask.onclick = event => {
+    attempt++;
+    submit.disabled = false;
     anchor = null;
     if (event.detail) {
-      anchor = Array.from(body.querySelectorAll("h2, p, li, tr, summary, img")).find(el => {
+      anchor = Array.from(body.querySelectorAll(blocks)).find(el => {
         const rect = el.getBoundingClientRect();
         return rect.top <= event.clientY && rect.bottom >= event.clientY &&
           rect.left <= event.clientX && rect.right >= event.clientX;
@@ -41,21 +50,45 @@
     error.textContent = "";
     dialog.showModal();
   };
-  dialog.querySelector("form").onsubmit = event => {
+  dialog.onclose = () => {
+    if (!dialog.open) input.value = "";
+  };
+  dialog.querySelector("form").onsubmit = async event => {
     event.preventDefault();
-    if (input.value !== curtain.dataset.password) {
-      error.textContent = "密码不正确，请重试。";
+    if (submit.disabled) return;
+    if (!window.crypto?.subtle) {
+      error.textContent = "请使用支持网页加密的浏览器，通过 HTTPS 访问。";
+      return;
+    }
+    const current = ++attempt;
+    submit.disabled = true;
+    error.textContent = "";
+    let content;
+    try {
+      content = await unlock(input.value);
+    } catch {
+      if (current !== attempt || !dialog.open) return;
+      submit.disabled = false;
+      error.textContent = "密码不正确或内容已损坏，请重试。";
       input.focus();
       input.select();
       return;
     }
+    if (current !== attempt || !dialog.open || !mask.isConnected) return;
+    const index = Array.from(body.querySelectorAll(blocks)).indexOf(anchor);
     const top = anchor?.getBoundingClientRect().top;
     dialog.close();
-    for (const ink of body.querySelectorAll(".gg-ink")) ink.replaceWith(...ink.childNodes);
+    const template = document.createElement("template");
+    template.innerHTML = content.body;
+    const restored = template.content.querySelectorAll(blocks)[index];
+    document.querySelectorAll("[data-reading-toc]").forEach((nav, i) => {
+      nav.outerHTML = content.toc[i];
+    });
     curtain.remove();
-    // 在长文中间解锁时，保持读者正在看的段落位置。
-    mask.replaceWith(...body.childNodes);
-    if (anchor) window.scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: "instant" });
-    window.ggAnnounce?.("正文已解锁");
+    mask.replaceWith(template.content);
+    mountContent();
+    if (restored) {
+      window.scrollBy({ top: restored.getBoundingClientRect().top - top, behavior: "instant" });
+    }
   };
 })();

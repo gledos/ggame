@@ -1,4 +1,8 @@
 {% extends "base.html" %}
+{% set gg_assets = page.meta.page_assets or [] %}
+{% if page.meta.reading_password and "reading-curtain" not in gg_assets %}
+  {% set gg_assets = gg_assets + ["reading-curtain"] %}
+{% endif %}
 
 {#- 标题规则：front matter 写了 seo_title 就整句使用（主页用它）；
     板块首页（第一层文件夹的 index.md，按 page.url 判断；Zensical 没有 is_homepage / is_index）在名称后加「板块」；其他页面同主题默认。
@@ -18,7 +22,7 @@
 
 {% block extrahead %}
   {{ super() }}
-  {% if page.meta and page.meta.no_crawl %}
+  {% if page.meta and (page.meta.no_crawl or page.meta.reading_password) %}
   <meta name="robots" content="noindex, nofollow, nosnippet, noimageindex">
   {% elif page.url == "catalog.html" %}
   <meta name="robots" content="noindex, follow">
@@ -109,7 +113,7 @@
   <link rel="preconnect" href="https://media.gledos.science">
   {%- endif %}
   {#- 只给个别条目用的组件：front matter 写 page_assets: [名称]，这一页才加载 css/名称.css 和 js/名称.js（脚本在 partials/content.html） #}
-  {%- for name in page.meta.page_assets or [] %}
+  {%- for name in gg_assets %}
   <link rel="stylesheet" href="{{ ("css/" ~ name ~ ".css") | url }}">
   {%- endfor %}
   {#- 整站目录数据，构建后由 scripts/sitebuild/nav_data.py 拆成 site/nav/*.json 并从主页删掉 #}
