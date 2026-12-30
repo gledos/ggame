@@ -1,7 +1,7 @@
 ---
 title: Pinterest
-description: "Pinterest 是美国的图片分享网站，2010 年上线。2017年3月9日 起，它在大陆被封锁。报道提到网站上有讨论人权、刘晓波和钓鱼岛的版面，也有媒体分析，封锁或许与两会或本地竞争对手有关。"
-date: "2026-12-30T15:20:12"
+description: "Pinterest 是美国的图片分享网站，2010 年上线。2017年3月9日 起，它在大陆被封锁，可能与平台上刘晓波、钓鱼岛等政治内容有关，也有媒体认为或许与两会或本地竞争对手有关。"
+date: "2026-12-30T18:44:03"
 dateCreated: "2022-08-17T14:50:03"
 banner:
   scene: full-pinterest
@@ -37,22 +37,24 @@ Pinterest 是网站和手机应用，供用户作为个人创意和项目工作�
 
 ## 被封锁
 
-2017年3月9日 起，Pinterest 在大陆被 [GFW](../censorship/技术/GFW.md) 封锁，消息来自 GreatFire 等监测组织。[^gfw_2]
-次日，微博账号「设计精选」发表文章《pinterest被墙，behance会成为下一个吗？》。[^gfw_1]
+2017年3月9日 起，Pinterest 在大陆被 [GFW](../censorship/技术/GFW.md) 封锁，消息来自 GreatFire 等监测组织。[^gfw_2][^tc] CNNMoney 说，此前多年它在大陆一直可以自由访问。[^gfw_4]
+3月10日，微博账号「设计精选」发表文章《pinterest被墙，behance会成为下一个吗？》。[^gfw_1]
 
-3月17日，法新社引述监测网络审查的组织 GreatFire 和 BlockedInChina 报道了这次封锁。
+3月17日，据自由亚洲电台转述，法新社引述监测网络审查的组织 GreatFire 和 BlockedInChina 报道了这次封锁。
 报道说，用户通常分享饮食、时尚、旅游等与政治无关的图片，但也有人在公开版面讨论人权等被视作政治敏感的话题，
 网站上有一个版面专为异见人士刘晓波设立，还有一个版面有关钓鱼岛。[^gfw_2]
 
-CNNMoney 在非工作时间联系 Pinterest，没有得到回应，国家网信办也没有回应置评请求。[^gfw_4] 对封锁的原因，当时有几种说法：
+CNNMoney 在非工作时间联系 Pinterest，没有得到回应，国家网信办也没有回应置评请求。[^gfw_4]
+美国之音说，用户分享的多是生活娱乐内容，不太具有政治敏感性，封锁的原因尚不清楚。[^gfw_3] 对封锁的原因，当时有几种说法：
 
-+   北京异议人士胡佳认为，用户在 Pinterest 发布信息不受审查，引发了当局担忧。只要有极少内容涉及当局不喜欢的信息，平台就会被全面封杀。[^gfw_2]
-+   美国之音称，有海外媒体分析，封锁或许与正在召开的两会有关。[^gfw_3]
-+   CNNMoney 认为，封锁符合大陆屏蔽本地公司竞争对手的一贯做法。Pinterest 在大陆的对手有阿里巴巴的 Faxian。[^gfw_4]
++   北京异议人士胡佳认为，用户在 Pinterest 发布信息不受审查，引发了当局担忧。只要有极少内容是共产党不喜欢的，或者批评了共产党，平台就会被全面封杀。[^gfw_2]
++   美国之音称，有海外媒体分析，封锁或许与当时正在召开的两会有关。[^gfw_3]
++   CNNMoney 认为，Pinterest 不以政治内容见长，封锁符合大陆屏蔽本地公司竞争对手的一贯做法，它在大陆的对手有阿里巴巴的 Faxian。
+    报道也提到，封锁的时间与全国人大会议重合。[^gfw_4]
 +   美国动态网络技术公司总裁比尔·夏认为，Pinterest 相当于自媒体平台，必然有人用它发布当局不愿让外人看到的信息，
     所以和博客、Facebook、YouTube 一样受到高度关注。[^gfw_2]
 
-封锁也可能与平台上的政治内容有关，比如刘晓波和钓鱼岛的内容。
+封锁也可能与平台上的政治内容有关，比如刘晓波和钓鱼岛的内容。[^gfw_1][^gfw_2]
 
 一名从事电子商务的大陆网民在微博上说，Pinterest 是她的重要工具，没有它就不能有效工作。[^gfw_2]
 
@@ -61,7 +63,6 @@ CNNMoney 在非工作时间联系 Pinterest，没有得到回应，国家网信�
 > [!abstract]+ 相关链接
 >
 > +   [日喀则网警巡查执法](../blocklist/日喀则网警巡查执法.md)
-> +   Jon Russell, *[Pinterest is now blocked in China](https://techcrunch.com/2017/03/16/china-blocks-pinterest/)*, TechCrunch, 2017-03-16.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20170316134431/https://techcrunch.com/2017/03/16/china-blocks-pinterest/)）
 > +   Elson Tong, *[Photo-sharing website Pinterest blocked in China, according to censorship watchdogs](https://www.hongkongfp.com/2017/03/17/photo-sharing-website-pinterest-blocked-china-according-censorship-watchdogs/)*, Hong Kong Free Press HKFP, 2017-03-17.（参照 2026-12-30）
 
 [^logo]: あーちゅん, 《[pinterest](https://worldvectorlogo.com/logo/pinterest-5)》, Worldvectorlogo.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230070910/https://worldvectorlogo.com/logo/pinterest-5)）
@@ -69,6 +70,8 @@ CNNMoney 在非工作时间联系 Pinterest，没有得到回应，国家网信�
 [^72748632]: 《[Pinterest](https://zh.wikipedia.org/wiki/Pinterest)》, 维基百科.（参照 2026-12-30）
 
 [^enwiki]: *[Pinterest](https://en.wikipedia.org/wiki/Pinterest)*, Wikipedia.（参照 2026-12-30）
+
+[^tc]: Jon Russell, *[Pinterest is now blocked in China](https://techcrunch.com/2017/03/16/china-blocks-pinterest/)*, TechCrunch, 2017-03-16.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20170316134431/https://techcrunch.com/2017/03/16/china-blocks-pinterest/)）
 
 [^gfw_1]: 设计精选, 《[pinterest被墙，behance会成为下一个吗？](https://weibo.com/ttarticle/p/show?id=2309404083712286450993)》, 新浪微博, 2017-03-10.（参照 2022-08-17, [Archive Today](https://archive.ph/qOHUY)）
 
