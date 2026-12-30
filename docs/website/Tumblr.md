@@ -1,7 +1,7 @@
 ---
 title: Tumblr
 description: "Tumblr 是美国的微博客平台，2011 年曾在大陆被封锁数周，2016年5月 因陆家嘴不雅视频再次被 GFW 封锁。2018 年，它从 App Store 下架后宣布禁止成人内容，2022 年又部分放宽。"
-date: "2026-12-30T18:34:46"
+date: "2026-12-30T18:40:59"
 dateCreated: "2022-06-30T17:03:20"
 banner:
   scene: full-tumblr
@@ -53,13 +53,13 @@ TechCrunch 则说难以知道确切原因，列出的可能有：六四事件周
 
 2018年11月16日，有人发现 Tumblr 从 App Store 消失。后来 Tumblr 证实，这是因为有儿童色情内容漏过了应用的过滤。[^eporn]
 
-12月3日，Tumblr 宣布从 12月17日 起禁止成人内容，包括描绘性行为的图片和视频，以及露出生殖器或「外观为女性的」(female-presenting) 乳头的真人影像。艺术作品、新闻时政、哺乳和医疗相关的裸露除外，文字内容也不受限制。
+12月3日，Tumblr 宣布从 12月17日 起禁止成人内容，包括描绘性行为的图片和视频，以及露出生殖器或「外观为女性的」(female-presenting) 乳头的真人影像。艺术作品、新闻时政、哺乳和医疗相关的裸露除外，文字内容也不受限制。[^ntent][^wiki]
 Tumblr 用算法配合人工审核查找违规内容，用户很快发现大量误判。[^wiki]
 据 TechCrunch 12月13日 报道，应用当周已重新上架 App Store。[^ement]
 
-2021年12月，为符合 Apple 对敏感内容的政策，Tumblr 在 iOS 应用里屏蔽了数百个标签和词语。据用户自发整理的名单，其中有 `porn`、`drugs` 和 `sex`。[^apple]
+2021年12月，为符合 Apple 对敏感内容的政策，Tumblr 在 iOS 应用里屏蔽了数百个标签和词语。据用户自发整理的名单，其中有 `porn`、`drugs` 和 `sex`，也有 `depression`（抑郁）、`PTSD`（创伤后应激障碍）和 `bipolar`（双相障碍）。TechCrunch 说，有些词让人看不懂为何要屏蔽，例如「Tony the Tiger」。[^apple]
 
-2022年1月，Tumblr 与纽约市人权委员会和解。该委员会称，2018 年的禁令对性少数用户的影响格外大。和解协议要求 Tumblr 检查算法，修改申诉流程并复核已结的个案。[^wiki]
+2022年1月，Tumblr 与纽约市人权委员会和解。该委员会称，2018 年的禁令对性少数用户的影响格外大。和解协议要求 Tumblr 检查算法，修改申诉流程并复核已结的个案，还要让审核员接受多元与包容培训。[^39455][^wiki]
 同年 11 月，Tumblr 修改规则，重新允许裸体内容，露骨的性内容仍被禁止。[^wiki] 现行准则请发布者为裸体等成人内容加上标签，供其他用户过滤。[^unity]
 
 ## 出现在禁止软件清单中
@@ -86,10 +86,14 @@ Tumblr 用算法配合人工审核查找违规内容，用户很快发现大量�
 
 [^ocked]: *[Enforcing new policy, Tumblr no longer blocked](https://www.thejakartapost.com/life/2018/12/27/enforcing-new-policy-tumblr-no-longer-blocked)*, The Jakarta Post, 2018-12-27.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230090021/https://www.thejakartapost.com/life/2018/12/27/enforcing-new-policy-tumblr-no-longer-blocked)）
 
-[^eporn]: Sarah Perez, *[Tumblr booted from App Store due to child porn](https://techcrunch.com/2018/11/19/tumblr-booted-from-app-store-due-to-child-porn)*, TechCrunch, 2018-11-19.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20181120150803/https://techcrunch.com/2018/11/19/tumblr-booted-from-app-store-due-to-child-porn/)）
+[^eporn]: Sarah Perez, *[Tumblr booted from App Store due to child porn](https://techcrunch.com/2018/11/19/tumblr-booted-from-app-store-due-to-child-porn)*, TechCrunch, 2018-11-19.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20181120150803/https://techcrunch.com/2018/11/19/tumblr-booted-from-app-store-due-to-child-porn/)）附言：报道声明，Tumblr 与 TechCrunch 同属一家母公司。
 
-[^ement]: Brian Heater, *[Tumblr’s back in the App Store following porn ban announcement](https://techcrunch.com/2018/12/13/tumblrs-back-in-the-app-store-following-porn-ban-announcement)*, TechCrunch, 2018-12-13.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20181214120948/https://techcrunch.com/2018/12/13/tumblrs-back-in-the-app-store-following-porn-ban-announcement/)）
+[^ntent]: Michael Potuck, *[Tumblr set to remove all adult content from platform after being removed from the App Store](https://9to5mac.com/2018/12/03/tumblr-adult-content/)*, 9to5Mac, 2018-12-03.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20181204133313/https://9to5mac.com/2018/12/03/tumblr-adult-content/)）
+
+[^ement]: Brian Heater, *[Tumblr’s back in the App Store following porn ban announcement](https://techcrunch.com/2018/12/13/tumblrs-back-in-the-app-store-following-porn-ban-announcement)*, TechCrunch, 2018-12-13.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20181214120948/https://techcrunch.com/2018/12/13/tumblrs-back-in-the-app-store-following-porn-ban-announcement/)）附言：报道声明，Tumblr 与 TechCrunch 同属一家母公司。
 
 [^apple]: Amanda Silberling, *[Tumblr is at war with Apple over ‘mature’ content on its app again](https://techcrunch.com/2021/12/29/tumblr-ios-tags-ban-apple/)*, TechCrunch, 2021-12-29.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20211229194929/https://techcrunch.com/2021/12/29/tumblr-ios-tags-ban-apple/)）
+
+[^39455]: Kris Holt, *[Tumblr will review its moderation algorithms after a porn ban-related settlement](https://engadget.com/tumblr-porn-ban-settlement-algorithm-training-184739455.html)*, Engadget, 2022-02-25.（参照 2026-12-30）
 
 [^unity]: *[User Guidelines](https://www.tumblr.com/policy/en/community)*, Tumblr.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230085449/https://www.tumblr.com/policy/en/user-guidelines)）
