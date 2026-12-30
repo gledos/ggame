@@ -1,7 +1,7 @@
 ---
 title: Google
 description: "美国的互联网公司。记录 2002 年被大陆封锁、2006 年推出 Google.cn 和遭域名劫持、2010 年停止审查、敏感词提醒、2014 年全面封锁、蜻蜓计划、2022 年大规模封锁、内容过滤和 Gmail 封锁。"
-date: "2026-12-30T18:58:52"
+date: "2026-12-30T19:46:10"
 dateCreated: "2022-09-11T21:40:29"
 icon: material/google
 banner:
@@ -30,9 +30,9 @@ banner:
 > </div>
 
 Google 是美国的跨国科技公司。1998 年由拉里·佩奇和谢尔盖·布林创办，总部在加州山景城，[^about] 2015年8月 宣布重组，此后成为 Alphabet 的子公司。[^midphoto]
-业务包括互联网搜索、广告和云计算，主要利润来自广告。
+业务包括互联网搜索、广告和云计算，开发并提供大量基于互联网的产品与服务，主要利润来自 Ads 等广告服务。
 
-它的产品有电子邮箱 [Gmail](#gmail)、视频网站 [YouTube](Youtube.md)、[Google翻译](Google翻译.md) 和手机系统 Android 等。
+它拥有众多产品，包括电子邮箱 [Gmail](#gmail)、流媒体平台 [YouTube](Youtube.md)、[Google翻译](Google翻译.md) 和手机系统 Android 等。
 
 ## 2002 年封锁
 
@@ -123,7 +123,7 @@ Google 于是取消自动跳转，在 `Google.cn` 放置链接到 `Google.com.hk
 ## 乌龙事件
 
 据新华网报道，2010年7月30日 早上，Google 宣称它在大陆的搜索、广告和移动服务在前一天遭到全面封锁，[^90073]
-依据是它的自动报告系统显示服务全部被屏蔽。但多数用户没有遇到中断。Google 随后解释，它的机器可能高估了封锁的程度，前一晚只有较小范围的封锁，大陆用户看来已经能正常访问。[^21249]
+依据是它的自动报告系统显示服务全部被屏蔽。但多数用户没有遇到中断，有用户发现仍然可以在一定程度上连上 Google 的服务。Google 随后解释，它的机器可能高估了封锁的程度，前一晚只有较小范围的封锁，大陆用户看来已经能正常访问。[^21249]
 
 当天，新华网发表文章，称 Google「实质上承认了自身技术故障所致的『最大可能性』」。
 文章还就 Google 停止过滤搜索结果、借黑客攻击事件「影射和指责中国」，批评它「两面三刀、出尔反尔」。[^90073]
@@ -131,11 +131,11 @@ Google 于是取消自动跳转，在 `Google.cn` 放置链接到 `Google.com.hk
 
 ## 敏感词提醒功能
 
-2012年5月31日，Google 开始在大陆用户输入可能导致连接中断、被重置的关键词时给出提醒，并标出其中的敏感词。这项功能没有正式的名称。
+2012年5月31日，Google 上线了「敏感词提醒功能」，在大陆用户输入可能导致 TCP 连接中断、被重置的关键词时给出提醒，并标出其中的敏感词。这项功能没有正式的名称。
 Google 的工程师检查了大陆最热门的 35 万个搜索词，找出会触发中断的字词。用户可以修改搜索词，也可以照原样继续搜索。
 Google 建议避开这些字词，例如用拼音 changjiang 代替「长江」，这样不会中断，仍能搜到与长江有关的结果。[^bsimc]
 
-2012年6月1日，caiguanhao 从页面的 JavaScript 脚本里解出了这份敏感词列表，共有 456 条正则表达式，
+2012年6月1日，caiguanhao 从页面的 JavaScript 脚本里解出了这份编码后的敏感词列表，共有 456 条正则表达式，
 其中单字的敏感词有 16 个，分别是王、江、周、胡、刘、李、吴、毛、温、习、贺、贾、彭、潭、轭和馿。[^ggb]
 
 这项功能上线后 24 小时内，GFW 就屏蔽了含有敏感词数据的脚本文件。Google 更换脚本的网址，新网址又被屏蔽。
@@ -212,10 +212,10 @@ Google 认为继续在技术上对抗会适得其反。[^gbdcgc_c][^gbdcgc_e]
 
 ### 长沙杨飞的研究
 
-2015年2月20日，长沙杨飞写成长文《深度分析|为什么我们不能访问谷歌？》的初稿，2016 年改定。文章回顾 Google 撤出大陆的经过，分析它被封锁的原因。
+2015年2月20日，长沙杨飞写成长文《深度分析|为什么我们不能访问谷歌？》的初稿，2016 年改定。文章回顾 Google 撤出大陆的经过，详细研究了大量的 Google 无法访问的原因。
 他认为，真正的原因是既得利益集团和政府高级官员假公济私。[^midphoto]
 
-文章引用了被认为是陈云说的一段话，并注明转引自孙旭培的《新闻立法之路》：
+但此文存在一个小问题，其中引用了被认为是陈云说的一段话，并注明转引自孙旭培的《新闻立法之路》：
 
 > [!quote]+ 被认为是陈云说的话[^midphoto]
 >
@@ -224,7 +224,7 @@ Google 认为继续在技术上对抗会适得其反。[^gbdcgc_c][^gbdcgc_e]
 
 这段话找不到更早的出处，但也未被辟谣。
 
-文章最后预告了第二篇分析《为什么我们不能访问Facebook和Twitter》。[^midphoto] 2020年4月7日，杨飞在自己的留言板上说，后文一直没有时间写。[^03729]
+文章最后预告了第二篇分析《为什么我们不能访问Facebook和Twitter》。[^midphoto] 2020年4月7日，杨飞在自己的留言板上说，后文一直没有时间写。[^03729] 所以这篇一直没有发布。
 
 ## 限制大陆用户使用的功能
 
@@ -237,8 +237,11 @@ Google 认为继续在技术上对抗会适得其反。[^gbdcgc_c][^gbdcgc_e]
 iPhone 有许多功能不向大陆用户提供，包括但不限于 eSIM、FaceTime 音频和 [Apple News](../Apple/index.md#apple-news) 等超过 40 个功能，见 [Apple](../Apple/index.md)。
 Google 几乎不再为大陆的个人用户提供服务，大陆的 Android 用户同样缺少一些功能。
 
-<ruby>Google 助理<rt>Google Assistant</rt></ruby> 是 Android 上的语音助手。2021年8月，有知乎用户说，自己的国行小米手机不能用「Ok Google」唤醒它，
-系统提示「不适用于此设备」。网上有把系统语言改成英文的办法，这名用户试过，没有效果，
+<ruby>Google 助理<rt>Google Assistant</rt></ruby> 是 Android 上的语音助手，曾经无法在一些国行手机上使用 Hey Google 功能。
+部分可能的解决方法是把系统语言换成英文，这样可能才能开启。
+
+2021年8月，有知乎用户说，自己的国行小米手机不能用「Ok Google」唤醒它，
+系统提示「不适用于此设备」。这名用户试过把系统语言改成英文，没有效果，
 后来又看到有人说，可能是因为手机系统 MIUI 是国行版，并认为国际版和 Pixel 等国外机型没有问题。
 评论里也有一加和 realme 手机的用户遇到类似问题。[^47052]
 
@@ -252,6 +255,13 @@ Google 翻译的手机应用可能无法在大陆离线使用，有开发者制�
 新版应用的离线功能可能已经正常。2017年3月，Google 介绍 5.8 版时说，用户可以下载语言包，开启离线翻译。[^google_29]
 另见 [Google翻译](Google翻译.md#手机应用不再需要代理)。
 
+> [!note]+ 原创研究
+>
+> Google 几乎不再为大陆的个人用户提供服务，理论上不需要像 iPhone 一样遵守当地规则，但大陆的 Android 用户还是会缺少一些功能，有些奇怪。
+>
+> 仅有 Google Now Feed 的区域限制像是遵守当地规则，也许这与 [蜻蜓计划](#蜻蜓计划) 有关。
+> Google 之后的 app 或服务，似乎就没有明显限制大陆用户的情况了。
+
 ## AlphaGo
 
 2017年5月23日，Google 旗下 DeepMind 公司开发的围棋程序 AlphaGo 与世界排名第一的棋手柯洁比赛并获胜。[^93054]
@@ -263,11 +273,17 @@ Google 翻译的手机应用可能无法在大陆离线使用，有开发者制�
 律师隋牧青认为，官方怕 Google 在大陆的影响扩散。
 另有业内人士说，官方担心引发民众对 7 年前封杀 Google 的追忆。[^93054]
 
+Google 在被封锁后，讨论 Google 几乎成了一定程度的禁忌。
+
+> [!note]+ 原创研究
+>
+> 原因可能是防止更多人注意到大陆无法使用 Google，从而不增加「翻墙」用户。
+
 ## 蜻蜓计划
 
 2018年8月1日，The Intercept 根据 Google 的内部文件和知情者的说法报道，Google 从 2017 年春天起秘密开发面向大陆、符合大陆审查法规的搜索应用，
 代号<ruby>蜻蜓<rt>Dragonfly</rt></ruby>。应用会自动识别并过滤被 GFW 封锁的网站，搜索敏感词时不显示任何结果。[^int18]
-计划曝光后引起 Google 员工反对，11 月有公开信要求放弃蜻蜓计划，数百名员工实名签署。[^buzz19]
+计划曝光后引起 Google 员工反对，11 月有公开信要求放弃蜻蜓计划，数百名员工实名签署。[^buzz19] 这个计划由 Google 员工披露，曝光后便搁浅。
 
 2019年7月16日，Google 副总裁 Karan Bhatia 在美国参议院听证会上说：「We have terminated Project Dragonfly」（我们已经终止蜻蜓计划）。
 Google 称这不是新的进展，它早已表示没有在大陆推出搜索的计划。[^buzz19]
@@ -308,7 +324,9 @@ gfw-report 在 10月1日 则称，`google.com.*` 不在封锁规则里。[^nb128
 
 ## 内容过滤问题
 
-2022年10月5日，有 V2EX 用户发现，Google 搜索很多中文词语时，实际只能看到几十条结果，换成各种地区版本也一样。[^884763] 具体表现如下：
+2022年10月5日，Google 被发现了内容过滤问题，在任意地区、语言的情况下搜索一些关键词时，结果会被过滤。
+
+有 V2EX 用户当天发现，Google 搜索很多中文词语时，实际只能看到几十条结果，换成各种地区版本也一样。[^884763] 具体表现如下：
 
 +   第一页显示的结果数量正常，常见词语都是百万级以上
 +   翻到 10 页左右时就会到底，发帖人先后说是 6～8 页和第 11 页，也有用户说是十几页[^884763]
@@ -443,7 +461,7 @@ Google 检查后认为问题不在自己，「这是一次来自政府的封堵�
 
 [^buzz19]: Davey Alba, *[A Google VP Told The US Senate The Company Has “Terminated” The Chinese Search App Dragonfly](https://www.buzzfeednews.com/article/daveyalba/google-project-dragonfly-terminated-senate-hearing)*, BuzzFeed News, 2019-07-16.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20190717025342/https://www.buzzfeednews.com/article/daveyalba/google-project-dragonfly-terminated-senate-hearing)）
 
-[^nb128]: gfw-report, *[The Great Firewall of China has blocked google.com and all its subdomains](https://github.com/net4people/bbs/issues/128)*, GitHub／net4people/bbs, 2022-10-01.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20221002155034/https://github.com/net4people/bbs/issues/128)）附言：备用域名和 2024 年的测试见帖子后面的评论，存档只到 2022年10月2日。gfw-report 在评论里把测试日期写成 2023年2月1日，评论发布于 2024年2月1日。
+[^nb128]: gfw-report, *[The Great Firewall of China has blocked google.com and all its subdomains](https://github.com/net4people/bbs/issues/128)*, GitHub／net4people/bbs, 2022-10-01.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20221002155034/https://github.com/net4people/bbs/issues/128)）附言：备用域名和 2024 年的测试见帖子后面的评论，存档只到 2022年10月2日。
     2024 年的评论正文把测试日期写作 2023年2月1日，这里按评论的发布时间写。
 
 [^883802]: 872517414, 《[谷歌翻译疑似退出中国内地市场](https://www.v2ex.com/t/883802)》, V2EX, 2022-09-29.（参照 2022-09-29, [Internet Archive](https://web.archive.org/web/20220929071309/https://www.v2ex.com/t/883802)）
