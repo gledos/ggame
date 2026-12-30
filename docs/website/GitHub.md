@@ -1,7 +1,7 @@
 ---
 title: GitHub
 description: "代码托管平台 GitHub 在大陆的遭遇：2013 年和 2014 年两次被封锁后解封，2015 年遭「大炮」攻击，2021 年起受网络劣化干扰，2025 年又因自身配置失误屏蔽大陆用户，也收录开源作者被跨省抓捕的经过。"
-date: "2026-12-23T14:30:00"
+date: "2026-12-30T20:29:53"
 banner:
   scene: full-github
   aliases: []
@@ -256,7 +256,7 @@ IT之家在次日之前删除了报道，转载的文章则没有删除。
 
 [^855574]: hhyygg, 《[运营商 DNS 将 GitHub 指向的本地](https://www.v2ex.com/t/855574)》, V2EX, 2022-05-27.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220528032521/https://www.v2ex.com/t/855574)）
 
-[^4d24ec]: 《[github.com DNS检测](https://zijian.aliyun.com/detect/dns/DNS_PING-4d24ececaff9db99decd9d9d0b35203b-1652406274446)》, 阿里云网站运维检测平台, 2022-05-13.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220513014638/https://zijian.aliyun.com/detect/dns/DNS_PING-4d24ececaff9db99decd9d9d0b35203b-1652406274446)）
+[^4d24ec]: 《[github.com DNS检测](https://zijian.aliyun.com/detect/dns/DNS_PING-4d24ececaff9db99decd9d9d0b35203b-1652406274446)》, 阿里云网站运维检测平台, 2022-05-13.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20220513014638/https://zijian.aliyun.com/detect/dns/DNS_PING-4d24ececaff9db99decd9d9d0b35203b-1652406274446)）附言：旧稿贴的这个网址，原是对 `repo.maven.apache.org` 的检测；快照只有网页框架，看不到检测结果
 
 [^2ac5c]: 《[检测目标https://github.com/](https://boce.aliyun.com/detect/http/5d555ac9ce344acf8fa9c187b3a2ac5c)》, 阿里云网站运维检测平台, 2022-12-06.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20221206095415/https://boce.aliyun.com/detect/http/5d555ac9ce344acf8fa9c187b3a2ac5c)）
 

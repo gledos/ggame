@@ -1,7 +1,7 @@
 ---
 title: "Reddit"
 description: "Reddit 是美国的社交新闻和讨论平台。2018 年 8 月 10 日，多名大陆用户发现网站需要翻墙才能访问，屏蔽方式是 DNS 污染。"
-date: "2026-12-22T10:19:12"
+date: "2026-12-30T20:29:53"
 tags:
 - 论坛
 - gfw
@@ -45,6 +45,10 @@ Reddit 是美国的社交新闻和讨论平台。[^57534] 用户可以在不同�
 
 8月24日，`r/Bilibili` 讨论区也有用户说昨天还能访问，当天就打不开了。另一名用户回帖称，Reddit 的应用也从 App Store 下架了。[^9wedn]
 
+## 冲浪TV
+
+中文版块 [冲浪TV](chonglangTV.md)（`r/chonglangTV`）的成员在 2022年2月 发起「大翻译运动」。[^TGTM] 3月2日，Reddit 以发布个人信息为由将它永久封禁，[^ban] 6 月又关闭了后继版块 CLTV。[^CLTV_ban]
+
 [^itcom]: whad1, 《[现在被墙了？](https://old.reddit.com/r/saraba1st/comments/965szz/现在被墙了/)》, Reddit, 2018-08-10.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210105132216/https://old.reddit.com/r/saraba1st/comments/965szz/现在被墙了/)）
 
 [^eddit]: itsalr, 《[China blocked Reddit.](https://old.reddit.com/r/China/comments/9699tj/china_blocked_reddit/)》, Reddit, 2018-08-10.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210105141611/https://old.reddit.com/r/China/comments/9699tj/china_blocked_reddit/)）
@@ -52,5 +56,11 @@ Reddit 是美国的社交新闻和讨论平台。[^57534] 用户可以在不同�
 [^9wedn]: MEOWXOB, 《[reddit好像被墙了，是不是](https://old.reddit.com/r/Bilibili/comments/99wedn/reddit好像被墙了是不是/)》, Reddit, 2018-08-24.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210105141044/https://old.reddit.com/r/Bilibili/comments/99wedn/reddit好像被墙了是不是/)）
 
 [^57534]: pigsrollaroundinthem, 《[Reddit 被屏蔽](https://www.solidot.org/story?sid=57534)》, Solidot, 2018-08-11.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20180812114511/https://www.solidot.org/story?sid=57534)）
+
+[^TGTM]: 刘文, 《[大翻译运动：告诉世界中国人怎么看战争](https://www.dw.com/zh/大翻译运动告诉世界中国人怎么看战争/a-61105169)》, 德国之声, 2022-03-12.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220604160116/https://www.dw.com/zh/大翻译运动告诉世界中国人怎么看战争/a-61105169)）
+
+[^ban]: *[Reddit - Dive into anything](https://www.reddit.com/r/chonglangTV/)*, Reddit／r/chonglangTV, 2022-03-02.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220301165544/https://www.reddit.com/r/chonglangTV/)）
+
+[^CLTV_ban]: *[Reddit - Dive into anything](https://www.reddit.com/r/CLTV/)*, Reddit／r/CLTV, 2022-06-01.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220601021258/https://www.reddit.com/r/CLTV/)）
 
 [^logo]: *[File:Reddit logo 2023.svg](https://en.wikipedia.org/wiki/File:Reddit_logo_2023.svg)*, Wikipedia.（参照 2026-12-22, [浅色固定版本](https://en.wikipedia.org/w/index.php?title=File:Reddit_logo_2023.svg&oldid=1381313382)、[深色固定版本](https://en.wikipedia.org/w/index.php?title=File:Reddit_logo_2023_%28Dark_Mode%29.svg&oldid=1392288068)）
