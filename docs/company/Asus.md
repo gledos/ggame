@@ -1,7 +1,7 @@
 ---
 title: 华硕
 description: "台湾电脑公司。2020年12月，旗下 ROG 日本与虚拟主播公司 Hololive 的合作直播因大陆网友抗议和大陆官方账号施压取消，账号自称「中国公司」，引起台湾网友不满，有人声称要抵制，华硕随后以内部信回应。"
-date: "2026-12-30T18:53:24"
+date: "2026-12-30T19:13:56"
 search_aliases: [ASUS, 華碩, 玩家国度, ROG, 华硕 Hololive]
 tags:
 - hololive
@@ -31,10 +31,10 @@ banner:
 >
 > </div>
 
-华硕是台湾的电脑和电子产品公司，1989年4月2日 在台北成立，创办人是童子贤等四名原宏碁的工程师，总部在台北市北投区。[^wiki]
+华硕是台湾的电脑和电子产品公司，1989年4月2日 在台北成立，创办人是童子贤等四名原宏碁的工程师，总部在台北市北投区，产品有笔记本电脑、主板、显卡、显示器等。[^wiki]
 ROG（Republic of Gamers，大陆叫「玩家国度」）是华硕的电竞品牌。[^wiki][^sina]
 
-## <span id="rog玩家国度-hololive"></span>ROG 与 Hololive 的合作直播被取消
+## <span id="rog玩家国度--hololive"></span>ROG 与 Hololive 的合作直播被取消
 
 ### 取消的经过
 
@@ -42,7 +42,8 @@ ROG（Republic of Gamers，大陆叫「玩家国度」）是华硕的电竞品�
 两名主播后来停播数周，Hololive 退出了哔哩哔哩，仍被许多大陆网友视为「辱华」公司。[^kzs][^ltn]
 
 2020年12月17日 晚上，ROG 日本原定和 Hololive 的白上吹雪、猫又小粥、狮白牡丹直播，介绍 ROG 的产品，面向日本市场。[^ltn]
-大陆网友发现后，在 NGA 论坛和 ROG 的大陆账号下抗议。[^kzs][^ltn]
+随后热心人士将这则消息传回大陆，打算继续惩罚 Hololive。
+大陆网友在 NGA 论坛和 ROG 的大陆账号下抗议。[^kzs][^ltn]
 
 当天，哔哩哔哩的「ROG玩家国度」官方账号回复网友，说「正在极力插手取消晚上的直播」「已经加急，就差提刀进会议室了」。[^kzs][^nt426]
 这个账号还置顶了三点声明：[^kzs][^sina]
@@ -57,7 +58,7 @@ ROG（Republic of Gamers，大陆叫「玩家国度」）是华硕的电竞品�
 >
 > 日区官推：@ASUSROGJP
 
-「木口」指 Holo，「nm」是「你妈」的缩写。[^nt426]
+声明出口成脏，还避讳 Hololive 的本名：「木口」指 Holo，「nm」是「你妈」的缩写。[^nt426][^tts]
 微博的「ROG玩家国度」官方账号发文说：「刀已经架在老板脖子上了，败家仔们稍安勿躁」。[^kzs][^mm]
 微博账号还说，国区对这次合作不知情，将严肃处理。[^sina]
 
@@ -74,6 +75,7 @@ ROG 日本最终取消了当晚的直播，台湾时间不到下午 5 点就撤�
 Newtalk新聞 12月18日 报道，台湾基进在脸书发文质疑，大陆的社群编辑能让日本分公司取消合作，势必有上级授意，否则几乎不可能。[^nt669]
 12月21日，PTT 的 PC_Shopping 板板主以多人检举讨论里夹带政治内容为由，把华硕的相关讨论锁文，另开一篇置底的专文供人讨论。[^ptt]
 12月22日，民进党立委高嘉瑜在脸书发文，呼吁台湾总公司出面表态。镜周刊当天报道，事发五天，华硕还没有发表声明。[^mm]
+截至 2020年12月30日，没有媒体去采访台湾华硕。
 12月27日，台灣達人秀TTshow 整理事件时说，有网友发现，许多台湾媒体原本发了报道，但大多隔天就悄悄下架，原因没有说明。[^tts]
 
 ### 华硕的内部信
@@ -81,8 +83,10 @@ Newtalk新聞 12月18日 报道，台湾基进在脸书发文质疑，大陆的�
 2020年12月23日，华硕发出内部信，感谢员工一年来的努力，信里写道：「關於近來社群論壇上各界的意見與指教，我們要以謙虛的心態，學習及尊重所有個人和團體提出的不同觀點與見解」。中央社说，这指的就是 ROG 的事。[^cna]
 中央社报道内部信时引述未具名的业界人士：据悉华硕内部多次讨论和反省，压力相当大；科技品牌公司经营的本质是产品与服务，对用户、员工和股东负责，对这以外的议题，任何民营企业都没有能力或权利去论述。[^cna]
 台灣達人秀TTshow 说，华硕总公司拖了数日才回应，声明里也没有表态，是「冷處理」。[^tts]
+媒体没有公布这封信的全文，但也说明台湾华硕打算冷处理，尽可能两不得罪。
+也有网友认为，不表态或许能减少损失，否则势必会完全失去其中一个市场。[^tts]
 
-## 相关内容
+## <span id="其他链接"></span>相关内容
 
 > [!abstract]+ 相关条目
 >
@@ -106,20 +110,20 @@ Newtalk新聞 12月18日 报道，台湾基进在脸书发文质疑，大陆的�
 
 [^ltn]: 《[華碩ROG遭中方施壓取消日直播 中日台網友大戰](https://news.ltn.com.tw/news/world/breakingnews/3384565)》, 自由時報, 2020-12-17.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201217202916/https://news.ltn.com.tw/news/world/breakingnews/3384565)）
 
-[^nt426]: 《[雖遠必誅！中國ROG小編跨洋喝停日本分公司Hololive工商](https://newtalk.tw/news/view/2020-12-17/510426)》, Newtalk新聞, 2020-12-17.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201217191731/https://newtalk.tw/news/view/2020-12-17/510426)）
+[^nt426]: 簡育詮, 《[雖遠必誅！中國ROG小編跨洋喝停日本分公司Hololive工商](https://newtalk.tw/news/view/2020-12-17/510426)》, Newtalk新聞, 2020-12-17.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201217191731/https://newtalk.tw/news/view/2020-12-17/510426)）
 
-[^mm]: 《[【華碩小編之亂】延燒5天官方仍噤聲　高嘉瑜籲：用堅若磐石的態度回應中國](https://www.mirrormedia.mg/story/20201222edi026)》, 鏡週刊, 2020-12-22.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201222143736/https://www.mirrormedia.mg/story/20201222edi026/)）
+[^tts]: 《[懶人包｜「華碩ROG小編之亂」事件統整 網：堅若磐石，跪舔即時！](https://today.line.me/tw/v2/article/GNQm25)》, LINE TODAY（台灣達人秀TTshow）, 2020-12-27.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210701074219/https://today.line.me/tw/v2/article/GNQm25)）
+
+[^mm]: 謝文哲, 《[【華碩小編之亂】延燒5天官方仍噤聲　高嘉瑜籲：用堅若磐石的態度回應中國](https://www.mirrormedia.mg/story/20201222edi026)》, 鏡週刊, 2020-12-22.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201222143736/https://www.mirrormedia.mg/story/20201222edi026/)）
 
 [^4g]: 亞小安, 《[華碩內戰，中國施壓日本撤掉ROG與Hololive合作直播](https://www.4gamers.com.tw/news/detail/45985/china-asus-pressure-japan-asus-cooperate-with-hololive)》, 4Gamers, 2020-12-17.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201218051516/https://www.4gamers.com.tw/news/detail/45985/china-asus-pressure-japan-asus-cooperate-with-hololive)）
 
-[^nt854]: 《[刀架老總！美日網友驚訝ROG中國小編權勢薰天](https://newtalk.tw/news/view/2020-12-18/510854)》, Newtalk新聞, 2020-12-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201218110820/https://newtalk.tw/news/view/2020-12-18/510854)）
+[^nt854]: 簡育詮, 《[刀架老總！美日網友驚訝ROG中國小編權勢薰天](https://newtalk.tw/news/view/2020-12-18/510854)》, Newtalk新聞, 2020-12-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201218110820/https://newtalk.tw/news/view/2020-12-18/510854)）
 
 [^cna]: 吳家豪, 《[社群小編言論惹議 華碩內部信：尊重不同觀點](https://www.cna.com.tw/news/afe/202012230402.aspx)》, 中央社, 2020-12-23.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201224050801/https://www.cna.com.tw/news/afe/202012230402.aspx)）
 
-[^nt669]: 《[華碩ROG中國社群小編惹議 台灣基進籲企業勿討好中國](https://newtalk.tw/news/view/2020-12-18/510669)》, Newtalk新聞, 2020-12-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201218080732/https://newtalk.tw/news/view/2020-12-18/510669)）
+[^nt669]: 張如嫻, 《[華碩ROG中國社群小編惹議 台灣基進籲企業勿討好中國](https://newtalk.tw/news/view/2020-12-18/510669)》, Newtalk新聞, 2020-12-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201218080732/https://newtalk.tw/news/view/2020-12-18/510669)）
 
 [^ptt]: Nafusica, 《[[公告] 華碩相關討論鎖文](https://www.ptt.cc/bbs/PC_Shopping/M.1608515936.A.A0B.html)》, 批踢踢實業坊 PC_Shopping 板, 2020-12-21.（参照 2026-12-30, [Archive Today](https://archive.is/MxYJG)）
-
-[^tts]: 《[懶人包｜「華碩ROG小編之亂」事件統整 網：堅若磐石，跪舔即時！](https://today.line.me/tw/v2/article/GNQm25)》, LINE TODAY（台灣達人秀TTshow）, 2020-12-27.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210701074219/https://today.line.me/tw/v2/article/GNQm25)）
 
 [^logo]: [ASUS Logo.svg](https://commons.wikimedia.org/wiki/File:ASUS_Logo.svg), Wikimedia Commons.（参照 2026-12-30）
