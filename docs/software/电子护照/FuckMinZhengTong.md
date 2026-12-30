@@ -1,7 +1,7 @@
 ---
 title: Fuck闽政通
 description: "快速生成福建省八闽健康码的 Android 应用。2021年1月，网友举报健康码演示时也附上了它的 GitHub 仓库，作者删除仓库后发布道歉公告，并请求重新上传代码的人删除。"
-date: "2026-12-30T12:09:35"
+date: "2026-12-30T12:21:40"
 search_aliases: [FuckMinZhengTong, FuckMZT, 八闽健康码]
 tags:
 - github
@@ -66,17 +66,20 @@ Fuck闽政通是一款 Android 应用，用来快速生成福建省的八闽健�
 2021年1月14日，作者向另外两个重新上传了代码的仓库提交 Pull Request，标题是「我是FuckMZT的作者，希望您能删除此仓库」。[^c51125][^c51116]
 其中 kimjongum 在 1月22日 关闭了请求，没有删除仓库。[^c51125]
 
-作者后来关闭了 GitHub、Twitter 账号和个人网站。
-如今 GitHub 账号可以打开，但没有公开的仓库。[^now]
+作者后来关闭了 Twitter 账号和个人网站。
+GitHub 主页在 1月12日 早上还列有 23 个仓库，[^hcd_fmzt_d] 截至 2026年12月，账号仍可打开，但已没有公开的仓库。[^now]
 
 ## 对作者的指控
 
-微信公众号「程序员的那些事」转述一份 2020年10月 的帖子截图称，有人在健康码演示的基础上开发了另一个「福建版」应用，没有写出它的名字。[^mde]
+网上对作者的指控，一是软件以健康码演示为基础开发，二是作者把软件发布到了应用市场。
+
+1月11日 的豆瓣帖列出健康码演示的仓库，接着说「还有人star做了一个福建版的」，附上的就是 Fuck闽政通 的仓库。[^db]
+微信公众号「程序员的那些事」转述一份 2020年10月 的帖子截图，也说有人在健康码演示的基础上开发了另一个「福建版」应用，没有写出它的名字。[^mde]
+
+2021年1月13日，一名 Twitter 用户替作者辩解，说把软件编译发布到应用市场的不是原作者本人。原作者已经删除代码、发布声明，却仍在知乎被人肉搜索，还被「强行加上自己的很多恶意臆测」。[^hcd_fmzt_k]
 
 作者在 1月14日 的请求中附上了另一份公告，说自己没有在其他地方发布过软件：「另一个在谷歌市场上 上传的作者并不是我，另外那个健康码生成的软件也不是我开发的，我也不认识他」。[^files]
 公告还说，只是随便看一眼的检查，这款软件确实可能躲过，但遇到扫描就没有办法。[^files]
-
-2021年1月13日，一名 Twitter 用户说，把软件编译发布到应用市场的不是原作者本人。原作者已经删除代码、发布声明，却仍在知乎被人肉搜索，还被「强行加上自己的很多恶意臆测」。[^hcd_fmzt_k]
 
 ## 相关内容
 
@@ -84,10 +87,6 @@ Fuck闽政通是一款 Android 应用，用来快速生成福建省的八闽健�
 >
 > +   [电子护照](index.md)
 > +   [健康码演示](Health_Code_Demo.md)
-
-> [!abstract]- 论坛讨论（1）
->
-> +   [/综合版1/ - ( ^ω^)还敢冲塔，又有新的假健康码生产软件出现了https://github.com/kimjongum/FuckMinZhengTong](https://web.archive.org/web/20210116114526/https://kukuku.uk/综合版1/res/57778.html)
 
 [^readme]: ShirosakiMieru, *[FuckMinZhengTong/readme.md](https://github.com/kimjongum/FuckMinZhengTong/blob/master/readme.md)*, GitHub, 2020-12-28.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210116123508/https://github.com/kimjongum/FuckMinZhengTong/blob/master/readme.md)）
 
@@ -105,10 +104,15 @@ Fuck闽政通是一款 Android 应用，用来快速生成福建省的八闽健�
 
 [^mde]: 程序员的那些事, 《[程序员中的败类！“健康码演示”App开发者被抓](https://www.mdeditor.tw/pl/g60J)》, MdEditor, 2021-01-16.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210116115426/https://www.mdeditor.tw/pl/g60J)）
 
-[^files]: ShirosakiMieru, 《[我是FuckMZT的作者，希望您能删除此仓库 Pull Request #1 Files changed](https://github.com/kimjongum/FuckMinZhengTong/pull/1/files)》, GitHub, 2021-01-14.（参照 2026-12-29）
+[^hcd_fmzt_k]: phoenixlzx, 「[关于前段时间伪造健康码的事情有一些隐情。将 app 编译发布到应用市场的并非原作者本人……](https://twitter.com/phoenixlzx/status/1349380521290125313)」, Twitter, 2021-01-13.（参照 2026-12-29, [Archive Today](https://archive.today/2021.01.16-120515/https://webcache.googleusercontent.com/search?q=cache:qN0klY1h3y8J:https://twitter.com/FLYEMOJ1#25% "https://archive.today/9N8Jv")）
 
-[^hcd_fmzt_k]: phoenixlzx, 「[关于前段时间伪造健康码的事情有一些隐情。将 app 编译发布到应用市场的并非原作者本人……](https://twitter.com/phoenixlzx/status/1349380521290125313)」, Twitter, 2021-01-13.（参照 2026-12-29, [Archive Today](https://archive.ph/9N8Jv#25%)）
+[^files]: ShirosakiMieru, 《[我是FuckMZT的作者，希望您能删除此仓库 Pull Request #1 Files changed](https://github.com/kimjongum/FuckMinZhengTong/pull/1/files)》, GitHub, 2021-01-14.（参照 2026-12-29）
 
 [^logo]: *[ic_launcher-playstore.png](https://github.com/kimjongum/FuckMinZhengTong/blob/master/app/src/main/ic_launcher-playstore.png)*, GitHub.（参照 2026-12-29）
 
-<!-- +   [伪造健康码的又是个二刺螈程序员-美国VPS综合讨论-全球主机交流论坛 - Powered by Discuz!](https://archive.is/FJcF7) -->
+<!--
+### 其他网站
+
++   [伪造健康码的又是个二刺螈程序员-美国VPS综合讨论-全球主机交流论坛 - Powered by Discuz!](https://archive.is/FJcF7)
++   [/综合版1/ - (　^ω^)还敢冲塔，又有新的假健康码生产软件出现了https://github.com/kimjongum/FuckMinZhengTong](https://web.archive.org/web/20210116114526/https://kukuku.uk/综合版1/res/57778.html)
+-->
