@@ -1,0 +1,8 @@
+sources = ["2026 年活动照片，Kevin Paul，CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Jonah_Scott_at_MultiCon_2026.jpg"]
+name = "Jonah\nScott"
+full = "src/multicon.jpg"
+color = "#7a6f86"
+tone = 48
+shared = true
+wide = [640, -60, 600]
+card = [500, -42, 700]

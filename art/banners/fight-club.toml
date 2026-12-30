@@ -1,0 +1,9 @@
+sources = [
+  "TMDB 剧照（结尾）和中文片名标志 | https://www.themoviedb.org/movie/550-fight-club/images/backdrops",
+  "腾讯视频版结尾字幕，原文见条目 | https://ggame.gledos.science/video/搏击俱乐部.html",
+]
+logo = "src/logo-zh.png"
+full = "src/ending.jpg"
+wide = [0, -74, 1240]
+card = [0, -11, 1200]
+white = true

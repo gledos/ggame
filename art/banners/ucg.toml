@@ -1,0 +1,6 @@
+sources = ["《游戏机实用技术》第 1 期和第 527·528 期封面，UCG 官网 | https://www.ucg.cn/productinfo/1082028.html"]
+name = "游戏机实用技术"
+object = "src/t1.webp"
+round = 0.08
+wide = 250
+card = 358

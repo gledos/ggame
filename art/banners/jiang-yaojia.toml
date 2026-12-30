@@ -1,0 +1,8 @@
+sources = ["《高能少年团》2017-05-27 节目画面，观察者网报道配图 | https://web.archive.org/web/20170808120741/http://www.guancha.cn/Celebrity/2017_05_29_410676.shtml"]
+name = "蒋瑶佳"
+full = "src/g2.jpg"
+color = "#757f70"
+tone = 48
+shared = true
+wide = [588, 0, 652]
+card = [200, 0, 1000]

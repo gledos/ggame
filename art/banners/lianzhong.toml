@@ -1,0 +1,6 @@
+sources = ["条目信息框标志，R.I.P. 是解散后 Steam 群组的简介 | https://ggame.gledos.science/serviceprovider/汉化组/脸肿汉化组.html"]
+name = "脸肿汉化组"
+object = "media/serviceprovider/汉化组/脸肿汉化组/logo.jxl"
+round = 0.08
+wide = 328
+card = 470

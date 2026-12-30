@@ -1,0 +1,8 @@
+sources = [
+  "2.4.0 版武器图鉴截图里的 AK-47，按像素还原 | https://new.qq.com/omn/20191224/20191224A0S39900.html",
+  "凉屋游戏官网的中文标志 | https://www.chillyroom.com/zh",
+]
+logo = "src/logo.png"
+object = "src/ak-sprite.png"
+wide = 470
+card = 520

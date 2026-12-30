@@ -1,0 +1,7 @@
+sources = ["条目引用的推文附图：猫头鹰标志，和公众号被封后的页面 | https://web.archive.org/web/20190920225037/https://twitter.com/fangshimin/status/1175177177517740032"]
+name = "科学猫头鹰"
+crop = [0, 666, 1242, 980]
+object = "src/blocked.jpg"
+round = 0.06
+wide = 560
+card = 600

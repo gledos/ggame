@@ -1,0 +1,7 @@
+sources = ["店铺头像和清空商品后的淘宝搜索结果，照 cnBeta 2021 年 10 月 15 日报道的截图重排 | https://hot.cnbeta.com/articles/game/1190893.htm"]
+name = "宁波老猎人"
+crop = [0, 0, 690, 377]
+object = "src/cb-2a5.jpg"
+round = 0.06
+wide = 560
+card = 600

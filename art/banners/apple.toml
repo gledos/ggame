@@ -1,0 +1,7 @@
+sources = ["条目正文里 2018 年 9 月 12 日发布会的画面 | https://ggame.gledos.science/company/Apple/"]
+name = "Apple"
+crop = [192, 86, 1498, 864]
+object = "media/company/Apple/available-iPhone-Xs-and-Xs-Max.jxl"
+round = 0.06
+wide = 560
+card = 600

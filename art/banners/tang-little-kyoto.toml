@@ -1,0 +1,6 @@
+sources = ["やまとごころ.jp 2019 年报道里的商业街效果图，原页没有署名 | https://yamatogokoro.jp/column/inbound-frontrunner/34198/"]
+name = "盛唐·小京都"
+object = "src/street.png"
+round = 0.05
+wide = 560
+card = 620

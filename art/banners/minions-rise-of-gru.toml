@@ -1,0 +1,5 @@
+sources = ["条目里大陆版片尾的银幕照片、TMDB 主视觉和中文片名标志 | https://www.themoviedb.org/movie/438148-minions-the-rise-of-gru/images/backdrops"]
+logo = "src/logo.png"
+full = "media/video/小黄人大眼萌：神偷奶爸前传/FavJf35WIAIfSlT.webp"
+wide = [0, -131, 1240]
+card = [0, -66, 1200]

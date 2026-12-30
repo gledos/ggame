@@ -1,0 +1,9 @@
+sources = [
+  "App Store 官方截图里的订阅源图标 | https://apps.apple.com/us/app/feedly-smart-news-reader/id396069556",
+  "条目信息框标志 | https://ggame.gledos.science/software/Feedly.html",
+]
+name = "Feedly"
+object = "src/store-1.jpg"
+round = 0.08
+wide = 184
+card = 264

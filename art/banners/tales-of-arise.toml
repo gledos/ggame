@@ -1,0 +1,11 @@
+sources = [
+  "Steam 商店库横图和商店横幅 | https://store.steampowered.com/app/740130/",
+  "条目信息框标志 | https://ggame.gledos.science/game/破晓传说.html",
+]
+logo = "media/game/破晓传说/logo.jxl"
+white = true
+crop = [690, 0, 1232, 706]
+object = "src/capsule.jpg"
+round = 0.06
+wide = 258
+card = 348

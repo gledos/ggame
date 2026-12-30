@@ -1,0 +1,9 @@
+sources = [
+  "条目里 2020 年官网的主视觉 | https://ggame.gledos.science/game/HUMANKIND.html",
+  "Steam 商店库横图和标志 | https://store.steampowered.com/app/1124300/",
+]
+logo = "src/logo-hand.png"
+object = "media/game/HUMANKIND/2020b.webp"
+round = 0.08
+wide = 200
+card = 287

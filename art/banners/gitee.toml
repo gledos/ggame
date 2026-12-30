@@ -1,0 +1,9 @@
+sources = [
+  "条目信息框标志，照条目所写的防盗链把图片都换成它 | https://ggame.gledos.science/website/Gitee.html",
+  "Gitee 官网字标 | https://gitee.com/",
+]
+logo = "src/wordmark.svg"
+object = "media/website/Gitee/logo.svg"
+wide = 330
+card = 430
+tint = true

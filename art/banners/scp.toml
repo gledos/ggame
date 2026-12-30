@@ -1,0 +1,6 @@
+sources = ["条目信息框徽记，黑条和「数据删除」引自中文分部的规则说明 | https://ggame.gledos.science/company/SCP_Foundation.html"]
+name = "SCP 基金会"
+object = "media/company/SCP_Foundation/logo.svg"
+wide = 355
+card = 462
+tint = true

@@ -1,0 +1,7 @@
+sources = ["CNNIC 标志，维基共享资源公有领域文件，域名见条目脚注的报道 | https://commons.wikimedia.org/wiki/File:China_Internet_Network_Information_Center_logo.svg"]
+name = "CNNIC"
+object = "src/logo.png"
+crop = [14, 14, 1266, 488]
+tint = true
+wide = 480
+card = 600

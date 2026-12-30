@@ -1,0 +1,7 @@
+sources = ["Pan Piano 的 YouTube 频道头像和横幅 | https://www.youtube.com/channel/UCI7ktPB6toqucpkkCiolwLg"]
+name = "Pan Piano"
+full = "src/avatar.png"
+color = "#f6e3e0"
+bright = 0.8
+wide = [640, -36, 600]
+card = [500, -13, 700]

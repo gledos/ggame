@@ -1,0 +1,8 @@
+sources = ["《花园中的独角兽》挂毯，1495–1505 年，作者不详，大都会艺术博物馆，公有领域 | https://www.metmuseum.org/art/collection/search/467642"]
+name = "匿名作品"
+full = "src/unicorn.jpg"
+color = "#9f9685"
+tone = 48
+shared = true
+wide = [640, -81, 600]
+card = [500, -65, 700]

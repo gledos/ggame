@@ -1,0 +1,9 @@
+sources = [
+  "条目视频里被删台词的画面 | https://ggame.gledos.science/video/少年派2.html",
+  "TMDB 片名标志 | https://www.themoviedb.org/tv/90155/images/logos",
+]
+logo = "src/logo.png"
+crop = [0, 82, 852, 355]
+full = "src/still.png"
+wide = [-4, 0, 1248]
+card = [-383, 0, 1966]

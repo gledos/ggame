@@ -1,0 +1,6 @@
+sources = ["条目里的日本版和哔哩哔哩版第四季对比图 | https://ggame.gledos.science/video/约会大作战.html"]
+name = "约会大作战"
+crop = [989, 197, 1891, 692]
+full = "media/video/约会大作战/1.jxl"
+wide = [0, -84, 1240]
+card = [0, -9, 1200]

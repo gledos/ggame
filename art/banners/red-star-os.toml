@@ -1,0 +1,7 @@
+sources = ["红星系统 3.0 桌面截图，Panther 截图，GPL，维基共享资源 | https://commons.wikimedia.org/wiki/File:RedStarOS-2021-04-03-16-50-57.png"]
+name = "红星系统"
+crop = [96, 562, 461, 896]
+object = "src/desktop3.png"
+round = 0.06
+wide = 367
+card = 496

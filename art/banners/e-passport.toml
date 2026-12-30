@@ -1,0 +1,6 @@
+sources = ["澎湃新闻拍摄的通信行程卡界面，2022 年 12 月 12 日，号码另加模糊 | https://m.thepaper.cn/newsDetail_forward_21136190"]
+name = "电子护照"
+object = "src/phone.jpg"
+round = 0.05
+wide = 560
+card = 620

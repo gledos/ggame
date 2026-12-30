@@ -1,0 +1,6 @@
+sources = ["龙芯中科官网的印章标志 | https://www.loongson.cn/images/share.jpg"]
+name = "龙芯BBS"
+object = "src/dragon.png"
+wide = 344
+card = 449
+tint = true

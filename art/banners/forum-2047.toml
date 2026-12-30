@@ -1,0 +1,6 @@
+sources = ["2047论坛页头标志，新旧域名见条目 | https://web.archive.org/web/20220315074922/https://2047.one/t/7157"]
+name = "2047论坛"
+object = "src/logo-large.png"
+tint = true
+wide = 480
+card = 600

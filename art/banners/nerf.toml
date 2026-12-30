@@ -1,0 +1,9 @@
+sources = [
+  "条目脚注里 UK Nerf 的拆解照片 | https://uknerf.blogspot.com/2015/01/nerf-mega-magnus-orange-trigger-vs-grey.html",
+  "Nerf 标志 | https://commons.wikimedia.org/wiki/File:Nerf_logo.svg",
+]
+logo = "src/logo.svg"
+object = "src/compare.jpg"
+round = 0.05
+wide = 437
+card = 620

@@ -1,0 +1,6 @@
+sources = ["南太之声应用图标，描边放大 | https://play.google.com/store/apps/details?id=com.tangyin.mobile.spvoice"]
+name = "南太之声"
+object = "src/plant.png"
+wide = 330
+card = 430
+tint = true

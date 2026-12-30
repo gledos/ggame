@@ -1,0 +1,5 @@
+sources = ["TMDB 剧照 | https://www.themoviedb.org/movie/437220/images/backdrops"]
+name = "好极了"
+full = "src/hero.jpg"
+wide = [0, -24, 1240]
+card = [0, -4, 1200]

@@ -1,0 +1,5 @@
+sources = ["TMDB 剧照和标志，评分见条目 | https://www.themoviedb.org/tv/126400-anne-boleyn"]
+logo = "src/logo.svg"
+full = "src/throne-dark.jpg"
+wide = [0, -18, 1240]
+card = [0, -3, 1200]

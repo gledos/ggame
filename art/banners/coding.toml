@@ -1,0 +1,6 @@
+sources = ["CODING 官网标志 | https://coding.net/"]
+name = "CODING"
+object = "src/coding-logo-white.svg"
+tint = true
+wide = 480
+card = 600

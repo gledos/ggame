@@ -1,0 +1,8 @@
+sources = [
+  "条目信息框标志 | https://ggame.gledos.science/game/游戏引擎/Unity.html",
+  "团结引擎标志 | https://unity.cn/tuanjie/tuanjieyinqing",
+]
+logo = "media/game/游戏引擎/Unity/logo.svg"
+object = "src/tuanjie-cube.png"
+wide = 286
+card = 373

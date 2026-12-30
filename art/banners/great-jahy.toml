@@ -1,0 +1,5 @@
+sources = ["TMDB 剧照和日文片名标志 | https://www.themoviedb.org/tv/123446/images/backdrops"]
+name = "贾希大人不气馁！"
+full = "src/face.jpg"
+wide = [0, -137, 1240]
+card = [0, -21, 1200]

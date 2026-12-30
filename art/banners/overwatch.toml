@@ -1,0 +1,8 @@
+sources = [
+  "《守望先锋》猎空官方主视觉 | https://www.steamgriddb.com/game/36434",
+  "国服官网中文标志 | https://web.archive.org/web/20210107164313/http://ow.blizzard.cn/home",
+]
+logo = "src/logo.png"
+full = "src/hero-tracer.jpg"
+wide = [0, 0, 1240]
+card = [-225, 0, 1951]

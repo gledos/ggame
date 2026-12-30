@@ -1,0 +1,10 @@
+sources = [
+  "17173 首页标志，按原色放大 | https://www.17173.com/",
+  "《刺客信条：大革命》Steam 商店库横图 | https://store.steampowered.com/app/289650/",
+]
+logo = "src/logo-big.png"
+object = "src/acu-hero.jpg"
+round = 0.05
+wide = 560
+card = 620
+keep = true

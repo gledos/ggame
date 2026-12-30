@@ -1,0 +1,9 @@
+sources = [
+  "Audacity 手册里的立体声音轨截图 | https://manual.audacityteam.org/man/audacity_waveform.html",
+  "Audacity 标志，本站媒体库 | https://media.gledos.science/ggame/software/Audacity/logo.svg",
+]
+name = "Audacity"
+object = "src/stereo.png"
+round = 0.05
+wide = 560
+card = 620

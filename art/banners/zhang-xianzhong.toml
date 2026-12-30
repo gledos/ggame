@@ -1,0 +1,8 @@
+sources = ["江口沉银出水的虎钮永昌大元帅金印，维基共享资源照片，Augusthaiho，CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:虎钮永昌大元帅金印03540.jpg"]
+name = "张献忠"
+full = "src/seal.jpg"
+color = "#8b7f6f"
+tone = 48
+shared = true
+wide = [640, -9, 600]
+card = [360, 0, 840]

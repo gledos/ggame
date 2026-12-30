@@ -1,0 +1,7 @@
+sources = ["App Store 官方截图里的学习积分界面 | https://apps.apple.com/cn/app/id1426355645"]
+name = "学习强国"
+crop = [186, 949, 1081, 1943]
+object = "src/points.jpg"
+round = 0.06
+wide = 303
+card = 408

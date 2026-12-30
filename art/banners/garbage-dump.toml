@@ -1,0 +1,6 @@
+sources = ["条目信息框里的专辑封面 | https://ggame.gledos.science/sound/垃圾场.html"]
+name = "垃圾场"
+object = "media/sound/垃圾场/cover.jxl"
+round = 0.08
+wide = 328
+card = 470

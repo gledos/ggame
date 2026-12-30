@@ -1,0 +1,8 @@
+sources = [
+  "2020 年 4 月商城更新的官方宣传图，条目写到的赤變动力装甲、壁纸和旗帜 | https://fallout.bethesda.net/en-US/news/atomic-shop-weekly-update-april-21-28",
+  "Steam 商店标志 | https://store.steampowered.com/app/1151340/",
+]
+logo = "src/logo.png"
+full = "src/items.jpg"
+wide = [0, -48, 1240]
+card = [-71, 0, 1318]

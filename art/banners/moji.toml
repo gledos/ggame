@@ -1,0 +1,6 @@
+sources = ["2022 年 3 月 App Store 里的 MOJi辞書 图标 | https://apps.apple.com/cn/app/id1021094295"]
+name = "MOJi辞書"
+object = "src/icon.png"
+round = 0.08
+wide = 328
+card = 470

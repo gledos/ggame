@@ -1,0 +1,11 @@
+sources = [
+  "条目里天使和谐前后对比图 | https://ggame.gledos.science/game/部落冲突.html",
+  "SteamGridDB 收录的官方标志 | https://www.steamgriddb.com/game/5283910/logos",
+]
+logo = "src/logo.png"
+crop = [421, 0, 707, 408]
+object = "media/game/部落冲突/Healer.webp"
+round = 0.06
+wide = 236
+card = 318
+keep = true

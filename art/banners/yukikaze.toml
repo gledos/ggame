@@ -1,0 +1,5 @@
+sources = ["Phile-web 蓝光碟评测里的官方剧照 | https://www.phileweb.com/review/closeup/yukikaze_BD/"]
+name = "战斗妖精雪风"
+full = "src/still.jpg"
+wide = [0, -227, 1240]
+card = [0, -118, 1200]

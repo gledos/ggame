@@ -1,0 +1,6 @@
+sources = ["混乱博物馆 YouTube 频道头像 | https://www.youtube.com/@chaosmuseum"]
+name = "混乱博物馆"
+object = "src/avatar.jpg"
+round = 0.06
+wide = 336
+card = 454

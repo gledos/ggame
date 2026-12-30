@@ -1,0 +1,8 @@
+sources = [
+  "SteamGridDB 收录的官方主视觉 | https://www.steamgriddb.com/game/5319975/heroes",
+  "SteamGridDB 标志，裁去繁体小字，另写简体中文名 | https://www.steamgriddb.com/logo/136379",
+]
+logo = "src/logo.png"
+full = "src/hero.jpg"
+wide = [0, 0, 1240]
+card = [-451, 0, 1951]

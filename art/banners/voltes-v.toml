@@ -1,0 +1,5 @@
+sources = ["TMDB 主视觉 | https://www.themoviedb.org/tv/8655/images/backdrops"]
+name = "超电磁机器人"
+full = "src/team.jpg"
+wide = [0, 0, 1240]
+card = [0, 0, 1200]

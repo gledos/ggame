@@ -1,0 +1,7 @@
+sources = ["条目正文里的问题文章截图，配图是稻 | https://ggame.gledos.science/serviceprovider/人民日报.html"]
+name = "人民日报"
+crop = [0, 102, 608, 794]
+object = "media/ShareX/serviceprovider_人民日报_问题文章2.jxl"
+round = 0.06
+wide = 295
+card = 399

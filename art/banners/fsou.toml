@@ -1,0 +1,6 @@
+sources = ["F搜首页的标志和搜索框，Internet Archive 2021-12-01 存档 | https://web.archive.org/web/20211201090346/https://fsou.cc/"]
+object = "src/logo.svg"
+wide = 200
+card = 270
+name = "F搜"
+tint = true

@@ -1,0 +1,10 @@
+sources = [
+  "小米官网的米兔，戴着雷锋帽 | https://www.mi.com/mitu-mini",
+  "小米标志 | https://commons.wikimedia.org/wiki/File:Xiaomi_logo_(2021-).svg",
+]
+name = "小米"
+crop = [896, 93, 2048, 884]
+object = "src/mitu.jpg"
+round = 0.06
+wide = 489
+card = 600

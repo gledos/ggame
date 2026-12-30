@@ -1,0 +1,6 @@
+sources = ["996.ICU 标志 | https://github.com/996icu/996.ICU/blob/master/archived/assets/images/logo_512.png"]
+name = "996"
+object = "src/logo.png"
+round = 0.08
+wide = 328
+card = 470

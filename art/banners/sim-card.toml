@@ -1,0 +1,6 @@
+sources = ["长沙海关查获的 giffgaff 电话卡，长沙海关供图，新华网 2021-11-29。裁去两名工作人员的脸 | https://web.archive.org/web/20211130032902/http://www.news.cn/2021-11/29/c_1128113086.htm"]
+name = "SIM"
+object = "src/customs.jpg"
+round = 0.05
+wide = 437
+card = 620

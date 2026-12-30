@@ -1,0 +1,5 @@
+sources = ["官网的界面截图 | https://typora.io/"]
+name = "Typora"
+object = "src/image.png"
+wide = 348
+card = 453

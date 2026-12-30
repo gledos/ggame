@@ -1,0 +1,6 @@
+sources = ["动画主视觉和标志，TMDB | https://www.themoviedb.org/tv/63663/images/backdrops"]
+logo = "src/logo.png"
+object = "src/hero.jpg"
+round = 0.05
+wide = 560
+card = 620

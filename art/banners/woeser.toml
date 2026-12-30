@@ -1,0 +1,6 @@
+sources = ["《西藏笔记》台湾版《名為西藏的詩》封面，大块文化 | https://locus.gumroad.com/l/MZvHt"]
+name = "唯色"
+object = "src/poem.jpg"
+round = 0.06
+wide = 241
+card = 325

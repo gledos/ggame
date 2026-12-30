@@ -1,0 +1,6 @@
+sources = ["「ASUS×ホロライブ年末ROG製品一挙振り返りスペシャル」直播封面，4Gamers 截图 | https://www.4gamers.com.tw/news/detail/45985/china-asus-pressure-japan-asus-cooperate-with-hololive"]
+name = "华硕"
+object = "src/hero.jpg"
+round = 0.05
+wide = 515
+card = 620

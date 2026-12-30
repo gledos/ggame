@@ -1,0 +1,6 @@
+sources = ["hololive 官网立绘，© COVER | https://hololive.hololivepro.com/talents/shirakami-fubuki/"]
+name = "白上吹雪"
+crop = [560, 40, 1440, 1960]
+object = "src/hero.webp"
+wide = 165
+card = 223

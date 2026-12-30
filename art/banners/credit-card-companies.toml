@@ -1,0 +1,6 @@
+sources = ["Yuri Samoilov 摄，CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Bunch_of_credit_cards_(49860171753).jpg"]
+name = "信用卡公司"
+object = "src/bunch.jpg"
+round = 0.05
+wide = 492
+card = 620

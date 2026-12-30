@@ -230,20 +230,34 @@ def paint(art, ink):
     return art
 
 
-def title(canvas, name, data, layout, ink):
-    """左下角的名字或标志。ink 为空时标志用原来的颜色，下面垫投影。"""
+def wrap(text, face, room):
+    """放不下就断成最匀称的两行。英文只在空格处断。"""
+    if "\n" in text or face.getlength(text) <= room:
+        return text
+    spots = [i for i, char in enumerate(text) if char == " "]
+    if not text.isascii():
+        spots += [i for i in range(1, len(text)) if not (text[i - 1].isascii() and text[i].isascii())]
+    pairs = [(text[:i].strip(), text[i:].strip()) for i in spots]
+    return "\n".join(min(pairs, key=lambda pair: max(map(face.getlength, pair)), default=(text,)))
+
+
+def title(canvas, name, data, layout, ink, room):
+    """左下角的名字或标志，宽度不超过 room。ink 为空时标志用原来的颜色，下面垫投影。"""
     left, bottom = layout["left"] * SCALE, canvas.height - layout["bottom"] * SCALE
     art = Image.new("RGBA", canvas.size)
     if "logo" in data:
         logo = read(name, data["logo"])
-        logo = paint(logo, ink or "#fff") if ink or "white" in data else logo
+        logo = paint(logo, ink or "#fff") if (ink and "keep" not in data) or "white" in data else logo
         logo = logo.crop(logo.getchannel("A").point(lambda a: 255 * (a > 12)).getbbox())
         ratio = logo.width / logo.height
         low, high = layout["high"]
-        logo = widen(logo, min(max((layout["area"] / ratio) ** .5, low), high, layout["long"] / ratio) * ratio * SCALE)
+        logo = widen(logo, min(max((layout["area"] / ratio) ** .5, low), high, min(layout["long"], room / SCALE) / ratio) * ratio * SCALE)
         art.paste(logo, (left, bottom - logo.height))
     else:
-        face, lines = (latin if data["name"].isascii() else font)(layout["text"] * SCALE), data["name"].split("\n")
+        load, size = latin if data["name"].isascii() else font, layout["text"] * SCALE
+        text = wrap(data["name"], load(size), room)
+        longest = max(load(size).getlength(line) for line in text.split("\n"))
+        face, lines = load(round(size * min(1, room / longest))), text.split("\n")
         for i, line in enumerate(reversed(lines)):
             ImageDraw.Draw(art).text((left - face.getbbox(line)[0], bottom - face.size * (.07 + i * 1.14)),
                                      line, ink or "#fff", face, "ls")
@@ -259,6 +273,7 @@ def compose(name, kind, light=False):
     if light and (not plain or "shared" in data):
         return None
     canvas, ink = Image.new("RGB", size), None
+    room = size[0] * .62 - layout["left"] * SCALE
     if plain:
         hue, chroma, tone = source(name, data)
         if light:
@@ -267,7 +282,9 @@ def compose(name, kind, light=False):
             back, ink = color(hue, chroma, data.get("tone", 45 if chroma > 12 else 25)), (255, 255, 255)
         canvas.paste(back, (0, 0, *size))
     if "full" in data:
-        place(canvas, ImageEnhance.Brightness(read(name, data["full"])).enhance(1 if light else data.get("bright", 1)), box)
+        art = read(name, data["full"])
+        art = art.crop(data["crop"]) if "crop" in data else art
+        place(canvas, ImageEnhance.Brightness(art).enhance(1 if light else data.get("bright", 1)), box)
         if not ink:
             canvas.paste(INK, (0, 0, *size), shade(size))
     elif "lens" in data:
@@ -285,8 +302,11 @@ def compose(name, kind, light=False):
             art.putalpha(rounded(art.size, round(art.width * data["round"])))
         x, y = (n * SCALE for n in (layout["spot"] if isinstance(box, int) else box[:2]))
         y -= art.height / 2 if isinstance(box, int) else 0
-        drop(canvas, art, min(x - art.width / 2, canvas.width - layout["left"] * SCALE - art.width), y)
-    title(canvas, name, data, layout, ink)
+        x = min(x - art.width / 2, canvas.width - layout["left"] * SCALE - art.width)
+        drop(canvas, art, x, y)
+        # 分享卡的物件在名字上方，够高时不挡名字。
+        room = max(size[0] * .28, x - (layout["left"] + 28) * SCALE)
+    title(canvas, name, data, layout, ink, room)
     return canvas.resize(layout["size"], LANCZOS)
 
 

@@ -1,0 +1,9 @@
+sources = [
+  "Roblox 官方人物合影 | https://www.steamgriddb.com/hero/31968",
+  "条目信息框标志 | https://ggame.gledos.science/game/Roblox.html",
+]
+logo = "media/game/Roblox/Roblox_Logo_Black.svg"
+full = "src/lineup.png"
+wide = [0, 0, 1240]
+card = [-451, 0, 1951]
+white = true

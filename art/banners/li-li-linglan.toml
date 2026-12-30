@@ -1,0 +1,7 @@
+sources = ["李李鈴蘭出道时的官方人设图 | https://pbs.twimg.com/media/E_Fy9y9VkAMNdDO.jpg"]
+name = "李李鈴蘭"
+crop = [505, 0, 1516, 1736]
+object = "src/sheet.jpg"
+round = 0.06
+wide = 196
+card = 264

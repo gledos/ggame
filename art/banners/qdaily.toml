@@ -1,0 +1,9 @@
+sources = [
+  "好奇心日报网站首页，2020-11-05 的头条配图，2022-08-31 存档 | https://web.archive.org/web/20220831000318/http://www.qdaily.com/",
+  "条目信息框标志 | https://ggame.gledos.science/website/好奇心日报.html",
+]
+name = "好奇心日报"
+object = "src/cat.png"
+round = 0.05
+wide = 560
+card = 620

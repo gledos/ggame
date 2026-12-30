@@ -1,0 +1,8 @@
+sources = [
+  "影片主视觉，TMDB | https://www.themoviedb.org/movie/685274/images/backdrops",
+  "哔哩哔哩封面上的中文标志 | https://www.bilibili.com/bangumi/play/ss39050",
+]
+logo = "src/logo-zh.png"
+full = "src/back.jpg"
+wide = [0, -74, 1240]
+card = [0, -11, 1200]

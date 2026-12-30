@@ -1,0 +1,5 @@
+sources = ["Arne Niklas Jansson《Touched by His Noodly Appendage》，Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Touched_by_His_Noodly_Appendage_HD.jpg"]
+name = "飞天意面神"
+full = "src/hero.jpg"
+wide = [0, -50, 1240]
+card = [-62, 0, 1304]

@@ -1,0 +1,6 @@
+sources = ["DeepSeek 官网标志，回答原文见条目〈DeepSeek〉一节 | https://www.deepseek.com/"]
+name = "LLM"
+object = "src/whale.svg"
+wide = 449
+card = 520
+tint = true

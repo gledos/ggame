@@ -1,0 +1,6 @@
+sources = ["《剩余价值》播客封面，Apple Podcasts | https://podcasts.apple.com/us/podcast/id1455936159"]
+name = "剩余价值"
+object = "src/cover.jpg"
+round = 0.08
+wide = 328
+card = 470

@@ -1,0 +1,6 @@
+sources = ["《农村发展论丛》增刊广告，条目引用的知乎回答配图存档 | https://web.archive.org/web/20220718015515/https://www.zhihu.com/question/286534732/answer/2199878713"]
+name = "农村发展论丛"
+object = "src/book.jpg"
+round = 0.05
+wide = 512
+card = 620

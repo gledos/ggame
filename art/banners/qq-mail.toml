@@ -1,0 +1,7 @@
+sources = ["条目引用的帖子里，用油漆桶填色后显出水印的登录窗口，水印内容已在原图上涂掉 | https://web.archive.org/web/20230428155537/https://old.reddit.com/r/real_China_irl/comments/12zy1dn/"]
+name = "QQ邮箱"
+crop = [672, 75, 1498, 704]
+object = "src/bucket.png"
+round = 0.06
+wide = 441
+card = 600

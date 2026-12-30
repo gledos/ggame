@@ -1,0 +1,6 @@
+sources = ["腾讯云官网的标志，短信原文见条目引用的帖子 | https://cloud.tencent.com/"]
+name = "腾讯云计算"
+object = "src/mark.svg"
+tint = true
+wide = 416
+card = 562

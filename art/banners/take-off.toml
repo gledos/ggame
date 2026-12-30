@@ -1,0 +1,6 @@
+sources = ["《脱掉》专辑封面，Apple Music | https://music.apple.com/tw/album/660605490"]
+name = "脱掉"
+object = "src/cover.jpg"
+round = 0.08
+wide = 328
+card = 470

@@ -1,0 +1,8 @@
+sources = ["条目信息框照片，Frédéric Vicomte，CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Bjork_Orkestral_Paris_(cropped).png"]
+name = "Björk"
+full = "media/people/Björk/photo.jxl"
+color = "#28201d"
+tone = 13
+shared = true
+wide = [640, -67, 600]
+card = [500, -49, 700]

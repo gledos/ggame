@@ -1,0 +1,9 @@
+sources = [
+  "已关闭的官网首屏截图 | https://www.theverge.com/2020/12/29/22205298/apple-tiktok-vybe-together-pandemic-underground-party-app-removed",
+  "官网标志 | https://web.archive.org/web/20210104050811/https://vybetogether.com/",
+]
+logo = "src/logo.png"
+object = "src/site-srgb.png"
+round = 0.05
+wide = 545
+card = 620

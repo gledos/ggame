@@ -1,0 +1,8 @@
+sources = ["条目信息框照片 | https://zh.wikipedia.org/wiki/File:Prof._Hua_Gao.png"]
+name = "高华"
+full = "media/people/高华/Prof._Hua_Gao.webp"
+color = "#5f5f5f"
+tone = 40
+shared = true
+wide = [640, 0, 600]
+card = [500, 0, 700]

@@ -1,0 +1,8 @@
+sources = ["墨茶Official 的哔哩哔哩头像 | https://space.bilibili.com/212535360"]
+name = "墨茶\nOfficial"
+full = "src/avatar.jpg"
+color = "#918b8a"
+tone = 48
+shared = true
+wide = [640, -36, 600]
+card = [500, -13, 700]

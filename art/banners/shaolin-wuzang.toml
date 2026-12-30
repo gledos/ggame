@@ -1,0 +1,5 @@
+sources = ["哔哩哔哩高清重制版的横版主视觉和分集封面上的标志 | https://www.bilibili.com/bangumi/play/ss42543"]
+logo = "src/logo.png"
+full = "src/key.png"
+wide = [0, -74, 1240]
+card = [0, -11, 1200]

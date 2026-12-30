@@ -1,0 +1,6 @@
+sources = ["TMDB 上的官方绘画海报，片名取自同一张海报 | https://www.themoviedb.org/movie/571707/images/posters"]
+name = "天降"
+object = "src/poster-text.jpg"
+round = 0.08
+wide = 187
+card = 269

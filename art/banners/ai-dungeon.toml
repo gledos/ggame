@@ -1,0 +1,5 @@
+sources = ["Steam 商店库横图和标志，输入的文字取自条目 | https://store.steampowered.com/app/1519310/"]
+logo = "src/logo.png"
+full = "src/hero.jpg"
+wide = [0, 0, 1240]
+card = [-330, 0, 1951]

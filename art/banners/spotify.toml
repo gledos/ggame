@@ -1,0 +1,6 @@
+sources = ["条目信息框标志，App Store 台湾区的官方界面图，大陆区没有上架 | https://apps.apple.com/tw/app/id324684580"]
+logo = "media/sound/Spotify/logo.svg"
+object = "src/s6.png"
+round = 0.08
+wide = 184
+card = 264

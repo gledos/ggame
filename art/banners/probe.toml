@@ -1,0 +1,8 @@
+sources = ["条目引用推文存档里的 Probe 当时头像 | https://web.archive.org/web/20210716110346/https://twitter.com/__Probe__/status/1415990361722265606"]
+name = "Probe"
+full = "src/avatar.jpg"
+color = "#222222"
+tone = 13
+shared = true
+wide = [640, -36, 600]
+card = [500, -13, 700]

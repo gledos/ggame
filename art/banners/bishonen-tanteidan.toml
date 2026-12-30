@@ -1,0 +1,5 @@
+sources = ["TMDB 剧照和片名标志 | https://www.themoviedb.org/tv/113042/images/backdrops"]
+full = "src/sofa.jpg"
+wide = [0, 0, 1240]
+card = [0, 0, 1200]
+name = "美少年侦探团"

@@ -1,0 +1,6 @@
+sources = ["华为官网 P50 Pro 产品页图片 | https://consumer.huawei.com/latin/phones/p50-pro/"]
+name = "HUAWEI"
+object = "src/id.jpg"
+round = 0.05
+wide = 560
+card = 620

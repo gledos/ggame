@@ -1,0 +1,7 @@
+sources = ["条目里的深圳公交站广告照片 | https://ggame.gledos.science/game/消逝的光芒2.html"]
+name = "消逝的光芒2"
+crop = [240, 18, 1152, 647]
+object = "media/game/消逝的光芒2/ad-shenzhen.jxl"
+round = 0.06
+wide = 487
+card = 600

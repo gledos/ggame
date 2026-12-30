@@ -1,0 +1,6 @@
+sources = ["官网图标 | https://bangumi.tv/about"]
+name = "Bangumi"
+object = "src/ico-4x.png"
+round = 0.08
+wide = 328
+card = 470

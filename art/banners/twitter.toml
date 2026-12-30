@@ -1,0 +1,6 @@
+sources = ["Twitter 旧标志取自 Simple Icons，两种提示见条目〈删除痕迹〉一节 | https://simpleicons.org/"]
+name = "Twitter"
+object = "src/bird.svg"
+wide = 406
+card = 520
+tint = true

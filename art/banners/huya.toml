@@ -1,0 +1,6 @@
+sources = ["虎牙直播 App Store 图标和官网字标 | https://apps.apple.com/cn/app/id871095743"]
+name = "虎牙"
+object = "src/word.png"
+wide = 470
+card = 520
+tint = true

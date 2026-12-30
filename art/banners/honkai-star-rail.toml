@@ -1,0 +1,8 @@
+sources = [
+  "公测主视觉，SteamGridDB 收录 | https://www.steamgriddb.com/hero/78386",
+  "官方简体中文标志，SteamGridDB 收录 | https://www.steamgriddb.com/logo/85066",
+]
+logo = "src/logo2.png"
+full = "src/hero.png"
+wide = [0, 0, 1240]
+card = [-751, 0, 1951]

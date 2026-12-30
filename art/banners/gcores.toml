@@ -1,0 +1,9 @@
+sources = [
+  "机核 App 的商店图「电台节目」和图里的「GCORES 机核」标志 | https://apps.apple.com/cn/app/id1095283476",
+  "机核 App 图标里的「核」字 | https://www.gcores.com/",
+]
+logo = "src/wordmark.png"
+object = "src/store1.png"
+round = 0.08
+wide = 184
+card = 264

@@ -1,0 +1,7 @@
+sources = ["条目信息框照片，CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Nigel_Ng,_2020-11-14_A.jpg"]
+name = "罗杰叔叔"
+full = "media/people/Uncle_Roger/photo.jxl"
+color = "#ddb493"
+bright = 0.8
+wide = [640, -94, 600]
+card = [500, -81, 700]

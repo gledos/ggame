@@ -1,0 +1,9 @@
+sources = [
+  "孩之宝总部门前的蛋头先生，Kenneth C. Zirkel 摄，CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Mr_Potato_Head_at_Hasbro_Pawtucket_headquarters.jpg",
+  "孩之宝标志 | https://commons.wikimedia.org/wiki/File:Hasbro_logo.svg",
+]
+logo = "src/logo.svg"
+object = "src/potato.jpg"
+round = 0.05
+wide = 437
+card = 620

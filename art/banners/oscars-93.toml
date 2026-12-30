@@ -1,0 +1,6 @@
+sources = ["第 93 届奥斯卡官方海报 | https://www.imdb.com/title/tt10471902/"]
+name = "第93届"
+object = "src/poster.jpg"
+round = 0.08
+wide = 221
+card = 317

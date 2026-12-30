@@ -1,0 +1,9 @@
+sources = [
+  "闲鱼 App Store 官方图标 | https://apps.apple.com/cn/app/id510909506",
+  "Google 官方的 Pixel 7 照片 | https://blog.google/products/pixel/pixel-7-pixel-7-pro/",
+]
+name = "闲鱼"
+object = "src/pixel.jpg"
+round = 0.05
+wide = 560
+card = 620

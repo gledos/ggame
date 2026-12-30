@@ -1,0 +1,6 @@
+sources = ["Draw Something Classic 商店截图 | https://www.taptap.io/app/5849"]
+name = "你画我猜"
+object = "src/shot.png"
+round = 0.08
+wide = 205
+card = 294

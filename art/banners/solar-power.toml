@@ -1,0 +1,6 @@
+sources = ["条目里的原版封面和大陆平台封面 | https://ggame.gledos.science/sound/Solar_Power.html"]
+name = "Solar\nPower"
+object = "media/sound/Solar_Power/glare.jxl"
+round = 0.08
+wide = 328
+card = 470

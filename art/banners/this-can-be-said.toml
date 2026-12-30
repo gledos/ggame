@@ -1,0 +1,6 @@
+sources = ["条目信息框里改名前的定档海报 | https://ggame.gledos.science/video/这是可以说的.html"]
+name = "这是可以说的"
+object = "media/video/这是可以说的/poster.jxl"
+round = 0.08
+wide = 184
+card = 264

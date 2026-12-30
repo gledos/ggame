@@ -1,0 +1,8 @@
+sources = [
+  "SteamGridDB 收录的官方主视觉 | https://www.steamgriddb.com/hero/91728",
+  "条目信息框的中英文标志 | https://ggame.gledos.science/game/哈利波特_魔法觉醒.html",
+]
+logo = "src/logo-zh1.png"
+full = "src/hero.png"
+wide = [0, 0, 1240]
+card = [-451, 0, 1951]

@@ -1,0 +1,9 @@
+sources = [
+  "影片官方剧照 | https://www.themoviedb.org/movie/995642/images/backdrops",
+  "条目信息框海报里的剧照和题字 | https://ggame.gledos.science/video/执屋.html",
+]
+name = "执屋"
+object = "media/video/执屋/poster.jxl"
+round = 0.06
+wide = 224
+card = 302

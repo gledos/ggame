@@ -1,0 +1,6 @@
+sources = ["漫画第 790 话彩页，Internet Archive 存的 ONE PIECE Wiki 图片。标志来自 TMDB | https://onepiece.fandom.com/wiki/File:Chapter_790.png"]
+object = "src/ch790.png"
+round = 0.05
+wide = 449
+card = 620
+name = "海贼王"

@@ -1,0 +1,6 @@
+sources = ["微软中国总部，2020-11-30，N509FZ，CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Microsoft_China_headquarters_(20201130130825).jpg"]
+name = "Microsoft"
+object = "src/hq.jpg"
+round = 0.05
+wide = 447
+card = 620

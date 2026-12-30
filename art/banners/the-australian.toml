@@ -1,0 +1,6 @@
+sources = ["《澳大利亚人报》2025 年改版报样 | https://mumbrella.com.au/the-australian-adopts-new-unifying-look-862932"]
+name = "澳大利亚人报"
+object = "src/covers.png"
+round = 0.05
+wide = 560
+card = 620

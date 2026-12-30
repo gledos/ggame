@@ -1,0 +1,6 @@
+sources = ["YouTube 社区公告「Update to YouTube Dislike Counts」的配图：公开的倒赞数换成了 Dislike 字样 | https://support.google.com/youtube/thread/134791097/update-to-youtube-dislike-counts"]
+name = "Youtube"
+object = "src/update.png"
+round = 0.08
+wide = 328
+card = 470

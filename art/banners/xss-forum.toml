@@ -1,0 +1,7 @@
+sources = ["论坛管理员 2021 年禁止勒索软件话题的帖子，条目引用的 BleepingComputer 报道配图，头像取自截图，文字照帖子重排 | https://www.bleepingcomputer.com/news/security/popular-russian-hacking-forum-xss-bans-all-ransomware-topics/"]
+name = "XSS"
+crop = [0, 0, 1197, 350]
+object = "src/xss-forum-post.jpg"
+round = 0.06
+wide = 560
+card = 600

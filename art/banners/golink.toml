@@ -1,0 +1,5 @@
+sources = ["GoLink 官网首屏 | https://www.golink.com/"]
+object = "src/character.png"
+wide = 358
+card = 466
+name = "GoLink"

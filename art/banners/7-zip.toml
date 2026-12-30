@@ -1,0 +1,10 @@
+sources = [
+  "7-Zip 标志，公有领域 | https://commons.wikimedia.org/wiki/File:7ziplogo.svg",
+  "IT之家报道里的百度拦截页截图 | https://web.archive.org/web/20230814142643/https://webcache.googleusercontent.com/search?q=cache:https://www.ithome.com/0/712/320.htm",
+]
+logo = "src/logo.svg"
+crop = [0, 0, 904, 383]
+object = "src/warning.png"
+round = 0.06
+wide = 560
+card = 600

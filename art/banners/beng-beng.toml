@@ -1,0 +1,5 @@
+sources = ["Rest of World 报道的题图中间一张，照片由主人 Irene Audzei 提供 | https://restofworld.org/2021/alpacas-tiktok-china-douyin/"]
+name = "蹦蹦"
+object = "src/hero.png"
+wide = 470
+card = 520

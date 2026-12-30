@@ -1,0 +1,7 @@
+sources = ["条目里外服和大陆版的血池截图、信息框标志 | https://ggame.gledos.science/game/英雄联盟.html"]
+logo = "media/game/英雄联盟/logo-5180.jxl"
+crop = [369, 13, 702, 254]
+object = "media/game/英雄联盟/blood-lord-cn-2012.jxl"
+round = 0.06
+wide = 464
+card = 600

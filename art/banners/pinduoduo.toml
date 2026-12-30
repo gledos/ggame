@@ -1,0 +1,6 @@
+sources = ["拼多多在 App Store 的图标 | https://apps.apple.com/cn/app/id1044283059"]
+name = "拼多多"
+object = "src/icon.png"
+round = 0.08
+wide = 328
+card = 470

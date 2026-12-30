@@ -1,0 +1,8 @@
+sources = ["条目信息框照片的原图，方冰／美国之音，公有领域 | https://commons.wikimedia.org/wiki/File:%E9%B2%8D%E6%9C%B4_%E9%83%AD%E5%B0%8F%E6%A9%B9_%E5%A4%8F%E4%BC%9F_%E6%85%95%E5%AE%B9%E9%9B%AA%E6%9D%91_20150528.jpg"]
+name = "慕容雪村"
+full = "src/photo.jpg"
+color = "#4c3a23"
+tone = 26
+shared = true
+wide = [640, -9, 600]
+card = [360, 0, 840]

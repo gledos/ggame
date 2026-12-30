@@ -1,0 +1,9 @@
+sources = [
+  "蓝鲸财经拍摄的新旧瓶盖，2023-02-16 | https://www.lanjinger.com/d/202708",
+  "官网标志 | https://www.yuanqisenlin.com/",
+]
+name = "元气森林"
+object = "src/caps.jpg"
+round = 0.05
+wide = 437
+card = 620

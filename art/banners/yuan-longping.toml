@@ -1,0 +1,8 @@
+sources = ["条目信息框照片，中国新闻社，CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Yuan_Longping_at_news_conference_(cropped).png"]
+name = "袁隆平"
+full = "media/people/袁隆平/photo.jxl"
+color = "#534b49"
+tone = 33
+shared = true
+wide = [640, -56, 600]
+card = [500, -42, 700]

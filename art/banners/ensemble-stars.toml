@@ -1,0 +1,5 @@
+sources = ["《偶像梦幻祭2》官网标志、天城燐音立绘 | https://es2.leyuansu.com/"]
+logo = "src/logo.png"
+object = "src/rinne.png"
+wide = 245
+card = 320

@@ -1,0 +1,7 @@
+sources = ["逆风笑的哔哩哔哩头像 | https://space.bilibili.com/2019740"]
+name = "逆风笑"
+full = "src/avatar.jpg"
+color = "#b4b2b1"
+bright = 0.8
+wide = [640, -129, 600]
+card = [500, -46, 700]

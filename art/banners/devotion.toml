@@ -1,0 +1,8 @@
+sources = [
+  "官方主视觉，SteamGridDB 收录 | https://www.steamgriddb.com/hero/18308",
+  "条目信息框标志 | https://ggame.gledos.science/game/Devotion.html",
+]
+logo = "media/game/Devotion/logo.jxl"
+full = "src/hero.png"
+wide = [0, 0, 1240]
+card = [-451, 0, 1951]

@@ -1,0 +1,7 @@
+sources = ["条目信息框标志 | https://zh.wikipedia.org/wiki/File:PaperClip_logo.jpg"]
+name = "回形针"
+full = "media/people/回形针PAPERCLIP/logo.jxl"
+color = "#ffffff"
+bright = 0.8
+wide = [640, -36, 600]
+card = [500, -13, 700]

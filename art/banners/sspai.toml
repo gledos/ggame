@@ -1,0 +1,7 @@
+sources = ["少数派官网标志 | https://sspai.com/"]
+name = "少数派"
+object = "src/logo.svg"
+crop = [0, 0, 1594, 492]
+tint = true
+wide = 480
+card = 600

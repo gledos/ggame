@@ -1,0 +1,11 @@
+sources = [
+  "条目里的美服和大陆服亡灵对比图 | https://ggame.gledos.science/game/魔兽世界.html",
+  "《魔兽世界》大陆官网标志 | https://wow.blizzard.cn/",
+]
+logo = "src/logo-cn.png"
+crop = [32, 0, 288, 290]
+object = "media/game/魔兽世界/forsaken-2016-cn.jxl"
+round = 0.06
+wide = 297
+card = 400
+keep = true

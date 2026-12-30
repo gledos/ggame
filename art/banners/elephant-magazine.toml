@@ -1,0 +1,6 @@
+sources = ["条目信息框标志 | https://zh.wikipedia.org/wiki/File:ElephantMagazine.png"]
+name = "大象公会"
+object = "media/people/大象公会/logo.jxl"
+round = 0.05
+wide = 480
+card = 600

@@ -1,0 +1,7 @@
+sources = ["条目里的题目截图和信息框图标 | https://ggame.gledos.science/software/Duolingo.html"]
+name = "多邻国"
+crop = [0, 252, 304, 540]
+object = "media/software/Duolingo.webp"
+round = 0.06
+wide = 355
+card = 479

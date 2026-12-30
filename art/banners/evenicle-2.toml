@@ -1,0 +1,5 @@
+sources = ["Steam 商店库横图、背景图和临床试验版标志 | https://store.steampowered.com/app/1350710/"]
+logo = "src/logo.png"
+full = "src/bg.png"
+wide = [0, -179, 1240]
+card = [0, -28, 1200]

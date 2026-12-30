@@ -1,0 +1,5 @@
+sources = ["TapTap 商店页的主视觉和中文标志 | https://www.taptap.cn/app/218210"]
+logo = "src/logo.png"
+full = "src/hero.jpg"
+wide = [0, 0, 1240]
+card = [-451, 0, 1951]

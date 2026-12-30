@@ -1,0 +1,6 @@
+sources = ["条目里新华网删除页的存档截图和页面原文 | https://ggame.gledos.science/people/抗疫女护士.html"]
+name = "抗疫女护士"
+color = "#c81e1e"
+wide = 56
+card = 60
+lines = [{ text = "您查看的是过期" }, { text = "或删除的稿件！" }]

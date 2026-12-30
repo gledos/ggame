@@ -1,0 +1,6 @@
+sources = ["cnBeta 官网图标 | https://www.cnbeta.com.tw/"]
+name = "cnBeta"
+object = "src/logo.png"
+round = 0.08
+wide = 328
+card = 470

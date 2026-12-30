@@ -1,0 +1,5 @@
+sources = ["叉雞 YouTube 频道横幅 | https://www.youtube.com/channel/UCB3pBfnruGVgbP1r5Ya2CEg"]
+name = "叉雞"
+full = "src/banner.png"
+wide = [0, -74, 1240]
+card = [0, -11, 1200]

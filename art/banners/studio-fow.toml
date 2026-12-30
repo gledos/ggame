@@ -1,0 +1,10 @@
+sources = [
+  "Studio FOW 徽章，NEXARDA 工作室页 | https://nexarda.com/studios/studio-fow-(1691)",
+  "《Subverse》Steam 商店页背景 | https://store.steampowered.com/app/1034140/",
+]
+logo = "src/emblem-cut.png"
+object = "src/subverse.jpg"
+round = 0.05
+wide = 560
+card = 620
+keep = true

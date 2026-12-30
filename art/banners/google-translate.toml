@@ -1,0 +1,8 @@
+sources = [
+  "条目信息框标志 | https://ggame.gledos.science/company/Google/Google翻译.html",
+  "translate.google.cn 停用后的跳转页，Google 标志取自页面图片 | https://web.archive.org/web/20221001124513/https://translate.google.cn/",
+]
+object = "media/company/Google/Google翻译/Google_Translate_logo.svg"
+wide = 320
+card = 432
+name = "Google 翻译"

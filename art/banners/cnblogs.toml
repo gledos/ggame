@@ -1,0 +1,7 @@
+sources = ["官网标志和 2021 年 3 月 26 日公告的标题 | https://web.archive.org/web/20210621154817/https://www.cnblogs.com/cmt/p/14580194.html"]
+name = "博客园"
+object = "src/logo.svg"
+crop = [0, 0, 1600, 584]
+tint = true
+wide = 480
+card = 600

@@ -1,0 +1,6 @@
+sources = ["账号当时的头像和 2021-06-05 的回复原文 | https://web.archive.org/web/20210607034838/https://twitter.com/Chokomystere/status/1400933000599289863"]
+name = "Chokomystere"
+object = "src/avatar400.jpg"
+round = 0.06
+wide = 336
+card = 454

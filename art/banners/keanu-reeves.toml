@@ -1,0 +1,7 @@
+sources = ["2019 年照片，Gilberto Marques／圣保罗州政府，CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Keanu_Reeves_2019.jpg"]
+name = "基努里维斯"
+full = "src/photo.jpg"
+color = "#bfb5b0"
+bright = 0.8
+wide = [640, -27, 600]
+card = [500, -21, 700]

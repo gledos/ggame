@@ -1,0 +1,6 @@
+sources = ["Mate 60 Pro 官网产品图和官网标志 | https://web.archive.org/web/20230912200046/https://consumer.huawei.com/cn/phones/mate60-pro/"]
+logo = "src/logo.svg"
+object = "src/design-color-1.jpg"
+round = 0.05
+wide = 560
+card = 620

@@ -1,0 +1,7 @@
+sources = ["《四叶草剧场》公告里攻击者的聊天截图，条目引用的 TapTap 帖子 | https://www.taptap.com/topic/16471826"]
+name = "ACCN"
+crop = [32, 691, 618, 1057]
+object = "src/clover.jpg"
+round = 0.06
+wide = 538
+card = 600

@@ -1,0 +1,6 @@
+sources = ["数字移民导航的官方预览图，Internet Archive 存档 | https://web.archive.org/web/20240501000000/https://shuziyimin.org/"]
+name = "数字移民"
+object = "src/preview.png"
+round = 0.05
+wide = 512
+card = 620

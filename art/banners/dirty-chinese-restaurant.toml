@@ -1,0 +1,5 @@
+sources = ["预告片画面，Foodbeast 报道配图 | https://www.foodbeast.com/news/racist-dirty-chinese-restaurant"]
+name = "Dirty Chinese Restaurant"
+full = "src/alley.jpg"
+wide = [0, -133, 1240]
+card = [0, -68, 1200]

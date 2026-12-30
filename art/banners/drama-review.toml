@@ -1,0 +1,7 @@
+sources = ["《戏剧与影视评论》2021 年第 3 期封面，搜狗百科 | https://baike.sogou.com/v102379209.htm"]
+name = "戏剧与影视评论"
+crop = [94, 32, 686, 736]
+object = "src/baike.jpg"
+round = 0.06
+wide = 283
+card = 381

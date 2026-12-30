@@ -1,0 +1,5 @@
+sources = ["影片官方概念图和简体中文标志 | https://www.themoviedb.org/movie/634649-spider-man-no-way-home/images/backdrops"]
+logo = "src/logo.png"
+full = "src/statue.jpg"
+wide = [0, -71, 1240]
+card = [0, -11, 1200]

@@ -1,0 +1,8 @@
+sources = [
+  "官网二周年活动页主图 | https://ysyy.qq.com/",
+  "标志字形取自 2018 年发布会海报 | https://www.gameres.com/forum/t/813333",
+]
+name = "云裳羽衣"
+full = "src/hero.jpg"
+wide = [0, -17, 1240]
+card = [0, -2, 1200]

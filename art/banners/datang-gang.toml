@@ -1,0 +1,6 @@
+sources = ["条目里修改前后的同一秒画面 | https://ggame.gledos.science/sound/大唐Gang.html"]
+name = "大唐Gang"
+object = "media/sound/大唐Gang/after.jxl"
+round = 0.05
+wide = 560
+card = 620

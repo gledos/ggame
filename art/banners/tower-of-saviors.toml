@@ -1,0 +1,10 @@
+sources = [
+  "官网 2021 年 11 月《我的英雄学院》合作公告的横图 | https://towerofsaviors.com/wp-content/uploads/2021/11/tos-1-1.png",
+  "官网的中英文标志 | https://towerofsaviors.com/",
+]
+crop = [717, 0, 1280, 612]
+object = "src/deku.png"
+round = 0.06
+wide = 309
+card = 417
+name = "神魔之塔"

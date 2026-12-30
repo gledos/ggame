@@ -1,0 +1,8 @@
+sources = [
+  "SteamGridDB 收录的官方主视觉 | https://www.steamgriddb.com/game/9569/heroes",
+  "Steam 商店库标志 | https://store.steampowered.com/app/413150/",
+]
+logo = "src/logo.png"
+full = "src/hero.jpg"
+wide = [0, 0, 1240]
+card = [-451, 0, 1951]

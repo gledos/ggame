@@ -1,0 +1,10 @@
+sources = [
+  "《超级马力欧 奥德赛》国际版和腾讯版的地图，条目里的截图 | https://ggame.gledos.science/company/任天堂/switch.html",
+  "Nintendo Switch 标志 | https://commons.wikimedia.org/wiki/File:Nintendo_Switch_logo.svg",
+]
+name = "Switch"
+crop = [576, 324, 1440, 918]
+object = "media/ShareX/company_任天堂_switch_China-11.webp"
+round = 0.06
+wide = 489
+card = 600

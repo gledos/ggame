@@ -1,0 +1,11 @@
+sources = [
+  "条目里的台湾版和哔哩哔哩版耳饰对比图 | https://ggame.gledos.science/video/鬼灭之刃.html",
+  "TMDB 中文片名标志 | https://www.themoviedb.org/tv/85937/images/logos?image_language=zh",
+]
+logo = "src/logo-zh.png"
+crop = [404, 0, 800, 450]
+object = "media/video/鬼灭之刃/2872134-PH.webp"
+round = 0.06
+wide = 296
+card = 399
+keep = true

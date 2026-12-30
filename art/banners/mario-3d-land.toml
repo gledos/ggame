@@ -1,0 +1,10 @@
+sources = [
+  "官方主视觉，Super Mario Wiki 收藏 | https://www.mariowiki.com/File:SM3DL_Key_Artwork.jpg",
+  "标志 | https://www.steamgriddb.com/game/36776/logos",
+]
+logo = "src/logo.png"
+object = "src/key.jpg"
+round = 0.08
+wide = 279
+card = 400
+keep = true

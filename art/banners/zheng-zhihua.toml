@@ -1,0 +1,8 @@
+sources = ["《星星点灯》专辑封面，1992 年，Apple Music | https://music.apple.com/tw/album/星星點燈/1154530423"]
+name = "郑智化"
+full = "src/c1.jpg"
+color = "#3f3653"
+tone = 25
+shared = true
+wide = [640, -36, 600]
+card = [500, -13, 700]

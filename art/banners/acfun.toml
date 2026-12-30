@@ -1,0 +1,9 @@
+sources = [
+  "AcFun 官网图片 | https://www.acfun.cn/",
+  "AcFun 标志 | https://commons.wikimedia.org/wiki/File:AcFun.svg",
+]
+logo = "src/logo-2021.png"
+object = "src/cover.png"
+round = 0.05
+wide = 560
+card = 620

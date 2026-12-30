@@ -1,0 +1,8 @@
+sources = ["2017 年白宫官方肖像，Shealah Craighead，公有领域 | https://commons.wikimedia.org/wiki/File:Donald_Trump_official_portrait.jpg"]
+name = "特朗普"
+full = "src/photo.jpg"
+color = "#4c2c3d"
+tone = 23
+shared = true
+wide = [640, -76, 600]
+card = [500, -54, 700]

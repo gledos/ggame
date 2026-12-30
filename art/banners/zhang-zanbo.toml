@@ -1,0 +1,11 @@
+sources = [
+  "《大路朝天》官方海报 | https://windowsonworlds.com/2021/05/11/the-road-大路朝天-zhang-zanbo-2015/",
+  "《天降》官方海报 | https://www.themoviedb.org/movie/571707/images/posters",
+]
+name = "张赞波"
+full = "src/falling.jpg"
+color = "#65884a"
+tone = 48
+shared = true
+wide = [640, -117, 600]
+card = [500, -107, 700]

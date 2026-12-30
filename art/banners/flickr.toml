@@ -1,0 +1,7 @@
+sources = ["官方标志，右边画的是图片加载失败时浏览器留下的空框 | https://ggame.gledos.science/software/flickr.html"]
+name = "Flickr"
+object = "media/software/flickr/logo.svg"
+crop = [0, 0, 1598, 484]
+tint = true
+wide = 480
+card = 600

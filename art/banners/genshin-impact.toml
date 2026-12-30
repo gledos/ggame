@@ -1,0 +1,10 @@
+sources = [
+  "游戏内立绘，莫娜原来的服装 | https://enka.network/ui/UI_Gacha_AvatarImg_Mona.png",
+  "游戏内立绘，莫娜 2022 年改后的服装 | https://enka.network/ui/UI_Costume_MonaCostumeWic.png",
+  "中文标志 | https://www.steamgriddb.com/logo/114739",
+]
+crop = [369, 0, 1679, 973]
+object = "src/mona-new.png"
+wide = 440
+card = 600
+name = "原神"

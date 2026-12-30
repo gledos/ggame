@@ -1,0 +1,6 @@
+sources = ["Tuber浏览器官网截图，2020 年 10 月，Barry测评 | https://10beasts.net/tuber-browser/"]
+name = "合法公开翻墙软件"
+object = "src/tuber-site.png"
+round = 0.05
+wide = 461
+card = 620

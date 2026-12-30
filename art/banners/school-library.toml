@@ -1,0 +1,6 @@
+sources = ["北京科技大学图书馆的书架，2010 年，柳少阳，CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:一楼图书馆_-_panoramio_(1).jpg"]
+name = "学校图书馆"
+object = "src/shelf-crop.jpg"
+round = 0.05
+wide = 560
+card = 620

@@ -1,0 +1,8 @@
+sources = [
+  "Steam 商店库横图，里昂在左 | https://store.steampowered.com/app/883710/",
+  "副标题是条目写到的淘宝店铺代称 | https://ggame.gledos.science/game/生化危机系列/生化危机2_重制版.html",
+]
+name = "生化危机2重制版"
+full = "src/hero.jpg"
+wide = [0, 0, 1240]
+card = [-375, 0, 1951]

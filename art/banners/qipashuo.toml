@@ -1,0 +1,6 @@
+sources = ["节目官方海报 | https://www.themoviedb.org/tv/93550/images/posters?image_language=zh"]
+name = "奇葩说"
+object = "src/p1.jpg"
+round = 0.08
+wide = 219
+card = 313

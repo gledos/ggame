@@ -1,0 +1,6 @@
+sources = ["条目信息框标志 | https://ggame.gledos.science/website/Iwara.html"]
+name = "Iwara"
+object = "src/logo.svg"
+wide = 305
+card = 398
+tint = true

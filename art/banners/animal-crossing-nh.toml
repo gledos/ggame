@@ -1,0 +1,9 @@
+sources = [
+  "官方中文主视觉，取自转载页 | https://5ns.1155wan.com/switchyouxixiazai/jiheladongwusenyouhui/",
+  "官方中文标志 | https://www.steamgriddb.com/game/5257932",
+]
+logo = "src/logo.png"
+crop = [0, 305, 1870, 1052]
+full = "src/key.jpg"
+wide = [0, -29, 1240]
+card = [-189, 0, 1577]

@@ -1,0 +1,6 @@
+sources = ["单曲封面和官方 MV 封面，条目信息框与正文图片 | https://www.youtube.com/watch?v=sg8V5BLMEhE"]
+name = "銀河修理員"
+object = "media/sound/銀河修理員/poster.jxl"
+round = 0.05
+wide = 560
+card = 620

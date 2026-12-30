@@ -1,0 +1,6 @@
+sources = ["条目信息框标志 | https://ggame.gledos.science/website/jandan.html"]
+name = "煎蛋网"
+object = "media/website/jandan/logo.jxl"
+round = 0.08
+wide = 328
+card = 470

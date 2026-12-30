@@ -1,0 +1,8 @@
+sources = [
+  "官方主视觉，SteamGridDB 收录 | https://www.steamgriddb.com/hero/1989",
+  "官方四道划痕标志，SteamGridDB 收录 | https://www.steamgriddb.com/logo/160445",
+]
+logo = "src/mark.png"
+full = "src/hero.jpg"
+wide = [0, 0, 1240]
+card = [0, 0, 1951]

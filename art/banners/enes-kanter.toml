@@ -1,0 +1,8 @@
+sources = ["维基共享资源照片，Erik Drost，CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Enes_Kanter_(51687645921).jpg"]
+name = "埃内斯·坎特"
+full = "src/photo.jpg"
+color = "#4b3e39"
+tone = 27
+shared = true
+wide = [640, -90, 600]
+card = [500, -76, 700]

@@ -1,0 +1,5 @@
+sources = ["PC 移植版截图 | https://vndb.org/v1677"]
+name = "We Are*"
+full = "src/cg.jpg"
+wide = [0, -132, 1240]
+card = [0, -68, 1200]

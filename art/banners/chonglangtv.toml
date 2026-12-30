@@ -1,0 +1,9 @@
+sources = [
+  "版块头图，2021 年 12 月 | https://web.archive.org/web/20211218043242/https://old.reddit.com/r/chonglangTV/",
+  "封禁页上的图 | https://web.archive.org/web/20220301165544/https://www.reddit.com/r/chonglangTV/",
+]
+name = "冲浪TV"
+crop = [0, 0, 1152, 256]
+full = "src/cover.png"
+wide = [-280, 0, 1800]
+card = [-818, 0, 2835]

@@ -1,0 +1,10 @@
+sources = [
+  "V2EX 网站标志，描成矢量 | https://www.v2ex.com/",
+  "条目引用的浏览器拦截页截图，2021年1月30日 | https://web.archive.org/web/20210130175732/https://i.loli.net/2021/01/30/SvCalXqObsEkNhF.jpg",
+]
+logo = "src/logo.svg"
+crop = [32, 226, 1048, 1132]
+object = "src/warning.jpg"
+round = 0.06
+wide = 377
+card = 509

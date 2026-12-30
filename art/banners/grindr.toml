@@ -1,0 +1,9 @@
+sources = [
+  "Grindr 在 App Store 的图标 | https://apps.apple.com/us/app/grindr/id319881193",
+  "条目信息框标志 | https://ggame.gledos.science/software/Grindr.html",
+]
+logo = "media/software/Grindr/logo-white.svg"
+object = "src/icon.png"
+round = 0.08
+wide = 328
+card = 470

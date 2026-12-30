@@ -1,0 +1,5 @@
+sources = ["《四月之声》画面，The China Project 报道配图 | https://thechinaproject.com/2022/04/22/wechat-censorship-of-video-detailing-lockdown-nightmare-in-shanghai-sparks-outrage-and-protests/"]
+name = "永远的草莓园"
+full = "src/film.jpg"
+wide = [0, -237, 1240]
+card = [0, -35, 1200]

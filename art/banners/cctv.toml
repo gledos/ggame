@@ -1,0 +1,7 @@
+sources = ["条目里的对比图：景甜原照和 2021 端午晚会海报 | https://ggame.gledos.science/serviceprovider/CCTV.html"]
+name = "CCTV"
+crop = [352, 0, 690, 717]
+object = "media/ccstv/央视p图_sml.webp"
+round = 0.06
+wide = 158
+card = 214

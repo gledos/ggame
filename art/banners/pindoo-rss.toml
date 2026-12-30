@@ -1,0 +1,7 @@
+sources = ["条目里煎蛋网订阅源被屏蔽的截图 | https://ggame.gledos.science/software/Pindoo_RSS.html"]
+name = "品读RSS"
+crop = [32, 242, 608, 882]
+object = "media/photo/Pindoo_RSS/jd_b.jxl"
+round = 0.06
+wide = 302
+card = 408

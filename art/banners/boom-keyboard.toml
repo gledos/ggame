@@ -1,0 +1,6 @@
+sources = ["开发者介绍文章里的 Emoji 密文截图和条目信息框图标 | https://medium.com/@why0918/boom-the-text-encryption-keyboard-879f18f7e5a9"]
+name = "脑洞键盘"
+object = "media/software/脑洞键盘/420-logo.webp"
+round = 0.08
+wide = 328
+card = 470

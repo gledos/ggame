@@ -1,0 +1,10 @@
+sources = [
+  "官网标志 | https://web.archive.org/web/20220515100222/https://vcb-s.com/",
+  "官网下线前的维护页，照网页原样排版 | https://web.archive.org/web/20210602072025/https://vcb-s.com/",
+]
+name = "VCB-Studio"
+object = "src/logo.svg"
+crop = [5, 95, 1592, 324]
+tint = true
+wide = 480
+card = 600

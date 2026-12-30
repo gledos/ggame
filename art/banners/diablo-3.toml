@@ -1,0 +1,10 @@
+sources = [
+  "条目正文的骷髅对比图，左为全球服，右为大陆服 | https://ggame.gledos.science/game/暗黑破坏神Ⅲ.html",
+  "条目信息框标志 | https://www.steamgriddb.com/logo/8238",
+]
+crop = [341, 17, 539, 303]
+object = "media/game/暗黑破坏神Ⅲ/skeleton-2015.jxl"
+round = 0.06
+wide = 233
+card = 314
+name = "暗黑破坏神Ⅲ"

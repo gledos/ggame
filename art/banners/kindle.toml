@@ -1,0 +1,6 @@
+sources = ["Kindle 应用的官方图标画面 | https://apps.apple.com/us/app/amazon-kindle-reading-app/id302584613"]
+logo = "media/company/Amazon/Kindle/logo.svg"
+object = "src/icon.jpg"
+round = 0.08
+wide = 328
+card = 470

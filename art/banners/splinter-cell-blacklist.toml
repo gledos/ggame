@@ -1,0 +1,5 @@
+sources = ["《细胞分裂：黑名单》官方主视觉和标志 | https://www.steamgriddb.com/game/2632"]
+logo = "src/logo.png"
+full = "src/hero3.png"
+wide = [0, 0, 1240]
+card = [-375, 0, 1951]
