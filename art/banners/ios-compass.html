@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="kit.css">
+<meta name="source" content="App Store 商店页的指南针官方截图 | https://apps.apple.com/gb/app/compass/id1067456176">
+<style>
+  body { --bg: #000; }
+  .dial { position: absolute; overflow: hidden; background: url(src/store.png) no-repeat; }
+  .wide .dial { width: 640px; height: 400px; right: 0; top: 0; background-size: 640px; background-position: 0 -198px; }
+  .card .dial { width: 860px; height: 630px; right: -130px; top: 0; background-size: 860px; background-position: 0 -306px; }
+  .gone { font: 500 46px/1.25 var(--latin); white-space: nowrap; margin-top: 30px; color: #fff; opacity: .92; }
+  .gone s { text-decoration: line-through 5px #ff3b30; }
+  .wide .name { font-size: 132px; } .card .name { font-size: 150px; }
+  .card .gone { font-size: 56px; margin-top: 26px; }
+</style>
+<div class="dial"></div>
+<div class="text" style="max-width:none"><div class="name">指南针</div><div class="gone sub"><s>37°47′36″ N</s><span class="only-wide">&ensp;</span><br class="only-card"><s>122°25′3″ W</s></div></div>

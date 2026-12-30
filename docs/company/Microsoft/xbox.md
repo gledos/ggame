@@ -3,6 +3,8 @@ title: "Xbox"
 site_logo: material/microsoft-xbox-controller-off
 description: "微软 Xbox 从尝试进入中国大陆到推出国行 Xbox One，经历了哪些市场和地区限制？条目还记录了 Xbox 360 测试版的追踪标记与国服实名认证。"
 date: "2024-05-10T23:55:51"
+banner:
+  scene: full-xbox-region
 tags:
 - 水印
 dateCreated: "2020-09-19T03:02:57"

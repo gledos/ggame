@@ -2,6 +2,8 @@
 title: PlayGM
 description: "PlayGM（爆棚小组）是知名足球经理中文论坛。2019年3月因北京网警通知宣布永久关闭.cn域名站点，后在用户声援下迁移至境外托管的.cc域名，历史帖子与账户数据均保留。"
 date: "2020-09-21T12:49:59"
+banner:
+  scene: full-playgm
 tags:
 - 论坛
 dateCreated: "2020-09-21T12:30:20"

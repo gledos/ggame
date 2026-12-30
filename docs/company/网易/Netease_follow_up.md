@@ -3,6 +3,8 @@ title: 网易跟贴
 description: "2015 年，国家网信办约谈网易后，部分读者担心新闻评论受到限制。2020 年，北京网信办约谈网易，网易新闻 App 暂停跟评一周。"
 date: "2026-12-21T20:38:23"
 dateCreated: "2021-01-21T16:31:01"
+banner:
+  scene: full-netease-gentie
 ---
 
 ## 简介
