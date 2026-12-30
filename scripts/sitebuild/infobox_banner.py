@@ -56,7 +56,7 @@ def field(image):
     return tuple(round(c * scale) for c in (r, g, b)), "#ffffff"
 
 
-def background(image, style="photo", size=(1240, 400), focus=(50, 30)):
+def background(image, style="photo", size=(1240, 400), focus=(50, 30), share=None):
     """宽幅和分享卡共用。照片靠右铺满，左边融进底色；封面整张露出来。"""
     w, h = size
     base = Image.new("RGB", image.size, "#25334a")
@@ -64,7 +64,7 @@ def background(image, style="photo", size=(1240, 400), focus=(50, 30)):
     color, ink = field(base)
     canvas = Image.new("RGB", size, color)
     if style == "photo":
-        width = round(w * (.68 if base.width > base.height * 1.1 else .54))
+        width = round(w * (share or (68 if base.width > base.height * 1.1 else 54)) / 100)
         photo = ImageOps.fit(base, (width, h), Image.Resampling.LANCZOS, centering=[n / 100 for n in focus])
         fade = Image.linear_gradient("L").rotate(90).resize((round(width * .42), h))
         mask = Image.new("L", photo.size, 255)
@@ -136,7 +136,7 @@ def generate(config, paths, font, fit_title):
     banner = config["banner"]
     photo = read_image(banner["source"])
     for path, size in zip(paths, ((1240, 400), (1200, 630))):
-        image, ink = background(photo, banner.get("style", "photo"), size, banner["focus"])
+        image, ink = background(photo, banner.get("style", "photo"), size, banner["focus"], banner.get("width"))
         lettering(image, ink, banner.get("heading", config["title"]), banner["subtitle"], font, fit_title)
         path.parent.mkdir(exist_ok=True, parents=True)
         with NamedTemporaryFile(dir=path.parent, delete=False) as temporary:

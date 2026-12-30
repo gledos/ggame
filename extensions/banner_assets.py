@@ -15,7 +15,7 @@ def banner_assets(scene):
 
 
 INFOBOX = re.compile(r"^> \[!summary\b[^\n]*\n(?:>[^\n]*\n?)*", re.M)
-FIRST_IMAGE = re.compile(r"!\[[^\]\n]*\]\(([^\s]+?)\)(?=\s|\{|$)", re.M)
+FIRST_IMAGE = re.compile(r"!\[[^\]\n]*\]\(([^\s]+?)\)(?=\s|[{\[]|$)", re.M)
 MEDIA = "https://media.gledos.science/ggame/"
 
 
@@ -38,6 +38,9 @@ def resolve_banner(path, title, banner):
     focus = banner.get("focus", [50, 30])
     if not (isinstance(focus, list) and len(focus) == 2 and all(type(n) in (int, float) and 0 <= n <= 100 for n in focus)):
         raise ValueError(f"{path}：横幅的 focus 要写成两个 0 到 100 的数，例如 [50, 30]")
-    fields.extend([style, banner.get("heading"), focus])
+    width = banner.get("width")
+    if width is not None and not (type(width) in (int, float) and 20 <= width <= 80):
+        raise ValueError(f"{path}：信息框横幅的 width 是照片占画面宽度的百分比，填 20 到 80")
+    fields.extend([style, banner.get("heading"), focus, width])
     key = hashlib.sha256(json.dumps(fields).encode()).hexdigest()[:16]
     return dict(banner, scene="infobox-" + key, source=url, subtitle=subtitle, focus=focus)

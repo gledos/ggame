@@ -19,6 +19,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import time
 from urllib.error import URLError
 from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import Request, urlopen
@@ -34,8 +35,16 @@ LIMIT = 40 * 1024 * 1024
 
 def fetch(url, data=None):
     headers = {"User-Agent": AGENT, **({"Content-Type": "application/json"} if data else {})}
-    with urlopen(Request(url, data=data and json.dumps(data).encode(), headers=headers), timeout=25) as response:
-        body = response.read(LIMIT + 1)
+    request = Request(url, data=data and json.dumps(data).encode(), headers=headers)
+    for wait in (5, 40, None):
+        try:
+            with urlopen(request, timeout=25) as response:
+                body = response.read(LIMIT + 1)
+            break
+        except URLError as error:  # 连接中断、请求太频繁时等一等再试，其余状态码直接报错
+            if wait is None or getattr(error, "code", 429) != 429:
+                raise
+            time.sleep(wait)
     if len(body) > LIMIT:
         raise ValueError(f"文件超过 40 MB：{url}")
     return body

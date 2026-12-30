@@ -10,7 +10,9 @@ from PIL import Image
 from banner_assets import resolve_banner
 from sitebuild import social_cards
 from sitebuild.infobox_banner import background, lettering
+from sitebuild.site import DOCS, ROOT
 from sitebuild.social_cards import fit_title, font, render
+from wiki_content import read_meta
 
 ROOM, SIZES = 552, range(124, 47, -2)
 
@@ -93,6 +95,23 @@ class SocialCardTests(unittest.TestCase):
             self.assertGreater(top, 110 if size[1] == 630 else 30)
         with self.assertRaises(ValueError):
             lettering(blank, "#ffffff", "标题", "甲\n乙\n丙", font, fit_title)
+
+    def test_designed_banners(self):
+        """每个 full- 横幅的宽幅、分享卡、源稿和出处齐全，没有多余文件，一个场景只给一个条目用。"""
+        used = [scene[5:] for path in DOCS.rglob("*.md")
+                if (scene := str(((read_meta(path) or {}).get("banner") or {}).get("scene", ""))).startswith("full-")]
+        self.assertEqual(sorted(used), sorted(set(used)))
+        self.assertEqual(set(used), {file.stem for file in (ROOT / "art/banners").glob("*.html")})
+        self.assertEqual(set(used), {file.stem for file in (ROOT / "art/cards").glob("*.avif")})
+        self.assertEqual(set(used), {file.stem[5:] for file in (DOCS / "assets/search").glob("full-*.webp")})
+        for name in used:
+            with self.subTest(scene=name):
+                source = (ROOT / f"art/banners/{name}.html").read_text(encoding="utf-8")
+                self.assertRegex(source, r'<meta name="source" content="[^"|]+ \| https?://[^"]+">|content="本站绘制">')
+                with Image.open(DOCS / f"assets/search/full-{name}.webp") as wide:
+                    self.assertEqual(wide.size, (1240, 400))
+                with Image.open(ROOT / f"art/cards/{name}.avif") as card:
+                    self.assertEqual(card.size, (1200, 630))
 
     def test_images(self):
         for scene in ["birch", "blue-archive", "full-ajian"]:

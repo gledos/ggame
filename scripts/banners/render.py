@@ -12,11 +12,15 @@ media/ 指向本站媒体库 ggame/，本机没有时联网读取。JXL 会先�
 标志四周有透明边时在网址后面加 ?trim，例如 src/logo.png?trim。
 """
 import argparse
+from contextlib import contextmanager
+import fcntl
 from io import BytesIO
 from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
+import time
 from urllib.parse import unquote, urlsplit
 from urllib.request import Request, urlopen
 
@@ -88,6 +92,25 @@ def serve(route, scene):
     route.fulfill(body=body(data, file.suffix, urlsplit(route.request.url).query == "trim"), **({"content_type": kind} if kind else {}))
 
 
+@contextmanager
+def turn(slots=3):
+    """几个会话同时制图时排队，全机最多三个浏览器。进程退出后锁自动释放。"""
+    files = [open(Path(tempfile.gettempdir()) / f"ggame-banner-{n}.lock", "w") for n in range(slots)]
+    try:
+        while True:
+            for file in files:
+                try:
+                    fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    continue
+                yield
+                return
+            time.sleep(.5)
+    finally:
+        for file in files:
+            file.close()
+
+
 def render(scenes):
     shells = sorted(Path.home().glob("Library/Caches/ms-playwright/chromium_headless_shell-*/*/*headless*shell"))
     failed = False
@@ -113,7 +136,7 @@ def render(scenes):
                 if kind == "wide":
                     image.save(dest, "WEBP", quality=84, method=6)
                 else:
-                    image.save(dest, "AVIF", quality=72, speed=4)
+                    image.save(dest, "AVIF", quality=72, speed=6, max_threads=2)
         browser.close()
     return failed
 
@@ -143,7 +166,8 @@ if __name__ == "__main__":
     parser.add_argument("--sheet", type=Path)
     args = parser.parse_args()
     names = sorted(f.stem for f in ART.glob("*.html")) if args.all else args.scenes
-    bad = render(names)
+    with turn():
+        bad = render(names)
     if args.sheet:
         sheet(names, args.sheet)
     sys.exit(bad)
