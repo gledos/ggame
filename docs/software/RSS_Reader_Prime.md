@@ -1,7 +1,7 @@
 ---
 title: RSS Reader Prime
 description: "RSS Reader Prime 是个人开发的 iOS 阅读器。前身 Reader 在 2018年12月 被 Apple 要求下架，Prime 在 2020年3月 退出 App Store 大陆区，后来在其他地区也下架。"
-date: "2026-12-29T19:53:15"
+date: "2026-12-29T20:20:58"
 tags:
 - rss
 dateCreated: "2020-10-06T14:20:08"
@@ -25,7 +25,8 @@ search_aliases: [Reader SP]
 > | 首次发布 | 2019-03（大陆、美国）[^eader] |
 > | 类型 | RSS 阅读器 |
 > | 前身 | Reader（悦读） |
-> | App Store | 大陆区 2020-03-31 下架<br>其他地区随后也下架 |
+> | 大陆状态 | 2020-03-31 从 App Store 大陆区下架 |
+> | App Store | 其他地区随后也下架 |
 >
 > </div>
 
@@ -56,7 +57,7 @@ RSS Reader Prime 是一款 iOS 上的 RSS 阅读器，作者是秋刀鱼片，�
 下架是因为无法提供合法资质证明文件。
 3月 月底，开发者账号又因为内测版本的新功能带有 RSS 源而被删除。[^eader]
 
-在知乎发布同一公告的用户破音特委屈在评论里说，
+破音特委屈在知乎发布了同一公告，并以应用作者的身份回复读者，说，
 Reeder 没有被下架，首先是因为它没有内置订阅源，其次可能是因为没有人举报。[^32888]
 
 2020年6月 中旬，开发者说会注册新的开发者账号重新上架，没有说明具体时间。[^eader]
@@ -71,4 +72,4 @@ Reeder 没有被下架，首先是因为它没有内置订阅源，其次可能�
 
 [^32888]: 破音特委屈, 《[RSS Reader Prime 中国区下架](https://zhuanlan.zhihu.com/p/121632888)》, 知乎, 2020-03-31.（参照 2026-12-22, [Archive Today](https://archive.today/2020.10.06-135132/https://zhuanlan.zhihu.com/p/121632888 "https://archive.today/2ZS5r")）
 
-[^store]: 在 App Store 的大陆、香港、台湾和美国区搜索「RSS Reader Prime」。（参照 2026-12-29）
+[^store]: 用 iTunes Search API 在 App Store 的大陆、香港、台湾和美国区搜索「RSS Reader Prime」。（参照 2026-12-29）
