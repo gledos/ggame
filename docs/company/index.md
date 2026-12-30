@@ -1,7 +1,7 @@
 ---
 title: 公司
 description: "按公司与组织查找游戏机、商店、软件和媒体服务的地区差异、内容变动与政策记录，包括微软、索尼和任天堂等专题。"
-date: "2026-12-22T20:32:59"
+date: "2026-12-30T16:22:48"
 dateCreated: "2021-08-12T21:08:56"
 exclude_from_blog: true
 icon: material/office-building
@@ -15,12 +15,17 @@ company 即公司，一些公司相关的内容会被收录到此版块（文件
 
 ## 简易内容
 
-### 百事可乐涂装争议
+### 百事可乐涂装争议 {: data-search-aliases="Pepsi, PepsiCo, 911, 双子塔" }
 
-2011年10月，百事可乐取消了一款特殊涂装设计的易拉罐，因为有顾客抱怨其设计像世界贸易中心（双子塔），导致被抵制。
-百事可乐公司对此表示：图像是在呼应迪拜的天际线，任何造成的冒犯都是意外。[^90311]
+2011 年，百事公司在中东销售一款特别设计的健怡百事可乐，罐身图案是城市天际线，有两栋相似的高楼，上方飞着一架飞机。[^sican] 有顾客抱怨它像九一一事件中的世界贸易中心（双子塔）。[^90311]
+据百事公司说，它在 10 月得知这种看法后立即停产，并改了设计。[^90311]
 
-[^90311]: BEN HARTMAN, 《[Pepsi scraps can after some say it evokes 9/11](https://web.archive.org/web/20230531090311/https://www.jpost.com/Features/In-Thespotlight/Pepsi-scraps-can-after-some-say-it-evokes-911)》, The Jerusalem Post | JPost.com, 2011-12-20. (参照 2025-01-12).
+同年 12 月，一名用户在 Facebook 贴出这款易拉罐的照片，说自己和许多战友看了都不舒服，这张照片迅速传开，引发争议，有人呼吁抵制百事。他的 Facebook 主页写着，他是佛罗里达州陆军国民警卫队成员。[^90311]
+百事公司向《耶路撒冷邮报》表示，图案的灵感来自迪拜的天际线，造成的冒犯并非有意，并为此道歉。[^90311] Snopes 认为，百事故意冒犯的说法没有根据。[^sican]
+
+[^sican]: David Mikkelson, *[9/11 Pepsi Can](https://www.snopes.com/fact-check/911-pepsi-can/)*, Snopes, 2011-12-17.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220329043309/https://www.snopes.com/fact-check/911-pepsi-can/)）
+
+[^90311]: Ben Hartman, *[Pepsi scraps can after some say it evokes 9/11](https://www.jpost.com/Features/In-Thespotlight/Pepsi-scraps-can-after-some-say-it-evokes-911)*, The Jerusalem Post, 2011-12-20.（参照 2025-01-12, [Internet Archive](https://web.archive.org/web/20230531090311/https://www.jpost.com/Features/In-Thespotlight/Pepsi-scraps-can-after-some-say-it-evokes-911)）
 
 ### 屈臣氏「香港真係好靚」蒸馏水 {: data-search-aliases="Watsons, 百佳, 香港真係好靚" }
 
@@ -35,26 +40,37 @@ company 即公司，一些公司相关的内容会被收录到此版块（文件
 
 [^hkfpw]: Selina Cheng, *[‘#Hong Kong is very beautiful’ hashtag trends online after Watsons Water bottles taken off shelves](https://hongkongfp.com/2021/06/21/hong-kong-is-very-beautiful-hashtag-trends-online-after-watsons-water-bottles-taken-off-shelves/)*, Hong Kong Free Press, 2021-06-21.（参照 2026-12-22, [Archive Today](https://archive.today/2021.07.13-025551/https://hongkongfp.com/2021/06/21/hong-kong-is-very-beautiful-hashtag-trends-online-after-watsons-water-bottles-taken-off-shelves/)）
 
-### 卫龙辣条擦边低俗
+### 卫龙辣条擦边低俗 {: data-search-aliases="卫龙亲嘴烧, 卫龙亲嘴道, 约吗, 贼大" }
 
-2022年3月 下旬，卫龙辣条的包装被指责存在擦边低俗的词语。包装上的词语，至少有以下内容：「贼辣」「贼大」「压惊」「冷静」
-「强硬」「干货」「耐嚼」「任性」「约吗」「动次」「打次」「胖次」，卫龙之后下架了相关争议产品。[^17554][^63800][^1i73b]
+2022年3月 下旬，有网友指责 [卫龙](卫龙.md) 辣条包装上的「约吗」「贼大」「强硬」是擦边低俗的词语。[^63800]
+包装上至少还有「贼辣」「压惊」「冷静」「干货」「耐嚼」「任性」「动次」「打次」「胖次」，其中「打次」和「胖次」印在「亲嘴道」的包装上。[^17554][^63800][^19054][^1i73b]
 
-[^17554]: 光明网, 《[卫龙辣条包装被指打低俗擦边球 回应称将配合市场监管部门调查](http://henan.china.com.cn/m/2022-03/26/content_41917554.html)》, 中国网, 2022-03-26. (参照 2025-10-04, [Internet Archive](https://web.archive.org/web/20220513101710/http://henan.china.com.cn/m/2022-03/26/content_41917554.html)).
+漯河市市场监管部门随后介入调查。[^17554] 3月28日，界面新闻报道，官方旗舰店的商品图里已经没有这些包装。[^63800]
+3月30日，卫龙发表声明致歉，决定停止生产有争议文案的包装。[^9715] 卫龙之后下架了相关争议产品。
 
-[^63800]: 吴容WR, 《[卫龙辣条外包装被指打色情擦边球，“低俗营销”为何屡禁不止？](https://www.jiemian.com/article/7263800.html)》, 界面新闻, 2022-03-28. (参照 2025-10-04, [Internet Archive](https://web.archive.org/web/20240617231612/https://www.jiemian.com/article/7263800.html)).
+[^63800]: 吴容WR, 《[卫龙辣条外包装被指打色情擦边球，“低俗营销”为何屡禁不止？](https://www.jiemian.com/article/7263800.html)》, 界面新闻, 2022-03-28.（参照 2025-10-04, [Internet Archive](https://web.archive.org/web/20240617231612/https://www.jiemian.com/article/7263800.html)）
 
-[^1i73b]: 桔梗長眠, 《[卫龙亲嘴道](https://www.bilibili.com/video/BV1P34y1i73b/)》, 哔哩哔哩, 2022-04-17. (参照 2025-10-04).
+[^17554]: 光明网, 《[卫龙辣条包装被指打低俗擦边球 回应称将配合市场监管部门调查](http://henan.china.com.cn/m/2022-03/26/content_41917554.html)》, 中国网, 2022-03-26.（参照 2025-10-04, [Internet Archive](https://web.archive.org/web/20220513101710/http://henan.china.com.cn/m/2022-03/26/content_41917554.html)）
 
-### 英伟达断供中国
+[^19054]: 醒醒, 《[卫龙辣条事件被指低俗营销？（卫龙广告语引发争议）](https://www.dachanggongguan.com/article-119054.html)》, 大厂公关, 2022-05-10.（参照 2022-07-03, [Internet Archive](https://web.archive.org/web/20220703015851/https://www.dachanggongguan.com/article-119054.html)）
 
-2024年12月9日，<ruby>英伟达<rt>NVIDIA</rt></ruby>因涉嫌违反反垄断法，而被市场监管总局调查。[^81708]
-英伟达方面对此没有立刻回应，期间有自媒体注意到，「英伟达GeForce旗舰店」下架了所有商品，页面显示「抱歉，没有相关宝贝」。
-随后该消息演绎为「英伟达断供中国」，[^79963] 英伟达这才发文澄清：
+[^1i73b]: 桔梗長眠, 《[卫龙亲嘴道](https://www.bilibili.com/video/BV1P34y1i73b/)》, 哔哩哔哩, 2022-04-17.（参照 2025-10-04）附言：「打次」「胖次」见视频封面。
 
-[^81708]: 弗林, 《[英伟达被指涉嫌违反反垄断法 中国当局决定立案调查](https://web.archive.org/web/20241213081708/https://www.rfi.fr/cn/经贸/20241209-英伟达被指涉嫌违反反垄断法-中国当局决定立案调查)》, RFI - 法国国际广播电台, 2024-12-09. (参照 2024-12-13).
+[^9715]: 左雨晴, 《[辣条包装也玩色情套路？卫龙致歉！](https://www.chinanews.com.cn/cj/2022/03-30/9715407.shtml)》, 中国新闻网, 2022-03-30.（参照 2022-07-03, [Internet Archive](https://web.archive.org/web/20220426200136/https://www.chinanews.com.cn/cj/2022/03-30/9715407.shtml)）
 
-[^79963]: 南山, 《[断供中国？英伟达紧急声明：中国是重要市场](https://web.archive.org/web/20241213081159/https://www.c114.com.cn/news/16/a1279963.html)》, C114通信网, 2024-12-13. (参照 2024-12-13).
+### 英伟达断供中国 {: data-search-aliases="NVIDIA, 英伟达旗舰店, 反垄断调查" }
+
+2024年12月9日，市场监管总局宣布，<ruby>英伟达<rt>NVIDIA</rt></ruby>涉嫌违反《反垄断法》和 2020 年批准它收购迈络思的附加条件，对其立案调查。[^81708]
+英伟达的代表没有立即回应置评请求，[^81708] 随后公司回应称，它「凭借实力取胜」，乐意回答监管机构的任何问题。[^79963]
+
+此后有自媒体发现，天猫的「英伟达GeForce旗舰店」没有商品，页面显示「抱歉，没有相关宝贝」，称旗舰店下架了全部商品。[^79963][^13907] 这条消息随后传成「英伟达断供中国」。[^79963]
+12月12日，知情人士对界面新闻说，该店只展示商品，不直接售卖，「宝贝」一栏一直是空的，商品要从「分类」一栏浏览，再转到华硕、技嘉等厂商的旗舰店购买，因此不存在「下架」。[^13907]
+
+> [!note]+ 原创研究
+>
+> 那么「英伟达GeForce旗舰店」下架商品，应该是误解。
+
+12月12日 晚上，英伟达这才在新浪微博发文澄清：[^79963][^15814]
 
 > [!quote]+ 「NVIDIA英伟达中国」的新浪微博[^15814]
 >
@@ -62,9 +78,14 @@ company 即公司，一些公司相关的内容会被收录到此版块（文件
 >
 > 中国是 NVIDIA 的重要市场。NVIDIA 秉持以客为尊的初衷，将持续为中国客户提供最优质、高效的产品与服务。
 
-[^15814]: NVIDIA英伟达中国, 《[分享图片](https://web.archive.org/web/20241213080737/https://m.weibo.cn/detail/5110828539315814 "https://www.weibo.com/5943087025/P4xHnD5t4")》, 新浪微博, 2024-12-12. (参照 2024-12-13).
+2025年9月15日，市场监管总局表示，初步调查认定英伟达违反了《反垄断法》和上述附加条件，决定对它作进一步调查。[^90154]
 
-知情人士表示：英伟达天猫旗舰店不直接售卖商品，所以不存在「下架」一说。[^13907] 那么「英伟达GeForce旗舰店」下架商品，
-应该是误解。
+[^81708]: 弗林, 《[英伟达被指涉嫌违反反垄断法 中国当局决定立案调查](https://www.rfi.fr/cn/经贸/20241209-英伟达被指涉嫌违反反垄断法-中国当局决定立案调查)》, RFI - 法国国际广播电台, 2024-12-09.（参照 2024-12-13, [Internet Archive](https://web.archive.org/web/20241213081708/https://www.rfi.fr/cn/经贸/20241209-英伟达被指涉嫌违反反垄断法-中国当局决定立案调查)）
 
-[^13907]: 界面新闻, 《[知情人士：英伟达天猫旗舰店不直接售卖商品，不存在“下架”一说](https://web.archive.org/web/20241212122027/https://www.jiemian.com/article/12113907.html)》, 界面新闻 · 快讯, 2024-12-12. (参照 2024-12-13).
+[^79963]: 南山, 《[断供中国？英伟达紧急声明：中国是重要市场](https://www.c114.com.cn/news/16/a1279963.html)》, C114通信网, 2024-12-13.（参照 2024-12-13, [Internet Archive](https://web.archive.org/web/20241213081159/https://www.c114.com.cn/news/16/a1279963.html)）
+
+[^13907]: 界面新闻, 《[知情人士：英伟达天猫旗舰店不直接售卖商品，不存在“下架”一说](https://www.jiemian.com/article/12113907.html)》, 界面新闻 · 快讯, 2024-12-12.（参照 2024-12-13, [Internet Archive](https://web.archive.org/web/20241212122027/https://www.jiemian.com/article/12113907.html)）
+
+[^15814]: NVIDIA英伟达中国, 《[分享图片](https://www.weibo.com/5943087025/P4xHnD5t4)》, 新浪微博, 2024-12-12.（参照 2024-12-13, [Internet Archive](https://web.archive.org/web/20241213080737/https://m.weibo.cn/detail/5110828539315814)）
+
+[^90154]: 《[市场监管总局：对英伟达实施进一步调查](https://www.guancha.cn/economy/2025_09_15_790154.shtml)》, 观察者网, 2025-09-15.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230092935/https://www.guancha.cn/economy/2025_09_15_790154.shtml)）
