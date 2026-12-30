@@ -4,6 +4,9 @@ description: "Blued 是面向男同性恋者的社交应用。2019年1月 因未
 date: "2026-12-28T01:57:21"
 search_aliases: [淡蓝, 翻咔, Finka, HeeSay, Blued X]
 dateCreated: "2021-09-05T19:23:10"
+banner:
+  scene: full-blued
+  aliases: [淡蓝, HeeSay, Blued X]
 ---
 
 ## 简介

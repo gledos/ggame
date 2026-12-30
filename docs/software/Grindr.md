@@ -2,6 +2,8 @@
 title: Grindr
 description: "Grindr 是面向男同性恋者的社交应用，2016 年起被昆仑万维收购，2020 年应美国政府要求出售。2022年1月27日 从 App Store 大陆区下架，Grindr 称是因《个人信息保护法》自行撤下。"
 date: "2026-12-28T01:57:21"
+banner:
+  scene: full-grindr
 tags:
 - lgbt
 dateCreated: "2022-02-01T21:54:06"

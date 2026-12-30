@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="kit.css">
+<meta name="source" content="预告片画面，Foodbeast 报道配图 | https://www.foodbeast.com/news/racist-dirty-chinese-restaurant">
+<style>
+  body { --bg: #7b7571; }
+  .shot { position: absolute; image-rendering: pixelated; }
+  .wide .shot { width: 1240px; right: 0; top: 0; }
+  .card .shot { width: 840px; left: 360px; top: 0; }
+  .card .main { clip-path: polygon(148px 0, 100% 0, 100% 100%, 0 100%, 0 97px, 148px 97px); }
+  /* 分享卡左边的空地用同一张图的地砖按纹理周期补上 */
+  .card .floor { left: -63px; }
+  .card .f4 { left: 148px; top: -106px; clip-path: inset(106px 480px 369px 190px); }
+  .f1 { clip-path: inset(0 416px 240px 0); }
+  .card .f2 { top: 212px; clip-path: inset(178px 416px 242px 0); } .card .f3 { top: 424px; clip-path: inset(176px 416px 400px 0); }
+  .name { font: 800 100px/.98 var(--latin); letter-spacing: -.03em; text-shadow: 0 4px 0 #2b2322; }
+  .wide .name { font-size: 100px; } .card .name { font-size: 104px; }
+  .card .text { top: 124px; bottom: auto; }
+</style>
+<img class="shot floor f1 only-card" src="src/alley.jpg"><img class="shot floor f2 only-card" src="src/alley.jpg"><img class="shot floor f3 only-card" src="src/alley.jpg"><img class="shot f4 only-card" src="src/alley.jpg">
+<img class="shot main" src="src/alley.jpg">
+<div class="text"><div class="name">Dirty<br>Chinese<br>Restaurant</div></div>

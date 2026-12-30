@@ -3,6 +3,8 @@ title: Phigros
 description: "Phigros 记录工作室成员反映防沉迷实名认证费用过高，以及申请版号时收到曲师名须中文、红色要素算血腥等反馈。"
 date: "2021-11-01T23:35:45"
 dateCreated: "2021-11-01T23:35:45"
+banner:
+  scene: full-phigros
 ---
 
 ## 防沉迷费用过高

@@ -3,6 +3,8 @@ title: "World's End Club"
 description: "打越钢太郎与小高和刚联合打造的游戏。收录小高访谈，说明本作因面向全世界（主要含中国）发售而刻意避免残酷表现，从死亡游戏改为儿童旅横版动作解谜。"
 date: "2026-12-26T19:32:09"
 dateCreated: "2021-09-17T13:40:49"
+banner:
+  scene: full-worlds-end-club-carousel
 ---
 
 ## 简介

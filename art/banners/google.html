@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="kit.css">
+<meta name="source" content="google.cn 首页的搜索图和跳转提示 | https://www.google.cn/">
+<style>
+  :root { color: #222; } body { --bg: #fff; }
+  /* 原图 1172 × 514，标志在 (300, 50)–(850, 245)，搜索框在 y 298–384 */
+  .part { position: absolute; overflow: hidden; } .part img { position: absolute; width: 1172px; }
+  .wide .g { left: 56px; top: 40px; width: 560px; height: 200px; } .wide .g img { left: -296px; top: -48px; }
+  .wide .box { left: 56px; top: 282px; width: 1128px; height: 86px; } .wide .box img { left: 0; top: -286px; width: 1128px; }
+  .card .g { left: 70px; top: 76px; width: 1060px; height: 312px; } .card .g img { left: 0; top: -36px; width: 1060px; }
+  .go { position: absolute; font-family: Arial, sans-serif; text-align: center; white-space: nowrap; line-height: 1.2; }
+  .go u { display: block; color: #00e; font-weight: 700; text-underline-offset: .12em; text-decoration-thickness: .07em; }
+  .go span { display: block; font-weight: 500; margin-top: .22em; font-family: var(--sans); }
+  .wide .go { right: 56px; top: 62px; width: 500px; font-size: 72px; } .wide .go span { font-size: 50px; }
+  .card .go { left: 200px; right: 200px; bottom: 34px; font-size: 92px; } .card .go span { font-size: 54px; }
+</style>
+<div class="part g"><img src="src/search.png"></div><div class="part box only-wide"><img src="src/search.png"></div>
+<div class="go" data-keep><u>google.com.hk</u><span>请收藏我们的网址</span></div>

@@ -4,6 +4,8 @@ description: "Google公司条目，记录其在中国大陆的多次封锁经历
 date: "2025-05-13T23:34:54"
 dateCreated: "2022-09-11T21:40:29"
 icon: material/google
+banner:
+  scene: full-google
 ---
 
 ## 简介

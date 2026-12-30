@@ -4,6 +4,8 @@ description: "加拿大游戏叙事顾问公司，因参与《心灵杀手2》�
 date: "2026-12-23T14:30:00"
 search_aliases: [SBI, 甜心宝贝]
 dateCreated: "2024-06-20T10:33:45"
+banner:
+  scene: full-sweet-baby
 ---
 
 ## 简介

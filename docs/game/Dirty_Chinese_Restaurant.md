@@ -3,6 +3,8 @@ title: Dirty Chinese Restaurant
 description: "Big-O-Tree Games 计划于 2017 年推出的手机餐厅模拟游戏《Dirty Chinese Restaurant》，玩家扮演继承餐馆的角色，可选择经营高端或脏乱风格，游戏最终停止发行。"
 date: "2022-10-16T15:26:08"
 dateCreated: "2022-10-16T15:26:08"
+banner:
+  scene: full-dirty-chinese-restaurant
 ---
 
 ## 简介

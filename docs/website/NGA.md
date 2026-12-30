@@ -2,6 +2,8 @@
 title: NGA
 description: "NGA 是起源于《魔兽世界》的游戏论坛。2015 年因天津港爆炸谣言被网信办关站一个月，此后让旧帖定期「冲水」。2020 年 App 因违规使用个人信息被工信部下架，2021 年网事杂谈区关闭 15 天。"
 date: "2026-12-23T16:22:06"
+banner:
+  scene: full-nga
 tags:
   - 论坛
 search_aliases: [艾泽拉斯国家地理, National Geography of Azeroth, NGA玩家社区, ngabbs, 泥潭]
