@@ -1,7 +1,7 @@
 ---
 title: CSDN
 description: "CSDN 是大陆的开发者社区和博客平台。2008年8月 北京奥运会期间停止服务十天，公告称起因是用户在博客里发表奥运直播。本页另收录 2010～2020 年用户遇到的敏感词和博文待审核。"
-date: "2026-12-30T18:38:59"
+date: "2026-12-30T18:58:22"
 dateCreated: "2022-05-21T10:14:57"
 banner:
   scene: full-csdn
@@ -11,7 +11,8 @@ banner:
 
 > [!summary inline end]+ CSDN
 >
-> ![标志](https://media.gledos.science/ggame/website/CSDN/logo.jxl)
+> ![CSDN 的标志，戴眼镜的猴子头像和 CSDN 字样](https://media.gledos.science/ggame/website/CSDN/logo.jxl){ data-logo-bg="light" id="fnref:logo" width="160" data-footnote="logo" }
+> {: align=center }
 >
 > <div markdown=1 class="infobox">
 >
@@ -99,6 +100,8 @@ CSDN 曾经有大量的敏感词。
 >
 > +   [2011年中国网站用户信息泄露事件](../unclear/2011年中国网站用户信息泄露事件.md)：涉及 CSDN 的用户数据
 > +   [防搬运手段主题](../theme/防搬运手段主题.md)：2024年6月 下旬，CSDN 旗下的 GitCode 搬运了大量 GitHub 仓库
+
+[^logo]: 《[20201124032511.png](https://img-home.csdnimg.cn/images/20201124032511.png)》, CSDN.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201124074717/https://img-home.csdnimg.cn/images/20201124032511.png)）附言：标志取自 csdn.net 页面顶部。
 
 [^67002139]: 《[CSDN](https://zh.wikipedia.org/w/index.php?title=CSDN&oldid=67002139)》, 维基百科，自由的百科全书, 2021-08-08.（参照 2022-05-21）
 
