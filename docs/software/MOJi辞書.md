@@ -1,7 +1,7 @@
 ---
 title: MOJi辞書
 description: "日语学习词典软件。2022年3月23日，MOJi辞書称「依据相关法律法规和整改要求」，将下线新闻板块和第三方网页搜索功能，Android 和 iOS 版本都受影响，查词不受影响。"
-date: "2026-12-29T20:01:42"
+date: "2026-12-29T20:20:20"
 search_aliases: [MOJi辞书, mojidict, 日语词典]
 dateCreated: "2022-04-09T14:53:01"
 banner:
@@ -22,7 +22,7 @@ banner:
 > | 类型 | 日语词典 |
 > | 开发者 | Krosea (Guangzhou) Co.,Ltd |
 > | 平台 | :material-apple-ios: iOS<br>:material-android: Android |
-> | 首次发布 | iOS：2015-07-29[^as] |
+> | 首次发布 | iOS：2015-07-30[^as] |
 > | 官网 | mojidict.com |
 >
 > </div>
@@ -44,10 +44,10 @@ App 里曾有新闻文章阅读板块，文章来自第三方；查词时还会�
 
 [^as]: 《[MOJi辞書: 日语专业学习词典](https://apps.apple.com/cn/app/id1021094295)》, App Store.（参照 2026-12-29）
 
-[^OJNRZ]: MOJi辞書, 「[周末重新作简单总结。](https://t.bilibili.com/642259904747274245)」, 哔哩哔哩动态, 2022-03-27.（参照 2026-12-29, [Archive Today](https://archive.today/OJNRZ)）
+[^OJNRZ]: MOJi辞書, 「[周末重新作简单总结。](https://t.bilibili.com/642259904747274245)」, 哔哩哔哩动态, 2022-03-27.（参照 2026-12-29, [Archive Today](https://archive.today/2022.03.28-074701/https://t.bilibili.com/642259904747274245 "https://archive.today/OJNRZ")）
 
-[^DLNGT]: MOJi辞書, 「[依据相关法律法规和整改要求，MOJi的新闻板块、第三方网页搜索功能将于近期下线（正常单词搜索等功能不受影响），请各位谅解。](https://t.bilibili.com/640760840927051780)」, 哔哩哔哩动态, 2022-03-23.（参照 2026-12-29, [Archive Today](https://archive.today/DLNGT)）
+[^DLNGT]: MOJi辞書, 「[依据相关法律法规和整改要求，MOJi的新闻板块、第三方网页搜索功能将于近期下线（正常单词搜索等功能不受影响），请各位谅解。](https://t.bilibili.com/640760840927051780)」, 哔哩哔哩动态, 2022-03-23.（参照 2026-12-29, [Archive Today](https://archive.today/2022.04.09-160418/https://t.bilibili.com/640760840927051780?tab=2 "https://archive.today/DLNGT")）
 
-[^oROsP]: MOJi辞書, 「[本次整改涉及：安卓及iOS版本的MOJi辞書内的新闻板块及第三方网页搜索功能。B站平台账号内容独立运营，不受影响。](https://t.bilibili.com/640771969176829975)」, 哔哩哔哩动态, 2022-03-23.（参照 2026-12-29, [Archive Today](https://archive.today/oROsP)）
+[^oROsP]: MOJi辞書, 「[本次整改涉及：安卓及iOS版本的MOJi辞書内的新闻板块及第三方网页搜索功能。B站平台账号内容独立运营，不受影响。](https://t.bilibili.com/640771969176829975)」, 哔哩哔哩动态, 2022-03-23.（参照 2026-12-29, [Archive Today](https://archive.today/2022.04.09-160353/https://t.bilibili.com/640771969176829975 "https://archive.today/oROsP")）
 
-[^lJPqK]: MOJi辞書, 「[迎难而上。](https://t.bilibili.com/640845718052929553)」, 哔哩哔哩动态, 2022-03-23.（参照 2026-12-29, [Archive Today](https://archive.today/lJPqK)）
+[^lJPqK]: MOJi辞書, 「[迎难而上。](https://t.bilibili.com/640845718052929553)」, 哔哩哔哩动态, 2022-03-23.（参照 2026-12-29, [Archive Today](https://archive.today/2022.04.09-160327/https://t.bilibili.com/640845718052929553 "https://archive.today/lJPqK")）
