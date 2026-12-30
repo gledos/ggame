@@ -1,7 +1,7 @@
 ---
 title: co.jp
-description: "co.jp 是日本公司使用的二级域名。2012年6月15日 起，几乎所有使用它的网站在大陆都无法打开，日本雅虎、读卖新闻都受到影响，疑为封锁。持续时间有 30 多个小时、一天半和到 6月17日 解封几种说法。"
-date: "2026-12-30T15:20:12"
+description: "co.jp 是日本公司使用的二级域名。2012年6月15日 起，几乎所有使用它的网站在大陆都无法打开，日本雅虎、读卖新闻都受到影响，疑为封锁。有的说持续 30 多个小时，有的说一天半，月光博客记为 6月17日 解封。"
+date: "2026-12-30T18:44:03"
 banner:
   scene: full-co-jp
 tags:
@@ -10,6 +10,8 @@ dateCreated: "2020-10-10T09:08:58"
 ---
 
 ## 简介
+
+<span id="cojp-简介"></span>
 
 > [!summary inline end]+ co.jp
 >
@@ -30,6 +32,8 @@ dateCreated: "2020-10-10T09:08:58"
 
 ## 2012年6月的封锁
 
+<span id="2012年6月约30个小时的封锁"></span>
+
 2012年6月15日 深夜，大陆开始无法打开 `co.jp` 网站，这是 Global Voices 记录的时间。[^345]
 INTERNET Watch 称，几乎所有 `co.jp` 网站都无法访问，但使用 `.com` 的日本网站、阿里巴巴的网站，
 以及中国各金融机构取得、在大陆服务器上运行的网站仍可以访问。[^impress]
@@ -48,7 +52,8 @@ INTERNET Watch 称，几乎所有 `co.jp` 网站都无法访问，但使用 `.co
 
 ### 对原因的说法
 
-Global Voices 引述日本雅虎称，中方没有解释封锁和解封的原因。[^345]
+Global Voices 引述日本雅虎称，中方没有解释封锁和解封的原因。
+它还记录，有网友开玩笑说，这可能是报复《读卖新闻》，因为该报 4 月传出方滨兴被捕的消息。[^345]
 
 > [!context]- 背景说明：北邮校长
 >
@@ -66,22 +71,26 @@ Global Voices 引述日本雅虎称，中方没有解释封锁和解封的原因
 >
 > 后续：17日晚间，日本的co.jp域名解封了。
 
-INTERNET Watch 的专栏作者山谷刚史写道，直接输入 IP 地址就能打开原本打不开的网站，与平时封锁 Twitter、Facebook 的情形不同，
+INTERNET Watch 的专栏作者山谷刚史写道，直接输入 IP 地址就能打开原本打不开的网站，与平时封锁 Twitter、Facebook 等的情形不同，
 因此有人指出，这可能不是有意封锁，而是 DNS 服务器等出了问题。
-也有流言说，这是报复日本此前在尖阁诸岛（钓鱼岛）等问题上的行动。[^impress]
+也有流言说，这是报复日本此前在尖阁诸岛（钓鱼岛）等问题上的行动。
+作者说，运营商没有发布消息，新闻网站也没有报道，真相不明。[^impress]
 
 ### 持续时间
 
-各方记录的持续时间不同：
+各方记录的起止和持续时间：
 
-+   Global Voices：6月15日～16日，超过 30 个小时。按它写的 6月15日 深夜推算，30 个小时后已是 6月17日 清晨。它同时引述日本雅虎的说法，称持续了一天半。[^345]
++   日本新闻网：6月15日 开始，6月16日 22 时 50 分发稿时仍打不开。[^13213]
++   Global Voices：6月15日～16日，超过 30 个小时。按它写的 6月15日 深夜推算，30 个小时后已是 6月17日 清晨。它同时引述日本雅虎的说法，称持续了一天半，
+    也就是到 6月17日 中午前后，与月光博客和 INTERNET Watch 的说法相符。[^345]
     The Next Web 写的 30 小时引自 Global Voices。[^2012]
-+   月光博客：从 6月16日 开始，6月17日 下午测试时已经解除，深圳电信恢复正常，北方一些网络还在恢复。[^1184] 前一篇帖子补记为 6月17日 晚间解封。[^1183]
++   月光博客：6月16日 的帖子转述日本新闻网，称 6月15日 起无法访问，后来补记为 6月17日 晚间解封。[^1183]
+    6月17日 的帖子写从 6月16日 开始，当天下午测试时已经解除，深圳电信恢复正常，北方一些网络还在恢复。[^1184]
 +   INTERNET Watch：6月15日～17日。[^impress]
 
 [^jpdom]: *[Guide to JP Domain Name](https://jprs.co.jp/en/jpdomain.html)*, Japan Registry Services Co., Ltd.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20260119050719/https://jprs.co.jp/en/jpdomain.html)）
 
-[^jprs]: *[Statistics](https://jprs.co.jp/en/stat/)*, Japan Registry Services Co., Ltd., 2026-12-01.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201007021450/https://jprs.co.jp/en/stat/)）附言：网络存档是 2020年10月 的版本。历年数字见网页引用的 [数据文件](https://jprs.co.jp/en/stat/data/jpdomain_stats.cvs)。
+[^jprs]: *[Statistics](https://jprs.co.jp/en/stat/)*, Japan Registry Services Co., Ltd.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201007021450/https://jprs.co.jp/en/stat/)）附言：网络存档是 2020年10月 的版本。历年数字见网页引用的 [数据文件](https://jprs.co.jp/en/stat/data/jpdomain_stats.cvs)（[Internet Archive](https://web.archive.org/web/20261230073602/https://jprs.co.jp/en/stat/data/jpdomain_stats.cvs)）。
 
 [^345]: Oiwan Lam, *[China: Top Domain co.jp Blocked Temporarily](https://advox.globalvoices.org/2012/06/18/china-top-domain-co-jp-blocked-temporarily/)*, Global Voices Advox, 2012-06-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20160520204658/https://advox.globalvoices.org/2012/06/18/china-top-domain-co-jp-blocked-temporarily/)）
 
