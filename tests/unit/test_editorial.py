@@ -137,6 +137,9 @@ class CheckCommandTest(unittest.TestCase):
         self.assertRegex(out, r"show [0-9a-f]{10}:docs/a/b\.md")
         self.assertIn("厂商没有回应", out)
         self.assertNotIn("########", out)
+        command = next(line.strip() for line in out.splitlines() if " --old " in line)
+        listed = subprocess.run(["sh", "-c", command.replace("scripts/editorial/check.py", str(SCRIPTS / "check.py"))], capture_output=True, text=True).stdout
+        self.assertIn("官网被 GFW 封锁，厂商没有回应。", listed)
 
     def test_brief_prefers_the_exact_page_name(self):
         for name in ("阿里云", "阿里云盘"):

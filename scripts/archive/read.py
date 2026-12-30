@@ -8,6 +8,7 @@
 
     uv run scripts/archive/read.py 输出目录 名字=来源 [名字=来源 …]
     uv run scripts/archive/read.py 输出目录 --page 标签=板块/页面 [--page …] [--base origin/master]
+    uv run scripts/archive/read.py 输出目录 --wait 名字=来源 …    archive.today 要验证时等 Lia 点完再接着读，放在后台运行
 
 来源可以是：
     https://web.archive.org/web/时间/网址   Internet Archive 的快照
@@ -25,7 +26,7 @@ JSON、纯文本原样存。已有的跳过，可以原样重跑。
 验证页、出错页、离线页和只有脚本的空壳一律报错，留在 名字.坏页.html 里，不当成正文。
 要引的就是这种提示页时加 --any。
 
-退出码：1 有没读到的；3 archive.today 要人机验证，请 Lia 点一次后原样重跑；4 Internet Archive 一直限流，过一阵再重跑。
+退出码：1 有没读到的；3 archive.today 要人机验证，请 Lia 点一次，同时加 --wait 在后台重跑；4 Internet Archive 一直限流，过一阵再重跑。
 """
 
 from __future__ import annotations
@@ -42,6 +43,7 @@ from html import unescape
 from pathlib import Path
 
 import archive_today
+import box
 from box import SCREEN, BoxError, BoxTab
 from download import fetch
 from internet_archive import excluded, ia_raw
@@ -54,6 +56,7 @@ SHORT = re.compile(r"[A-Za-z0-9]{4,6}(?:#\S*)?")
 AT = re.compile(r"(?:https?://)?archive\.(?:today|is|ph|li|md|vn|fo)/(.+)")
 BROKEN = re.compile(r"(?:^|\W)(?:error\W*[45]\d\d|[45]\d\d\W+(?:error|bad gateway|service|web server))|temporarily offline|^wayback machine$", re.I)
 TABS = 4  # archive.today 每读几份放开一次排队，让别的会话用
+AGAIN = 3  # --wait 时，点完验证一份都没读到又要验证，连着几次就停
 
 
 class Unread(RuntimeError):
@@ -227,7 +230,7 @@ def read_at(tab: BoxTab, out: Path, item: Item, anything: bool) -> str:
     return f"字{len(page['text'])} {page['title'][:50]} {page['l'][:100]}" + (f" 缺图 {page['lost']}" if page["lost"] else "")
 
 
-def run(out: Path, items: list[Item], anything: bool = False) -> int:
+def run(out: Path, items: list[Item], anything: bool = False, wait: bool = False) -> int:
     """逐份读，返回退出码。一边停下时，另一边照常读完。"""
     todo, unread, code = [], [], 0
     for item in items:
@@ -254,24 +257,31 @@ def run(out: Path, items: list[Item], anything: bool = False) -> int:
             failed(item, error)
 
     later = [item for item in todo if item.kind == "at"]
+    waiting, stuck = list(later), 0
     try:
-        for start in range(0, len(later), TABS):
+        while waiting and not code:
+            captcha = False
             with BoxTab() as tab:
-                for item in later[start:start + TABS]:
+                for item in waiting[:TABS]:
                     try:
                         print(item.name, read_at(tab, out, item, anything), flush=True)
                     except archive_today.CaptchaNeeded:
-                        left = [rest.name for rest in later[later.index(item):]]
-                        unread += left
-                        print(f"archive.today 要人机验证，停下。请在对话里告诉 Lia 打开 {SCREEN} 点一次，通过后原样重跑。没读的：{' '.join(left)}", flush=True)
-                        code = 3
+                        captcha = True
                         break
                     except BoxError:
                         raise
                     except (Unread, RuntimeError) as error:
                         failed(item, error)
-            if code:
-                break
+                    waiting.remove(item)
+                    stuck = 0
+            if captcha and wait and (stuck := stuck + 1) <= AGAIN:
+                print(f"archive.today 要人机验证，还剩 {len(waiting)} 份，等 Lia 点完接着读", flush=True)
+                box.wait()
+            elif captcha:
+                left = [item.name for item in waiting]
+                unread += left
+                print(f"archive.today 要人机验证，停下。请在对话里告诉 Lia 打开 {SCREEN} 点一次，同时加 --wait 在后台重跑，通过后会接着读。没读的：{' '.join(left)}", flush=True)
+                code = 3
     except BoxError as error:
         print(f"虚拟屏幕用不了：{error}", flush=True)
         unread += [item.name for item in later if not (out / f"{item.name}.txt").exists() and item.name not in unread]
@@ -287,6 +297,7 @@ def main() -> None:
     parser.add_argument("--page", action="append", default=[], metavar="标签=板块/页面", help="读旧页里引用的 Internet Archive 快照，可以写几次")
     parser.add_argument("--base", default=os.environ.get("BASE") or "origin/master", help="旧页取自哪一版")
     parser.add_argument("--any", action="store_true", help="验证页、出错页也照存，引的就是这种提示页时用")
+    parser.add_argument("--wait", action="store_true", help="archive.today 要人机验证时，等 Lia 点完（最多 12 小时）再接着读，放在后台运行")
     args = parser.parse_args()
     try:
         items = [item for page in args.page for item in cited(page, args.base)] + [parse(source) for source in args.sources]
@@ -297,7 +308,7 @@ def main() -> None:
     if not args.page and not items:
         parser.error("没有写要读什么")
     args.out.mkdir(parents=True, exist_ok=True)
-    sys.exit(run(args.out, items, args.any))
+    sys.exit(run(args.out, items, args.any, args.wait))
 
 
 if __name__ == "__main__":

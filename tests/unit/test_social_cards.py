@@ -1,6 +1,8 @@
 """横幅分享图：标题断行、缓存、信息框首图和封面样式。不联网。"""
+from contextlib import redirect_stderr
 from io import BytesIO
 from pathlib import Path
+from ssl import SSLEOFError
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -8,13 +10,32 @@ from unittest.mock import patch
 from PIL import Image
 
 from banner_assets import resolve_banner, versioned
-from sitebuild import social_cards
+from sitebuild import infobox_banner, social_cards
 from sitebuild.infobox_banner import background, lettering
 from sitebuild.site import DOCS, ROOT
 from sitebuild.social_cards import fit_title, font, render
 from wiki_content import read_meta
 
 ROOM, SIZES = 552, range(124, 47, -2)
+
+
+class ReadBytesTests(unittest.TestCase):
+    def test_dropped_connection_is_tried_again(self):
+        with patch.object(infobox_banner.time, "sleep"), redirect_stderr(None), patch.object(infobox_banner, "HTTPSConnection") as connect:
+            good = connect.return_value.getresponse.return_value
+            good.status, good.read.return_value = 200, b"ok"
+            connect.return_value.request.side_effect = [SSLEOFError(), None]
+            self.assertEqual(infobox_banner.read_bytes("https://media.gledos.science/a.jxl"), b"ok")
+            connect.return_value.request.side_effect = SSLEOFError()
+            connect.reset_mock()
+            with self.assertRaises(SSLEOFError):
+                infobox_banner.read_bytes("https://media.gledos.science/a.jxl")
+            self.assertEqual(connect.call_count, infobox_banner.TRIES)
+            connect.return_value.request.side_effect, good.status = None, 404
+            connect.reset_mock()
+            with self.assertRaises(ValueError):  # 图片不存在，重试也没用
+                infobox_banner.read_bytes("https://media.gledos.science/a.jxl")
+            self.assertEqual(connect.call_count, 1)
 
 
 class SocialCardTests(unittest.TestCase):

@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import archive_today as archive
 import batch
@@ -129,6 +129,33 @@ class ArchiveToday(unittest.TestCase):
     def test_wait_returns_when_no_captcha_is_open(self):
         saving = (HOME + "wip/AbCdE", "archive.ph")
         self.assertEqual(self.wait([saving], [saving], [("about:blank", "")]), ([], ""))
+
+    def test_sweep_closes_only_what_captchas_left_behind(self):
+        """通过验证后没有脚本管的才关；在用的、还停在验证页的、正在存的和浏览器自带的空白页都留着。"""
+        page = lambda key, url, title, attached=False, kind="page": {"targetId": key, "url": url, "title": title, "attached": attached, "type": kind}
+        targets, closed = [page("left", HOME + "AbCdE", "一篇新闻"), page("other", "https://archive.li/BbCdE", "archive.li/BbCdE"),
+                           page("busy", HOME + "CbCdE", "正在读", attached=True), page("captcha", HOME + "submit/?url=x", "archive.ph"),
+                           page("saving", HOME + "wip/DbCdE", ""), page("blank", "about:blank", "about:blank"),
+                           page("site", "https://example.org/", "别的网站"), page("worker", HOME + "sw.js", "", kind="service_worker")], []
+
+        def docker(*args):
+            if box.TARGETS in args:
+                return json.dumps(targets)
+            closed.append(args[-1].partition("/json/")[2])
+            if len(closed) == 1:
+                raise box.BoxError("别的脚本先关掉了")
+        with patch.object(box, "docker", docker):
+            box.sweep()
+        self.assertEqual(closed, ["close/left", "close/other"])
+
+    def test_tab_sweeps_on_the_way_out(self):
+        tab = box.BoxTab(queue=False)
+        tab._process = MagicMock()
+        for trouble in (None, box.BoxError("没有响应")):  # 清理出错不影响存档
+            with patch.object(box, "sweep", side_effect=trouble) as sweep:
+                tab.__exit__(None, None, None)
+            sweep.assert_called_once_with()
+        self.assertEqual(tab._process.communicate.call_count, 2)
 
     def test_batch_waits_again_when_another_captcha_comes_up(self):
         def run(command, stdout, **_options):
