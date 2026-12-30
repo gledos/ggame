@@ -8,6 +8,7 @@ uv run scripts/banners/find.py steam 名称或appid          商店库横图、�
 uv run scripts/banners/find.py sgdb 名称 [--type logo]     SteamGridDB 横图、标志、封面，用英文名搜
 uv run scripts/banners/find.py tmdb 名称或 tv/387          TMDB 剧照，加 --type logo 看片名标志
 uv run scripts/banners/find.py commons 关键词              维基共享资源，附作者和许可
+uv run scripts/banners/find.py appstore 应用名             App Store 图标和宣传图
 以上都可加 --sheet 图.jpg --limit 12。看中后按打印的网址下载：
 uv run scripts/banners/find.py get 网址 场景名 hero        存进 ggame-media/sources/ggame/banner/场景名/
 """
@@ -26,6 +27,8 @@ from urllib.request import Request, urlopen
 
 from PIL import Image, ImageDraw, UnidentifiedImageError
 
+from turns import turn
+
 MAIN = Path(subprocess.check_output(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
                                     cwd=Path(__file__).parent, text=True).strip()).parent
 SOURCES = MAIN.parent / "ggame-media/sources/ggame/banner"
@@ -36,15 +39,19 @@ LIMIT = 40 * 1024 * 1024
 def fetch(url, data=None):
     headers = {"User-Agent": AGENT, **({"Content-Type": "application/json"} if data else {})}
     request = Request(url, data=data and json.dumps(data).encode(), headers=headers)
-    for wait in (5, 40, None):
-        try:
-            with urlopen(request, timeout=25) as response:
-                body = response.read(LIMIT + 1)
-            break
-        except URLError as error:  # 连接中断、请求太频繁时等一等再试，其余状态码直接报错
-            if wait is None or getattr(error, "code", 429) != 429:
-                raise
-            time.sleep(wait)
+    host = urlsplit(url).hostname
+    # Wikimedia 限得最严，接口一次只放一个请求。等待时不让位，被限流后所有会话一起停
+    with turn(host, *((1, 1) if host == "commons.wikimedia.org" else (2, .5) if host.endswith("wikimedia.org") else (6, 0))):
+        for wait in (5, 40, None):
+            try:
+                with urlopen(request, timeout=25) as response:
+                    body = response.read(LIMIT + 1)
+                break
+            except URLError as error:  # 连接中断、请求太频繁时等一等再试，其余状态码直接报错
+                if wait is None or getattr(error, "code", 429) != 429:
+                    raise
+                asked = getattr(error, "headers", None) and error.headers.get("Retry-After", "")
+                time.sleep(min(int(asked), 90) if asked and asked.isdigit() else wait)
     if len(body) > LIMIT:
         raise ValueError(f"文件超过 40 MB：{url}")
     return body
@@ -120,8 +127,10 @@ def tmdb(term, kind, limit):
 
 def commons(term, kind, limit):
     query = {"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": limit,
-             "gsrsearch": term + " filetype:bitmap|drawing", "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 400}
+             "gsrsearch": term + " filetype:bitmap|drawing", "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 330}
     data = json.loads(fetch("https://commons.wikimedia.org/w/api.php?" + urlencode(query)))
+    if "error" in data:
+        raise SystemExit("维基共享资源没有查成：" + data["error"].get("info", str(data["error"])))
     rows = []
     for page in sorted(data.get("query", {}).get("pages", {}).values(), key=lambda p: p["index"]):
         info = page["imageinfo"][0]
@@ -129,6 +138,20 @@ def commons(term, kind, limit):
         artist = re.sub(r"<[^>]+>|\s+", " ", meta.get("Artist", {}).get("value", "")).strip()[:50]
         rows.append((f"{info['width']}×{info['height']} {meta.get('LicenseShortName', {}).get('value', '')} {artist}"
                      f" {page['title'][5:60]}", info["url"], info["descriptionurl"], info.get("thumburl")))
+    return rows
+
+
+def appstore(term, kind, limit):
+    """中国区搜不到的应用多半已下架，再搜美国区。"""
+    rows = []
+    for country in ("cn", "us"):
+        found = json.loads(fetch("https://itunes.apple.com/search?" + urlencode(
+            {"term": term, "entity": "software", "country": country, "limit": 4})))["results"]
+        for app in found:
+            page = app["trackViewUrl"].partition("?")[0]
+            rows.append((f"{country} {app['trackName']} 图标", app["artworkUrl512"].replace("512x512bb", "1024x1024bb"), page))
+            rows += [(f"{country} {app['trackName']} 宣传图", re.sub(r"/\d+x\d+bb", "/1290x2796bb", shot), page)
+                     for shot in app.get("screenshotUrls", [])[:4]]
     return rows
 
 
@@ -146,7 +169,7 @@ def thumb(row):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("site", choices=["steam", "sgdb", "tmdb", "commons", "get"])
+    parser.add_argument("site", choices=["steam", "sgdb", "tmdb", "commons", "appstore", "get"])
     parser.add_argument("term")
     parser.add_argument("rest", nargs="*")
     parser.add_argument("--type", choices=["hero", "logo", "grid"])
@@ -170,7 +193,7 @@ def main():
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(data)
         return print(dest)
-    rows = {"steam": steam, "sgdb": sgdb, "tmdb": tmdb, "commons": commons}[args.site](args.term, args.type, args.limit)
+    rows = {"steam": steam, "sgdb": sgdb, "tmdb": tmdb, "commons": commons, "appstore": appstore}[args.site](args.term, args.type, args.limit)
     rows = rows[:args.limit]
     with ThreadPoolExecutor(6) as pool:
         thumbs = list(pool.map(thumb, rows)) if args.sheet else [None] * len(rows)
