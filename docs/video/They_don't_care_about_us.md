@@ -4,6 +4,9 @@ description: "迈克尔·杰克逊歌曲的监狱版 MV，当年因内容有争�
 date: "2026-12-25T17:41:41"
 search_aliases: [They Don't Care About Us, 迈克尔·杰克逊, Michael Jackson, 他们不在乎我们]
 dateCreated: "2021-09-18T22:46:31"
+banner:
+  scene: full-they-dont-care-about-us
+  aliases: [They Don't Care About Us, 他们不在乎我们]
 ---
 
 ## 简介

@@ -2,6 +2,8 @@
 title: 怪物猎人
 description: "《怪物猎人：世界》2018年在 WeGame 上架五天就停售，文化和旅游部称运营版本与申报版本不一致。2020年同名电影因一句被指辱华的台词，上映一天后全部撤场，相关讨论也被删除。"
 date: "2026-12-26T19:32:09"
+banner:
+  scene: full-monster-hunter
 tags:
 - steam
 - 腾讯
