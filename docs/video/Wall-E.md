@@ -3,6 +3,8 @@ title: Wall-E
 description: "皮克斯动画《机器人总动员》2008年因引进名额有限无缘大陆影院，此后在CCTV-6和电影节放映过，2026年8月19日才首次公映。页面附有皮克斯动画工作室作品清单及各片在大陆的引进情况。"
 date: "2026-12-26T19:32:09"
 search_aliases: [机器人总动员, 瓦力, 太空奇兵·威E]
+banner:
+  scene: full-wall-e
 tags:
 - 动画
 dateCreated: "2021-11-16T11:23:26"

@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="kit.css">
+<meta name="source" content="TMDB 剧照和片名标志 | https://www.themoviedb.org/movie/928720/images/backdrops">
+<style>
+  body { --bg: #6a100a; }
+  .still { position: absolute; }
+  .wide .still { width: 860px; right: -30px; top: 0; mask-image: linear-gradient(90deg, transparent, #000 16%); }
+  .card .still { width: 1200px; left: 0; top: 0; }
+  .crop { position: absolute; overflow: hidden; }
+  .crop img { position: absolute; left: 0; bottom: 0; width: 100%; }
+  .wide .crop { width: 460px; height: 164px; left: 40px; top: 118px; }
+  .card .crop { width: 720px; height: 256px; left: 44px; bottom: 24px; }
+  .shade { --to: 0deg; --ink: #1c0605; --reach: 55%; --shade: .85; }
+</style>
+<img class="still" src="src/wedding.jpg"><div class="shade only-card"></div><div class="crop" data-keep><img src="src/logo.png?trim"></div>

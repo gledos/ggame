@@ -2,6 +2,8 @@
 title: SSSS.电光机王
 description: "动画《SSSS.电光机王》第九集 2021年5月28日 在哔哩哔哩上线时，千濑手臂上的纹身被抹掉，她戴袖套正是为了盖住纹身。有网友称东南亚版没有修改。"
 date: "2026-12-25T16:54:38"
+banner:
+  scene: full-ssss-dynazenon
 tags:
 - 动画
 search_aliases: [SSSS.DYNAZENON, 电光机王]
