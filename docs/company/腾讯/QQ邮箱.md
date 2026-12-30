@@ -1,7 +1,7 @@
 ---
 title: "QQ邮箱"
 description: "腾讯的电子邮箱服务。条目记录 2021 年公民实验室测出 173 组会使来信被拦截的关键词，以及 2023 年网页登录窗口被发现藏有近乎透明、用来追踪用户的文字水印。"
-date: "2026-12-30T19:46:22"
+date: "2026-12-30T20:30:44"
 banner:
   scene: full-qq-mail
 tags:
@@ -53,7 +53,7 @@ QQ 邮箱的服务器收信时会返回状态码，来信因内容被拦截时�
 有用户接着发现，这个页面会在控制台输出变量 `aegisUid`，它的值就是水印的内容。这名用户说，函数 `hiraishinNoJutsuShiki` 会用 JavaScript 动态创建水印所在的 HTML 元素，所以没法用 uBlock 这类插件写规则屏蔽。这个函数没有别的用处，理论上不执行它，页面里就不会有水印。[^zy1dn]
 `hiraishinNoJutsuShiki` 这个函数名比较有意思。用户 bossxie1995 说，函数名可以读作「避雷針の術式」，还可以写成飞雷神，也就是漫画《火影忍者》里的忍术「飛雷神の術式」（Hiraishin No Jutsu-Shiki）。飞雷神在传送之前要先打标记，所以这个函数是用来打标记的。[^zy1dn]
 
-当时，登录窗口里的部分代码如下：[^xlogin]
+当时，登录窗口里的部分代码如下，其中函数 `hiraishinNoJutsuShiki` 的代码，帖子里有截图：[^zy1dn][^xlogin]
 
 ```javascript
 (function(){
@@ -188,6 +188,6 @@ QQ 邮箱的服务器收信时会返回状态码，来信因内容被拦截时�
 
 [^zy1dn]: u4GVY5NnpU3Q8Hw4zs19, 《[QQ邮箱登录界面藏有忙水印](https://old.reddit.com/r/real_China_irl/comments/12zy1dn/qq邮箱登录界面藏有忙水印/)》, Reddit, 2023-04-27.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230428155537/https://old.reddit.com/r/real_China_irl/comments/12zy1dn/qq邮箱登录界面藏有忙水印/)）附言：解释函数名的评论 bossxie1995 另有[单独的存档](https://archive.ph/tAOFT "https://www.reddit.com/r/real_China_irl/comments/12zy1dn/comment/jhux8a5/?context=3")。
 
-[^xlogin]: 《[QQ登录](https://xui.ptlogin2.qq.com/cgi-bin/xlogin)》, 腾讯.（参照 2026-12-30）附言：正文的代码录于 2023-04-28，当时没有记下网址，按函数名和变量名对应到这个页面。现在的代码已经不同。
+[^xlogin]: 《[QQ登录](https://xui.ptlogin2.qq.com/cgi-bin/xlogin)》, 腾讯.（参照 2026-12-30）附言：正文的代码录于 2023-04-28，除了帖子截图里的函数，其余部分当时没有记下网址，按函数名和变量名对应到这个页面。现在的代码已经不同。
 
 [^qqcom]: 《[QQ邮箱](https://mail.qq.com/)》, 腾讯.（参照 2026-12-30）附言：在登录页和它嵌入的 QQ 登录窗口（graph.qq.com）里检查元素，都没有找到近乎透明的文字。
