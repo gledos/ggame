@@ -25,8 +25,9 @@ from concurrent.futures import ThreadPoolExecutor
 from functools import cache
 from pathlib import Path
 
-sys.path.append(str(Path(__file__).resolve().parent.parent))
+sys.path += [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent.parent)]
 import eco  # noqa: E402
+from compare import moved, show  # noqa: E402
 
 MONTHS = "january february march april may june july august september october november december".split()
 DIGITS = {c: i for i, c in enumerate("〇一二三四五六七八九")} | {"零": 0, "两": 2}
@@ -157,13 +158,22 @@ def main() -> None:
     ap.add_argument("--base", default="")
     ap.add_argument("--qwen", action="store_true")
     a = ap.parse_args()
-    checker = Evidence(a.listing, a.folders)
-    pages = {name: Path("docs", name + ".md").read_text(encoding="utf-8") for name in dict.fromkeys(e["page"] for e in checker.entries)}
-    for e in checker.entries:
-        checker.sentence(e, pages[e["page"]])
-    for name, now in pages.items():
-        before = subprocess.run(["git", "show", f"{a.base}:docs/{name}.md"], capture_output=True, text=True, errors="replace").stdout if a.base else ""
-        checker.page(name, now, before)
+    checker, config = Evidence(a.listing, a.folders), Path("mkdocs.yml").read_text(encoding="utf-8")
+    pages: dict[str, list[str]] = {}    # 现在的页 → 依据里写的页名，并页时有几个
+    for name in dict.fromkeys(e["page"] for e in checker.entries):
+        path = f"docs/{name}.md"
+        path = path if Path(path).exists() else moved(path, config)
+        if path:
+            pages.setdefault(path[5:-3], []).append(name)
+        else:
+            checker.say(name, "页面不在了，也没有重定向，没有核对")
+    for name, names in pages.items():
+        now = Path("docs", name + ".md").read_text(encoding="utf-8")
+        for e in checker.entries:
+            if e["page"] in names:
+                e["page"] = name
+                checker.sentence(e, now)
+        checker.page(name, now, "\n".join(show(a.base, f"docs/{n}.md") for n in dict.fromkeys([name, *names])) if a.base else "")
     print(f"机器核对：{len(checker.entries)} 句，{sum(len(e['ev']) for e in checker.entries)} 条摘句，{checker.found} 处要看")
     if a.qwen and not eco.enabled():
         print(f"Qwen：{eco.OFF}，没有逐句判断，改由子 agent 核对")

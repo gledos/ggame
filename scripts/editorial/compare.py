@@ -29,12 +29,21 @@ def git(*args: str) -> str:
 
 def show(commit: str, path: str) -> str:
     """这个提交里的文件，没有时返回空字符串。"""
-    return subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True, text=True, errors="replace").stdout
+    return subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True, text=True, errors="replace").stdout if path else ""
 
 
 def changed(old: str, new: str, kinds: str, key: str = "") -> list[str]:
     names = git("diff", "--no-renames", "--name-only", f"--diff-filter={kinds}", old, new, "--", "docs").splitlines()
     return [p for p in names if p.endswith(".md") and key in p]
+
+
+def moved(path: str, config: str) -> str:
+    """并走或改名的页，按 mkdocs.yml 的重定向找现在的位置。没有重定向时返回空字符串。"""
+    seen = set()
+    while (rule := re.search(rf'^\s*"?{re.escape(path[5:])}"?: *"?([^"#\n]+\.md)', config, re.M)) and path not in seen:
+        seen.add(path)
+        path = "docs/" + rule[1]
+    return path if seen else ""
 
 
 def everything(commit: str) -> str:
@@ -222,11 +231,11 @@ def settled(evidence: str) -> dict[str, list[str]]:
 
 
 def claims(old: str, new: str, key: str = "", evidence: str = "") -> int:
-    told, found = settled(evidence), 0
-    for path in changed(old, new, "M", key):
+    told, config, found = settled(evidence), show(new, "mkdocs.yml"), 0
+    for path in changed(old, new, "MD", key):
         if path.startswith("docs/mkdocs"):
             continue
-        rows = lost_claims(show(old, path), show(new, path))
+        rows = lost_claims(show(old, path), show(new, path) or show(new, moved(path, config)))
         left = [r for r in rows if not any(t in squash(r[0]) for t in told.get(path[5:-3], []))]
         if rows:
             found += len(left)

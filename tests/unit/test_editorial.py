@@ -106,6 +106,7 @@ class CheckCommandTest(unittest.TestCase):
         self.page = self.root / "docs/a/b.md"
         self.page.parent.mkdir(parents=True)
         self.page.write_text(FRONT.format("例子。") + "官网被 GFW 封锁，厂商没有回应。\n", encoding="utf-8")
+        (self.root / "mkdocs.yml").write_text("plugins: []\n", encoding="utf-8")
         self.git("init", "-q")
         self.git("add", "-A")
         self.git("commit", "-qm", "旧稿")
@@ -136,6 +137,18 @@ class CheckCommandTest(unittest.TestCase):
         self.assertRegex(out, r"show [0-9a-f]{10}:docs/a/b\.md")
         self.assertIn("厂商没有回应", out)
         self.assertNotIn("########", out)
+
+    def test_merged_page_follows_the_redirect(self):
+        text = self.page.read_text(encoding="utf-8")
+        self.page.unlink()
+        self.assertIn("a/b｜页面不在了，也没有重定向", self.check("快照"))
+        (self.root / "docs/a/index.md").write_text(text, encoding="utf-8")
+        (self.root / "mkdocs.yml").write_text('      "a/b.md": "a/c.md"\n      "a/c.md":   "a/index.md#b"\n', encoding="utf-8")
+        self.git("add", "-A")
+        out = self.check("快照")
+        self.assertIn("机器核对：1 句，1 条摘句，0 处要看", out)
+        self.assertIn("旧说法：1 处要看", out)
+        self.assertIn(str(self.root.resolve() / "docs/a/index.md") + "（已并入这页）", self.check("快照", "--brief"))
 
     def test_missing_folder_is_an_error(self):
         self.assertIn("没有这个文件或目录：没有", self.check("没有", "--brief"))
