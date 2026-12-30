@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="kit.css">
+<meta name="source" content="Rest of World 报道的题图中间一张，照片由主人 Irene Audzei 提供 | https://restofworld.org/2021/alpacas-tiktok-china-douyin/">
+<style>
+  body { --bg: #3f4538; }
+  /* 题图是三张照片拼成的，只取中间那张。按 1500 × 844 计，没被遮住的部分是横向 560～920 */
+  .crop { position: absolute; right: 0; top: 0; height: 100%; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 26%); }
+  .crop img { position: absolute; }
+  .wide .crop { width: 640px; } .wide .crop img { width: 2667px; left: -996px; top: -388px; }
+  .card .crop { width: 800px; } .card .crop img { width: 3333px; left: -1244px; top: -452px; }
+  .wide .name { font-size: 180px; } .card .name { font-size: 220px; }
+</style>
+<div class="crop"><img src="src/hero.png"></div>
+<div class="text"><div class="name">蹦蹦</div></div>

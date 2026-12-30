@@ -3,6 +3,8 @@ title: ACCN
 description: "《四叶草剧场》《姬魔恋战纪》等游戏曾披露服务器受攻击的情况。条目按游戏整理运营方公告、索款信息和涉及自称 ACCN 团体的相关记录。"
 date: "2022-06-16T14:53:32"
 dateCreated: "2021-11-02T10:00:55"
+banner:
+  scene: full-accn
 ---
 
 ## 受害游戏

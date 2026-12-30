@@ -3,6 +3,8 @@ title: 公子沈
 description: "「公子时评」主讲人公子沈曾转述节目截图在百度贴吧被删除的经历。条目收录他的原帖，以及知乎上有关他的讨论受到限制的记录。"
 date: "2020-11-03T08:36:39"
 dateCreated: "2020-11-03T08:36:39"
+banner:
+  scene: full-terence-shen
 ---
 
 黑名单审查

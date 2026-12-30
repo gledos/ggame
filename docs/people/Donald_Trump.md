@@ -3,6 +3,8 @@ title: 唐纳德·特朗普
 description: "第四十五任美国总统唐纳德·特朗普被Twitter永久封禁帐号，Parler亦遭限制，Reddit、Twitch、Facebook、YouTube、Apple、Amazon AWS等大量网络服务不同程度地封禁或限制了特朗普及其相关内容。"
 date: "2021-01-14T10:53:04"
 dateCreated: "2021-01-14T10:53:04"
+banner:
+  scene: full-donald-trump
 ---
 
 ## 简介

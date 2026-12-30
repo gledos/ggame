@@ -3,6 +3,8 @@ title: Pan Piano
 description: "台湾 YouTuber Pan Piano 以 Cosplay 弹奏动漫音乐走红。她因演奏《我的英雄学院》、自称台湾人和推特上的「台日友好」而被哔哩哔哩用户指「辱华」，2020年9月 她在该平台的视频全部消失。"
 date: "2026-12-23T16:47:46"
 search_aliases: [PanPiano, 小p, 小潘]
+banner:
+  scene: full-pan-piano
 tags:
 - youtuber
 - 哔哩哔哩

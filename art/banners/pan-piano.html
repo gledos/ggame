@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="kit.css">
+<meta name="source" content="Pan Piano 的 YouTube 频道头像和横幅 | https://www.youtube.com/channel/UCI7ktPB6toqucpkkCiolwLg">
+<style>
+  .art-box { position: absolute; right: 0; top: 0; height: 100%; overflow: hidden; }
+  .art-box img { position: absolute; }
+  .paper { position: absolute; left: 0; top: 0; height: 100%; overflow: hidden; background: #f8ddd5; }
+  /* 头像原样放，往右挪一点，左边和上面用头像边上的空白纸纹翻折着接上 */
+  .leaf { position: absolute; top: 0; height: 100%; width: 100%; }
+  .leaf img { position: absolute; left: 0; bottom: 0; width: 100%; }
+  .strip { position: absolute; left: 0; width: 100%; height: 92px; background: url(src/avatar.png) 0 0 / 460px 460px; }
+  .wide .paper { width: 416px; } .wide .leaf { width: 400px; } .wide .r { left: 16px; } .wide .l { left: -384px; transform: scaleX(-1); }
+  .wide .art-box { width: 824px; } .wide .art-box img { width: 1200px; left: -266px; top: -122px; }
+  .card .paper { width: 480px; } .card .leaf { width: 460px; } .card .r { left: 16px; } .card .l { left: -444px; transform: scaleX(-1); }
+  .card .art-box { width: 720px; } .card .art-box img { width: 1121px; left: -266px; top: 0; }
+</style>
+<div class="art-box"><img src="src/banner.jpg"></div>
+<div class="paper">
+  <div class="leaf l"><div class="strip only-card" style="top:78px;transform:scaleY(-1)"></div><div class="strip only-card" style="top:-14px"></div><img src="src/avatar.png"></div>
+  <div class="leaf r"><div class="strip only-card" style="top:78px;transform:scaleY(-1)"></div><div class="strip only-card" style="top:-14px"></div><img src="src/avatar.png"></div>
+</div>
