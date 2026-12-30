@@ -40,7 +40,7 @@ class Cases(unittest.TestCase):
         self.assertEqual(get.call_count, 1)
 
     def test_soft_404(self):
-        for title in ("条目不存在", "页面不存在 - 某网", "404 Not Found", "Page not found · GitHub", "抱歉，您访问的页面不存在", "404"):
+        for title in ("你似乎来到了没有知识存在的荒原 - 知乎", "条目不存在", "页面不存在 - 某网", "404 Not Found", "Page not found · GitHub", "抱歉，您访问的页面不存在", "404"):
             self.assertTrue(archive.looks_gone(page(title)), title)
         for title in ("为什么说自由不存在", "404 Media 报道审查", "这个条目不存在争议 - 某网", "关于已删除的帖子", ""):
             self.assertFalse(archive.looks_gone(page(title)), title)
