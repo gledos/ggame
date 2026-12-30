@@ -1,7 +1,7 @@
 ---
 title: 健康码演示
 description: "能模拟各地健康码页面的 Android 应用。2021年1月11日 被网友举报，次日从 Google Play 下架，GitHub 源代码删除。杭州警方通报，开发者解某某被采取刑事强制措施，新华社称其涉嫌寻衅滋事罪。"
-date: "2026-12-30T12:09:35"
+date: "2026-12-30T12:21:40"
 search_aliases: [健康码模拟, Health Code Demo]
 tags:
 - github
@@ -30,7 +30,9 @@ banner:
 健康码演示是一款 Android 应用，2020年5月6日 上架 Google Play，源代码公开在 GitHub。[^bj]
 它能模拟各地健康码、复工码和通行码的样式，显示绿、黄、橙、红四种颜色，地区、城市和姓名可以自己填写。[^xh]
 
-软件只能生成一个类似健康码的页面，作用相当于截图。它的后端不联网，也不与防疫机构的数据相通。[^xh]
+软件只能生成一个类似健康码的页面，作用相当于截图。
+
+软件的后端不联网，也不与防疫机构的数据相通。[^xh]
 开发者在介绍里强调软件仅作为演示，提醒用户不要用于被扫描的场合。[^ifr]
 最后一版是 2020年12月26日 更新的 1.6.0，下载超过 1000 次。[^ifr]
 
@@ -99,7 +101,7 @@ Reddit 上有帖子说，作者被举报的人吓到，自己下架了软件。[
 > +   [神速！“健康码演示”App开发者被抓_miaozenn的博客-CSDN博客](https://web.archive.org/web/20210116115430/https://blog.csdn.net/miaozenn/article/details/112643599)
 > +   [「健康码演示」APP 作者已被采取刑事强制措施 - OSCHINA - 中文开源技术交流社区](https://web.archive.org/web/20210116031545/https://www.oschina.net/news/126307/health-code-demo-removed)
 
-[^bj]: 海阳, 《[模拟健康码程序已下架，开发者被采取刑事强制措施](https://www.bjnews.com.cn/detail/161060252615782.html)》, 新京报, 2021-01-14.（参照 2026-12-29, [Archive Today](https://archive.is/M3Bd4)）
+[^bj]: 海阳, 《[模拟健康码程序已下架，开发者被采取刑事强制措施](https://www.bjnews.com.cn/detail/161060252615782.html)》, 新京报, 2021-01-14.（参照 2026-12-29, [Archive Today](https://archive.today/2021.01.16-114044/https://www.bjnews.com.cn/detail/161060252615782.html "https://archive.today/M3Bd4")）
 
 [^ifr]: 冷思真, 《[健康码都有“山寨”的，这个下架应用让我们知道造假成本有多低](https://www.pingwest.com/a/228901)》, 爱范儿／品玩, 2021-01-14.（参照 2026-12-29）
 
@@ -107,7 +109,7 @@ Reddit 上有帖子说，作者被举报的人吓到，自己下架了软件。[
 
 [^s1]: 史三问, 《[谷歌市场上有模拟健康码的死妈APP](https://bbs.saraba1st.com/2b/thread-1982335-1-1.html)》, Stage1st, 2021-01-11.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210111211240/https://bbs.saraba1st.com/2b/thread-1982335-1-1.html)）
 
-[^wb]: 路诞先生, 「[谷歌市场上面竟然有这种缺大德的应用。](https://weibo.com/5103458366/JCJ9fzQkr)」, 新浪微博, 2021-01-11.（参照 2026-12-29, [Archive Today](https://archive.is/FP1z5)）
+[^wb]: 路诞先生, 「[谷歌市场上面竟然有这种缺大德的应用。](https://weibo.com/5103458366/JCJ9fzQkr)」, 新浪微博, 2021-01-11.（参照 2026-12-29, [Archive Today](https://archive.today/2021.01.11-211144/https://weibo.com/5103458366/JCJ9fzQkr?type=comment%23_rnd1610399516618 "https://archive.today/FP1z5")）
 
 [^pc]: 《[中国网民看到谷歌商店里模拟健康码的应用集体高潮，叫嚣举报](https://pincong.rocks/article/28447)》, 品葱, 2021-01-11.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210112165512/https://pincong.rocks/article/28447)）
 
@@ -119,9 +121,9 @@ Reddit 上有帖子说，作者被举报的人吓到，自己下架了软件。[
 
 [^bak]: 《[对健康码模拟的github备份](https://pincong.rocks/article/28499)》, 品葱, 2021-01-14.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210116031948/https://pincong.rocks/article/28499)）
 
-[^cctv]: 央视新闻, 「[\#男子发布健康码演示APP被查处\#……](https://weibo.com/2656274875/JD6LD1Nk0)」, 新浪微博, 2021-01-14.（参照 2026-12-29, [Archive Today](https://archive.is/x9BZ0)）
+[^cctv]: 央视新闻, 「[\#男子发布健康码演示APP被查处\#……](https://weibo.com/2656274875/JD6LD1Nk0)」, 新浪微博, 2021-01-14.（参照 2026-12-29, [Archive Today](https://archive.today/2021.01.16-114020/https://weibo.com/2656274875/JD6LD1Nk0?type=comment%23_rnd1610797255288 "https://archive.today/x9BZ0")）
 
-[^gqt]: 共青团中央, 「[抓到了！刑拘！](https://weibo.com/3937348351/JD9rxrm4v)」, 新浪微博, 2021-01-14.（参照 2026-12-29, [Archive Today](https://archive.is/mnBN1)）
+[^gqt]: 共青团中央, 「[抓到了！刑拘！](https://weibo.com/3937348351/JD9rxrm4v)」, 新浪微博, 2021-01-14.（参照 2026-12-29, [Archive Today](https://archive.today/2021.01.16-114022/https://weibo.com/3937348351/JD9rxrm4v?type=comment%23_rnd1610797257464 "https://archive.today/mnBN1")）
 
 [^nfzm]: 海阳, 《[健康码伪造案再现杭州：危险的“炫技”](https://new.qq.com/omn/20220127/20220127A00F8X00.html)》, 南方周末／腾讯新闻, 2022-01-27.（参照 2026-12-29）
 
