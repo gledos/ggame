@@ -3,6 +3,8 @@ title: 电子护照
 description: "电子护照目录页汇总各地健康码名称及第三方模拟器（Health Code Demo、Fuck闽政通、爱上健康宝、trip-card等），并记录GitHub账号封锁与通信行程卡下线等事件。"
 date: "2024-02-02T17:32:52"
 dateCreated: "2022-10-09T11:41:32"
+banner:
+  scene: full-e-passport
 ---
 
 ## 简介

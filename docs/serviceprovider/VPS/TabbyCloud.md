@@ -3,6 +3,8 @@ title: TabbyCloud
 description: "VPS 服务商，因拒不履行信息网络安全管理义务一案，站长被取保候审，未来可能面临刑事处罚及退还非法所得，期间通知用户暂停续费并提前备份迁移虚拟机数据。"
 date: "2021-08-21T10:09:10"
 dateCreated: "2021-08-21T10:09:10"
+banner:
+  scene: full-tabbycloud
 ---
 
 ```YAML

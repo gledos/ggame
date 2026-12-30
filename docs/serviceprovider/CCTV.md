@@ -4,6 +4,8 @@ description: "央视2021年端午晚会使用景甜宣传海报时以Photoshop�
 date: "2021-06-17T11:15:59"
 dateCreated: "2021-06-17T11:15:59"
 icon: material/cctv
+banner:
+  scene: full-cctv
 ---
 
 ## 2021 端午晚会

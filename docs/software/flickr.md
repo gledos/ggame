@@ -2,6 +2,8 @@
 title: flickr
 description: "Flickr 是一个图片分享网站。条目记录约2007年6月起其图片域名被 GFW 封锁，外界推测与用户上传六四及厦门PX游行照片有关，但无人或组织正式宣布原因。"
 date: "2020-11-17T03:02:58"
+banner:
+  scene: full-flickr
 tags:
 - gfw
 dateCreated: "2020-11-17T03:01:59"

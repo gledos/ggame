@@ -3,6 +3,8 @@ title: AntiChinaCerts
 description: "chengr28 开发的可疑证书吊销工具，支持多平台，吊销 CNNIC、沃通等中国 CA 根证书，GitHub 仓库于 2019 年间被作者移除，删除前获 3524 个 Star。"
 date: "2022-05-07T16:18:13"
 dateCreated: "2022-05-07T16:18:13"
+banner:
+  scene: full-antichinacerts
 ---
 
 ## 简介
