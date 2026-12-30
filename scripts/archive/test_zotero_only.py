@@ -45,7 +45,7 @@ class ZoteroOnly(unittest.TestCase):
             self.run_cli("--zotero-only", "--no-qwen", "--title", "发售公告", "--date", "2020-11-13",
                          "--attach", pdf, "--attach-title", "日期表")
         self.env.assert_not_called()
-        self.open_zotero.assert_called_once()
+        self.assertEqual(self.open_zotero.call_count, 2)  # 开头一次；存之前再确认一次，排队时 Zotero 可能崩溃
         self.assertEqual([c.args[0] for c in self.fetch.call_args_list], [self.url, pdf])
         self.assertEqual([c.args[1].suffix for c in self.zot.attach_file.call_args_list], [".html", ".pdf"])
         self.zot.add_link.assert_not_called()

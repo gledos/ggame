@@ -689,6 +689,7 @@ def main() -> None:
     folder = zotero_folder(args.page, args.zotero_folder)
     if not args.no_zotero:
         with machine_lock("zotero"):
+            footnote_mod.open_zotero()  # 前面可能排队很久，Zotero 中途关掉或崩溃了就再打开
             collection = zot.ensure_collection(folder)
             for source in [main_source, *attachments]:
                 source.key = save_to_zotero(source, collection, accessed, fresh=args.fresh)
