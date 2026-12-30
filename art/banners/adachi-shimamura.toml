@@ -1,3 +1,4 @@
+version = "ec0b67d1"
 sources = ["TMDB 剧照和哔哩哔哩版标志 | https://www.themoviedb.org/tv/94359"]
 logo = "src/logo-cn.png"
 full = "src/pair.jpg"

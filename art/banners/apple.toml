@@ -1,3 +1,4 @@
+version = "6e4caaf7-auto"
 sources = ["条目正文里 2018 年 9 月 12 日发布会的画面 | https://ggame.gledos.science/company/Apple/"]
 name = "Apple"
 crop = [192, 86, 1498, 864]

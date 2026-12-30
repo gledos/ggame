@@ -1,3 +1,4 @@
+version = "27702cc6"
 sources = ["TMDB 剧照和中文片名标志 | https://www.themoviedb.org/tv/97525/images/backdrops"]
 logo = "src/logo.png"
 full = "src/sunset.jpg"

@@ -1,3 +1,4 @@
+version = "3219cd81-auto"
 sources = ["狐友应用图标 | https://apps.apple.com/cn/app/id1354304906"]
 name = "狐友"
 object = "src/icon.png"

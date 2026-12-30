@@ -1,3 +1,4 @@
+version = "dc8666c4-auto"
 sources = ["条目信息框标志，备用域名多出的 n 见条目 | https://ggame.gledos.science/software/inoreader.html"]
 name = "Inoreader"
 object = "media/software/inoreader/logo.jxl"

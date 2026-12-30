@@ -1,3 +1,4 @@
+version = "f0fa6a94-auto"
 sources = ["腾讯网游加速器官网 2021 年的背景图和标志，标志图形放大 | https://web.archive.org/web/20210401000000/https://jiasu.qq.com/"]
 name = "腾讯网游加速器"
 object = "src/g.png"

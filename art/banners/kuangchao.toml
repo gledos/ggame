@@ -1,3 +1,4 @@
+version = "84683340-auto"
 sources = ["Steam 商店页背景图和库封面上的标志 | https://store.steampowered.com/app/1449250/"]
 name = "狂潮"
 object = "src/cover.jpg"

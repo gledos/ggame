@@ -1,3 +1,4 @@
+version = "4a636150-auto"
 sources = ["条目信息框标志，搜索结果文字引自条目 | https://ggame.gledos.science/website/淘宝网.html"]
 name = "淘宝网"
 object = "media/website/淘宝网/logo.svg"

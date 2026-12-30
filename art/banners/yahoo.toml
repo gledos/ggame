@@ -1,3 +1,4 @@
+version = "588c278a-auto"
 sources = ["旧金山的雅虎霓虹广告牌，Daniel Spisak 摄，CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Yahoo!_Vacancy.jpg"]
 name = "雅虎"
 object = "src/billboard.jpg"

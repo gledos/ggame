@@ -1,3 +1,4 @@
+version = "0f742733-auto"
 sources = ["DIYgod 的公开头像，引文见条目脚注 | https://github.com/DIYgod"]
 name = "DIYgod"
 object = "src/avatar.png"

@@ -1,3 +1,4 @@
+version = "835abef7"
 sources = ["TMDB 剧照和中文片名标志 | https://www.themoviedb.org/tv/2253/images/backdrops"]
 logo = "src/logo-zh.png"
 full = "src/fight-wide.jpg"

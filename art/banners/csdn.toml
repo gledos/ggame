@@ -1,3 +1,4 @@
+version = "241e78c7-auto"
 sources = ["CSDN 客户端图标里的猿形象和字标 | https://apps.apple.com/cn/app/id1437086352"]
 logo = "src/wordmark.svg"
 object = "src/icon.jpg"

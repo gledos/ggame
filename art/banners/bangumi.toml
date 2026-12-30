@@ -1,3 +1,4 @@
+version = "1a11b94b-auto"
 sources = ["官网图标 | https://bangumi.tv/about"]
 name = "Bangumi"
 object = "src/ico-4x.png"

@@ -1,3 +1,4 @@
+version = "38e7c7e9-auto"
 sources = ["GoDaddy 1997—2016 年的标志，条目讲的是 2010、2011 年的事 | https://logos-world.net/godaddy-logo/"]
 name = "GoDaddy"
 object = "src/logo.png"

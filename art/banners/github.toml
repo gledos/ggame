@@ -1,3 +1,4 @@
+version = "62ada925-auto"
 sources = ["GitHub 官方图标库的图标和字标 | https://github.com/primer/octicons"]
 logo = "src/wordmark.svg"
 object = "src/mark.svg"

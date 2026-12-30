@@ -1,3 +1,4 @@
+version = "db844d86-auto"
 sources = ["官方海报，片名的四个字取自海报题字 | https://windowsonworlds.com/2021/05/11/the-road-大路朝天-zhang-zanbo-2015/"]
 name = "大路朝天"
 object = "src/poster.jpg"

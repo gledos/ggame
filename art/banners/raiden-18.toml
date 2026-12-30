@@ -1,3 +1,4 @@
+version = "ba94a431-auto"
 sources = ["《RAIDEN-18》单行本封面，小学馆 | https://www.shogakukan.co.jp/books/09157638"]
 name = "RAIDEN-18"
 object = "src/sns.jpg"

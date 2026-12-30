@@ -1,3 +1,4 @@
+version = "64fafe8c-auto"
 sources = ["后续官网的应用图标 | https://assets-1256259474.cos.ap-shanghai.myqcloud.com/static/img/icon-180.jpg"]
 name = "后续"
 object = "src/icon-large.png"

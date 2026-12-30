@@ -1,3 +1,4 @@
+version = "901899c7"
 sources = ["2017 年白宫官方肖像，Shealah Craighead，公有领域 | https://commons.wikimedia.org/wiki/File:Donald_Trump_official_portrait.jpg"]
 name = "特朗普"
 full = "src/photo.jpg"

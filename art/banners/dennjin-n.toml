@@ -1,3 +1,4 @@
+version = "7fdf4053-auto"
 sources = ["《電人N》连载页题图，コミックDAYS | https://comic-days.com/episode/10834108156645193929"]
 name = "电人N"
 object = "src/series.jpg"

@@ -1,3 +1,4 @@
+version = "207012ac-auto"
 sources = ["《澳大利亚人报》2025 年改版报样 | https://mumbrella.com.au/the-australian-adopts-new-unifying-look-862932"]
 name = "澳大利亚人报"
 object = "src/covers.png"

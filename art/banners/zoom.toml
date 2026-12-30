@@ -1,3 +1,4 @@
+version = "be54e8fa-auto"
 sources = ["App Store 官方图标和会议界面，工具栏照界面重画 | https://apps.apple.com/us/app/zoom-workplace/id546505307"]
 name = "Zoom"
 object = "media/ShareX/software_Zoom_Logo_2022.svg"

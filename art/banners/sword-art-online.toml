@@ -1,3 +1,4 @@
+version = "203fc65d"
 sources = ["TMDB 第二季剧照和中文标志 | https://www.themoviedb.org/tv/45782"]
 logo = "src/logo.png"
 full = "src/season2.jpg"

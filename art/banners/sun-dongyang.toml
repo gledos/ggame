@@ -1,3 +1,4 @@
+version = "61ee812c-auto"
 sources = ["逗比根据地《Shadowsocks 指导篇》的题图，2018-09-04 存档 | https://web.archive.org/web/20180904194056/https://doub.io/"]
 name = "孙东洋"
 object = "src/guide.png"

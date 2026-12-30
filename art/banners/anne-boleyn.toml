@@ -1,3 +1,4 @@
+version = "8234d672"
 sources = ["TMDB 剧照和标志，评分见条目 | https://www.themoviedb.org/tv/126400-anne-boleyn"]
 logo = "src/logo.svg"
 full = "src/throne-dark.jpg"

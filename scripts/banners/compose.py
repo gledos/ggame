@@ -4,8 +4,10 @@
 # ///
 """用 Pillow 把 art/banners/ 里的 TOML 画成横幅和分享卡。
 
-uv run scripts/banners/compose.py 文件夹 名称…    画出深色、浅色横幅和分享卡，存进文件夹的 dark/、light/、card/，另拼三张总图
-uv run scripts/banners/compose.py 文件夹         全部重画
+uv run scripts/banners/compose.py --sheet 图.jpg 名称…    画出成品，另存一张对照图，从左到右是深色、浅色、分享卡
+uv run scripts/banners/compose.py --all                  全部重画
+成品存进 ggame-media/files/ggame/banner/，文件名带版本，版本写在源稿第一行，不用手填。
+两种模式各有一张的，版本以 -auto 结尾，浅色那张的文件名再加 -light。
 图片网址里的 src/ 指向主签出同级 ggame-media/sources/ggame/banner/名称/，media/ 指向 ggame-media/files/ggame/。
 SVG 用 macOS 自带的 sips 转成大尺寸透明 PNG，存进 .social-cache/svg/。
 
@@ -23,28 +25,32 @@ full 不写 color 就是主视觉铺满，压左下暗角，也是两种模式�
 """
 import argparse
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
+import hashlib
+from io import BytesIO
 from pathlib import Path
 import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-import time
 import tomllib
 
 from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps, ImageStat
 import pillow_jxl  # noqa: F401  注册 JPEG XL 解码器
 
 from hct import color, hct
+from turns import turn
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "extensions"), str(ROOT / "scripts")]
-from sitebuild.social_cards import badge, font  # noqa: E402  字体和角标与分享图相同，所以要装 pyyaml、uniseg
+from sitebuild.social_cards import font  # noqa: E402  字体与分享图相同，所以要装 pyyaml、uniseg
 
 ART = ROOT / "art/banners"
 MAIN = Path(subprocess.check_output(
     ["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=ROOT, text=True).strip()).parent
 MEDIA = MAIN.parent / "ggame-media"
+OUTPUT = MEDIA / "files/ggame/banner"
 SCALE = 2  # 先画两倍大再缩小，边缘平滑
 LANCZOS = Image.Resampling.LANCZOS
 INK = "#080a0f"
@@ -310,33 +316,43 @@ def compose(name, kind, light=False):
     return canvas.resize(layout["size"], LANCZOS)
 
 
-def sheet(images, columns, width, dest):
-    height, gap = round(images[0].height * width / images[0].width), 20
-    rows = -(-len(images) // columns)
-    out = Image.new("RGB", (columns * (width + gap) + gap, rows * (height + gap) + gap), "#fff")
-    for i, image in enumerate(images):
-        out.paste(image.resize((width, height), LANCZOS),
-                  (gap + i % columns * (width + gap), gap + i // columns * (height + gap)))
-    out.save(dest, quality=92)
+def encode(image, kind, **options):
+    out = BytesIO()
+    image.save(out, kind, **options)
+    return out.getvalue()
+
+
+def save(name):
+    """画出成品，按内容取版本，写回源稿。旧版已经上传，不删。返回对照图用的三张图。"""
+    dark, light, card = compose(name, "wide"), compose(name, "wide", True), compose(name, "card")
+    wide = [encode(image, "WEBP", quality=76, method=6) for image in (dark, light) if image]
+    share = encode(card, "AVIF", quality=60, speed=3, max_threads=2)
+    version = hashlib.sha256(b"".join([*wide, share])).hexdigest()[:8] + ("-auto" if light else "")
+    file = ART / f"{name}.toml"
+    text = re.sub(r'^version = .*\n', "", file.read_text(encoding="utf-8"), flags=re.M)
+    file.write_text(f'version = "{version}"\n{text}', encoding="utf-8")
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    for suffix, data in zip((".webp", "-light.webp"), wide):
+        (OUTPUT / f"full-{name}-{version}{suffix}").write_bytes(data)
+    (OUTPUT / f"full-{name}-{version}.avif").write_bytes(share)
+    return [image.resize((620, round(620 * image.height / image.width)), LANCZOS) for image in (dark, light or dark, card)]
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("folder", type=Path)
     parser.add_argument("names", nargs="*")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--sheet", type=Path)
     args = parser.parse_args()
-    names = args.names or sorted(f.stem for f in ART.glob("*.toml"))
-    start = time.perf_counter()
-    done = {"dark": [compose(name, "wide") for name in names], "light": [compose(name, "wide", True) for name in names],
-            "card": [compose(name, "card") for name in names]}
-    print(f"{len(names)} 个条目，每个 {(time.perf_counter() - start) / len(names):.2f} 秒")
-    # 成品的分享卡不带角标，构建时由 social_cards.py 加上。
-    done["card"] = [badge(image, "游戏和谐 Wiki") for image in done["card"]]
-    for kind, images in done.items():
-        (args.folder / kind).mkdir(parents=True, exist_ok=True)
-        for name, image in zip(names, images):
-            file = args.folder / kind / f"{name}.png"
-            image.save(file) if image else file.unlink(missing_ok=True)
-    sheet(done["dark"], 2, 930, args.folder / "深色.jpg")
-    sheet([light or dark for light, dark in zip(done["light"], done["dark"])], 2, 930, args.folder / "浅色.jpg")
-    sheet(done["card"], 4, 470, args.folder / "社交卡.jpg")
+    names = sorted(f.stem for f in ART.glob("*.toml")) if args.all else args.names
+    if not names:
+        parser.error("写上名称，或用 --all 全部重画")
+    with turn("render", 3), ProcessPoolExecutor(4) as pool:
+        rows = list(pool.map(save, names))
+    if args.sheet:
+        out = Image.new("RGB", (1900, 346 * len(rows)), "#fff")
+        for y, row in enumerate(rows):
+            for x, image in enumerate(row):
+                out.paste(image, (640 * x, 346 * y))
+        out.save(args.sheet, quality=90)
+    print(f"画好 {len(names)} 个，存在 {OUTPUT}")

@@ -1,3 +1,4 @@
+version = "75ad6eb4"
 sources = ["Steam 商店库横图，标志从简体中文商店图裁出 | https://store.steampowered.com/app/779340/"]
 logo = "src/logo-zh.png"
 full = "src/hero.jpg"

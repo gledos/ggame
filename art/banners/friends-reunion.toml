@@ -1,3 +1,4 @@
+version = "8aab6e26"
 sources = ["TMDB 剧照和标志 | https://www.themoviedb.org/movie/691179-friends-the-reunion"]
 logo = "src/logo.png"
 full = "src/a.jpg"

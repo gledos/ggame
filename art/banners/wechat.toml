@@ -1,3 +1,4 @@
+version = "ef01ba28-auto"
 sources = ["微信启动画面，That's 刊登 | https://www.thatsmags.com/china/post/20737/wechat-just-made-one-big-change-and-you-didn-t-even-notice"]
 name = "微信"
 crop = [665, 209, 1266, 942]

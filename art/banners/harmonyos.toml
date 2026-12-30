@@ -1,3 +1,4 @@
+version = "87403419-auto"
 sources = ["条目信息框标志，界面照条目里的安装截图重排 | https://ggame.gledos.science/company/华为/HarmonyOS.html"]
 name = "HarmonyOS"
 object = "media/company/华为/HarmonyOS/logo-white.svg"

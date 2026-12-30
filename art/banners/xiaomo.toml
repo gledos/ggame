@@ -1,3 +1,4 @@
+version = "eb8f39f7"
 sources = ["小墨不是小莫的举报视频画面，环球时报报道配图 | https://mil.sina.cn/2020-01-21/detail-iihnzhha3883036.d.html"]
 name = "小墨不是小莫"
 crop = [26, 30, 856, 397]

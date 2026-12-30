@@ -1,3 +1,4 @@
+version = "1d51570a-auto"
 sources = ["2021 年 1 月 18 日的 parler.com，只剩创始人的一条状态和「技术故障」说明 | https://web.archive.org/web/20210118001001/https://parler.com/"]
 name = "Parler"
 crop = [0, 0, 1050, 320]

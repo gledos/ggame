@@ -1,3 +1,4 @@
+version = "49559da6-auto"
 sources = ["A岛 iOS 客户端图标（2015 年上架，现名 X岛匿名版），底色和字色照网页版 | https://apps.apple.com/cn/app/id987004913"]
 name = "A岛匿名版"
 object = "src/icon.png"

@@ -1,3 +1,4 @@
+version = "cabbff65"
 sources = ["TMDB 剧照 | https://www.themoviedb.org/tv/127626-how-to-become-a-tyrant/images/backdrops"]
 name = "暴君"
 full = "src/hero.jpg"

@@ -1,3 +1,4 @@
+version = "4941abb4-auto"
 sources = ["条目正文里的问题文章截图，配图是稻 | https://ggame.gledos.science/serviceprovider/人民日报.html"]
 name = "人民日报"
 crop = [0, 102, 608, 794]

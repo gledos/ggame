@@ -1,3 +1,4 @@
+version = "e648146d-auto"
 sources = ["条目信息框标志、打开旧帖时的提示截图 | https://ggame.gledos.science/company/百度/贴吧.html"]
 name = "百度贴吧"
 object = "media/company/百度/贴吧/post-unavailable.jxl"

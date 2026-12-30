@@ -1,3 +1,4 @@
+version = "92cb5264"
 sources = ["TMDB 剧照和英文片名标志，中文名另排 | https://www.themoviedb.org/movie/72190-world-war-z/images/backdrops"]
 logo = "src/logo-en.png"
 full = "src/hero.jpg"

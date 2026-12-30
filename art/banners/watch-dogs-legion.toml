@@ -1,3 +1,4 @@
+version = "d054dc14"
 sources = ["Steam 商店库横图和标志，中文名对照取自条目「译名问题」 | https://store.steampowered.com/app/2239550/"]
 logo = "src/logo.png"
 full = "src/hero.jpg"

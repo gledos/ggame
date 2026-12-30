@@ -1,3 +1,4 @@
+version = "0afd1eb5-auto"
 sources = ["广播喇叭，Superbass 摄，CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Hornloudspeaker.jpg"]
 name = "日韩歌曲"
 object = "src/horns.jpg"

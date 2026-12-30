@@ -1,3 +1,4 @@
+version = "77cbea45-auto"
 sources = ["公子沈 YouTube 频道横幅 | https://www.youtube.com/channel/UCrGSFNEBmCN0rqhATZels2Q"]
 name = "公子沈"
 crop = [410, 461, 1536, 1129]

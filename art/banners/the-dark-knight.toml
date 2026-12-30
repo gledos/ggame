@@ -1,3 +1,4 @@
+version = "2c09ea5f"
 sources = ["影片官方海报画面 | https://www.themoviedb.org/movie/155-the-dark-knight/images/backdrops"]
 name = "蝙蝠侠黑暗骑士"
 full = "src/hero.jpg"

@@ -1,3 +1,4 @@
+version = "83c1ee16-auto"
 sources = ["少数派官网标志 | https://sspai.com/"]
 name = "少数派"
 object = "src/logo.svg"

@@ -1,3 +1,4 @@
+version = "02d4a1c1"
 sources = ["Steam 商店库横图和标志，库横图裁成两段并排 | https://store.steampowered.com/app/698780/"]
 name = "心跳文学部"
 full = "src/hero.jpg"

@@ -106,6 +106,8 @@
 
 .gg-entry__banner[data-scene="birch"] .gg-entry__art { object-position: center 90%; }
 
+/* 整张图的横幅不露墨绿底，免得圆角和底边出现细线 */
+.gg-entry__banner:is([data-scene^="full-"], [data-scene^="infobox-"]) { background: var(--gg-surface-container-high); }
 .gg-entry__banner:is([data-scene^="full-"], [data-scene^="infobox-"])::after { content: none; }
 .gg-entry__banner::after {
     content: "";

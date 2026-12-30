@@ -1,3 +1,4 @@
+version = "1d207669"
 sources = ["TMDB 剧照和片名标志 | https://www.themoviedb.org/tv/278665-hongmao-and-lantu-seven-swordsmen/images/backdrops"]
 logo = "src/logo.png"
 full = "src/hero.jpg"

@@ -1,3 +1,4 @@
+version = "75498eba"
 sources = ["TMDB 剧照和中文标志 | https://www.themoviedb.org/tv/88597"]
 logo = "src/logo.png"
 full = "src/trio.jpg"

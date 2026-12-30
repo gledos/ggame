@@ -1,3 +1,4 @@
+version = "9fa9665e-auto"
 sources = ["EU.org 首页截图 | https://nic.eu.org/"]
 name = "eu.org"
 crop = [0, 0, 1360, 660]

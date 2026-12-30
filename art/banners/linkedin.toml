@@ -1,3 +1,4 @@
+version = "61eac395-auto"
 sources = ["条目信息框标志，注册页文字引自条目 | https://ggame.gledos.science/software/LinkedIn.html"]
 name = "领英"
 object = "media/software/LinkedIn/logo.svg"

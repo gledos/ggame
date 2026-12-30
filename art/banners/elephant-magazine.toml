@@ -1,3 +1,4 @@
+version = "75f71bd2-auto"
 sources = ["条目信息框标志 | https://zh.wikipedia.org/wiki/File:ElephantMagazine.png"]
 name = "大象公会"
 object = "media/people/大象公会/logo.jxl"

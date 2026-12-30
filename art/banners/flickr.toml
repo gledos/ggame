@@ -1,3 +1,4 @@
+version = "c686c8a9-auto"
 sources = ["官方标志，右边画的是图片加载失败时浏览器留下的空框 | https://ggame.gledos.science/software/flickr.html"]
 name = "Flickr"
 object = "media/software/flickr/logo.svg"

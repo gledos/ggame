@@ -1,3 +1,4 @@
+version = "6c733264-auto"
 sources = ["GoLink 官网首屏 | https://www.golink.com/"]
 object = "src/character.png"
 wide = 358

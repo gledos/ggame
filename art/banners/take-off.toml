@@ -1,3 +1,4 @@
+version = "111d1ab4-auto"
 sources = ["《脱掉》专辑封面，Apple Music | https://music.apple.com/tw/album/660605490"]
 name = "脱掉"
 object = "src/cover.jpg"

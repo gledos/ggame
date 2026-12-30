@@ -1,3 +1,4 @@
+version = "ab3e7366-auto"
 sources = ["NGA 的「冲水」公告帖页面、页头图和标志 | https://bbs.nga.cn/read.php?tid=18592525"]
 logo = "src/logo.svg"
 crop = [800, 0, 1600, 372]

@@ -1,3 +1,4 @@
+version = "7814eba1-auto"
 sources = ["App Store 官方图标 | https://apps.apple.com/cn/app/id867934588"]
 name = "锤子便签"
 object = "src/icon.png"

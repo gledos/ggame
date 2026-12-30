@@ -1,7 +1,0 @@
-sources = ["Nexus Mods 标志 | https://commons.wikimedia.org/wiki/File:Nexus_Mods_Logo.svg"]
-name = "Nexus Mods"
-object = "src/logo.svg"
-crop = [0, 0, 1594, 371]
-tint = true
-wide = 480
-card = 600

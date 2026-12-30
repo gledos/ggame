@@ -1,3 +1,4 @@
+version = "b798599e-auto"
 sources = ["联署网站 2016 年的页头照片和分享图标志 | https://web.archive.org/web/20160615000000/https://petitions.whitehouse.gov/"]
 name = "我们人民"
 object = "src/share.jpg"

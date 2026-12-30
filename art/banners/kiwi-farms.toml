@@ -1,3 +1,4 @@
+version = "3a5224ee-auto"
 sources = ["Kiwi Farms 标志 | https://commons.wikimedia.org/wiki/File:KiwiFarmsLogo.svg"]
 name = "Kiwi Farms"
 object = "src/logo.svg"

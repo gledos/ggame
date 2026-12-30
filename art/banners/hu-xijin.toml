@@ -1,3 +1,4 @@
+version = "90cd2306"
 sources = ["2021 年胡锡进在乌镇峰会发言，中国新闻网，CC BY 4.0 | https://commons.wikimedia.org/wiki/File:%E8%83%A1%E9%94%A1%E8%BF%9B2021.jpg"]
 name = "胡锡进"
 full = "src/photo.jpg"

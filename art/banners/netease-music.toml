@@ -1,3 +1,4 @@
+version = "de4f6178-auto"
 sources = ["标志矢量图取自 Simple Icons，右边是条目记录的搜索结果 | https://simpleicons.org/?q=neteasecloudmusic"]
 name = "网易云音乐"
 object = "src/logo.svg"

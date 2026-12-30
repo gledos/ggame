@@ -1,9 +1,0 @@
-sources = [
-  "官网背景图 | https://www.alicesoft.com/dohnadohna/",
-  "条目信息框里的简体中文版标志 | https://ggame.gledos.science/game/dohnadohna.html",
-]
-logo = "media/game/dohnadohna/多娜多娜简中版LOGO.jxl"
-object = "src/base.png"
-wide = 470
-card = 520
-keep = true

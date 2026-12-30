@@ -1,3 +1,4 @@
+version = "46de5bdc-auto"
 sources = ["macOS 钥匙串的根证书图标，证书名取自条目里的吊销清单 | https://ggame.gledos.science/software/AntiChinaCerts.html"]
 name = "Anti\nChinaCerts"
 object = "src/root.png"

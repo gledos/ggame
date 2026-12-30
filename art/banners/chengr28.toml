@@ -1,3 +1,4 @@
+version = "f833f8ea"
 sources = ["作者删除或隐藏的仓库，现在打开是 GitHub 的 404 页面 | https://github.com/chengr28/Pcap_DNSProxy"]
 name = "chengr28"
 crop = [680, 238, 2720, 868]

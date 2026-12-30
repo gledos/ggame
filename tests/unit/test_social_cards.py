@@ -4,6 +4,7 @@ from io import BytesIO, StringIO
 from pathlib import Path
 from ssl import SSLEOFError
 from tempfile import TemporaryDirectory
+import tomllib
 import unittest
 from unittest.mock import patch
 
@@ -132,12 +133,20 @@ class SocialCardTests(unittest.TestCase):
         used = [scene[5:] for path in DOCS.rglob("*.md")
                 if (scene := str(((read_meta(path) or {}).get("banner") or {}).get("scene", ""))).startswith("full-")]
         self.assertEqual(sorted(used), sorted(set(used)))
-        self.assertEqual(set(used), {file.stem for file in (ROOT / "art/banners").glob("*.html")})
+        art = ROOT / "art/banners"
+        sources = [file.stem for kind in ("*.html", "*.toml") for file in art.glob(kind)]
+        self.assertEqual(sorted(used), sorted(sources))
         for name in used:
             with self.subTest(scene=name):
-                source = (ROOT / f"art/banners/{name}.html").read_text(encoding="utf-8")
-                self.assertRegex(source, r'<meta name="source" content="[^"|]+ \| https?://[^"]+">|content="本站绘制">')
-                self.assertRegex(versioned(f"full-{name}"), rf"^full-{name}-[0-9a-f]{{8}}$")
+                if (art / f"{name}.toml").is_file():
+                    data = tomllib.loads((art / f"{name}.toml").read_text(encoding="utf-8"))
+                    self.assertTrue(data["sources"])
+                    for line in data["sources"]:
+                        self.assertRegex(line, r"^[^|]+ \| https?://\S+$|^本站绘制$")
+                else:
+                    source = (art / f"{name}.html").read_text(encoding="utf-8")
+                    self.assertRegex(source, r'<meta name="source" content="[^"|]+ \| https?://[^"]+">|content="本站绘制">')
+                self.assertRegex(versioned(f"full-{name}"), rf"^full-{name}-[0-9a-f]{{8}}(-auto)?$")
 
     def test_images(self):
         plate = Image.new("RGB", (1200, 630), "navy")

@@ -1,3 +1,4 @@
+version = "9d554624"
 sources = ["TMDB 剧照和中文片名标志 | https://www.themoviedb.org/movie/76544-man-of-tai-chi/images/backdrops"]
 logo = "src/logo.png"
 full = "src/hero.jpg"

@@ -1,3 +1,4 @@
+version = "45c21171-auto"
 sources = ["新华网读书频道的书籍封面，条目引用的存档页 | https://web.archive.org/web/20140909095957/http://news.xinhuanet.com/book/2009-03/13/content_11005320.htm"]
 name = "东方文化西方语"
 object = "src/cover.jpg"

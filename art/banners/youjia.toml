@@ -1,3 +1,4 @@
+version = "6343f9c4-auto"
 sources = ["友加应用图标，本站媒体库，描成矢量 | https://media.gledos.science/ggame/software/友加/logo.jxl"]
 name = "友加"
 object = "src/face.svg"

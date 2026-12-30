@@ -1,3 +1,4 @@
+version = "f5770cc4-auto"
 sources = ["FeedX 官网标志 | https://feedx.net/wp-content/uploads/2018/03/logo.png"]
 name = "FeedX"
 object = "src/logo-big.png"

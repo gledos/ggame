@@ -1,3 +1,4 @@
+version = "71b7e0a4-auto"
 sources = ["香港中文大学出版社简体版封面，贴着「忠實原著 未經刪節」 | https://cup.cuhk.edu.hk/index.php?route=product/product&product_id=4066"]
 name = "邓小平时代"
 object = "src/hk-simplified.jpg"

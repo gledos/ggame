@@ -1,3 +1,4 @@
+version = "3e7f946a-auto"
 sources = ["条目里煎蛋网订阅源被屏蔽的截图 | https://ggame.gledos.science/software/Pindoo_RSS.html"]
 name = "品读RSS"
 crop = [32, 242, 608, 882]

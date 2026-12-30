@@ -1,3 +1,4 @@
+version = "828c181b-auto"
 sources = ["条目里的题目截图和信息框图标 | https://ggame.gledos.science/software/Duolingo.html"]
 name = "多邻国"
 crop = [0, 252, 304, 540]

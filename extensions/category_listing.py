@@ -59,8 +59,11 @@ def entry_banner(meta, root=""):
     mark = (f'<img class="gg-entry__logo off-glb" loading="lazy" alt="" src="{asset_url(logos[0], root)}"{style}>'
             if logos else "")
     cors = ' crossorigin="anonymous"' if scene == "birch" else ""  # 动画要读像素
-    return (f'<div class="{" ".join(classes)}" data-scene="{scene}" aria-hidden="true">'
-            f'<img class="gg-entry__art off-glb" loading="lazy" alt="" src="{asset_url(art, root)}"{cors}>'
+    # 有浅色版的放两张图，样式按网站模式隐藏一张，隐藏的不会下载
+    arts = ([(" only-dark", art), (" only-light", f"{scene}-light.webp")] if str(scene).endswith("-auto") else [("", art)])
+    images = "".join(f'<img class="gg-entry__art{mode} off-glb" loading="lazy" alt="" src="{asset_url(name, root)}"{cors}>'
+                     for mode, name in arts)
+    return (f'<div class="{" ".join(classes)}" data-scene="{scene}" aria-hidden="true">{images}'
             f'{mark}</div>')
 
 

@@ -1,3 +1,4 @@
+version = "c7b5acea-auto"
 sources = ["Draw Something Classic 商店截图 | https://www.taptap.io/app/5849"]
 name = "你画我猜"
 object = "src/shot.png"

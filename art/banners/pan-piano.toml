@@ -1,3 +1,4 @@
+version = "3d23fdd2-auto"
 sources = ["Pan Piano 的 YouTube 频道头像和横幅 | https://www.youtube.com/channel/UCI7ktPB6toqucpkkCiolwLg"]
 name = "Pan Piano"
 full = "src/avatar.png"

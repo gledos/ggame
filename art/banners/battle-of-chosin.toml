@@ -1,3 +1,4 @@
+version = "16bd7372"
 sources = ["TMDB 剧照和标志 | https://www.themoviedb.org/movie/463607-the-battle-of-chosin"]
 logo = "src/logo.png"
 full = "src/breath.jpg"

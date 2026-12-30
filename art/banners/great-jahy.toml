@@ -1,3 +1,4 @@
+version = "d2d1d971"
 sources = ["TMDB 剧照和日文片名标志 | https://www.themoviedb.org/tv/123446/images/backdrops"]
 name = "贾希大人不气馁！"
 full = "src/face.jpg"

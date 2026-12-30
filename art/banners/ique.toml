@@ -1,3 +1,4 @@
+version = "8809fb04-auto"
 sources = ["神游机照片，Evan-Amos 摄，公有领域 | https://commons.wikimedia.org/wiki/File:Nintendo-N64-iQue-Player-FL.png"]
 name = "神游机"
 object = "src/player.png"

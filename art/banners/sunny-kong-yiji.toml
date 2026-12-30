@@ -1,3 +1,4 @@
+version = "afcea221-auto"
 sources = ["条目信息框封面 | https://ggame.gledos.science/sound/阳光开朗孔乙己.html"]
 name = "阳光开朗孔乙己"
 object = "media/sound/阳光开朗孔乙己/cover.jxl"

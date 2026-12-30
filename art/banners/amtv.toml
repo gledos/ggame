@@ -1,3 +1,4 @@
+version = "9945229b-auto"
 sources = ["官网标志，粉丝数见条目所引报道 | https://web.archive.org/web/20210730132428/https://amtvusa.tv/"]
 name = "全美电视台"
 object = "src/logo.png"

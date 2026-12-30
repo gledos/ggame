@@ -1,3 +1,4 @@
+version = "93061257-auto"
 sources = ["天下文化《人類大歷史》和中信出版社《人类简史》的封面 | https://openlibrary.org/isbn/9787508647357"]
 name = "人类简史"
 object = "src/tw.jpg"

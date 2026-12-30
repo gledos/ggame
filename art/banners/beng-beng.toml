@@ -1,3 +1,4 @@
+version = "8e1ea678-auto"
 sources = ["Rest of World 报道的题图中间一张，照片由主人 Irene Audzei 提供 | https://restofworld.org/2021/alpacas-tiktok-china-douyin/"]
 name = "蹦蹦"
 object = "src/hero.png"

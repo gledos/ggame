@@ -1,3 +1,4 @@
+version = "7ef11fb1-auto"
 sources = ["官网的界面截图 | https://typora.io/"]
 name = "Typora"
 object = "src/image.png"

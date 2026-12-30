@@ -7,7 +7,8 @@ import re
 
 MEDIA = "https://media.gledos.science/ggame/"
 ART = Path(__file__).resolve().parents[1] / "art/banners"
-VERSION = re.compile(r'<meta name="version" content="([0-9a-f]{8})">')
+HTML_VERSION = re.compile(r'<meta name="version" content="([0-9a-f]{8})">')
+TOML_VERSION = re.compile(r'^version = "([0-9a-f]{8}(?:-auto)?)"$', re.M)
 
 
 def banner_assets(scene):
@@ -27,11 +28,15 @@ def asset_url(name, root=""):
 
 @lru_cache(maxsize=None)
 def versioned(scene):
-    """媒体库的文件缓存一年，所以文件名带版本。版本由 render.py 写在源稿里。"""
-    source = ART / f"{scene.removeprefix('full-')}.html"
-    version = source.is_file() and VERSION.search(source.read_text(encoding="utf-8"))
+    """媒体库的文件缓存一年，所以文件名带版本。版本由脚本写在源稿里，以 -auto 结尾的另有一张浅色版。"""
+    name = scene.removeprefix("full-")
+    version = None
+    for source, pattern in ((ART / f"{name}.toml", TOML_VERSION), (ART / f"{name}.html", HTML_VERSION)):
+        if source.is_file():
+            version = pattern.search(source.read_text(encoding="utf-8"))
+            break
     if not version:
-        raise ValueError(f"横幅 {scene} 缺源稿或版本，请运行 scripts/banners/render.py")
+        raise ValueError(f"横幅 {scene} 缺源稿或版本，请运行 scripts/banners/compose.py")
     return f"{scene}-{version[1]}"
 
 

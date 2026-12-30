@@ -1,3 +1,4 @@
+version = "3f230397"
 sources = ["TMDB 剧照和片名标志 | https://www.themoviedb.org/movie/928720/images/backdrops"]
 logo = "src/logo.png"
 full = "src/wedding.jpg"

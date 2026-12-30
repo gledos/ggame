@@ -1,3 +1,4 @@
+version = "3c7d6a09-auto"
 sources = ["やまとごころ.jp 2019 年报道里的商业街效果图，原页没有署名 | https://yamatogokoro.jp/column/inbound-frontrunner/34198/"]
 name = "盛唐·小京都"
 object = "src/street.png"

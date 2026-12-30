@@ -1,3 +1,4 @@
+version = "a270b7fe"
 sources = ["Steam 商店库横图和标志，站名见商店页截图里的对白 | https://store.steampowered.com/app/1294060/"]
 full = "src/hero.jpg"
 wide = [0, 0, 1240]

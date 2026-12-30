@@ -1,3 +1,4 @@
+version = "076aeb19-auto"
 sources = ["Freenom 官网标志，2021-12-30 快照 | https://web.archive.org/web/20211230084508/http://www.freenom.com/"]
 name = "Freenom"
 object = "src/logo.png"

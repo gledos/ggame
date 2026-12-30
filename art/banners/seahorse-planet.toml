@@ -1,3 +1,4 @@
+version = "14313db8-auto"
 sources = ["《海马星球》播客封面，Apple Podcasts | https://podcasts.apple.com/us/podcast/id1391042326"]
 name = "海马星球"
 object = "src/cover.png"

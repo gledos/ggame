@@ -1,3 +1,4 @@
+version = "ffb526eb-auto"
 sources = ["仓库 readme 里的演示动画，取其中一帧 | https://web.archive.org/web/20210116123508/https://github.com/kimjongum/FuckMinZhengTong/blob/master/readme.md"]
 name = "Fuck闽政通"
 crop = [34, 396, 1097, 1485]

@@ -1,3 +1,4 @@
+version = "beee9ea8-auto"
 sources = ["腾讯微云 App Store 图标和官网提示图标，提示原文见条目 | https://www.weiyun.com/"]
 name = "腾讯微云"
 object = "src/warning.svg"

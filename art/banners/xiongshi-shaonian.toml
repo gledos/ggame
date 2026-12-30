@@ -1,3 +1,4 @@
+version = "78710aaf"
 sources = ["TMDB 剧照和片名标志 | https://www.themoviedb.org/movie/839803/images/backdrops"]
 logo = "src/logo.png"
 full = "src/hero.jpg"

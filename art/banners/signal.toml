@@ -1,3 +1,4 @@
+version = "c9e24f13-auto"
 sources = ["条目信息框标志，右侧是条目记录的大陆手机号收不到验证码 | https://ggame.gledos.science/software/Signal.html"]
 name = "Signal"
 object = "media/software/Signal/logo.svg"

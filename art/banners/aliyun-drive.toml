@@ -1,3 +1,4 @@
+version = "60b08e11-auto"
 sources = ["阿里云盘 App Store 图标和宣传图 | https://apps.apple.com/cn/app/id1494661473"]
 name = "阿里云盘"
 object = "src/icon.jpg"

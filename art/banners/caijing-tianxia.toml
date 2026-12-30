@@ -1,3 +1,4 @@
+version = "68ecd215-auto"
 sources = ["《财经天下周刊》2016 年第 11 期封面，微信读书 | https://weread.qq.com/web/search/global?keyword=财经天下周刊"]
 name = "财经天下周刊"
 object = "src/mag-t9.jpg"

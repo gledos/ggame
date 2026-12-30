@@ -1,3 +1,4 @@
+version = "8a5586a6-auto"
 sources = ["蓝信官网的标志和产品界面 | https://www.lanxin.cn/zh/"]
 name = "蓝信"
 object = "src/hero-product-ui.webp"

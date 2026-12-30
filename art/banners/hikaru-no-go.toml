@@ -1,3 +1,4 @@
+version = "c2140ffb"
 sources = ["TMDB 剧照和标志 | https://www.themoviedb.org/tv/112217"]
 logo = "src/logo.png"
 full = "src/corridor.jpg"

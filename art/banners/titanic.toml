@@ -1,3 +1,4 @@
+version = "d42c0ad7"
 sources = ["TMDB 剧照和中文片名标志 | https://www.themoviedb.org/movie/597-titanic/images/backdrops"]
 logo = "src/logo-zh.png"
 full = "src/drawing.jpg"

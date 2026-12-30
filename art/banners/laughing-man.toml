@@ -1,3 +1,4 @@
+version = "06634be5-auto"
 sources = ["标志照条目里的授牌仪式画面描摹，《北京新闻》2017-12-04 | https://ggame.gledos.science/serviceprovider/北京青少年法治教育中心.html"]
 name = "北京青少年\n法治教育中心"
 object = "src/emblem.svg"

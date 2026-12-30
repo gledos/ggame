@@ -1,3 +1,4 @@
+version = "597cf076-auto"
 sources = ["中国数字时代转载的《金瓶梅》藏书截图 | https://chinadigitaltimes.net/chinese/655227.html"]
 name = "晒书房"
 crop = [0, 0, 440, 502]

@@ -1,3 +1,4 @@
+version = "c77dbbfe-auto"
 sources = ["DeepSeek 官网标志，回答原文见条目〈DeepSeek〉一节 | https://www.deepseek.com/"]
 name = "LLM"
 object = "src/whale.svg"

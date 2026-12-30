@@ -1,3 +1,4 @@
+version = "7b33a5ef-auto"
 sources = ["条目信息框里的专辑封面 | https://ggame.gledos.science/sound/垃圾场.html"]
 name = "垃圾场"
 object = "media/sound/垃圾场/cover.jxl"

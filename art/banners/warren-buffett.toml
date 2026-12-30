@@ -1,3 +1,4 @@
+version = "0a02db30"
 sources = ["2015 年照片，美国国际贸易管理局，公有领域 | https://commons.wikimedia.org/wiki/File:Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit.jpg"]
 name = "巴菲特"
 full = "src/summit.jpg"

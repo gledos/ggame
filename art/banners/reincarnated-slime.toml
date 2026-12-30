@@ -1,3 +1,4 @@
+version = "d584019a"
 sources = ["TMDB 剧照和中文标志，标志与哔哩哔哩封面一致 | https://www.themoviedb.org/tv/82684"]
 logo = "src/logo.png"
 full = "src/grass.jpg"
