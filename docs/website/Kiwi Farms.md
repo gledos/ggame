@@ -1,7 +1,7 @@
 ---
 title: Kiwi Farms
 description: "Kiwi Farms 是美国的霸凌论坛。2021 年，模拟器开发者 Near 受论坛用户骚扰后自杀，DreamHost 停止提供域名服务；2022 年 Cloudflare 等多家服务商相继停止服务，论坛数次中断。"
-date: "2026-12-30T18:34:46"
+date: "2026-12-30T18:40:59"
 banner:
   scene: full-kiwi-farms
 tags:
@@ -30,7 +30,7 @@ dateCreated: "2021-07-16T15:45:47"
 >
 > </div>
 
-Kiwi Farms 是美国一个霸凌人的论坛，2013年2月 由 Joshua Moon（网名「Null」）创办，原名「CWCki Forums」。
+Kiwi Farms 是美国一个霸凌人的论坛，2013年2月 由 Joshua Moon（网名「Null」）创办，原名「CWCki Forums」。[^wiki] 一篇研究该论坛的论文则收集到从 2013年1月 月初 开始的帖子。[^arxiv]
 用户开帖讨论特定的人，并常常集体骚扰、跟踪和人肉搜索对方。至少三名受骚扰者自杀。[^wiki]
 
 Google AdSense、Mastercard、Visa 和 PayPal 停止为论坛提供服务，后三家是在 2016 年。[^arxiv]
@@ -39,9 +39,9 @@ Google AdSense、Mastercard、Visa 和 PayPal 停止为论坛提供服务，后�
 
 2019 年基督城枪击案后，新西兰部分网络供应商屏蔽了 Kiwi Farms。[^wiki]
 
-枪击案发生在 2019年3月15日，地点是两座清真寺，Kiwi Farms 上出现了相关的帖子和链接。
+枪击案发生在 2019年3月15日，地点是两座清真寺，Kiwi Farms 上出现了相关的帖子和链接。[^nzh] Facebook、Twitter 和 YouTube 迅速删除枪击案的视频后，Kiwi Farms 仍然保留。[^nhub]
 3月17日，新西兰警方去信，请论坛保留这些帖子及其 IP 地址、电子邮箱等资料，等待正式的法律请求。
-Moon 回信说：「Is this a joke? I'm not turning over information about my users.」（这是在开玩笑吗？我不会交出用户的资料。）[^nzh]
+Moon 回信说：「Is this a joke? I'm not turning over information about my users.」（这是在开玩笑吗？我不会交出用户的资料。）他还承认，视频是自己发布的。[^nzh]
 
 同月，Moon 说，有人告诉他三家新西兰网络供应商用 DNS 屏蔽了 Kiwi Farms，他逐一询问后只有 Spark 回复，解释了为何拦截枪击案的视频。[^nhub]
 
@@ -52,7 +52,7 @@ Near 去世前在 Twitter 上说，Kiwi Farms 让自己受到的骚扰变本加�
 
 同年 7 月，因为 Near 受论坛用户骚扰后自杀，kiwifarms.net 的域名注册商 DreamHost 停止服务，[^arxiv] 只给了 14 天让 Moon 转移域名。
 Moon 在帖子里说，促使 DreamHost 行动的似乎就是这件事，但否认论坛与 Near 之死有关。
-DreamHost 没有证实，只说自己是内容中立的服务商，不对客户网站的内容和注册的域名进行编辑管控。[^strar]
+DreamHost 没有证实曾要求 Moon 另找注册商，说政策不允许谈论具体客户，又说自己是内容中立的服务商，不对客户网站的内容和注册的域名进行编辑管控，但客户都受使用政策和服务条款约束。[^strar]
 
 7月8日，Moon 发表博文，说域名已经转到 Cloudflare 的注册服务。[^ernet] 7月13日，Vice 报道说，据 Moon 称，论坛已转到一家俄罗斯注册商，还在寻找美国的备用注册商。[^strar]
 
@@ -60,6 +60,7 @@ DreamHost 没有证实，只说自己是内容中立的服务商，不对客户�
 
 2022年8月5日，一名论坛用户向加拿大警方谎称，一名加拿大跨性别活动人士杀了人，还打算继续杀人，致使后者遭特警上门。她和家人随后又不断受到跟踪、人肉搜索和威胁。
 8月22日，她在 Twitter 用 `#dropkiwifarms` 标签发起行动，要求 Cloudflare 停止为论坛服务。[^arxiv]
+8月27日～28日，论坛因网络运营商丢弃流量而无法访问。[^arxiv]
 
 9月3日，Cloudflare 停止为 Kiwi Farms 防护网络攻击，并屏蔽了它的网站，理由是针对具体个人的威胁在 48 小时内升级，已构成「unprecedented emergency and immediate threat to human life」（对生命前所未有的紧急、直接威胁）。
 Cloudflare 同时说，身为互联网基础设施提供商，作出这样的决定是危险的，自己并不安心，也不是直接迫于上述行动的压力。[^ocked]
@@ -68,10 +69,10 @@ Cloudflare 同时说，身为互联网基础设施提供商，作出这样的决
 
 +   9月5日，接替 Cloudflare 的俄罗斯公司 DDoS-Guard 停止防护。
 +   9月6日，验证码服务 hCaptcha 停止支持。同日，互联网档案馆移除了论坛的存档。此前，存档里仍能看到含有受骚扰者个人信息的帖子。[^chive]
-+   9月15日，DiamWall 停止防护。论坛的 `.top` 域名也在 9 月被停用。
++   9月15日，接手防护的 DiamWall 也停止服务。论坛的 `.top` 域名也在 9 月被停用。
 +   10月23日 起，Voxility、Lumen、Arelion、GTT 和 Zayo 等网络运营商以违反使用政策为由，间歇性地拒绝论坛的路由或丢弃流量。
 
-论坛在 9月19日～26日 和 10月23日～29日 完全无法访问，之后改走其他网络运营商恢复，大体稳定，但 12月22日 又被运营商丢弃流量。2023年5月～7月，论坛主要转到暗网。[^arxiv]
+论坛在 9月19日～26日 和 10月23日～29日 完全无法访问，之后改走其他网络运营商恢复，大体稳定，但 12月22日 又被运营商丢弃流量。2023年5月～7月，论坛主要转到暗网。7 月下旬，Moon 尝试用新域名 kiwifarms.pl 恢复普通网站，论文写作时似乎还不稳定。[^arxiv]
 
 ## 起诉英国通信管理局
 
