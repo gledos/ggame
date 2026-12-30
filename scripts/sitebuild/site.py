@@ -12,6 +12,16 @@ DOCS = ROOT / "docs"
 SITE = ROOT / "site"
 
 
+def main_checkout(root: Path = ROOT) -> Path:
+    """主签出的目录。独立工作树里的 .git 是一个文件，写着它在主签出 .git/worktrees/ 下的位置。"""
+    link = root / ".git"
+    if link.is_file():
+        folder = (root / link.read_text(encoding="utf-8").removeprefix("gitdir:").strip()).resolve()
+        if folder.parent.name == "worktrees":
+            return folder.parents[2]
+    return root
+
+
 class BuildError(Exception):
     """产物和步骤预期的不一样。说明写给维护者看，流水线会在前面加上步骤名并停止构建。"""
 

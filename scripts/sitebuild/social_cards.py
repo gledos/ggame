@@ -17,10 +17,10 @@ from uniseg.linebreak import line_break_units
 from banner_assets import asset_url, banner_assets, resolve_banner
 from wiki_content import is_draft, read_meta
 
-from . import infobox_banner
-from .site import DOCS, ROOT
+from . import infobox_banner, media
+from .site import DOCS, ROOT, main_checkout
 
-CACHE = ROOT / ".social-cache"
+CACHE = main_checkout() / ".social-cache"  # 各工作树共用；按内容命名，几个构建同时写也不会冲突
 CONFIG = re.compile(r'<script type="application/json" id="gg-social-card">(.*?)</script>', re.S)
 INK = "#102948"
 SIZE = (1200, 630)
@@ -128,7 +128,7 @@ downloads = {}  # prepare() 提前下载的底图
 
 def read_media(name):
     early = downloads.pop(name, None)
-    return Image.open(BytesIO(early.result() if early else infobox_banner.read_bytes(asset_url(name))))
+    return Image.open(BytesIO(early.result() if early else media.read_bytes(asset_url(name))))
 
 
 def render(config):
@@ -213,7 +213,7 @@ def prepare(settings):
             scene = config["banner"]["scene"]
             if scene.startswith("full-") and not cached(config)[1]:
                 name = f"{scene}.avif"
-                downloads[name] = pool.submit(infobox_banner.read_bytes, asset_url(name))
+                downloads[name] = pool.submit(media.read_bytes, asset_url(name))
                 time.sleep(.05)  # 媒体库限制每 10 秒 300 次请求
         for config in configs:
             card(config)

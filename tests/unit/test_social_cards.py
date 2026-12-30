@@ -1,6 +1,6 @@
 """横幅分享图：标题断行、缓存、信息框首图和封面样式。不联网。"""
 from contextlib import redirect_stderr
-from io import BytesIO
+from io import BytesIO, StringIO
 from pathlib import Path
 from ssl import SSLEOFError
 from tempfile import TemporaryDirectory
@@ -10,9 +10,9 @@ from unittest.mock import patch
 from PIL import Image
 
 from banner_assets import resolve_banner, versioned
-from sitebuild import infobox_banner, social_cards
+from sitebuild import media, social_cards
 from sitebuild.infobox_banner import background, lettering
-from sitebuild.site import DOCS, ROOT
+from sitebuild.site import DOCS, ROOT, main_checkout
 from sitebuild.social_cards import fit_title, font, render
 from wiki_content import read_meta
 
@@ -21,20 +21,20 @@ ROOM, SIZES = 552, range(124, 47, -2)
 
 class ReadBytesTests(unittest.TestCase):
     def test_dropped_connection_is_tried_again(self):
-        with patch.object(infobox_banner.time, "sleep"), redirect_stderr(None), patch.object(infobox_banner, "HTTPSConnection") as connect:
+        with patch.object(media.time, "sleep"), redirect_stderr(StringIO()), patch.object(media, "HTTPSConnection") as connect:
             good = connect.return_value.getresponse.return_value
             good.status, good.read.return_value = 200, b"ok"
             connect.return_value.request.side_effect = [SSLEOFError(), None]
-            self.assertEqual(infobox_banner.read_bytes("https://media.gledos.science/a.jxl"), b"ok")
+            self.assertEqual(media.read_bytes("https://media.gledos.science/a.jxl"), b"ok")
             connect.return_value.request.side_effect = SSLEOFError()
             connect.reset_mock()
             with self.assertRaises(SSLEOFError):
-                infobox_banner.read_bytes("https://media.gledos.science/a.jxl")
-            self.assertEqual(connect.call_count, infobox_banner.TRIES)
+                media.read_bytes("https://media.gledos.science/a.jxl")
+            self.assertEqual(connect.call_count, media.TRIES)
             connect.return_value.request.side_effect, good.status = None, 404
             connect.reset_mock()
             with self.assertRaises(ValueError):  # 图片不存在，重试也没用
-                infobox_banner.read_bytes("https://media.gledos.science/a.jxl")
+                media.read_bytes("https://media.gledos.science/a.jxl")
             self.assertEqual(connect.call_count, 1)
 
 
@@ -56,6 +56,15 @@ class SocialCardTests(unittest.TestCase):
                 if not clipped:
                     self.assertEqual("".join(lines).replace(" ", ""), "".join(title.split()))
         self.assertTrue(fit_title("斯科特·约翰·莫里森", ROOM, SIZES)[1][0].endswith("·"))
+
+    def test_worktrees_share_the_cache(self):
+        with TemporaryDirectory() as folder:
+            main, tree, module = (Path(folder).resolve() / name for name in ("main", "main/.claude/worktrees/a", "main/module"))
+            (main / ".git/worktrees/a").mkdir(parents=True)
+            for path, link in ((tree, f"gitdir: {main}/.git/worktrees/a\n"), (module, "gitdir: ../.git/modules/module\n")):
+                path.mkdir(parents=True)
+                (path / ".git").write_text(link)
+            self.assertEqual([main_checkout(path) for path in (main, tree, module)], [main, main, module])
 
     def test_cache(self):
         with TemporaryDirectory() as folder, patch.object(social_cards, "CACHE", Path(folder)), \
