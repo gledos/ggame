@@ -1,8 +1,8 @@
 ---
 title: Sony
 site_logo: custom/playstation-off
-description: "索尼 2021 年因把新品发布时间定在 7月7日 被罚款 100 万元，2023 年因一张黑狗照片，新浪微博账号被禁言一年。条目还记录官媒的批评，以及索尼影业为进大陆删改《像素大战》等影片的经过。"
-date: "2026-12-30T18:47:23"
+description: "索尼 2021 年因把新品发布时间定在 7月7日 被罚款 100 万元；2023 年新浪微博账号被禁言一年，据报道是因为一张黑狗照片。条目还记录官媒的批评，以及索尼影业为进大陆删改《像素大战》等影片的经过。"
+date: "2026-12-30T19:06:41"
 search_aliases: [索尼, Sony, 索尼中国, 索尼影业, 邱少云, 待到山花烂漫时, 有尼更精彩, WI-1000XM2, 像素大战, 被解救的姜戈, 好莱坞往事]
 dateCreated: "2021-07-01T14:20:18"
 banner:
@@ -34,18 +34,18 @@ banner:
 ## 公祭日前后开售的耳机 { #wi-1000xm2-绝不妥协 }
 
 2019年12月10日，索尼中国发布颈挂式降噪耳机 WI-1000XM2，新闻稿题为《降噪盛名业界 音质从不妥协》，写明 12月12日 上市。[^12101]
-12月13日，索尼中国的微信公众号又发文《索尼颈挂式降噪耳机新品 WI-1000XM2 正式开售！降噪盛名业界音质从不妥协》，被认为是故意挑衅。[^78062]
+12月13日，索尼中国的微信公众号又发文《索尼颈挂式降噪耳机新品 WI-1000XM2 正式开售！降噪盛名业界音质从不妥协》。在这一天推出耳机，被认为是故意挑衅。[^78062]
 
 > [!context]- 背景说明：12月13日
 >
 > 12月13日 是南京大屠杀死难者国家公祭日，第十二届全国人大常委会在 2014 年设立，纪念日本侵华战争中的中国受害者和死难者。
 
-2022年10月，红色文化网的文章提起此事，把它写成索尼在当天「悍然召开新闻发布会」，还「无比嚣张地喊出了“从不妥协”的口号」。[^78062]
+2022年10月，红色文化网刊登的黔线文章提起此事，把它写成索尼在当天「悍然召开新闻发布会」，还「无比嚣张地喊出了“从不妥协”的口号」。[^78062]
 
 ## 7月7日 发布的镜头 { #fe-12-24mm-f28-gm-镜头 }
 
 2020年7月7日，索尼发布 FE 12-24mm F2.8 GM 镜头。[^00708][^c55fe]
-当时没有引起争议。两年后，红色文化网把它也算进了索尼「挑衅中国人」的例子。[^78062]
+当时没有引起争议。两年后，黔线的那篇文章把它也算进了索尼「挑衅中国人」的例子。[^78062]
 
 ## 2021年7月新品发布会
 
@@ -59,7 +59,7 @@ banner:
 > 我司对广大网友的关切高度重视！我司原计划于本月 7-10 日的国内专业展会上发布新品，并于展会首日在线播出新品介绍视频。由于我们工作安排不周，在日期的选择上给大家造成了误解和困扰。对此我们深表歉意，并第一时间取消相关活动安排！
 
 7月5日，索尼在 YouTube 宣布，原定 7月7日 的全球新机发布会也推迟。[^nbd1950329]
-索尼欧洲给出的理由是零部件短缺。[^nbd1950329]
+索尼没有具体说明原因。据 TechRadar 报道，索尼欧洲说是零部件短缺；也有媒体猜测和这次争议有关。[^nbd1950329]
 
 2021年10月12日，北京市朝阳区市场监督管理局因为这则预告，对索尼（中国）有限公司罚款 100 万元。[^029][^qtyu20]
 依据是《[中华人民共和国广告法](../../rule/普通法律/中华人民共和国广告法.md)》（2018）第九条第一款第（四）项：「广告不得损害国家的尊严或者利益，泄露国家秘密」。[^029]
@@ -78,7 +78,7 @@ banner:
 索尼很快删除了这条微博，又关闭了所有微博的评论。[^78062][^69650]
 有用户发微博批评索尼，附上删除前的截图，这些截图后来基本都被新浪微博移除。[^GRZGz]
 
-这件事的热度很快退去，自媒体发的文章极少，关注较多的只有《请彻底封杀，索尼又一次挑衅中国》。[^Qs3DQ]
+这件事的热度很快退去，自媒体发的文章极少，关注较多的有《请彻底封杀，索尼又一次挑衅中国》。[^Qs3DQ]
 
 ## 新浪微博被禁言 { #新浪微博被封禁 }
 
@@ -104,15 +104,15 @@ unwire.hk 说，微博后来解释，违规的就是 [这张黑狗照片](#引�
 >
 > 1月6日，Pandaily 把两件事并成一件，写索尼的微博「interpreted as attacking medical experts」（被认为攻击医护专家）。[^pandaily0105]
 
-日本媒体人矢板明夫认为，把照片说成讽刺「邱少雲是狗」，「百分之百是中方太敏感了」。[^ltn4178259]
+日本媒体人矢板明夫认为，把照片说成「刻意諷刺『邱少雲是狗』」，「百分之百是中方太敏感了」。[^ltn4178259]
 他说，在大陆做生意的日籍干部「絕大多數應該從來都沒有聽說過邱少雲這個人」。[^ltn4178259]
 
 2023年2月7日，共同社引述多名相关人士报道，禁言是 [国家互联网信息办公室](../../rule/国家互联网信息办公室/index.md) 的处分，持续到 2024年1月4日。[^35008]
-处分没有公开，据称索尼在争取缩短期限。索尼集团评论说：「我们希望通过与相关组织的讨论来寻求解决方案。」[^35008][^unwire0211]
+处分没有公开，据称索尼在争取缩短期限。索尼集团评论说「関係機関と協議して解決に向けて対応していきたい」（希望和有关机构协商，争取解决）。[^35008][^unwire0211]
 
 ## 官媒批评
 
-2023年1月6日，江苏共青团的公众号发文《索尼中国微博账号被禁言，该！》，说「网友指出」10月12日 是邱少云的忌日，索尼当天的内容「疑似隐射侮辱烈士」，「目前该账号处理已生效」。[^Kc8nl]
+2023年1月6日，江苏共青团的公众号发文《索尼中国微博账号被禁言，该！》，开头说索尼「疑因涉嫌隐射烈士邱少云」被禁言，又说「网友指出」10月12日 是邱少云的忌日，索尼当天的内容「疑似隐射侮辱烈士」，「目前该账号处理已生效」。[^Kc8nl]
 
 同一天和之后两天，其他官媒也发了文章：
 
@@ -123,7 +123,7 @@ unwire.hk 说，微博后来解释，违规的就是 [这张黑狗照片](#引�
 江苏共青团、光明网和西陆强军号三篇都写了 2021 年的罚款，后两篇还写了 2019年12月13日 的耳机。[^Kc8nl][^69650][^78406]
 
 江苏共青团和西陆强军号接着写到 2015 年，加多宝和「作业本」拿邱少云开玩笑，被邱少云的弟弟起诉。[^Kc8nl][^78406]
-「作业本」的账号也被封了。西陆强军号还提到，金山毒霸因为弹窗诋毁邱少云被约谈，弹窗停了 30 日。[^78406]
+「作业本」的账号也被封了。西陆强军号还提到，金山毒霸因为弹窗诋毁邱少云，被北京市网信办约谈，责令暂停弹窗 30 日。[^78406]
 
 江苏共青团和光明网最后引用《中华人民共和国英雄烈士保护法》。[^Kc8nl][^69650]
 西陆强军号则说，对「国家有关部门和网络平台作出的处罚决定」，「坚决支持」。[^78406]
@@ -132,7 +132,7 @@ unwire.hk 说，微博后来解释，违规的就是 [这张黑狗照片](#引�
 
 > [!note]+ 原创研究
 >
-> 微博 CEO 在 1月5日 已经说了，处罚的是 10月12日 的博文。官媒的文章也说是它，消息来源却都是「网友」，江苏共青团还说微博「暂未给予说明」。为什么不提 CEO？
+> 微博 CEO 在 1月5日 已经说了，处罚的是 10月12日 的博文。官媒的文章也指向它，消息来源却都是「网友」；江苏共青团写的是「疑因」，还说微博「暂未给予说明」。为什么不提 CEO？
 >
 > 上面这三篇列出了索尼以前的争议，却都没有提 2020年7月7日 发布的镜头。为什么漏掉了？
 >
@@ -152,19 +152,20 @@ unwire.hk 说，微博后来解释，违规的就是 [这张黑狗照片](#引�
 
 2013 年，索尼影业的高级副总裁 Steve Bruno 提议，把《机械战警》里的跨国武器集团从中国搬到越南、柬埔寨这样的东南亚国家。[^reuterspixels]
 9月12日，发行部门的总裁 Steven O’Dell 建议所有地区的版本一起改，因为只改大陆版的话，博客作者一对比就会发现。[^reuterspixels]
-成片最后没有改。[^reuterspixels]
+这一处最后没有改。[^reuterspixels]
+2014年 年初，审查方要求大陆版删掉主角打开机甲、露出残余身体的一场戏，O’Dell 在邮件里说，希望只剪短一点。[^reuterspixels]
 
 《菲利普斯船长》没能在大陆上映。[^reuterspixels]
-索尼影业的发行负责人 Rory Bruer 早就料到了：片中美军出动救一个美国公民，「China would never do the same」（中国绝不会这么做）。[^reuterspixels]
+2013年12月，索尼影业的发行负责人 Rory Bruer 在邮件里猜测，影片大概过不了审：片中美军出动救一个美国公民，「China would never do the same」（中国绝不会这么做）。[^reuterspixels]
 
-索尼影业的发言人拒绝评论「stolen emails」（被盗的邮件）。[^reuterspixels]
+索尼影业的发言人拒绝评论「stolen emails」（被盗的邮件）和内部讨论，只说影片怎么上映要考虑很多因素，首要的是在不损害创作完整的前提下吸引全球观众。[^reuterspixels]
 
 ### 昆汀的两部电影
 
 2013年4月11日，昆汀·塔伦蒂诺（Quentin Tarantino）的《被解救的姜戈》（Django Unchained）在大陆上映，开场几分钟就被叫停，发行方只说是「technical difficulties」（技术故障）。[^voa1639112][^dl0513]
 在这之前，有报道说影片的一些暴力镜头已经改过。索尼影业在大陆的负责人说导演参与了，只是「slight adjustments」（微调），比如把血的颜色调暗，血溅得低一点。[^rs231934]
 
-2013年5月12日，影片重新上映，据说短了 3 分钟，裸露镜头也删了，北京一家影城当天到下午 3 时半 的上座率不到 30%。[^dl0513]
+2013年5月12日，影片重新上映，据说短了 3 分钟，裸露镜头也删了，北京一家影城当天到下午 3 时半 的上座率不到 30%，上海一家影城是 50%，也低于其他好莱坞影片。[^dl0513]
 
 2019年10月18日，《好莱坞报道者》报道，《好莱坞往事》（Once Upon a Time in Hollywood）原定 10月25日 在大陆上映，被临时叫停，没有官方解释。[^thr1248652]
 知情人士说，李小龙的女儿李香凝（Shannon Lee）直接找了国家电影局，要求修改片中对父亲的描写。[^thr1248652]
@@ -194,7 +195,7 @@ unwire.hk 说，微博后来解释，违规的就是 [这张黑狗照片](#引�
 
 [^c55fe]: 《[索尼发布FE 12-24mm F2.8 GM镜头](http://www.nphoto.net/news/2020-07/07/de0367256b7c55fe.shtml)》, 新摄影, 2020-07-07.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20200708153412/http://www.nphoto.net/news/2020-07/07/de0367256b7c55fe.shtml)）
 
-[^029]: 《[索尼中国因违反广告法被罚 100 万，曾宣传“7 月 7 日举行发布会”](https://www.ithome.com/0/581/029.htm)》, IT之家, 2021-10-17.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20211018034001/https://www.ithome.com/0/581/029.htm)）
+[^029]: 汪淼, 《[索尼中国因违反广告法被罚 100 万，曾宣传“7 月 7 日举行发布会”](https://www.ithome.com/0/581/029.htm)》, IT之家, 2021-10-17.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20211018034001/https://www.ithome.com/0/581/029.htm)）
 
 [^nbd1950329]: 《[竟在“七七事变”发生日期发新品！因为这则广告，索尼中国被罚100万](https://www.nbd.com.cn/articles/2021-10-18/1950329.html)》, 每日经济新闻, 2021-10-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20211018083454/https://www.nbd.com.cn/articles/2021-10-18/1950329.html)）
 
@@ -204,7 +205,7 @@ unwire.hk 说，微博后来解释，违规的就是 [这张黑狗照片](#引�
 
 [^gMyxf]: ilonazuest.animals, 「[Ilona Züst……](https://www.instagram.com/p/CVnHligMyxf/)」, Instagram, 2021-10-29.（参照 2023-01-05, [Archive Today](https://archive.ph/8dqIB)）
 
-[^unwire0211]: 《[Sony 涉辱華被微博禁言 1 年 有「尼」更精彩等宣傳圖片多次違規](https://unwire.hk/2023/02/11/sony-banned-by-weibo-again/fun-tech/)》, unwire.hk, 2023-02-11.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230629020521/https://unwire.hk/2023/02/11/sony-banned-by-weibo-again/fun-tech/)）
+[^unwire0211]: Oscar, 《[Sony 涉辱華被微博禁言 1 年 有「尼」更精彩等宣傳圖片多次違規](https://unwire.hk/2023/02/11/sony-banned-by-weibo-again/fun-tech/)》, unwire.hk, 2023-02-11.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230629020521/https://unwire.hk/2023/02/11/sony-banned-by-weibo-again/fun-tech/)）
 
 [^01487]: 不忍此态, 《[如何看待索尼10月12日发布的微博？](https://www.zhihu.com/question/559201487)》, 知乎, 2022-10-13.（参照 2023-01-05, [Archive Today](https://archive.ph/uIL5S)）
 
@@ -222,7 +223,7 @@ unwire.hk 说，微博后来解释，违规的就是 [这张黑狗照片](#引�
 
 [^361929]: Xueyang, *[Sony China is Banned on Chinese Social Platform Weibo](https://www.superpixel.com/article/361929/sony-china-banned-chinese-social-platform-weibo)*, Superpixel, 2023-01-04.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230105044118/https://www.superpixel.com/article/361929/sony-china-banned-chinese-social-platform-weibo)）
 
-[^unwire0109]: 《[Sony 中國「有尼更精彩」新年賀語 被指違規微博刪帖兼禁言](https://unwire.hk/2023/01/09/sony-china-new-year-post-removed-by-weibo/fun-tech/)》, unwire.hk, 2023-01-09.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20260524152332/https://unwire.hk/2023/01/09/sony-china-new-year-post-removed-by-weibo/fun-tech/)）
+[^unwire0109]: 唐美鳳, 《[Sony 中國「有尼更精彩」新年賀語 被指違規微博刪帖兼禁言](https://unwire.hk/2023/01/09/sony-china-new-year-post-removed-by-weibo/fun-tech/)》, unwire.hk, 2023-01-09.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20260524152332/https://unwire.hk/2023/01/09/sony-china-new-year-post-removed-by-weibo/fun-tech/)）
 
 [^ltn4178679]: 《[又辱華！ SONY「有尼更精彩」新年賀圖被認定違規遭刪除](https://news.ltn.com.tw/news/world/breakingnews/4178679)》, 自由時報, 2023-01-08.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20250813073933/https://news.ltn.com.tw/news/world/breakingnews/4178679)）
 
@@ -256,6 +257,6 @@ unwire.hk 说，微博后来解释，违规的就是 [这张黑狗照片](#引�
 
 [^dl0513]: *[Shorter ‘Django Unchained’ Flops In Return To Chinese Theaters](https://www.yahoo.com/movies/s/shorter-django-unchained-flops-return-chinese-theaters-151423337.html)*, Deadline／Yahoo, 2013-05-13.（参照 2026-12-30）
 
-[^rs231934]: *[‘Django Unchained’ Pulled From Theaters in China](https://www.rollingstone.com/tv-movies/tv-movie-news/django-unchained-pulled-from-theaters-in-china-231934/)*, Rolling Stone, 2013-04-11.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230084708/https://www.rollingstone.com/tv-movies/tv-movie-news/django-unchained-pulled-from-theaters-in-china-231934/)）
+[^rs231934]: Jon Blistein, *[‘Django Unchained’ Pulled From Theaters in China](https://www.rollingstone.com/tv-movies/tv-movie-news/django-unchained-pulled-from-theaters-in-china-231934/)*, Rolling Stone, 2013-04-11.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230084708/https://www.rollingstone.com/tv-movies/tv-movie-news/django-unchained-pulled-from-theaters-in-china-231934/)）
 
-[^thr1248652]: *[China Cancels Release of Tarantino’s ‘Once Upon a Time in Hollywood’ (Exclusive)](https://www.hollywoodreporter.com/news/china-cancels-release-tarantinos-once-a-time-hollywood-1248652)*, The Hollywood Reporter, 2019-10-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20191018131915/https://www.hollywoodreporter.com/news/china-cancels-release-tarantinos-once-a-time-hollywood-1248652)）
+[^thr1248652]: Patrick Brzeski, *[China Cancels Release of Tarantino’s ‘Once Upon a Time in Hollywood’ (Exclusive)](https://www.hollywoodreporter.com/news/china-cancels-release-tarantinos-once-a-time-hollywood-1248652)*, The Hollywood Reporter, 2019-10-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20191018131915/https://www.hollywoodreporter.com/news/china-cancels-release-tarantinos-once-a-time-hollywood-1248652)）
