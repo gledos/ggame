@@ -1,7 +1,7 @@
 ---
 title: "华为"
 description: "华为是大陆的通信设备和手机公司。页面记录手机把「台北」「台湾」标成哪国引发的争议、李洪元被羁押 251 天的讨论被删、极客湾的麒麟芯片评测下架、投诉「竹知了」视频，以及尊界 V800 的刹车测试视频消失。"
-date: "2026-12-30T18:38:33"
+date: "2026-12-30T19:01:25"
 search_aliases: [Huawei, 華為, 李洪元, 251, 极客湾, 麒麟9000S, 竹知了, 竹蝉, 鸿蒙智行, 尊界, 懂车帝]
 dateCreated: "2023-01-25T23:57:38"
 banner:
@@ -40,26 +40,26 @@ banner:
 >
 > 2011年10月7日，「祝我們的國家，生日快樂」：
 >
-> ![HUAWEI IDEOS 粉絲團在 2011年10月7日 发布的 Facebook 帖子，写着「祝我們的國家，生日快樂」](https://media.gledos.science/ggame/company/华为/双十国庆_2011.jxl){ width="400" data-footnote="gaMAQ" }
+> ![华为台湾专页在 2011年10月7日 发布的 Facebook 帖子，写着「祝我們的國家，生日快樂」](https://media.gledos.science/ggame/company/华为/双十国庆_2011.jxl){ width="400" data-footnote="gaMAQ" }
 >
 > 2012年10月9日，配有中华民国国旗：
 >
 > ![华为台湾专页在 2012年10月9日 发布的 Facebook 帖子，写着「中華民國台灣。生日快樂」](https://media.gledos.science/ggame/company/华为/双十国庆_2012.jxl){ width="400" data-footnote="31024" }
 >
-> 2015年10月10日，「雙十國慶 祝台灣生日快樂」：
+> 2015年10月10日，「雙十國慶 祝台灣生日快樂」，配图里平板电脑的屏幕上是中华民国国旗：
 >
 > ![华为台湾专页在 2015年10月10日 发布的 Facebook 帖子，写着「雙十國慶 祝台灣生日快樂」](https://media.gledos.science/ggame/company/华为/双十国庆_2015.jxl){ width="400" data-footnote="31024" }
 
-2015 年的帖子被截图传回大陆后，有网民批评华为「公然庆祝台湾“国庆”」，要求道歉。[^62835]
+华为在 Facebook 上的双十祝贺被截图传回大陆后，有网民批评华为「公然庆祝台湾“国庆”」，要求道歉。[^62835]
 
-2016年1月，华为因韩国女团 TWICE 的台湾成员周子瑜被黄安举报为「台独」，终止了与她的合作。随后有网友翻出「華為台灣」专页在 2012 和 2015 年的祝贺。
+2016年1月，华为因韩国女团 TWICE 的台湾成员周子瑜被黄安举报为「台独」，宣布全面停止与她的合作。随后有网友翻出「華為台灣」专页在 2012 和 2015 年的祝贺。
 到 1月15日，华为已经从专页删除了这些图片。据《苹果日报》报道，台湾的华为代理商只说「對於相關事件不予評論與回答」。[^31024]
 华为没有为此发布声明或道歉。
 
 ## 下架 Androbench
 
-2017年4月，有用户发现华为当年推出的 P10 手机混用不同规格的闪存，论坛上说有 UFS 2.1、UFS 2.0 和 eMMC 5.1 三种。用测试工具 AndroBench 能测出三档差别明显的读写速度。[^13680]
-余承东承认 P10 同时采用 UFS 和 eMMC 闪存，说原因是供应链的闪存严重缺货。[^13680][^21087]
+2017年4月，有用户发现华为当年推出的 P10 手机混用不同规格的闪存，论坛上说有 UFS 2.1、UFS 2.0 和 eMMC 5.1 三种。用测试工具 AndroBench 能测出三档差别明显的读写速度。[^13680][^21087]
+余承东承认 P10 同时采用 UFS 和 eMMC 闪存，说原因是供应链的闪存严重缺货。[^13680]
 
 许多用户想用 AndroBench 测试自己的手机，却发现华为应用商店里没有这款软件，于是出现了华为下架 AndroBench 的流言。
 华为应用商店从一开始就没有上架过 AndroBench。
@@ -84,7 +84,7 @@ banner:
 
 2019年11月13日，台湾的<ruby>國家通訊傳播委員會<rt>NCC</rt></ruby>声明这种标示不符合事实，要求恢复原来的写法，
 并规定手机和平板电脑申请认证时，必须切结保证正确标示「臺灣」，否则撤销认证。[^55480]
-NCC 同时要求电信公司和经销商暂停销售这三款手机。[^27024] 到 12月5日，华为仍没有改正，停售继续有效。[^51836]
+NCC 还要求电信公司和经销商暂停销售这三款手机。[^27024] 到 12月5日，华为仍没有改正，停售继续有效。[^51836]
 
 2019年12月4日，华为的台湾代理商讯崴宣布，三周前在台北发表的 Mate 30 Pro 因「供貨問題」取消上市。[^55777][^27024]
 
@@ -99,7 +99,7 @@ NCC 同时要求电信公司和经销商暂停销售这三款手机。[^27024] �
 
 2019年11月28日，写有这段经过的《刑事赔偿决定书》在网上流传，[^gv251] 决定书给予李洪元 107522.94 元的国家赔偿。[^27064]
 11月30日，月光博客发在微博的《华为13年老员工离职索要赔偿被关押251天》被屏蔽。[^gv251]
-12月2日，王志安在 Twitter 上说，微博和微信正在大规模删帖，不确定是不是华为公关部所为，也可能是「负面信息本身就可能被指令删除」。[^gv251]
+12月2日，王志安在 Twitter 上说，微博和微信正在大规模删帖，不确定是不是华为公关部所为，又说「有些时候，负面信息本身就可能被指令删除」。[^gv251]
 据全球之声报道，在主要的社交平台上也搜不到「华为」和「李洪元」。[^gv251] TechNode 注明，界面新闻采访李洪元的报道链接已经失效。[^gvtn]
 
 网民用几组数字讽刺华为：招 985 大学的毕业生，要求 996 工作制，35 岁被裁员，索要补偿被关 251 天，讨论的帖子 404。[^gv251]
@@ -111,6 +111,8 @@ NCC 同时要求电信公司和经销商暂停销售这三款手机。[^27024] �
 > 华为有权利，也有义务，并基于事实对于涉嫌违法的行为向司法机关举报。我们尊重司法机关，包括公安、检察院和法院的决定。如果李洪元认为他的权益受到了损害，我们支持他运用法律武器维护自己的权益，包括起诉华为。这也体现了法律面前人人平等的法治精神。
 
 ### 其他被拘留的人
+
+李洪元后来对媒体说，在看守所里遇到过多名罪名相似的华为前员工。其中一人 2018年12月30日 在泰国旅行时被深圳警方拘捕，因涉嫌敲诈勒索被羁押 90 天，当时正在与华为交涉没有支付的休假补偿。[^gv251]
 
 据全球之声报道，深圳警方也以散布谣言为由，拘捕过批评华为产品的网民。一名科技媒体从业者因为批评 Mate 20 手机，在 2018年11月 上旬被捕，羁押 252 天后撤销了指控，没有得到赔偿。[^gv251]
 
@@ -126,7 +128,7 @@ NCC 同时要求电信公司和经销商暂停销售这三款手机。[^27024] �
 
 2023年5月29日，华为宣布华为开发者大会 2023 ( Cloud ) 将于 7月7日 正式揭幕，当天进行主题演讲。[^35071]
 
-7月7日 是 1937 年卢沟桥事变的日子。2021年6月30日，[Sony](../Sony/index.md#2021年7月新品发布会) 预告在 7月7日 发布新品，次日道歉并取消了相关活动，同年10月被罚款 100 万元。
+7月7日 是 1937 年卢沟桥事变的日子。2021年6月30日，[Sony](../Sony/index.md#2021年7月新品发布会) 预告在 7月7日 发布新品，次日因受到压力道歉，并取消了相关活动。同年10月，Sony 被罚款 100 万元。[^qtyu20][^029]
 
 ## Mate60 Pro
 
@@ -137,7 +139,7 @@ NCC 同时要求电信公司和经销商暂停销售这三款手机。[^27024] �
 | CPU | 仅知晓是泰山核心[^arm] |
 | GPU | 马良 910               |
 
-2023年9月3日，数码评测团队极客湾发布了麒麟 9000S 的性能分析视频，内容包括能耗曲线、与其他芯片的对比等。[^0uaac]
+手机发售后出现了各种报道和测评。2023年9月3日，数码评测团队极客湾发布了麒麟 9000S 的性能分析视频，内容包括能耗曲线、与其他芯片的对比等。[^0uaac]
 视频很快从新浪微博和哔哩哔哩下架，[^wcpAo][^q7bGU] YouTube 仍然保留。[^0uaac]
 
 2023年9月4日，极客湾在哔哩哔哩说明了情况：[^wcpAo]
@@ -147,9 +149,9 @@ NCC 同时要求电信公司和经销商暂停销售这三款手机。[^27024] �
 1.  「我们不见得多厉害，但我们影响力确实最大，有些一样深度的内容还能继续放可能就是因为流量不大」；
 1.  「我们和华为的沟通很顺利，也确定过哪些不能讲，但这次和华为没关系，超出能力范围了 😂」。
 
-据腾讯新闻上的一篇自媒体文章，2026年9月，极客湾评测麒麟 9050 Pro 的视频在发布一晚后又被下架，YouTube 上仍能观看，极客湾同样澄清与华为无关。文章还说，极客湾 2024 年测试麒麟 9020 时，「结局都差不多」。[^K5A00]
+据腾讯新闻上的一篇自媒体文章，2026年9月，极客湾评测麒麟 9050 Pro 的视频在发布一晚后又被下架，YouTube 上仍能观看，极客湾同样澄清与华为无关。文章还说，极客湾 2024 年测试麒麟 9020 时，「结局都差不多」，认为原因是视频引来极端情绪，「平台为了怕出事就自己压住了」。[^K5A00]
 有微博用户指出，哔哩哔哩上其他人评测麒麟 9050 Pro 的视频还在，只有极客湾的下架了。[^20266]
-2026年10月 月初，极客湾发布了 Mate 90 Pro Max 所用麒麟 9050 Pro 的完整测试。快科技称，极客湾之前测的是 Mate XT2 的标准版麒麟 9050。[^qah3U]
+2026年10月5日，快科技报道，极客湾最近发布了 Mate 90 Pro Max 所用麒麟 9050 Pro 的完整测试。快科技的说法与上文不同，称极客湾之前测的是 Mate XT2 的标准版麒麟 9050。[^qah3U]
 
 ## 销量问题
 
@@ -179,7 +181,8 @@ NCC 同时要求电信公司和经销商暂停销售这三款手机。[^27024] �
 
 ## 尊界 V800 的刹车测试
 
-2026年10月8日，懂车帝发布测试视频，三辆尊界 V800 从 100km/h 连续紧急制动时，刹车踏板的支架都断了。尊界是华为与江淮汽车合作的品牌。[^82335]
+2026年10月8日，懂车帝发布测试视频，三辆尊界 V800 从 100km/h 连续紧急制动时，刹车踏板的支架都断了。[^82335][^1HJ00] 尊界是华为与江淮汽车合作的品牌。[^82335]
+当晚 9 时左右，尊界发布情况说明，称这是「非标准的极端测试工况」，用户在实际使用中没有发生过支架断裂，并为已交付的用户提供免费升级选择。[^82335]
 
 当天 23 时许，有网友发帖说，这个视频在哔哩哔哩已经无法查看，之后显示「稿件失效」。微信视频号提示「视频因违规无法播放」，并注明「经用户投诉并经平台审核，此视频涉及违规内容」。[^17256]
 到 10月9日 下午，抖音和懂车帝自己的应用里也找不到了，测试人员的微博同样没有。懂车帝的客服说没有收到通知，也说不清是懂车帝自己下架，还是被平台删除。[^82335]
@@ -212,25 +215,25 @@ NCC 同时要求电信公司和经销商暂停销售这三款手机。[^27024] �
 
 [^13680]: 陳曉莉, 《[華為P10系列手機爆「內存門」，華為坦承使用不同規格記憶體](https://www.ithome.com.tw/news/113680)》, iThome, 2017-04-24.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230092127/https://www.ithome.com.tw/news/113680)）
 
-[^21087]: 《[同一部 P10，不同的内在，但华为说「不要用跑分衡量优劣」](https://www.ifanr.com/821087)》, 爱范儿, 2017-04-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20170421003223/http://www.ifanr.com:80/821087)）
+[^21087]: 李谋, 《[同一部 P10，不同的内在，但华为说「不要用跑分衡量优劣」](https://www.ifanr.com/821087)》, 爱范儿, 2017-04-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20170421003223/http://www.ifanr.com:80/821087)）
 
 [^84929]: 即時新聞, 《[「台北後面標註台灣」中網友心碎 華為深夜急忙更新](https://news.ltn.com.tw/news/world/breakingnews/2884929)》, 自由時報電子報, 2019-08-15.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20191212225828/https://news.ltn.com.tw/news/world/breakingnews/2884929)）
 
-[^ndent]: *[Mainland Chinese slam Huawei for listing Taiwan as independent country](https://mothership.sg/2019/08/huawei-backlash-taiwan-independent)*, Mothership, 2019-08-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20190818075551/https://mothership.sg/2019/08/huawei-backlash-taiwan-independent/)）
+[^ndent]: Belmont Lay, *[Mainland Chinese slam Huawei for listing Taiwan as independent country](https://mothership.sg/2019/08/huawei-backlash-taiwan-independent)*, Mothership, 2019-08-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20190818075551/https://mothership.sg/2019/08/huawei-backlash-taiwan-independent/)）
 
 [^rU4d2]: vister, 《[问题都没了，微博话题也没了，华为心虚了呗](https://www.zhihu.com/question/340399206/answer/789099922)》, 知乎, 2019-08-15.（参照 2023-01-26, [Archive Today](https://archive.today/rU4d2)）
 
 [^SZT00]: 张哥说故事, 《[华为无小事？关于时区显示问题遭全网叫骂，是否太过了？](https://new.qq.com/rain/a/20190814A0GSZT00)》, 腾讯新闻／企鹅号, 2019-08-14.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230125161305/https://new.qq.com/rain/a/20190814A0GSZT00)）
 
-[^55480]: 《[華為手機軟體更新出現「中國台灣」，NCC強硬要求復原並切結](https://www.bnext.com.tw/article/55480)》, 數位時代, 2019-11-13.（参照 2026-12-30）
+[^55480]: 唐子晴, 《[華為手機軟體更新出現「中國台灣」，NCC強硬要求復原並切結](https://www.bnext.com.tw/article/55480)》, 數位時代, 2019-11-13.（参照 2026-12-30）
 
-[^change]: 《[標示「中國台灣」就不給賣！NCC修法列管手機、平板、智慧手錶，不改正卻硬賣則可開罰](https://www.bnext.com.tw/article/56888/ncc-smart-phone-rule-update-china-taiwan)》, 數位時代, 2020-03-12.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230104010/https://www.bnext.com.tw/article/56888/ncc-smart-phone-rule-update-china-taiwan)）
+[^change]: 唐子晴, 《[標示「中國台灣」就不給賣！NCC修法列管手機、平板、智慧手錶，不改正卻硬賣則可開罰](https://www.bnext.com.tw/article/56888/ncc-smart-phone-rule-update-china-taiwan)》, 數位時代, 2020-03-12.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230104010/https://www.bnext.com.tw/article/56888/ncc-smart-phone-rule-update-china-taiwan)）
 
 [^27024]: Lisa Wang, *[Huawei distributor stops sales of its flagship phone](https://www.taipeitimes.com/News/biz/archives/2019/12/06/2003727024)*, Taipei Times, 2019-12-06.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230092813/https://www.taipeitimes.com/News/biz/archives/2019/12/06/2003727024)）
 
 [^51836]: AFP, *[Huawei cancels new phone launch in Taiwan after China row](https://www.thedailystar.net/business/news/huawei-cancels-new-phone-launch-taiwan-after-china-row-1836451)*, The Daily Star, 2019-12-05.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20200919205949/https://www.thedailystar.net/business/news/huawei-cancels-new-phone-launch-taiwan-after-china-row-1836451)）
 
-[^55777]: 《[不賣了！華為Mate30 Pro來台生變，發表21天後官方宣佈取消上市](https://www.bnext.com.tw/article/55777/huawei-cancel-the-schedule-of-mate-30-pro-announcement-in-taiwan)》, 數位時代, 2019-12-04.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230085753/https://www.bnext.com.tw/article/55777/huawei-cancel-the-schedule-of-mate-30-pro-announcement-in-taiwan)）
+[^55777]: 唐子晴, 《[不賣了！華為Mate30 Pro來台生變，發表21天後官方宣佈取消上市](https://www.bnext.com.tw/article/55777/huawei-cancel-the-schedule-of-mate-30-pro-announcement-in-taiwan)》, 數位時代, 2019-12-04.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230085753/https://www.bnext.com.tw/article/55777/huawei-cancel-the-schedule-of-mate-30-pro-announcement-in-taiwan)）
 
 [^58106]: 楊綿傑, 《[手機平板標「中國台灣」 NCC將廢證禁售](https://news.ltn.com.tw/news/life/paper/1358106)》, 自由時報電子報, 2020-03-12.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20200312132401/https://news.ltn.com.tw/news/life/paper/1358106)）
 
@@ -247,6 +250,10 @@ NCC 同时要求电信公司和经销商暂停销售这三款手机。[^27024] �
 [^61113]: Yvonne Geng, 《[华为发布会中国地图标注存在错误](https://www.eet-china.com/news/202002261113.html)》, 电子工程专辑, 2020-02-26.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20200311041903/https://www.eet-china.com/news/202002261113.html)）
 
 [^35071]: 《[官宣！华为开发者大会2023 ( Cloud ) 将于7月7日正式揭幕](https://www.huaweicloud.com/news/2023/20230529103235071.html)》, 华为云, 2023-05-29.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230708003629/https://www.huaweicloud.com/news/2023/20230529103235071.html)）
+
+[^qtyu20]: 《[因新品广告违反广告法 索尼中国被市监部门罚款100万元](https://finance.sina.com.cn/chanjing/gsnews/2021-10-18/doc-iktzqtyu2062835.shtml)》, 新浪财经／中国网科技, 2021-10-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20211018131935/https://finance.sina.com.cn/chanjing/gsnews/2021-10-18/doc-iktzqtyu2062835.shtml)）
+
+[^029]: 汪淼, 《[索尼中国因违反广告法被罚 100 万，曾宣传“7 月 7 日举行发布会”](https://www.ithome.com/0/581/029.htm)》, IT之家, 2021-10-17.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20211018034001/https://www.ithome.com/0/581/029.htm)）
 
 [^arm]: 考虑到之前泰山核心的 CPU，都是基于公版 ARM 架构，也兼容 ARM，所以「泰山架构」与「ARM 架构」应理解为两个等价的说法。
 
@@ -276,6 +283,6 @@ NCC 同时要求电信公司和经销商暂停销售这三款手机。[^27024] �
 
 [^82335]: 鲁畅, 徐宁, 《[懂车帝回应多平台尊界V800测试主视频下架，“暂未收到通知”](https://www.ql1d.com/general/28182335.html)》, 齐鲁壹点, 2026-10-09.（参照 2026-12-30）
 
-[^17256]: 《[懂车帝测试尊界V800主视频多平台不可见，尊界汽车官方情况说明可正常查看](https://m.thepaper.cn/newsdetail_forward_34217256)》, 澎湃号／台州晚报, 2026-10-09.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230092049/https://m.thepaper.cn/newsdetail_forward_34217256)）
-
 [^1HJ00]: 郭亦非, 《[三部门通报尊界V800刹车踏板事件：江淮汽车将实施召回](https://news.qq.com/rain/a/20261219A061HJ00)》, 腾讯新闻／腾讯汽车, 2026-12-19.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230092428/https://news.qq.com/rain/a/20261219A061HJ00)）
+
+[^17256]: 《[懂车帝测试尊界V800主视频多平台不可见，尊界汽车官方情况说明可正常查看](https://m.thepaper.cn/newsdetail_forward_34217256)》, 澎湃号／台州晚报, 2026-10-09.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230092049/https://m.thepaper.cn/newsdetail_forward_34217256)）
