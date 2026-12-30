@@ -1,7 +1,7 @@
 ---
 title: 我来(wolai)
-description: "模仿 Notion 的云端笔记软件。2022年2月，有用户称因笔记里的裸露艺术作品和人体参考资料被封号，且不予退款。同月，它协助开通的「疑似被拐女性-线索征集」网站被关闭。"
-date: "2026-12-29T20:10:41"
+description: "模仿 Notion 的云端笔记软件。2022年2月，有用户称笔记里的艺术作品和人体参考资料被删，账号被封且不予退款，并说自己为测试上传过色情图片。同月，它协助开通的「疑似被拐女性-线索征集」网站被关闭。"
+date: "2026-12-29T20:20:21"
 search_aliases: [wolai, 我来笔记, 疑似被拐女性线索征集]
 dateCreated: "2022-04-02T21:55:57"
 banner:
@@ -38,10 +38,13 @@ wolai 是一款模仿 [Notion](Notion.md) 的云端笔记软件，有 V2EX 用�
 +   没有分享过这些内容。
 +   会员还有一年之久，客服回复不提供退款，封禁后官方没有任何补偿和解释。[^9252]
 
+封禁后，wolai 也不提供数据下载。
+
 2022年2月15日，wolai 的创始人马锐拉在同一个问题下回应：「请你说清楚，是因为你上传了大量色情图片才会被封禁账户的」，并指控这些图片「还包含儿童色情，为什么你不敢说？」
-他还说，「所有的国内云服务都不允许上传色情图片，这是法律规定」，服务条款也写明「所有上传的图片都会使用机器检测」。[^9252][^99810]
+马锐拉还说，「所有的国内云服务都不允许上传色情图片，这是法律规定」，服务条款也写明「所有上传的图片都会使用机器检测」。[^9252][^99810]
 嫣兰飞雪随后解释，起初只有一张三维模型贴图被删除，自己为了测试软件的检测机制，才往非公开的笔记里上传了几十张色情图片。
 嫣兰飞雪否认其中有儿童色情内容，说笔记里「只有二次元美术插画和摄影写真自拍，后者均非儿童」，对方的说法「属于污蔑」，自己在马锐拉回答下的评论也被设为不公开。[^9252]
+马锐拉没有报警。
 
 当天，另一名知乎用户质疑，创始人能立刻指出图片的内容，说明「所有我上传的内容都可以被人为发现，匹配我网络上的身份」。[^99810]
 马锐拉之后删除了自己在知乎的内容。[^jike]
@@ -56,10 +59,10 @@ wolai 是一款模仿 [Notion](Notion.md) 的云端笔记软件，有 V2EX 用�
 开通一天后，网站就收到了网信办的通知，随后在 2022年2月14日 关闭。
 wolai 官方的解释是「有用户公开提交了非常反动且毫无逻辑的内容」。
 
-网站使用过的网址都已失效：
+网站使用过两个网址，2026年12月29日 都已无法访问：
 
-+   `women.wolai.com`
-+   `www.wolai.com/rkoiAcEiV76SEBZsJSqqHe`[^iaurl]
++   `women.wolai.com`，提示「您访问的域名不存在或者已过期」
++   `www.wolai.com/rkoiAcEiV76SEBZsJSqqHe`，提示「该页面公开访问未开启或已被关闭」[^iaurl]
 
 ## 相关内容
 
@@ -67,7 +70,7 @@ wolai 官方的解释是「有用户公开提交了非常反动且毫无逻辑�
 >
 > +   [全国各省市烂尾楼停贷通知汇总](../research/全国各省市烂尾楼停贷通知汇总.md)：2022年7月，发布在 wolai 的文档被审查
 
-[^as]: 《[我来wolai](https://apps.apple.com/cn/app/id1547972515)》, App Store.（参照 2026-12-29）
+[^as]: 《[我来wolai - AI驱动的高效协作](https://apps.apple.com/cn/app/id1547972515)》, App Store.（参照 2026-12-29）
 
 [^3749]: m102, 《[wolai 是不是在抄 notion？](https://www.v2ex.com/t/833749)》, V2EX, 2022-02-14.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220310082828/https://www.v2ex.com/t/833749)）
 
@@ -79,6 +82,6 @@ wolai 官方的解释是「有用户公开提交了非常反动且毫无逻辑�
 
 [^59312]: 知乎用户juRU2j, 《[「我来 wolai」是可以用了一辈子不用换的笔记软件吗？](https://www.zhihu.com/question/500054607/answer/2351859312)》, 知乎, 2022-02-17.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220726093039/https://www.zhihu.com/question/500054607/answer/2351859312)）
 
-[^9318]: 知乎用户, 《[「我来 wolai」是可以用了一辈子不用换的笔记软件吗？](https://www.zhihu.com/question/500054607/answer/2350931877)》, 知乎, 2022-02-16.（参照 2026-12-29, [Archive Today](https://archive.today/GpJwY)）
+[^9318]: 知乎用户, 《[「我来 wolai」是可以用了一辈子不用换的笔记软件吗？](https://www.zhihu.com/question/500054607/answer/2350931877)》, 知乎, 2022-02-16.（参照 2026-12-29, [Archive Today](https://archive.today/2023.09.15-111635/https://www.zhihu.com/question/500054607/answer/2350931877 "https://archive.today/GpJwY")）
 
-[^iaurl]: 《[疑似被拐女性-线索征集](https://www.wolai.com/rkoiAcEiV76SEBZsJSqqHe)》, 我来.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220211183954/https://www.wolai.com/rkoiAcEiV76SEBZsJSqqHe)）附言：只能看到标题和简介，正文没有加载出来。永久失效链接。
+[^iaurl]: 《[疑似被拐女性-线索征集](https://www.wolai.com/rkoiAcEiV76SEBZsJSqqHe)》, 我来.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220211183954/https://www.wolai.com/rkoiAcEiV76SEBZsJSqqHe)）附言：永久失效链接，存档只能看到标题和简介，正文没有加载出来。
