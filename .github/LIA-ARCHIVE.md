@@ -47,6 +47,8 @@ python3 scripts/archive/machine_lock.py browser -- 命令 参数…
 
 能用正式版 Chrome 就用 Chrome：脚本开无窗口的临时会话，需要登录时只读取那个网站的 Cookie，用完就关。Lia 的账号登录在 Chrome 里（知乎、NGA 等），不用再到别处登录。日志说「系统不让读取 Chrome 的文件」时，是 macOS 没有允许运行脚本的程序读取，重试、复制文件都没有用，也不要另找办法去读；要不要允许由 Lia 决定，在那之前先找不用登录的来源。NGA 的账号登录在 `bbs.nga.cn`，别的 NGA 域名都换成它。
 
+**V2EX 不用登录**：网页拦截脚本，`archive.py` 自动改用公开接口取主楼和全部回复，拼成单页文件存进 Zotero。两种网络存档都存不了它。
+
 **小红书不用 Lia 的账号**：它把第三方脚本当成违规，警告过账号。不读取、不复制它的 Cookie，也不在 `ggame-archive` 窗口里登录后用脚本打开。不登录看不到的就跳过。
 
 Chrome 不合适时才用 agent-browser 的 `ggame-archive` 会话：要用 Zotero Connector 或 SingleFile 扩展，以及无窗口的 Chrome 打不开网页、要 Lia 当面通过验证时。`ggame-archive` 会话启动时加载 `~/.agent-browser/extensions/` 里的 Zotero Connector 和 SingleFile。要登录才能看、或拦截脚本的网页，`archive.py` 先用无窗口的 Chrome 打开（先不带账号，被拦才带上那个网站的登录）；还读不到正文（例如 Cloudflare 验证页）就跳过原文，照样找旧快照。确实需要时先问 Lia，加 `--window` 才在这个窗口里打开，停在人机验证时发通知等人完成，再用 SingleFile 存成单个 HTML 文件，附进 Zotero 条目。
