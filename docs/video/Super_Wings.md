@@ -2,6 +2,9 @@
 title: 超级飞侠
 description: "奥飞娱乐与韩国 FunnyFlux 合制的儿童动画。2021年3月，因地图缺少藏南等地区、中秋节一集被指误导儿童，网民连番投诉后各平台下架，奥飞道歉，整改后 4月起陆续恢复播出。"
 date: "2026-12-26T19:32:09"
+banner:
+  scene: full-super-wings
+  aliases: [Super Wings, 乐迪]
 tags:
 - 动画
 - 地图

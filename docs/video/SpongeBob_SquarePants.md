@@ -3,6 +3,8 @@ title: 海绵宝宝
 description: "《海绵宝宝》央视只翻译到第八季就停止引进；哔哩哔哩和优酷用 2021 年的新许可证，片头海盗帽上的骷髅被清除，爱奇艺早期版本还留着。美国尼克儿童频道也撤下过两集，一集涉及偷内裤，一集撞上 COVID-19 疫情。"
 date: "2026-12-25T16:41:20"
 search_aliases: [SpongeBob SquarePants, 海綿寶寶]
+banner:
+  scene: full-spongebob
 tags:
 - 动画
 dateCreated: "2021-04-11T02:14:28"

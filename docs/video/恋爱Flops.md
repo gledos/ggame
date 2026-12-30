@@ -2,6 +2,8 @@
 title: "恋爱Flops"
 description: "动画《恋爱Flops》的伊莉雅，在官网和动画里来自保加利亚，漫画第 2 话却写成俄罗斯。有网友推测，制作方考虑到国际形势，临时改了国籍。动画在哔哩哔哩只有港澳台版。"
 date: "2026-12-25T16:54:38"
+banner:
+  scene: full-love-flops
 tags:
 - 动画
 search_aliases: [恋爱FLOPS, 恋愛フロップス, 戀愛FLOPS, LOVE FLOPS]
