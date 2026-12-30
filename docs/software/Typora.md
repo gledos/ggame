@@ -1,7 +1,7 @@
 ---
 title: Typora
 description: "所见即所得的 Markdown 编辑器。2021年11月 开始收费，付款页面把台湾、香港标识为国家，官方用 div 遮住。同年底，官网 typora.io 被 GFW 封锁，软件激活失败，官方后来开设中文站。"
-date: "2026-12-30T12:06:47"
+date: "2026-12-30T12:23:07"
 tags:
 - gfw
 dateCreated: "2022-03-19T10:44:33"
@@ -21,7 +21,7 @@ banner:
 > | 名称 | Typora |
 > | --- | --- |
 > | 开发者 | Abner Lee[^it] |
-> | 平台 | :material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS<br>:material-linux: Linux |
+> | 平台 | :material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS<br>:simple-linux: Linux |
 > | 类型 | Markdown 编辑器 |
 > | 官网 | <https://typora.io/><br><https://typoraio.cn/> |
 > | GFW 状态 | typora.io<br>[](https://en.greatfire.org/https/typora.io "GreatFire，2026-12-30 查询"){.gfw-blocked} blocked |
@@ -29,7 +29,7 @@ banner:
 > </div>
 
 Typora 是 Abner Lee 开发的 Markdown 编辑器，特点是所见即所得，编辑时直接显示排版后的效果。[^it]
-中文站的页脚署名是漆云（上海）科技有限公司。[^cn]
+它由大陆公司开发、发行，中文站的页脚署名是漆云（上海）科技有限公司。[^cn]
 
 2021年11月，Typora 结束长期的免费测试，推出 1.0 版并开始收费，售价 14.99 美元或 89 元人民币。[^it]
 
@@ -42,8 +42,9 @@ Typora 随后在 iframe 外面加了两个白色的 div，把台湾和香港的�
 
 ## 官网被封锁
 
-GreatFire 从 2021年12月3日 起，记录到大陆访问 typora.io 受到干扰。2026年10月 的检测结果仍是被封锁。[^gf]
-同一天，Typora 在 Twitter 说明了情况：
+2021年12月 月初，typora.io 被 [GFW](../censorship/技术/GFW.md) 封锁。
+GreatFire 从 2021年12月3日 起记录到干扰，2026年10月 的检测结果仍是被封锁。[^gf]
+2021年12月3日，Typora 在 Twitter 说明了情况：
 
 > [!quote]+ Typora 的推文[^1466]
 >
@@ -58,7 +59,8 @@ GreatFire 从 2021年12月3日 起，记录到大陆访问 typora.io 受到干�
 为了解决大陆用户的激活问题，1.0.3 版增加了「Typora 服务使用国内服务器」选项。[^if]
 官方的激活说明建议，连不上授权服务器的大陆用户打开这个选项。[^act]
 
-Typora 还开设了中文站 `typoraio.cn`，提供安装包下载和激活说明。[^cn]
+随后，Typora 创建了中文站 `typoraio.cn`，避免用户因官网被封锁而无法连接服务器。
+中文站提供安装包下载和激活说明。[^cn]
 
 [^logo]: *[Typora](https://typora.io/)*.（参照 2026-12-30）
 
@@ -66,7 +68,7 @@ Typora 还开设了中文站 `typoraio.cn`，提供安装包下载和激活说�
 
 [^cn]: 《[Typora 中文站](https://typoraio.cn/)》, Typora.（参照 2026-12-30）
 
-[^471]: 有木桑, 《[Typora 收费了，你还会继续选择使用它吗？](https://www.zhihu.com/question/501813614/answer/2247162125)》, 知乎, 2021-11-29.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220319124235/https://www.zhihu.com/question/501813614/answer/2247162125)）附言：截图没有存下来，文字没有写明是哪些地区。
+[^471]: 有木桑, 《[Typora 收费了，你还会继续选择使用它吗？](https://www.zhihu.com/question/501813614/answer/2247162125)》, 知乎, 2021-11-29.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220319124235/https://www.zhihu.com/question/501813614/answer/2247162125)）附言：原文只说用「两个div」遮住「那两个位置」，没有写明地区和颜色，截图没有存下来。
 
 [^gf]: *[Is https://typora.io blocked in mainland China?](https://en.greatfire.org/https/typora.io)*, GreatFire, 2026-10-20.（参照 2026-12-30）
 
