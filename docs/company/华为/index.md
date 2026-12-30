@@ -19,11 +19,11 @@ dateCreated: "2023-01-25T23:57:38"
 
 [^62835]: 无, 《[双十国庆 理性看待双十"国庆"](https://web.archive.org/web/20230810112253/https://www.beijing3g186.com/ls/62835.html)》, 186信息网, 2018-07-12. (参照 2023-08-10).
 
-![2011](https://web.archive.org/web/20200323073430_im/http://i.imgur.com/NHctYDR.jpg)
+![2011](https://media.gledos.science/ggame/company/华为/双十国庆_2011.jxl){ data-footnote="gaMAQ" }
 
-![2012](https://web.archive.org/web/20220930140439im_/https://cdn2.ettoday.net/images/1548/d1548751.jpg)
+![2012](https://media.gledos.science/ggame/company/华为/双十国庆_2012.jxl){ data-footnote="31024" }
 
-![2015](https://web.archive.org/web/20220930140439im_/https://cdn2.ettoday.net/images/1548/d1548750.jpg)
+![2015](https://media.gledos.science/ggame/company/华为/双十国庆_2015.jxl){ data-footnote="31024" }
 
 ## 下架 Androbench
 

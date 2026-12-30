@@ -326,7 +326,7 @@ people 即人物，一些人物、昵称或者一些组织。会被收录到此�
 
 [^1HcwM]: 《[\[中文口譯\]🔴6/2LIVE19:00黃仁勳主題演講全程直播！NVIDIA CEO Jensen Huang’s Keynote- AI人工智慧時代如何帶動全球新產業革命發展 COMPUTEX2024](https://www.youtube.com/watch?v=lp2xDN1HcwM&t=4580)》, (2024-06-02). 参照: 2024-06-05. [Online Video].
 
-![Graphics Delivery Network 支持区域地图](https://web.archive.org/web/20240602130204im_/https://media.nownews.com/nn_media/thumbnail/2024/06/1717332456855-ac1bc494e98440198d82b848055e46c2-640x359.webp?unShow=false&waterMark=false)
+![Graphics Delivery Network 支持区域地图](https://media.gledos.science/ggame/people/黄仁勋/GDN支持区域地图.webp){ data-footnote="40901" }
 
 算是有辱华之实，但没几个人来声讨 NVIDIA。[^40901][^63309][^30169] 即便有，也非常克制，比如网易号上的《黄仁勋访台言论踩红线，称台湾为“国家”，据称与赖清德愿景相同》。其中提到「有分析认为，这或许是英伟达在中国市场受打击后，黄仁勋宣泄情绪的一种方式。」[^39IG6]
 还有人说「黄仁勋言论是对我们的严重挑衅」，但评论里也没有人响应，反而说「感觉是只能冷处理了」。[^68092]

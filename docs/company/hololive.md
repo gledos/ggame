@@ -62,7 +62,7 @@ dateCreated: "2021-03-18T10:33:47"
 
 + [Re: [hololive] 白上吹雪中國炎上中 - 看板 C_Chat - 批踢踢實業坊](https://web.archive.org/web/20201013060345/https://www.ptt.cc/bbs/C_Chat/M.1602054635.A.98B.html)
 + [MZ的星期六梗圖 #59 滿滿原神、炎上、川普染病、雙十連假、異種舔馬的那週 (表篇) - mythz的創作 - 巴哈姆特](https://web.archive.org/web/20201013061046/https://home.gamer.com.tw/creationDetail.php?sn=4944409 "https://archive.is/iqWK5")
-+ ![字幕组的信件](https://web.archive.org/web/20201013061045if_/https://i.imgur.com/rKnFX3c.jpg)
++   ![字幕组的信件](https://media.gledos.science/ggame/company/hololive/字幕组的信件.jxl){ id="fnref:5A98B" data-footnote="5A98B" }
 
 [【每日翻车新闻搬运】590：白上吹雪你居然还敢和kson吃饭！拒绝与敌特分子划清界限？封杀！ - 新·品葱](https://web.archive.org/web/20201011130437/https://pincong.rocks/article/24859)
 
@@ -136,3 +136,5 @@ Diablo Immortal 是暴雪与网易共同拥有版权的游戏，[^DI_Rights] Bot
 [^DI_Rights]: © 2021 Blizzard Entertainment, Inc. and NetEase, Inc. All Rights Reserved. [Diablo® Immortal™](https://web.archive.org/web/20210609173056/https://diabloimmortal.com/en-us/)
 
 [^DI_AD]: [【αテスト版】Diablo Immortal / ディアブロ イモータル【獅白ぼたん/ホロライブ】 - YouTube](https://web.archive.org/web/20210614134821if_/https://www.youtube.com/watch?v=3_y3QpIDcks)
+
+[^5A98B]: zx126126987 (失敗人), 《[Re: [hololive] 白上吹雪中國炎上中](https://www.ptt.cc/bbs/C_Chat/M.1602054635.A.98B.html)》, 批踢踢實業坊／C_Chat, 2020-10-07.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20201013060345/https://www.ptt.cc/bbs/C_Chat/M.1602054635.A.98B.html)）附言：图片在 tom50512 次日的推文里。
