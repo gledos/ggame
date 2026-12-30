@@ -1,7 +1,7 @@
 ---
 title: Apple Watch
 description: "苹果公司的智能手表，在大陆的功能和宣传与其他地区不同：心电图到 2021年12月 才开放，指南针不显示坐标，2022 年彩虹表带的商店页面不提骄傲和 LGBTQ+，2024 年起新闻稿也不再出现 LGBTQ+。"
-date: "2026-12-30T18:48:31"
+date: "2026-12-30T19:03:12"
 banner:
   scene: full-apple-watch
 tags:
@@ -34,7 +34,7 @@ Apple Watch 是苹果公司的智能手表，2015年4月24日 在大陆、香港
 
 ## 心电图功能 { #心电图功能受限 }
 
-心电图功能（ECG）属于医疗器械，需要在各国分别获得批准，苹果公司才能开放。[^awe]
+心电图功能（ECG）属于医疗器械，需要在各国获得批准后才能使用。[^awe] 由于各地区的法律差异，这个功能需要向当地医疗部门提交证明。
 
 2018年9月，心电图功能随 Apple Watch Series 4 公布，先在美国推出。2019年3月，扩大到香港和 19 个欧洲国家。[^HE_F]
 
@@ -191,7 +191,7 @@ HUAWEI WATCH GT 2 Pro ECG款 的官网写着：「华为首款获得国家药品
 >
 > ILGA World is a worldwide federation committed to advancing the human rights of all people, regardless of their sexual orientations, gender identities, gender expressions, and sex characteristics. They have more than 1,700 member organizations from over 160 countries campaigning for the advancement of LGBTI human rights.
 
-台湾的商品页面里还有一张海报，写着「Apple 為各個維護 LGBTQ+ 權益的團體提供資金支持，並以此為傲」，[^MN6K3FE_1] 大陆的页面没有这张海报。[^MN6K3FE_2]
+台湾的商品页面里还有一张海报，写着「Apple 為各個維護 LGBTQ+ 權益的團體提供資金支持，並以此為傲」，[^MN6K3FE_1] 英语页面也有同样意思的海报，[^MN6K3FE_3] 大陆的页面没有。[^MN6K3FE_2]
 
 ### 历年的新闻稿
 
@@ -216,7 +216,8 @@ HUAWEI WATCH GT 2 Pro ECG款 的官网写着：「华为首款获得国家药品
 
 ## 钓鱼岛
 
-据 The Information 报道，2014 年或 2015 年初，国家测绘部门要求苹果地图把钓鱼岛显示得更大，监管部门还威胁说，如果不照办，就不批准首款 Apple Watch，[^times] 见 [苹果地图](苹果地图.md#钓鱼岛) 条目。
+The Information 根据苹果公司的内部文件报道，2014 年或 2015 年初，国家测绘部门要求苹果地图让钓鱼岛在用户缩小地图时仍然显得很大，
+监管部门还威胁说，如果不照办，就不批准首款 Apple Watch，[^times] 见 [苹果地图](苹果地图.md#钓鱼岛) 条目。
 
 ## 相关内容
 
