@@ -116,7 +116,7 @@ CSDN（Chinese Software Developer Network）即中国开发者网络，[^6700213
 
 [^K9BeG]: 风小锐, 《[吐槽一下CSDN的封停审查机制](https://blog.csdn.net/game_fengxiaorui/article/details/25007315)》, CSDN博客, 2014-05-04.（参照 2026-12-30, [Archive Today](https://archive.today/2022.05.21-041801/https://blog.csdn.net/game_fengxiaorui/article/details/25007315 "https://archive.today/K9BeG")）
 
-[^24748]: 《[在CSDN发博客需要审核？](https://bbs.csdn.net/topics/390824748)》, CSDN社区, 2014-07-01.（参照 2026-12-30）
+[^24748]: 《[在CSDN发博客需要审核？](https://bbs.csdn.net/topics/390824748)》, CSDN社区, 2014-07-01.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230074533/https://bbs.csdn.net/topics/390824748)）
 
 [^H6y32]: 杜瑞祺, 《[CSDN发表文章后老是待审核的原因](https://blog.csdn.net/duruiqi_fx/article/details/51975621)》, CSDN博客, 2016-07-21.（参照 2026-12-30, [Archive Today](https://archive.today/2022.05.21-044018/https://blog.csdn.net/duruiqi_fx/article/details/51975621 "https://archive.today/H6y32")）
 
