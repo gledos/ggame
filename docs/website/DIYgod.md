@@ -49,7 +49,7 @@ GreatFire 也从这一天开始有这个域名在大陆受到干扰的记录。[
 
 [^redirect]: 用 curl 访问 <https://diygod.me/>，返回 301，跳转到 <https://diygod.cc/>。（参照 2026-12-30）
 
-[^gfcc]: *[Is https://diygod.cc blocked in mainland China?](https://en.greatfire.org/https/diygod.cc)*, GreatFire, 2026-10-24.（参照 2026-12-30）
+[^gfcc]: *[Is https://diygod.cc blocked in mainland China?](https://en.greatfire.org/https/diygod.cc)*, GreatFire, 2026-10-24.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230073354/https://en.greatfire.org/https/diygod.cc)）
 
 [^leo]: 芋头Leohearts, 「[非知名博客 http://leohearts.com 在两天前也被封了443](https://twitter.com/leph1art5/status/1421448374214021121)」, Twitter, 2021-07-31.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210731135125/https://twitter.com/leph1art5/status/1421448374214021121)）
 
