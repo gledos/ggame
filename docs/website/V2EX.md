@@ -304,7 +304,7 @@ Livid 说，从 2021年4月11日 凌晨开始，V2EX 在大陆遭到 DNS 污染�
 此前在《给鲁炜和中国网信办的公开信》一帖里，GreatFire 也问过：「这个技术陈述事实的帖子都被删了？」[^gfvmp]
 2月19日，GreatFire 在 Twitter 问 Livid，登录 V2EX 账号后只显示空白，「是不是封号了？」[^29121]
 
-2015年2月27日，用户 vzch（KOL）说 GreatFire 删了头像，估计不会回来了。[^73289] GreatFire 可能是被气走的。
+2015年2月27日，用户 vzch（KOL）说 GreatFire 删了头像，估计不会回来了。[^73289] Lia 推测，GreatFire 可能是被气走的。
 Livid 回复：「GreatFire 的账号之前是被我屏蔽的。是我的问题。」他没有说明屏蔽的原因。[^73289]
 到 4月12日，GreatFire 的账号仍没有新的发言。[^gfvmp]
 
