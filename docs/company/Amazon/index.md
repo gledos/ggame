@@ -4,6 +4,8 @@ description: "概述亚马逊公司及其旗下产品，记录部分中国商家
 date: "2021-05-17T14:38:33"
 dateCreated: "2021-05-17T14:38:33"
 icon: fontawesome/brands/amazon
+banner:
+  scene: full-amazon
 ---
 
 ## 简介

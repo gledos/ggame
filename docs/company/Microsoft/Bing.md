@@ -3,6 +3,8 @@ title: Microsoft Bing
 description: "必应2009年6月上线后即出现简体中文审查，微软称系无意错误但未完全修复。条目记录GreatFire等机构的审查测试数据、多次关闭搜索建议天数及网络故障事件。"
 date: "2024-02-10T20:00:36"
 dateCreated: "2021-12-17T23:44:06"
+banner:
+  scene: full-microsoft-bing
 ---
 
 ## 简介

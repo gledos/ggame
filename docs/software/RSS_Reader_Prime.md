@@ -2,6 +2,8 @@
 title: RSS Reader Prime
 description: "RSS Reader Prime 是个人开发的 iOS 阅读器。它的前身 Reader 在 2018 年 12 月被 Apple 要求下架，Prime 又在 2020 年 3 月退出 App Store 大陆区。"
 date: "2026-12-23T17:50:15"
+banner:
+  scene: full-rss-reader-prime
 tags:
 - rss
 dateCreated: "2020-10-06T14:20:08"
