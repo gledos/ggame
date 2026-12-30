@@ -1,7 +1,7 @@
 ---
 title: "AcFun"
 description: "AcFun（A站）是首个中文弹幕网站，2015、2017 年都因无证经营被罚，2017 年的理由还包括内容违规，影视、时政、军事频道关闭。2021年4月 起动画先审后播，它买的新番大多不能按时上线。"
-date: "2026-12-30T15:32:52"
+date: "2026-12-30T15:37:09"
 dateCreated: "2023-06-14T18:13:07"
 banner:
   scene: full-acfun
@@ -103,6 +103,7 @@ AcFun 先借用土豆网的域名 acfun.tudou.com，[^sina2015] 直到 2016年9�
 有知乎用户在 6月28日 编辑的回答里说，《打了300年史莱姆》在其它网站已经播完 12 集，在 AcFun 仍是「即将上映」。[^zhihu]
 
 这名用户推测，送审新番需要网站自己持有视听节目许可证，而 AcFun 的许可证在母公司游艺星际名下，运营网站的北京弹幕网络科技有限公司没有，所以无法送审。[^zhihu]
+另一名用户不同意，说「A站一直有证」，新番没有上线是「被审核卡惨了」。[^zhihu2]
 
 萌娘百科的条目说，因为快手运营层的原因，AcFun 已经停止购买新的番剧，已经购买并确定播放的 2021 年四月和七月新番，在 2023 年全部更新完。[^moegirl]
 2026年5月，IT之家转述「差评君」对离职员工的采访，说 AcFun 在 2025 年的日活跃用户只有 10 万出头。文章还说，审核部门要求新番必须先审后播，成了「压死A站的最后一根稻草」。[^ithome]
@@ -154,6 +155,8 @@ AcFun 先借用土豆网的域名 acfun.tudou.com，[^sina2015] 直到 2016年9�
 [^huxiu]: 张晓欣; 海德, 《[动荡的四月新番：“先审后播”不再是“狼来了”](https://www.huxiu.com/article/423716.html)》, 次元研究, 虎嗅, 2021-04-24.（参照 2022-12-24, [Internet Archive](https://web.archive.org/web/20221224112902/https://www.huxiu.com/article/423716.html)）
 
 [^zhihu]: 《[为什么acfun的4月番剧几乎一个都没更新？](https://www.zhihu.com/question/468001063)》, 知乎.（参照 2022-04-16, [Internet Archive](https://web.archive.org/web/20220416130252/https://www.zhihu.com/question/468001063)）附言：用户佐侑的回答，编辑于 2021-06-28。
+
+[^zhihu2]: Antares, 《[为什么acfun的4月番剧几乎一个都没更新？](https://www.zhihu.com/question/468001063/answer/1964959736)》, 知乎, 2021-06-27.（参照 2026-12-29）
 
 [^moegirl]: 《[AcFun](https://zh.moegirl.org.cn/AcFun)》, 萌娘百科.（参照 2026-12-29）
 
