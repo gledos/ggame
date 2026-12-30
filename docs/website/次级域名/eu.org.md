@@ -1,7 +1,7 @@
 ---
 title: eu.org
 description: "eu.org 是免费提供子域名的网站，与欧盟无关。2015年12月 月初 左右起，子域名的 HTTP 连接在大陆被封锁，要用 HTTPS 访问。2024年3月27日，HTTPS 连接被阻断，HTTP 则能访问，同年 4 月解封。"
-date: "2026-12-30T15:20:12"
+date: "2026-12-30T16:57:49"
 dateCreated: "2022-01-29T21:51:34"
 banner:
   scene: full-eu-org
@@ -71,9 +71,9 @@ GreatFire 测试过的 `eu.org` 网址结果不一，有的被封锁，有的时
 
 [^22795]: podel, 《[发现一种新的干扰方式?](https://www.v2ex.com/t/522795)》, V2EX, 2018-12-31.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20190415090542/https://www.v2ex.com/t/522795)）
 
-[^x1351]: rkygogo, 《[eu.org被移动封杀！是否有解？](https://github.com/XTLS/Xray-core/issues/1351)》, GitHub／XTLS/Xray-core, 2022-11-19.（参照 2026-12-30）
+[^x1351]: rkygogo, 《[eu.org被移动封杀！是否有解？](https://github.com/XTLS/Xray-core/issues/1351)》, GitHub／XTLS/Xray-core, 2022-11-19.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20250530100322/https://github.com/XTLS/Xray-core/issues/1351)）
 
-[^x2707]: lelegaga, 《[最近一些观察，目前在自己VPS搭建了两个协议分别是 vless+vison+tls和vless+vision+reality](https://github.com/XTLS/Xray-core/issues/2707)》, GitHub／XTLS/Xray-core, 2023-11-09.（参照 2026-12-30）
+[^x2707]: lelegaga, 《[最近一些观察，目前在自己VPS搭建了两个协议分别是 vless+vison+tls和vless+vision+reality](https://github.com/XTLS/Xray-core/issues/2707)》, GitHub／XTLS/Xray-core, 2023-11-09.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230073904/https://github.com/XTLS/Xray-core/issues/2707)）
 
 [^xh545]: VPS信号旗播报, 《[免费域名eu.org的TLS连接被阻断](https://t.me/vps_xhq/545)》, Telegram, 2024-03-27.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240329005923/https://t.me/s/vps_xhq/545)）
 
@@ -83,4 +83,4 @@ GreatFire 测试过的 `eu.org` 网址结果不一，有的被封锁，有的时
 
 [^v2jf]: AlphaTauriHonda, 《[Cloudflare 测速的 SNI 解封了 https://speed.cloudflare.com](https://www.v2ex.com/t/1033577)》, V2EX, 2024-04-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240523193342/https://www.v2ex.com/t/1033577)）
 
-[^gf]: *[Is https://eu.org blocked in mainland China?](https://en.greatfire.org/https/eu.org)*, GreatFire.（参照 2026-12-30）
+[^gf]: *[Is https://eu.org blocked in mainland China?](https://en.greatfire.org/https/eu.org)*, GreatFire.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230074129/https://en.greatfire.org/https/eu.org)）
