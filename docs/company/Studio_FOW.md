@@ -1,7 +1,7 @@
 ---
 title: Studio FOW
-description: "制作成人 3D 动画的团队，据称收到过暴雪的停止侵权函。2018 年，Patreon 以美化性暴力为由永久封禁其页面；2020年11月，团队把游戏首段实机演示交给 YouTube 主播 Arch，招来大量反对。"
-date: "2026-12-30T19:02:52"
+description: "制作成人 3D 动画的团队，据称收到过暴雪的停止侵权函。2018 年，Patreon 以美化性暴力为由永久封禁其页面；2020年11月，团队把游戏首段实机演示交给有争议的 YouTube 主播 Arch，招来大量反对和抵制。"
+date: "2026-12-30T19:46:25"
 search_aliases: [StudioFOW, FOW Interactive, 马头社]
 dateCreated: "2021-11-11T20:40:21"
 banner:
@@ -29,11 +29,13 @@ Studio FOW 是制作成人 3D 动画的团队，2014 年开始制片，不少作
 ## 不制作暴雪的同人作品
 
 2016年5月23日，Kotaku 报道，Studio FOW 据称在 2015 年收到过暴雪的停止侵权函，涉及一个《魔兽世界》题材的项目。
-Kotaku 说，因为这件事，Studio FOW 没有急着制作《[守望先锋](../game/守望先锋.md)》的色情动画。团队在 Tumblr 上说，不想再跟律师争论一遍，向期待这类作品的人说了抱歉。[^45]
+因为这件事，Studio FOW 不会制作《[守望先锋](../game/守望先锋.md)》的同人作品。Kotaku 的说法是，Studio FOW 没有急着制作《守望先锋》的色情动画。团队在 Tumblr 上说，不想再跟律师争论一遍，向期待这类作品的人说了抱歉。[^45]
 
 ## 被 Patreon 封禁
 
-2018年10月15日，有 Reddit 用户说，Studio FOW 在众筹平台 [Patreon](../website/Patreon.md) 的页面停用，显示正在审查，赞助者都收到了告别信。
+2018年10月，Studio FOW 因为制作了关于「兽交」的作品，上传到 [Patreon](../website/Patreon.md)，违反网站的社区准则，被 Patreon 封禁。
+
+10月15日，有 Reddit 用户说，Studio FOW 在众筹平台 Patreon 的页面停用，显示正在审查，赞助者都收到了告别信。
 11月27日，另一名用户在同一帖里贴出告别信。信末署名 DC，说 Patreon 发邮件通知，将永久关闭他们的页面。
 信里说，前两年 Patreon 还给他们颁过奖；Patreon 四年来从他们的收入里抽走了 20 多万美元，如今拿这些钱养一个封禁创作者的审核团队，所以他们不会申诉。
 信里还说，Patreon 在邮件里提到正在监视他们的网上活动，所以不会改名重开；他们正在筹备自己的平台，预计年底前后启用，供支持者直接赞助。[^9o6pme]
@@ -52,17 +54,17 @@ Patreon 则回应 PC Gamer，Studio FOW 违反了社区准则，准则不允许�
 ## 把首段实机演示交给 Arch
 
 <span id="邀请-arch-做游戏的首次实况直播"></span>
-2020年11月28日，玩家发现 Studio FOW 把 Subverse 的首段实机演示独家交给 YouTube 主播 [Arch](../people/Arch.md) 发布。[^sguf][^acktracked]
+2020年11月28日，玩家发现 Studio FOW 把 Subverse 的首段实机演示独家交给有争议的 YouTube 主播 [Arch](../people/Arch.md) 发布。[^sguf][^acktracked]
 Arch 原名 Arch Warhammer，主要做《战锤》视频。《战锤》的版权方 Games Workshop 曾要求 Arch 去掉频道名里的「Warhammer」。2020 年，《战舰世界》的开发商 Wargaming 也终止了与 Arch 的合作，说 Games Workshop 特别警告过他们不要与 Arch 合作，他们同意了。[^acktracked][^rarch]
 PC Gamer 列举了 Arch 以往针对黑人、亚洲人和吉普赛人的歧视言论。Arch 说这些话是自己的幽默，并对 PC Gamer 说，种族主义很荒谬，所以适合拿来开玩笑。[^acktracked]
 
-视频贴到 Reddit 的 r/Games 版后，招来大量反对，版主说以后会自动删除这位主播的内容。[^acktracked]
+视频贴到 Reddit 的 r/Games 版后，招来大量反对，版主说以后会自动删除这位主播的内容。[^acktracked] 许多人抵制了这次合作。
 同一天（北京时间 29日 凌晨），r/subverse 版也有人发帖，说 Arch 是出了名的种族主义者，质问 Studio FOW 为什么与其来往。[^k2uji2]
 
 社区经理 FOWChan 先在 Discord 上说，团队事前不知道 Arch 发表过种族主义和其他有争议的言论，没有充分了解其背景，这是一个错误，[^acktracked][^rarch] 并宣布终止与 Arch 的合作。
 有 Reddit 用户转述别人的评论说，Studio FOW 立刻与 Arch 断绝了关系；另一人回复，声明后来删了，双方仍在合作。[^k2uji2]
 
-第一条声明很快被删除，换成了另一条，为仓促卷入政治争论道歉，说此前突然被不同政治团体的帖子淹没，无意冒犯 Arch 的粉丝，对 Arch 个人没有意见，Subverse 没有政治立场。Discord 上的第二条后来也被删除，[^acktracked][^rarch] r/subverse 版的置顶评论里留有全文。[^k2uji2]
+第一条声明很快被删除，换成了另一条，为仓促卷入政治争论道歉，说此前突然被不同政治团体的帖子淹没，无意冒犯 Arch 的粉丝，对 Arch 个人没有意见。声明称这次合作与政治无关，只是想请 Arch 展示一段玩法，Subverse 没有政治立场。Discord 上的第二条后来也被删除，[^acktracked][^rarch] r/subverse 版的置顶评论里留有全文。[^k2uji2]
 
 12月1日，首席技术官 Tibor 在 Kickstarter 上再次道歉，[^efund] 说自己放任互相矛盾的消息发布出去，愿意承担全部责任，以后由团队自己制作宣传片。
 PC Gamer 说，这等于不再让 Arch 或其他外人参与宣传，只是没有提到 Arch 的名字。[^acktracked]
