@@ -1,7 +1,7 @@
 ---
 title: 我来(wolai)
 description: "模仿 Notion 的云端笔记软件。2022年2月，有用户称笔记被删、账号被封且不予退款，创始人称封号是因为上传色情图片。同月，它协助开通的「疑似被拐女性-线索征集」网站仅一天就收到网信办通知，随后关闭。"
-date: "2026-12-30T13:18:37"
+date: "2026-12-30T13:22:58"
 search_aliases: [wolai, 我来笔记, 疑似被拐女性线索征集]
 dateCreated: "2022-04-02T21:55:57"
 banner:
@@ -73,7 +73,7 @@ wolai 官方的解释是「有用户公开提交了非常反动且毫无逻辑�
 
 [^3749]: m102, 《[wolai 是不是在抄 notion？](https://www.v2ex.com/t/833749)》, V2EX, 2022-02-14.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220310082828/https://www.v2ex.com/t/833749)）
 
-[^9252]: 嫣兰飞雪, 《[「我来 wolai」是可以用了一辈子不用换的笔记软件吗？](https://www.zhihu.com/question/500054607/answer/2347925279)》, 知乎, 2022-02-14.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220330052507/https://www.zhihu.com/question/500054607/answer/2347925279)）
+[^9252]: 嫣兰飞雪, 《[「我来 wolai」是可以用了一辈子不用换的笔记软件吗？](https://www.zhihu.com/question/500054607/answer/2347925279)》, 知乎, 2022-02-14.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220330052507/https://www.zhihu.com/question/500054607/answer/2347925279)）附言：存档的回答里没有提到数据下载。
 
 [^99810]: 知乎用户, 《[「我来 wolai」是可以用了一辈子不用换的笔记软件吗？](https://www.zhihu.com/question/500054607/answer/2348899810)》, 知乎, 2022-02-15.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220217052219/https://www.zhihu.com/question/500054607/answer/2348899810)）
 

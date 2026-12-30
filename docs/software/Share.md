@@ -1,7 +1,7 @@
 ---
 title: Share
 description: "Android 平台的第三方新浪微博客户端，没有广告。2021年7月9日，开发者称「因为一些不可抗拒因素」停止维护，软件从应用市场下架，付费没有到期的用户可以申请退款。"
-date: "2026-12-30T12:20:20"
+date: "2026-12-30T13:24:43"
 tags:
 - 新浪微博
 search_aliases: [Share微博客户端, 微博第三方客户端]
@@ -74,6 +74,6 @@ Share 是 Android 平台的第三方新浪微博客户端，支持转发、评�
 
 [^kcgt0]: stimw, 《[Share 微博客户端停止维护，被迫下架](https://www.v2ex.com/t/788586)》, V2EX, 2021-07-09.（参照 2026-12-29, [Archive Today](https://archive.today/2021.07.10-031712/https://webcache.googleusercontent.com/search?q=cache:mtRmaH3VK3AJ:https://www.v2ex.com/t/788586 "https://archive.today/kcgt0")）附言：存档的是 Google 网页缓存。
 
-[^90413]: mikiko, 《[大家有没有推荐的安卓的第三方微博客户端](https://www.v2ex.com/t/790413)》, V2EX, 2021-07-19.（参照 2026-12-29）
+[^90413]: mikiko, 《[大家有没有推荐的安卓的第三方微博客户端](https://www.v2ex.com/t/790413)》, V2EX, 2021-07-19.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210924203015/https://www.v2ex.com/t/790413)）
 
 [^79299]: 化学心情下2, 《[Mac 上的第三方微博客户端，Maipo 更新 4.1 版本](https://sspai.com/post/79299)》, 少数派, 2023-04-14.（参照 2026-12-29）

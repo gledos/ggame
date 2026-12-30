@@ -1,7 +1,7 @@
 ---
 title: Everything
 description: "Windows 文件搜索工具。2022年9月，有大陆用户更新时下载到木马 WinDealer，绿盟科技认为是黑客组织 LuoYu 劫持了未加密的更新请求，这篇分析文章随后被删除。"
-date: "2026-12-30T13:18:37"
+date: "2026-12-30T13:24:43"
 tags:
 - 微信公众号
 dateCreated: "2022-09-18T14:22:42"
@@ -47,7 +47,7 @@ KomeijiSatori 查过 DNS 的结果，没有发现问题，觉得可能是运营�
 同在湛江联通的另一名用户和一名四川移动用户都没有遇到劫持。[^878475]
 
 9月8日，开发者在官方论坛确认，中间人攻击会让 Everything 报告有新版本，用户可能因此下载到恶意软件。据开发者了解，这种情况似乎只出现在被劫持的网络，大多在大陆。
-开发者还说，较新的英文版本来就用加密连接打开下载页，更新和下载的链接不受影响。[^vtf]
+开发者起初说，较新的英文版用加密连接打开下载页，不受影响，后来改为 1.4.1.1019 和更早的版本用的都是不加密的连接。[^vtf]
 同一天发布的 1.4.1.1020 版改用加密连接打开下载页，10月3日 发布的 1.4.1.1021 版改用加密连接检查更新。[^vth]
 
 ## WinDealer 木马
@@ -82,7 +82,7 @@ WinDealer 是木马的名称，使用它的是黑客组织 LuoYu（蠃鱼），�
 
 [^878475]: KomeijiSatori, 《[Everything 更新服务疑被劫持](https://www.v2ex.com/t/878475)》, V2EX, 2022-09-07.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220917045453/https://www.v2ex.com/t/878475)）附言：[9月8日 的快照](https://web.archive.org/web/20220908114128/https://v2ex.com/t/878475) 里还没有 9月16日 的回复。
 
-[^vtf]: void, *[Everything update service suspected of being hijacked](https://www.voidtools.com/forum/viewtopic.php?t=11996)*, voidtools forum, 2022-09-08.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230050011/https://www.voidtools.com/forum/viewtopic.php?t=11996)）
+[^vtf]: void, *[Everything update service suspected of being hijacked](https://www.voidtools.com/forum/viewtopic.php?t=11996)*, voidtools forum, 2022-09-08.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230050011/https://www.voidtools.com/forum/viewtopic.php?t=11996)）附言：开发者后来改过这个帖子，[9月8日 的快照](https://web.archive.org/web/20220908064848/https://www.voidtools.com/forum/viewtopic.php?t=11996) 是修改前的内容。
 
 [^b2irp]: NS-CERT, 《[【安全事件】针对Everything更新劫持的APT攻击事件解析](https://mp.weixin.qq.com/s/30xXiia0USjyWeFv9Dvxmg)》, 微信公众号/绿盟科技CERT, 2022-09-14.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220914144648/https://mp.weixin.qq.com/s/30xXiia0USjyWeFv9Dvxmg), [Archive Today](https://archive.today/2022.09.14-145219/https://mp.weixin.qq.com/s/30xXiia0USjyWeFv9Dvxmg "https://archive.ph/b2irp")）附言：通告编号 NS-2022-0026。
 

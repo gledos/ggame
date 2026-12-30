@@ -1,7 +1,7 @@
 ---
 title: Eclipse
-description: "开源集成开发环境。2022年2月，有人提交支持龙芯 LoongArch64 的代码，有开发者以中国在联合国的投票和 LoongArch 的独立性为由投票反对。代码 3 月合入，但官方一直没有发布龙芯版。"
-date: "2026-12-30T13:11:43"
+description: "开源集成开发环境。2022年2月，龙芯中科的 fang yaling 提交支持 LoongArch64 的代码，有开发者以中国在联合国的投票和 LoongArch 的独立性为由投票反对。代码 3 月合入，但官方一直没有发布龙芯版。"
+date: "2026-12-30T13:22:58"
 dateCreated: "2022-03-08T17:02:18"
 banner:
   scene: full-eclipse-ide
