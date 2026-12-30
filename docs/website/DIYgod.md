@@ -45,7 +45,7 @@ GreatFire 也从这一天开始有这个域名在大陆受到干扰的记录。[
 
 [^diy]: DIYgod, 「[恭喜著名博客 http://diygod.me 喜提 GFW 认证](https://twitter.com/DIYgod/status/1421410263551467520)」, Twitter, 2021-07-31.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210731123231/https://twitter.com/DIYgod/status/1421410263551467520)）
 
-[^gfme]: *[Is https://diygod.me blocked in mainland China?](https://en.greatfire.org/https/diygod.me)*, GreatFire, 2026-10-20.（参照 2026-12-30）
+[^gfme]: *[Is https://diygod.me blocked in mainland China?](https://en.greatfire.org/https/diygod.me)*, GreatFire, 2026-10-20.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230075254/https://en.greatfire.org/https/diygod.me)）
 
 [^redirect]: 用 curl 访问 <https://diygod.me/>，返回 301，跳转到 <https://diygod.cc/>。（参照 2026-12-30）
 
