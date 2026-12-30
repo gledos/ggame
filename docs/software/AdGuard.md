@@ -63,7 +63,7 @@ adguard-dns.io 最近一次检测在 2026年6月，当时可以访问。同一�
 > +   [Firefox](Firefox.md#限制去广告的扩展)：2022 年起，大陆 IP 无法打开 AdGuard AdBlocker 等去广告扩展的页面。
 > +   *[AdGuard](https://en.wikipedia.org/wiki/AdGuard)*, Wikipedia.
 
-[^ag14]: Ekaterina Kachalova, *[Why is AdGuard not on Google Play?](https://adguard.com/en/blog/google-removes-adguard-android-app-google-play.html)*, AdGuard Blog, 2023-08-17.（参照 2026-12-30）
+[^ag14]: Ekaterina Kachalova, *[Why is AdGuard not on Google Play?](https://adguard.com/en/blog/google-removes-adguard-android-app-google-play.html)*, AdGuard Blog, 2023-08-17.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230045453/https://adguard.com/en/blog/adguard-google-play-removal.html)）
 
 [^home]: *[GitHub - AdguardTeam/AdGuardHome: Network-wide ads & trackers blocking DNS server](https://github.com/AdguardTeam/AdGuardHome)*, GitHub.（参照 2026-12-30）
 
@@ -73,4 +73,4 @@ adguard-dns.io 最近一次检测在 2026年6月，当时可以访问。同一�
 
 [^vpn]: *[Is https://adguard-vpn.com blocked in mainland China?](https://en.greatfire.org/https/adguard-vpn.com)*, GreatFire, 2026-10-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230045431/https://en.greatfire.org/https/adguard-vpn.com)）
 
-[^dns]: *[Is https://adguard-dns.io blocked in mainland China?](https://en.greatfire.org/https/adguard-dns.io)*, GreatFire, 2026-06-26.（参照 2026-12-30）
+[^dns]: *[Is https://adguard-dns.io blocked in mainland China?](https://en.greatfire.org/https/adguard-dns.io)*, GreatFire, 2026-06-26.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230045512/https://en.greatfire.org/https/adguard-dns.io)）

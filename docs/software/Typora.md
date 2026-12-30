@@ -66,15 +66,15 @@ GreatFire 从 2021年12月3日 起记录到干扰，2026年10月 的检测结果
 
 [^it]: 江离, 《[Markdown 编辑器 Typora 正式推出 1.0 版本，并开始收费](https://www.ithome.com/0/589/159.htm)》, IT之家, 2021-11-27.（参照 2026-12-30）
 
-[^cn]: 《[Typora 中文站](https://typoraio.cn/)》, Typora.（参照 2026-12-30）
+[^cn]: 《[Typora 中文站](https://typoraio.cn/)》, Typora.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261121164056/https://typoraio.cn/)）
 
 [^471]: 有木桑, 《[Typora 收费了，你还会继续选择使用它吗？](https://www.zhihu.com/question/501813614/answer/2247162125)》, 知乎, 2021-11-29.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220319124235/https://www.zhihu.com/question/501813614/answer/2247162125)）附言：原文只说用「两个div」遮住「那两个位置」，没有写明地区和颜色，截图没有存下来。
 
-[^gf]: *[Is https://typora.io blocked in mainland China?](https://en.greatfire.org/https/typora.io)*, GreatFire, 2026-10-20.（参照 2026-12-30）
+[^gf]: *[Is https://typora.io blocked in mainland China?](https://en.greatfire.org/https/typora.io)*, GreatFire, 2026-10-20.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230045759/https://en.greatfire.org/https/typora.io)）
 
 [^1466]: Typora, 《[2021年12月2日 23:06 PST](https://twitter.com/Typora/status/1466665114824626179)》, Twitter, 2021-12-03.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20211203071140/https://twitter.com/Typora/status/1466665114824626179)）
 
-[^plum]: 《[关于 Typora 收费这件事](https://plumz.me/archives/12909/)》, Plum's Blog, 2022-01-30.（参照 2026-12-30）
+[^plum]: 《[关于 Typora 收费这件事](https://plumz.me/archives/12909/)》, Plum's Blog, 2022-01-30.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220319030000/https://plumz.me/archives/12909/)）
 
 [^act]: *[Activate Typora](https://support.typora.io/activation/)*, Typora Support.（参照 2026-12-30）
 
