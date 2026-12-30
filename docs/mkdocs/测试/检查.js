@@ -55,6 +55,28 @@
       var t = (el.textContent || el.getAttribute("alt") || el.tagName).trim().replace(/\s+/g, " ");
       return "「" + (t.length > 14 ? t.slice(0, 14) + "…" : t) + "」";
     },
+    // 页尾的脚注面板绕开侧边栏（「环绕」「脚注」两页用）：旁边的条目不压到侧边栏外的那圈底色，过了侧边栏的铺满；
+    // 整块收窄（sidebar-narrow）时离侧边栏正好一圈底色
+    footnotes: function (report) {
+      var panel = tools.article.querySelector(":scope > .footnote");
+      var p = panel.getBoundingClientRect(), pad = px(getComputedStyle(panel).paddingRight), narrow = panel.classList.contains("sidebar-narrow");
+      var beside = Array.prototype.filter.call(tools.article.querySelectorAll(".inline.end"), function (sb) {
+        return getComputedStyle(sb).float !== "none" && tools.visible(sb) && sb.getBoundingClientRect().bottom > p.top;
+      });
+      var end = p.top;
+      beside.forEach(function (sb) {
+        var r = sb.getBoundingClientRect(), gap = tools.varPx(sb, "--gg-infobox-gap");
+        var zone = { left: r.left - gap, right: r.right, top: r.top - gap, bottom: r.bottom + gap };
+        end = Math.max(end, r.bottom + gap + tools.varPx(sb, "--gg-infobox-text"));
+        if (narrow && Math.abs(r.left - gap - p.right) > 1) report(panel, "收窄的脚注面板离侧边栏 " + Math.round(r.left - p.right) + "px，应为 " + Math.round(gap) + "px");
+        panel.querySelectorAll("li").forEach(function (li) { if (tools.hit(li.getBoundingClientRect(), zone)) report(li, "脚注压到侧边栏：" + tools.describe(li)); });
+      });
+      panel.querySelectorAll(":scope > ol > li").forEach(function (li) {
+        var r = li.getBoundingClientRect();
+        if ((narrow || r.top >= end) && Math.abs(p.right - pad - r.right) > 1) report(li, "脚注没有铺满：" + tools.describe(li));
+        if (narrow && r.top >= end + r.height) report(li, "已经过了侧边栏，脚注还是窄的：" + tools.describe(li));
+      });
+    },
     // 面板标题后面的说明，例如「宽窗口」
     note: function (text) { notes.push(text); }
   };

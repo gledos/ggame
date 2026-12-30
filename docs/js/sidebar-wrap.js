@@ -1,10 +1,12 @@
 // 侧边栏旁边的提示框默认绕开侧边栏排版（过了侧边栏后铺满整行）。
 // 但如果侧边栏下方的文字都很短、用不到右边让出来的宽度（包括文字在侧边栏旁边就结束的情况），
 // 绕排只会让框的右下角伸出去、空着一截。这时改为整块收窄（sidebar-narrow），框停在侧边栏左边。
+// 页尾的脚注面板（.footnote）也这样排，只是有一条排到了侧边栏下面就绕排，不看文字长短；
+// 侧边栏快到底了才开始的，直接排到侧边栏下面（sidebar-clear）。
 (function () {
   "use strict";
 
-  var BOXES = "details:not(.inline), .admonition:not(.inline)";
+  var BOXES = "details:not(.inline), .admonition:not(.inline), .footnote";
 
   // 只需判断有没有越过右边界。长表格里命中一次即可，不必测量其余单元格。
   function crossesLimit(box, y, limit) {
@@ -48,36 +50,57 @@
 
   function fit() {
     var list = groups();
+    var rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
     // 只恢复收窄的框。下方框的标题样式不影响它自己的顶边，回到侧边栏旁时再恢复。
     list.forEach(function (group) {
       group.boxes.forEach(function (box) {
         if (box.classList.contains("sidebar-narrow")) box.classList.remove("sidebar-narrow");
+        if (box.matches(".footnote.sidebar-clear")) box.classList.remove("sidebar-clear");
       });
     });
     list.forEach(function (group) {
       if (!group.boxes.length) {
-        group.sidebars.forEach(function (sidebar) { sidebar.style.removeProperty("--gg-corner-top"); });
+        group.sidebars.forEach(function (sidebar) {
+          ["--gg-corner-top", "--gg-corner-start", "--gg-corner-end"].forEach(function (name) { sidebar.style.removeProperty(name); });
+        });
         return;
       }
-      var bottom = -Infinity, limit = Infinity;
+      var bottom = -Infinity, limit = Infinity, width = 0, room = 0, other = false;
+      var floating = getComputedStyle(group.sidebars[0]).float !== "none";
       group.sidebars.forEach(function (sidebar) {
         var rect = sidebar.getBoundingClientRect();
         bottom = Math.max(bottom, rect.bottom);
+        // 信息框以外的侧边栏（如活动海报）宽度不一样，收窄的框按实际宽度让开
+        width = Math.max(width, rect.width);
+        if (!sidebar.matches(".abstract")) other = true;
         // 侧边栏左边、留出间隔后的位置（= 侧边栏的左外边距，见 base.css 的 --gg-infobox-gap / --gg-infobox-text）
-        limit = Math.min(limit, rect.left - parseFloat(getComputedStyle(sidebar).marginLeft));
+        var style = getComputedStyle(sidebar);
+        limit = Math.min(limit, rect.left - parseFloat(style.marginLeft));
+        room = parseFloat(style.marginBottom);
       });
       // 下方的提示框只改变标题样式，读完这组的位置再一起写入。
       // 收窄会改变后续框的位置，仍须立即生效。
       var below = [], nested = [];
       group.boxes.forEach(function (box) {
         // 已经排到侧边栏底边以下：标题行不用再避开侧边栏（见 base.css 的 .sidebar-below）
-        if (box.getBoundingClientRect().top >= bottom) {
+        var top = box.getBoundingClientRect().top;
+        var footnotes = box.matches(".footnote");
+        // 侧边栏只剩约两行高、或者只剩下外边距时才开始的脚注面板，收窄或绕排都不划算，直接排到下面
+        if (floating && footnotes && top > bottom - 2 * rem && top < bottom + room) {
+          box.classList.add("sidebar-clear");
+          return;
+        }
+        if (top >= bottom) {
           if (!box.classList.contains("sidebar-below")) below.push(box);
           return;
         }
         if (box.classList.contains("sidebar-below")) box.classList.remove("sidebar-below");
         // 侧边栏下方的文字没超过侧边栏左边，说明右边的宽度没用上（多留 1px：浏览器缩放时位置有小数误差）
-        if (!crossesLimit(box, bottom, limit + 1)) box.classList.add("sidebar-narrow");
+        if (footnotes ? box.querySelector(":scope > ol > li:last-child").getBoundingClientRect().right <= limit + 1 : !crossesLimit(box, bottom, limit + 1)) {
+          box.classList.add("sidebar-narrow");
+          if (other) box.style.setProperty("--gg-infobox-width", width + "px");
+          else box.style.removeProperty("--gg-infobox-width");
+        }
         // 外框还在绕排时，内层标题可能已在侧边栏下方，只剩下外边距挡住箭头。
         else box.querySelectorAll("details:not(.inline)").forEach(function (inner) {
           nested.push([inner, inner.getBoundingClientRect().top >= bottom]);
@@ -88,14 +111,23 @@
       // 每个侧边栏左上的圆角补块放到它旁边第一个绕排提示框的顶边（见 base.css 的 --gg-corner-top）
       group.sidebars.forEach(function (sidebar) {
         var rect = sidebar.getBoundingClientRect();
-        var corner = 0;
+        var corner = 0, start = null, end = null;
         for (var i = 0; i < group.boxes.length; i++) {
           if (group.boxes[i].classList.contains("sidebar-narrow")) continue;
           var boxTop = group.boxes[i].getBoundingClientRect().top;
           if (boxTop >= rect.bottom) break;
-          if (boxTop > rect.top) { corner = boxTop - rect.top; break; }
+          if (!start) {
+            start = group.boxes[i];
+            if (boxTop > rect.top) corner = boxTop - rect.top;
+          }
+          end = group.boxes[i];
         }
         sidebar.style.setProperty("--gg-corner-top", corner + "px");
+        // 脚注面板的圆角比提示框大，补块跟着变
+        [["--gg-corner-start", start], ["--gg-corner-end", end]].forEach(function ([name, box]) {
+          if (box && box.matches(".footnote")) sidebar.style.setProperty(name, "var(--gg-radius-xl)");
+          else sidebar.style.removeProperty(name);
+        });
       });
     });
   }

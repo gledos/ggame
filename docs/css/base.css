@@ -141,7 +141,6 @@ rt {
 /* 元数据侧边栏本身：去掉提示框的彩色边框、图标和底色，只留很淡的底色区分正文。 */
 .md-typeset details.abstract.inline.end {
     border: none;
-    box-shadow: 0 0 0 var(--gg-infobox-gap) var(--md-default-bg-color);
     background-color: var(--gg-surface-container-low);
     border-radius: var(--gg-radius-callout);
     width: min(100%, var(--gg-infobox-width));
@@ -201,6 +200,7 @@ rt {
 .md-typeset details.inline.end {
     position: relative;
     z-index: 1;
+    box-shadow: 0 0 0 var(--gg-infobox-gap) var(--md-default-bg-color);
     clear: right;   /* 一页有几个侧边栏时上下排列，不并排 */
     margin-top: 0.3rem;   /* 与旁边提示框的顶部对齐 */
 }
@@ -227,32 +227,34 @@ rt {
 /* 提示框绕开侧边栏时，在两处转角补上圆角：
    ::before 在侧边栏左上方（提示框顶边碰到侧边栏的地方），
    ::after 在侧边栏右下方（提示框重新铺满整行的地方）。
-   用页面底色画出转角外侧的部分；旁边没有提示框时与页面底色相同，看不出来。 */
+   用页面底色画出转角外侧的部分；旁边没有提示框时与页面底色相同，看不出来。
+   绕排的是脚注面板时，圆角比提示框大，js/sidebar-wrap.js 换掉 --gg-corner-start、--gg-corner-end。 */
 .md-typeset details.inline.end::before,
 .md-typeset details.inline.end::after {
+    --corner: var(--gg-corner-start, var(--gg-radius-callout));
     content: "";
     position: absolute;
-    width: var(--gg-radius-callout);
-    height: var(--gg-radius-callout);
+    width: calc(var(--corner) + 1px);
+    height: calc(var(--corner) + 1px);
     pointer-events: none;
-    background: radial-gradient(circle var(--gg-radius-callout) at 0 100%, transparent 99%, var(--md-default-bg-color) 100%);
+    background: radial-gradient(circle var(--corner) at 0 100%, transparent 99%, var(--md-default-bg-color) 100%);
 }
 
-/* 各向外多盖 1px，遮住亚像素偏差留下的细线 */
+/* 各向外多盖 1px，遮住亚像素偏差留下的细线；再往侧边栏那边盖满一圈底色的宽度，
+   那圈底色的转角也是圆的，不盖满会漏出一个小三角 */
 /* 左上那块默认在侧边栏顶端；第一个绕排的提示框从侧边栏中间开始时（上面是收窄的提示框），
    js/sidebar-wrap.js 把 --gg-corner-top 设成它的顶边位置 */
 .md-typeset details.inline.end::before {
     top: calc(var(--gg-corner-top, 0px) - 1px);
-    left: calc(-1 * var(--gg-infobox-gap) - var(--gg-radius-callout));
-    width: calc(var(--gg-radius-callout) + 1px);
-    height: calc(var(--gg-radius-callout) + 1px);
+    left: calc(-1 * var(--gg-infobox-gap) - var(--corner));
+    width: calc(var(--corner) + var(--gg-infobox-gap));
 }
 
 .md-typeset details.inline.end::after {
-    top: calc(100% + var(--gg-infobox-gap) - 1px);
+    --corner: var(--gg-corner-end, var(--gg-radius-callout));
+    top: 100%;
     right: -1px;
-    width: calc(var(--gg-radius-callout) + 1px);
-    height: calc(var(--gg-radius-callout) + 1px);
+    height: calc(var(--gg-infobox-gap) + var(--corner));
 }
 
 /* 嵌在别的提示框里的侧边栏：旁边只有文字，没有要遮住的提示框，

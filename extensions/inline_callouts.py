@@ -4,6 +4,7 @@ from xml.etree.ElementTree import Element
 
 from markdown.extensions import Extension
 from markdown.treeprocessors import Treeprocessor
+from markdown.util import HTML_PLACEHOLDER_RE
 
 
 HEADER = re.compile(r"\[!([\w-]+) inline( end)?\]([+-]?)\s*(.*)")
@@ -97,41 +98,106 @@ class ContextNotes(Treeprocessor):
     """背景说明（> [!context]-）在宽屏浮在正文右侧，样式在 custom_admonitions.css。这里在构建时标好旁边的内容：
     - 标题里的「背景说明：」包进 span，宽屏收起时只显示要解释的词；
     - 相邻的说明框包进同一个 <div class="gg-context">，一起浮动、上下排列；
+    - 说明框写在段落后面、再往下没有文字可以环绕时（紧跟着标题、表格、代码块，或者到了末尾），挪到那一段前面；
     - 后面的提示框、表格加 data-context-beside（不用类名，主题的表格样式只认没有类名的表格），让出说明框的位置；
-    - 下一个标题加 data-context-clear，说明框不会伸进下一节。
+    - 下一个标题后面是文字时，说明框可以越过它，标题和文字照样环绕；后面是表格之类，或者那一节自己也有说明框、
+      信息框时，标题加 data-context-clear 排到说明框下面。最多越过一个标题。页尾的脚注面板也加，不和说明框并排；
     旁边有没有信息框要看实际高度，由 settings-init.html 的 ggPlaceContext 判断，有的话取消后两条。
     前面有信息框的加 data-near，没有脚本时按「旁边有信息框」排。"""
 
     PREFIX = "背景说明："
+    HEADINGS = ClearBeforeSidebar.HEADINGS
 
     def run(self, root):
         for parent in list(root.iter()):
-            group, near = None, False
-            for child in list(parent):
-                classes = (child.get("class") or "").split()
-                if child.tag == "details" and "context" in classes:
-                    self.label(child)
-                    if group is None or previous is not group:
-                        group = Element("div", {"class": "gg-context"})
-                        if near:
-                            group.set("data-near", "")
-                        parent.insert(list(parent).index(child), group)
-                        marking = True
-                    parent.remove(child)
-                    group.append(child)
-                    previous = group
-                    continue
+            if self.group(parent):
+                self.lift(parent)
+                self.mark(parent)
+
+    def group(self, parent):
+        """相邻的说明框包成一组，返回这一层有没有说明框。"""
+        group = previous = None
+        for child in list(parent):
+            if child.tag == "details" and "context" in (child.get("class") or "").split():
+                self.label(child)
+                if group is None or previous is not group:
+                    group = Element("div", {"class": "gg-context"})
+                    parent.insert(list(parent).index(child), group)
+                parent.remove(child)
+                group.append(child)
+                previous = group
+            else:
                 previous = child
-                if {"inline", "end"} <= set(classes):
-                    near, marking = True, False
-                elif child.tag in ClearBeforeSidebar.HEADINGS:
-                    if group is not None and marking:
-                        child.set("data-context-clear", "near" if group.get("data-near") is not None else "")
-                    marking = False
-                    if "sidebar-clear" in classes:
-                        near = False
-                elif group is not None and marking and child.tag in ("details", "table", "div"):
-                    child.set("data-context-beside", "near" if group.get("data-near") is not None else "")
+        return group is not None
+
+    def lift(self, parent):
+        for group in [child for child in parent if child.get("class") == "gg-context"]:
+            children = list(parent)
+            index = children.index(group)
+            following = children[index + 1] if index + 1 < len(children) else None
+            if following is not None and (self.is_text(following) or self.is_box(following)):
+                continue
+            if index and children[index - 1].tag == "p" and self.is_text(children[index - 1]):
+                parent.remove(group)
+                parent.insert(index - 1, group)
+
+    def mark(self, parent):
+        children = list(parent)
+        group, near, marking, crossed = None, False, False, False
+        for index, child in enumerate(children):
+            classes = (child.get("class") or "").split()
+            if classes == ["gg-context"]:
+                group, marking, crossed = child, True, False
+                if near:
+                    group.set("data-near", "")
+                continue
+            if {"inline", "end"} <= set(classes):
+                near, marking = True, False
+                continue
+            value = "near" if group is not None and group.get("data-near") is not None else ""
+            if child.tag in self.HEADINGS:
+                if marking:
+                    # 紧挨着的几级标题一起越过，不算两个
+                    adjacent = children[index - 1].tag in self.HEADINGS
+                    if (crossed and not adjacent) or not self.can_cross(children[index:]):
+                        child.set("data-context-clear", value)
+                        marking = False
+                    crossed = True
+                if "sidebar-clear" in classes:
+                    near = False
+            elif marking and child.get("class") == "footnote":
+                child.set("data-context-clear", value)
+                marking = False
+            elif marking and (child.tag == "table" or self.is_box(child)):
+                child.set("data-context-beside", value)
+
+    def can_cross(self, section):
+        """说明框能不能越过 section 开头的标题：标题后面先是文字，而且这一节自己没有说明框、信息框。"""
+        body = 0
+        while body < len(section) and section[body].tag in self.HEADINGS:
+            body += 1
+        if body == len(section) or not self.is_text(section[body]):
+            return False
+        for child in section[body:]:
+            if child.tag in self.HEADINGS:
+                break
+            classes = (child.get("class") or "").split()
+            if "gg-context" in classes or {"inline", "end"} <= set(classes):
+                return False
+        return True
+
+    @staticmethod
+    def is_box(element):
+        """提示框等能和说明框并排的块。页尾的脚注面板排到说明框下面，不算。"""
+        return element.tag in ("details", "div") and element.get("class") != "footnote"
+
+    @staticmethod
+    def is_text(element):
+        """能环绕说明框的段落和列表。只有图片的段落、代码块和原样写的 HTML（这时还是占位符）不算。"""
+        if element.tag in ("ul", "ol"):
+            return True
+        text = "".join(element.itertext()).strip()
+        return element.tag == "p" and bool(text) and not HTML_PLACEHOLDER_RE.fullmatch(text)
 
     def label(self, note):
         summary = note.find("summary")

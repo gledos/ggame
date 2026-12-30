@@ -38,7 +38,7 @@
   };
   // 说明框旁边有信息框时，留在信息框左边的正文栏里，不躲到信息框下面（样式见 css/custom_admonitions.css）。
   // 只看说明框前面的内容排到哪里，和它自己怎么排无关，所以结果不会来回变。
-  const onLeft = el => el.matches("table, .gg-beside, pre, .highlight, .md-typeset__scrollwrap, details, .admonition") || !!el.querySelector(":scope > img, :scope > a > img");
+  const onLeft = el => el.matches("table, .gg-beside, pre, .highlight, .md-typeset__scrollwrap, details, .admonition, .footnote") || !!el.querySelector(":scope > img, :scope > a > img");
   function placeOne(group, boxes) {
     const probe = document.createElement("div");
     group.before(probe);
@@ -53,7 +53,7 @@
     const after = [];
     for (let el = group.nextElementSibling; el && !el.matches(".gg-context, .inline.end"); el = el.nextElementSibling) {
       after.push(el);
-      if (/^H[1-6]$/.test(el.tagName)) break;
+      if (el.hasAttribute("data-context-clear")) break;  // 说明框最多排到这个标题或脚注前面
     }
     for (const el of after) for (const name of ["data-context-clear", "data-context-beside"]) {
       const mark = el.hasAttribute(name) ? el : el.querySelector(`:scope > * > table[${name}]`);

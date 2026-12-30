@@ -960,7 +960,9 @@ article details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-onl
 
 /* -------------------- 脚注 --------------------
    整块是浅灰底的大圆角面板；每条来源是一块白底的小面（MD3 Expressive 的分段列表），
-   编号放进小圆标里。存档链接（Internet Archive、Archive Today）和其它脚注链接一样，不另加样式。 */
+   编号放进小圆标里。存档链接（Internet Archive、Archive Today）和其它脚注链接一样，不另加样式。
+   条目比信息框短时，面板和提示框一样绕开信息框：每条脚注单独避让，信息框旁边的收窄，过了信息框的铺满整行；
+   整块都在信息框旁边时，由 js/sidebar-wrap.js 加 sidebar-narrow，整块收窄。 */
 
 .md-typeset .footnote {
     margin-top: var(--gg-space-section);
@@ -974,9 +976,7 @@ article details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-onl
 .md-typeset .footnote > hr { display: none; }
 
 .md-typeset .footnote > ol {
-    display: flex;
-    flex-direction: column;
-    gap: var(--gg-list-gap);
+    display: block;   /* 主题的 flow-root 会让整个列表一起避让，下面的几条也一直是窄的 */
     margin: 0;
     padding: 0;
     list-style: none;
@@ -984,6 +984,7 @@ article details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-onl
 }
 
 .md-typeset .footnote > ol > li {
+    display: flow-root;
     position: relative;
     margin: 0;
     padding: .3rem .6rem .3rem 1.95rem;
@@ -991,6 +992,10 @@ article details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-onl
     background: var(--md-default-bg-color);
     counter-increment: gg-fn;
 }
+
+.md-typeset .footnote > ol > li + li { margin-top: var(--gg-list-gap); }
+.md-typeset .footnote.sidebar-narrow { margin-right: calc(var(--gg-infobox-width) + var(--gg-infobox-gap)); }
+.md-typeset .footnote.sidebar-narrow > ol > li { display: block; }   /* 面板已经让开，条目不用再避让一次 */
 
 /* 两端的圆角 = 外面面板的圆角 − 面板的内边距，内外两条圆弧才同心 */
 .md-typeset .footnote > ol > li:first-child { border-top-left-radius: calc(var(--gg-radius-xl) - .5rem); border-top-right-radius: calc(var(--gg-radius-xl) - .5rem); }
