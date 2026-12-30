@@ -1,7 +1,7 @@
 ---
 title: Behance
 description: "Adobe 旗下的设计作品展示平台，2018年11月 测到在大陆被封锁。2022年8月 起，注册时地区填中国的账号登录后显示「您无权访问本产品」，有推特用户转述 Adobe 内部的说法，称与合规要求（内容审查）有关。"
-date: "2026-12-30T18:53:24"
+date: "2026-12-30T19:13:56"
 search_aliases: [Bēhance, 设计作品集, Behance 无权访问, Adobe 社区]
 dateCreated: "2022-08-17T06:45:46"
 icon: simple/behance
@@ -33,9 +33,11 @@ Behance 是展示和发现创意作品的平台，主要是设计师在用。200
 
 ## 被墙
 
-GreatFire 从 2012年5月 起检测 `behance.net`，到 2018年10月 都没有测到封锁，只是间或受干扰。2018年11月3日，`www.behance.net` 第一次测到封锁，之后的结果多数是封锁。[^gf][^gf0]
+GreatFire 从 2012年5月 起检测 `behance.net`，到 2018年10月 都没有测到封锁，只是有几次结果前后矛盾。2018年11月3日，`www.behance.net` 第一次测到封锁，之后的结果多数是封锁。[^gf][^gf0]
 同一天，设计师 SA九五二七 在 Dribbble 发布作品，标题是《Behance被墙了，追波也快了~》，「追波」指 Dribbble。[^5492644]
+11月4日，优设网发表文章《Behance 挂了，你还有这份设计网站清单…》，作者「你丫才美工」说，「在一个设计师不用上班的周六，我的电脑默默打不开 Behance 了」。[^uisdc]
 2019年8月19日，博主霜天说，设计师在大陆用不了 Google、Facebook 和 Pinterest，「而在现在又匆匆告别了Behance」。[^bowb]
+GreatFire 在 2019年5月 到 6 月有三次检测的结果前后矛盾。[^gf][^gf0] 两次被墙的消息之间，可能恢复过一段时间。
 2022年8月17日，用阿里云的检测平台测试，Behance 仍是被封锁的状态。[^al_d1][^gf]
 
 2026年12月30日，GreatFire 检测 `behance.net` 的结果仍是封锁。[^gf0]
@@ -43,14 +45,16 @@ GreatFire 从 2012年5月 起检测 `behance.net`，到 2018年10月 都没有�
 ## <span id="禁止大陆用户"></span>限制大陆账号登录
 
 2022年8月17日 零时左右，许多中文用户登录 Behance 后看到「您无权访问本产品」，看不了网站的内容，在微博和设计论坛上反映，也有人到 Behance 推特的回复里问。[^1559593084098269184][^121207471456][^sec]
+也有用户反馈「帐号无法登录」。
 新智元引用微博上的吐槽说，用户自己发的图，也只能以游客身份看。[^sec]
-同一篇报道说，受限的只有大陆账号，不包括香港和台湾；要继续用，只能新注册一个账号，地区选其它国家。报道时，Adobe 还没有正式回复。[^sec]
+同一篇报道说，被封禁的只有大陆账号，不包括香港和台湾；要继续用，只能新注册一个账号，地区选其它国家。报道时，Adobe 还没有正式回复。[^sec]
 优设网的问答里，用户杨少侠测试了自己的两个账号，认为与注册时填写的地区直接有关：填中国的不能用，填英国的不受影响。[^121207471456]
 
 ### <span id="adobe内部消息"></span>关于原因的说法
 
 2022年8月17日 13 时左右，推特用户「月球背面」说，自己和 Adobe 内部的朋友聊过：限制访问不是因为 Adobe 不重视大陆市场，反而是因为重视，要满足大陆的<ruby>合规要求<rp>(</rp><rt>内容审查</rt><rp>)</rp></ruby>；Behance 2019 年就开始限制大陆访问，只是现在更严格。[^7616]
-「月球背面」还说，2019 年的限制是因为香港的问题，Behance 上有很多相关作品；上面有世界各地的作品，必然有很多不符合大陆的要求，这些问题肯定会找到 Adobe 头上，除非另做一个严格审查的 Behance.CN，否则只能先限制访问。[^6112] 不过 GreatFire 在 2018年11月 就测到 `www.behance.net` 被封锁，比这名用户说的 2019 年早。[^gf]
+「月球背面」还说，2019 年的限制是因为香港的问题，Behance 上有很多相关作品，「近期的事件大家也清楚」；上面有世界各地的作品，必然有很多不符合大陆的要求，这些问题肯定会找到 Adobe 头上，除非另做一个严格审查的 Behance.CN，否则只能先限制访问。[^6112] 推文没有说 2019 年的限制和 GFW 封锁是不是一回事；GreatFire 在 2018年11月 已经测到 `www.behance.net` 被封锁。[^gf]
+「月球背面」认为，产品进入大陆市场就会有合规要求，Pinterest、Dribbble 肯定不会进入，基本没有被限制的风险。[^9312]
 有人问 Behance 算不算进入了大陆市场，「月球背面」回答：「Behance 是 Adobe 的，Adobe 进入国内市场了」。[^9312]
 新智元说，当时还无从得知具体原因，但很大可能是受了「大环境震荡」的影响。[^sec]
 
@@ -76,13 +80,15 @@ GreatFire 从 2012年5月 起检测 `behance.net`，到 2018年10月 都没有�
 
 [^5492644]: SA九五二七, 《[Behance被墙了，追波也快了~](https://dribbble.com/shots/5492644-Behance)》, Dribbble, 2018-11-03.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220816225344/https://dribbble.com/shots/5492644-Behance)）
 
+[^uisdc]: 你丫才美工, 《[Behance 挂了，你还有这份设计网站清单…](https://www.uisdc.com/design-website-list)》, 优设网, 2018-11-04.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20191120165322/https://www.uisdc.com/design-website-list)）
+
 [^bowb]: 霜天, 《[behance官网被墙](https://i5seo.com/behance-official-website-blocked.html)》, 长沙SEO霜天, 2019-08-19.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210303205725/https://i5seo.com/behance-official-website-blocked.html)）
 
 [^al_d1]: 「[www.behance.net](https://zijian.aliyun.com/detect/http/HTTP_PING-fdfb8a61aff9db99decd9d9de3ec2c28-1660688633151)」, 阿里云网站运维检测平台, 2022-08-16.（参照 2022-08-17, [Internet Archive](https://web.archive.org/web/20220816223131/https://zijian.aliyun.com/detect/http/HTTP_PING-fdfb8a61aff9db99decd9d9de3ec2c28-1660688633151)）
 
 [^1559593084098269184]: haha, 《[what？？？？](https://twitter.com/hahazwei/status/1559593084098269184)》, Twitter, 2022-08-17.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220816193222/https://twitter.com/hahazwei/status/1559593084098269184)）
 
-[^121207471456]: Roc, 《[大家的Behance账号被封禁了吗？显示无权访问本产品。](https://www.uisdc.com/talk/121207471456.html)》, 优设网UISDC, 2022-08-17.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220816230006/https://www.uisdc.com/talk/121207471456.html)）杨少侠的测试在回答里，存档没有收录。
+[^121207471456]: Roc, 《[大家的Behance账号被封禁了吗？显示无权访问本产品。](https://www.uisdc.com/talk/121207471456.html)》, 优设网UISDC, 2022-08-17.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220816230006/https://www.uisdc.com/talk/121207471456.html)）存档和现在的网页文本里都没有读到杨少侠的测试。
 
 [^sec]: Aeneas、好困, 《[Adobe突然查封中国账号，设计社区Behance无权访问](https://www.secrss.com/articles/46099)》, 安全内参（来源：新智元）, 2022-08-22.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220823162056/https://www.secrss.com/articles/46099)）
 
