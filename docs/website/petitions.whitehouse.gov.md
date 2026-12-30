@@ -1,7 +1,7 @@
 ---
 title: We the People
 description: "We the People 是美国白宫 2011 年推出的网上请愿平台。特朗普政府在 2017年12月 撤下网站，次月恢复；2021年1月20日 拜登就任当天，网址改为跳转到白宫首页，白宫当时没有说明原因。"
-date: "2026-12-30T18:56:37"
+date: "2026-12-30T19:25:19"
 dateCreated: "2021-01-24T10:00:03"
 banner:
   scene: full-we-the-people
@@ -41,6 +41,8 @@ We the People 是美国白宫的网上请愿平台，由奥巴马政府在 2011 
 >
 > All existing petitions and associated signatures have been preserved and will be available when the site is relaunched. Following the site's relaunch, petitions that have reached the required number of signatures will begin receiving responses.
 
+Lia 推测，这样类似于限制言论的做法可能对特朗普政府有利。
+
 一名白宫官员对美联社说，新平台每年可以节省 130 万美元。TechCrunch 说，这笔费用没有得到解释；2017年4月，特朗普政府曾公开考虑彻底关掉这个网站。
 随网站一起下线的，有 17 份在特朗普任内达到 10 万签名的请愿。[^tc]
 
@@ -52,6 +54,8 @@ We the People 是美国白宫的网上请愿平台，由奥巴马政府在 2011 
 
 2021年1月20日，拜登就任美国总统。美国东部时间当天 2 时 46 分，网站还能正常打开；[^on]
 到 12 时 48 分，网址已经用 HTTP 302 重定向到新的白宫首页。[^off]
+
+截至 2021年1月24日，没有查到详细报道或者新闻。Lia 推测，这样类似于限制言论的做法可能对拜登政府有利。
 
 2021年2月15日，反战网站 Antiwar.com 就网站下线一事说，公民失去了表达意见的重要工具。次日，罗恩·保罗研究所（Ron Paul Institute）说，必须让拜登撤回下线网站的决定。[^nw]
 2月17日，《新闻周刊》询问撤下网站的原因、以后是否恢复，白宫没有回应。[^nw]
