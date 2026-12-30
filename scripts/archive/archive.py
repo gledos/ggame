@@ -601,7 +601,7 @@ def main() -> None:
     parser.add_argument("--zotero-folder", help="Zotero 文件夹（ggame_mac 之下），默认按页面路径")
     parser.add_argument("--skip-at", action="store_true", help="不使用 archive.today")
     parser.add_argument("--fresh", action="store_true", help="不沿用旧快照，直接存新的（检测结果、首页等会变的网页）")
-    parser.add_argument("--wait", action="store_true", help="先等 Lia 通过 archive.today 的人机验证（最多 12 小时）再存，放在后台运行")
+    parser.add_argument("--wait", action="store_true", help="archive.today 停在人机验证时，先等 Lia 点完（最多 12 小时）再存，放在后台运行")
     parser.add_argument("--window", action="store_true", help="无窗口 Chrome 读不到正文时，改用 agent-browser 的窗口（会打断正在用电脑的人）")
     parser.add_argument("--no-qwen", action="store_true", help="这次不用本机 Qwen；eco 关着时本来就不用")
     parser.add_argument("--related", action="store_true", help="输出「相关链接」提示框里的一行，而不是脚注")

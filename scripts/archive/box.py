@@ -6,12 +6,13 @@ archive.today 不认无窗口的浏览器，用 Lia 平时的 Chrome 又会反�
 
     python3 scripts/archive/box.py build   安装或更新（约 1.2 GB，从 Debian 官方源下载）
     python3 scripts/archive/box.py start   启动，好让 Lia 打开虚拟屏幕
-    python3 scripts/archive/box.py wait    等 Lia 通过人机验证（最多 12 小时），不弹窗口
+    python3 scripts/archive/box.py wait    有停着的验证页时，等 Lia 点完（最多 12 小时），不弹窗口
     python3 scripts/archive/box.py stop    马上关掉（没人用满 10 分钟会自己关）
 """
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import re
@@ -71,8 +72,10 @@ def start() -> None:
 class BoxTab:
     """虚拟屏幕里的一个标签页，用完关掉。"""
 
+    def __init__(self, queue: bool = True) -> None:
+        self._lock = machine_lock("archive-today", slots=TABS) if queue else contextlib.nullcontext()
+
     def __enter__(self) -> BoxTab:
-        self._lock = machine_lock("archive-today", slots=TABS)
         self._lock.__enter__()
         try:
             start()
@@ -112,9 +115,6 @@ class BoxTab:
     def html(self) -> str:
         return self._ask("html")
 
-    def alone(self) -> None:
-        self._ask("alone")
-
     def keep(self) -> None:
         """停在验证页，留着等 Lia。"""
         self._ask("keep")
@@ -125,23 +125,32 @@ def is_captcha(url: str, title: str) -> bool:
     return "/wip/" not in url and (title == urllib.parse.urlsplit(url).hostname or bool(re.match("Just a moment|请稍候", title)))
 
 
+def browser(path: str) -> str:
+    return docker("exec", NAME, "curl", "-sf", "-m", "10", f"http://127.0.0.1:9222/json/{path}")
+
+
+def show_captcha() -> bool:
+    """有没有停在验证页的标签页。有就翻到最前面，Lia 一打开虚拟屏幕就看得到。"""
+    stuck = [page["id"] for page in json.loads(browser("list")) if page["type"] == "page" and is_captcha(page["url"], page["title"])]
+    if stuck:
+        browser(f"activate/{stuck[0]}")
+    return bool(stuck)
+
+
 def wait(hours: float = 12) -> None:
-    """等到不再要求人机验证。已经通过的马上返回。"""
-    with BoxTab() as tab:
-        tab.open(f"{HOME}submit/")  # 首页和 newest/ 不要验证，测不出来；不带网址就不会提交
-        deadline, last, told = time.time() + hours * 3600, None, False
+    """有标签页停在人机验证时，等 Lia 点完。没有就返回：要不要验证，提交具体网址时才知道，另开一页试不出来。"""
+    with BoxTab(queue=False) as tab:  # 开着一页，等的时候虚拟屏幕才不会自己关掉
+        tab.state()  # 刚启动时等浏览器就绪
+        deadline, told, clear = time.time() + hours * 3600, False, 0
         while time.time() < deadline:
-            time.sleep(2)
-            now = loading, url, title = tab.state()
-            steady, last = now == last, now
-            if loading or url == "about:blank" or not steady:
-                continue
-            if not is_captcha(url, title):
+            if show_captcha():
+                clear = 0
+                if not told:
+                    print(f"等 Lia 在 {SCREEN} 里通过人机验证……", file=sys.stderr, flush=True)
+                    told = True
+            elif (clear := clear + 1) == 3:  # 点完会跳转，连着三次都没有才算通过
                 return
-            if not told:
-                tab.alone()
-                print(f"等 Lia 在 {SCREEN} 里通过人机验证……", file=sys.stderr, flush=True)
-                told = True
+            time.sleep(2 if clear else 10)
     raise BoxError(f"等了 {hours:.0f} 小时还没有通过人机验证")
 
 

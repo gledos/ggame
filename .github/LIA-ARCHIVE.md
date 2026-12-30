@@ -55,7 +55,7 @@ Chrome 不合适时才用 agent-browser 的 `ggame-archive` 会话：要用 Zote
 
 **虚拟屏幕**：archive.today 不认无窗口的浏览器，所以在 OrbStack 里开一个普通的有窗口 Chromium，Mac 上看不到它的窗口。不作任何伪装，里面没有账号。第一次用，或改过 `scripts/archive/box/` 之后，运行 `python3 scripts/archive/box.py build`（约 1.2 GB，下载前先问 Lia）。平时由 `archive.py` 自动启动，没人用满 10 分钟自己关掉。
 
-archive.today 要人机验证时，脚本不写脚注，以退出码 3 结束，批量存档时其它来源照常存完。这时会话做两件事：在对话里请 Lia 用平时的浏览器打开 <http://127.0.0.1:6080/vnc_lite.html> 点一次验证；同时把原来的命令加 `--wait` 放进后台重跑（`batch.py` 写在最前面）。它安静地等，最多 12 小时，Lia 一通过就自动接着存。验证记录会留着，但多久过期由 archive.today 决定。
+archive.today 要人机验证时，脚本不写脚注，以退出码 3 结束，批量存档时其它来源照常存完。这时会话做两件事：在对话里请 Lia 用平时的浏览器打开 <http://127.0.0.1:6080/vnc_lite.html> 点一次验证；同时把原来的命令加 `--wait` 放进后台重跑（`batch.py` 写在最前面）。虚拟屏幕里停着验证页时，它安静地等，最多 12 小时，Lia 一通过就自动接着存；没有停着的就直接开始，因为要不要验证，提交具体网址时才知道。`batch.py` 中途又遇到验证会接着等，只重跑停下的，最多等五次。验证记录会留着，但多久过期由 archive.today 决定。
 
 Internet Archive 对假装浏览器的程序一律回 503，下载它的快照要如实写程序标识，`archive.py` 已经这样做。手写脚本时不要用浏览器的 User-Agent。
 

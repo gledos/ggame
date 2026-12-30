@@ -4,6 +4,8 @@
 # ///
 """离线运行：uv run scripts/archive/test_at_box.py"""
 import contextlib
+import io
+import json
 import subprocess
 import tempfile
 import unittest
@@ -97,14 +99,45 @@ class ArchiveToday(unittest.TestCase):
         self.assertEqual(self.tab.kept, 1)
         self.remember.assert_not_called()
 
-    def test_wait_ends_when_lia_passes(self):
-        class Tab(FakeTab):
-            alone = FakeTab.keep
-        tab = Tab([(HOME + "newest/x", "archive.ph", ""), (HOME + "20260101/x", "Wikipedia", "")])
-        with patch.object(box, "BoxTab", return_value=tab), patch.object(box.time, "sleep"), contextlib.redirect_stderr(None):
+    def wait(self, *lists):
+        """依次给出浏览器的标签页列表，返回翻到前面的标签页和打印的话。"""
+        lists, shown, err = list(lists), [], io.StringIO()
+
+        def docker(*args):
+            path = args[-1].partition("/json/")[2]
+            if path == "list":
+                return json.dumps([{"id": str(n), "type": "page", "url": url, "title": title}
+                                   for n, (url, title) in enumerate(lists.pop(0))])
+            shown.append(path)
+        with patch.object(box, "BoxTab", return_value=FakeTab([(HOME, "", "")])) as tab, patch.object(box, "docker", docker), \
+                patch.object(FakeTab, "state"), patch.object(box.time, "sleep"), contextlib.redirect_stderr(err):
             box.wait()
-        self.assertEqual(tab.kept, 1)
-        self.assertFalse(box.is_captcha(HOME + "wip/AbCdE", "archive.ph"))
+        tab.assert_called_once_with(queue=False)  # 等的时候不占存档的名额
+        self.assertEqual(lists, [])
+        return shown, err.getvalue()
+
+    def test_wait_ends_when_lia_passes(self):
+        page, stuck = ("https://example.org/", "别的"), (HOME + "submit/?url=x", "archive.ph")
+        shown, said = self.wait([page, stuck], [page, stuck], [page], [stuck], [page], [page], [page])
+        self.assertEqual(shown, ["activate/1", "activate/1", "activate/0"])
+        self.assertEqual(said.count(box.SCREEN), 1)
+
+    def test_wait_returns_when_no_captcha_is_open(self):
+        saving = (HOME + "wip/AbCdE", "archive.ph")
+        self.assertEqual(self.wait([saving], [saving], [("about:blank", "")]), ([], ""))
+
+    def test_batch_waits_again_when_another_captcha_comes_up(self):
+        def run(command, stdout, **_options):
+            if "https://a.org/" in command and call.call_count < 4:  # 前两轮都要验证
+                return subprocess.CompletedProcess([], 3)
+            stdout.write("[^x]: 脚注\n")
+            return subprocess.CompletedProcess([], 0)
+        with tempfile.TemporaryDirectory() as folder, patch.object(batch.subprocess, "run", side_effect=run) as call, \
+                patch.object(box, "wait") as wait, patch.object(batch.channel_queue, "every", return_value=[]), \
+                patch.object(batch.sys, "argv", ["batch.py", "--wait", "docs/x.md", folder, "a=https://a.org/", "b=https://b.org/"]), \
+                contextlib.redirect_stdout(None):
+            batch.main()
+        self.assertEqual((wait.call_count, call.call_count), (3, 4))  # b 只存一次
 
     def test_batch_leaves_captcha_items_for_the_rerun(self):
         """要验证的来源不能留下脚注，否则重跑时会被跳过，永远少一份存档。"""
