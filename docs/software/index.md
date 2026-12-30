@@ -60,7 +60,7 @@ Via 浏览器 2023年9月4日 版的隐私政策列出 9 种情形，称在这�
 ### 小天才电话手表
 
 2024年5月，有家长反映，用小天才电话手表 App 和孩子聊天时，「我是你妈」「打断你腿」等话发不出去，系统提示「该消息可能含有不适宜内容」。
-回答咳嗽药一天喝几次的「一天三次」，安排孩子写作业的「晚上做」，也被拦截。
+回答咳嗽药一天喝几次的「一天三次」，安排孩子写作业的「晚上做」，也收到这一提示。
 5月20日，客服对中新经纬说，系统会过滤涉黄、涉暴和有隐藏含义的内容，也有人工审核，最近加强了限制。[^93018]
 
 [^93018]: 闫淑鑫, 《[“我是你妈”不能发，小天才回应！](https://www.jwview.com/jingwei/html/05-21/593018.shtml)》, 中新经纬, 2024-05-21.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20240521093119/https://www.jwview.com/jingwei/html/05-21/593018.shtml)）转载：[中国数字时代](https://chinadigitaltimes.net/chinese/708158.html)（[Internet Archive](https://web.archive.org/web/20240523170716/https://chinadigitaltimes.net/chinese/708158.html)）
