@@ -4,6 +4,8 @@ description: "Keybase 是基于 PGP 技术的社交网络平台，可将用户�
 date: "2023-01-30T12:20:32"
 dateCreated: "2021-11-03T21:13:33"
 icon: simple/keybase
+banner:
+  scene: full-keybase
 ---
 
 ## 简介

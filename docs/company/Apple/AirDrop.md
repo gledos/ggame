@@ -3,6 +3,8 @@ title: AirDrop
 description: "介绍AirDrop功能及其隐私问题：因广播SHA-256哈希值导致电话号码易被破解，2021至2022年间研究人员发布了解决方案和破解工具。"
 date: "2022-10-21T10:13:05"
 dateCreated: "2022-10-21T10:13:05"
+banner:
+  scene: full-airdrop
 ---
 
 ## 简介
