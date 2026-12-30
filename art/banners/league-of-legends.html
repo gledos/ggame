@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="kit.css">
+<meta name="source" content="条目里外服和大陆版的血池截图、信息框标志 | https://ggame.gledos.science/game/英雄联盟.html">
+<style>
+  /* 同一个技能的血池从中间对半拼接，左半是外服的红色，右半是大陆版的黑色。--s 是放大倍数，--x、--y 是血池中心在原图里的位置。 */
+  body { --bg: #0b1416; }
+  .pair { position: absolute; top: 0; right: 0; }
+  .half { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; }
+  .half img { position: absolute; width: calc(var(--iw) * var(--s) * 1px); top: calc(var(--cy) - var(--y) * var(--s) * 1px); }
+  .a { left: 0; --iw: 640; --x: 342; --y: 209; } .a img { left: calc(100% - var(--x) * var(--s) * 1px); }
+  .b { right: 0; --iw: 878; --x: 535; --y: 158; } .b img { left: calc(0px - var(--x) * var(--s) * 1px); }
+  .wide .pair { width: 820px; height: 400px; --cy: 200px; } .card .pair { width: 1200px; height: 460px; --cy: 240px; }
+  .wide .a { --s: 1.46; } .wide .b { --s: 2.3; } .card .a { --s: 1.78; } .card .b { --s: 2.76; }
+  .name { color: #e9c987; white-space: nowrap; }
+</style>
+<div class="pair"><div class="half a"><img src="media/game/英雄联盟/blood-lord-2018.jxl"></div><div class="half b"><img src="media/game/英雄联盟/blood-lord-cn-2012.jxl"></div></div>
+<div class="text only-wide" style="left:44px"><img src="media/game/英雄联盟/logo-5180.jxl?trim" style="width:328px;display:block"><div class="name" style="font-size:82px;margin-top:14px">英雄联盟</div></div>
+<div class="text only-card" style="left:56px;bottom:24px;max-width:none;display:flex;align-items:center;gap:44px"><img src="media/game/英雄联盟/logo-5180.jxl?trim" style="height:124px"><div class="name" style="font-size:118px">英雄联盟</div></div>

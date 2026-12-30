@@ -6,7 +6,7 @@ tags:
 - steam
 search_aliases: [CS2, "CS:GO", Counter-Strike 2, 反恐精英2, 反恐精英：全球攻势]
 banner:
-  scene: cs2
+  scene: full-csgo
 dateCreated: "2021-09-28T23:09:13"
 ---
 

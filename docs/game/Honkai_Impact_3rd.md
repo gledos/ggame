@@ -3,6 +3,9 @@ title: 崩坏3
 description: "米哈游的动作手游。2021年4月，台湾服因「武汉肺炎」一词与 Coser 蕾菈终止合作；国际服兔女郎活动遭大陆玩家抗议后下架；漫画《绀海篇》的亲吻画面被删，国际版随后恢复。"
 date: "2026-12-26T19:32:09"
 search_aliases: [Honkai Impact 3rd, 崩壞3rd, 崩壊3rd, 兔女郎事件, 蕾菈, 绀海篇]
+banner:
+  scene: full-honkai-impact-3rd
+  aliases: [Honkai Impact 3rd, 崩壞3rd, 崩壊3rd]
 tags:
 - lgbt
 dateCreated: "2021-05-07T15:42:36"
