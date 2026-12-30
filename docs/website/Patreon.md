@@ -1,7 +1,7 @@
 ---
 title: Patreon
 description: "Patreon 是供内容创作者向支持者募资的平台。2018年10月，它封禁了动画工作室 Studio FOW。2022年6月，它在大陆遭到 DNS 污染，多名用户打不开，部分地区解析到 Facebook 的 IP 地址。"
-date: "2026-12-30T18:44:03"
+date: "2026-12-30T20:31:11"
 dateCreated: "2022-06-05T13:11:48"
 banner:
   scene: full-patreon
@@ -35,6 +35,7 @@ Patreon 是供内容创作者进行群众募资的平台。[^70938677] 支持者
 
 2018年10月，据 Reddit 用户转贴的消息，动画工作室 [Studio FOW](../company/Studio_FOW.md) 告诉赞助者，Patreon 来信通知会永久关闭它的页面。
 有 Reddit 用户说，它此前曾因「兽交」内容和公开页面上的露骨图片多次被警告，删掉几天后又放了回去。[^9o6pme]
+2019年5月，Patreon 回应 PC Gamer 说，Studio FOW 因违反社区准则而被移除，准则不允许美化性暴力，其中包括兽交。[^350]
 
 ## DNS 污染
 
@@ -63,6 +64,8 @@ V2EX 用户 villivateur 在江苏联通的网络下查到的就是这样，回�
 [^wiki]: *[Patreon](https://en.wikipedia.org/wiki/Patreon)*, Wikipedia.（参照 2026-12-30）
 
 [^9o6pme]: FrostMan22, *[Now the shut down StudioFOW](https://www.reddit.com/r/patreon/comments/9o6pme/now_the_shut_down_studiofow/)*, Reddit／r/patreon, 2018-10-15.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210814115129/https://www.reddit.com/r/patreon/comments/9o6pme/now_the_shut_down_studiofow/)）
+
+[^350]: Samuel Roberts, *[Behind the scenes on Subverse, the £1.6 million Kickstarter porn game hit](https://www.pcgamer.com/we-just-wanted-to-make-dick-lasers-and-big-bouncy-anime-titties-says-creators-of-latest-kickstarter-hit/)*, PC Gamer, 2019-05-07.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210121043505/https://www.pcgamer.com/we-just-wanted-to-make-dick-lasers-and-big-bouncy-anime-titties-says-creators-of-latest-kickstarter-hit/)）附言：页面日期是更新日，英文维基百科记为 2019-05-03 发表。
 
 [^1494875]: charliez, 《[你们还能上的去patreon吗](https://www.snow-plus.net/read.php?tid=1494875)》, 南+ South Plus, 2022-06-03.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220605014753/https://www.snow-plus.net/read.php?tid=1494875)）
 
