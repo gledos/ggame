@@ -1,0 +1,26 @@
+name: Test archive scripts
+
+# 只在改到存档脚本时跑。条目投稿用不到这些脚本，它们没通过也不影响网站发布。
+on:
+  pull_request:
+    branches: [master]
+    paths: [scripts/archive/**, scripts/eco.py, tests/run.sh, .github/workflows/archive.yml]
+  push:
+    branches: [master]
+    paths: [scripts/archive/**, scripts/eco.py, tests/run.sh, .github/workflows/archive.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install uv==0.13.6
+      - run: tests/run.sh archive

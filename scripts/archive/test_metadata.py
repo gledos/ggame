@@ -118,6 +118,7 @@ class Metadata(unittest.TestCase):
 
     def test_copy(self):
         with patch.object(sys, "argv", ["footnote.py", "TEST", "--copy"]), patch.object(sys, "platform", "darwin"), \
+                patch.object(footnote, "zotero_ready", return_value=True), \
                 patch.object(footnote, "footnote", return_value=self.line), patch("subprocess.run") as run, \
                 redirect_stdout(io.StringIO()):
             footnote.main()
