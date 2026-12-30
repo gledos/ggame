@@ -1,7 +1,7 @@
 ---
 title: Tumblr
 description: "Tumblr 是美国的微博客平台，2011 年曾在大陆被封锁数周，2016年5月 因陆家嘴不雅视频再次被 GFW 封锁。2018 年，它从 App Store 下架后宣布禁止成人内容，2022 年又部分放宽。"
-date: "2026-12-30T18:40:59"
+date: "2026-12-30T18:47:18"
 dateCreated: "2022-06-30T17:03:20"
 banner:
   scene: full-tumblr
@@ -94,6 +94,6 @@ Tumblr 用算法配合人工审核查找违规内容，用户很快发现大量�
 
 [^apple]: Amanda Silberling, *[Tumblr is at war with Apple over ‘mature’ content on its app again](https://techcrunch.com/2021/12/29/tumblr-ios-tags-ban-apple/)*, TechCrunch, 2021-12-29.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20211229194929/https://techcrunch.com/2021/12/29/tumblr-ios-tags-ban-apple/)）
 
-[^39455]: Kris Holt, *[Tumblr will review its moderation algorithms after a porn ban-related settlement](https://engadget.com/tumblr-porn-ban-settlement-algorithm-training-184739455.html)*, Engadget, 2022-02-25.（参照 2026-12-30）
+[^39455]: Kris Holt, *[Tumblr will review its moderation algorithms after a porn ban-related settlement](https://engadget.com/tumblr-porn-ban-settlement-algorithm-training-184739455.html)*, Engadget, 2022-02-25.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20260219185603/https://www.engadget.com/tumblr-porn-ban-settlement-algorithm-training-184739455.html)）
 
 [^unity]: *[User Guidelines](https://www.tumblr.com/policy/en/community)*, Tumblr.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230085449/https://www.tumblr.com/policy/en/user-guidelines)）

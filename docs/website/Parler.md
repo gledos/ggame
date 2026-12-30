@@ -1,7 +1,7 @@
 ---
 title: Parler
 description: "Parler 是审查宽松的微型博客社交平台。2021年1月 美国国会大厦遭冲击后，Google 和 Apple 将它下架，Amazon 停止托管，首席执行官说所有供应商都在同一天离开，网站到 2 月才恢复。"
-date: "2026-12-30T18:40:59"
+date: "2026-12-30T18:47:17"
 banner:
   scene: full-parler
 tags:
@@ -86,7 +86,7 @@ Parler 官网写明，它现在是 Sovren Technologies, Inc. 的一部分。[^no
 
 [^82220]: Max Zahn, *[Parler, platform popular among conservatives, temporarily shut down after acquisition](https://abcnews.com/Business/parler-platform-popular-conservatives-temporarily-shut-after-acquisition/story?id=98582220)*, ABC News, 2023-04-14.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261007185604/https://abcnews.com/Business/parler-platform-popular-conservatives-temporarily-shut-after-acquisition/story?id=98582220)）
 
-[^plgf]: *[Is https://parler.com blocked in mainland China?](https://en.greatfire.org/https/parler.com)*, GreatFire.（参照 2026-12-30）
+[^plgf]: *[Is https://parler.com blocked in mainland China?](https://en.greatfire.org/https/parler.com)*, GreatFire.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230104642/https://en.greatfire.org/https/parler.com)）
 
 [^66615]: 《[苹果亚马逊封杀 Parler，主要社交平台都与特朗普切割](https://www.solidot.org/story?sid=66615)》, Solidot, 2021-01-10.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210112140003/https://www.solidot.org/story?sid=66615)）
 
