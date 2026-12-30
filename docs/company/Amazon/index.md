@@ -1,7 +1,7 @@
 ---
 title: 亚马逊
-description: "亚马逊是美国的电子商务和云计算公司。路透社 2021 年根据内部简报和知情人士报道，亚马逊为在大陆发展业务与官方合办图书专区，并照要求关闭评分和评论。同年，亚马逊因刷好评关闭了大批大陆卖家的账号。"
-date: "2026-12-30T18:53:24"
+description: "亚马逊是美国的电子商务和云计算公司。路透社 2021 年根据内部简报和知情人士报道，亚马逊为在大陆发展业务与官方合办图书专区，并照要求在大陆关闭评分和评论。同年，亚马逊以刷好评等违规为由，关闭了大批大陆卖家的账号。"
+date: "2026-12-30T19:13:56"
 search_aliases: [Amazon, 亚马逊中国, 卓越亚马逊, AWS, 亚马逊封号]
 dateCreated: "2021-05-17T14:38:33"
 icon: fontawesome/brands/amazon
@@ -25,13 +25,13 @@ banner:
 > | 成立时间 | 1994-07-05 |
 > | 总部 | 美国西雅图、阿灵顿 |
 > | 创始人 | 杰夫·贝索斯（Jeff Bezos） |
-> | 业务 | 网上零售、云计算（AWS）、电子书、影视 |
+> | 业务 | 网上零售、云计算（AWS）、电子书、影视[^wiki] |
 > | 官网 | [amazon.com](https://www.amazon.com/) |
 >
 > </div>
 
-亚马逊（Amazon）是美国的电子商务和云计算公司，1994年7月5日 由杰夫·贝索斯创立，起初是网上书店，总部在西雅图和弗吉尼亚州阿灵顿。[^wiki]
-旗下有购物网站 Amazon、云服务 AWS、电子书阅读器 [Kindle](Kindle.md) 和电影资料网站 [IMDb](IMDb.md)。
+亚马逊（Amazon）是美国知名的互联网公司，经营电子商务和云计算，1994年7月5日 由杰夫·贝索斯创立，起初是网上书店，总部在西雅图和弗吉尼亚州阿灵顿。[^wiki]
+旗下有购物网站 Amazon、云服务 AWS、电子书阅读器 [Kindle](Kindle.md) 和电影资料网站 [IMDb](IMDb.md) 等。
 
 2004 年，亚马逊以 7500 万美元收购网上书店卓越网（Joyo.com），进入大陆市场。[^ksl]
 2019 年退出大陆电商市场、2022 年宣布关闭大陆 Kindle 电子书店的经过，见 [Kindle](Kindle.md#逐渐下架)。
@@ -53,6 +53,11 @@ banner:
 专区的网页醒目地标有这家公司的名称，但没有说明是亚马逊与政府机构合办的项目。[^ksl]
 中国国际图书贸易总公司对路透社说，这是「两家企业之间的商业关系」。亚马逊说，这家公司的资料网上都能查到，双方的合作「完全妥当」。[^ksl]
 
+> [!note]+ 原创研究
+>
+> 〇〇的著作排在专区榜首，实际的销量排名却在一百三十万名以后，这个榜首可能是人为安排，〇〇书籍的销量排名可能受到了操控。
+> 合作方中国国际图书贸易总公司否认给在亚马逊销售的书排名，没有进一步解释。
+
 ### 郭文贵的网站
 
 简报说，2018年2月，公安部约见亚马逊云服务（AWS），要求移除内容，并屏蔽异见人士郭文贵托管在美国的一个网站，否则就「报复」亚马逊。简报还说，AWS 拒绝了，但请郭文贵做了一个会暴露 IP 地址的操作，再把这个 IP 地址交给公安部。[^ksl]
@@ -60,7 +65,7 @@ banner:
 
 ### 关闭评分和评论
 
-据两名知情人士说，2019 年前后，亚马逊正在大陆网站上推销〇〇的一部著作，官方要求不得再允许任何顾客评分和评论。其中一人说，起因是一条差评；另一人说：「我想问题出在低于五星的评价。」两人都说亚马逊照办了。[^apwcp][^ksl]
+据两名知情人士说，2019 年前后，亚马逊正在大陆网站上推销〇〇的一部著作，官方要求在大陆不得再允许任何顾客评分和评论。其中一人说，起因是一条差评；另一人说：「我想问题出在低于五星的评价。」两人都说亚马逊照办了。[^apwcp][^ksl]
 路透社报道时，这部由政府出版的书在 Amazon.cn 上没有评分，也没有用户评论，评论区已关闭。[^ksl]
 
 网信办还要求移除 IMDb 上一部影片的链接，见 [IMDb](IMDb.md#被要求审查)。
@@ -73,20 +78,20 @@ banner:
 >
 > 亚马逊上的新卖家有四分之三是来自中国，部分原因是中国国内竞争激烈，迫使卖家尝试开辟海外市场。但很多中国商家被发现使用了不道德、违反亚马逊服务条款的做法，如刷好评。过去几天，有多个年销售额超过百万美元的中国大卖家从亚马逊上消失，被关闭账号的总营业额超过 10 亿美元。暂时不清楚是否与最近曝光的中国付费水军有关。
 
-引文依据的是 TechCrunch 5月11日 的报道：研究机构 Marketplace Pulse 的创始人说，至少 11 个来自大中华区的账号被停用，合计成交额超过 10 亿美元。TechCrunch 发现，Mpow 和 Aukey 的店铺也不见了。[^tc]
+引文依据的是 TechCrunch 5月11日 的报道：研究机构 Marketplace Pulse 的创始人说，至少 11 个来自大中华区的账号被停用，合计成交额超过 10 亿美元。Mpow（TechCrunch 写作 Mpower）和 Aukey 的店铺都不见了。[^tc][^600]
 亚马逊没有说明这些账号的情况，只表示会对违反政策的卖家「迅速采取行动，包括暂停或取消销售权限」。[^tc]
 
 据 Marketplace Pulse 统计，2021年4月 底到 7 月上旬，亚马逊停用了近 300 个大陆卖家的账号。深圳市跨境电子商务协会向商务部投诉，称这次整顿可能有政治动机。[^pol]
 亚马逊没有回答美国卖家是否也被整顿，只说整顿是全球性的，不会因卖家所在的国家区别对待。[^pol]
 
-2021年9月17日，亚马逊全球开店的亚洲区副总裁 Cindy Tai 接受财新采访时说，从 5 月起，亚马逊关闭了 600 个中国品牌和 3000 个卖家账号，多数与付费或虚假评论有关，其它原因有身份造假、行贿和售假。[^600]
+据财新报道，2021年9月17日，亚马逊全球开店的亚洲区副总裁 Cindy Tai 在采访中说，从 5 月起，亚马逊关闭了 600 个中国品牌和 3000 个卖家账号，多数与付费或虚假评论有关，其它原因有身份造假、行贿和售假。[^600]
 该副总裁否认整顿受到中美关系影响，也否认专门针对中国卖家。财新说，整顿之后，中国卖家的占比变化不大。[^600]
 
 [^wiki]: *[Amazon (company)](https://en.wikipedia.org/wiki/Amazon_(company))*, Wikipedia.（参照 2026-12-30）
 
 [^ksl]: Steve Stecklow, Jeffrey Dastin, *[Amazon partnered with China propaganda arm to win Beijing's favor, document shows](https://www.ksl.com/article/50314080/amazon-partnered-with-china-propaganda-arm-to-win-beijings-favor-document-shows)*, KSL.com／Reuters, 2021-12-17.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20211218015034/https://www.ksl.com/article/50314080/amazon-partnered-with-china-propaganda-arm-to-win-beijings-favor-document-shows)）
 
-[^apwcp]: Steve Stecklow, Jeffrey Dastin, *[Amazon partnered with China propaganda arm to win Beijing's favor, document shows](https://www.reuters.com/world/china/amazon-partnered-with-china-propaganda-arm-win-beijings-favor-document-shows-2021-12-17/)*, Reuters, 2021-12-17.（参照 2023-11-01, [Internet Archive](https://web.archive.org/web/20231009124132/https://www.reuters.com/world/china/amazon-partnered-with-china-propaganda-arm-win-beijings-favor-document-shows-2021-12-17/)）
+[^apwcp]: Steve Stecklow, Jeffrey Dastin, *[Amazon partnered with China propaganda arm](https://www.reuters.com/world/china/amazon-partnered-with-china-propaganda-arm-win-beijings-favor-document-shows-2021-12-17/)*, Reuters, 2021-12-18.（参照 2023-11-01, [Internet Archive](https://web.archive.org/web/20231009124132/https://www.reuters.com/world/china/amazon-partnered-with-china-propaganda-arm-win-beijings-favor-document-shows-2021-12-17/)）
 
 [^pol]: Guo Yingzhe, Yuan Ruiyang, *[Chinese Sellers Cry Politics in Amazon Ban Over Fake Reviews](https://www.caixinglobal.com/2021-07-29/chinese-sellers-cry-politics-in-amazon-ban-over-fake-reviews-101747691.html)*, Caixin Global, 2021-07-29.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210923075219/https://www.caixinglobal.com/2021-07-29/chinese-sellers-cry-politics-in-amazon-ban-over-fake-reviews-101747691.html)）
 
