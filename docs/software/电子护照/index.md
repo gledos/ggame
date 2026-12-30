@@ -1,7 +1,7 @@
 ---
 title: 电子护照
 description: "健康码、行程码等报告健康状况的电子凭证。收录健康码演示、Fuck闽政通、trip-card、爱上健康宝等第三方模拟器，以及模拟索引的 GitHub 账号被封锁、通信行程卡下线、粤康码停止部分服务等经过。"
-date: "2026-12-30T12:04:39"
+date: "2026-12-30T12:09:36"
 search_aliases: [健康码, 行程码, 行程卡, 粤康码]
 dateCreated: "2022-10-09T11:41:32"
 banner:
@@ -86,7 +86,7 @@ health-code-index 是 ilovexjp 制作的健康码、行程卡模拟索引网页�
 2022年12月7日，国务院联防联控机制综合组发布通知，除养老院、医疗机构、中小学等特殊场所外，不再查验健康码，也不再对跨地区流动人员查验健康码。[^gov]
 重要机关、大型企业和一些特定场所，可以由属地自行确定防控措施。[^gov]
 
-2022年12月11日，「通信行程卡」的微信公众号发布了下线公告：
+2022年12月12日 0时，「通信行程卡」的微信公众号发布了下线公告：
 
 > [!quote]+ 关于下线“通信行程卡”服务的公告[^YVr8g]
 >
@@ -112,7 +112,7 @@ health-code-index 是 ilovexjp 制作的健康码、行程卡模拟索引网页�
 
 [^jm2]: 赵孟, 《[健康码何去何从？多省份调整使用功能，浙江正起草停止服务方案](https://www.jiemian.com/article/8935165.html)》, 界面新闻, 2023-02-20.（参照 2026-12-29）
 
-[^NNhP5]: 智慧收银, 《[各地健康码称呼](https://zhuanlan.zhihu.com/p/113553181)》, 知乎专栏, 2020-03-16.（参照 2022-10-09, [Archive Today](https://archive.ph/NNhP5)）
+[^NNhP5]: 智慧收银, 《[各地健康码称呼](https://zhuanlan.zhihu.com/p/113553181)》, 知乎专栏, 2020-03-16.（参照 2026-12-29, [Archive Today](https://archive.ph/NNhP5)）
 
 [^nfzm]: 海阳, 《[健康码伪造案再现杭州：危险的“炫技”](https://new.qq.com/omn/20220127/20220127A00F8X00.html)》, 南方周末／腾讯新闻, 2022-01-27.（参照 2026-12-29）
 
@@ -128,7 +128,7 @@ health-code-index 是 ilovexjp 制作的健康码、行程卡模拟索引网页�
 
 [^gov]: 国务院应对新型冠状病毒肺炎疫情联防联控机制综合组, 《[关于进一步优化落实新冠肺炎疫情防控措施的通知](https://www.gov.cn/xinwen/2022-12/07/content_5730443.htm)》, 中国政府网, 2022-12-07.（参照 2026-12-29）
 
-[^YVr8g]: 通信行程卡, 《[关于下线“通信行程卡”服务的公告](https://mp.weixin.qq.com/s/7F_RwN1Hmx9Rk4im_yNcyA)》, 微信公众号, 2022-12-11.（参照 2022-12-24, [Archive Today](https://archive.ph/YVr8g)）
+[^YVr8g]: 通信行程卡, 《[关于下线“通信行程卡”服务的公告](https://mp.weixin.qq.com/s/7F_RwN1Hmx9Rk4im_yNcyA)》, 微信公众号, 2022-12-12.（参照 2026-12-29, [Archive Today](https://archive.ph/YVr8g)）
 
 [^c68898]: 卢祥勇, 《[一省级健康码公告：多项服务将停止，数据彻底销毁](https://www.nbd.com.cn/articles/2023-02-14/2668898.html)》, 每经网, 2023-02-14.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20230214150359/https://www.nbd.com.cn/articles/2023-02-14/2668898.html)）
 
