@@ -1,7 +1,7 @@
 ---
 title: 网站
 description: "网站板块整理论坛、博客、社交平台及其他网站的内容管理、访问限制和运营变迁，收录月光博客、AcFun、CSDN 等条目。"
-date: "2026-12-30T16:10:51"
+date: "2026-12-30T16:26:45"
 dateCreated: "2021-08-12T21:09:29"
 exclude_from_blog: true
 icon: material/web
@@ -95,7 +95,7 @@ website 即网站，一些网站相关的内容会被收录到此版块（文件
 
 [^39588]: 《[暂停服务！又一良心国产搜索引擎凉了？](https://www.sohu.com/a/461572525_539588)》, 搜狐号／政商参阅, 2021-04-19.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210824005917/https://www.sohu.com/a/461572525_539588)）
 
-[^93410]: nicoljiang, 《[时隔三年，新项目招募基石用户 —— 缤纷云 S4 对象存储 Preview，希望做独立开发者、创业者、创意人士的贴心伙伴](https://www.v2ex.com/t/893410)》, V2EX, 2022-11-07.（参照 2026-12-30）
+[^93410]: nicoljiang, 《[时隔三年，新项目招募基石用户 —— 缤纷云 S4 对象存储 Preview，希望做独立开发者、创业者、创意人士的贴心伙伴](https://www.v2ex.com/t/893410)》, V2EX, 2022-11-07.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20221108045457/https://www.v2ex.com/t/893410)）
 
 [^dogel]: 《[DogeDoge 检索](https://www.dogedoge.com/)》, DogeDoge.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210314210337/https://www.dogedoge.com/)）附言：网页图标。
 
@@ -142,7 +142,7 @@ OpenStreetMap 是由志愿者编辑的开源地图。
 
 [^lk25]: 云中仙客, 《[【龙的天空】第五纪元使用说明（施工中）](https://www.lkong.com/thread/2838536)》, 龙的天空, 2025-09-01.（参照 2026-12-30）
 
-[^lkl]: 《[龙的天空lkong.com - 龙空](https://www.lkong.com/)》, 龙的天空.（参照 2026-12-30）附言：页眉的标志，深色主题的颜色由本站改成浅色。
+[^lkl]: 《[龙的天空lkong.com - 龙空](https://www.lkong.com/)》, 龙的天空.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261021090531/https://www.lkong.com/)）附言：页眉的标志，深色主题的颜色由本站改成浅色。
 
 > [!quote]+ 【龙的天空】第五纪元使用说明（施工中）[^38536]
 >
