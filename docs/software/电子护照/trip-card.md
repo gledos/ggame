@@ -1,7 +1,7 @@
 ---
 title: trip-card
 description: "模拟通信大数据行程卡的网页。2022年3月10日，作者说原来的 GitHub Pages 被 GitHub 以违反服务条款为由删除，改由 Netlify 托管。同年11月，作者的账号被封锁。"
-date: "2026-12-30T12:04:39"
+date: "2026-12-30T12:21:40"
 search_aliases: [通信大数据行程卡模拟, 行程卡模拟]
 dateCreated: "2022-10-09T10:54:09"
 banner:
@@ -31,7 +31,7 @@ trip-card 是 ilovexjp 制作的通信大数据行程卡模拟网页，手机号
 2022年7月17日，作者又加上了 Cloudflare 托管的网址。[^ca343]
 
 2022年11月16日，作者的 GitHub 账号整体遭到封锁，[^tg31] 这个仓库也随之打不开了。
-Cloudflare 上的网页如今只显示「网页 Demo 已迁移」，请用户前往作者的索引页面。[^demo] 经过见 [电子护照](index.md#健康码模拟索引被-github-封锁)。
+截至 2026年12月，Cloudflare 上的网页只显示「网页 Demo 已迁移」，请用户前往作者的索引页面。[^demo] 经过见 [电子护照](index.md#健康码模拟索引被-github-封锁)。
 
 ## 相关内容
 
@@ -40,11 +40,11 @@ Cloudflare 上的网页如今只显示「网页 Demo 已迁移」，请用户前
 > +   [电子护照](index.md)
 > +   [爱上健康宝](爱上健康宝.md)
 
-[^c4bc27]: ilovexjp, *[Update README.md · kloudmuka/trash@5a4bc27](https://github.com/kloudmuka/trash/commit/5a4bc27)*, GitHub, 2022-03-10.（参照 2026-12-29）
+[^c4bc27]: ilovexjp, *[Update README.md · kloudmuka/trash@5a4bc27](https://github.com/kloudmuka/trash/commit/5a4bc27)*, GitHub, 2022-03-10.（参照 2026-12-29）附言：原仓库 ilovexjp/trip-card 已打不开，这里链接的是同一个提交在复刻仓库里的页面。
 
 [^gh]: ilovexjp, 《[ilovexjp/trip-card: 通信大数据行程卡模拟](https://github.com/ilovexjp/trip-card)》, GitHub, 2022-03-10.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220525211655/https://github.com/ilovexjp/trip-card)）
 
-[^ca343]: ilovexjp, *[Update README.md · kloudmuka/trash@65ca343](https://github.com/kloudmuka/trash/commit/65ca343)*, GitHub, 2022-07-17.（参照 2026-12-29）
+[^ca343]: ilovexjp, *[Update README.md · kloudmuka/trash@65ca343](https://github.com/kloudmuka/trash/commit/65ca343)*, GitHub, 2022-07-17.（参照 2026-12-29）附言：原仓库 ilovexjp/trip-card 已打不开，这里链接的是同一个提交在复刻仓库里的页面。
 
 [^tg31]: ilovexjp, 「[早些时候，项目的 GitHub 账号 ilovexjp 整体遭到封锁……](https://t.me/gh_ilovexjp/31)」, Telegram, 2022-11-16.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20221116152328/https://t.me/s/gh_ilovexjp/31)）
 
