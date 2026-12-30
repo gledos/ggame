@@ -1,7 +1,7 @@
 ---
 title: Google翻译
 description: "Google 的翻译服务。2014 年 Google 在大陆被大规模干扰后，.cn 域名的网页版仍可使用，2017 年手机应用也不再需要代理。2022年9月，Google 以使用率低为由停止大陆服务。"
-date: "2026-12-30T16:29:41"
+date: "2026-12-30T18:41:38"
 dateCreated: "2022-09-29T15:41:05"
 icon: material/google-translate
 banner:
@@ -78,7 +78,7 @@ TechCrunch 引述《南华早报》转引的 Similarweb 数据称，这项服务
 
 [^tc17]: Jon Russell, *[Google makes its Translate mobile apps available for users in China](https://techcrunch.com/2017/03/28/google-translate-china)*, TechCrunch, 2017-03-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20170330045704/https://techcrunch.com/2017/03/28/google-translate-china/)）
 
-[^883802]: 清靈語, 《[谷歌翻译疑似退出中国内地市场](https://www.v2ex.com/t/883802)》, V2EX, 2022-09-29.（参照 2022-09-29, [Internet Archive](https://web.archive.org/web/20220929071309/https://www.v2ex.com/t/883802)）
+[^883802]: 872517414, 《[谷歌翻译疑似退出中国内地市场](https://www.v2ex.com/t/883802)》, V2EX, 2022-09-29.（参照 2022-09-29, [Internet Archive](https://web.archive.org/web/20220929071309/https://www.v2ex.com/t/883802)）
 
 [^tc22]: Kyle Wiggers, *[Google appears to have disabled Google Translate in parts of China](https://techcrunch.com/2022/09/30/google-appears-to-have-disabled-google-translate-in-parts-of-china/)*, TechCrunch, 2022-09-30.（参照 2022-10-03, [Archive Today](https://archive.ph/3c9Ht)）附言：发布日期是美国时间，发言人的答复在北京时间 10月1日 早上补入。
 

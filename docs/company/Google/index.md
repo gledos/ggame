@@ -1,7 +1,7 @@
 ---
 title: Google
 description: "美国的互联网公司。记录 2002 年被大陆封锁、2006 年推出 Google.cn 和遭域名劫持、2010 年停止审查、敏感词提醒、2014 年全面封锁、蜻蜓计划、2022 年大规模封锁、内容过滤和 Gmail 封锁。"
-date: "2026-12-30T16:29:41"
+date: "2026-12-30T18:42:25"
 dateCreated: "2022-09-11T21:40:29"
 icon: material/google
 banner:
@@ -68,6 +68,9 @@ Google 没有在 `Google.cn` 提供 Gmail 和 Blogger，称要等到有把握保
 6月24日 上午，买麦网总经理周锚对新浪科技说，由于是周末，还没有技术人员去检查具体原因。[^00542] 新浪科技当天发稿时，
 一些地区的指向错误已经恢复。[^06402]
 
+当天下午，新浪科技引述中国互联网络信息中心（[CNNIC](../../serviceprovider/CNNIC.md)）工程师的说法，称事故可能由万网的 DNS 解析错误引起，
+万网在上午 10 点 29 分已经修正。万网则称还在调查原因。大部分地区已经恢复，但仍有网友反映 `google.cn` 指向错误。[^06438]
+
 6月26日，万网公布进展。同时是万网副总裁的周锚称，这是黑客所为，黑客以非法入侵的手段篡改了域名的解析地址，受影响的有 6 个 CN 域名，
 在 6月24日 上午 9 点以前已经恢复，万网已把此事上报北京市公安局。[^09465]
 周锚还说，黑客利用了万网的系统漏洞，漏洞已经修补，不排除是竞争对手所为。
@@ -82,10 +85,6 @@ Google 没有在 `Google.cn` 提供 Gmail 和 Blogger，称要等到有把握保
 >
 > 可惜的是隐瞒数据泄露的现象非常普遍，甚至知道内情的员工也会被保密协议所限制，[^nda] 好在公司没法控制媒体，
 > 如果有其他的消息源，比如数据库已经在论坛上出售了，那么媒体还是会以第四权介入，然后等待法律来制裁公司就好。（笑）
-
-> [!abstract]+ 相关链接
->
-> +   新浪科技, 《[DNS解析错误引发谷歌MSN中国域名指向买麦网](http://tech.sina.com.cn/i/2006-06-24/13521006438.shtml)》, 新浪网, 2006-06-24.（参照 2023-04-07, [Internet Archive](https://web.archive.org/web/20060711123420/http://tech.sina.com.cn/i/2006-06-24/13521006438.shtml)）
 
 ## 2009 年因色情内容受罚
 
@@ -380,6 +379,8 @@ Google 检查后认为问题不在自己，「这是一次来自政府的封堵�
 
 [^00542]: williamlong, 《[Google.CN遭域名劫持](http://www.williamlong.info/archives/542.html)》, 月光博客, 2006-06-24.（参照 2023-04-07, [Internet Archive](https://web.archive.org/web/20101228150816/http://www.williamlong.info/archives/542.html)）
 
+[^06438]: 新浪科技, 《[DNS解析错误引发谷歌MSN中国域名指向买麦网](http://tech.sina.com.cn/i/2006-06-24/13521006438.shtml)》, 新浪网, 2006-06-24.（参照 2023-04-07, [Internet Archive](https://web.archive.org/web/20230331085336/http://tech.sina.com.cn/i/2006-06-24/13521006438.shtml)）附言：另有 [2006 年的快照](https://web.archive.org/web/20060711123420/http://tech.sina.com.cn/i/2006-06-24/13521006438.shtml)。
+
 [^00545]: williamlong, 《[万网回应Google域名劫持事件](http://www.williamlong.info/archives/545.html)》, 月光博客, 2006-06-27.（参照 2023-04-07, [Internet Archive](https://web.archive.org/web/20120108003847/http://www.williamlong.info/archives/545.html)）
 
 [^zhaol]: 赵粮, 《[基于事故披露和案例分析的网络安全最佳实践](http://www.xinhuanet.com/politics/2014-11/27/c_127255174.htm)》, 新华网, 2014-11-27.（参照 2023-04-07, [Internet Archive](https://web.archive.org/web/20230407134343/http://www.xinhuanet.com/politics/2014-11/27/c_127255174.htm)）
@@ -435,7 +436,7 @@ Google 检查后认为问题不在自己，「这是一次来自政府的封堵�
 [^nb128]: gfw-report, *[The Great Firewall of China has blocked google.com and all its subdomains](https://github.com/net4people/bbs/issues/128)*, GitHub／net4people/bbs, 2022-10-01.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20221002155034/https://github.com/net4people/bbs/issues/128)）附言：备用域名和 2024 年的测试见帖子后面的评论，存档只到 2022年10月2日。
     2024 年的评论正文把测试日期写作 2023年2月1日，这里按评论的发布时间写。
 
-[^883802]: 清靈語, 《[谷歌翻译疑似退出中国内地市场](https://www.v2ex.com/t/883802)》, V2EX, 2022-09-29.（参照 2022-09-29, [Internet Archive](https://web.archive.org/web/20220929071309/https://www.v2ex.com/t/883802)）
+[^883802]: 872517414, 《[谷歌翻译疑似退出中国内地市场](https://www.v2ex.com/t/883802)》, V2EX, 2022-09-29.（参照 2022-09-29, [Internet Archive](https://web.archive.org/web/20220929071309/https://www.v2ex.com/t/883802)）
 
 [^3c9Ht]: Kyle Wiggers, *[Google appears to have disabled Google Translate in parts of China](https://techcrunch.com/2022/09/30/google-appears-to-have-disabled-google-translate-in-parts-of-china/)*, TechCrunch, 2022-09-30.（参照 2022-10-03, [Archive Today](https://archive.ph/3c9Ht)）
 
