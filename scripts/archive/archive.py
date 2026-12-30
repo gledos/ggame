@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["trafilatura>=2.0", "playwright>=1.55", "cryptography>=45", "ruamel.yaml>=0.18", "requests>=2.32"]
+# dependencies = ["trafilatura>=2.0", "playwright>=1.55", "cryptography>=45", "ruamel.yaml>=0.18", "brotli>=1.1", "requests>=2.32"]
 # ///
 """把一个脚注来源（以及它的附件）存档，存进 Zotero，并生成脚注。
 

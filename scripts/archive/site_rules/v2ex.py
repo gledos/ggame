@@ -8,6 +8,7 @@ import re
 import urllib.request
 from html import escape, unescape
 
+from download import ARCHIVE_UA
 from site_rules.base import Site
 
 THREAD = re.compile(r"https?://(?:www\.)?v2ex\.com/(?:amp/)?t/(\d+)")
@@ -15,7 +16,7 @@ BEIJING = dt.timezone(dt.timedelta(hours=8))
 
 
 def ask(path: str) -> list[dict]:
-    request = urllib.request.Request(f"https://www.v2ex.com/api/{path}", headers={"User-Agent": "ggame-archive"})
+    request = urllib.request.Request(f"https://www.v2ex.com/api/{path}", headers={"User-Agent": ARCHIVE_UA})
     with urllib.request.urlopen(request, timeout=30) as answer:
         return json.load(answer)
 

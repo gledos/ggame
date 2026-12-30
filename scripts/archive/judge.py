@@ -21,6 +21,9 @@ BLOCK_MARKERS = (
     "请稍候", "請稍候", "sign in to continue", "log in to continue", "enable javascript", "403 forbidden", "404 not found",
 )
 
+WEAK = {"验证码", "请登录", "登录后查看", "扫码登录", "没有权限", "阅读权限", "完成验证", "安全验证", "请稍候", "請稍候"}  # 正常网页的边角里也常有
+COMMON = WEAK - {"阅读权限"} | {"captcha", "access denied", "just a moment", "enable javascript", "sign in to continue", "log in to continue", "403 forbidden", "404 not found"}  # 文章里会谈到
+
 # 正文里顺带一提的登录，如「如果您使用账户，请登录，以便……」。登录页没有别的内容，见 looks_blocked()
 OPTIONAL_LOGIN = re.compile(r"(?:如果|如|若)[您你]?(?:使用|已经?有|已注册)[^，,。\n]{0,8}(?:账户|账号|帐户|帐号)[，,]?\s*请登录[^。\n]*")
 
@@ -127,8 +130,11 @@ def looks_blocked(body: bytes) -> bool:
         return True
     if "CF_APP_WAF" in html or "aliyun_waf" in html:  # 阿里云防火墙的验证页（虎嗅），全是脚本，没有提示文字
         return True
-    text = (page_text(body) or html[:5000]).lower()
+    article = page_text(body)
+    text = (article or html[:5000]).lower()
     rest = OPTIONAL_LOGIN.sub("", text)
     if len(normalize(rest)) >= 100:
         text = rest
-    return len(normalize(text)) < 2000 and any(m in text for m in BLOCK_MARKERS)
+    marks = {mark for mark in BLOCK_MARKERS if mark in text}
+    # 读过的五千多份网页里，验证页的提示最长五百字；再长的都是文章在谈这些词，或者页脚里有（2026-12-29）
+    return bool(marks) and len(normalize(text)) < (600 if article and marks <= COMMON else 2000)

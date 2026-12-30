@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["trafilatura>=2.0", "playwright>=1.55", "cryptography>=45", "ruamel.yaml>=0.18", "requests>=2.32"]
+# dependencies = ["trafilatura>=2.0", "playwright>=1.55", "cryptography>=45", "ruamel.yaml>=0.18", "brotli>=1.1", "requests>=2.32"]
 # ///
 """读原网页和旧快照，存成网页和文本，供写稿时查。只读：不提交存档，不写 Zotero，不改条目。
 
@@ -14,6 +14,9 @@
     AbCdE 或 https://archive.today/AbCdE    archive.today 的快照，在虚拟屏幕里打开
     其它网址                                原网页，直接下载不行时改用无窗口的 Chrome
     已经存下的 .html 文件                   只转文本
+    Internet Archive 的查询网址             列出一个网址有哪些快照，一行一份，存成 名字.txt。照抄时换掉「原网址」，外面的单引号要留着：
+        名字='https://web.archive.org/cdx/search/cdx?url=原网址&fl=timestamp,statuscode,original&collapse=digest&limit=50'
+        从最早的列起，相邻的同样内容只列一份；limit=-50 是最近的 50 份。原网址里的 & 写成 %26
 --page 读旧页里引用的全部 Internet Archive 快照，旧页取自 --base 那一版（默认看环境变量 BASE，没有就是 origin/master）。
 
 存成 名字.html 和 名字.txt（--page 的是 标签-时间，archive.today 的是 at-名字）。PDF 存成 .pdf，要另外读；
@@ -42,7 +45,7 @@ import archive_today
 from box import SCREEN, BoxError, BoxTab
 from download import fetch
 from internet_archive import excluded, ia_raw
-from judge import BLOCK_MARKERS, GONE_TITLE, blocked_title, is_pdf, is_shell, looks_blocked, looks_gone, normalize, page_text
+from judge import BLOCK_MARKERS, GONE_TITLE, WEAK, blocked_title, is_pdf, is_shell, looks_blocked, looks_gone, normalize, page_text
 from metadata import decode_html
 
 SNAPSHOT = re.compile(r"https?://web\.archive\.org/web/(\d{4,14})(?:\w\w_)?/(.+)")
@@ -50,7 +53,6 @@ CITED = re.compile(r'https?://web\.archive\.org/web/(\d{14})(?:\w\w_)?/(.*?)(?=\
 SHORT = re.compile(r"[A-Za-z0-9]{4,6}(?:#\S*)?")
 AT = re.compile(r"(?:https?://)?archive\.(?:today|is|ph|li|md|vn|fo)/(.+)")
 BROKEN = re.compile(r"(?:^|\W)(?:error\W*[45]\d\d|[45]\d\d\W+(?:error|bad gateway|service|web server))|temporarily offline|^wayback machine$", re.I)
-WEAK = {"验证码", "请登录", "登录后查看", "扫码登录", "没有权限", "阅读权限"}  # 文章里也会谈到
 TABS = 4  # archive.today 每读几份放开一次排队，让别的会话用
 
 
@@ -132,8 +134,8 @@ def problem(title: str, text: str, body: bytes = b"") -> tuple[str, bool]:
         return f"几乎没有字：{' '.join(text.split())[:60]}" if size else "是空白页", True
     if body and looks_blocked(body):
         marks = [mark for mark in BLOCK_MARKERS if mark in page_text(body).lower()]
-        if size >= 200 and marks and set(marks) <= WEAK:  # 可能是在谈登录的文章
-            return f"里面有「{marks[0]}」，看一眼是不是登录页", False
+        if size >= 200 and marks and set(marks) <= WEAK:  # 可能是正常网页，只是边角里有这些字
+            return f"里面有「{marks[0]}」，看一眼是不是验证页、登录页", False
         return f"是验证页或登录页（{'、'.join(marks[:2]) or title[:40]}）", True
     return "", False
 
@@ -150,7 +152,10 @@ def keep(out: Path, item: Item, body: bytes, content_type: str, anything: bool) 
     if not is_html(body, content_type):
         if not re.search(r"json|xml|^text/|^$", content_type) or b"\0" in body[:1000]:
             raise Unread(f"不是网页（{content_type}）")
-        if len(body.strip()) < 50 and not anything:
+        listing = item.url.startswith("https://web.archive.org/cdx/")  # 只有一份快照时很短，也是有用的
+        if listing and not body.strip():
+            raise Unread("Internet Archive 没有符合条件的快照")
+        if len(body.strip()) < 50 and not listing and not anything:
             raise Unread(f"几乎没有字：{body.strip().decode('utf-8', 'replace')}")
         (out / f"{item.name}{'.json' if 'json' in content_type else '.txt'}").write_bytes(body)
         return f"{len(body)} 原样存下"

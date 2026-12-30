@@ -17,6 +17,7 @@ import batch
 import footnote
 import internet_archive
 import open_tab
+import read
 import site_rules
 from judge import looks_blocked, page_text
 from post import Post
@@ -39,6 +40,23 @@ class Saving(unittest.TestCase):
         for text in ("请登录后查看", "如果您已有账号，请登录", "本内容需登录。如果您已有账号，请登录。" + "热门推荐" * 5,
                      "请登录后查看全文。" + "这里是网站介绍和页脚的各种文字。" * 12):
             self.assertTrue(looks_blocked(f"<html><body><p>{text}</p></body></html>".encode()), text)
+
+    def test_article_about_check_pages_is_not_one(self):
+        def page(text, title="帖子"):
+            return f"<html><head><title>{title}</title></head><body><article><p>{text}</p></article></body></html>".encode()
+
+        talk = "这个网站的手机应用一直打不开，换了好几种办法都没有用，最后只好写信去问客服。" * 20
+        for word in ("captcha", "Access Denied", "404 Not Found", "验证码", "完成验证", "请稍候"):
+            self.assertFalse(looks_blocked(page(f"{talk}页面上写着{word}。")), word)
+            self.assertTrue(looks_blocked(page(f"{word}。" + "本站的介绍和页脚文字。" * 12)), word)
+        for word in ("当前网络存在风险", "本帖要求阅读权限高于 10 才能浏览"):  # 文章里不会这么写，再长也算
+            self.assertTrue(looks_blocked(page(f"{word}。{talk}")), word)
+
+    def test_small_print_only_gets_a_reminder_when_reading(self):
+        for word, certain in (("现在就去完成验证", False), ("正在加载，请稍候", False), ("complete the captcha", True)):
+            body = f"<html><head><title>帖子</title></head><body><article><p>{'有了邮箱还要强制验证手机，理由是什么呢？' * 15}</p><p>{word}</p></article></body></html>"
+            why, sure = read.problem(*read.whole_text(body), body.encode())
+            self.assertEqual((bool(why), sure), (True, certain), word)
 
     def test_snapshot_that_needs_scripts_is_opened_in_chrome(self):
         source = archive.Source("https://a.example/")

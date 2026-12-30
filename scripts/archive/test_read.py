@@ -132,6 +132,14 @@ class Reading(unittest.TestCase):
         self.assertIn(BODY, (self.out / "旧.txt").read_text(encoding="utf-8"))
         self.assertIn("不是网页（image/png）", self.said.getvalue())
 
+    def test_list_of_snapshots(self):
+        listing = "list=https://web.archive.org/cdx/search/cdx?url=a.example&fl=timestamp,statuscode"
+        for body, code, said in ((b"\n", 1, "没有符合条件的快照"), (b"20200101000000 200\n", 0, "原样存下")):
+            with patch("archive.download_original", side_effect=lambda source: (setattr(source, "body", body), setattr(source, "content_type", "text/plain"))):
+                self.assertEqual(self.go(listing), code)
+            self.assertIn(said, self.said.getvalue())
+        self.assertEqual((self.out / "list.txt").read_bytes(), b"20200101000000 200\n")
+
     def test_archive_today(self):
         page = {"l": "http://archive.today/2021.01.16-124948/https://a.example/1", "from": [], "title": "标题", "text": BODY, "lost": 2}
         tab = MagicMock()
