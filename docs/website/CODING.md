@@ -1,7 +1,7 @@
 ---
 title: CODING
 description: "CODING 是 2014 年上线的代码托管平台，2019 年由腾讯收购，同年公告 Pages 要实名认证才能开启 HTTPS。2022年5月 的文档写明，团队实名认证后才能共享资源。计划 2028年9月 停止服务。"
-date: "2026-12-30T18:38:59"
+date: "2026-12-30T18:58:22"
 dateCreated: "2022-07-03T08:00:02"
 banner:
   scene: full-coding
@@ -11,7 +11,8 @@ banner:
 
 > [!summary inline end]+ CODING
 >
-> ![标志](https://media.gledos.science/ggame/website/CODING/logo.svg)
+> ![CODING 的标志，猴子头像和 CODING CLOUD DEVELOPMENT 字样](https://media.gledos.science/ggame/website/CODING/logo.svg){ data-logo-bg="light" id="fnref:logo" width="140" data-footnote="logo" }
+> {: align=center }
 >
 > <div markdown=1 class="infobox">
 >
@@ -71,6 +72,8 @@ CODING 个人版原有的冒泡、粉丝、码币、商城和私信功能也将�
 > [!abstract]+ 相关链接
 >
 > +   [实名制](../censorship/实名制.md)
+
+[^logo]: 《[logo1-svg.svg](https://assets.codehub.cn/resources/logo1-svg.svg)》, CODING.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20211022010352/https://assets.codehub.cn/resources/logo1-svg.svg)）附言：取自官网「关于我们」页面的「LOGO 下载」。
 
 [^about]: 《[关于我们](https://coding.net/company/about)》, CODING.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220323105644/https://coding.net/company/about)）
 
