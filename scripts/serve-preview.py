@@ -2,6 +2,8 @@
 
 python3 scripts/serve-preview.py [端口] [--live] [--cache]，默认 8765。
 
+在浏览器里直接打开的网址漏了 .html 会自动补上；页面里写错的链接照样是 404，和线上一致。
+
 默认隐藏首页游客计数器。加 --live 保留计数器。加 --cache 模拟线上缓存，两项可独立使用。
 
 几个工作树同时预览时，不用自己挑端口：
@@ -96,7 +98,23 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", self.cache_control)
         super().end_headers()
 
+    def with_html(self):
+        """在浏览器里直接打开的网址漏了 .html 时，返回补好的。从页面里点的、脚本查的不补：线上是 404，要让人看出链接写错了。"""
+        if self.headers.get("Sec-Fetch-Site") != "none" or self.headers.get("Sec-Fetch-Dest") != "document":
+            return None
+        name, mark, query = self.path.partition("?")
+        fixed = name.rstrip("/") + ".html"
+        if Path(self.translate_path(name)).exists() or not Path(self.translate_path(fixed)).is_file():
+            return None
+        return fixed + mark + query
+
     def send_head(self):
+        if fixed := self.with_html():
+            self.send_response(HTTPStatus.FOUND)
+            self.send_header("Location", fixed)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return None
         path = Path(self.translate_path(self.path))
         if path.is_dir() and self.path.split("?")[0].endswith("/"):
             path /= "index.html"

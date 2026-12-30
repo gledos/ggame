@@ -1,4 +1,4 @@
-"""预览服务的缓存头和模式切换。只向本机预览发请求。"""
+"""预览服务的缓存头、模式切换和网址补全。只向本机预览发请求。"""
 import http.client
 import shutil
 import subprocess
@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -66,6 +66,20 @@ class PreviewCacheTest(unittest.TestCase):
             status, headers, _ = self.request(cached, path)
             self.assertEqual(status, expected)
             self.assertEqual(headers["Cache-Control"], "no-store")
+
+    def test_missing_html_is_added_only_when_opened_directly(self):
+        url = self.preview()
+        page = next(p for p in sorted((ROOT / "site/software").glob("*.html")) if not p.stem.isascii())
+        good = "/software/" + quote(page.stem)
+        direct = {"Sec-Fetch-Site": "none", "Sec-Fetch-Dest": "document"}
+        for path in (good, good + "/", good + "?q=1"):
+            status, headers, _ = self.request(url, path, **direct)
+            self.assertEqual((status, headers["Location"]), (302, good + ".html" + path[len(good):].lstrip("/")))
+        self.assertEqual(self.request(url, good + ".html", **direct)[0], 200)
+        self.assertEqual(self.request(url, "/software/", **direct)[0], 200)
+        self.assertEqual(self.request(url, "/software/no-such-page", **direct)[0], 404)
+        for headers in ({}, {**direct, "Sec-Fetch-Site": "same-origin"}, {**direct, "Sec-Fetch-Dest": "empty"}):
+            self.assertEqual(self.request(url, good, **headers)[0], 404)
 
 
 if __name__ == "__main__":
