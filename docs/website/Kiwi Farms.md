@@ -1,7 +1,7 @@
 ---
 title: Kiwi Farms
 description: "Kiwi Farms 是美国的霸凌论坛。2021 年，模拟器开发者 Near 受论坛用户骚扰后自杀，DreamHost 停止提供域名服务；2022 年 Cloudflare 等多家服务商相继停止服务，论坛数次中断。"
-date: "2026-12-30T18:40:59"
+date: "2026-12-30T19:32:25"
 banner:
   scene: full-kiwi-farms
 tags:
@@ -31,7 +31,7 @@ dateCreated: "2021-07-16T15:45:47"
 > </div>
 
 Kiwi Farms 是美国一个霸凌人的论坛，2013年2月 由 Joshua Moon（网名「Null」）创办，原名「CWCki Forums」。[^wiki] 一篇研究该论坛的论文则收集到从 2013年1月 月初 开始的帖子。[^arxiv]
-用户开帖讨论特定的人，并常常集体骚扰、跟踪和人肉搜索对方。至少三名受骚扰者自杀。[^wiki]
+用户开帖讨论特定的人，并常常集体骚扰、跟踪和人肉搜索对方。至少三名受骚扰者自杀，分别是 Julie Terryberry（2016 年）、独立游戏开发者 Chloe Sagal（2018 年）和模拟器开发者 Near（2021 年）。[^sider][^wiki]
 
 Google AdSense、Mastercard、Visa 和 PayPal 停止为论坛提供服务，后三家是在 2016 年。[^arxiv]
 
@@ -58,7 +58,7 @@ DreamHost 没有证实曾要求 Moon 另找注册商，说政策不允许谈论�
 
 ## 被多家服务商停止服务
 
-2022年8月5日，一名论坛用户向加拿大警方谎称，一名加拿大跨性别活动人士杀了人，还打算继续杀人，致使后者遭特警上门。她和家人随后又不断受到跟踪、人肉搜索和威胁。
+2022年8月5日，一名论坛用户向加拿大警方谎称，加拿大跨性别活动人士、Twitch 主播 Clara Sorrenti（网名「Keffals」）杀了人，还打算继续杀人，致使她遭特警上门。[^arxiv] 警察持枪逮捕了她，后来表示她没有过错。[^59289] 她和家人随后又不断受到跟踪、人肉搜索和威胁。
 8月22日，她在 Twitter 用 `#dropkiwifarms` 标签发起行动，要求 Cloudflare 停止为论坛服务。[^arxiv]
 8月27日～28日，论坛因网络运营商丢弃流量而无法访问。[^arxiv]
 
@@ -95,6 +95,8 @@ Kiwi Farms 向英国访客显示「You are accessing this website from the Unite
 
 [^arxiv]: Anh V. Vu, Alice Hutchings, Ross Anderson, *[No Easy Way Out: the Effectiveness of Deplatforming an Extremist Forum to Suppress Hate and Harassment](https://arxiv.org/html/2304.07037v7)*, arXiv, 2024-04-13.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20250625222101/https://arxiv.org/html/2304.07037v7)）
 
+[^sider]: Charlotte Colombo, *[Kiwi Farms, the forum that has been linked to 3 suicides, was made to troll Chris Chan years before she was arrested on an incest charge](https://www.insider.com/chris-chan-arrest-what-is-kiwifarms-the-forum-exposed-her-2021-8)*, Insider, 2021-08-03.（参照 2026-12-30）附言：无法保存到 Internet Archive。
+
 [^nzh]: NZ Herald, *[Christchurch mosque shootings: Website Kiwi Farms refuses to surrender data linked to accused](https://www.nzherald.co.nz/northern-advocate/news/christchurch-mosque-shootings-website-kiwi-farms-refuses-to-surrender-data-linked-to-accused/YYMW2OF5GE3C7EYAMJAPSDANKI)*, The New Zealand Herald, 2019-03-19.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230073439/https://www.nzherald.co.nz/northern-advocate/news/christchurch-mosque-shootings-website-kiwi-farms-refuses-to-surrender-data-linked-to-accused/YYMW2OF5GE3C7EYAMJAPSDANKI/)）
 
 [^nhub]: *[Kiwi Farms operator Josh Moon doubles down on rebuttal to help New Zealand police with Christchurch terror attack investigation](https://newshub.co.nz/home/new-zealand/2019/03/kiwi-farms-operator-josh-moon-doubles-down-on-rebuttal-to-help-new-zealand-police-with-christchurch-terror-attack-investigation.html)*, Newshub, 2019-03-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20190319095310/https://www.newshub.co.nz/home/new-zealand/2019/03/kiwi-farms-operator-josh-moon-doubles-down-on-rebuttal-to-help-new-zealand-police-with-christchurch-terror-attack-investigation.html)）
@@ -106,6 +108,8 @@ Kiwi Farms 向英国访客显示「You are accessing this website from the Unite
 [^strar]: Matthew Gault, *[Notorious Website Kiwi Farms Loses Its Domain Registrar](https://www.vice.com/en/article/notorious-website-kiwi-farms-loses-its-domain-registrar)*, VICE, 2021-07-13.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20241009133315/https://www.vice.com/en/article/notorious-website-kiwi-farms-loses-its-domain-registrar/)）
 
 [^ernet]: Josh, *[Where the Sidewalk Ends: The Death of the Internet](https://madattheinternet.com/2021/07/08/where-the-sidewalk-ends-the-death-of-the-internet/)*, Mad at the Internet, 2021-07-08.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210714070519/https://madattheinternet.com/2021/07/08/where-the-sidewalk-ends-the-death-of-the-internet/)）
+
+[^59289]: Rebecca Zandbergen, Angela McInnes, *[Twitch streamer and trans activist says she's leaving Canada for awhile due to harassment](https://www.cbc.ca/news/canada/london/sorrenti-trans-activist-leaving-canada-1.6559289)*, CBC News, 2022-08-23.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261021092333/https://www.cbc.ca/news/canada/london/sorrenti-trans-activist-leaving-canada-1.6559289)）
 
 [^ocked]: Matthew Prince, *[Blocking Kiwifarms](https://blog.cloudflare.com/kiwifarms-blocked/)*, Cloudflare, 2022-09-03.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220903221603/https://blog.cloudflare.com/kiwifarms-blocked/)）
 
