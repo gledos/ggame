@@ -98,7 +98,7 @@ def get(session: requests.Session, url: str, params: dict | None = None) -> requ
                 reply._content = body
                 reply.close()
                 if reply.status_code == 429:
-                    ia_queue.pause(reply.headers.get("Retry-After"))
+                    ia_queue.pause(url, reply.headers.get("Retry-After"))
             if reply.status_code not in (429, 502, 503, 504):
                 return reply
             problem = str(reply.status_code)

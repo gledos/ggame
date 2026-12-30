@@ -35,7 +35,7 @@ class SnapshotUnreachable(RuntimeError):
     """快照存上了，只是现在打不开。"""
 
 
-SAVING = 3  # 本机同时有几个网址在存；账号的上限没有公开写明，多了会被拒绝
+SAVING = 2  # 本机同时有几个网址在存；多久提交一个见 ia_queue.SAVE
 
 
 def ia_save(url: str, keys: dict, fresh: bool = False) -> str:

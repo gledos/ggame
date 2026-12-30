@@ -20,6 +20,7 @@ import ia_queue
 import machine_lock
 
 CDX, PAGE = "https://web.archive.org/cdx/search/cdx?url=a", "https://web.archive.org/web/2020id_/https://a.org/"
+SAVE, STATUS = "https://web.archive.org/save", "https://web.archive.org/save/status/spn2-1"
 HERE = str(Path(__file__).resolve().parent)
 
 
@@ -63,14 +64,64 @@ class Queue(unittest.TestCase):
         ia_queue.run(CDX, lambda: seen.append(now[0]))  # 别的请求也要等
         self.assertEqual(seen[-1] - seen[-2], 3600)
         now[0] += 2 * 3600
-        ia_queue.pause()  # 过了很久才又一次，从头算
+        ia_queue.pause(PAGE)  # 过了很久才又一次，从头算
         ia_queue.run(CDX, lambda: seen.append(now[0]))
         self.assertEqual(seen[-1] - seen[-2], 2 * 3600 + 60)
 
+    def test_submissions_have_their_own_pace(self):
+        now, seen = self.fake_time(), []
+        for url in (SAVE, PAGE, SAVE, STATUS):  # 等着提交的时候，别的照常
+            ia_queue.run(url, lambda: seen.append(now[0]))
+        self.assertEqual([seen[1] - seen[0], seen[2] - seen[0], seen[3] - seen[2]], [0, ia_queue.SAVE, 0])
+
+    def test_refused_submission_does_not_stop_reading_for_long(self):
+        for url in (SAVE, STATUS):
+            with self.subTest(url), tempfile.TemporaryDirectory() as folder, patch.object(machine_lock, "LOCK_FOLDER", Path(folder)):
+                now = self.fake_time()
+                for pause in (60, 300, 1800):
+                    start = now[0]
+                    ia_queue.pause(url)
+                    ia_queue.run(PAGE, lambda: None)
+                    self.assertEqual(now[0] - start, 60)
+                    ia_queue.run(SAVE, lambda: None)
+                    self.assertEqual(now[0] - start, pause)
+                start = now[0]
+                ia_queue.pause(PAGE)  # 读快照第一次被拒，不接着提交的次数算
+                ia_queue.run(SAVE, lambda: None)
+                self.assertEqual(now[0] - start, 60)
+
+    def test_waiting_submission_leaves_the_slots_free(self):
+        """两个提交都停着时，读快照还能进来。"""
+        with patch.object(ia_queue, "OTHER", 0):
+            with ia_queue._state() as state:
+                state["save_until"] = time.time() + 3
+            code = f"""if 1:
+                import sys; sys.path.insert(0, {HERE!r})
+                import ia_queue, machine_lock; from pathlib import Path
+                machine_lock.LOCK_FOLDER = Path({str(self.folder)!r})
+                ia_queue.run({SAVE!r}, lambda: None)"""
+            waiting = [subprocess.Popen([sys.executable, "-c", code], stderr=subprocess.DEVNULL) for _ in range(2)]
+            time.sleep(1)
+            started = time.monotonic()
+            ia_queue.run(PAGE, lambda: None)
+            took, still = time.monotonic() - started, [process.poll() for process in waiting]
+            [process.kill() for process in waiting]
+            [process.wait() for process in waiting]
+        self.assertLess(took, 1)
+        self.assertEqual(still, [None, None])
+
+    def test_log_says_what_was_refused(self):
+        self.fake_time()
+        page = io.BytesIO(b"<html><head><title>x</title></head><h1>Too many requests</h1><p>Your IP 203.0.113.7 is blocked</p></html>")
+        errors = [urllib.error.HTTPError(SAVE, 429, "", {"Retry-After": "90"}, page)]
+        ia_queue.run(SAVE, lambda: (_ for _ in ()).throw(errors.pop()) if errors else None)
+        for part in ("提交新快照", "Retry-After：90", "Too many requests Your IP （IP） is blocked"):
+            self.assertIn(part, self.err.getvalue())
+
     def test_two_429_at_once_count_as_one(self):
         now, start = self.fake_time(), 1_800_000_000.0
-        ia_queue.pause()
-        ia_queue.pause()
+        ia_queue.pause(PAGE)
+        ia_queue.pause(PAGE)
         ia_queue.run(PAGE, lambda: None)
         self.assertEqual(now[0] - start, 60)
 
@@ -79,7 +130,7 @@ class Queue(unittest.TestCase):
             with self.subTest(value), tempfile.TemporaryDirectory() as folder, patch.object(machine_lock, "LOCK_FOLDER", Path(folder)):
                 now = self.fake_time()
                 start = now[0]
-                ia_queue.pause(value)
+                ia_queue.pause(PAGE, value)
                 ia_queue.run(PAGE, lambda: None)
                 self.assertEqual(now[0] - start, seconds)
 
@@ -106,7 +157,7 @@ class Queue(unittest.TestCase):
                 patch.object(download.urllib.request, "getproxies", return_value={"https": "http://127.0.0.1:1"}), \
                 patch.object(download.urllib.request, "proxy_bypass", return_value=False), \
                 patch.object(download.urllib.request, "urlopen", return_value="代理") as proxy:
-            ia_queue.pause()
+            ia_queue.pause(PAGE)
             with self.assertRaises(urllib.error.URLError):
                 download.open_direct_first(request, 5)
             self.assertFalse(proxy.called)
