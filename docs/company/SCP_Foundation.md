@@ -4,6 +4,9 @@ description: "SCP 基金会是网友共同创作的虚构作品。2021年4月，
 date: "2026-12-23T01:44:04"
 search_aliases: [SCP Foundation, SCPCN, 儿童邪典]
 dateCreated: "2021-05-01T15:38:17"
+banner:
+  scene: full-scp
+  aliases: [SCP Foundation, SCPCN]
 ---
 
 ## 简介

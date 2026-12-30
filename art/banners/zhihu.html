@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="kit.css">
+<meta name="source" content="条目信息框标志，右半的水印排法照条目所录 SVG，编号为示意 | https://ggame.gledos.science/website/知乎.html">
+<style>
+  body { --bg: #f6f6f6; }
+  .half { position: absolute; top: 0; bottom: 0; right: 0; left: 50%; background: #0f88eb; overflow: hidden; }
+  .mark { position: absolute; inset: 0; }
+  .z { position: absolute; background: #0f88eb; -webkit-mask: url(media/website/知乎/Zhihu_logo.svg) 50% 50% / contain no-repeat; left: 50%; transform: translateX(-50%); }
+  .half .z { background: #fff; left: 0; }
+  .wide .z { width: 780px; height: 340px; top: 30px; } .card .z { width: 940px; height: 440px; top: 134px; }
+</style>
+<div class="z" data-keep></div>
+<div class="half"><svg class="mark" width="100%" height="100%"><defs><pattern id="p" width="940" height="200" patternUnits="userSpaceOnUse"><g fill="#fff" fill-opacity=".34" font-family="Helvetica Neue" font-weight="500" font-size="42"><text x="28" y="63">0123456789abcdef0123456789abcdef</text><text x="28" y="126">1662280000</text></g></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/></svg><div class="z"></div></div>

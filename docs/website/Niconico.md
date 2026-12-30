@@ -3,6 +3,8 @@ title: Niconico動畫
 description: "Niconico 动画是日本的弹幕视频网站。条目记录它在 2007 年被 YouTube 切断引用、2008 年大量删除「全自动马力欧」视频，以及 2010 年以来多次被 GFW 封锁和解封的经过。"
 date: "2026-12-23T13:07:05"
 search_aliases: [ニコニコ動画, niconico, N站]
+banner:
+  scene: full-niconico
 tags:
   - gfw
 dateCreated: "2022-08-01T23:11:05"

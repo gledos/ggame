@@ -2,6 +2,8 @@
 title: 领英
 description: "领英（LinkedIn）是微软旗下的职场社交网站。2011 年在大陆被短暂封锁，2014 年推出按当局要求审查内容的大陆版，2021 年先后暂停新用户注册、关闭社交功能，2023 年求职应用也停止服务。"
 date: "2026-12-28T11:47:26"
+banner:
+  scene: full-linkedin
 tags:
 - gfw
 search_aliases: [LinkedIn, 领英职场, InCareer]

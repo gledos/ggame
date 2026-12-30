@@ -2,6 +2,8 @@
 title: Inoreader
 description: "RSS 阅读器 Inoreader 在 2017 年 10 月从 App Store 大陆区下架，2020 年 4 月起又无法在大陆直接访问，官方称这是继 2014 年后第二次被完全封锁。"
 date: "2026-12-22T11:28:44"
+banner:
+  scene: full-inoreader
 tags:
 - rss
 - gfw
