@@ -1,7 +1,7 @@
 ---
 title: 健康码演示
 description: "能模拟各地健康码页面的 Android 应用。2021年1月11日 被网友举报，次日从 Google Play 下架，GitHub 源代码删除。杭州警方通报，开发者解某某被采取刑事强制措施，新华社称其涉嫌寻衅滋事罪。"
-date: "2026-12-30T12:21:40"
+date: "2026-12-30T12:24:42"
 search_aliases: [健康码模拟, Health Code Demo]
 tags:
 - github
@@ -85,18 +85,18 @@ Reddit 上有帖子说，作者被举报的人吓到，自己下架了软件。[
 >
 > +   [电子护照](index.md)
 > +   [Fuck闽政通](FuckMinZhengTong.md)
+> +   [谁在作恶，谁以撒谎，盗窃，欺骗为美德？ - 知乎](https://web.archive.org/web/20210116034431/https://zhuanlan.zhihu.com/p/343867171)
 
 > [!abstract]- 官方账号和微博（2）
 >
 > +   [共青团中央 的想法: 勿作恶！ - 知乎](https://archive.is/0aDXf "https://www.zhihu.com/pin/1332330654722547712")
 > +   [\#男子发布健康码演示APP被查处\# 这都不能只能算是缺德了，简直就是丧良心，这么多人力、物力、财力都投入进去了，搞这东西简直就是破坏我们防疫系统！这个简直就是新冠的掩护！ 来自圈内扒娘 - 微博](https://archive.is/QbAf9)
 
-> [!abstract]- 论坛和博客（7）
+> [!abstract]- 论坛和博客（6）
 >
 > +   [蔥友們，是否可以編寫一個“健康碼圖片生成器”？ - 新·品葱](https://web.archive.org/web/20210116031149/https://pincong.rocks/article/19740)
 > +   [不想用党康码？试试这款apk！健康码模拟——Health Code Demo - 新·品葱](https://web.archive.org/web/20210112005824/https://pincong.rocks/article/24703)
 > +   [仿造健康码软件开发者被抓 - 新·品葱](https://web.archive.org/web/20210116030056/https://pincong.rocks/article/28532)
-> +   [谁在作恶，谁以撒谎，盗窃，欺骗为美德？ - 知乎](https://web.archive.org/web/20210116034431/https://zhuanlan.zhihu.com/p/343867171)
 > +   [程序员中的败类！“健康码演示”App开发者被抓_osc_9lec3k9d - MdEditor](https://web.archive.org/web/20210116115426/https://www.mdeditor.tw/pl/g60J)
 > +   [神速！“健康码演示”App开发者被抓_miaozenn的博客-CSDN博客](https://web.archive.org/web/20210116115430/https://blog.csdn.net/miaozenn/article/details/112643599)
 > +   [「健康码演示」APP 作者已被采取刑事强制措施 - OSCHINA - 中文开源技术交流社区](https://web.archive.org/web/20210116031545/https://www.oschina.net/news/126307/health-code-demo-removed)
