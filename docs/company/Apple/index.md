@@ -2,6 +2,8 @@
 title: Apple
 description: "苹果在大陆不支持的功能目录页，收录知乎用户统计的截至2022年7月共44项缺失功能，涵盖 FaceTime 音频、Apple News、指南针经纬度、地图详细体验等，并记录 XcodeGhost 风波、扫描儿童色情内容、Private Relay 受限等事件。"
 date: "2025-01-12T19:21:53"
+banner:
+  scene: full-apple
 tags:
 - apple
 - proxy

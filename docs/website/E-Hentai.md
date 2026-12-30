@@ -3,6 +3,9 @@ title: E-Hentai
 description: "成人向图库网站，大陆用户分称「表站」和「里站」。表站最晚在 2015 年被墙，里站在 2020 年 11 月遭到 DNS 污染，12 月 10 日起两站都被 SNI 阻断。"
 date: "2026-12-23T12:40:33"
 search_aliases: [ExHentai, E站, 里站, 表站, 熊猫站, Sad Panda, EhViewer]
+banner:
+  scene: full-e-hentai
+  aliases: [ExHentai, E站, 里站, 表站, 熊猫站, Sad Panda]
 tags:
 - gfw
 dateCreated: "2021-01-16T02:50:02"

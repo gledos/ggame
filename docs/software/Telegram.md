@@ -7,9 +7,7 @@ tags:
 - gfw
 dateCreated: "2021-09-10T16:23:13"
 banner:
-  scene: telegram
-  width: 44
-  shadow: false
+  scene: full-telegram
 ---
 
 ## 简介

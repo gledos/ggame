@@ -3,6 +3,8 @@ title: 学习强国
 description: "学习强国是中宣部制作的政治学习软件，2019年1月 上线，许多单位要求员工每天刷积分。App Store 的评分被关闭，编写刷分程序的人被拘留，Cure53 审计发现疑似后门的代码。"
 date: "2026-12-27T17:00:12"
 dateCreated: "2020-10-15T04:32:22"
+banner:
+  scene: full-xuexi-qiangguo
 ---
 
 ## 简介

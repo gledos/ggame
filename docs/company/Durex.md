@@ -4,6 +4,8 @@ description: "避孕套品牌。2019 年与喜茶、饿了么、淘票票等品�
 date: "2026-12-23T23:17:22"
 search_aliases: [Durex, 杜杜]
 dateCreated: "2020-12-16T06:57:57"
+banner:
+  scene: full-durex
 ---
 
 ## 简介
