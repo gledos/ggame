@@ -1,7 +1,7 @@
 ---
 title: Apple
 description: "苹果在大陆不提供 FaceTime 音频等功能，隐藏中华民国国旗 emoji，iCloud 由云上贵州运营，Safari 使用腾讯安全浏览。2024 年起，部分地区无法激活 FaceTime 和 iMessage。"
-date: "2026-12-30T18:45:32"
+date: "2026-12-30T19:05:40"
 banner:
   scene: full-apple
 tags:
@@ -135,12 +135,13 @@ Apple Music、Apple TV App、Apple Pay、iCloud+ 和地图的卫星图像列出�
 串号在这里指手机里表示销售地区的字符，例如国行是 CH/A，美版是 LL/A。有人尝试修改它，启用被去掉的功能。2023年1月8日，V2EX 用户 xxmzero 说，自己把国行 iPhone 13 Pro（iOS 16.1）的 `/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist` 文件中的 CH/A 改成 LL/A，CH 改成 US。
 「设置」里已经显示 LL/A，但仍然没有 FaceTime 音频，无线网络也还是显示为 WLAN。[^907366]
 回帖人 AllenMiao 说，iPhone 的 FaceTime 音频在大陆不可用，「属于激活锁层面的修改」，除非能在修改参数后返回激活页面，等苹果重新下发激活策略，「否则无解」。[^907366]
+xxmzero 回复说，自己试过重置，文件又自动改回了 CN。[^907366]
 2023年2月19日，回帖人 richchang 说，用这个方法打不开 FaceTime 音频，但系统输入法里多出了 🇹🇼，可以输入，仍显示为方框。[^907366]
 
 ## XcodeGhost { #xcodeghost-风波的冷处理 }
 
-2015年9月，一些开发者从非苹果的网站下载了被植入恶意代码的 Xcode，用它开发的 App 也被感染，上架到 App Store 后被苹果撤下。这种恶意代码称为 [XcodeGhost](https://en.wikipedia.org/wiki/XcodeGhost)。
-苹果中国官网发布了一个问答页面，列出受影响的 App 中最热门的 25 个，包括微信、滴滴出行、铁路12306 和网易云音乐。
+2015年9月，App Store 发生 [XcodeGhost](https://en.wikipedia.org/wiki/XcodeGhost) 风波。一些开发者从非苹果的网站下载了被植入恶意代码的 Xcode，用它开发的 App 也被感染，上架后被苹果撤下。
+苹果中国官网发布了一个问答页面，列出受影响的 App 中最热门的 25 个，包括微信、滴滴出行、铁路12306 和网易云音乐。[^XGO]
 页面没有写感染了多少 App、影响了多少用户，只说：
 
 > [!quote]+ 有关 XcodeGhost 的问题和解答[^XGO]
@@ -150,7 +151,7 @@ Apple Music、Apple TV App、Apple Pay、iCloud+ 和地图的卫星图像列出�
 Internet Archive 的快照显示，这个页面在 2019年9月23日 还能打开，2020年3月28日 的快照已经跳转。[^XGOcdx]
 跳转后打开的是官网首页。这份公告也没有向全部用户推送。
 
-2021年5月，Epic Games 与苹果公司围绕《堡垒之夜》的诉讼披露了苹果的内部邮件。邮件显示，超过 2500 款应用感染了 XcodeGhost，被全世界 1.28 亿用户下载，其中美国用户 1800 万，总下载量 2.03 亿次。中国占受影响用户的 55%、下载量的 66%。[^67718]
+苹果当时没有公布影响范围。直到 2021年5月，Epic Games 与苹果公司围绕《堡垒之夜》的诉讼才披露了苹果的内部邮件。邮件显示，超过 2500 款应用感染了 XcodeGhost，被全世界 1.28 亿用户下载，其中美国用户 1800 万，总下载量 2.03 亿次。中国占受影响用户的 55%、下载量的 66%。[^67718]
 
 ## flag emoji
 
@@ -164,15 +165,17 @@ Internet Archive 的快照显示，这个页面在 2019年9月23日 还能打开
 2015 年，iOS 9 的测试版加入了中华民国国旗 🇹🇼，它的英文名称是「Flag: Taiwan」。[^50884][^72520]
 iOS 9 的正式版在 2015年9月 发布。
 Quartz 在 2018年4月 报道说，不清楚 🇹🇼 是什么时候在大陆去掉的，也不清楚大陆版是否有过。苹果没有回答 Quartz 的提问。[^50884]
-2017年2月，MacRumors 论坛出现了讨论大陆 iPhone 没有 🇹🇼 的帖子。[^15718]
+2017年2月，MacRumors 论坛出现了题为「苹果在中国的 iPhone 上审查台湾旗帜」的帖子。[^15718]
 
+Quartz 引述 Emojipedia 说，大陆的 iOS 用户在自带键盘里看不到 🇹🇼。[^50884]
 大陆销售的 iPhone，以及地区设为中国大陆的其他 iPhone，会把 🇹🇼 显示成缺字符号 ☒，复制粘贴也不能使用。[^72520]
 《连线》杂志（Wired）的报道说，iOS 至少从 2017 年初就有这项审查。[^74606]
 
 ### 审查代码的漏洞
 
-2018年4月，安全研究人员 Patrick Wardle 发现，一名住在旧金山的台湾朋友的 iPhone 只要显示 🇹🇼，显示它的 App 就会崩溃。别人发来带 🇹🇼 的信息，触发通知，手机就会崩溃。
-原因是审查代码有错误，某些情况下，它把 🇹🇼 当成了无效输入，没有当成字库里缺少的字符。苹果在 2018年7月9日 发布补丁修复了漏洞，审查功能仍然保留。[^74606]
+2018年4月，安全研究人员 Patrick Wardle 发现，一名住在旧金山的台湾朋友的 iPhone 只要显示 🇹🇼，显示它的 App 就会崩溃。别人发来带 🇹🇼 的信息，触发通知，手机就会崩溃。[^74606]
+崩溃的手机会重启。
+Wardle 发现，崩溃的原因是审查代码有错误，某些情况下，它把 🇹🇼 当成了无效输入，没有当成字库里缺少的字符。苹果在 2018年7月9日 发布补丁修复了漏洞，审查功能仍然保留。[^74606]
 
 ### 香港和澳门的键盘隐藏 🇹🇼
 
@@ -220,13 +223,15 @@ iOS 13.1.1 以后的代码增加了型号地区 ZA（iPhone XS 之后香港销�
 }
 ```
 
+Hiraku 说，系统地区设为香港或澳门时，显示语言不是「繁體中文 (台灣)」才会隐藏。[^4855]
+
 2020年10月28日，有人在这篇文章下留言说，港版 iPhone 11 升级到 iOS 14.1 后，自带的键盘又会显示 🇹🇼 了。[^4855]
 
 ### macOS 的审查代码
 
 2022年10月17日，美国开发者 Stephan Casas 在 Reddit 发帖说，macOS 的表情输入程序 `/System/Library/Input Methods/CharacterPalette.app` 会检查设备的地区代码，是 CN 就不显示 🇹🇼。
-他说，程序里只有 🇹🇼 这一个 emoji 是这样处理的。
-《台湾英文新闻》（Taiwan News）的报道说，苹果从未回应媒体关于隐藏 🇹🇼 的提问。[^5y8t6][^90197]
+他说，程序里只有 🇹🇼 这一个 emoji 是这样处理的。[^5y8t6][^90197]
+《台湾英文新闻》（Taiwan News）的报道说，苹果从未回应媒体关于隐藏 🇹🇼 的提问。[^90197]
 
 ```c++
         ; Section __ustring
@@ -264,7 +269,8 @@ int sub_1000052bf(int arge, int arg1) {
 
 ### 恢复显示的方法
 
-Ask Different 的用户 Naitree 说，自己在大陆购买的 Mac（macOS 11.3）上，把 `/Library/Preferences/.GlobalPreferences.plist` 里的 Country 从 CN 改成 TW，再把系统的地区设为台湾并重启，🇹🇼 就能显示，只改其中一处不行。[^46623]
+2018年12月25日，Ask Different 的用户 ushuz 说，把 `/Library/Preferences/.GlobalPreferences.plist` 里的 Country 改成 TW，🇹🇼 就能显示，只要不是 CN 就行，在大陆和香港购买的 MacBook Pro 上都有效。[^46623]
+2021年5月3日，用户 Naitree 说，在自己从大陆购买的 Mac（macOS 11.3）上，只改这一处不行，还要把系统的地区设为台湾，再重启。[^46623]
 在大陆销售的 iPhone 上，V2EX 的用户说，除了越狱没有其他办法。[^ETO42]
 
 2024年12月17日，V2EX 用户 canaanlv1 说，X 的 iOS App 在大陆销售的 iPhone 上可以显示 🇹🇼，其他 App 和系统自带的 App 仍不能显示。
@@ -273,8 +279,8 @@ X 的网页和 Android 版使用 Twemoji。
 
 ## iBooks 商店和 iTunes 电影关闭 { #ibooks }
 
-iBooks 是苹果的电子书 App，可以在 iBooks 商店购买电子书。2018年6月4日，苹果在 WWDC18 上预览 iOS 12，介绍了重新设计的 Apple Books，iBooks 在 2018年9月 改用这个名称。[^wikibooks][^ios12][^wwdc18]
-2016年4月，大陆的 iBooks 商店（iBooks Store）和 iTunes 电影（iTunes Movies）关闭，此时距离开通只有六个月。
+iBooks 是苹果的电子书 App，在部分地区，可以在 iBooks 商店购买电子书。2018年6月4日，苹果在 WWDC18 上预览 iOS 12，iBooks 重新设计，改名 Apple Books，2018年9月 起使用新名称。[^wikibooks][^ios12][^wwdc18]
+2016年4月，大陆的 iBooks 商店（iBooks Store）和 iTunes 电影（iTunes Movies）突然关闭，此时距离开通只有六个月。
 《纽约时报》引述两名匿名人士说，苹果推出服务时似乎已得到政府同意，后来国家新闻出版广电总局行使职权，要求关闭。
 苹果的发言人说，希望尽快重新向中国用户提供图书和电影。[^33557]
 
@@ -287,11 +293,12 @@ iBooks 是苹果的电子书 App，可以在 iBooks 商店购买电子书。2018
 用户可以在「设置」的「蜂窝移动网络」「使用无线局域网与蜂窝移动的应用」里，把每个 App 设为关闭联网、仅无线局域网，或无线局域网与蜂窝移动数据。
 其他地区销售的设备没有这个提示，只能设置 App 能否使用蜂窝数据。[^35720]
 
-少数派的作者 Yvesss 认为，这是苹果响应规定的体现：工业和信息化部起草的《移动智能终端应用软件（APP）预置和分发管理暂行规定》要求，未经明示且经用户同意，不得擅自收集使用用户个人信息、强制开启应用软件。[^35720]
-这份规定由工业和信息化部在 2016年12月16日 印发，写明「未经明示且经用户同意，不得实施收集使用用户个人信息、开启应用软件、捆绑推广其他应用软件等侵害用户合法权益或危害网络安全的行为」。[^82761][^17517]
+尚不明确苹果增加这项功能的原因。
+少数派的作者 Yvesss 认为，这是苹果响应规定的体现：据他了解，这项功能与工业和信息化部 2015 年底起草的《移动智能终端应用软件（APP）预置和分发管理暂行规定》有关，其中要求，未经明示且经用户同意，不得擅自收集使用用户个人信息、强制开启应用软件。[^35720]
+这份规定后来在 2016年12月16日 正式印发，写明「未经明示且经用户同意，不得实施收集使用用户个人信息、开启应用软件、捆绑推广其他应用软件等侵害用户合法权益或危害网络安全的行为」。[^82761][^17517]
 
-这项功能推出时有不少问题。在部分大陆销售的 iPhone 上，授权提示有时不出现，App 就完全无法联网，用户在设置里也找不到它，卸载重装也不一定有用，有的 App 还会闪退。
-四叶新媒体的 Saic 说，苹果没有为联网权限提供 API，开发者无法保证提示每次都弹出。[^35720][^8ueKk]
+这项功能推出时有不少问题。在部分大陆销售的 iPhone 上，授权提示有时不出现，App 就完全无法联网，用户在设置里也找不到它，卸载重装也不一定有用，App 还可能闪退。
+四叶新媒体的 Saic 说，与苹果沟通后查明，主要原因是苹果没有为联网权限提供 API，开发者无法保证提示每次都弹出。[^35720][^8ueKk]
 到 2020年5月，V2EX 上仍有人说，会遇到给了权限也不能联网的情况。也有人喜欢这项功能，因为可以让不需要联网的工具类 App 无法加载广告。[^668780]
 
 ## 去掉 (PRODUCT)RED 标识 { #修改-product-red-版本 }
@@ -414,7 +421,7 @@ Apple News 是苹果设备自带的新闻聚合 App，只在美国、英国、�
 
 ## 党政机关限制使用 iPhone { #公务员 }
 
-2020年3月17日，经济观察网报道说，一名北京纪检监察系统的官员表示，「其他的手机没有密码，都可以有软件解锁，包括来自俄罗斯的软件，只有苹果手机，目前还是解不了」，「这也是出台公职人员不能使用苹果手机规定的原因之一」。
+2020年3月17日，经济观察网报道说，一名北京纪检监察系统的官员表示，「这是我们经常遇到的问题，其他的手机没有密码，都可以有软件解锁，包括来自俄罗斯的软件，只有苹果手机，目前还是解不了。所以，这也是出台公职人员不能使用苹果手机规定的原因之一。」
 报道没有说明规定的名称和范围。
 记者问苹果是否会协助大陆的司法部门解锁手机，苹果不予置评。[^03987]
 
@@ -443,7 +450,7 @@ Apple News 是苹果设备自带的新闻聚合 App，只在美国、英国、�
 这项检测使用了阈值密钥分享（threshold secret sharing）技术。[^csamtc]
 
 这项计划引起争议，有人担心政府会要求苹果用同一套系统检测其他内容。2021年8月9日，苹果在问答文件里说，会拒绝这类要求。[^mr0809]
-2021年8月19日，90 多个政策和权利组织发表公开信，要求苹果放弃计划，信中说，这种后门一旦建成，政府就可以强迫苹果检测其他令其反感的图片。[^mr0819]
+2021年8月19日，90 多个政策和权利组织发表公开信，要求苹果放弃计划，信中说，这种后门一旦建成，政府就可以强迫苹果检测并非色情、但因其他原因被认为不当的图片。[^mr0819]
 
 2021年9月3日，苹果公司宣布推迟这些功能。[^mr0903]
 2022年12月7日，苹果公司宣布放弃检测 iCloud 照片的计划，这项功能从未上线。[^mr1207]
@@ -454,7 +461,7 @@ Apple News 是苹果设备自带的新闻聚合 App，只在美国、英国、�
 2021年6月7日，苹果在开发者大会上公布 <ruby>iCloud 专用代理<rp>(</rp><rt>iCloud Private Relay</rt><rp>)</rp></ruby>。[^cnbc21]
 2021年9月20日，它以公开测试版的形式随 iOS 15 推出。[^ios15]
 CNBC 说，它有点像 VPN，严格说不是 VPN，但作用类似。[^cnbc21]
-它是 iCloud+ 订阅里的服务，用 Safari 浏览网页时，请求要经过两次独立的中继，网站和网络运营商都不能同时知道用户是谁、在看什么网站。[^102602]
+它是 iCloud+ 订阅里的服务，用 Safari 浏览网页时，请求要经过两次独立的中继。第二次中继会生成临时 IP 地址，网站看不到用户自己的 IP 地址。任何一方都不能同时知道用户是谁、在看什么网站，苹果也不能。[^102602]
 
 2021年6月7日 公布时，苹果说由于监管原因，这项功能不在中国提供。没有提供的还有白俄罗斯、哥伦比亚、埃及、哈萨克斯坦、沙特、南非、土库曼斯坦、乌干达和菲律宾。[^67988][^DK07J]
 2021年6月8日，V2EX 的用户在测试版里打开这项功能，一人用美区 Apple ID，看到的是「中国不支持转接代理」；另有两人把系统地区设为美国，看到的却是美国不支持。[^782064]
@@ -462,14 +469,15 @@ CNBC 说，它有点像 VPN，严格说不是 VPN，但作用类似。[^cnbc21]
 
 ## 供应商的产地标注 { #供应商产地问题 }
 
-2022年8月5日，《日经亚洲》报道说，美国众议院议长佩洛西访问台湾后，苹果要求供应商从台湾向大陆发货时，严格遵守大陆海关的规定。[^awstfcr_]
+2022年8月2日，美国众议院议长佩洛西访问台湾。
+2022年8月5日，《日经亚洲》报道说，在这次访问之后，苹果要求供应商从台湾向大陆发货时，严格遵守大陆海关的规定。[^awstfcr_]
 知情人士对《日经亚洲》说，苹果告诉供应商，大陆开始严格执行一项长期存在的规定，台湾制造的零件，原产地须标注为「中国台湾」（Taiwan, China）或「中华台北」（Chinese Taipei）。[^dfnikkei][^cmbassi_]
 中时新闻网转述的写法是「中国台湾」或「中国台北」。[^260410]
 环球网转述这篇报道时，写作「中国台湾」或「中国台北」，还说违规商品会被罚款 4000 元人民币，或被拒绝通关。苹果还要求供应商检查现有的包装箱和表格，作出必要的修改。[^42061498]
 AppleInsider 说，台湾当局则要求出口货物标注「台湾」或「中华民国」。[^cmbassi_]
 环球网的报道没有提到「R.O.C.」。
 
-同一天，中时新闻网引述韩国媒体的报道说，大陆海关在 2022年8月4日 通知在大陆设厂的韩国企业，进口零件的产地如果标为「台湾（Made in Taiwan）」或「中华民国（R.O.C：Republic of China）」，会全部扣押。
+2022年8月5日，中时新闻网引述韩国媒体的报道说，大陆海关在 2022年8月4日 通知在大陆设厂的韩国企业，进口零件的产地如果标为「台湾（Made in Taiwan）」或「中华民国（R.O.C：Republic of China）」，会全部扣押。
 台湾的经济部说，没有接获扣货的消息。[^260410]
 
 ## iPhone 14 网站的《原神》画面 { #iphone14网站的原神 }
@@ -477,12 +485,13 @@ AppleInsider 说，台湾当局则要求出口货物标注「台湾」或「中�
 2022年9月8日，苹果大陆官网的 iPhone 14 页面用《原神》展示游戏性能，画面里代表中国的角色云堇已经倒下，其他角色都还活着。
 云堇以京剧演员为原型，画面中的战斗地点稻妻以江户时代的日本为原型。推特用户 ChenRuiNmsl 发帖说，这幅画面被大量玩家「认定内涵辱华」。[^24418][^4052540]
 PTT 的帖子说，队伍里另外三个角色是罗莎莉亚、莫娜和丽莎，只有以中国为原型的璃月人云堇是死亡状态。[^a53e]
+其他三个角色都是满血。
 台湾和美国的苹果官网，用的是其他游戏的画面。[^4052540]
 
 ## 香港的 Safari 使用腾讯安全浏览 { #香港-safari }
 
-Safari 会用「安全浏览」名单检查用户要打开的网站是否为诈骗网站。2019 年，苹果公开承认，大陆用户使用腾讯提供的名单，没有使用 Google 的名单。[^itcpt]
-苹果说，只有地区代码设为大陆的设备才使用腾讯的名单，实际网址不会分享给 Google 或腾讯。9to5Mac 说，Safari 先在设备上比对网址哈希值的前几位，有匹配时才把哈希值发给 Google 或腾讯，索取与前几位相符的完整网址名单，对方会得到设备的 IP 地址。[^artros]
+Safari 会用「安全浏览」名单检查用户要打开的网站是否为诈骗网站。2019 年，苹果公开承认，大陆用户使用腾讯提供的名单。The Intercept 说，它代替的是 Google 的同类名单；苹果台湾官网的隐私说明写的则是「Safari也會使用『騰訊安全瀏覽』」。[^itcpt][^1212]
+2019年10月，苹果对彭博社说，只有地区代码设为大陆的设备才使用腾讯的名单，实际网址不会分享给 Google 或腾讯。9to5Mac 说，Safari 先在设备上比对网址哈希值的前几位，有匹配时才把哈希值发给 Google 或腾讯，索取与前几位相符的完整网址名单，对方会得到设备的 IP 地址。[^artros]
 工作方式见 [Safe Browsing](../../serviceprovider/Safe_Browsing.md)。
 
 苹果台湾官网的 Safari 隐私说明，2022年9月12日 的版本只写了大陆用户，2022年12月12日 的版本在记录 IP 地址的一句里加上了香港：
@@ -496,17 +505,20 @@ Safari 会用「安全浏览」名单检查用户要打开的网站是否为诈�
     若使用者在「設定」>「一般」>「語言和地區」中將中國大陸設為使用地區，則Safari也會使用「騰訊安全瀏覽」來進行這項檢查。實際的網址永遠不會與安全瀏覽服務供應商分享。Google（和對於使用區域設定為中國大陸或香港的使用者：騰訊）可能也會記錄你的IP位址。你可以隨時在Safari中停用「詐騙網站警告」，請前往「設定」> Safari，然後點一下來關閉「詐騙網站警告」。[^1212]
 
 2022年12月30日，香港的软件工程师、苹果前员工 Chu Ka-cheong 发推说，Safari 把代码托管网站 GitLab 拦截为欺诈网站。[^06083][^itcpt]
+这件事由此被大众了解。[^itcpt]
 推文说，Safari 的名单来自腾讯，腾讯把 GitLab 列入名单，是因为它含有不实信息（misinformation）。[^06083]
-腾讯的提示是「改网站发布了违反国家 [相关法律](../../censorship/index.md#相关法律) 规定的内容，已为您拦截」（「改」为原文）。[^06083]
+推文附的检测结果截图写着「危险-该网站含有未经证实的信息」，危险描述是「该网站发布了违反国家 [相关法律](../../censorship/index.md#相关法律) 规定的内容，已为您拦截。」[^06083]
+Chu 随后说，似乎只有系统地区设为香港或中国的人会遇到。[^06083]
 苹果的工程师 Maciej Stachowiak 回复说会调查，几天后 GitLab 恢复访问。[^itcpt]
 
 2023年1月1日，V2EX 用户 mensheviks 发帖指出隐私说明多了「或香港」三个字，2022年12月3日 的快照里还没有，并猜测 GitLab 被拦截就是这个原因。[^905897]
 
-The Intercept 在 2023年1月 报道说，苹果起初称腾讯的名单只用于大陆，2022年11月24日 之后才把香港写进隐私政策。
+The Intercept 在 2023年1月 报道说，腾讯替苹果运营大陆用户的 Safari 安全浏览过滤，现在也包括香港用户。苹果起初称腾讯的名单只用于大陆，2022年11月24日 之后才把香港写进隐私政策。
 苹果的发言人没有回答有关 GitLab 的问题，建议去问腾讯，腾讯也拒绝回应。[^itcpt]
 
-截至 2026年12月，苹果的隐私说明仍写着，地区设为「中國大陸」或「香港」的用户，Safari 可能也会使用「騰訊安全瀏覽」，腾讯可能会记录用户的 IP 地址。
+截至 2026年12月，苹果香港官网的隐私说明写着，地区设为「中國大陸」或「香港」的用户，Safari 可能也会使用「騰訊安全瀏覽」，腾讯可能会记录用户的 IP 地址。
 用户可以在「设置」里关闭「詐騙網站警告」。[^safarihk]
+台湾官网的隐私说明在使用腾讯名单的一句里也加上了香港，写作「將中國大陸或香港設為使用地區，則Safari也會使用『騰訊安全瀏覽』」。[^safaritw]
 
 ## 针对 FaceTime 的审查
 
@@ -570,9 +582,11 @@ gledos 从 2023年8月 到 2024年5月 收到过许多提醒防范 FaceTime 诈�
 也有回帖人认为与诈骗无关，是因为 FaceTime 和 iMessage 加密，无法监管聊天记录。[^49075]
 Reddit 上也有类似的讨论。[^gc798]
 知乎用户柴健翌说，「目前检测到的是部分主机名被停止解析」，仅限于「中原某些地区某个运营商」，可能是地方要应付检查，临时屏蔽，也可能只是胡乱屏蔽。[^99983]
+受影响的不是全国，因此相关讨论并不集中，也缺乏深入研究。
 
 2024年6月17日，V2EX 用户 skyrocketing 说，朋友的湖北电信手机号被停用，除 10000 外，打其他电话都提示涉嫌电诈被封停。
 打 96180 后得到的答复是「打 FaceTime 多了，涉嫌电信诈骗」，解封要签保证书。10000 的客服还要求去归属地做实名验证。[^lNlZ7]
+96180 是联通客服经理电话。
 这份材料也收录在 [保证书的世界](../../meme/保证书的世界.md)。
 
 ### 反诈更新 { #facetime-反诈更新 }
@@ -585,8 +599,10 @@ Reddit 上也有类似的讨论。[^gc798]
 
 蓝点网说，手头的设备里只有一台运行 iOS 15.8 的 iPhone 6s Plus 收到了通知，点开后没有看到新版本，苹果官网也查不到这次更新的说明。[^04156]
 雷科技的文章说，更新的版本是 2024年5月21日 发布的 iOS 17.5.1。[^97864]
+V2EX 用户 SrArthurMorgan 说，自己的 iPhone SE2（iOS 16.3.1）收到了通知，点进去看到的也是更新到 iOS 17.5.1。[^46169]
 V2EX 的用户收到的 iOS 17.5.1 更新说明，只写了修复照片数据库的错误。
 通知里提到反诈，点进去看更新的详细信息，里面却没有写。[^44539]
+这让用户很疑惑。[^44539][^98680]
 
 2024年6月2日，V2EX 用户 abchendai00 说，苹果客服确认这次更新属实，是苹果官方的更新，与云上贵州无关，不在官网公布是因为它是「紧急更新」，「只有版本较低的用户」会收到推送。[^46169]
 一组与苹果客服的对话截图里，客服说「这个是紧急系统通知，是部分用户可能会收到，不是全部更新的」「所以官网查询不到哈」，还说「紧急更新是系统随机推送的」。[^46169]
@@ -597,10 +613,10 @@ abchendai00 说这次更新是「国区特供」。YJMe 说，用英文搜索只
 
 苹果的使用手册写明，从 iOS 17.4 起，用户可以直接屏蔽陌生的 FaceTime 来电者。[^3c813]
 有人发现 FaceTime 设置里有静音陌生来电的选项，已经默认开启，不确定是不是这次更新的内容。
-回帖人 shinsekai 说，这个功能是 iOS 17 引入的，国行默认开启，非国行默认关闭；iAndychan 认为这个功能应该早就有了，也没看到有提到反诈。[^46169]
+回帖人 shinsekai 说，这个功能是 iOS 17 引入的，收到推送的人可以检查 iOS 15 或 16 里有没有这个选项；国行默认开启，非国行默认关闭。iAndychan 认为这个功能应该早就有了，也没看到有提到反诈。[^46169]
 
 2024年6月10日，abchendai00 发现 FaceTime 的「屏蔽的联系人」里多出一批号码，iMessage 也一样，怀疑这就是反诈更新的内容。
-一名回帖人指出，名单里有不可能注册 FaceTime 的固定电话，而 iOS 的屏蔽名单由电话、短信、FaceTime 和 iMessage 共用，这些号码最可能是以前按骚扰电话加入的。另外两人说，可能由拦截软件或腾讯手机管家写入。还有人说「几年前就这样了」；另一名用户的 Wi-Fi 版 iPad 没有拉过黑名单，也有 8 个号码。[^48186]
+一名回帖人指出，名单里有不可能注册 FaceTime 的固定电话，而 iOS 的屏蔽名单由电话、短信、FaceTime 和 iMessage 共用，这些号码最可能是以前按骚扰电话加入的。另外两人说，可能由拦截软件或腾讯手机管家写入。也有两人说，自己用的是最新系统，名单是空的。还有人说「几年前就这样了」；另一名用户的 Wi-Fi 版 iPad 没有拉过黑名单，也有 8 个号码。[^48186]
 这名用户还说，用日本区的 iPad 给大陆区的 iPhone 打 FaceTime，10 分钟后收到中国移动提醒「小心诈骗」的短信。[^48186]
 
 > [!note]+ 原创研究
@@ -629,9 +645,10 @@ takeshima 后来补充，电信客服说是按 96110（反诈专线）的要求�
 Apple 智能（Apple Intelligence）是苹果设备的生成式人工智能功能，2024 年推出，因为没有得到大陆监管部门批准，在大陆推迟上线。[^aitc]
 
 2025年2月，MacRumors 引述彭博社的报道说，阿里巴巴在为苹果开发一套设备端系统，用来分析和修改苹果的模型，带有审查和过滤功能，可以在用户不知情时按政府要求过滤内容。[^mr0214]
+报道还说，百度是次要的合作方，负责视觉智能等功能。[^mr0214]
 2025年12月，9to5Mac 引述《华尔街日报》说，在大陆运营的人工智能模型上线前要用 2,000 个问题测试，对其中可能引出颠覆国家政权或歧视内容的提问，至少要拒绝回答 95%，题目每月至少更新一次。[^q2000]
 
-2026年7月，国家互联网信息办公室登记了苹果的设备端生成式人工智能服务。[^mr0715]
+2026年7月，MacRumors 引述路透社说，国家互联网信息办公室登记了苹果的设备端生成式人工智能服务。[^mr0715]
 2026年10月，9to5Mac 引述彭博社说，苹果为获批作了让步，大陆版的防护措施与阿里巴巴共同开发，其中一个过滤器让政府可以审批模型的后续更新。[^95m1014]
 
 2026年12月15日，iOS 27.3 发布，Apple 智能的首批功能在大陆上线，包括实时翻译、写作工具、视觉智能、照片消除工具和智绘表情。
@@ -656,9 +673,9 @@ Apple 智能（Apple Intelligence）是苹果设备的生成式人工智能功�
 
 [^feature]: 《[iOS 和 iPadOS 27 - 功能可用性](https://www.apple.com.cn/ios/feature-availability/)》, Apple (中国大陆).（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20260818082216/https://www.apple.com.cn/ios/feature-availability/)）附言：存档是 2026年8月18日 的版本，内容较旧。
 
-[^907366]: xxmzero, 《[国行 13pro 16.1 修改串号启用 facetime audio 失败](https://www.v2ex.com/t/907366)》, V2EX／Apple, 2023-01-08.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230109044524/https://www.v2ex.com/t/907366)）
+[^907366]: xxmzero, 《[国行 13pro 16.1 修改串号启用 facetime audio 失败](https://www.v2ex.com/t/907366)》, V2EX／Apple, 2023-01-08.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230109044524/https://www.v2ex.com/t/907366)）附言：现在的网页里，发帖人的用户名是 aKIRAdono。
 
-[^XGO]: 《[有关 XcodeGhost 的问题和解答](https://www.apple.com/cn/xcodeghost/)》, Apple (中国), 2015-09.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20150927035443/https://www.apple.com/cn/xcodeghost/)）
+[^XGO]: 《[有关 XcodeGhost 的问题和解答](https://www.apple.com/cn/xcodeghost/)》, Apple (中国).（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20150927035443/https://www.apple.com/cn/xcodeghost/)）
 
 [^XGOcdx]: 《[Internet Archive 收录的快照列表](https://web.archive.org/web/*/https://www.apple.com/cn/xcodeghost/)》, Internet Archive.（参照 2026-12-30）
 
@@ -698,7 +715,7 @@ Apple 智能（Apple Intelligence）是苹果设备的生成式人工智能功�
 
 [^82761]: 《[工业和信息化部关于印发《移动智能终端应用软件预置和分发管理暂行规定》的通知](https://www.cac.gov.cn/2016-12/25/c_1120182761.htm)》, 中央网络安全和信息化委员会办公室, 2016-12-25.（参照 2026-12-30）
 
-[^17517]: 《[工业和信息化部关于印发《移动智能终端应用软件预置和分发管理暂行规定》的通知](http://www.gov.cn/xinwen/2016-12/25/content_5152517.htm)》, 中国政府网, 2016-12-25.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20211104054106/http://www.gov.cn/xinwen/2016-12/25/content_5152517.htm)）
+[^17517]: 《[工业和信息化部印发《移动智能终端应用软件预置和分发管理暂行规定》](http://www.gov.cn/xinwen/2016-12/25/content_5152517.htm)》, 中国政府网, 2016-12-25.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20211104054106/http://www.gov.cn/xinwen/2016-12/25/content_5152517.htm)）
 
 [^8ueKk]: Saic, 「[因为这个权限完全由系统控制，开发者无法检查或者主动请求……](https://weibo.com/1446101324/E90bzsrI2)」, 新浪微博, 2016-09-19.（参照 2022-11-15, [Archive Today](https://archive.is/8ueKk)）
 
@@ -714,7 +731,7 @@ Apple 智能（Apple Intelligence）是苹果设备的生成式人工智能功�
 
 [^45238]: 《[如何理解中国苹果官网屏蔽(PRODUCT)RED的做法？](https://www.zhihu.com/question/57445238)》, 知乎.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210715044253/https://www.zhihu.com/question/57445238)）
 
-[^hqred]: 《[各位媒体网站大大，别再叫它“中国红”了，超尬的](https://mp.weixin.qq.com/s?__biz=MjM5MDk1NzQzMQ%3D%3D&mid=2653240976&idx=2&sn=d4e13cd6f786f5b61f10cd74935dc6f8)》, 环球时报（微信公众号）, 2017-03.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210715044651/https://mp.weixin.qq.com/s?__biz=MjM5MDk1NzQzMQ%3D%3D&mid=2653240976&idx=2&sn=d4e13cd6f786f5b61f10cd74935dc6f8)）
+[^hqred]: 《[各位媒体网站大大，别再叫它“中国红”了，超尬的](https://mp.weixin.qq.com/s?__biz=MjM5MDk1NzQzMQ%3D%3D&mid=2653240976&idx=2&sn=d4e13cd6f786f5b61f10cd74935dc6f8)》, 环球时报（微信公众号）.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210715044651/https://mp.weixin.qq.com/s?__biz=MjM5MDk1NzQzMQ%3D%3D&mid=2653240976&idx=2&sn=d4e13cd6f786f5b61f10cd74935dc6f8)）
 
 [^38399]: 《[为什么苹果中国推出的红色 iPhone 7 没有 (PRODUCT) RED 标识？](https://www.zhihu.com/question/57438399)》, 知乎.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210715043823/https://www.zhihu.com/question/57438399)）
 
@@ -798,17 +815,19 @@ Apple 智能（Apple Intelligence）是苹果设备的生成式人工智能功�
 
 [^itcpt]: Sam Biddle, *[Apple Brings Mainland Chinese Web Censorship to Hong Kong](https://theintercept.com/2023/01/26/apple-china-censorship-hong-kong-gitlab/)*, The Intercept, 2023-01-26.（参照 2026-12-30）
 
+[^1212]: 《[法律 - Safari與隱私權](https://www.apple.com/tw/legal/privacy/data/zh-tw/safari/)》, Apple (台灣), 2022-12-12.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230101060919/https://www.apple.com/tw/legal/privacy/data/zh-tw/safari/)）
+
 [^artros]: Michael Potuck, *[Apple responds to report on sending users’ browsing data to China-owned Tencent](https://9to5mac.com/2019/10/14/apple-responds-to-report-on-sending-users-browsing-data-to-china-owned-tencent/)*, 9to5Mac, 2019-10-14.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220813001841/https://9to5mac.com/2019/10/14/apple-responds-to-report-on-sending-users-browsing-data-to-china-owned-tencent/)）
 
 [^0912]: 《[法律 - Safari與隱私權](https://www.apple.com/tw/legal/privacy/data/zh-tw/safari/)》, Apple (台灣), 2022-09-12.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20221125014351/https://www.apple.com/tw/legal/privacy/data/zh-tw/safari/)）
-
-[^1212]: 《[法律 - Safari與隱私權](https://www.apple.com/tw/legal/privacy/data/zh-tw/safari/)》, Apple (台灣), 2022-12-12.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230101060919/https://www.apple.com/tw/legal/privacy/data/zh-tw/safari/)）
 
 [^06083]: Chu Ka-cheong, 「[Safari blocked @gitlab  http://gitlab.com with a safe browsing warning……](https://twitter.com/kachuxyz/status/1608804763097006083)」, Twitter, 2022-12-30.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230102100301/https://twitter.com/kachuxyz/status/1608804763097006083)）
 
 [^905897]: mensheviks, 《[Apple 苹果偷偷修改了针对香港用户的 Safari 隐私政策，明确声称会将香港用户的数据传送给腾讯](https://www.v2ex.com/t/905897)》, V2EX／[水深火热](../../website/V2EX.md#水深火热), 2023-01-01.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230101093459/https://www.v2ex.com/t/905897)）
 
 [^safarihk]: 《[Legal - Safari與私隱](https://www.apple.com/hk/legal/privacy/data/zh-hk/safari/)》, Apple (香港), 2026-10-26.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230104137/https://www.apple.com/hk/legal/privacy/data/zh-hk/safari/)）
+
+[^safaritw]: 《[Legal - Safari與隱私權](https://www.apple.com/tw/legal/privacy/data/zh-tw/safari/)》, Apple (台灣), 2026-10-26.（参照 2026-12-30）
 
 [^97864]: 雷科技, 《[苹果FaceTime诈骗泛滥，罪魁祸首是过时的隐私机制](https://www.36kr.com/p/2795514278697864)》, 36氪, 2024-05-28.（参照 2026-12-30）
 
@@ -830,7 +849,7 @@ Apple 智能（Apple Intelligence）是苹果设备的生成式人工智能功�
 
 [^98680]: ranki, 《[收到iphone紧急更新，关于FaceTime通话反欺诈](https://linux.do/t/topic/98680)》, LINUX DO／搞七捻三, 2024-05-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240605085231/https://linux.do/t/topic/98680)）
 
-[^04156]: 山外的鸭子哥, 《[苹果在iPhone中弹出紧急更新可协助FaceTime通话反欺诈 但具体原理不清楚](https://www.landiannews.com/archives/104156.html)》, 蓝点网, 2024-05-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240528065904/https://www.landiannews.com/archives/104156.html)）
+[^04156]: 山外的鸭子哥, 《[苹果在iPhone中弹出紧急更新可协助FaceTime通话反欺诈 但具体原理不清楚](https://www.landiannews.com/archives/104156.html)》, 蓝点网, 2024-05-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240528065904/https://www.landiannews.com/archives/104156.html)）附言：存档里写的是「iOS 15.9」，原网页后来改成「iOS 15.8」。
 
 [^46169]: abchendai00, 《[苹果客服已经确认了关于 facetime 反诈更新的事实](https://www.v2ex.com/t/1046169)》, V2EX／Apple, 2024-06-02.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240603004532/https://www.v2ex.com/t/1046169)）附言：[「紧急更新」通知的截图](https://web.archive.org/web/20240605082047/https://smms.app/image/vUapNEZHd1yzw2X)，客服对话截图 [1](https://web.archive.org/web/20240603062156/https://sm.ms/image/6GXbS8glD2MkZqx)、[2](https://web.archive.org/web/20240606083004/https://sm.ms/image/sIFRgxUkJreVy7m)。
 
