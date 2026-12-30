@@ -64,6 +64,10 @@ class FakeTab:
 
 
 class ArchiveToday(unittest.TestCase):
+    def setUp(self):
+        folder = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.stall = self.enterContext(patch.object(archive.sites, "STALL", folder / "a/stalled.json"))  # 不碰真实的记录
+
     def test_lock_lets_three_in(self):
         """锁按文件算，所以在同一进程里绕开嵌套计数也能测。"""
         with tempfile.TemporaryDirectory() as folder, patch.object(machine_lock, "LOCK_FOLDER", Path(folder)), \
@@ -188,6 +192,23 @@ class ArchiveToday(unittest.TestCase):
         links = self.save([(HOME + "OldOn", "新闻", OLD)], mementos=listed, since="2026-12-23", original="", existing_only=True)
         self.assertEqual(links[0], OLD_LINK)  # 原网页没了，只有这份
         self.assertTrue(any("需要人工看一下" in note for note in self.notes))
+
+    def test_submission_that_only_says_loading(self):
+        """archive.today 不收新的时，早点放弃；停一阵不提交，旧快照照样找，越久没好停得越久。"""
+        page = [(HOME + "submit/?url=x", "", '<html><body><div><img src="//archive.li/loading.gif"> <span>Loading</span><hr></div></body></html>')]
+        for hours in (1, 4, 24, 24):
+            with self.assertRaisesRegex(RuntimeError, "不收新的"):
+                self.save(page, mementos=())
+            left = json.loads(self.stall.read_text(encoding="utf-8"))
+            self.assertAlmostEqual(left["until"] - archive.time.time(), hours * 3600, delta=60)
+            for fresh in (False, True):
+                with self.assertRaisesRegex(RuntimeError, "不收新的"):
+                    self.save(mementos=(), fresh=fresh)
+                self.box.assert_not_called()  # 停着的时候不再打开提交页，也就遇不到验证
+            self.assertEqual(self.save([(HOME + "OldOn", "新闻", saved("OldOn", "2023.01.02-030405"))])[1], "https://archive.today/OldOn")
+            self.stall.write_text(json.dumps(left | {"until": 0}), encoding="utf-8")
+        self.save([(HOME + "wip/AbCdE", "", ""), (HOME + "AbCdE", "新闻", saved())])
+        self.assertFalse(self.stall.exists())  # 存成一次就重新算
 
     def test_fresh_saves_again_even_when_matching(self):
         self.save([(HOME + "OldOn", "新闻", saved("OldOn", "2023.01.02-030405"))], [(HOME + "AbCdE", "新闻", saved())], fresh=True)

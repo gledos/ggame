@@ -5,12 +5,14 @@ from __future__ import annotations
 import concurrent.futures
 import datetime as dt
 import gzip
+import hashlib
 import json
 import re
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from pathlib import Path
 
 import ia_queue
 import images
@@ -38,6 +40,33 @@ class SnapshotUnreachable(RuntimeError):
 SAVING = 2  # 本机同时有几个网址在存；多久提交一个见 ia_queue.SAVE
 
 
+UNFINISHED = Path.home() / ".local/share/ggame-archive/unfinished"  # 停在 archive.today 的人机验证时，已经存好的快照
+FULL = re.compile(r"captured \d+ times today|too-many-daily-captures")
+
+
+def _unfinished(url: str) -> Path:
+    return UNFINISHED / f"{hashlib.sha256(url.encode()).hexdigest()[:16]}.json"
+
+
+def keep_unfinished(url: str, link: str, submitted: float) -> None:
+    """留给重跑时接着用，不然每停一次就多存一份，同一网址一天只能存五次。"""
+    UNFINISHED.mkdir(parents=True, exist_ok=True)
+    _unfinished(url).write_text(json.dumps({"url": url, "link": link, "submitted": submitted}, ensure_ascii=False), encoding="utf-8")
+
+
+def unfinished(url: str) -> tuple[str, float]:
+    """上次停下前存好的快照和提交时间，只认一天以内的；没有就返回空。"""
+    try:
+        kept = json.loads(_unfinished(url).read_text(encoding="utf-8"))
+        return (kept["link"], kept["submitted"]) if time.time() - kept["submitted"] < 86400 else ("", 0.0)
+    except (OSError, ValueError, KeyError):
+        return "", 0.0
+
+
+def drop_unfinished(url: str) -> None:
+    _unfinished(url).unlink(missing_ok=True)
+
+
 def ia_save(url: str, keys: dict, fresh: bool = False) -> str:
     with machine_lock("ia-save", wait=ia_queue.WAIT, slots=SAVING):
         return _ia_save(url, keys, fresh)
@@ -63,6 +92,8 @@ def _ia_save(url: str, keys: dict, fresh: bool) -> str:
             if attempt == 2 or getattr(error, "code", 0) == 429:
                 raise RuntimeError(f"提交到 Internet Archive 失败：{error}") from error
             time.sleep(10)
+    if FULL.search(str(job)) and (link := latest_today(url)):
+        return link
     if not job.get("job_id"):
         raise RuntimeError(f"Internet Archive 拒绝了提交：{job.get('message') or job}")
     deadline = ia_queue.clock() + 300  # 正常一两分钟；再等多半也存不成
@@ -77,6 +108,8 @@ def _ia_save(url: str, keys: dict, fresh: bool) -> str:
             return f"https://web.archive.org/web/{status['timestamp']}/{ascii_url(status.get('original_url') or url)}"
         if status.get("status") == "error":
             reason = str(status.get("message") or status.get("status_ext"))
+            if FULL.search(str(status)) and (link := latest_today(url)):
+                return link
             busy = sites.BUSY.search(reason)
             raise (RuntimeError if busy else SiteRefused)(f"Internet Archive 存档出错：{reason}")
     raise RuntimeError("Internet Archive 存档超时（5 分钟）。")
@@ -94,22 +127,40 @@ def first_capture(url: str, archive_url: str, submitted: float, waits: tuple[int
 
     存一次会对同一网址抓好几份，状态接口给的是后来那份：可能是网页滚动时加载的片段（壹苹新闻网），
     或换了语言的界面（哔哩哔哩）。最早那份才是网页本身。请求提交时刻的快照，Wayback 会转到离它最近的一份。"""
-    asked = dt.datetime.fromtimestamp(submitted, dt.timezone.utc).strftime("%Y%m%d%H%M%S")
     for wait in waits:
         time.sleep(wait)
-        request = urllib.request.Request(f"https://web.archive.org/web/{asked}id_/{ascii_url(url)}", headers={"User-Agent": ARCHIVE_UA})
-
-        def landed() -> str:
-            with open_direct_first(request, 30) as response:
-                return response.geturl()
-
-        try:
-            found = re.match(r"https?://web\.archive\.org/web/(\d{14})id_/(.+)", ia_queue.run(request.full_url, landed))
-        except OSError:
-            continue
-        if found and found[1] >= asked:  # 比提交还早的是以前的快照，新的还没就绪
-            return "" if f"/web/{found[1]}/" in archive_url else f"https://web.archive.org/web/{found[1]}/{found[2]}"
+        stamp, link = nearest(url, submitted)
+        if stamp >= utc(submitted):  # 比提交还早的是以前的快照，新的还没就绪
+            return "" if f"/web/{stamp}/" in archive_url else link
     return ""
+
+
+def utc(moment: float) -> str:
+    return dt.datetime.fromtimestamp(moment, dt.timezone.utc).strftime("%Y%m%d%H%M%S")
+
+
+def nearest(url: str, moment: float) -> tuple[str, str]:
+    """离这个时刻最近的快照：（时间戳，网址），打不开时都是空的。"""
+    request = urllib.request.Request(f"https://web.archive.org/web/{utc(moment)}id_/{ascii_url(url)}", headers={"User-Agent": ARCHIVE_UA})
+
+    def landed() -> str:
+        with open_direct_first(request, 30) as response:
+            return response.geturl()
+
+    try:
+        found = re.match(r"https?://web\.archive\.org/web/(\d{14})id_/(.+)", ia_queue.run(request.full_url, landed))
+    except OSError:
+        found = None
+    return (found[1], f"https://web.archive.org/web/{found[1]}/{found[2]}") if found else ("", "")
+
+
+def latest_today(url: str) -> str:
+    """Internet Archive 说今天已经存满时，一天以内最近的那份快照；没有就返回空。"""
+    stamp, link = nearest(url, time.time())
+    if stamp < utc(time.time() - 86400):
+        return ""
+    log(f"  Internet Archive 说这个网址今天存满了，改用今天最近的一份：{link}")
+    return link
 
 
 def ia_existing(url: str) -> list[str]:

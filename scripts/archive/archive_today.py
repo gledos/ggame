@@ -133,7 +133,12 @@ def at_wait(tab: BoxTab, deadline: float, url: str = "") -> tuple[str, dict, boo
         if not AT_SNAPSHOT.fullmatch(current):
             if steady < 8:  # 可能还要跳转
                 continue
-            return current, at_page(tab.html()) if "/submit" in current else {}, made
+            page = at_page(tab.html()) if "/submit" in current else {}
+            if page.get("text") == "Loading":
+                if steady < 30:
+                    continue
+                raise RuntimeError(sites.remember_stall())
+            return current, page, made
         page = at_page(tab.html())
         if page.get("text", "").startswith("Not Found (yet?)"):  # 给了短地址，却没有快照：可能还没就绪，也可能没存成
             if empty == len(AT_EMPTY_WAITS):
@@ -270,7 +275,8 @@ def at_visit(tab: BoxTab, address: str, url: str, deadline: float, listed_too: b
         tab.open(page["old"][0])  # 列出了已有的存档：打开最新的那份
         current, page, _ = at_wait(tab, deadline)
     if not page.get("s") or not page.get("l"):
-        log(f"archive.today 没有给出快照，停在 {current}")
+        said = re.sub(r"\b\d{1,3}(?:\.\d{1,3}){3}\b", "（IP）", " ".join(page.get("text", "").split()))[:200]
+        log(f"archive.today 没有给出快照，停在 {current}" + (f"，页面写着：{said}" if said else ""))
         return {}, made
     return page, made
 
@@ -292,7 +298,10 @@ def at_save(url: str, original: str = "", notes: list[str] | None = None, fresh:
     lost = [] if lost is None else lost
     fix = lambda u: re.sub(r"^https?://archive\.[a-z]+/", "https://archive.today/", u)  # noqa: E731
     submit = lambda u: f"{AT_HOME}submit/?url={urllib.parse.quote(u, safe='')}"  # noqa: E731
-    plan = (0, "没有找到旧快照") if existing_only else sites.at_plan(url)
+    stalled = "" if existing_only else sites.stalled()
+    if stalled and fresh:
+        raise RuntimeError(stalled)
+    plan = (0, "没有找到旧快照") if existing_only else (0, stalled) if stalled else sites.at_plan(url)
 
     def decide() -> tuple[int, str]:
         if plan is None:
@@ -384,6 +393,7 @@ def at_save(url: str, original: str = "", notes: list[str] | None = None, fresh:
                 if not made and not seen:  # 提交页给出的旧快照正好能用
                     break
                 saves += 1
+                sites.STALL.unlink(missing_ok=True)  # 又收新的了
                 seen.add(fix(page["l"]))
                 if not problem:
                     break

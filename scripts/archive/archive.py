@@ -62,8 +62,8 @@ import ia_queue  # noqa: E402
 import images  # noqa: E402
 import open_tab  # noqa: E402
 from capture import browser_fetch, headless_fetch, public_page  # noqa: E402
-from internet_archive import (ExcludedFromWayback, SnapshotUnreachable, fetch_new_snapshot, first_capture, ia_existing, ia_raw, ia_save, lost_images, minutes_old,  # noqa: E402
-                              tweet_snapshots)
+from internet_archive import (ExcludedFromWayback, SnapshotUnreachable, drop_unfinished, fetch_new_snapshot, first_capture, ia_existing, ia_raw, ia_save,  # noqa: E402
+                              keep_unfinished, lost_images, minutes_old, tweet_snapshots, unfinished)
 from verify import Qwen, Verdict, verify  # noqa: E402
 from archive_today import ArchiveMismatch, CaptchaNeeded, at_old_note, at_save  # noqa: E402
 from download import comparable_url, fetch, log  # noqa: E402
@@ -171,6 +171,7 @@ class Source:
     plain: bool = False  # body 是不带账号直接下载的，可以公开
     key: str = ""
     snapshot: bytes = b""  # Internet Archive 那份快照的网页
+    submitted: float = 0.0  # 这次新存的快照是什么时候提交的
     stale: str = ""  # 加了 --fresh，Internet Archive 给的却是以前的快照
     lost: str = ""  # 网络存档漏了图，写明是哪一边、几张
 
@@ -443,6 +444,20 @@ def spread(items: list[str], count: int) -> list[str]:
     return [items[round(i * (len(items) - 1) / (count - 1))] for i in range(count)]
 
 
+def process_all(sources: list[Source], *options) -> None:
+    """逐个存。停在人机验证时，把已经存好的快照记下来，重跑时接着用。"""
+    try:
+        for source in sources:
+            process(source, *options)
+    except CaptchaNeeded:
+        for source in sources:
+            if source.ia and source.submitted:
+                keep_unfinished(source.url, source.ia, source.submitted)
+        raise
+    for source in sources:
+        drop_unfinished(source.url)
+
+
 def cited_day(source: Source) -> str:
     """引的是哪天的内容：--since、--date 指定的，没有就看网页上写的日期。"""
     if source.since or source.date or not source.body:
@@ -502,9 +517,14 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
             try:
                 if not submit:
                     raise RuntimeError("没有提交")
-                log(f"Internet Archive 存新快照：{source.url}")
-                submitted = time.time()
-                source.ia = ia_save(source.url, keys, fresh)
+                link, submitted = unfinished(source.url)
+                if link:
+                    log(f"接着用上次停在人机验证前存好的快照：{link}")
+                else:
+                    log(f"Internet Archive 存新快照：{source.url}")
+                    submitted = time.time()
+                source.ia = link or ia_save(source.url, keys, fresh)
+                source.submitted = submitted
                 if fresh and (old := minutes_old(source.ia, submitted)):
                     source.stale = f"Internet Archive 没有存新的，给的是 {old} 分钟前的快照。这期间网页改过就不能用，过几小时再加 --fresh 重跑"
                 snapshot, snap_type = fetch_new_snapshot(source.ia)
@@ -542,7 +562,7 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
             if source.verdict.status == "incomplete":
                 if submit:
                     source.notes.append(f"Internet Archive 存档不可用：{source.verdict.reason}")
-                source.ia = ""
+                source.ia, source.submitted = "", 0.0
                 if not fresh:
                     reuse_snapshot(source, existing[:8], qwen, "沿用已有的快照；", ("ok", "uncertain"))
 
@@ -652,12 +672,11 @@ def main() -> None:
                 main_source.body, main_source.content_type = open_tab.read(args.url), "text/html"
             except open_tab.TabError as error:
                 sys.exit(f"archive.py: {error}")
-        for source in attachments if args.open_tab else [main_source, *attachments]:
-            try:
-                process(source, keys, qwen, args.skip_at, args.fresh, args.window)
-            except CaptchaNeeded as error:
-                print(f"archive.py: {error}", file=sys.stderr)
-                sys.exit(3)
+        try:
+            process_all(attachments if args.open_tab else [main_source, *attachments], keys, qwen, args.skip_at, args.fresh, args.window)
+        except CaptchaNeeded as error:
+            print(f"archive.py: {error}", file=sys.stderr)
+            sys.exit(3)
         guess_metadata(main_source, qwen)
         for source in attachments:
             source.author = source.author or main_source.author

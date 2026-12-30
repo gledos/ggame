@@ -5,7 +5,9 @@
 """2026-12-29 存「Oyama's HRT Tracker」的来源时遇到的问题。离线运行：uv run scripts/archive/test_saving.py"""
 import contextlib
 import io
+import json
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest.mock import MagicMock, patch
@@ -56,6 +58,59 @@ class Saving(unittest.TestCase):
         source = archive.Source("u", body=b"x", ia="快照", stale="给的是 35 分钟前的快照")
         with patch.object(archive.footnote_mod, "archive_policy", return_value=("可", "可")):
             self.assertIn("35 分钟前", archive.not_saved(source, False))
+
+    def test_saved_snapshot_survives_a_captcha_stop(self):
+        """停在人机验证后重跑，接着用已经存好的，不再提交；存完就不留了。"""
+        page = "<html><body><p>很短的一页，只有这么一句话，再加上这一句，凑够五十个字，但是不到一百五十个字，所以拿不准存全了没有。</p></body></html>".encode()
+        link = f"https://web.archive.org/web/{internet_archive.utc(time.time())}/https://a.example/1"
+        folder = Path(self.enterContext(tempfile.TemporaryDirectory()))
+
+        def run(at, saved=link):
+            source, other = (archive.Source(f"https://a.example/{n}", body=page, content_type="text/html", plain=True) for n in (1, 2))
+            qwen = MagicMock()
+            qwen.available.return_value = False
+            with (patch.object(internet_archive, "UNFINISHED", folder / "u"), patch.object(archive, "download_original", return_value=False),
+                  patch.object(archive.footnote_mod, "policy_entry", return_value=("可", "可", "")), patch.object(archive, "ia_existing", return_value=[]),
+                  patch.object(archive, "ia_save", return_value=saved) as save, patch.object(archive.sites, "stopped", return_value=""),
+                  patch.object(archive.sites, "remember"), patch.object(archive, "fetch_new_snapshot", return_value=(page, "text/html")),
+                  patch.object(archive, "first_capture", return_value=""), patch.object(archive, "lost_images", return_value=(0, 0)),
+                  patch.object(archive, "at_save", side_effect=at)):
+                with contextlib.suppress(archive.CaptchaNeeded):
+                    archive.process_all([source, other], {}, qwen, False, True)
+            return source, save.call_count, len(list(folder.glob("u/*")))
+
+        done, stop = ("https://archive.today/2026.12.30-000000/x", "https://archive.today/AbCdE"), archive.CaptchaNeeded()
+        self.assertEqual(run([done, stop])[1:], (2, 2))  # 停在附件上，来源本身存好的也留着
+        source, submitted, left = run([stop])
+        self.assertEqual((source.ia, submitted, left), (link, 0, 2))
+        source, submitted, left = run([done, done])
+        self.assertEqual((source.ia, source.stale, submitted, left), (link, "", 0, 0))
+        self.assertEqual(run([done, done])[1], 2)  # 存完以后再跑，就照常提交
+
+    def test_unfinished_snapshot_expires(self):
+        folder = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(patch.object(internet_archive, "UNFINISHED", folder))
+        self.assertEqual(internet_archive.unfinished("u"), ("", 0.0))
+        internet_archive.keep_unfinished("u", "快照", time.time() - 3600)
+        self.assertEqual(internet_archive.unfinished("u")[0], "快照")
+        internet_archive.keep_unfinished("u", "快照", time.time() - 90000)
+        self.assertEqual(internet_archive.unfinished("u"), ("", 0.0))
+
+    def test_full_for_today_uses_the_latest_snapshot(self):
+        url = "https://a.example/?tab=1"
+        said = {"message": "This URL has been already captured 5 times today, which is a daily limit we have set for that Resource type."}
+        today, before = (time.strftime("%Y%m%d%H%M%S", time.gmtime(time.time() - ago)) for ago in (3600, 200000))
+        status = json.dumps({"status": "error", "status_ext": "error:too-many-daily-captures", "message": "x"}).encode()
+        for answers, stamp, expected in (([said], today, today), ([said], before, ""), ([{"job_id": "1"}], today, today)):
+            landed = f"https://web.archive.org/web/{stamp}id_/{url}"
+            with (patch.object(internet_archive.ia_queue, "run", side_effect=[*answers, landed]), patch.object(internet_archive.time, "sleep"),
+                  patch.object(internet_archive, "fetch", return_value=(status, ""))):
+                save = lambda: internet_archive._ia_save(url, {"IA_ACCESS_KEY": "", "IA_SECRET_KEY": ""}, True)  # noqa: E731
+                if expected:
+                    self.assertEqual(save(), f"https://web.archive.org/web/{stamp}/{url}")
+                else:
+                    with self.assertRaisesRegex(RuntimeError, "5 times today"):
+                        save()
 
     def test_first_capture_of_the_same_save(self):
         submitted, url = 1798551855, "https://a.example/"  # 2026-12-29 13:44:15 UTC
@@ -234,7 +289,8 @@ class OpenTab(unittest.TestCase):
 
 
 def setUpModule():
-    """不占用真实的 Internet Archive 队列。"""
+    """不占用真实的 Internet Archive 队列，不碰没存完的记录。"""
+    unittest.enterModuleContext(patch.object(internet_archive, "UNFINISHED", Path(unittest.enterModuleContext(tempfile.TemporaryDirectory()))))
     unittest.enterModuleContext(patch.object(internet_archive.ia_queue, "turn", side_effect=lambda _url: contextlib.nullcontext()))
 
 

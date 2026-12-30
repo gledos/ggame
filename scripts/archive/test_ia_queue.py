@@ -188,7 +188,7 @@ class Queue(unittest.TestCase):
             machine_lock.LOCK_FOLDER = Path({str(self.folder)!r}); ia_queue.OTHER = 0
             def go():
                 with ia_queue.turn({PAGE!r}):
-                    print("+", time.time(), flush=True); time.sleep(0.15); print("-", time.time(), flush=True)
+                    print("+", time.time(), flush=True); time.sleep(0.6); print("-", time.time(), flush=True)  # 比抢锁的间隔 0.5 秒长，一定会碰上
             def old():
                 with machine_lock.machine_lock("internet-archive"): go()
             threads = [threading.Thread(target=go) for _ in range(3)] if sys.argv[1] != "old" else [threading.Thread(target=old)]

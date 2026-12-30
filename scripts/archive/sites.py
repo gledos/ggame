@@ -30,6 +30,8 @@ import footnote
 RESULTS = Path.home() / ".local/share/ggame-archive/site-results.jsonl"
 NAMES = {"ia": "Internet Archive", "at": "Archive Today"}
 FAILURES, SURE, RETRY_DAYS = 2, 3, 30
+STALL = RESULTS.with_name("at-stalled.json")
+STALLS = (1, 4, 24)  # archive.today 连着第几次不收新的，停几小时
 # 这些是临时故障，不能说明网站存不了
 BUSY = re.compile(r"job failed|try again|limit|too many|overload|respond in time|timed? ?out", re.I)
 
@@ -48,6 +50,29 @@ def remember(service: str, url: str, saved: bool, reason: str = "") -> None:
     row = {"service": service, "site": site_of(url), "url": url, "saved": saved, "reason": reason[:120], "time": int(time.time())}
     with RESULTS.open("a", encoding="utf-8") as out:  # 每次只追加一行，几个会话同时存也不会互相覆盖
         out.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def remember_stall() -> str:
+    """archive.today 收下提交，却一直停在「Loading」、什么也没存（2026-12-29）。这时点人机验证也没用，所有会话先不提交。"""
+    if not (told := stalled()):  # 几个标签页同时遇到的算一次
+        try:
+            count = json.loads(STALL.read_text(encoding="utf-8"))["count"] + 1
+        except (OSError, ValueError, KeyError):
+            count = 1
+        STALL.parent.mkdir(parents=True, exist_ok=True)
+        until = time.time() + STALLS[min(count, len(STALLS)) - 1] * 3600
+        STALL.write_text(json.dumps({"count": count, "until": until}), encoding="utf-8")
+        told = stalled()
+    return told
+
+
+def stalled() -> str:
+    """archive.today 现在不收新的时返回说明，否则返回空字符串。"""
+    try:
+        until = json.loads(STALL.read_text(encoding="utf-8"))["until"]
+    except (OSError, ValueError, KeyError):
+        return ""
+    return f"archive.today 现在不收新的（提交后一直停在 Loading），{time.strftime('%m-%d %H:%M', time.localtime(until))} 前只找旧快照" if time.time() < until else ""
 
 
 def failing() -> dict[tuple[str, str], dict[str, str]]:
