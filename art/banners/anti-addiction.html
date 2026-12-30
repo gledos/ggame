@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="kit.css">
+<meta name="source" content="条目：未成年人每周只有周五、周六、周日的 20 时至 21 时可以玩网络游戏，格子是一周七天的 24 个小时 | https://ggame.gledos.science/game/防沉迷系统.html">
+<style>
+  body { --bg: #14181f; }
+  .week { position: absolute; display: grid; gap: var(--g); }
+  .week i { background: #353f4e; border-radius: 3px; }
+  .week i.on { background: #ffd23e; }
+  .week b { font: 800 var(--f)/1 var(--sans); color: #6d7889; display: grid; place-items: center; }
+  .week b.on { color: #ffd23e; }
+  .week span { grid-area: 4 / 18 / 5 / 26; font: 800 var(--f)/1 var(--latin), var(--sans); color: #ffd23e; display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+  .wide .week { --g: 5px; --f: 40px; right: 44px; top: 28px; width: 650px; height: 344px; grid: repeat(7, 1fr) / 58px repeat(24, 1fr); }
+  .card .week { --g: 7px; --f: 40px; left: 40px; right: 40px; top: 122px; height: 300px; grid: repeat(7, 1fr) / 60px repeat(24, 1fr); }
+  .wide .name { font-size: 118px; } .card .name { font-size: 118px; white-space: nowrap; }
+  .card .text { bottom: 30px; max-width: none; }
+</style>
+<div class="week"></div>
+<div class="text"><div class="name only-wide">防沉迷<br>系统</div><div class="name only-card">防沉迷系统</div></div>
+<script>
+  document.querySelector('.week').innerHTML = [...'一二三四五六日'].map((d, n) =>
+    `<b class="${n > 3 ? 'on' : ''}">${d}</b>` + Array.from({ length: 24 }, (_, h) => n === 3 && h > 15 ? '' : `<i class="${n > 3 && h === 20 ? 'on' : ''}"></i>`).join('') + (n === 3 ? '<span>20–21 时</span>' : '')).join('')
+</script>
