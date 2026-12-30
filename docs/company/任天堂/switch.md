@@ -2,7 +2,7 @@
 title: Switch
 site_logo: custom/switch-off
 description: "任天堂 2017 年发售的游戏主机。大陆版由腾讯代理，2019年12月 上市，2026年5月 停止网络服务。条目记录大陆版的锁服和锁卡、游戏审批、送审传闻、店铺变动，以及游戏内容的改动。"
-date: "2026-12-30T19:46:36"
+date: "2026-12-30T20:27:58"
 banner:
   scene: full-nintendo-switch
 tags:
@@ -264,7 +264,7 @@ Xbox 有 8 个。[^43711]
 
 2024年5月23日，大陆版《<ruby>星之卡比 新星同盟<rt>星のカービィ スターアライズ</rt></ruby>》发售，
 售价 249 元。[^68664][^ware]
-玩家发现它的简体中文翻译和国际版不同，下面是玩家列出的一部分：
+玩家发现它的简体中文翻译和国际版不同，下面是玩家列出的一部分，省略的是制作人员名单里改成中文的英文职位名：
 
 > [!quote]- 翻译差异[^09Pav]
 >
@@ -425,6 +425,6 @@ Xbox 有 8 个。[^43711]
 
 [^68664]: 漾仔, 《[249 元，腾讯任天堂 Switch〈星之卡比 新星同盟〉国行实体 / 数字版游戏开启预售](https://www.ithome.com/0/768/664.htm)》, IT之家, 2024-05-17.（参照 2026-12-30）
 
-[^09Pav]: 云玩家本本子, 「[《新星同盟》两个简中版本差异（部分）](https://weibo.com/3288207015/OfMkC9bn7)」, 新浪微博, 2024-05-24.（参照 2024-05-27, [Archive Today](http://archive.today/2024.05.27-084838/https://weibo.com/3288207015/OfMkC9bn7)）
+[^09Pav]: 云玩家本本子, 「[《新星同盟》两个简中版本差异（部分）](https://weibo.com/3288207015/OfMkC9bn7)」, 新浪微博, 2024-05-24.（参照 2026-12-30, [Archive Today](http://archive.today/2024.05.27-084838/https://weibo.com/3288207015/OfMkC9bn7)）
 
 [^logo]: Nintendo, 《[Nintendo Switch logo.svg](https://commons.wikimedia.org/wiki/File:Nintendo_Switch_logo.svg)》, Wikimedia Commons, 2017-03-03.（参照 2026-12-30）
