@@ -4,12 +4,14 @@
     python3 scripts/editorial/check.py 起点提交
     python3 scripts/editorial/check.py 起点提交 --evidence 依据.json 快照文本目录… [--qwen]
     python3 scripts/editorial/check.py 起点提交 --evidence 依据.json 快照文本目录… --brief [页名…]
+    python3 scripts/editorial/check.py 起点提交 --old 页名…
 
 起点是动笔前的提交，必须写明，免得把别的批次算进来。没提交的改动也会检查；
 全新的页面要先 git add，才会参加来源和引文的比对。
 
 「错」要改完（退出码 1）。「要看」的逐条判断，不算没通过。
 --brief 不检查，只打印给核对子 agent 的任务书，一次写一两页。不写页名就是这批的全部页。
+--old 也不检查，动笔前用：把旧稿逐句列出来，要改、要移的先写好去向，写完照着核对。
 主签出的 .secrets/ 里有本机附加检查时一起运行，没有就跳过。
 """
 
@@ -39,6 +41,7 @@ def main() -> None:
     ap.add_argument("base")
     ap.add_argument("--evidence", nargs="+", metavar="路径", help="依据 JSON，后面接一个或几个快照文本目录")
     ap.add_argument("--brief", nargs="*", metavar="页名")
+    ap.add_argument("--old", nargs="+", metavar="页名")
     ap.add_argument("--qwen", action="store_true", help="依据再让本机 Qwen 逐句判断；eco 关着时跳过")
     a = ap.parse_args()
     if a.evidence is None and a.brief is not None or a.evidence and len(a.evidence) < 2:
@@ -49,6 +52,9 @@ def main() -> None:
         base = git("rev-parse", "--verify", "-q", a.base + "^{commit}")
     except subprocess.CalledProcessError:
         raise SystemExit(f"找不到起点提交 {a.base}")
+    if a.old:
+        print(brief.old_list(base, a.old))
+        return
 
     # stash create 只生成一个临时提交，不动工作区，也不进 stash 列表
     # 用索引的副本，免得同时跑两个检查时抢索引锁

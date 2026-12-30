@@ -73,7 +73,8 @@ for p in P:
         if x!=x.lower() and not any(x in l for l in old): err(1,'标签用小写',x)
     text=re.sub(r'<!--.*?-->',lambda x:re.sub(r'[^\n]','',x[0]),t,flags=re.S); head=len(m[0].splitlines()) if m else 0
     defs=re.findall(r'^\[\^([^\]]+)\]:',text,re.M); body=re.sub(r'^\[\^[^\]]+\]:','',text,flags=re.M)
-    used=set(re.findall(r'\[\^([^\]]+)\]',body))|set(re.findall(r'data-footnote="([^"]+)"',body))
+    code=re.sub(r'^([ >]*)(`{3,}|~{3,}).*?^[ >]*\2[`~]*[ \t]*$|(`+)(?!`).+?(?<!`)\3(?!`)','',body,flags=re.S|re.M)   # 代码里的 [^;] 不是脚注
+    used=set(re.findall(r'\[\^([^\]]+)\]',code))|set(re.findall(r'data-footnote="([^"]+)"',body))
     for x in sorted(used-set(defs)): err(0,'脚注没有定义',f'[^{x}]')
     for x in sorted({x for x in defs if defs.count(x)>1}): err(0,'脚注定义了两次',f'[^{x}]')
     for x in sorted(set(defs)-used): see(0,'脚注没有用到',f'[^{x}]')

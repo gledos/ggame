@@ -138,6 +138,36 @@ class CheckCommandTest(unittest.TestCase):
         self.assertIn("厂商没有回应", out)
         self.assertNotIn("########", out)
 
+    def test_brief_prefers_the_exact_page_name(self):
+        for name in ("阿里云", "阿里云盘"):
+            (self.root / f"docs/a/{name}.md").write_text(FRONT.format(name) + "正文。\n", encoding="utf-8")
+        self.git("add", "-A")
+        both = [{"page": f"a/{n}", "text": "正文。", "ev": []} for n in ("阿里云", "阿里云盘")]
+        self.assertNotIn("a/阿里云盘", self.check("快照", "--brief", "阿里云", entries=both))
+        self.assertIn("a/阿里云盘", self.check("快照", "--brief", "阿里", entries=both))  # 没有同名的页才按包含的字找
+
+    def test_old_draft_is_listed_sentence_by_sentence(self):
+        self.page.write_text(FRONT.format("例子。") + "一句。两句，没有完。<!-- 注释 -->\n\n> 引文在这里。[^a]\n\n| 项目 | 内容 |\n| --- | --- |\n\n[^a]: 某网站.\n", encoding="utf-8")
+        self.git("commit", "-qam", "另一份旧稿")
+        self.page.write_text(FRONT.format("例子。") + "改过的一句。\n", encoding="utf-8")
+        out = self.check("快照", "--old", "a/b")
+        self.assertIn("## a/b（5 句）", out)
+        for sentence in ("摘要：例子。", "一句。", "两句，没有完。", "引文在这里。"):
+            self.assertIn(f"  {sentence} → ", out)
+        for absent in ("改过的一句", "注释", "某网站", "[^a]"):
+            self.assertNotIn(absent, out)
+        self.assertIn("起点里没有这些页：没有这页", self.check("快照", "--old", "b", "没有这页"))
+
+    def test_brackets_in_code_are_not_footnotes(self):
+        (self.root / "docs/mkdocs").mkdir()
+        (self.root / "docs/mkdocs/元数据侧边栏.md").write_text("", encoding="utf-8")  # 写法检查要读它
+        self.page.write_text(FRONT.format("例子。") + "正则 `[^;]` 和 ``a`[^b]``。\n\n```js\n/[^,]+/\n```\n\n官网打不开。[^a]\n\n[^a]: 某网站.\n", encoding="utf-8")
+        out = self.check("快照")
+        self.assertNotIn("Traceback", out)
+        self.assertNotIn("脚注没有定义", out)
+        self.page.write_text(FRONT.format("例子。") + "用 `代码` 打不开。[^c] 再用 `代码`。\n", encoding="utf-8")
+        self.assertRegex(self.check("快照"), r"脚注没有定义.*\[\^c\]")
+
     def test_merged_page_follows_the_redirect(self):
         text = self.page.read_text(encoding="utf-8")
         self.page.unlink()
