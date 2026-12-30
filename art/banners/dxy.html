@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="kit.css">
+<meta name="source" content="五个微博账号主页的截图，中国数字时代存 | https://chinadigitaltimes.net/chinese/685493.html">
+<style>
+  /* 头像在截图里的圆心 --cx --cy 和半径 --r，截图宽 960。认证标记压在圆外，单独留一块。--p 用白色盖掉头像框的装饰 */
+  body { --bg: #fff; background: linear-gradient(#2c1c6e, #44299f var(--h), #fff var(--h)); }
+  .row { position: absolute; display: flex; }
+  .row i { --s: calc(var(--d) / 2 / var(--r)); width: calc(var(--d) * 1px); height: calc(var(--d) * 1px); flex: none;
+    background: var(--p, linear-gradient(#0000, #0000)), var(--u) calc((var(--r) - var(--cx)) * var(--s) * 1px) calc((var(--r) - var(--cy)) * var(--s) * 1px) / calc(960px * var(--s)) no-repeat;
+    mask-image: radial-gradient(closest-side, #000 98%, #0000), radial-gradient(circle calc(var(--d) * var(--v, 0) * 1px) at 86% 85%, #000 96%, #0000); }
+  .mute { position: absolute; left: 56px; color: #e0861a; font-weight: 700; white-space: nowrap; letter-spacing: 0; }
+  .wide { --h: 262px; --d: 142; } .card { --h: 486px; --d: 200; }
+  .wide .text { top: 131px; } .wide .name { font-size: 110px; }
+  .wide .row { right: 48px; top: 60px; gap: 16px; } .wide .mute { font-size: 53px; bottom: 38px; }
+  .card .row { left: 56px; top: 126px; gap: 22px; } .card .text { bottom: 158px; } .card .name { font-size: 108px; }
+  .card .mute { font-size: 51px; bottom: 42px; }
+</style>
+<div class="row">
+  <i style="--u:url(src/w4.jpg);--cx:112;--cy:170;--r:77;--v:.122"></i><i style="--u:url(src/w3.jpg);--cx:112;--cy:79;--r:77;--v:.122;--p:linear-gradient(#fff,#fff) 0 0 / 100% 20% no-repeat, linear-gradient(#fff,#fff) 0 0 / 18% 36% no-repeat, linear-gradient(#fff,#fff) 0 0 / 13% 47% no-repeat"></i>
+  <i style="--u:url(src/w5.jpg);--cx:123;--cy:130;--r:84"></i><i style="--u:url(src/mama.jpg);--cx:138;--cy:299;--r:98;--v:.142"></i>
+  <i style="--u:url(src/w6.jpg);--cx:127;--cy:281;--r:93;--v:.133"></i>
+</div>
+<div class="text"><div class="name">丁香园</div></div>
+<div class="mute" data-keep>因违反相关法律法规，该用户目前处于禁言状态</div>

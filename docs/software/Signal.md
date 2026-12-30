@@ -2,6 +2,8 @@
 title: Signal
 description: "Signal 是端到端加密的即时通讯软件。2021年3月 起在大陆被封锁，需要翻墙才能使用，2024年4月 又从 App Store 大陆区下架。条目还记录了此前收不到验证码、不能使用 CallKit 等情况。"
 date: "2026-12-28T11:44:06"
+banner:
+  scene: full-signal
 tags:
 - 即时通讯
 - gfw

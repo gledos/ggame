@@ -2,6 +2,9 @@
 title: WordPress
 description: "流亡港人组织香港解放联盟（HKLC）的网站，2021年6月启用不到两周就被 WordPress.com 下架。WordPress 说内容违反用户准则、没有受外界影响，但没有说明是哪些内容违规。"
 date: "2026-12-23T17:09:15"
+banner:
+  scene: full-wordpress
+  aliases: [WordPress.com]
 tags:
   - 博客
 search_aliases: [Wordpress, WordPress.com, HKLC, 香港解放联盟, Hong Kong Liberation Coalition]

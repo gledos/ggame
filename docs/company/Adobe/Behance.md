@@ -4,6 +4,8 @@ description: "记录Adobe旗下创意展示平台Behance在大陆的经历：201
 date: "2022-08-17T06:45:46"
 dateCreated: "2022-08-17T06:45:46"
 icon: simple/behance
+banner:
+  scene: full-behance
 ---
 
 ## 简介
