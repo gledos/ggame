@@ -2,6 +2,8 @@
 title: 战斗妖精雪风
 description: "哔哩哔哩在 2020年10月28日 之后关闭了动画《战斗妖精雪风》的评论，2021年5月10日 仍未开放。2020年11月27日 到 12月14日 禁止发送弹幕，提示「禁止向未审核的视频发送弹幕」。"
 date: "2026-12-25T16:54:38"
+banner:
+  scene: full-yukikaze
 tags:
 - 动画
 search_aliases: [戦闘妖精雪風, Yukikaze]
