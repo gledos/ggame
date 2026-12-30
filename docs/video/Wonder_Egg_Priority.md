@@ -2,6 +2,8 @@
 title: 奇蛋物语
 description: "原创动画《奇蛋物语》在哔哩哔哩播出时多次删减：第四集二次删减约 20 秒硬百合情节，血腥场景变色；第五集删除约 50 秒师生恋玩笑；第六、七、十集也有删减。"
 date: "2026-12-25T16:41:20"
+banner:
+  scene: full-wonder-egg-priority
 tags:
 - lgbt
 - 动画

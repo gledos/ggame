@@ -4,6 +4,8 @@ description: "2021 年英剧《安妮·博林》由黑人演员饰演王后，�
 date: "2026-12-25T18:28:20"
 search_aliases: [安妮·博林, 安妮 博林, 安妮博林]
 dateCreated: "2021-11-07T10:42:33"
+banner:
+  scene: full-anne-boleyn
 ---
 
 ## 简介
