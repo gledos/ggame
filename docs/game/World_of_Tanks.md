@@ -1,7 +1,7 @@
 ---
 title: 坦克世界
 description: "《坦克世界》大陆服务器的游戏内容有哪些改动？条目整理了不同版本的表现差异，以及防沉迷实名制和特定日期停服的记录。"
-date: "2022-07-10T15:58:00"
+date: "2026-12-30T13:52:19"
 dateCreated: "2020-10-23T10:08:33"
 banner:
   scene: full-world-of-tanks
@@ -14,13 +14,20 @@ banner:
 +   国旗、标志全部修改为非真实的
 +   军队变成字母军队，如「D军」
 +   「轴心国」变成「钢铁联盟」，但同盟国不变[^36759652]
-+   64式轻型坦克（六四式輕戰車）的炮塔上的中华民国国徽被修改为解放军军徽[^Ch24_Type64][^42986]
++   64式轻型坦克（六四式輕戰車）炮塔上的徽记，各版本不同：
+    +   2013年10月，开发中的视频里是解放军军徽，开发方随后确认成品改用青天白日徽。[^nflag] 国际服的官方 Wiki 也写到炮塔上有这个徽记。[^Ch24_Type64]
+    +   斑马网 2017年7月 的文章附有对比图，俄服是青天白日徽，国服是红星军徽。[^42986]
+    +   后来，国服官网坦克百科的图片上没有徽记。[^ype64]
 
 [^36759652]: [为什么战争雷霆，坦克坦克世界这类游戏里要把国家和标志和谐了？ - 知乎](https://web.archive.org/web/20201023093816/https://www.zhihu.com/question/36759652)
 
 [^Ch24_Type64]: [Type 64 - Global wiki. Wargaming.net](https://web.archive.org/web/20201023095619/https://wiki.wargaming.net/en/Tank:Ch24_Type64)
 
 [^42986]: [你为何在国内玩不到原汁原味的国外大作-斑马网](https://web.archive.org/web/20201023094636/http://www.banma.com/site/article?aid=42986)
+
+[^nflag]: Silentstalker, *[Type 64 to recieve Taiwan flag](https://ftr.wot-news.com/2013/10/04/type-64-to-recieve-taiwan-flag/)*, For the Record, 2013-10-04.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20131007013958/http://ftr.wot-news.com:80/2013/10/04/type-64-to-recieve-taiwan-flag/)）
+
+[^ype64]: 《[64式](https://wotgame.cn/zh-cn/tankopedia/64817-Ch24_Type64/)》, 坦克世界.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20260814033942/https://wotgame.cn/zh-cn/tankopedia/64817-Ch24_Type64/)）附言：图片文件的修改日期为 2023-09-14。
 
 ## 防沉迷实名制的问题
 
