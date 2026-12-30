@@ -106,9 +106,9 @@ GitHub 主页在 1月12日 早上还列有 23 个仓库，[^hcd_fmzt_d] 截至 2
 
 [^hcd_fmzt_k]: phoenixlzx, 「[关于前段时间伪造健康码的事情有一些隐情。将 app 编译发布到应用市场的并非原作者本人……](https://twitter.com/phoenixlzx/status/1349380521290125313)」, Twitter, 2021-01-13.（参照 2026-12-29, [Archive Today](https://archive.today/2021.01.16-120515/https://webcache.googleusercontent.com/search?q=cache:qN0klY1h3y8J:https://twitter.com/FLYEMOJ1#25% "https://archive.today/9N8Jv")）
 
-[^files]: ShirosakiMieru, 《[我是FuckMZT的作者，希望您能删除此仓库 Pull Request #1 Files changed](https://github.com/kimjongum/FuckMinZhengTong/pull/1/files)》, GitHub, 2021-01-14.（参照 2026-12-29）
+[^files]: ShirosakiMieru, 《[我是FuckMZT的作者，希望您能删除此仓库 Pull Request #1 Files changed](https://github.com/kimjongum/FuckMinZhengTong/pull/1/files)》, GitHub, 2021-01-14.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230043122/https://github.com/kimjongum/FuckMinZhengTong/pull/1/files)）
 
-[^logo]: *[ic_launcher-playstore.png](https://github.com/kimjongum/FuckMinZhengTong/blob/master/app/src/main/ic_launcher-playstore.png)*, GitHub.（参照 2026-12-29）
+[^logo]: *[ic_launcher-playstore.png](https://github.com/kimjongum/FuckMinZhengTong/blob/master/app/src/main/ic_launcher-playstore.png)*, GitHub.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230043130/https://github.com/kimjongum/FuckMinZhengTong/blob/master/app/src/main/ic_launcher-playstore.png)）
 
 <!--
 ### 其他网站

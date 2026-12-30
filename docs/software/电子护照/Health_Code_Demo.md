@@ -103,7 +103,7 @@ Reddit 上有帖子说，作者被举报的人吓到，自己下架了软件。[
 
 [^bj]: 海阳, 《[模拟健康码程序已下架，开发者被采取刑事强制措施](https://www.bjnews.com.cn/detail/161060252615782.html)》, 新京报, 2021-01-14.（参照 2026-12-29, [Archive Today](https://archive.today/2021.01.16-114044/https://www.bjnews.com.cn/detail/161060252615782.html "https://archive.today/M3Bd4")）
 
-[^ifr]: 冷思真, 《[健康码都有“山寨”的，这个下架应用让我们知道造假成本有多低](https://www.pingwest.com/a/228901)》, 爱范儿／品玩, 2021-01-14.（参照 2026-12-29）
+[^ifr]: 冷思真, 《[健康码都有“山寨”的，这个下架应用让我们知道造假成本有多低](https://www.pingwest.com/a/228901)》, 爱范儿／品玩, 2021-01-14.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210123110410/https://www.pingwest.com/a/228901)）
 
 [^xh]: 马剑, 《[假“健康码”背后藏了什么“鬼”？](http://www.xinhuanet.com/2021-01/15/c_1126988162.htm)》, 新华网, 2021-01-15.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220525125004/http://www.xinhuanet.com/2021-01/15/c_1126988162.htm)）
 
@@ -125,6 +125,6 @@ Reddit 上有帖子说，作者被举报的人吓到，自己下架了软件。[
 
 [^gqt]: 共青团中央, 「[抓到了！刑拘！](https://weibo.com/3937348351/JD9rxrm4v)」, 新浪微博, 2021-01-14.（参照 2026-12-29, [Archive Today](https://archive.today/2021.01.16-114022/https://weibo.com/3937348351/JD9rxrm4v?type=comment%23_rnd1610797257464 "https://archive.today/mnBN1")）
 
-[^nfzm]: 海阳, 《[健康码伪造案再现杭州：危险的“炫技”](https://new.qq.com/omn/20220127/20220127A00F8X00.html)》, 南方周末／腾讯新闻, 2022-01-27.（参照 2026-12-29）
+[^nfzm]: 海阳, 《[健康码伪造案再现杭州：危险的“炫技”](https://new.qq.com/omn/20220127/20220127A00F8X00.html)》, 南方周末／腾讯新闻, 2022-01-27.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220819202153/https://new.qq.com/omn/20220127/20220127A00F8X00.html)）
 
 <!-- [GitHub - XJP-GIT/HealthCode: 健康码演示](https://web.archive.org/web/20210116033039/https://github.com/XJP-GIT/HealthCode) -->
