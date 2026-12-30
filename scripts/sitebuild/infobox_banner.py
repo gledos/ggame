@@ -1,4 +1,4 @@
-"""将信息框首图排成横幅背景，另存透明标题供列表、搜索和分享图共用。"""
+"""把信息框首图和名称排成一张宽幅、一张分享卡。"""
 from pathlib import Path
 import math
 import re
@@ -45,71 +45,100 @@ def vinyl(cover):
     return disc
 
 
-def background(image, style="photo"):
+def field(image):
+    """从照片左缘取底色和字色。白底照片保留浅底配深字，其余压到白字能看清的深浅。"""
+    r, g, b = image.convert("RGB").crop((0, 0, max(1, image.width // 6), image.height)).resize(
+        (1, 1), Image.Resampling.BOX).getpixel((0, 0))
+    light = (.299 * r + .587 * g + .114 * b) / 255
+    if light > .82:
+        return (r, g, b), "#1b2430"
+    scale = min(1, .3 / max(light, .01))
+    return tuple(round(c * scale) for c in (r, g, b)), "#ffffff"
+
+
+def background(image, style="photo", size=(1240, 400), focus=(50, 30)):
+    """宽幅和分享卡共用。照片靠右铺满，左边融进底色；封面整张露出来。"""
+    w, h = size
     base = Image.new("RGB", image.size, "#25334a")
     base.paste(image, mask=image.getchannel("A"))
-    blur = ImageOps.fit(base, (1240, 400), centering=(.5, .39))
-    blur = blur.filter(ImageFilter.GaussianBlur(38))
-    shade = Image.linear_gradient("L").rotate(90).resize(blur.size)
-    blur.paste("#08142a", (0, 0, *blur.size), shade.point(lambda v: max(0, 130 - v * .75)))
+    color, ink = field(base)
+    canvas = Image.new("RGB", size, color)
+    if style == "photo":
+        width = round(w * (.68 if base.width > base.height * 1.1 else .54))
+        photo = ImageOps.fit(base, (width, h), Image.Resampling.LANCZOS, centering=[n / 100 for n in focus])
+        fade = Image.linear_gradient("L").rotate(90).resize((round(width * .42), h))
+        mask = Image.new("L", photo.size, 255)
+        mask.paste(fade, (0, 0))
+        canvas.paste(photo, (w - width, 0), mask)
+        return canvas, ink
+    side = round(min(h * .86, w * .36) if style == "vinyl" else h * .86)
+    cover = ImageOps.contain(image, (side, side), Image.Resampling.LANCZOS)
+    extra = round(cover.width * .33) if style == "vinyl" else 10
+    x, y = min(round(w * .74) - cover.width // 2, w - 40 - cover.width - extra), (h - cover.height) // 2
+    shadow = Image.new("L", size)
+    shadow.paste(120, (x - 8, y + 14, x + cover.width + 8, y + cover.height + 14))
+    canvas.paste("black", (0, 0, w, h), shadow.filter(ImageFilter.GaussianBlur(18)))
     if style == "vinyl":
-        disc = vinyl(base)
-        blur.paste(disc, (825, 32), disc)
-        cover = ImageOps.contain(image, (348, 348), Image.Resampling.LANCZOS)
-        blur.paste(cover, (856 - cover.width // 2, 200 - cover.height // 2), cover)
-        return blur
-    if style == "book":
-        cover = ImageOps.contain(image, (480, 364), Image.Resampling.LANCZOS)
-        x, y = 918 - cover.width // 2, 200 - cover.height // 2
-        draw = ImageDraw.Draw(blur)
+        disc = vinyl(base).resize((side - 12, side - 12), Image.Resampling.LANCZOS)
+        canvas.paste(disc, (x + cover.width + extra - disc.width, y + 6), disc)
+    else:
+        draw = ImageDraw.Draw(canvas)
         for n in range(10, 0, -1):
             color = "#343039" if n == 10 else ("#bab5ab" if n % 3 == 0 else "#ece9de")
             draw.line((x + cover.width + n - 1, y + n // 2,
                        x + cover.width + n - 1, y + cover.height + n // 2), fill=color)
-        blur.paste(cover, (x, y), cover)
-        return blur
-    photo = ImageOps.contain(image, (570, 400), Image.Resampling.LANCZOS)
-    blur.paste(photo, (918 - photo.width // 2, (400 - photo.height) // 2), photo)
-    return blur
+    canvas.paste(cover, (x, y), cover)
+    return canvas, ink
 
 
-def lettering(title, subtitle, font):
-    layer = Image.new("RGBA", (558, 190))
-    draw = ImageDraw.Draw(layer)
+def lettering(canvas, ink, title, subtitle, font, fit_title):
+    """名称最多两行，副标题最多两行。宽幅垂直居中，分享卡靠下，给左上角的站名角标留位置。"""
+    w, h = canvas.size
     lines = subtitle.splitlines()
     if len(lines) > 2:
         raise ValueError(f"{title} 的横幅副标题最多两行")
-    entries = [(title, 84, [110, 67, 48][len(lines)])]
-    entries.extend((line, 36, 145 if len(lines) == 1 else 112 + 40 * i)
-                   for i, line in enumerate(lines))
-    for text, size, y in entries:
-        face = font
-        if re.search("[가-힣]", text):
-            apple = Path("/System/Library/Fonts/AppleSDGothicNeo.ttc")
-            windows = Path("C:/Windows/Fonts/malgunbd.ttf")
-            if apple.exists():
-                face = lambda n: ImageFont.truetype(apple, n, index=4)
-            elif windows.exists():
-                face = lambda n: ImageFont.truetype(windows, n)
-        while size > 20 and face(size).getlength(text) > 518:
-            size -= 1
-        chosen = face(size)
-        if chosen.getlength(text) > 518:
-            while chosen.getlength(text + "…") > 518:
-                text = text[:-1]
-            text += "…"
-        draw.text((22, y), text, "white", font=chosen, anchor="lm")
-    return layer
+    wide = w > h * 2.5
+    room = round(w * .46)
+    face, names = fit_title(title, room, range(104 if wide else 124, 47, -2))
+    rows = [(text, face, face.size * 1.14) for text in names]
+    for text in lines:
+        size = 42
+        while size > 24 and font(size).getlength(text) > room:
+            size -= 2
+        rows.append((text, korean(text, font)(size), size * 1.35))
+    if lines:
+        rows[len(names) - 1] = (*rows[len(names) - 1][:2], face.size * 1.14 + 10)
+    total = sum(row[2] for row in rows)
+    y = (h - total) / 2 if wide else h - 60 - total
+    draw = ImageDraw.Draw(canvas, "RGBA")
+    for i, (text, chosen, step) in enumerate(rows):
+        fill = ink if i < len(names) else ink + "d9"
+        draw.text((56, y + step / 2), text, fill, font=korean(text, font)(chosen.size), anchor="lm")
+        y += step
+    return canvas
 
 
-def generate(config, paths, font):
+def korean(text, font):
+    if re.search("[가-힣]", text):
+        apple = Path("/System/Library/Fonts/AppleSDGothicNeo.ttc")
+        windows = Path("C:/Windows/Fonts/malgunbd.ttf")
+        if apple.exists():
+            return lambda n: ImageFont.truetype(apple, n, index=4)
+        if windows.exists():
+            return lambda n: ImageFont.truetype(windows, n)
+    return font
+
+
+def generate(config, paths, font, fit_title):
+    """paths 是宽幅和分享卡两个文件。"""
     if all(path.is_file() for path in paths):
         return
     banner = config["banner"]
     photo = read_image(banner["source"])
-    label = lettering(banner.get("heading", config["title"]), banner["subtitle"], font)
-    for path, image in zip(paths, (background(photo, banner.get("style", "photo")), label)):
+    for path, size in zip(paths, ((1240, 400), (1200, 630))):
+        image, ink = background(photo, banner.get("style", "photo"), size, banner["focus"])
+        lettering(image, ink, banner.get("heading", config["title"]), banner["subtitle"], font, fit_title)
         path.parent.mkdir(exist_ok=True, parents=True)
         with NamedTemporaryFile(dir=path.parent, delete=False) as temporary:
-            image.save(temporary, "WEBP", lossless=image is label, quality=90)
+            image.save(temporary, "WEBP", quality=90)
         Path(temporary.name).replace(path)

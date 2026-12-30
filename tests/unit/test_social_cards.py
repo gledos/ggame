@@ -10,36 +10,40 @@ from PIL import Image
 from banner_assets import resolve_banner
 from sitebuild import social_cards
 from sitebuild.infobox_banner import background, lettering
-from sitebuild.social_cards import TITLE_WIDTH, fit_title, font, render
+from sitebuild.social_cards import fit_title, font, render
+
+ROOM, SIZES = 552, range(124, 47, -2)
 
 
 class SocialCardTests(unittest.TestCase):
     def test_titles(self):
         for title, rows, clipped in [
             ("Blue Archive", 1, False),
-            ("蔚蓝档案国际版与简体中文版的差异", 1, False),
-            ("蔚蓝档案（Blue Archive）国际版与简体中文版的角色立绘和剧情差异", 2, False),
-            ("Blue Archive Global and Simplified Chinese Editions: Character Artwork and Story Changes", 2, False),
+            ("蔚蓝档案国际版差异", 2, False),
+            ("斯科特·约翰·莫里森", 2, False),
+            ("献给你的\n进行曲", 2, False),
             ("标题" * 40, 2, True),
             ("W" * 100, 2, True),
         ]:
             with self.subTest(title=title):
-                face, lines = fit_title(title)
+                face, lines = fit_title(title, ROOM, SIZES)
                 self.assertEqual(len(lines), rows)
                 self.assertEqual(lines[-1].endswith("…"), clipped)
-                self.assertTrue(all(face.getlength(line) <= TITLE_WIDTH for line in lines))
+                self.assertTrue(all(face.getlength(line) <= ROOM for line in lines))
                 if not clipped:
-                    self.assertEqual("".join(lines).replace(" ", ""), title.replace(" ", ""))
+                    self.assertEqual("".join(lines).replace(" ", ""), "".join(title.split()))
+        self.assertTrue(fit_title("斯科特·约翰·莫里森", ROOM, SIZES)[1][0].endswith("·"))
 
     def test_cache(self):
         with TemporaryDirectory() as folder, patch.object(social_cards, "CACHE", Path(folder)):
-            config = dict(title="GitHub", site="游戏和谐 Wiki", url="https://ggame.gledos.science/",
-                          banner={"scene": "github"})
+            config = dict(title="Blue Archive", site="游戏和谐 Wiki", url="https://ggame.gledos.science/",
+                          banner={"scene": "blue-archive"})
             first, fresh = social_cards.card(config)
             self.assertTrue(fresh)
             config["banner"]["aliases"] = ["GH"]
             self.assertEqual(social_cards.card(config), (first, False))
-            for change in [dict(title="新标题"), dict(banner={"scene": "github", "width": 30})]:
+            self.assertEqual(social_cards.card(config | {"title": "新标题"}), (first, False))
+            for change in [dict(site="新站名"), dict(banner={"scene": "blue-archive", "width": 30})]:
                 updated, fresh = social_cards.card(config | change)
                 self.assertTrue(fresh)
                 self.assertNotEqual(updated.name, first.name)
@@ -62,24 +66,33 @@ class SocialCardTests(unittest.TestCase):
                 self.assertTrue(fresh)
                 self.assertEqual(social_cards.card(config), (first, False))
                 fetch.assert_called_once_with(photo)
+            with self.assertRaises(ValueError):
+                resolve_banner(page, "标题", settings | {"focus": [50, 120]})
             for prefix in ["", "> ![外站](https://example.org/photo.jpg)\n"]:
                 page.write_text(f"> [!summary]+ 条目\n{prefix}\n![正文]({photo})\n")
                 with self.assertRaises(ValueError):
                     resolve_banner(page, "标题", settings)
 
     def test_cover_styles(self):
-        image = Image.new("RGBA", (400, 400), "white")
-        record = background(image, "vinyl")
-        book = background(image, "book")
-        self.assertEqual(record.size, (1240, 400))
-        self.assertLess(record.getpixel((1120, 200))[0], 100)
-        self.assertNotEqual(book.tobytes(), record.tobytes())
-        name = "A Global History:\nFrom Prehistory to the 21st Century"
-        label = lettering("全球通史", name, font)
-        self.assertIsNotNone(label.crop((0, 139, 558, 190)).getbbox())
-        self.assertLess(label.getbbox()[2], label.width)
+        image = Image.new("RGBA", (400, 400), "#204060")
+        plates = {style: background(image, style, (1200, 630)) for style in ("photo", "vinyl", "book")}
+        self.assertEqual({plate.size for plate, _ in plates.values()}, {(1200, 630)})
+        self.assertEqual(len({plate.tobytes() for plate, _ in plates.values()}), 3)
+        self.assertEqual(plates["photo"][1], "#ffffff")
+        # 白底照片保留浅底，改用深字。
+        canvas, ink = background(Image.new("RGBA", (300, 400), "white"))
+        self.assertEqual((canvas.size, canvas.getpixel((10, 10))), ((1240, 400), (255, 255, 255)))
+        self.assertNotEqual(ink, "#ffffff")
+        for size in [(1240, 400), (1200, 630)]:
+            blank = Image.new("RGB", size, "black")
+            lettering(blank, "#ffffff", "全球通史", "A Global History:\nFrom Prehistory to the 21st Century", font, fit_title)
+            left, top, right, bottom = blank.getbbox()
+            self.assertGreaterEqual(left, 48)
+            self.assertLess(right, size[0] * .52)
+            self.assertLess(bottom, size[1] - 30)
+            self.assertGreater(top, 110 if size[1] == 630 else 30)
         with self.assertRaises(ValueError):
-            lettering("标题", "甲\n乙\n丙", font)
+            lettering(blank, "#ffffff", "标题", "甲\n乙\n丙", font, fit_title)
 
     def test_images(self):
         for scene in ["birch", "blue-archive", "full-ajian"]:

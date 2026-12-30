@@ -13,6 +13,7 @@
 | 首页、最近更新、板块条目清单、标签页 | [首页和列表](maintaining/首页和列表.md) |
 | 信息框、背景说明、时间线筛选、黑幕、单页专用组件、排版测试页 | [条目组件](maintaining/条目组件.md) |
 | 图片排版、图片查看器、对比滑块、视频和音频播放器 | [图片和媒体](maintaining/图片和媒体.md) |
+| 横幅、分享卡的设计和制作 | [横幅和分享卡](maintaining/横幅.md) |
 | 搜索框、索引、同义词 | [搜索](maintaining/搜索.md) |
 | 刷新和换页、转场、侧栏、翻译、读屏、存档回放 | [页面加载和导航](maintaining/页面加载和导航.md) |
 | Zensical 或 zensical-ui 的版本 | [升级 Zensical](maintaining/升级Zensical.md) |
@@ -64,23 +65,7 @@ PYTHONPATH=extensions uv run --python 3.12 --with-requirements requirements.txt 
 ```
 
 脚本只读条目和 `media/image-sizes.csv`。表里的路径相对于本站媒体库根目录。宽图可能是截图，标志也可能带底色，选用前先看原图。
-背景的矢量源稿放在 `art/banners/`，导出图片和条目配置见[横幅](docs/mkdocs/横幅.md)，出处记在[来源表](maintaining/搜索.md#搜索横幅)。
-
-### 横幅分享图
-
-Zensical 构建的同时，`scripts/sitebuild/social_cards.py` 在另一个线程里读取源文件，提前制图。
-图片缓存在工作树根目录 `.social-cache/`。标题、站名、域名、画面设置、背景、标志、站标、字体、生成脚本或依赖版本改变时重新生成。
-单改正文和搜索别名不会重画。Zensical 完成后再按实际生成的 HTML 补齐未提前绘制的卡片，只复制当前页面用到的图片。
-要从头生成，清理本工作树的 `.social-cache/` 即可。
-
-开启 `banner.infobox` 时，`extensions/banner_assets.py` 读取信息框首图，用图址、标题、副标题和封面样式决定场景名。
-`scripts/sitebuild/infobox_banner.py` 首次从本站媒体库下载图片，生成背景和透明字标，缓存在 `.social-cache/infobox/`，构建完成后复制到 `site/assets/search/`。
-换图时用新网址。首图缺失、格式不支持或下载失败时检查条目和图片地址，脚本不会改用正文图片。
-
-条目配置 [横幅](docs/mkdocs/横幅.md) 后，模板把标题和 `banner` 写入临时 JSON。
-`scripts/sitebuild/social_cards.py` 和列表共用 `extensions/banner_assets.py` 选取背景与标志，用 Pillow 合成图片，把 1200 × 630 的 JPEG 放进
-`site/assets/social/`，按图片内容命名，替换 Open Graph、Twitter Card、Article 的图片地址并移除临时 JSON。
-标题按 Unicode 换行规则分行，按字宽缩放，最多两行。分享图右下角的域名用仓库自带的 Kosugi Maru 西文字体。站内搜索和条目列表仍分别加载背景和标志。改版后检查条目源码的三个地址是否一致，并打开图片核对标题、站标和游戏标志。
+制作步骤和分享图见[横幅和分享卡](maintaining/横幅.md)。
 
 ## 合并进来的大型文档分站
 

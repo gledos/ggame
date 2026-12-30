@@ -437,7 +437,7 @@
     }, { once: true });
     link.dataset.scene = scene;
     title.classList.add("logo-title");
-    if (!scene.startsWith("full-")) {
+    if (!/^(full|infobox)-/.test(scene)) {
       title.after(logo);
       logo.src = asset("assets/search/" + (animated ? "minecraft-logo.png" : scene + "-logo.webp"));
     }

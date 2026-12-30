@@ -3,14 +3,12 @@ title: Muse Dash
 description: "又名喵斯快跑，PeroPeroGames 开发的音乐节奏游戏。2020年，发行商心动网络在 NGA 声明禁止 hololive 主播直播。2021年11月，移动端以「规范」为名给角色加衣服，玩家找到了恢复旧素材的办法。"
 date: "2026-12-26T19:32:09"
 search_aliases: [喵斯快跑, MuseDash, PeroPeroGames, 心动网络]
+banner:
+  scene: full-muse-dash
+  aliases: [喵斯快跑, MuseDash]
 tags:
 - 反和谐
 dateCreated: "2022-08-31T15:16:29"
-banner:
-  scene: muse-dash
-  width: 42
-  shadow: false
-  aliases: [喵斯快跑, MuseDash]
 ---
 
 ## 简介

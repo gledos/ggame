@@ -7,7 +7,6 @@ from pathlib import Path
 import re
 import shutil
 from tempfile import NamedTemporaryFile
-from urllib.parse import urlsplit
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 from uniseg.graphemecluster import grapheme_clusters
@@ -22,7 +21,7 @@ from .site import DOCS, ROOT
 CACHE = ROOT / ".social-cache"
 CONFIG = re.compile(r'<script type="application/json" id="gg-social-card">(.*?)</script>', re.S)
 INK = "#102948"
-TITLE_WIDTH = 1092
+SIZE = (1200, 630)
 
 
 @lru_cache
@@ -50,32 +49,28 @@ def font(size):
     return ImageFont.truetype(path, size, index)
 
 
-@lru_cache
-def domain_font():
-    # 各平台 FreeType 对 WOFF2 的支持不同，先在内存里解压。
-    from fontTools.ttLib.woff2 import decompress
-    buf = BytesIO()
-    decompress(DOCS / "fonts/kosugi-maru-latin-400-normal.woff2", buf)
-    buf.seek(0)
-    return ImageFont.truetype(buf, 36)
-
-
-def fit_title(title):
-    """按实际宽度优先排成一行。两行优先在标点、单词允许的位置平衡断行。"""
+def fit_title(title, room, sizes):
+    """按实际宽度优先排成一行。两行优先在标点、单词允许的位置平衡断行，写了换行就照写的断。"""
+    sizes = list(sizes)
+    if "\n" in title:
+        lines = title.split("\n", 1)
+        face = next((font(n) for n in sizes if max(map(font(n).getlength, lines)) <= room), font(sizes[-1]))
+        return face, lines
     title = " ".join(title.split())
-    for size in range(77, 55, -1):
-        if font(size).getlength(title) <= TITLE_WIDTH:
+    for size in sizes[:len(sizes) // 2]:
+        if font(size).getlength(title) <= room:
             return font(size), [title]
-    units = list(line_break_units(title))
-    for size in range(55, 39, -1):
+    # 外国人名在间隔号后面断开。
+    units = re.findall("[^·]+·*", title) if "·" in title else list(line_break_units(title))
+    for size in sizes:
         face = font(size)
-        if face.getlength(title) > TITLE_WIDTH * 2:
+        if face.getlength(title) > room * 2:
             continue
         best = None
         for i in range(1, len(units)):
             left, right = "".join(units[:i]).rstrip(), "".join(units[i:]).lstrip()
             width = max(face.getlength(left), face.getlength(right))
-            if width <= TITLE_WIDTH and (best is None or width < best[0]):
+            if width <= room and (best is None or width < best[0]):
                 best = width, [left, right]
         if best:
             return face, best[1]
@@ -83,11 +78,11 @@ def fit_title(title):
     # 超长单词按字素拆分，保留组合字符。只有第三行确实放不下时才省略。
     lines = [""]
     for unit in units:
-        for part in grapheme_clusters(unit) if face.getlength(unit) > TITLE_WIDTH else [unit]:
-            if face.getlength((lines[-1] + part).rstrip()) > TITLE_WIDTH:
+        for part in grapheme_clusters(unit) if face.getlength(unit) > room else [unit]:
+            if face.getlength((lines[-1] + part).rstrip()) > room:
                 if len(lines) == 2:
                     last = list(grapheme_clusters(lines[-1].rstrip()))
-                    while face.getlength("".join(last) + "…") > TITLE_WIDTH:
+                    while face.getlength("".join(last) + "…") > room:
                         last.pop()
                     return face, [lines[0].rstrip(), "".join(last) + "…"]
                 lines.append("")
@@ -97,53 +92,66 @@ def fit_title(title):
 
 @lru_cache
 def gradient():
-    # 与搜索横幅相同的 28° 渐变，左下角最深。
+    # 28° 渐变，左下角最深。
     ramp = Image.linear_gradient("L").resize((256, 256))
-    mask = ramp.transform((1200, 387), Image.Transform.AFFINE,
-                          (0, 0, 0, .132, -.248, 96))
-    return mask.point(lambda x: max(0, 238 - x * 1.91))
+    mask = ramp.transform(SIZE, Image.Transform.AFFINE, (0, 0, 0, .11, -.21, 118))
+    return mask.point(lambda x: max(0, 226 - x * 1.7))
 
 
-def asset_folder(banner):
+def badge(image, site):
+    """左上角从顶边垂下来的站名角标，底色固定，压在什么图上都看得清。"""
+    face = font(34)
+    width = round(face.getlength(site)) + 108
+    tab = Image.new("L", (width * 2, 168))
+    ImageDraw.Draw(tab).rounded_rectangle((0, -80, width * 2 - 1, 167), 48, fill=255)
+    tab = tab.resize((width, 84), Image.Resampling.LANCZOS)
+    glow = Image.new("L", (width + 80, 140))
+    glow.paste(tab.point(lambda a: a * .35), (40, 6))
+    image.paste("black", (8, 0, 8 + glow.width, glow.height), glow.filter(ImageFilter.GaussianBlur(14)))
+    image.paste("#e6efff", (48, 0, 48 + width, 84), tab)
+    icon = Image.open(DOCS / "favicon.png").convert("RGBA").resize((48, 48), Image.Resampling.LANCZOS)
+    image.paste(icon, (68, 18), icon)
+    ImageDraw.Draw(image).text((130, 43), site, INK, font=face, anchor="lm")
+    return image
+
+
+def files(banner):
+    """制图要读的文件：分享卡底图，或背景加标志。"""
+    scene = banner["scene"]
     if banner.get("infobox"):
-        return CACHE / "infobox" / common_key().hexdigest()
-    return DOCS / "assets/search"
+        folder = CACHE / "infobox" / common_key().hexdigest()
+        return [folder / name for name in (*banner_assets(scene), f"{scene}-card.webp")]
+    if scene.startswith("full-"):
+        return [ROOT / "art/cards" / f"{scene.removeprefix('full-')}.avif"]
+    return [DOCS / "assets/search" / name for name in banner_assets(scene)]
 
 
 def render(config):
     banner = config["banner"]
-    art, *logos = banner_assets(banner["scene"])
-    width = banner.get("width", 45)
-    if type(width) not in (int, float) or not 0 < width <= 100:
-        raise ValueError(f"{art} 的标志宽度无效：{width}")
-    right = banner.get("position") == "right"
-    assets = asset_folder(banner)
-    image = Image.new("RGB", (1200, 630), "#e6efff")
-    header = ImageOps.fit(Image.open(assets / art).convert("RGB"), (1200, 387))
-    if logos:
-        header.paste("#081817", (0, 0, 1200, 387), ImageOps.mirror(gradient()) if right else gradient())
-        mark = Image.open(assets / logos[0]).convert("RGBA")
-        scale = min(width * 11.16 / mark.width, 311 / mark.height)
+    paths = files(banner)
+    if banner.get("infobox") or len(paths) == 1:
+        image = Image.open(paths[-1]).convert("RGB")
+        if image.size != SIZE:
+            raise ValueError(f"{paths[-1].name} 应为 1200 × 630，现在是 {image.size}")
+    else:
+        width = banner.get("width", 45)
+        if type(width) not in (int, float) or not 0 < width <= 100:
+            raise ValueError(f"{banner['scene']} 的标志宽度无效：{width}")
+        right = banner.get("position") == "right"
+        art, logo = paths
+        image = ImageOps.fit(Image.open(art).convert("RGB"), SIZE, Image.Resampling.LANCZOS)
+        image.paste("#081817", (0, 0, *SIZE), ImageOps.mirror(gradient()) if right else gradient())
+        mark = Image.open(logo).convert("RGBA")
+        scale = min(min(width * 1.3, 90) * 12 / mark.width, 330 / mark.height)
         mark = mark.resize(tuple(max(1, round(n * scale)) for n in mark.size), Image.Resampling.LANCZOS)
-        x, y = 1158 - mark.width if right else 42, 349 - mark.height
+        x, y = 1144 - mark.width if right else 56, 574 - mark.height
         if banner.get("shadow", True):
-            mask = Image.new("L", header.size)
+            mask = Image.new("L", SIZE)
             mask.paste(mark.getchannel("A").point(lambda a: a * .6), (x, y + 4))
-            header.paste("black", (0, 0, *header.size), mask.filter(ImageFilter.GaussianBlur(6)))
-        header.paste(mark, (x, y), mark)
-    image.paste(header)
-    draw = ImageDraw.Draw(image)
-    face, lines = fit_title(config["title"])
-    for i, line in enumerate(lines):
-        center = 470 + (i - (len(lines) - 1) / 2) * face.size * 1.15
-        _, top, _, bottom = face.getbbox(line)
-        draw.text((54, round(center - (top + bottom) / 2)), line, INK, font=face)
-    icon = Image.open(DOCS / "favicon.png").convert("RGBA").resize((51, 51), Image.Resampling.LANCZOS)
-    image.paste(icon, (54, 545), icon)
-    draw.text((122, 570), config["site"], INK, font=font(37), anchor="lm")
-    draw.text((1146, 570), urlsplit(config["url"]).hostname, "#466180", font=domain_font(), anchor="rm")
+            image.paste("black", (0, 0, *SIZE), mask.filter(ImageFilter.GaussianBlur(6)))
+        image.paste(mark, (x, y), mark)
     buf = BytesIO()
-    image.save(buf, "JPEG", quality=91)
+    badge(image, config["site"]).save(buf, "JPEG", quality=91)
     return buf.getvalue()
 
 
@@ -152,21 +160,21 @@ def common_key():
     face, index = title_face()
     key = hashlib.sha256(str(index).encode())
     for file in (Path(__file__), Path(infobox_banner.__file__), ROOT / "requirements.txt", face,
-                 DOCS / "favicon.png", DOCS / "fonts/kosugi-maru-latin-400-normal.woff2"):
+                 DOCS / "favicon.png"):
         with file.open("rb") as stream:
             key.update(hashlib.file_digest(stream, "sha256").digest())
     return key
 
 
 def card(config):
-    # 搜索别名不参与图片排版。
+    # 标题已经画在素材里，正文和搜索别名也不影响分享图。
     banner = config["banner"]
     key = common_key().copy()
     layout = {k: banner[k] for k in ("scene", "position", "width", "shadow") if k in banner}
-    key.update(json.dumps(dict(config, banner=layout), sort_keys=True).encode())
-    paths = [asset_folder(banner) / name for name in banner_assets(banner["scene"])]
+    key.update(json.dumps([config["site"], layout], sort_keys=True).encode())
+    paths = files(banner)
     if banner.get("infobox"):
-        infobox_banner.generate(config, paths, font)
+        infobox_banner.generate(config, paths, font, fit_title)
     for path in paths:
         key.update(hashlib.sha256(path.read_bytes()).digest())
     folder = CACHE / key.hexdigest()
@@ -208,8 +216,8 @@ def run(site):
         shutil.copyfile(cached, output / cached.name)
         html = page.html[:match.start()] + page.html[match.end():]
         if banner.get("infobox"):
-            for name in banner_assets(banner["scene"]):
-                shutil.copyfile(asset_folder(banner) / name, site.root / "assets/search" / name)
+            art = files(banner)[0]
+            shutil.copyfile(art, site.root / "assets/search" / art.name)
             html = html.replace('data-pagefind-meta="banner">__infobox__<',
                                 f'data-pagefind-meta="banner">{banner["scene"]}<')
         page.html = html.replace("assets/social/__card__.jpg", "assets/social/" + cached.name)

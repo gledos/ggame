@@ -1,0 +1,45 @@
+/* 横幅的公共样式。同一份 HTML 导出两个版式：
+   html.wide 1240 × 400，用在列表和搜索，手机上只有 115 像素高。
+   html.card 1200 × 630，用在分享图，左上角 460 × 110 留给站名角标。 */
+:root {
+  --sans: "Lantinghei SC", "PingFang SC", "Hiragino Sans", sans-serif;
+  --serif: "Songti SC", "Hiragino Mincho ProN", serif;
+  --latin: "Avenir Next", "Helvetica Neue", sans-serif;
+  --edge: 56px;                 /* 文字和标志到画面边缘的距离 */
+  color: #fff;
+  font: 700 40px/1.15 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; }
+body { position: relative; background: var(--bg, #14202b); isolation: isolate; }
+.wide .only-card, .card .only-wide { display: none !important; }
+
+/* 铺满画面的图。--x、--y 是要留在画面里的位置，--zoom 以它为中心放大。 */
+.art {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: var(--x, 50%) var(--y, 50%);
+  transform: scale(var(--zoom, 1)); transform-origin: var(--x, 50%) var(--y, 50%);
+}
+/* 压暗文字一侧。--to 是渐变方向，--ink 是颜色。 */
+.shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(var(--to, 90deg), var(--ink, #0b1118) 0, transparent var(--reach, 62%));
+  opacity: var(--shade, .82);
+}
+/* 靠右的照片，左边融进底色。照片原样裁切，不抠图。 */
+.side {
+  position: absolute; right: 0; top: 0; height: 100%; width: var(--w, 52%);
+  object-fit: cover; object-position: var(--x, 50%) var(--y, 30%);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fade, 38%));
+}
+/* 文字和标志的位置。宽幅垂直居中，分享卡靠下，避开角标。 */
+.text { position: absolute; left: var(--edge); max-width: 60%; }
+.wide .text { top: 50%; transform: translateY(-50%); }
+.card .text { bottom: 64px; }
+.name { font-weight: 900; line-height: 1.06; letter-spacing: -.01em; text-wrap: balance; }
+.wide .name { font-size: 104px; }
+.card .name { font-size: 128px; }
+.sub { margin-top: .5em; font: 600 40px/1.25 var(--latin), var(--sans); opacity: .86; }
+.card .sub { font-size: 44px; }
+.logo { display: block; width: 100%; height: auto; }

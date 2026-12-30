@@ -2,16 +2,14 @@
 title: GitHub
 description: "代码托管平台 GitHub 在大陆的遭遇：2013 年和 2014 年两次被封锁后解封，2015 年遭「大炮」攻击，2021 年起受网络劣化干扰，2025 年又因自身配置失误屏蔽大陆用户，也收录开源作者被跨省抓捕的经过。"
 date: "2026-12-23T14:30:00"
+banner:
+  scene: full-github
+  aliases: []
 tags:
 - github
 - gfw
 search_aliases: [Gist, GitHub Pages, 大炮, Great Cannon, Aria, kosuo]
 dateCreated: "2021-05-22T12:44:35"
-banner:
-  scene: github
-  width: 40
-  shadow: false
-  aliases: []
 ---
 
 ## 简介

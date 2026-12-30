@@ -7,7 +7,7 @@ import re
 def banner_assets(scene):
     if not isinstance(scene, str) or not re.fullmatch(r"[a-z0-9-]+", scene):
         raise ValueError(f"横幅名称无效：{scene}")
-    if scene.startswith("full-"):
+    if scene.startswith(("full-", "infobox-")):
         return (f"{scene}.webp",)
     if scene == "birch":
         return "birch.jpg", "minecraft-logo.png"
@@ -35,7 +35,9 @@ def resolve_banner(path, title, banner):
     if style not in ("photo", "vinyl", "book"):
         raise ValueError(f"{path}：横幅样式无效 {style}")
     fields = [title, subtitle, url]
-    if style != "photo" or "heading" in banner:
-        fields.extend([style, banner.get("heading")])
+    focus = banner.get("focus", [50, 30])
+    if not (isinstance(focus, list) and len(focus) == 2 and all(type(n) in (int, float) and 0 <= n <= 100 for n in focus)):
+        raise ValueError(f"{path}：横幅的 focus 要写成两个 0 到 100 的数，例如 [50, 30]")
+    fields.extend([style, banner.get("heading"), focus])
     key = hashlib.sha256(json.dumps(fields).encode()).hexdigest()[:16]
-    return dict(banner, scene="infobox-" + key, source=url, subtitle=subtitle)
+    return dict(banner, scene="infobox-" + key, source=url, subtitle=subtitle, focus=focus)

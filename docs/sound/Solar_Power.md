@@ -4,10 +4,7 @@ description: "Lorde 2021 年的专辑《Solar Power》，仰拍的封面在大�
 date: "2026-12-24T18:32:11"
 dateCreated: "2021-06-11T09:43:01"
 banner:
-  infobox: true
-  style: vinyl
-  heading: Lorde
-  subtitle: Solar Power
+  scene: full-solar-power
 ---
 
 ## 简介

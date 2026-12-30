@@ -18,6 +18,7 @@
 | 图片、视频、音频在条目里的写法 | [图片和媒体](../docs/mkdocs/图片和媒体.md) |
 | 分支、eco 开关、写稿步骤、旧稿处理、交稿检查、增改规则 | 本文 |
 | 存档脚本、Zotero、本机设置 | [存档与 Zotero](LIA-ARCHIVE.md) |
+| 横幅和分享卡的设计、制作 | [横幅和分享卡](../maintaining/横幅.md) |
 | 压缩和上传媒体 | [图片、视频等媒体](LIA-MEDIA.md) |
 | 模板、构建、SEO、发布 | [维护说明](../MAINTAINING.md)，各组件在 `maintaining/` |
 | 只在本机适用的要求和检查 | 主签出的 `.secrets/维护要求.md`、`.secrets/本机检查.py` |
