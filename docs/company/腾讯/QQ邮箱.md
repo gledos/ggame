@@ -2,6 +2,8 @@
 title: "QQ邮箱"
 description: "腾讯 QQ 邮箱条目，记录 2023 年 4 月网页登录窗口被发现含有微色差文字水印，通过 JavaScript 动态生成近乎透明的 HTML 元素实现隐蔽追踪。"
 date: "2023-04-28T23:50:54"
+banner:
+  scene: full-qq-mail
 tags:
 - 水印
 dateCreated: "2023-04-28T23:50:54"

@@ -3,6 +3,8 @@ title: 运动中的中苏热线
 description: "柯西金拨通中苏热线试图以外交解决珍宝岛冲突，因正值运动时期被话务员以「苏修」「坏蛋」等词语拒绝，直至数月后借胡志明葬礼才约定会面时间，此次会面缓和了双方紧张关系。"
 date: "2022-06-15T09:39:51"
 dateCreated: "2020-11-18T10:08:29"
+banner:
+  scene: full-sino-soviet-hotline
 ---
 
 <!-- 2026-12-07 SEO：本页正文没有任何标题，原模板因此不输出 h1。已改 overrides/partials/content.html，自动用 front matter 的 title 生成 h1，正文未改动。 -->

@@ -3,6 +3,8 @@ title: 7-Zip
 description: "开源压缩软件 7-Zip 的官网曾被 GFW 封锁。2023 年 8 月百度将其标记为恶意网站并提示页面遭篡改，《IT之家》曾就此报道后撤稿。"
 date: "2023-08-15T22:19:01"
 dateCreated: "2022-02-18T21:12:51"
+banner:
+  scene: full-7-zip
 ---
 
 ## 简介
