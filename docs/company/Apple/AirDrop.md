@@ -1,7 +1,7 @@
 ---
 title: AirDrop
 description: "苹果设备的近距离文件传输功能。2022年11月 起，大陆 iPhone 的「所有人」接收选项限时 10 分钟，次月起随 iOS 16.2 推广到全球；大陆的取证机构能从接收者的手机里查出发送者的手机号，协助警方找人。"
-date: "2026-12-30T18:48:31"
+date: "2026-12-30T19:03:12"
 dateCreated: "2022-10-21T10:13:05"
 search_aliases: [隔空投送]
 banner:
@@ -35,7 +35,8 @@ AirDrop（隔空投送）是苹果设备的文件传输功能，用蓝牙和 Wi-
 
 ### 手机号的哈希值
 
-AirDrop 默认只显示通讯录里的联系人。[^tegithubio] 为了判断双方是不是联系人，AirDrop 的分享方会广播自己手机号和电子邮箱的部分 SHA-256 哈希值，由接收方的设备与通讯录比对。
+AirDrop 默认只显示通讯录里的联系人。[^tegithubio] 双方是联系人时，会显示联系人的名称。
+为了判断双方是不是联系人，AirDrop 的分享方会广播自己手机号和电子邮箱的部分 SHA-256 哈希值，由接收方的设备与通讯录比对。
 手机号的组合有限，哈希值很容易被破解。[^edoit]
 
 2019年5月，德国达姆施塔特工业大学的研究者把这个问题告诉苹果公司，2020年10月 又提供了保护隐私的开源替代方案 PrivateDrop。[^tegithubio]
@@ -60,7 +61,7 @@ AirDrop 默认只显示通讯录里的联系人。[^tegithubio] 为了判断双�
 ### 大陆的取证工具
 
 2022年10月20日，奇安信旗下的取证团队盘古石宣布，自家的手机取证软件已经支持 AirDrop 溯源：先提取接收方 iPhone 的数据，再用软件工具箱里的转换工具，把哈希值还原成发送者的手机号。iOS 9.0～15.4.1 可以直接提取，其他设备也有手工获取哈希值的办法，几乎支持全部设备和版本。
-盘古石称，AirDrop 被人用来在公共场合向他人发送非法图片，难以调查取证。这个团队的客户包括公安、司法和行政执法部门。[^1361437]
+盘古石称，AirDrop 被人用来在公共场合向他人发送非法图片，难以调查取证。这个团队的客户包括公安、党政机关、司法机关和行政执法部门。[^1361437]
 
 2024年1月8日，北京市司法局的微信公众号「京司观澜」发文，介绍北京网神洞鉴司法鉴定所受公安机关委托，为 AirDrop 溯源的案例。
 有人在北京地铁里收到「带有不当言论的视频」后报案，鉴定所从收件人的 iPhone 日志里找到发送者的设备名，以及手机号和邮箱的部分哈希值，
@@ -74,20 +75,24 @@ AirDrop 的接收范围原本有「接收关闭」「仅限联系人」「所有
 英国交通警察称，有专门的网络犯罪部门可以分析手机，追查发送者的设备。不过这名女性当时拒绝了照片，警方调查后称没有技术证据可用，只作为情报记录。
 网络安全顾问 Ken Munro 建议，AirDrop 闲置 10 分钟左右就应恢复默认的「仅限联系人」。苹果公司的发言人拒绝置评。[^89225]
 
-2022年11月10日，iOS 16.1.1 发布，更新日志只写了修正错误和安全性更新，9to5Mac 指出其中没有提到新功能。[^eoad] 此前几周，有人在大陆用 AirDrop 分享政治敏感内容。[^china]
+2022年11月10日，iOS 16.1.1 发布，更新日志只写了修正错误和安全性更新，没有提到大陆 iPhone 的 AirDrop 会受到限制。[^eoad] 此前几周，有人在大陆用 AirDrop 分享政治敏感内容。[^china]
 9to5Mac 的读者发现，在大陆购买的 iPhone 选择「所有人」后，只能维持 10 分钟，同时发布的 iOS 16.2 第二个测试版也有这项限制。读者还指出，限制按硬件型号判断，其他地区购买的 iPhone 不受影响。
-有人猜测，这是大陆监管部门的要求，为了防止有人匿名传播反政府的内容。[^eoad]
+有人猜测，这是大陆监管部门的要求，为了防止有人匿名传播有害内容和反政府的内容。[^eoad]
 苹果公司称，此举是为了减少不请自来的文件，来年会推广到全球。[^china]
 
 2022年12月8日，iOS 16.2 的测试版把限制推广到所有地区，「所有人」改为「所有人（10 分钟）」，到时间后恢复成「仅限联系人」。[^aeli162][^900954][^imits]
 苹果公司称，当初增加限制，是为了减少商场、机场等拥挤场所的垃圾内容。[^aeli162]
+
+> [!note]+ 原创研究：限制与垃圾内容无关
+>
+> 这显然与垃圾内容无关，因为 Cyberflashing 早在 2015年8月 就已经出现了，当时苹果公司的发言人拒绝置评。
 
 2025年12月，iOS 26.2 增加了隔空投送代码，陌生人之间输入代码后，30 天内可以互相投送，「所有人（10 分钟）」仍然保留。[^works][^19857]
 
 ## 监管规定的征求意见稿
 
 2023年6月6日，国家互联网信息办公室公布 [近距离自组网信息服务管理规定](../../rule/国家互联网信息办公室/近距离自组网信息服务管理规定.md) 的征求意见稿，
-要求用蓝牙、Wi-Fi 传送信息的服务默认关闭接收，每次配对都要双方确认，未经接收者同意不得显示缩略图。[^98029]
+要求用蓝牙、Wi-Fi 传送信息的服务默认关闭接收，接收要限定时长，到时自动关闭，每次配对都要双方确认，未经接收者同意不得显示缩略图。[^98029]
 征求意见稿没有点名 AirDrop。[^02907] 《华尔街日报》认为，近年来在大陆和香港的抗议活动中用过的 AirDrop 及类似程序，将面临更严格的控制。[^2bda3][^02907]
 
 到 2026年12月，没有查到这份规定正式公布的消息。[^search]
@@ -136,7 +141,7 @@ AirDrop 的接收范围原本有「接收关闭」「仅限联系人」「所有
 
 [^imits]: Sarah Perez, *[Apple changes AirDrop security for all with iOS 16.2 after backlash over restrictions in China](https://techcrunch.com/2022/12/07/apple-changes-airdrop-security-for-all-with-ios-16-2-after-backlash-over-restrictions-in-china/)*, TechCrunch, 2022-12-07.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20260814213858/https://techcrunch.com/2022/12/07/apple-changes-airdrop-security-for-all-with-ios-16-2-after-backlash-over-restrictions-in-china/)）
 
-[^works]: Ryan Christoffel, *[iOS 26.2 added new AirDrop upgrade, here’s how it works](https://9to5mac.com/2025/12/12/ios-26-2-adds-new-airdrop-codes-feature-heres-how-it-works/)*, 9to5Mac, 2026-01-14.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20251212203105/https://9to5mac.com/2025/12/12/ios-26-2-adds-new-airdrop-codes-feature-heres-how-it-works/)）
+[^works]: Ryan Christoffel, *[iOS 26.2 adds new ‘AirDrop codes’ feature, here’s how it works](https://9to5mac.com/2025/12/12/ios-26-2-adds-new-airdrop-codes-feature-heres-how-it-works/)*, 9to5Mac, 2025-12-12.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20251212203105/https://9to5mac.com/2025/12/12/ios-26-2-adds-new-airdrop-codes-feature-heres-how-it-works/)）附言：原网页在 2026-01-14 更新，标题已改。
 
 [^98029]: 问舟, 《[隔空投送默认关闭，网信办就《近距离自组网信息服务管理规定（征求意见稿）》公开征求意见](https://www.ithome.com/0/698/029.htm)》, IT之家, 2023-06-06.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230606132838/https://www.ithome.com/0/698/029.htm)）
 
