@@ -1,7 +1,7 @@
 ---
 title: Fuck闽政通
 description: "快速生成福建省八闽健康码的 Android 应用。2021年1月，网友举报健康码演示时也附上了它的 GitHub 仓库，作者删除仓库后发布道歉公告，并请求重新上传代码的人删除。"
-date: "2026-12-30T12:04:38"
+date: "2026-12-30T12:09:35"
 search_aliases: [FuckMinZhengTong, FuckMZT, 八闽健康码]
 tags:
 - github
@@ -76,7 +76,7 @@ Fuck闽政通是一款 Android 应用，用来快速生成福建省的八闽健�
 作者在 1月14日 的请求中附上了另一份公告，说自己没有在其他地方发布过软件：「另一个在谷歌市场上 上传的作者并不是我，另外那个健康码生成的软件也不是我开发的，我也不认识他」。[^files]
 公告还说，只是随便看一眼的检查，这款软件确实可能躲过，但遇到扫描就没有办法。[^files]
 
-一名 Twitter 用户说，作者没有把软件发布到应用商店，一些人却恶意地用谎言指控作者。[^hcd_fmzt_k]
+2021年1月13日，一名 Twitter 用户说，把软件编译发布到应用市场的不是原作者本人。原作者已经删除代码、发布声明，却仍在知乎被人肉搜索，还被「强行加上自己的很多恶意臆测」。[^hcd_fmzt_k]
 
 ## 相关内容
 
@@ -85,9 +85,8 @@ Fuck闽政通是一款 Android 应用，用来快速生成福建省的八闽健�
 > +   [电子护照](index.md)
 > +   [健康码演示](Health_Code_Demo.md)
 
-> [!abstract]- 论坛讨论（2）
+> [!abstract]- 论坛讨论（1）
 >
-> +   [伪造健康码的又是个二刺螈程序员-美国VPS综合讨论-全球主机交流论坛 - Powered by Discuz!](https://archive.is/FJcF7)
 > +   [/综合版1/ - ( ^ω^)还敢冲塔，又有新的假健康码生产软件出现了https://github.com/kimjongum/FuckMinZhengTong](https://web.archive.org/web/20210116114526/https://kukuku.uk/综合版1/res/57778.html)
 
 [^readme]: ShirosakiMieru, *[FuckMinZhengTong/readme.md](https://github.com/kimjongum/FuckMinZhengTong/blob/master/readme.md)*, GitHub, 2020-12-28.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210116123508/https://github.com/kimjongum/FuckMinZhengTong/blob/master/readme.md)）
@@ -108,6 +107,8 @@ Fuck闽政通是一款 Android 应用，用来快速生成福建省的八闽健�
 
 [^files]: ShirosakiMieru, 《[我是FuckMZT的作者，希望您能删除此仓库 Pull Request #1 Files changed](https://github.com/kimjongum/FuckMinZhengTong/pull/1/files)》, GitHub, 2021-01-14.（参照 2026-12-29）
 
-[^hcd_fmzt_k]: 「[关于前段时间伪造健康码的事情有一些隐情。将 app 编译发布到应用市场的并非原作者本人……](https://archive.ph/9N8Jv#25%)」, Twitter.（参照 2022-04-22）
+[^hcd_fmzt_k]: phoenixlzx, 「[关于前段时间伪造健康码的事情有一些隐情。将 app 编译发布到应用市场的并非原作者本人……](https://twitter.com/phoenixlzx/status/1349380521290125313)」, Twitter, 2021-01-13.（参照 2026-12-29, [Archive Today](https://archive.ph/9N8Jv#25%)）
 
 [^logo]: *[ic_launcher-playstore.png](https://github.com/kimjongum/FuckMinZhengTong/blob/master/app/src/main/ic_launcher-playstore.png)*, GitHub.（参照 2026-12-29）
+
+<!-- +   [伪造健康码的又是个二刺螈程序员-美国VPS综合讨论-全球主机交流论坛 - Powered by Discuz!](https://archive.is/FJcF7) -->
