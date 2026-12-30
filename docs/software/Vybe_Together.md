@@ -1,7 +1,7 @@
 ---
 title: Vybe Together
 description: "美国纽约的一款 iOS 聚会应用，在新冠疫情期间宣传秘密聚会。2020年12月 被《纽约时报》记者批评后，苹果把它从 App Store 下架，TikTok 也移除了它的账号。"
-date: "2026-12-29T20:03:43"
+date: "2026-12-29T20:20:29"
 dateCreated: "2021-01-05T14:00:43"
 banner:
   scene: full-vybe-together
@@ -36,7 +36,7 @@ Vybe Together 是美国纽约的一款聚会应用，自称是「寻找、参加
 当天晚上，TikTok 也移除了 Vybe Together 的账号，称它违反了社区准则。这个账号只有 139 个关注者和三个视频。[^bi][^vt_r]
 
 Vybe Together 在 Instagram 上写道：「Blown out of proportion by media. We DO NOT CONDONE LARGE GATHERINGS.」（被媒体夸大了，我们不赞成大型聚会。）[^vt_d]
-首席执行官 Alexandar Dimcevski 说，公司从来没有举办过大型聚会，被删除的 TikTok 视频是夸张的营销。[^bi]
+首席执行官 Alexandar Dimcevski 对 Business Insider 说，公司从来没有举办过大型聚会，被删除的 TikTok 视频是夸张的营销。[^bi]
 
 ## 下架之后
 
@@ -67,6 +67,6 @@ Vybe Together 撤下了原来的网站，在 Instagram 的简介里写「App Sto
 
 [^vt_d]: Adi Robertson, Mitchell Clark, *[Apple pulls iPhone app promoting secret parties during the COVID-19 pandemic](https://www.theverge.com/2020/12/29/22205298/apple-tiktok-vybe-together-pandemic-underground-party-app-removed)*, The Verge, 2020-12-29.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210104230513/https://www.theverge.com/2020/12/29/22205298/apple-tiktok-vybe-together-pandemic-underground-party-app-removed)）
 
-[^vt_t]: vybetogether, *[Vybe Together is coming back soon!](https://twitter.com/vybetogether/status/1344784311782957056)*, Twitter.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210101010744/https://twitter.com/vybetogether/status/1344784311782957056)）
+[^vt_t]: vybetogether, 「[Vybe Together is coming back soon! Visit https://t.co/LSCWDGefTf to stay in the loop](https://twitter.com/vybetogether/status/1344784311782957056)」, Twitter, 2020-12-31.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210101010744/https://twitter.com/vybetogether/status/1344784311782957056)）
 
 [^vt_w]: *[VybeTogether](https://vybetogether.com/)*, Vybe Together.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210104050811/https://vybetogether.com/)）
