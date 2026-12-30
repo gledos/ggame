@@ -3,6 +3,8 @@ title: "AcFun"
 description: "AcFun是模仿NicoNico的首个中文弹幕视频网站。2021年4月新番期间，因「先审后播」制度，网站一部动画都未上线。"
 date: "2023-06-14T18:13:07"
 dateCreated: "2023-06-14T18:13:07"
+banner:
+  scene: full-acfun
 ---
 
 ## 简介

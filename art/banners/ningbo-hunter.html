@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="kit.css">
+<meta name="source" content="店铺头像和清空商品后的淘宝搜索结果，照 cnBeta 2021 年 10 月 15 日报道的截图重排 | https://hot.cnbeta.com/articles/game/1190893.htm">
+<style>
+  :root { color: #111; }
+  body { --bg: #fff; }
+  .avatar { position: absolute; border-radius: 50%; background: url(src/cb-2a5.jpg) no-repeat; }
+  .wide .avatar { --d: 150px; left: 56px; top: 28px; } .card .avatar { --d: 190px; left: 48px; top: 122px; }
+  .avatar { width: var(--d); height: var(--d); background-size: calc(var(--d) * 9.857); background-position: calc(var(--d) * -.243) calc(var(--d) * -.6); }
+  .name { position: absolute; white-space: nowrap; font-weight: 700; }
+  .wide .name { left: 242px; top: 46px; font-size: 108px; } .card .name { left: 262px; top: 150px; font-size: 130px; }
+  .go { position: absolute; color: #d9601c; background: #fdeadd; border-radius: 99px; font-weight: 600; }
+  .wide .go { right: 56px; top: 62px; font-size: 46px; padding: 14px 40px; } .card .go { right: 40px; top: 180px; font-size: 50px; padding: 14px 32px; }
+  .empty { position: absolute; left: 40px; right: 40px; background: #f2f2f2; color: #777; border-radius: 34px; display: grid; place-items: center; font-weight: 500; }
+  .wide .empty { top: 204px; bottom: 28px; font-size: 56px; } .card .empty { top: 344px; bottom: 40px; font-size: 68px; }
+</style>
+<div class="avatar"></div><div class="name">宁波老猎人</div><div class="go">进店</div>
+<div class="empty"><span>没有找到店铺宝贝 ~</span></div>

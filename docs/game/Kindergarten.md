@@ -3,6 +3,8 @@ title: Kindergarten
 description: "独立游戏《Kindergarten》于2019年上半年被哔哩哔哩封禁，几乎全部游戏视频下架，腾讯视频等平台也跟进封禁，包括续作《Kindergarten 2》。"
 date: "2022-06-13T15:02:00"
 dateCreated: "2021-08-10T17:34:06"
+banner:
+  scene: full-kindergarten
 ---
 
 ## 简介

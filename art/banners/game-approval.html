@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="kit.css">
+<meta name="source" content="按条目所记的两次版号停发起止月份排版 | https://ggame.gledos.science/game/国家新闻出版总署的游戏审批.html">
+<style>
+  :root { color: #1d1a18; }
+  body { --bg: #f6f1e7; }
+  .org { font-weight: 700; white-space: nowrap; }
+  .name { white-space: nowrap; }
+  .wide .org { font-size: 43px; } .card .org { font-size: 52px; }
+  .wide .name { font-size: 100px; margin-top: 14px; } .card .name { font-size: 122px; margin-top: 10px; }
+  .card .text { bottom: 34px; }
+  .rows { position: absolute; display: grid; }
+  .wide .rows { right: 40px; top: 56px; gap: 34px; --end: 112px; --c: 50px; --h: 78px; } .card .rows { left: 56px; top: 106px; gap: 16px; --end: 150px; --c: 92px; --h: 72px; }
+  /* 停发各跨八个整月，空格一格一个月 */
+  .row { display: grid; grid-template-columns: var(--end) repeat(8, var(--c)) var(--end); gap: 6px; }
+  .row b { grid-column: span 5; font: 800 44px/1 var(--latin); padding-bottom: 4px; } .row b + b { text-align: right; }
+  .row span { height: var(--h); border: 4px dashed #c4b69f; border-radius: 6px; }
+  .row .on { display: grid; place-items: center; font: 800 44px/1 var(--latin), var(--sans); white-space: nowrap; background: #b3261e; border: 0; color: #fff; }
+  .card .row .on { font-size: 52px; }
+</style>
+<div class="rows">
+  <div class="row"><b>2018</b><b></b><span class="on">3月</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="on">12月</span></div>
+  <div class="row"><b>2021</b><b>2022</b><span class="on">7月</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="on">4月</span></div>
+</div>
+<div class="text"><div class="org">国家新闻出版总署的</div><div class="name">游戏审批</div></div>

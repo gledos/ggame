@@ -3,6 +3,8 @@ title: Microsoft Azure 大陆版
 description: "Azure 大陆版由中国世纪互联运营，2016年1月发布紧急通知，要求客户自查整改违规「翻墙」行为，包括不得为非法翻墙代理网站提供托管或挂载连通国外网络的 VPN 服务，否则将被关闭部署。"
 date: "2020-10-07T02:46:10"
 dateCreated: "2020-10-07T02:38:21"
+banner:
+  scene: full-azure-china
 ---
 
 ## Azure 紧急提示: 关于自查整改“翻墙”行为的通知！

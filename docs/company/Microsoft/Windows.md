@@ -3,6 +3,8 @@ title: Windows
 description: "概述微软 Windows 系统在大陆的多项事件，包括连通性测试域名被劫持导致网络图标异常，以及微软电脑管家从2022年内测到2024年正式上架、逐步向大陆用户推送的过程。"
 date: "2022-06-13T14:06:36"
 dateCreated: "2021-10-08T22:25:51"
+banner:
+  scene: full-windows
 ---
 
 ## 简介
