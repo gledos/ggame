@@ -1,7 +1,7 @@
 ---
 title: AdGuard
 description: "AdGuard 是一系列广告拦截软件。Android 版在 2014年11月 上线两周后被 Google Play 下架，2023年1月，官方宣布 VPN 和 DNS 两项服务的官网在大陆被封锁。"
-date: "2026-12-30T12:06:47"
+date: "2026-12-30T12:21:35"
 tags:
 - gfw
 - dns
@@ -22,7 +22,7 @@ banner:
 > | 名称 | AdGuard |
 > | --- | --- |
 > | 开发者 | AdGuard |
-> | 平台 | :material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS<br>:material-linux: Linux<br>:material-android: Android<br>:material-apple-ios: iOS |
+> | 平台 | :material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS<br>:simple-linux: Linux<br>:material-android: Android<br>:material-apple-ios: iOS |
 > | 类型 | 广告拦截软件 |
 > | 官网 | <https://adguard.com/> |
 > | GFW 状态 | 官网 [](https://en.greatfire.org/https/adguard.com "GreatFire，2026-12-30 查询"){.gfw-ok} not blocked<br>VPN 官网 [](https://en.greatfire.org/https/adguard-vpn.com "GreatFire，2026-12-30 查询"){.gfw-blocked} blocked<br>DNS 官网 [](https://en.greatfire.org/https/adguard-dns.io "GreatFire，2026-12-30 查询"){.gfw-ok} not blocked |
@@ -31,7 +31,7 @@ banner:
 
 AdGuard 是一系列拦截广告的软件，有浏览器扩展，也有 Windows、macOS、Linux、Android 和 iOS 的应用程序。
 同一系列还有 AdGuard VPN 和 AdGuard DNS。[^ag14]
-AdGuard Home 则装在路由器等设备上，拦截家中所有设备的广告。[^home]
+AdGuard Home 则装在 NAS、路由器等设备上，拦截家中所有设备的广告。[^home]
 
 ## 从 Google Play 下架
 
