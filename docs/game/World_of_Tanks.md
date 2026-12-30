@@ -3,6 +3,8 @@ title: 坦克世界
 description: "《坦克世界》大陆服务器的游戏内容有哪些改动？条目整理了不同版本的表现差异，以及防沉迷实名制和特定日期停服的记录。"
 date: "2022-07-10T15:58:00"
 dateCreated: "2020-10-23T10:08:33"
+banner:
+  scene: full-world-of-tanks
 ---
 
 ## 游戏内容的和谐

@@ -3,6 +3,8 @@ title: EVE
 description: "EVE 在 2012 年 9 月 7.40 版本中将「铀」改为「钼」、「钚」改为「锰」等文字和谐，并替换骷髅头图标，公告开头「应相关部门要求」字样随后被删除。"
 date: "2022-11-02T09:06:10"
 dateCreated: "2022-11-02T09:06:10"
+banner:
+  scene: full-eve-online
 ---
 
 ## 简介

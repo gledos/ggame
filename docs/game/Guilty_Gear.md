@@ -3,6 +3,8 @@ title: Guilty Gear
 description: "格斗游戏《Guilty Gear -Strive-》因世界观描述将台湾列为国家而引发讨论，官方随后修改相关描述。另有玩家因PS4截图被索尼封锁PSN账号七天。"
 date: "2022-07-08T13:52:16"
 dateCreated: "2022-07-07T16:52:07"
+banner:
+  scene: full-guilty-gear
 ---
 
 ## 简介
