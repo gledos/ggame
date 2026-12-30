@@ -1,7 +1,7 @@
 ---
 title: MIUI
 description: "MIUI 是小米基于 Android 的手机系统，2023 年起由澎湃OS 接替。收录 Bootloader 解锁限制、ROM 互刷限制、浏览器黑名单、相机敏感词、应用安装拦截、上传应用列表和论坛关停等记录。"
-date: "2026-12-30T18:37:09"
+date: "2026-12-30T18:57:13"
 search_aliases: [米柚, 澎湃OS, HyperOS, Xiaomi HyperOS]
 banner:
   scene: full-miui
@@ -23,13 +23,13 @@ icon: simple/xiaomi
 >
 > <div markdown=1 class="infobox">
 >
-> | 名称 | MIUI<br>米柚 |
+> | 名称 | MIUI |
 > | --- | --- |
 > | 开发者 | [小米](index.md) |
 > | 类型 | 手机操作系统 |
 > | 首次发布 | 2010-08-16 |
 > | 接替者 | 小米澎湃OS<br>Xiaomi HyperOS |
-> | 官网 | [home.miui.com](https://home.miui.com/) |
+> | 官网 | [home.miui.com](https://home.miui.com/)[^ko797] |
 >
 > </div>
 
@@ -58,27 +58,35 @@ MIUI 是小米公司基于 Android 开发的手机系统，2010年8月16日 发�
 
 早期的小米手机没有 Bootloader 锁，可以直接刷机，不需要向小米申请解锁。
 Bootloader 是手机的引导程序。锁定之后不影响正常升级，但要刷入第三方 ROM 或退回旧版 MIUI，就得先解锁。[^185414]
+锁定还会关闭已经开启的 Root，要重新开启得先解锁。[^201477]
 
 2015年11月19日，MIUI 官方论坛宣布调整大陆开发版的 Root 权限：依照 Google 的相关政策，也为了帮助用户更安全地使用手机，小米3（WCDMA／CDMA 版）、小米4（TD／WCDMA 版）、小米Note、小米Note 顶配版和小米4c 默认关闭 Root，
 其它机型也会逐步跟进，用户仍可以在「安全」的「权限」页面里手动开启。
 公告的注意事项又写着，更新到 5.11.9 版之后，所有机型的 Root 都会自动关闭，要手动开启。[^185414]
 
+2015年11月27日，红米Note 3 发售，一上市就带有 Bootloader 锁，[^201477] 在此之前，小米手机的首发版都没有这把锁。
+
 2015年12月7日，IT之家报道，「向来开放权限的小米」给红米Note 3 加上了 Bootloader 锁，当时没有公开解锁方案的计划。
 手机发布不到两周，第三方工具「Root精灵」就做到了一键获取 Root 权限。[^it028]
+在此期间没有解锁方法，也没有官方的 Root 方法（安装开发版 ROM 除外），只能通过漏洞来获取 Root 权限。
 
 2015年12月28日，MIUI 论坛发布解锁教程，用户要先申请解锁权限，再在电脑上用解锁工具操作。
-教程后来有更新，2018年4月 的版本写着：解锁工具支持小米4c、小米Note 顶配版、红米Note 3、小米4s、小米5、小米Max，以及后续新出的小米、红米手机；申请「正常在3天之内」通过，小米4c 需要 5 天；手机要升级到 V8.1 以后才能绑定账号和设备；同一账号解锁两台设备的间隔要大于 30 天。[^3367802]
-有些情况下刷机会默认勾选重新锁上 Bootloader，解锁后的用户要留意，不要无意中锁上。
+教程后来有更新，2018年4月 的版本写着：解锁工具支持小米4c、小米Note 顶配版、红米Note 3、小米4S、小米5、小米Max，以及后续新出的小米、红米手机；申请「正常在3天之内」通过，小米4c 需要 5 天；手机要升级到 V8.1 以后才能绑定账号和设备；同一账号解锁两台设备的间隔要大于 30 天。[^3367802]
+解锁后的用户要留意，有些情况下刷机会重新锁上 Bootloader，比如刷机工具 MiFlash 的默认脚本就是「Delete all and lock」。[^07238]
 
 2015年12月30日，MIUI 英文论坛公布了锁定 Bootloader 的说明：
 
 > [!quote]+ About Locking Bootloader for Mi Devices: Announcement & Explanation[^201477]
+>
+> Hi MIUIers,
 >
 > We've locked bootloader for Redmi Note 3 since its launching in order to protect user data safety. As we said before, we'll be making the same change for other Mi devices gradually. Now, the list will include Mi 4c and Mi Note Pro also.
 >
 > If you're not famaliar with the situation, please read the following explanation.
 >
 > Special Note: This situation only applies to MIUI China Developer ROM for now.
+>
+> 后略
 
 公告给出了两个理由：
 
@@ -96,12 +104,14 @@ Bootloader 是手机的引导程序。锁定之后不影响正常升级，但要
 2019年11月，一名 Android 开发者新买的小米 9 SE 无法解锁，提示「账号权限不足或者账号受限」。
 客服先说等 7 天，后来改口：「咱们小米手机第一次解锁是要 15 天才可以解锁的呢，如果是上锁过第二次再解锁的话就是要等 30 天的呢」。
 这名用户听说，老账号可以不等待直接解锁，有很多人租借老账号，所以小米封禁了所有 2019年10月 以前的老账号的权限，但没有自己测试过。
+跟帖里也有老账号在 10 月以后仍能解锁，有的要等 7 天或 72 小时。
 11月19日，这名用户再次点击解锁，成功了，不知道是反馈起了作用，还是之前时间不够。[^620487]
 
 2021年8月，MIUI 把 Bootloader 解锁频率限制为一年两次。
 有知乎用户说，以前「买到手就能解锁」，后来先增加了 7 天的等待时间，「现在又变成一年两次」。[^56427]
 
 2023年11月1日，有开发者发现所有小米机型都无法解锁，绑定账号或使用解锁工具时提示「系统升级维护中」或「验证失败」。
+当时现有的解锁途径，是登录小米开发者账号。
 这名开发者认为，「维护基本可以确定是要收紧 BootLoader 解锁了」，收紧后的条件有两种说法：小米员工说只允许注册认证的开发者申请，当时流传的则是只允许社区等级达标的用户解锁。[^m1540][^87964]
 
 2023年11月8日，小米公布新规则，澎湃OS 只允许开发者和「发烧友」解锁。
@@ -111,7 +121,7 @@ Bootloader 是手机的引导程序。锁定之后不影响正常升级，但要
 2.  完成实名认证；[^m1554]
 3.  通过《解锁资格答题测试》。[^m1554]
 
-申请后还要人工审批，绑定后等待 72 小时，每个账号每年最多解锁 3 台，解锁权限到当年年底过期，2023 年内取得的则保留到 2024 年。
+申请后还要人工审批，绑定后等待 72 小时，每个账号每年最多解锁的台数从 4 台减到 3 台，解锁权限到当年年底过期，2023 年内取得的则保留到 2024 年。
 已经解锁的 MIUI 旧手机收不到澎湃OS 的更新推送。没有升级到澎湃OS 的 MIUI 手机仍按原来的规则执行。[^m1554]
 有 V2EX 用户称，小米社区每天签到和做任务大约得到 5 点经验，从 0 级升到 5 级需要 1000 点；也有人说自己签到一次得到 37 点。[^89944]
 
@@ -139,7 +149,7 @@ Bootloader 是手机的引导程序。锁定之后不影响正常升级，但要
 
 2025 年，解锁条件继续收紧：
 
-+   2025年1月，每个账号能解锁的手机从 3 台减到 1 台，从答题到解锁都要用同一台设备，拿到资格后 14 天内要完成解锁。[^25352]
++   2025年1月，每个账号在权限有效期内能解锁的手机从 3 台减到 1 台，从答题到解锁都要用同一台设备，拿到资格后 14 天内要完成解锁。[^25352]
 +   2025年2月6日，小米增加资格审查，内容包括账号注册是否满 180 天，近 180 天在小米社区有没有被警告、禁言、封号，有没有改过安全手机或邮箱，设备和 IP 属地有没有变动，「合理使用情况下」的变动不受影响。
     审查只告知通过或未通过。[^28978]
 +   2025年4月，审查内容又增加了「是否有与 BootLoader 解锁相关的投诉」，以及有没有用脚本获取社区成长值。[^45200]
@@ -152,8 +162,8 @@ Bootloader 是手机的引导程序。锁定之后不影响正常升级，但要
 
 2018年7月，小米在 MIUI 10 Global Beta 8.7.5 里为红米Note 5 Pro 启用了 Android 的<ruby>防回滚保护<rt>anti-rollback protection</rt></ruby>。
 安装这个版本后再降级，手机可能会变砖。
-变砖后只能用<ruby>紧急下载模式<rt>EDL</rt></ruby>修复，但大多数用户没有这个模式的权限。
 小米推送更新之后才发出公告，已经有用户在不知情时降级，手机变砖。[^10g875]
+变砖后只能用<ruby>紧急下载模式<rt>EDL</rt></ruby>修复，但大多数用户没有权限，小米只向极少数账号开放这个模式。[^115904]
 
 MIUI 团队称，这是为了「system stability」（系统稳定性）和「security of the device」（设备安全），并建议手机变砖的用户去小米服务中心。[^10g875]
 
@@ -163,18 +173,24 @@ MIUI 团队称，这是为了「system stability」（系统稳定性）和「se
 
 > [!quote]+ Important Announcement About Flashing Mi Phones Manufactured by China![^3831680]
 >
+> Dear Mi Fans,
+>
 > Here's something VERY important before you flash or update the ROM.
 >
 > 1.  Xiaomi Phones manufactured for Chinese market are not able to run MIUI Global ROM.
 > 2.  Xiaomi Phones manufactured for Global markets are not able to run MIUI China ROM.
 >
 > We highly recommend you to buy Xiaomi Phones via official or authorized sales channels and double check the system infomation before flashing or updating.
+>
+> Thank you for understanding.
+>
+> **MIUI Team**
 
 也就是说，为大陆市场制造的手机不能运行国际版 ROM，为其他市场制造的手机不能运行大陆版 ROM。
 在此之前，国行版和国际版可以互刷。
 据 XiaoMiTool 的开发者 franztesca 研究，小米专门增加了代码，阻止安装其他地区的 MIUI。IT之家列出了 21 款受影响的设备。[^86042]
 国行手机强行刷入国际版后会变砖，卡在 Recovery 界面，提示「this MIUI version can’t be installed on this device」。
-这时只能进入 EDL 模式自救，而小米只向极少数账号开放这个模式的权限。
+这时也只能进入 EDL 模式自救。
 有开发者说，先解锁 Bootloader，再用 TWRP、fastboot 或 MiFlash 刷机，并选择「Clean All」而不是「clean all and lock」，仍然可以互刷。[^115904][^mgrfot]
 
 2020年2月17日，Magisk 的贡献者 sabpprook 贴出小米系统里的检测代码，说明国行手机刷入国际版 ROM 后，如果隐藏了敏感属性，就会重启进入 Recovery。
@@ -235,13 +251,16 @@ MIUI 团队称，这是为了「system stability」（系统稳定性）和「se
 > Shut down
 > {: align=right }
 
-次日 Kacper 表示，xiaomi.eu 的 ROM 已经绕过这项检测。[^00123]
+次日 Kacper 表示，xiaomi.eu 的 ROM 已经针对这项检测打了补丁。[^00123]
 
-2024年10月21日，有 V2EX 用户称，小米还限制了跨区解锁，国行手机不能用国际版账号申请解锁，反过来也不行。[^82338]
+2024年10月21日，有 V2EX 用户称，小米还限制了跨区解锁，国行手机不能用国际版账号申请解锁，反过来也不行。
+这名用户还说，国行手机刷入国际版系统后，开机引导检测到系统不匹配，会显示不支持的提示并强制关机。[^82338]
+小米英国网站的常见问题也写着，只有在大陆以外注册的小米账号才能申请解锁，而且只适用于非大陆的设备。[^07238]
 
 ### 限制 ADB
 
-小米默认限制了 <ruby>ADB<rt>Android Debug Bridge</rt></ruby> 里部分命令的使用，不知道从什么时候开始。
+小米默认限制了 <ruby>ADB<rt>Android Debug Bridge</rt></ruby> 里部分命令的使用，开始限制的时间不明。
+至少 2019年11月 就有用户提到，开启 USB 静默安装要登录小米账号、插入 SIM 卡。[^620487]
 要重新启用，需在开发者选项里打开「USB 安装」和「USB 调试（安全设置）」，而打开这两个选项，至少在 MIUI 12 上「强制要求联网并登录小米账号，且插入 SIM 卡」。[^xoxXq] 受影响的命令有：
 
 ```shell
@@ -264,7 +283,7 @@ adb shell uiautomator
 补丁名为「Do not allow shell to obtain data apk」，禁止通过 adb 提取已安装应用的 APK 文件。[^75049]
 补丁给出的理由是，这些文件「may include some private resources」（可能包含一些私有资源）。[^23616]
 
-补丁后来被驳回，没有并入 AOSP。
+补丁后来被驳回，[^54685] 没有并入 AOSP。
 有人回复说，APK 本来就不是秘密，如果里面真有秘密，应该用 DRM 等其他方式保护。[^54685]
 另有谷歌工程师说，即使合入这个改动，也没有办法保证 APK 的内容不外泄。[^75049]
 有 V2EX 用户猜测，小米不想让人提取 APK，可能是为了防止[相机敏感词](#相机敏感词)之类的内容被发现。[^54685]
@@ -273,8 +292,9 @@ adb shell uiautomator
 
 ### 禁止停用系统 App
 
-2023年11月，有用户把小米 14 更新到 HyperOS 1.0.16.0 后，发现无法再通过 ADB 停用或隐藏系统应用，不清楚是有意为之还是 bug。
-发帖人转述了 @yxers 提供的、未经完全测试的办法：先用 ADB 临时进入维修模式，再停用应用。这样仍有一部分系统核心组件不能停用。[^b3059]
+2023年11月，一个 Telegram 频道的小编把小米 14 更新到 HyperOS 1.0.16.0 后，发现无法再通过 ADB 停用或隐藏系统应用，不清楚是有意为之还是 bug。
+该频道当天随后又说，经证实，HyperOS 从 11 月的更新开始就无法停用系统应用。
+频道还转述了 @yxers 提供的、未经完全测试的办法：先用 ADB 临时进入维修模式，再停用应用。这样仍有一部分系统核心组件不能停用。[^b3059]
 
 ## 内容过滤
 
@@ -282,7 +302,7 @@ adb shell uiautomator
 
 2018年4月，网上流传一个小米官方域名的链接 `https://api.browser.miui.com/bsr/update/blackurl`，内容是一份网址黑名单。[^50241]
 unwire.hk 称名单超过 7000 条，[^50241] 4月25日 的存档里有 6877 条网址。[^01418]
-有用户反映，名单会明文传输，存放到手机的 `/data/data/com.android.browser/files/data/cacblacklist/blacklist.json`。[^eu0zH]
+有用户反映，小米浏览器会明文下载这份名单，存放到手机的 `/data/data/com.android.browser/files/data/cacblacklist/blacklist.json`。[^eu0zH]
 
 香港科技媒体 unwire.hk 翻查后称，「絕大部份是政治相關的網站」，有的整站封锁，有的只封锁单篇文章，例如台湾 PTT 论坛的 4 篇文章。
 编辑用一部港版小米 6 测试，名单里的几个网站都能打开，推测名单没有用在港版手机上。[^50241]
@@ -306,7 +326,7 @@ unwire.hk 称名单超过 7000 条，[^50241] 4月25日 的存档里有 6877 条
 ![回到水印设置页，自定义水印仍是「CCCP-ISU-152」，弹出「存在敏感文字社会主义请更改！」](https://media.gledos.science/ggame/ShareX/company_小米_MIUI_相机敏感词_这一定是小米bug_00.12.179.jxl){ width="45%" data-footnote="PMTUe" }
 
 词表在相机 APK 的 `/assets/sensi/sensi_words.txt` 里，用 Base64 编码，设置自定义水印时会检测。[^54685]
-从 3.0 版（API Level 26）到 4.3.004221.0 版（API Level 29）的相机都有这份词表，共 253 个敏感词。
+从 3.0 版（API Level 26）到当时最新的 4.3.004221.0 版（API Level 29），相机都有这份词表，共 253 个敏感词。
 xiaomi.eu 版 MIUI 的相机里也有。[^54685]
 
 ### MiAdBlacklistConfig
@@ -341,12 +361,14 @@ XDA 的编辑 Adam Conway 在自己刷了 xiaomi.eu 的小米11 Ultra 里，从�
 Adam 也承认，词表里提到了西藏、香港和宗教团体，不能排除以后用于审查的可能。
 至于加密短信，Adam 用两部小米手机登录了小米云，并向运营商查询，当月没有发出国际短信。[^xsbe]
 
-2021年10月3日，推特用户 cda 称词表的下载地址已停用或只对特定地区开放，并贴出 8 月的一份词表。[^78312]
+2021年10月3日，推特用户 cda 称词表的下载地址似乎已停用，或只对特定地区开放，并贴出 8 月的一份词表。[^78312]
+此前的报告和 Adam 都没有给出完整的清单，[^env3][^xsbe] cda 贴出的内容应该是完整的。
 这份词表共有 2212 个词，既有「64学运」「西藏自由」，也有「核武器」和各种色情词语。[^collina]
 
 2022年1月6日，台湾的<ruby>国家通讯传播委员会<rt>NCC</rt></ruby>公布检测结果。委员会 2021年10月 委托<ruby>电信技术中心<rt>TTC</rt></ruby>检测在台湾销售的同款手机，发现个性主题、音乐、手机管家、小米视频等 7 个内置应用会从小米服务器下载 MiAdBlacklistConfig。
 词表有两千多条，包括「自由西藏」「臺灣獨立」「六四事件」「巴哈姆特」「自由時報」等。
 NCC 称，服务器上的词表当时已被清空，但厂商仍可能随时从远端放入新的词表，启动检查或过滤功能，手机也没有提供关闭选项。
+台湾小米此前回复 NCC 称，台湾版手机「並不會審查使用者之通訊內容」，也对外否认有这种情形。NCC 表示会继续依法调查。
 新闻稿附有 PDF 格式的词表，不过里面只有 1700 个左右的词。[^47018]
 
 2022年1月，<ruby>德国联邦信息安全办公室<rt>BSI</rt></ruby>公布几个月的检测结果，没有在小米手机里发现需要进一步调查或采取措施的异常，也没有发现传输过滤词表的情况。报道时还不清楚检测了哪些机型。该机构说明，结果只适用于在德国进行的这次检测。[^92746]
@@ -369,7 +391,7 @@ NCC 称，服务器上的词表当时已被清空，但厂商仍可能随时从�
 
 ### 设备名称联网校验
 
-Android 系统有「设备名称」这项设置，默认用作蓝牙和 Wi-Fi 热点的名称，会展示给其他设备，App 也能通过 `Settings.Global.DEVICE_NAME` 读取。
+Android 系统有「设备名称」这项设置，默认用作蓝牙和 Wi-Fi 热点的名称，[^53659] 会展示给其他设备，App 也能通过 `Settings.Global.DEVICE_NAME` 读取。
 
 2024年6月 中下旬，<ruby>真我<rt>realme</rt></ruby>手机的系统更新日志里出现了这样一条：
 
@@ -406,7 +428,7 @@ Android 系统有「设备名称」这项设置，默认用作蓝牙和 Wi-Fi �
 2024年7月13日，推特用户 李老师不是你老师 发布网友投稿的截图：把 vivo 手机的名称改成「小学博士」，系统会提示「名称包含敏感词，请重新输入。」[^08909]
 小米手机同样不允许，提示的是「请重新修改设备名称」，Root 后禁用系统的远程服务，才能正常修改。
 
-附言：运行 `adb shell settings get global device_name` 可以查看当前的设备名称，确认修改有没有生效。
+附言：运行 `adb shell settings get global device_name` 可以查看当前的设备名称，确认修改有没有生效。运行前要先按「[限制 ADB](#限制-adb)」一节打开两个选项。
 
 用无线网络名称来抗议，在俄罗斯有过先例。
 2024年3月，莫斯科国立大学的一名学生把 Wi-Fi 命名为<ruby>「Slava Ukraini!」<rt>荣耀属于乌克兰！</rt></ruby>，范围内的人搜索 Wi-Fi 时都能看到这句口号。
@@ -450,7 +472,7 @@ Android 系统有「设备名称」这项设置，默认用作蓝牙和 Wi-Fi �
 
 2021年6月，Reddit 上流传小米手机禁止安装 VPN 软件的视频。
 一名小米 10 用户说，更新系统之后，ExpressVPN、OpenVPN、NordVPN 和 VyprVPN 都无法安装，已经安装的会被自动卸载，只有 v2rayNG 还能用。[^nytj0k]
-据另一帖的评论，视频里的提示是「政府不允许安装」。[^nyrwf5]
+据另一帖的评论，早先的提示是「应相关法律法规要求，此应用不允许安装」，安装组件升到 3.0 内测版以后，才改成更直白的「政府不允许安装」。[^nyrwf5]
 也有人用红米 K30S 测试，视频里的 App 都能安装。[^nytj0k]
 有人解释说，名单同时核对包名和 MD5，还可以云端更新，不在名单里的版本就能装上。[^nyrwf5]
 
@@ -470,7 +492,7 @@ Android 系统有「设备名称」这项设置，默认用作蓝牙和 Wi-Fi �
 2021年12月30日，xiaomi.eu 论坛有用户询问 EU 版有没有移除反诈功能，担心它与中国政府有关。
 一名负责波兰语翻译的工作人员回复，据他们所知，全球版没有启用这项功能，而 MIUI 的代码会把 xiaomi.eu 的 ROM 当作全球版。[^641945]
 
-2022年1月5日，有知乎用户说，MIUI 13 安装某些软件时会显示「相关法律法规要求，禁止安装」。
+2022年1月5日，有知乎用户说，MIUI 13 安装某些软件时会显示「[相关法律](../../censorship/index.md#相关法律)法规要求，禁止安装」。
 旧系统虽然也会阻挠，但最终可以放行；MIUI 13 看上去没有放行的选项，要断网才能装上。
 这名用户次日补充，原来被拦的几个应用都可以正常安装了，推测现在的做法是，没有开启纯净模式时，对未在应用商店上架的应用统一提示「未经小米安全审核」。[^2298720242]
 
@@ -516,7 +538,8 @@ Android 系统有「设备名称」这项设置，默认用作蓝牙和 Wi-Fi �
 {"timestamp":"xxx","os":"xxx","biz_id":"virus_scan","uuid":"xxx","content":[]}
 ```
 
-2023年2月5日，xiaomi.eu 的首席开发人员 Igor Eisberg 在论坛上回应了这件事，称应用列表没有发给腾讯，而是发到小米的服务器：
+2023年2月4日，xiaomi.eu 论坛有用户转述一篇中文帖子，称 EU 版会自动把应用列表发给腾讯，问能不能默认关掉。
+次日，首席开发人员 Igor Eisberg 回应，称应用列表没有发给腾讯，而是发到小米的服务器：
 
 > [!quote]- Igor Eisberg 的回应（原文）[^68146]
 >
@@ -551,7 +574,7 @@ Android 系统有「设备名称」这项设置，默认用作蓝牙和 Wi-Fi �
 
 Eisberg 还说明，大陆版和全球版的区别只是接收列表的网址不同，全球版发送到 `https://flash.sec.intl.miui.com/detect/app`。[^68146]
 
-2023年7月27日，一名 V2EX 用户说，自己用校园网通过 Play 商店自动安装 ChatGPT 之后，旁边的派出所打来电话，称监测到他们安装了名为「chat」的诈骗软件。
+2023年7月27日，一名 V2EX 用户说，自己用校园网通过 Play 商店自动安装 ChatGPT 之后，旁边的派出所打来电话，称监测到这部手机安装了名为「chat」的诈骗软件。
 跟帖里有人因为手机装了 imToken，被派出所连续打电话，也有不少 MIUI 用户说没有遇到。
 还有人怀疑是校园网在监控，发帖人认为不是，因为上网用的是别人的账号。[^60313]
 
@@ -563,12 +586,12 @@ Eisberg 还说明，大陆版和全球版的区别只是接收列表的网址不
 警察核对应用名、包名和某种 id 都对得上，认为应该是官方应用，记录信息、按手印后让发帖人离开。
 这名用户事后抓包，称小米每次安装、卸载应用都会把信息上传到 `api.installer.xiaomi.com`，还会不定时把所有应用的包名、应用名和签名传到 `sec.miui.com`、`avlyun.com` 等域名。
 屏蔽应用商店、安全中心之后，小爱同学、AI 通话、壁纸维修模式等应用仍会上传。
-警察没拿到手机就说得出应用名，检查时又核对应用名和包名，而不是域名，发帖人由此怀疑这些信息从小米流向了反诈中心，同时说明「有部分内容为猜测」。[^04257]
+警察没拿到手机就说得出应用名，检查时又核对应用名和包名，而不是域名，手机里也没有使用 360、腾讯管家、反诈等应用，发帖人由此怀疑这些信息从小米流向了反诈中心，同时说明「有部分内容为猜测」。[^04257]
 
 2025年3月17日，V2EX 用户 Slice1129 称，自己回老家半个月后接到警察电话，对方问是不是装了「小飞机」（指 [Telegram](../../software/Telegram.md)），还说出手机是 POCO 开头的小米手机。
 警察说是在后台系统看到的，要求卸载，并把手机恢复出厂设置。
 这台手机装的是 xiaomi.eu 的 MIUI 14，发帖人猜测是系统组件或国产应用在上报。
-跟帖中有使用谷歌原版系统的人说自己也被叫去过，怀疑是 QQ 读取了应用列表，后来又说是因为看盗版电视剧。[^19009]
+跟帖中有使用谷歌原版系统的人说自己也被叫去过，怀疑是 QQ 读取了应用列表，还说警方的系统显示是「云深」上报的；后来又说是因为看盗版电视剧。[^19009]
 
 ### 禁止安装应用
 
@@ -577,15 +600,15 @@ Eisberg 还说明，大陆版和全球版的区别只是接收列表的网址不
 
 > [!danger]+ 发现恶意应用[^63610]
 >
-> 根据相关法规及监管要求，禁止安装该应用！
+> 根据[相关法规](../../censorship/index.md#相关法律)及监管要求，禁止安装该应用！
 >
 > 风险详情：该应用为诈骗APP，存在欺诈性内容、欺诈扣费或恶意诱导消费等行为，使用将带来较大风险。
 
 ![小米手机更新 Telegram 时的拦截页面，写着「发现恶意应用」「根据相关法规及监管要求，禁止安装该应用！」，底部只有「取消更新」按钮](https://media.gledos.science/ggame/company/小米/MIUI/发现恶意应用.jxl){ width="270" data-footnote="63610" }
 
 关闭「安全守护」后，标题变成「该应用未通过小米安全审核」，下面仍写着该应用为诈骗 APP，还是不能安装。
-发帖人最后断开网络，才装上更新。
-跟帖里有人关闭手机管家的「安装监控」后就能安装，也有人用同样的安装包没有被拦，或是第二次打开就能安装。
+发帖人最后断开网络，才装上更新，因为这样应用包管理组件就无法联网验证 App。
+跟帖里有人关闭手机管家的「安装监控」后就能安装，也有人用官网的安装包没有被拦，或是第二次打开就能安装。
 多人说 Play 商店的版本可以更新，也有小米 12S 用户说「Play 也不一定行」。[^63610]
 
 此限制可能是响应数日前发布的《[工业和信息化部关于开展移动互联网应用程序备案工作的通知](../../rule/工业和信息化部/工业和信息化部关于开展移动互联网应用程序备案工作的通知.md)》，发帖人在跟帖里说「政策执行得真迅速」。[^63610]
@@ -619,9 +642,9 @@ Eisberg 还说明，大陆版和全球版的区别只是接收列表的网址不
 > \>>>应用包管理程序\
 > \>>>null
 
-2023年12月，另一名 V2EX 用户也说，会上传这件事是「小米电子邮件亲口承认的」。[^04257]
+2023年12月，另一名 V2EX 用户也说，会上传这件事是「小米电子邮件亲口承认的」，不过说的依据是「安全法反恐法」。[^04257]
 
-2020年7月，时任小米集团副总裁的崔宝秋介绍，小米信息安全与隐私委员会有近 200 名委员和专员。[^24966]
+2020年7月，时任小米集团副总裁、小米信息安全与隐私委员会主席的崔宝秋介绍，委员会有近 200 名委员和专员。[^24966]
 
 ### 限制安装未知应用权限
 
@@ -726,7 +749,7 @@ Eisberg 还说明，大陆版和全球版的区别只是接收列表的网址不
 发帖人认为，这个 DNS 不仅让手机打不开 YouTube，还污染了 OpenWrt 路由器的 DNS 缓存，影响到家里的电脑。[^is712]
 
 2022年3月6日，推特用户 llccd 反编译后发现，已有的 DNS 不超过两个时，MIUI 会自动添加 DNS，移动数据、WLAN 和 VPN 都会受影响。
-大陆版添加的是 `114.114.114.114` 和下一代互联网国家工程中心的 `240c::6666`，其他地区添加的是 Google 的 DNS：[^bP2vS]
+大陆版添加的是 `114.114.114.114` 和下一代互联网国家工程中心的 `240c::6666`，[^51822] 其他地区添加的是 Google 的 DNS：[^bP2vS]
 
 ```java
 if (dnses != null && dnses.size() <= 2) {
@@ -756,8 +779,8 @@ if (dnses != null && dnses.size() <= 2) {
 
 2019年8月5日，IT之家报道，MIUI 论坛 App 从小米应用商店下架，只剩国际版的 MIUI Forum，原因不明。[^it413]
 
-9月 月底，两个平台关闭，用户被迁移到新的小米社区。
-新社区的工作人员发布公告解释，旧论坛和旧社区原计划 10月 月底到 11月 月初才关闭，提前是因为国庆节前「内容监管方面有很严格的要求」：
+9月 月底，MIUI 论坛和原来的小米社区一起关闭，用户被迁移到新的小米社区。
+新社区的工作人员在 2019年9月 发布公告解释，旧论坛和旧社区原计划 10月 月底到 11月 月初才关闭，提前是因为国庆节前「内容监管方面有很严格的要求」：
 
 > [!quote]+ 新小米社区的公告（转载）[^910385]
 >
@@ -834,7 +857,7 @@ if (dnses != null && dnses.size() <= 2) {
 > 新社区需要大家群策群力，谢谢！
 
 2019年9月23日 前后，有知乎用户发现，旧论坛的内容几乎都被删除，或是只剩下提问人，回帖都变成「作者被禁止或删除 内容自动屏蔽」，
-说明这些内容都遭受了「[回审](../../censorship/回审.md)」。[^04632]
+说明这些内容都遭受了「[回审](../../censorship/回审.md)」。[^04632] 旧帖的标题当时还能看到。
 有知乎用户认为是论坛停止维护后出了问题，也有人认为小米「不想让用户刷机」，或是批评论坛把用户的讨论和资源「说删就删」。[^04632]
 
 2023年11月，有 V2EX 用户回忆说，账号迁移到了小米社区，但论坛内容被清空了。[^89944]
@@ -843,11 +866,12 @@ if (dnses != null && dnses.size() <= 2) {
 
 2022年12月2日，V2EX 用户 harlfIndoorsy 发现，MIUI 国际站的首页可以访问，但<ruby>下载页和社区<rt>`new.c.mi.com`</rt></ruby>打不开，开了全局代理和 VPN 也不行，大陆以外的网友则可以打开。
 有人查询后发现域名解析返回空，改 hosts 指向新加坡的服务器后，就能打开了。
-也有人单独给这个域名设代理规则，同样能打开。[^99586]
+也有人单独给这个域名设代理规则，同样能打开。
+还有人两个页面都能直接打开，发帖人认为也许是网络不同。[^99586]
 
 2024年7月28日，又有 V2EX 用户发现 `new.c.mi.com` 只能用境外的 DNS 打开。
 因为缺乏资料，尚不明确屏蔽是否持续了近两年。
-跟帖认为是小米主动屏蔽的，还提到一加的国际社区也屏蔽大陆用户。
+跟帖认为是小米主动屏蔽的，因为大陆的 DNS 解析不到内容，境外的 DNS 则能解析到阿里云的节点；还有人提到，一加的国际社区也屏蔽大陆用户。
 发帖人说，一加会明确说明，「小米是偷偷摸摸」。[^60608]
 一加国际社区的提示是：「应[相关部门](../../censorship/index.md#有关部门)要求，自2024年5月31日起，中国大陆用户将无法访问海外社区。」[^24466]
 
@@ -866,27 +890,27 @@ if (dnses != null && dnses.size() <= 2) {
 
 [^logo]: *[File:MIUI logo.svg](https://commons.wikimedia.org/wiki/File:MIUI_logo.svg)*, Wikimedia Commons.（参照 2026-12-30）
 
+[^ko797]: Koizumi, 《[MIUI 各版本区别及下载地址](https://blog.minamigo.moe/archives/797)》, Koizumi’s Blog, 2022-04-23.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220706034340/https://blog.minamigo.moe/archives/797)）
+
 [^wikien]: *[MIUI](https://en.wikipedia.org/wiki/MIUI)*, Wikipedia.（参照 2026-12-30）
 
 [^11519]: 方周, 《[小米MIUI正式停更](https://www.guancha.cn/economy/2026_03_26_811519.shtml)》, 观察者网, 2026-03-26.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230092458/https://www.guancha.cn/economy/2026_03_26_811519.shtml)）
 
 [^98090]: 付静, 《[接替MIUI! 小米澎湃OS发布 国产手机厂商自研操作系统密集官宣](https://www.cls.cn/detail/1498090)》, 财联社, 2023-10-26.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230083505/https://www.cls.cn/detail/1498090)）
 
-[^ko797]: Koizumi, 《[MIUI 各版本区别及下载地址](https://blog.minamigo.moe/archives/797)》, Koizumi’s Blog, 2022-04-23.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220706034340/https://blog.minamigo.moe/archives/797)）
-
 [^185414]: meredithhan, *[About MIUI 7 China Developer Version Root Permissions Adjustment](http://en.miui.com/thread-185414-1-1.html)*, Xiaomi MIUI Official Forum, 2015-11-19.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20170514184242/http://en.miui.com/thread-185414-1-1.html)）
+
+[^201477]: meredithhan, *[About Locking Bootloader for Mi Devices: Announcement & Explanation](http://en.miui.com/thread-201477-1-1.html)*, Xiaomi MIUI Official Forum, 2015-12-30.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20160115082459/http://en.miui.com/thread-201477-1-1.html)）
 
 [^it028]: 望山, 《[加锁也不怕，红米Note 3仍可Root](https://www.ithome.com/0/193/028.htm)》, IT之家, 2015-12-07.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230205091216/https://www.ithome.com/0/193/028.htm)）
 
 [^3367802]: 风起云落, 《[小米手机解锁 Bootloader 教程以及常见问题](http://www.miui.com/forum.php?mod=viewthread&tid=3367802)》, MIUI论坛, 2015-12-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20180419213901/http://www.miui.com/forum.php?mod=viewthread&tid=3367802)）
 
-[^201477]: meredithhan, *[About Locking Bootloader for Mi Devices: Announcement & Explanation](http://en.miui.com/thread-201477-1-1.html)*, Xiaomi MIUI Official Forum, 2015-12-30.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20160115082459/http://en.miui.com/thread-201477-1-1.html)）
+[^07238]: *[Boot Loader Lock Use Introduction FAQ](https://www.mi.com/uk/support/faq/details/KA-07238/)*, Xiaomi UK.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230090959/https://www.mi.com/uk/support/faq/details/KA-07238/)）
 
 [^202290]: meredithhan, *[Mi Devices Bootloader Unlocking Tutorial & English Unlocking Tool Download](http://en.miui.com/thread-202290-1-1.html)*, Xiaomi MIUI Official Forum, 2015-12-30.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20160831064633/http://en.miui.com/thread-202290-1-1.html)）
 
 [^208492]: Nanana, *[MIUI 7 China Developer ROM 6.1.14 Full Changelog (Released)](http://en.miui.com/thread-208492-1-1.html)*, Xiaomi MIUI Official Forum, 2016-01-13.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20170512232421/http://en.miui.com/thread-208492-1-1.html)）
-
-[^07238]: *[Boot Loader Lock Use Introduction FAQ](https://www.mi.com/uk/support/faq/details/KA-07238/)*, Xiaomi UK.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230090959/https://www.mi.com/uk/support/faq/details/KA-07238/)）
 
 [^620487]: mouyase, 《[喷一喷小米手机 BL 解锁体验](https://www.v2ex.com/t/620487)》, V2EX, 2019-11-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20221102003513/https://www.v2ex.com/t/620487)）
 
@@ -900,7 +924,7 @@ if (dnses != null && dnses.size() <= 2) {
 
 [^89944]: mouyase, 《[小米公布新的 BL 解锁规则了，要求社区等级 5 级以上，申请后 72 小时后可以解锁。](https://v2ex.com/t/989944)》, V2EX, 2023-11-08.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20231109081429/https://v2ex.com/t/989944)）
 
-[^NbBwC]: mouyase, 《[目前基本可以认为小米已经禁止 BL 解锁了](https://www.v2ex.com/t/998253)》, V2EX, 2023-12-07.（参照 2023-12-12, [Archive Today](http://archive.today/2023.12.07-031726/https://www.v2ex.com/t/998253)）
+[^NbBwC]: mouyase, 《[目前基本可以认为小米已经禁止 BL 解锁了](https://www.v2ex.com/t/998253)》, V2EX, 2023-12-07.（参照 2026-12-30, [Archive Today](http://archive.today/2023.12.07-031726/https://www.v2ex.com/t/998253)）附言：存档存于 2023-12-07，不含 12月15日 的回帖。
 
 [^mlgxb]: Jaida Wu, 《[Xiaomi-BootLoader-Questionnaire：小米 BootLoader《解锁资格答题测试》更新记录](https://github.com/MlgmXyysd/Xiaomi-BootLoader-Questionnaire)》, GitHub.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20260916170422/https://github.com/MlgmXyysd/Xiaomi-BootLoader-Questionnaire)）
 
@@ -914,11 +938,11 @@ if (dnses != null && dnses.size() <= 2) {
 
 [^10g875]: Adam Conway, *[\[Update: Statement released\] MIUI 10 Global Beta 8.7.5 adds anti-rollback protection, downgrading may brick your Redmi Note 5 Pro](https://www.xda-developers.com/miui-10-global-beta-8-7-5-anti-rollback-downgrade-brick-redmi-note-5-pro/)*, XDA Developers, 2018-07-12.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20221006200220/https://www.xda-developers.com/miui-10-global-beta-8-7-5-anti-rollback-downgrade-brick-redmi-note-5-pro/)）
 
+[^115904]: xiaopeng, 《[小米封杀行货手机刷国际版ROM：强刷变砖](https://www.antutu.com/doc/115904.htm)》, 安兔兔, 2018-09-29.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230204161141/https://www.antutu.com/doc/115904.htm)）
+
 [^3831680]: DinaDuan, *[Important Announcement About Flashing Mi Phones Manufactured by China!](http://en.miui.com/thread-3831680-1-1.html)*, Xiaomi MIUI Official Forum, 2018-09-12.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20180915103715/http://en.miui.com/thread-3831680-1-1.html)）
 
 [^86042]: 小白, 《[小米将禁止国行版和国际版互刷ROM：21款手机“中招”](https://www.ithome.com/0/386/042.htm)》, IT之家, 2018-09-29.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230418091701/https://www.ithome.com/0/386/042.htm)）
-
-[^115904]: xiaopeng, 《[小米封杀行货手机刷国际版ROM：强刷变砖](https://www.antutu.com/doc/115904.htm)》, 安兔兔, 2018-09-29.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230204161141/https://www.antutu.com/doc/115904.htm)）
 
 [^mgrfot]: Farrukh Ahmad, *[MIUI Global ROM Flashing on These Xiaomi Phones May Brick Your Device](https://www.igeekphone.com/miui-global-rom-flashing-on-these-xiaomi-phones-may-brick-your-device/)*, IGeeKphone China Phone, Tablet PC, VR, RC Drone News, Reviews, 2018-09-29.（参照 2023-02-05, [Internet Archive](https://web.archive.org/web/20210124163828/https://www.igeekphone.com/miui-global-rom-flashing-on-these-xiaomi-phones-may-brick-your-device/)）
 
@@ -944,7 +968,7 @@ if (dnses != null && dnses.size() <= 2) {
 
 [^50241]: Lawton, 《[小米疑上載政治網站黑名單 香港小米手機測試](https://unwire.hk/2018/04/28/miuiblackurl/mobile-phone/)》, 香港 unwire.hk, 2018-04-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230926150241/https://unwire.hk/2018/04/28/miuiblackurl/mobile-phone/)）
 
-[^01418]: *[blackurl](https://api.browser.miui.com/bsr/update/blackurl)*, miui.com, 2018-04-25.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20180425101418/https://api.browser.miui.com/bsr/update/blackurl)）
+[^01418]: *[blackurl](https://api.browser.miui.com/bsr/update/blackurl)*, miui.com.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20180425101418/https://api.browser.miui.com/bsr/update/blackurl)）
 
 [^eu0zH]: Don Evans, 「[有用户反映，小米直接传输未加密的 url 黑名单……](https://x.com/DonEvansWm/status/994932298159190017)」, X (formerly Twitter), 2018-05-11.（参照 2024-03-05, [Archive Today](https://archive.today/2024.03.05-023204/https://twitter.com/DonEvansWm/status/994932298159190017)）
 
@@ -1062,7 +1086,7 @@ if (dnses != null && dnses.size() <= 2) {
 
 [^24966]: 快科技, 《[中国人喜欢用隐私换取便利？小米：隐私保护没有国界](https://mp.ofweek.com/iot/a645693724966)》, 维科网/维科号, 2020-07-02.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230811083347/https://mp.ofweek.com/iot/a645693724966)）
 
-[^69057]: 缪特_, 「[安装未知应用权限，每张SIM卡拥有一定次数的限制，超限后无法申请该权限……](https://weibo.com/7871463520/5044565540869057)」, 新浪微博, 2024-06-12.（参照 2024-06-16）
+[^69057]: 缪特_, 「[安装未知应用权限，每张SIM卡拥有一定次数的限制，超限后无法申请该权限……](https://weibo.com/7871463520/5044565540869057 "需登录微博查看"){.login-required}」, 新浪微博, 2024-06-12.（参照 2024-06-16）
 
 [^77805]: 帐号已注销, 《[小米sim卡申请次数超限怎么解决不能安装外来应用](https://zhidao.baidu.com/question/653878789477177805.html)》, 百度知道, 2019-01-21.（参照 2024-06-16, [Internet Archive](https://web.archive.org/web/20240615081631/https://zhidao.baidu.com/question/653878789477177805.html)）
 
@@ -1072,15 +1096,15 @@ if (dnses != null && dnses.size() <= 2) {
 
 [^is712]: 1phalley, 《[小米9故意内置隐藏的114DNS污染了路由器海外DNS解析结果 · Issue #712 · pymumu/smartdns](https://github.com/pymumu/smartdns/issues/712)》, GitHub, 2021-04-06.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240626073905/https://github.com/pymumu/smartdns/issues/712)）
 
+[^51822]: loa13368, 《[安卓手机内置的 ipv6 DNS 会污染 opwrt 旁路由的 DNS，访问不了谷歌](https://v2ex.com/t/1051822)》, V2EX, 2024-06-23.（参照 2024-06-26, [Internet Archive](https://web.archive.org/web/20240623085037/https://v2ex.com/t/1051822)）
+
 [^bP2vS]: llccd, 「[小米手机设置不存在的 DNS 仍然可以解析域名，反编译发现 MIUI 会自动添加 DNS……](https://x.com/gNodeB/status/1500500166549327877)」, X (formerly Twitter), 2022-03-06.（参照 2022-03-08, [Archive Today](https://archive.today/2024.06.26-103518/https://x.com/gNodeB/status/1500500166549327877)）
 
-[^26785]: ESXi, 《[维沃vivo OriginOS安卓系统强制在系统夹带114 DNS导致网络卡顿](https://www.txrjy.com/thread-1326785-1-1.html)》, 运营商·运营人 - 通信人家园 - Powered by C114, 2024-04-10.（参照 2024-06-26）
+[^26785]: ESXi, 《[维沃vivo OriginOS安卓系统强制在系统夹带114 DNS导致网络卡顿](https://www.txrjy.com/thread-1326785-1-1.html "需登录通信人家园查看"){.login-required}》, 运营商·运营人 - 通信人家园 - Powered by C114, 2024-04-10.（参照 2024-06-26）
 
 [^80960]: webdisk, 《[请问怎么能关掉 OPPO 手机自带系统的内置的额外 DNS 呢](https://www.v2ex.com/t/580960)》, V2EX, 2019-07-08.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20250224111533/https://v2ex.com/t/580960)）
 
-[^51822]: loa13368, 《[安卓手机内置的 ipv6 DNS 会污染 opwrt 旁路由的 DNS，访问不了谷歌](https://v2ex.com/t/1051822)》, V2EX, 2024-06-23.（参照 2024-06-26, [Internet Archive](https://web.archive.org/web/20240623085037/https://v2ex.com/t/1051822)）
-
-[^29656]: ESXi, 《[vivo维沃夹带114 DNS,工信部答复结果.](https://www.txrjy.com/thread-1329656-1-1.html)》, 运营商·运营人 - 通信人家园 - Powered by C114, 2024-04-28.（参照 2024-06-26）
+[^29656]: ESXi, 《[vivo维沃夹带114 DNS,工信部答复结果.](https://www.txrjy.com/thread-1329656-1-1.html "需登录通信人家园查看"){.login-required}》, 运营商·运营人 - 通信人家园 - Powered by C114, 2024-04-28.（参照 2024-06-26）
 
 [^it103]: 沧海, 《[MIUI发公告：中国台湾/香港MIUI论坛7月1日起停止运营](https://www.ithome.com/0/428/103.htm)》, IT之家, 2019-06-13.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20200924042706/https://www.ithome.com/0/428/103.htm)）
 
@@ -1090,7 +1114,7 @@ if (dnses != null && dnses.size() <= 2) {
 
 [^04632]: 匿名用户, 《[为什么MIUI论坛删除（屏蔽）了大量的内容？](https://www.zhihu.com/question/347404632)》, 知乎, 2019-09-23.（参照 2026-12-30, [Archive Today](https://archive.is/iMQoj)）
 
-[^99586]: harlfIndoorsy, 《[MIUI 国际站屏蔽了大陆访问？](https://www.v2ex.com/t/899586)》, V2EX, 2022-12-02.（参照 2026-12-30）附言：未登录时会被重定向到 V2EX 主页。
+[^99586]: harlfIndoorsy, 《[MIUI 国际站屏蔽了大陆访问？](https://www.v2ex.com/t/899586 "需登录 V2EX 查看"){.login-required}》, V2EX, 2022-12-02.（参照 2026-12-30）附言：未登录时会被重定向到 V2EX 主页。
 
 [^60608]: Skymnana, 《[小米全球社区屏蔽中国 DNS](https://www.v2ex.com/t/1060608)》, V2EX, 2024-07-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240728044200/https://www.v2ex.com/t/1060608)）
 
