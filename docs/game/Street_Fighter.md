@@ -2,6 +2,9 @@
 title: 街头霸王
 description: "卡普空格斗游戏《街头霸王》在大陆发行时都叫「街霸」。条目整理改名的说法、国行《街霸V 入门版》删去的角色、模式和服装，以及腾讯手游《街霸：对决》从上线到停运的经过。"
 date: "2026-12-26T19:32:09"
+banner:
+  scene: full-street-fighter
+  aliases: [街霸, Street Fighter, 快打旋风, 街霸5, 街霸V, 超级街霸4, 街霸对决]
 tags:
 - steam
 - 腾讯
