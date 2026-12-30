@@ -2,6 +2,9 @@
 title: Notepad++
 description: "Windows 文本编辑器，作者侯今吾常用版本名称表达政治立场。2008 年抵制北京奥运后 SourceForge 被屏蔽一个月，2019 年声援维吾尔人后遭灌水和攻击，2020 年声援香港后下载页被大陆浏览器屏蔽。"
 date: "2026-12-28T11:44:06"
+banner:
+  scene: full-notepad-plus-plus
+  aliases: [notepad plus plus, npp]
 tags:
 - 奥运
 - github

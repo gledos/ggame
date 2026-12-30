@@ -3,6 +3,8 @@ title: Pinterest
 description: "Pinterest 是由Cold Brew Labs运营的视觉探索与图片分享社交网站，2010年上线，采用瀑布流布局。2017年3月被GFW封锁，可能与平台上刘晓波和钓鱼岛等政治内容有关。"
 date: "2022-08-18T13:55:39"
 dateCreated: "2022-08-17T14:50:03"
+banner:
+  scene: full-pinterest
 ---
 
 ## 简介

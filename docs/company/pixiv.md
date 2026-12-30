@@ -6,9 +6,7 @@ tags:
 - 信用卡
 dateCreated: "2022-11-15T23:56:37"
 banner:
-  scene: pixiv
-  width: 34
-  shadow: false
+  scene: full-pixiv
 ---
 
 ## 简介

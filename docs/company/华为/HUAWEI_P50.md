@@ -5,7 +5,7 @@ date: "2026-12-23T23:17:22"
 search_aliases: [华为P50, P50 Pro, 改5G]
 dateCreated: "2021-08-15T10:59:37"
 banner:
-  infobox: true
+  scene: full-huawei-p50
   aliases: [华为P50, P50 Pro]
 ---
 

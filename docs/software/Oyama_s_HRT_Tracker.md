@@ -4,6 +4,9 @@ description: "开源的激素替代疗法用药记录工具，作者称大陆执
 date: "2026-12-29T20:38:52"
 dateCreated: "2026-12-29T19:58:10"
 search_aliases: [HRT Tracker, hrt.mahiro.uk, Oyama Journal, Oyama Health]
+banner:
+  scene: full-hrt-tracker
+  aliases: [HRT Tracker, hrt.mahiro.uk]
 tags:
   - lgbt
 ---
