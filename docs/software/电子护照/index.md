@@ -1,7 +1,7 @@
 ---
 title: 电子护照
 description: "健康码、行程码等报告健康状况的电子凭证。收录健康码演示、Fuck闽政通、trip-card、爱上健康宝等第三方模拟器，以及模拟索引的 GitHub 账号被封锁、通信行程卡下线、粤康码停止部分服务等经过。"
-date: "2026-12-30T12:21:54"
+date: "2026-12-30T12:41:40"
 search_aliases: [健康码, 行程码, 行程卡, 粤康码]
 dateCreated: "2022-10-09T11:41:32"
 banner:
@@ -18,8 +18,6 @@ banner:
 
 +   [健康码演示](Health_Code_Demo.md)：能模拟各地健康码的 Android 应用，2021年1月 被举报后下架，开发者被采取刑事强制措施。
 +   [Fuck闽政通](FuckMinZhengTong.md)：生成福建省八闽健康码的 Android 应用，2021年1月 作者删除仓库并道歉。
-+   [trip-card](trip-card.md)：模拟通信大数据行程卡的网页，原来的 GitHub Pages 被 GitHub 删除。
-+   [爱上健康宝](爱上健康宝.md)：开源的 Android 应用，复刻的仓库被 GitHub 禁用。
 
 ## 各地健康码名称
 
@@ -72,6 +70,53 @@ banner:
 
 2022 年还出现了通过 Telegram 或 ProtonMail 联系、用 USDT 交易的商业化模拟器。
 
+### trip-card {: data-search-aliases="通信大数据行程卡模拟, 行程卡模拟" }
+
+> [!summary inline end]+ trip-card
+>
+> <div markdown=1 class="infobox">
+>
+> | 名称 | trip-card<br>通信大数据行程卡模拟 |
+> | --- | --- |
+> | 类型 | 行程卡模拟器 |
+> | 平台 | 网页 |
+> | GitHub Pages | 2022-03-10 或更早被删除[^c4bc27] |
+>
+> </div>
+
+trip-card 是 ilovexjp 制作的通信大数据行程卡模拟网页，手机号和途经地点都可以修改。[^gh]
+
+2022年3月10日，作者在新建的 GitHub 仓库里写道：「原来的 GitHub Pages 被 GitHub 以违反 TOS 为理由删掉了」。[^c4bc27]
+网页改由 Netlify 托管，备份放在仓库的 Release 里。[^c4bc27][^gh]
+2022年7月17日，作者又加上了 Cloudflare 托管的网址。[^ca343]
+
+2022年11月16日，作者的 GitHub 账号整体遭到封锁，[^gh_ilovexjp] 这个仓库也随之打不开了，经过见 [健康码模拟索引被 GitHub 封锁](#健康码模拟索引被-github-封锁)。
+截至 2026年12月，Cloudflare 上的网页只显示「网页 Demo 已迁移」，请用户前往作者的索引页面。[^demo]
+
+### 爱上健康宝 {: data-search-aliases="dc.android.covid19" }
+
+> [!summary inline end]+ 爱上健康宝
+>
+> <div markdown=1 class="infobox">
+>
+> | 名称 | 爱上健康宝 |
+> | --- | --- |
+> | 类型 | 健康码模拟器 |
+> | 平台 | :material-android: Android |
+> | 包名 | dc.android.covid19 |
+> | 源代码 | 作者已删除，复刻的仓库被 GitHub 禁用[^health] |
+>
+> </div>
+
+爱上健康宝是一款开源的 Android 应用，包名为 dc.android.covid19。
+作者删除了自己的仓库，他人复刻的仓库也被 GitHub 以违反服务条款为由禁用。2022年10月9日 时，打开 ilovexjp/health 仓库只能看到下面的提示：
+
+> [!quote]+ This repository has been disabled.[^health]
+>
+> Access to this repository has been disabled by GitHub Staff due to a violation of GitHub's terms of service. If you are the owner of the repository, you may reach out to GitHub Support for more information.
+
+2022年11月16日，ilovexjp 的 GitHub 账号整体遭到封锁，[^gh_ilovexjp] 这个仓库的页面也打不开了。
+
 ## 健康码模拟索引被 GitHub 封锁
 
 health-code-index 是 ilovexjp 制作的健康码、行程卡模拟索引网页，[^readme][^c689723] 收录了北京、广东、四川、河南、湖北、湖南等地的模拟健康码。[^c689723]
@@ -116,13 +161,23 @@ health-code-index 是 ilovexjp 制作的健康码、行程卡模拟索引网页�
 
 [^c88162]: 马剑, 《[假“健康码”背后藏了什么“鬼”？](http://www.xinhuanet.com/2021-01/15/c_1126988162.htm)》, 新华网, 2021-01-15.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220525125004/http://www.xinhuanet.com/2021-01/15/c_1126988162.htm)）
 
-[^jm2]: 赵孟, 《[健康码何去何从？多省份调整使用功能，浙江正起草停止服务方案](https://www.jiemian.com/article/8935165.html)》, 界面新闻, 2023-02-20.（参照 2026-12-29）
+[^jm2]: 赵孟, 《[健康码何去何从？多省份调整使用功能，浙江正起草停止服务方案](https://www.jiemian.com/article/8935165.html)》, 界面新闻, 2023-02-20.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20230227040851/https://www.jiemian.com/article/8935165.html)）
 
 [^NNhP5]: 智慧收银, 《[各地健康码称呼](https://zhuanlan.zhihu.com/p/113553181)》, 知乎专栏, 2020-03-16.（参照 2026-12-29, [Archive Today](https://archive.today/2022.10.09-035337/https://zhuanlan.zhihu.com/p/113553181 "https://archive.today/NNhP5")）
 
-[^nfzm]: 海阳, 《[健康码伪造案再现杭州：危险的“炫技”](https://new.qq.com/omn/20220127/20220127A00F8X00.html)》, 南方周末／腾讯新闻, 2022-01-27.（参照 2026-12-29）
+[^nfzm]: 海阳, 《[健康码伪造案再现杭州：危险的“炫技”](https://new.qq.com/omn/20220127/20220127A00F8X00.html)》, 南方周末／腾讯新闻, 2022-01-27.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220819202153/https://new.qq.com/omn/20220127/20220127A00F8X00.html)）
 
-[^readme]: *[health-code-index](https://github.com/Capedvilla/health-code-index)*, GitHub.（参照 2026-12-29）附言：原仓库 ilovexjp/health-code-index 已打不开，这里链接的是 Capedvilla 账号下的复刻。
+[^gh]: ilovexjp, 《[ilovexjp/trip-card: 通信大数据行程卡模拟](https://github.com/ilovexjp/trip-card)》, GitHub, 2022-03-10.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220525211655/https://github.com/ilovexjp/trip-card)）
+
+[^c4bc27]: ilovexjp, *[Update README.md · kloudmuka/trash@5a4bc27](https://github.com/kloudmuka/trash/commit/5a4bc27)*, GitHub, 2022-03-10.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230043805/https://github.com/kloudmuka/trash/commit/5a4bc27)）附言：原仓库 ilovexjp/trip-card 已打不开，这里链接的是同一个提交在复刻仓库里的页面。
+
+[^ca343]: ilovexjp, *[Update README.md · kloudmuka/trash@65ca343](https://github.com/kloudmuka/trash/commit/65ca343)*, GitHub, 2022-07-17.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230043806/https://github.com/kloudmuka/trash/commit/65ca343)）附言：原仓库 ilovexjp/trip-card 已打不开，这里链接的是同一个提交在复刻仓库里的页面。
+
+[^demo]: 《[网页 Demo 已迁移](https://tripcard.pages.dev)》, ilovexjp.（参照 2026-12-29）
+
+[^health]: *[ilovexjp/health](https://github.com/ilovexjp/health)*, GitHub.（参照 2022-10-09）
+
+[^readme]: *[health-code-index](https://github.com/Capedvilla/health-code-index)*, GitHub.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230043918/https://github.com/Capedvilla/health-code-index)）附言：原仓库 ilovexjp/health-code-index 已打不开，这里链接的是 Capedvilla 账号下的复刻。
 
 [^c689723]: 既要又要还要, 《[【立此存照】反抗极端防疫的“健康码模拟”项目遭Github官方封禁](https://chinadigitaltimes.net/chinese/689723.html)》, 中国数字时代, 2022-11-16.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20221117100427/https://chinadigitaltimes.net/chinese/689723.html)）
 
@@ -130,9 +185,9 @@ health-code-index 是 ilovexjp 制作的健康码、行程卡模拟索引网页�
 
 [^tg32]: ilovexjp, 「[陕西一码通模拟 现在可用……](https://t.me/gh_ilovexjp/32)」, Telegram, 2022-11-17.（参照 2026-12-29）
 
-[^tg34]: ilovexjp, 「[项目没有任何“收费服务”，只接受 自愿捐赠……](https://t.me/gh_ilovexjp/34)」, Telegram, 2022-11-21.（参照 2026-12-29）
+[^tg34]: ilovexjp, 「[项目没有任何“收费服务”，只接受 自愿捐赠……](https://t.me/gh_ilovexjp/34)」, Telegram, 2022-11-21.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230043930/https://t.me/gh_ilovexjp/34)）
 
-[^gov]: 国务院应对新型冠状病毒肺炎疫情联防联控机制综合组, 《[关于进一步优化落实新冠肺炎疫情防控措施的通知](https://www.gov.cn/xinwen/2022-12/07/content_5730443.htm)》, 中国政府网, 2022-12-07.（参照 2026-12-29）
+[^gov]: 国务院应对新型冠状病毒肺炎疫情联防联控机制综合组, 《[关于进一步优化落实新冠肺炎疫情防控措施的通知](https://www.gov.cn/xinwen/2022-12/07/content_5730443.htm)》, 中国政府网, 2022-12-07.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20221208215717/http://www.gov.cn/xinwen/2022-12/07/content_5730443.htm)）
 
 [^YVr8g]: 通信行程卡, 《[关于下线“通信行程卡”服务的公告](https://mp.weixin.qq.com/s/7F_RwN1Hmx9Rk4im_yNcyA)》, 微信公众号, 2022-12-12.（参照 2026-12-29, [Archive Today](https://archive.today/2022.12.11-162903/https://mp.weixin.qq.com/s/7F_RwN1Hmx9Rk4im_yNcyA "https://archive.today/YVr8g")）附言：存档页显示的「2022-12-11 16:00」是 UTC，合北京时间 12月12日 0时。
 
