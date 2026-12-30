@@ -2,6 +2,8 @@
 title: 墨茶Official
 description: "哔哩哔哩 UP 主墨茶Official 的旧账号「TEA黑茶」约在 2019年12月 被封禁。2021年1月他因病去世，消息登上微博热搜，网络传言与媒体后来的报道有出入。"
 date: "2026-12-23T12:41:04"
+banner:
+  scene: full-mocha-official
 tags:
 - vtuber
 dateCreated: "2021-01-23T15:21:11"

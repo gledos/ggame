@@ -3,6 +3,8 @@ title: 竹达彩奈
 description: "日本声优竹达彩奈因照片中含旭日旗被玩家要求终止《阴阳师》配音，讨论区出现控评现象删除相关讨论，网易截至2021年6月未作回应。"
 date: "2021-06-27T21:44:06"
 dateCreated: "2021-06-27T21:44:06"
+banner:
+  scene: full-taketatsu-ayana
 ---
 
 ## 旭日旗
