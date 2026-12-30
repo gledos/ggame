@@ -1,7 +1,7 @@
 ---
 title: MIUI
 description: "MIUI 是小米基于 Android 的手机系统，2023 年起由澎湃OS 接替。收录 Bootloader 解锁限制、ROM 互刷限制、浏览器黑名单、相机敏感词、应用安装拦截、上传应用列表和论坛关停等记录。"
-date: "2026-12-30T19:29:01"
+date: "2026-12-30T20:00:17"
 search_aliases: [米柚, 澎湃OS, HyperOS, Xiaomi HyperOS]
 banner:
   scene: full-miui
@@ -299,8 +299,8 @@ adb shell uiautomator
 补丁名为「Do not allow shell to obtain data apk」，禁止通过 adb 提取已安装应用的 APK 文件。[^75049]
 补丁给出的理由是，这些文件「may include some private resources」（可能包含一些私有资源）。[^23616]
 
-补丁后来被驳回，[^54685] 没有并入 AOSP。
-有人回复说，APK 本来就不是秘密，如果里面真有秘密，应该用 DRM 等其他方式保护。[^54685]
+补丁后来被驳回，[^54685] 没有并入 AOSP，状态是「Abandoned」（已放弃）。[^jMtiY]
+审查者 Jiyong Park 投了反对票，回复说，APK 本来就不是秘密，如果里面真有秘密，应该用 DRM 等其他方式保护。[^jMtiY][^54685]
 另有谷歌工程师说，即使合入这个改动，也没有办法保证 APK 的内容不外泄。[^75049]
 有 V2EX 用户猜测，小米不想让人提取 APK，可能是为了防止[相机敏感词](#相机敏感词)之类的内容被发现。[^54685]
 
@@ -409,6 +409,7 @@ NCC 称，服务器上的词表当时已被清空，但厂商仍可能随时从�
 2023年9月14日 早上，小米的 AI 助理小爱同学疑似出现故障，不管用户问什么、下什么指令，都只重复两段话：「中國是民主國家嗎」和「歷史和現實充份證明，中國的民主模式符合本國國情，受到人民擁護，是真正的民主、管用的民主、成功的民主。中國是當之無愧的民主國家」。
 星岛日报称，后一段话出自前外交部副部长乐玉成 2021 年在座谈会上的发言。小米当时没有回应。[^73478][^00201]
 新浪微博很快审查了相关话题。[^fx5Aw][^81933]
+当天下午，微博用户 机圈bot 说，「目前相关微博和词条都被公关掉了」。[^81933]
 
 ### 设备名称联网校验
 
@@ -983,7 +984,7 @@ if (dnses != null && dnses.size() <= 2) {
 
 [^xoxXq]: Remik1r3n, 《[不登陆小米账号启用 MIUI 的 ADB 调试（安全设置）和 ADB 应用安装](http://www.bilibili.com/read/cv21517358)》, 哔哩哔哩, 2023-01-31.（参照 2026-12-30, [Archive Today](https://archive.is/xoxXq)）
 
-[^jMtiY]: Guowei Du, *[Do not allow shell to obtain data apk (Ic92fccfe)](https://android-review.googlesource.com/c/platform/system/sepolicy/+/2101015)*, Gerrit Code Review, 2022-05-19.（参照 2022-06-01, [Archive Today](https://archive.ph/jMtiY)）
+[^jMtiY]: Guowei Du, *[Do not allow shell to obtain data apk (Ic92fccfe)](https://android-review.googlesource.com/c/platform/system/sepolicy/+/2101015)*, Gerrit Code Review, 2022-05-19.（参照 2026-12-30, [Archive Today](https://archive.ph/jMtiY)）
 
 [^75049]: Kyle Bradshaw, *[Xiaomi wants to put an end to extracting APKs on Android, but Google doesn’t](https://9to5google.com/2022/05/20/xiaomi-wants-to-put-an-end-to-extracting-apks-on-android-but-google-doesnt/)*, 9to5Google, 2022-05-20.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220601075049/https://9to5google.com/2022/05/20/xiaomi-wants-to-put-an-end-to-extracting-apks-on-android-but-google-doesnt/)）
 
@@ -997,7 +998,7 @@ if (dnses != null && dnses.size() <= 2) {
 
 [^01418]: *[blackurl](https://api.browser.miui.com/bsr/update/blackurl)*, miui.com.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20180425101418/https://api.browser.miui.com/bsr/update/blackurl)）
 
-[^eu0zH]: Don Evans, 「[有用户反映，小米直接传输未加密的 url 黑名单……](https://x.com/DonEvansWm/status/994932298159190017)」, X (formerly Twitter), 2018-05-11.（参照 2024-03-05, [Archive Today](https://archive.today/2024.03.05-023204/https://twitter.com/DonEvansWm/status/994932298159190017)）
+[^eu0zH]: Don Evans, 「[有用户反映，小米直接传输未加密的 url 黑名单……](https://x.com/DonEvansWm/status/994932298159190017)」, X (formerly Twitter), 2018-05-11.（参照 2026-12-30, [Archive Today](https://archive.today/2024.03.05-023204/https://twitter.com/DonEvansWm/status/994932298159190017)）
 
 [^surlc]: 安全网址检测功能介绍：「当访问网站时提交当前网址到服务器检测其安全性」。
 
@@ -1027,9 +1028,9 @@ if (dnses != null && dnses.size() <= 2) {
 
 [^00201]: 既要又要还要, 《[【立此存照】小爱同学“党性发作”重复声明“中国是民主国家”](https://chinadigitaltimes.net/chinese/700201.html)》, 中国数字时代, 2023-09-14.（参照 2023-09-14, [Internet Archive](https://web.archive.org/web/20230914160019/https://chinadigitaltimes.net/chinese/700201.html)）
 
-[^fx5Aw]: 马赛骡李皮, 「[小爱同学故障，@美联社 闻香而来。好在群友立场坚定，绝不给当枪使［二哈（表情）］](https://weibo.com/1044632102/Njgdfx5Aw)」, 新浪微博, 2023-09-14.（参照 2023-09-14, [Archive Today](http://archive.today/2023.09.14-082120/https://weibo.com/1044632102/Njgdfx5Aw)）
+[^fx5Aw]: 马赛骡李皮, 「[小爱同学故障，@美联社 闻香而来。好在群友立场坚定，绝不给当枪使［二哈（表情）］](https://weibo.com/1044632102/Njgdfx5Aw)」, 新浪微博, 2023-09-14.（参照 2026-12-30, [Archive Today](http://archive.today/2023.09.14-082120/https://weibo.com/1044632102/Njgdfx5Aw)）
 
-[^81933]: 「[微博搜索小爱同学](https://s.weibo.com/weibo?q=小爱同学)」, 新浪微博, 2023-09-14.（参照 2023-09-14, [Archive Today](http://archive.today/2023.09.14-081933/https://s.weibo.com/weibo?q=小爱同学)）
+[^81933]: 「[微博搜索小爱同学](https://s.weibo.com/weibo?q=小爱同学)」, 新浪微博, 2023-09-14.（参照 2026-12-30, [Archive Today](http://archive.today/2023.09.14-081933/https://s.weibo.com/weibo?q=小爱同学)）
 
 [^53659]: chanwang, 《[如果一个手机厂商连手机设置名称都要审核你还会买吗？](https://www.v2ex.com/t/1053659)》, V2EX／[水深火热](../../website/V2EX.md#水深火热), 2024-06-30.（参照 2026-12-30）
 
@@ -1089,7 +1090,7 @@ if (dnses != null && dnses.size() <= 2) {
 
 [^2298720242]: 知乎用户2jT2Ug, 《[如何评价 MIUI 13 可能内置反诈系统，有什么影响？](https://www.zhihu.com/question/509458835/answer/2298720242)》, 知乎, 2022-01-05.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220816085614/https://www.zhihu.com/question/509458835/answer/2298720242)）
 
-[^6lKCJ]: 爱睡觉的乐乐, 《[听说miui13内置国家反诈骗中心app，看上去这是我最后一个小米手机了，而且还是永不升级 😂😂](https://weibo.com/1229559082/L9vKRt6No)》, 新浪微博, 2022-01-05.（参照 2022-08-16, [Archive Today](https://archive.ph/6lKCJ)）
+[^6lKCJ]: 爱睡觉的乐乐, 《[听说miui13内置国家反诈骗中心app，看上去这是我最后一个小米手机了，而且还是永不升级 😂😂](https://weibo.com/1229559082/L9vKRt6No)》, 新浪微博, 2022-01-06.（参照 2026-12-30, [Archive Today](https://archive.ph/6lKCJ)）
 
 [^30712]: preach, 《[MIUI 13 抓包，安装上传 经纬度+包名 小米用户来看看 fromtw](https://www.v2ex.com/t/830712)》, V2EX, 2022-01-26.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220924053537/https://www.v2ex.com/t/830712)）
 
@@ -1109,7 +1110,7 @@ if (dnses != null && dnses.size() <= 2) {
 
 [^63610]: unshiliu, 《[小米手机无法更新 telegram 了](https://v2ex.com/t/963610)》, V2EX, 2023-08-09.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230809064733/https://v2ex.com/t/963610)）
 
-[^xEPq6]: flik, 《[不得为未履行备案手续的 APP 提供网络接入、分发、预置等服务。这个要怎么实现啊](https://www.v2ex.com/t/964070)》, V2EX, 2023-08-10.（参照 2023-08-11, [Archive Today](https://archive.is/xEPq6)）附言：邮件截图在 haha512 的回帖里。
+[^xEPq6]: flik, 《[不得为未履行备案手续的 APP 提供网络接入、分发、预置等服务。这个要怎么实现啊](https://www.v2ex.com/t/964070)》, V2EX, 2023-08-10.（参照 2026-12-30, [Archive Today](https://archive.is/xEPq6)）附言：邮件截图在 haha512 的回帖里。
 
 [^24966]: 快科技, 《[中国人喜欢用隐私换取便利？小米：隐私保护没有国界](https://mp.ofweek.com/iot/a645693724966)》, 维科网/维科号, 2020-07-02.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230811083347/https://mp.ofweek.com/iot/a645693724966)）
 
@@ -1125,7 +1126,7 @@ if (dnses != null && dnses.size() <= 2) {
 
 [^51822]: loa13368, 《[安卓手机内置的 ipv6 DNS 会污染 opwrt 旁路由的 DNS，访问不了谷歌](https://v2ex.com/t/1051822)》, V2EX, 2024-06-23.（参照 2024-06-26, [Internet Archive](https://web.archive.org/web/20240623085037/https://v2ex.com/t/1051822)）
 
-[^bP2vS]: llccd, 「[小米手机设置不存在的 DNS 仍然可以解析域名，反编译发现 MIUI 会自动添加 DNS……](https://x.com/gNodeB/status/1500500166549327877)」, X (formerly Twitter), 2022-03-06.（参照 2022-03-08, [Archive Today](https://archive.today/2024.06.26-103518/https://x.com/gNodeB/status/1500500166549327877)）
+[^bP2vS]: llccd, 「[小米手机设置不存在的 DNS 仍然可以解析域名，反编译发现 MIUI 会自动添加 DNS……](https://x.com/gNodeB/status/1500500166549327877)」, X (formerly Twitter), 2022-03-06.（参照 2026-12-30, [Archive Today](https://archive.today/2024.06.26-103518/https://x.com/gNodeB/status/1500500166549327877)）
 
 [^26785]: ESXi, 《[维沃vivo OriginOS安卓系统强制在系统夹带114 DNS导致网络卡顿](https://www.txrjy.com/thread-1326785-1-1.html "需登录通信人家园查看"){.login-required}》, 运营商·运营人 - 通信人家园 - Powered by C114, 2024-04-10.（参照 2024-06-26）
 
