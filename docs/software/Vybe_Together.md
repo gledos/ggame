@@ -65,7 +65,7 @@ Vybe Together 撤下了原来的网站，[^bi] 在 Instagram 的简介里写「A
 
 [^vt_r]: *[Apple removes app promoting private parties in pandemic](https://www.bbc.com/news/technology-55485961)*, BBC News, 2020-12-30.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210104230618/https://www.bbc.com/news/technology-55485961)）
 
-[^cnbc]: Kalhan Rosenblatt, *[Vybe Together app, meant to promote parties despite Covid, has been taken down](https://www.cnbc.com/2020/12/31/vybe-together-app-meant-to-promote-parties-despite-covid-taken-down.html)*, CNBC, 2020-12-31.（参照 2026-12-29）
+[^cnbc]: Kalhan Rosenblatt, *[Vybe Together app, meant to promote parties despite Covid, has been taken down](https://www.cnbc.com/2020/12/31/vybe-together-app-meant-to-promote-parties-despite-covid-taken-down.html)*, CNBC, 2020-12-31.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20201231133836/https://www.cnbc.com/2020/12/31/vybe-together-app-meant-to-promote-parties-despite-covid-taken-down.html)）
 
 [^vt_d]: Adi Robertson, Mitchell Clark, *[Apple pulls iPhone app promoting secret parties during the COVID-19 pandemic](https://www.theverge.com/2020/12/29/22205298/apple-tiktok-vybe-together-pandemic-underground-party-app-removed)*, The Verge, 2020-12-29.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210104230513/https://www.theverge.com/2020/12/29/22205298/apple-tiktok-vybe-together-pandemic-underground-party-app-removed)）
 

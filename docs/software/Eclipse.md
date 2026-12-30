@@ -59,12 +59,12 @@ Lia 推测，这次争议可能影响了龙芯BBS 与龙芯问答社区，并导
 
 [^wiki]: *[Eclipse (software)](https://en.wikipedia.org/wiki/Eclipse_(software))*, 维基百科.（参照 2026-12-29）
 
-[^swt]: *[SWT: The Standard Widget Toolkit](https://eclipse.dev/eclipse/swt/)*, Eclipse Foundation.（参照 2026-12-29）
+[^swt]: *[SWT: The Standard Widget Toolkit](https://eclipse.dev/eclipse/swt/)*, Eclipse Foundation.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20250404120938/https://eclipse.dev/eclipse/swt/)）
 
 [^191171]: fang yaling, *[Bug 578951 - Add LoongArch64 support (I1343f82b)](https://git.eclipse.org/r/c/platform/eclipse.platform.swt/+/191171)*, Gerrit Code Review, 2022-02-23.（参照 2022-03-08, [Internet Archive](https://web.archive.org/web/20220303050606/https://git.eclipse.org/r/c/platform/eclipse.platform.swt/+/191171)）附言：两句理由是 2022 年写稿时的中文译述，没有读到英文原文。
 
-[^eswt]: fang yaling, *[Bug 578951 - Add LoongArch64 support](https://eclipse.googlesource.com/platform/eclipse.platform.swt/+/3f8b90af7b5b14184beab6d8674280d69b37bd98)*, Eclipse Git, 2022-03-17.（参照 2026-12-29）
+[^eswt]: fang yaling, *[Bug 578951 - Add LoongArch64 support](https://eclipse.googlesource.com/platform/eclipse.platform.swt/+/3f8b90af7b5b14184beab6d8674280d69b37bd98)*, Eclipse Git, 2022-03-17.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230054812/https://eclipse.googlesource.com/platform/eclipse.platform.swt/+/3f8b90af7b5b14184beab6d8674280d69b37bd98)）
 
 [^0301]: 玛丽亚·庞巴迪, 《[依领导要求，龙芯BBS和问答社区即将关闭。](https://micronews.godson.ac.cn/2022/1646161415.html)》, 狗剩微闻, 2022-03-01.（参照 2022-03-08, [Internet Archive](https://web.archive.org/web/20220302114903/https://micronews.godson.ac.cn/2022/1646161415.html)）
 
-[^1135]: tianxu1997, *[Updated the code related to LoongArch and added the necessary so files. by tianxu1997 · Pull Request #1135 · eclipse-platform/eclipse.platform.swt](https://github.com/eclipse-platform/eclipse.platform.swt/pull/1135)*, GitHub, 2024-03-22.（参照 2026-12-29）
+[^1135]: tianxu1997, *[Updated the code related to LoongArch and added the necessary so files. by tianxu1997 · Pull Request #1135 · eclipse-platform/eclipse.platform.swt](https://github.com/eclipse-platform/eclipse.platform.swt/pull/1135)*, GitHub, 2024-03-22.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230054623/https://github.com/eclipse-platform/eclipse.platform.swt/pull/1135)）

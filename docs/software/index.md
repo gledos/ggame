@@ -79,9 +79,9 @@ GreatFire 在 2026年12月 的结论是，这个域名的 HTTPS 首页没有被�
 > +   [Cloudflare](../serviceprovider/Cloudflare.md#四川劫持官网域名)：2021年8月，有四川电信用户发现官网域名也被解析到 `127.0.0.1`。
 > +   [GitHub](../website/GitHub.md)：2022年5月27日，有广东用户遇到同样的情况。
 
-[^asflogo]: *[Project Logos](https://www.apache.org/logos/)*, The Apache Software Foundation.（参照 2026-12-30）
+[^asflogo]: *[Project Logos](https://www.apache.org/logos/)*, The Apache Software Foundation.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20180829133150/https://www.apache.org/logos/)）
 
-[^mvn]: *[Introduction to Repositories](https://maven.apache.org/guides/introduction/introduction-to-repositories.html)*, Apache Maven.（参照 2026-12-30）
+[^mvn]: *[Introduction to Repositories](https://maven.apache.org/guides/introduction/introduction-to-repositories.html)*, Apache Maven.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261126045142/https://maven.apache.org/guides/introduction/introduction-to-repositories.html)）
 
 [^pom]: *[Super POM](https://maven.apache.org/ref/3.9.9/maven-model-builder/super-pom.html)*, Apache Maven, 2024-08-14.（参照 2026-12-30）
 
@@ -104,7 +104,7 @@ Via 浏览器 2023年9月4日 版的隐私政策列出 9 种情形，称在这�
 
 [^86655]: 20160409, 《[Via 浏览器也在收集、分享和国家安全相关的信息了](https://www.v2ex.com/t/986655)》, V2EX, 2023-10-30.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20231030122147/https://www.v2ex.com/t/986655)）
 
-[^olicy]: 《[Via 隐私政策](https://viayoo.com/zh-cn/docs/privacy-policy.html)》, Via, 2025-02-26.（参照 2026-12-29）
+[^olicy]: 《[Via 隐私政策](https://viayoo.com/zh-cn/docs/privacy-policy.html)》, Via, 2025-02-26.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20260303161732/https://viayoo.com/zh-cn/docs/privacy-policy.html)）
 
 ### 小天才电话手表
 

@@ -62,9 +62,9 @@ GreatFire 从 2021年12月3日 起记录到干扰，2026年10月 的检测结果
 随后，Typora 创建了中文站 `typoraio.cn`，避免用户因官网被封锁而无法连接服务器。
 中文站提供安装包下载和激活说明。[^cn]
 
-[^logo]: *[Typora](https://typora.io/)*.（参照 2026-12-30）
+[^logo]: *[Typora](https://typora.io/)*.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261224030947/https://typora.io/)）
 
-[^it]: 江离, 《[Markdown 编辑器 Typora 正式推出 1.0 版本，并开始收费](https://www.ithome.com/0/589/159.htm)》, IT之家, 2021-11-27.（参照 2026-12-30）
+[^it]: 江离, 《[Markdown 编辑器 Typora 正式推出 1.0 版本，并开始收费](https://www.ithome.com/0/589/159.htm)》, IT之家, 2021-11-27.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20211127092812/https://www.ithome.com/0/589/159.htm)）
 
 [^cn]: 《[Typora 中文站](https://typoraio.cn/)》, Typora.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261121164056/https://typoraio.cn/)）
 
@@ -76,6 +76,6 @@ GreatFire 从 2021年12月3日 起记录到干扰，2026年10月 的检测结果
 
 [^plum]: 《[关于 Typora 收费这件事](https://plumz.me/archives/12909/)》, Plum's Blog, 2022-01-30.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220319030000/https://plumz.me/archives/12909/)）
 
-[^act]: *[Activate Typora](https://support.typora.io/activation/)*, Typora Support.（参照 2026-12-30）
+[^act]: *[Activate Typora](https://support.typora.io/activation/)*, Typora Support.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261217183733/https://support.typora.io/activation/)）
 
-[^if]: 《[「用爱发电」6 年进入正式版，为什么说 Typora 是最好的 Markdown 编辑器？](https://www.ifanr.com/app/1459072)》, 爱范儿.（参照 2026-12-30）
+[^if]: 《[「用爱发电」6 年进入正式版，为什么说 Typora 是最好的 Markdown 编辑器？](https://www.ifanr.com/app/1459072)》, 爱范儿.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220601022108/https://www.ifanr.com/app/1459072)）

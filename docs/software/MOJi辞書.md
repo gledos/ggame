@@ -42,7 +42,7 @@ App 里曾有新闻文章阅读板块，文章来自第三方；查词时还会�
 >
 > 1.本周的风波想必各位早有耳闻，也正因如此我们的MOJi辞書APP在今后新版本中，将不会继续提供①新闻文章阅读板块（第三方信息源）②搜索词条时出现的第三方网页词条释义（Weblio或者Yahoo等）。有同学这两天指责我司为何删除如此丰富的补充功能，只能这样说：如果不想以后连这个APP本身都没命的话，唯有经历如此阵痛。
 
-[^as]: 《[MOJi辞書: 日语专业学习词典](https://apps.apple.com/cn/app/id1021094295)》, App Store.（参照 2026-12-29）
+[^as]: 《[MOJi辞書: 日语专业学习词典](https://apps.apple.com/cn/app/id1021094295)》, App Store.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230053731/https://apps.apple.com/cn/app/moji辞書-日语学习词典-专业查词背词翻译语法备考/id1021094295)）
 
 [^OJNRZ]: MOJi辞書, 「[周末重新作简单总结。](https://t.bilibili.com/642259904747274245)」, 哔哩哔哩动态, 2022-03-27.（参照 2026-12-29, [Archive Today](https://archive.today/2022.03.28-074701/https://t.bilibili.com/642259904747274245 "https://archive.today/OJNRZ")）
 

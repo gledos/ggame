@@ -82,17 +82,17 @@ Audacity 4 另有一份声明，这几项相同，但错误报告在开启后会
 
 [^notice]: *[Desktop Privacy Notice](https://www.audacityteam.org/about/desktop-privacy-notice/)*, Audacity, 2021-07-02.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210705053901/https://www.audacityteam.org/about/desktop-privacy-notice/)）
 
-[^lwn]: Jonathan Corbet, *[Another misstep for Audacity](https://lwn.net/Articles/862073/)*, LWN.net, 2021-07-08.（参照 2026-12-29）
+[^lwn]: Jonathan Corbet, *[Another misstep for Audacity](https://lwn.net/Articles/862073/)*, LWN.net, 2021-07-08.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210723024824/https://lwn.net/Articles/862073/)）
 
 [^1213]: Chryseus, *[New privacy policy is completely unacceptable! · Issue #1213 · audacity/audacity](https://github.com/audacity/audacity/issues/1213)*, GitHub, 2021-07-04.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210705022725/https://github.com/audacity/audacity/issues/1213)）
 
-[^itpro]: Sabina Weston, *[Audacity privacy update sparks 'spyware' criticism](https://www.itpro.com/security/privacy/360116/audacity-privacy-update-sparks-outrage)*, IT Pro, 2021-07-06.（参照 2026-12-29）
+[^itpro]: Sabina Weston, *[Audacity privacy update sparks 'spyware' criticism](https://www.itpro.com/security/privacy/360116/audacity-privacy-update-sparks-outrage)*, IT Pro, 2021-07-06.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210706131713/https://www.itpro.com/security/privacy/360116/audacity-privacy-update-sparks-outrage)）
 
 [^1225]: lengthwave, *[Clarification of Privacy Policy · audacity/audacity · Discussion #1225](https://github.com/audacity/audacity/discussions/1225)*, GitHub, 2021-07-05.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261125041343/https://github.com/audacity/audacity/discussions/1225)）
 
 [^1353]: AudacityTeam, *[Update to Our Privacy Policy & Apology · audacity/audacity · Discussion #1353](https://github.com/audacity/audacity/discussions/1353)*, GitHub, 2021-07-22.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261223005824/https://github.com/audacity/audacity/discussions/1353)）
 
-[^303]: *[Release Audacity 3.0.3 · audacity/audacity](https://github.com/audacity/audacity/releases/tag/Audacity-3.0.3)*, GitHub, 2021-07-26.（参照 2026-12-29）
+[^303]: *[Release Audacity 3.0.3 · audacity/audacity](https://github.com/audacity/audacity/releases/tag/Audacity-3.0.3)*, GitHub, 2021-07-26.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20211102045245/https://github.com/audacity/audacity/releases/tag/Audacity-3.0.3)）
 
 [^now]: *[\[Archived\] Desktop Privacy Policy (Audacity 3)](https://www.audacityteam.org/about/desktop-privacy-notice/)*, Audacity, 2026-12-23.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230051253/https://www.audacityteam.org/legal/archive/privacy-notice-audacity-3/)）
 

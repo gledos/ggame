@@ -61,7 +61,7 @@ banner:
 >
 > +   《[🇨🇳真的没有针对少数民族文化.jpg](https://old.reddit.com/r/China_irl/comments/qiz0a0/真的没有针对少数民族文化jpg/)》, r/China_irl, 2021-10-30.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20211030151643/https://old.reddit.com/r/China_irl/comments/qiz0a0/真的没有针对少数民族文化jpg/)）
 
-[^as]: 《[全球说Talkmate-快速开口说英韩西粤沪雅思口语备考商务](https://apps.apple.com/cn/app/id959231176)》, App Store.（参照 2026-12-29）
+[^as]: 《[全球说Talkmate-快速开口说英韩西粤沪雅思口语备考商务](https://apps.apple.com/cn/app/id959231176)》, App Store.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230053657/https://apps.apple.com/cn/app/全球说talkmate-快速开口说英韩西粤沪雅思口语备考商务/id959231176)）
 
 [^9174]: 《[藏語及維吾爾語網上課程下架 聯合國教科文組織夥伴透露「要配合中國政策」](https://gongjyuhok.hk/articles/9174)》, 港語學, 2021-11-01.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20211031235832/https://gongjyuhok.hk/articles/9174)）
 
@@ -71,7 +71,7 @@ banner:
 
 [^16706]: 通音宽依, 《[语言学习网站全球说 (TalkMate) 宣布下架维、藏语课程](https://2047.name/t/16706)》, 2047论坛, 2021-11-03.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20211115071544/https://2047.name/t/16706)）
 
-[^tibrev]: *[Assimilationist China removes Tibetan, Uyghur from two online language and learning apps](https://www.tibetanreview.net/assimilationist-china-removes-tibetan-uyghur-from-two-online-language-and-learning-apps/)*, Tibetan Review, 2021-11-03.（参照 2026-12-29）
+[^tibrev]: *[Assimilationist China removes Tibetan, Uyghur from two online language and learning apps](https://www.tibetanreview.net/assimilationist-china-removes-tibetan-uyghur-from-two-online-language-and-learning-apps/)*, Tibetan Review, 2021-11-03.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20211103141712/https://www.tibetanreview.net/assimilationist-china-removes-tibetan-uyghur-from-two-online-language-and-learning-apps/)）
 
 [^3ycbP]: 《[个人主页](https://weibo.com/u/5487063021)》, 新浪微博.（参照 2026-12-29, [Archive Today](https://archive.today/2021.11.15-065820/https://weibo.com/u/5487063021 "https://archive.today/3ycbP")）附言：存档只存下空白的页面框架，看不到这句提示。
 

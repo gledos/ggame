@@ -69,7 +69,7 @@ wolai 官方的解释是「有用户公开提交了非常反动且毫无逻辑�
 >
 > +   [全国各省市烂尾楼停贷通知汇总](../research/全国各省市烂尾楼停贷通知汇总.md)：2022年7月，发布在 wolai 的文档被审查
 
-[^as]: 《[我来wolai - AI驱动的高效协作](https://apps.apple.com/cn/app/id1547972515)》, App Store.（参照 2026-12-29）附言：首次发布的日期取自 [App Store 的查询接口](https://itunes.apple.com/lookup?id=1547972515&country=cn)。
+[^as]: 《[我来wolai - AI驱动的高效协作](https://apps.apple.com/cn/app/id1547972515)》, App Store.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230053857/https://apps.apple.com/cn/app/我来wolai-ai驱动的高效协作/id1547972515)）附言：首次发布的日期取自 [App Store 的查询接口](https://itunes.apple.com/lookup?id=1547972515&country=cn)。
 
 [^3749]: m102, 《[wolai 是不是在抄 notion？](https://www.v2ex.com/t/833749)》, V2EX, 2022-02-14.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220310082828/https://www.v2ex.com/t/833749)）
 

@@ -109,7 +109,7 @@ GreatFire 的检测显示，2012年8月～2014年6月，Flickr 大多可以访�
 
 [^99107]: 丁小, 《[Flickr網疑因存敏感照片 在中國大陸遭屏蔽](https://www.secretchina.com/news/b5/2007/06/12/199107.html)》, 自由亚洲电台／看中国, 2007-06-12.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20201001101108/https://www.secretchina.com/news/b5/2007/06/12/199107.html)）
 
-[^tored]: Steven Schwankert, *[YouTube blocked in China; Flickr, Blogspot restored](https://www.infoworld.com/article/2315015/youtube-blocked-in-china-flickr-blogspot-restored.html)*, InfoWorld, 2007-10-18.（参照 2026-12-29）
+[^tored]: Steven Schwankert, *[YouTube blocked in China; Flickr, Blogspot restored](https://www.infoworld.com/article/2315015/youtube-blocked-in-china-flickr-blogspot-restored.html)*, InfoWorld, 2007-10-18.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230053507/https://www.infoworld.com/article/2315015/youtube-blocked-in-china-flickr-blogspot-restored.html)）
 
 [^72333]: 《[flickr 是不是被封掉了](https://www.flickr.com/groups/chinese/discuss/72157600321172333/)》, Flickr, 2007-06-07.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20170222080208/https://www.flickr.com/groups/chinese/discuss/72157600321172333/)）
 
@@ -121,19 +121,19 @@ GreatFire 的检测显示，2012年8月～2014年6月，Flickr 大多可以访�
 
 [^46271]: 《[图片共享网站flickr中国受阻](http://news.bbc.co.uk/chinese/simp/hi/newsid_6740000/newsid_6746200/6746271.stm)》, BBC 中文网, 2007-06-12.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20070819051608/http://news.bbc.co.uk/chinese/simp/hi/newsid_6740000/newsid_6746200/6746271.stm)）
 
-[^tered]: John Kennedy, *[China: Flickr filtered](https://globalvoices.org/2007/06/07/china-flickr-filtered/)*, Global Voices, 2007-06-07.（参照 2026-12-29）
+[^tered]: John Kennedy, *[China: Flickr filtered](https://globalvoices.org/2007/06/07/china-flickr-filtered/)*, Global Voices, 2007-06-07.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20170327015737/https://globalvoices.org/2007/06/07/china-flickr-filtered/)）
 
 [^igide]: 慢行火车™長江七號牌機器貓, 《[慢行火车™長江七號牌機器貓](http://www.douban.com/people/pluiefrigide/)》, 豆瓣.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20080213102827/http://www.douban.com:80/people/pluiefrigide/)）附言：存档的是这名用户的个人主页，里面没有这段话。
 
-[^inaju]: Juan Carlos Perez, *[Flickr investigates blocking of images in China](https://www.networkworld.com/article/820866/data-center-flickr-investigates-blocking-of-images-in-china.html)*, Network World, 2007-06-11.（参照 2026-12-29）
+[^inaju]: Juan Carlos Perez, *[Flickr investigates blocking of images in China](https://www.networkworld.com/article/820866/data-center-flickr-investigates-blocking-of-images-in-china.html)*, Network World, 2007-06-11.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230053335/https://www.networkworld.com/article/820866/data-center-flickr-investigates-blocking-of-images-in-china.html)）
 
 [^56762]: Verne Kopytoff, *[Flickr not even flickering in China / Internet photo site says service is being blocked and hopes it's only temporary](https://www.sfgate.com/business/article/Flickr-not-even-flickering-in-China-Internet-2556762.php)*, SFGate, 2007-06-09.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20201109014312/https://www.sfgate.com/business/article/Flickr-not-even-flickering-in-China-Internet-2556762.php)）
 
-[^dcore]: John Pasden, *[Flickr Blocked Hardcore](https://www.sinosplice.com/life/archives/2007/06/28/flickr-blocked-hardcore)*, Sinosplice, 2007-06-28.（参照 2026-12-29）
+[^dcore]: John Pasden, *[Flickr Blocked Hardcore](https://www.sinosplice.com/life/archives/2007/06/28/flickr-blocked-hardcore)*, Sinosplice, 2007-06-28.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20260808010501/https://www.sinosplice.com/life/archives/2007/06/28/flickr-blocked-hardcore)）
 
-[^china]: Oiwan Lam, *[Twitter, Flickr, Bing, etc. blocked in China](https://advox.globalvoices.org/2009/06/03/twitter-flickr-bing-etc-blocked-in-china/)*, Global Voices Advox, 2009-06-03.（参照 2026-12-29）
+[^china]: Oiwan Lam, *[Twitter, Flickr, Bing, etc. blocked in China](https://advox.globalvoices.org/2009/06/03/twitter-flickr-bing-etc-blocked-in-china/)*, Global Voices Advox, 2009-06-03.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20160325014045/https://advox.globalvoices.org/2009/06/03/twitter-flickr-bing-etc-blocked-in-china/)）
 
-[^pcwor]: Michael Kan, *[Flickr, OneDrive and messaging apps face disruptions in China](https://www.pcworld.com/article/2450960/flickr-onedrive-and-messaging-apps-face-disruptions-in-china.html)*, PCWorld, 2014-07-04.（参照 2026-12-29）
+[^pcwor]: Michael Kan, *[Flickr, OneDrive and messaging apps face disruptions in China](https://www.pcworld.com/article/2450960/flickr-onedrive-and-messaging-apps-face-disruptions-in-china.html)*, PCWorld, 2014-07-04.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20140705033738/http://www.pcworld.com/article/2450960/flickr-onedrive-and-messaging-apps-face-disruptions-in-china.html)）
 
 [^lickr]: *[Is https://www.flickr.com blocked in mainland China?](https://en.greatfire.org/https/www.flickr.com)*, GreatFire, 2026-10-04.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230045147/https://en.greatfire.org/https/www.flickr.com)）附言：日期是最近一次检测的时间。
 

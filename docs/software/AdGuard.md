@@ -65,7 +65,7 @@ adguard-dns.io 最近一次检测在 2026年6月，当时可以访问。同一�
 
 [^ag14]: Ekaterina Kachalova, *[Why is AdGuard not on Google Play?](https://adguard.com/en/blog/google-removes-adguard-android-app-google-play.html)*, AdGuard Blog, 2023-08-17.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230045453/https://adguard.com/en/blog/adguard-google-play-removal.html)）
 
-[^home]: *[GitHub - AdguardTeam/AdGuardHome: Network-wide ads & trackers blocking DNS server](https://github.com/AdguardTeam/AdGuardHome)*, GitHub.（参照 2026-12-30）
+[^home]: *[GitHub - AdguardTeam/AdGuardHome: Network-wide ads & trackers blocking DNS server](https://github.com/AdguardTeam/AdGuardHome)*, GitHub.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261228120106/https://github.com/AdguardTeam/AdGuardHome)）
 
 [^mag]: Daria Magdik, *[Google Removes Adguard App From Google Play](https://adguard.com/en/blog/google-removes-adguard-android-app-google-play.html)*, AdGuard Blog, 2014-11-26.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20200501183519/https://adguard.com/en/blog/google-removes-adguard-android-app-google-play.html)）附言：同一网址在 2023 年换成了另一篇文章。
 

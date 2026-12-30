@@ -103,7 +103,7 @@ GitHub 主页在 2021年1月12日 早上显示有 23 个仓库，[^hcd_fmzt_d] �
 
 [^c51116]: ShirosakiMieru, 《[我是FuckMZT的作者，希望您能删除此仓库 Pull Request #1 · ZenithNUC/FuckMinZhengTong](https://github.com/ZenithNUC/FuckMinZhengTong/pull/1)》, GitHub, 2021-01-14.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220422051116/https://github.com/ZenithNUC/FuckMinZhengTong/pull/1)）
 
-[^now]: *[ShirosakiMieru Repositories](https://github.com/ShirosakiMieru?tab=repositories)*, GitHub.（参照 2026-12-29）
+[^now]: *[ShirosakiMieru Repositories](https://github.com/ShirosakiMieru?tab=repositories)*, GitHub.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230043119/https://github.com/ShirosakiMieru?tab=repositories)）
 
 [^mde]: 程序员的那些事, 《[程序员中的败类！“健康码演示”App开发者被抓](https://www.mdeditor.tw/pl/g60J)》, MdEditor, 2021-01-16.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210116115426/https://www.mdeditor.tw/pl/g60J)）附言：这是转载页，日期是转载的日期。
 

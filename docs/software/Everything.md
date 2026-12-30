@@ -74,11 +74,11 @@ WinDealer 是木马的名称，使用它的是黑客组织 LuoYu（蠃鱼），�
 相关讨论似乎受到了限制，绿盟科技的文章发表后也很快被删除。
 9月16日 清晨，有人在 V2EX 贴出文章的链接，当天下午，KomeijiSatori 回复说「被删了」。[^878475]
 
-[^logo]: *[voidtools](https://www.voidtools.com/)*.（参照 2026-12-30）
+[^logo]: *[voidtools](https://www.voidtools.com/)*.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261223082059/https://www.voidtools.com/)）
 
-[^vth]: *[Changes.txt](https://www.voidtools.com/Changes.txt)*, voidtools.（参照 2026-12-30）
+[^vth]: *[Changes.txt](https://www.voidtools.com/Changes.txt)*, voidtools.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261222193305/http://www.voidtools.com/Changes.txt)）
 
-[^about]: *[Everything](https://www.voidtools.com/support/everything/)*, voidtools.（参照 2026-12-30）
+[^about]: *[Everything](https://www.voidtools.com/support/everything/)*, voidtools.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261218053459/https://www.voidtools.com/support/everything/)）
 
 [^878475]: KomeijiSatori, 《[Everything 更新服务疑被劫持](https://www.v2ex.com/t/878475)》, V2EX, 2022-09-07.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220917045453/https://www.v2ex.com/t/878475)）附言：[9月8日 的快照](https://web.archive.org/web/20220908114128/https://v2ex.com/t/878475) 里还没有 9月16日 的回复。
 
@@ -86,6 +86,6 @@ WinDealer 是木马的名称，使用它的是黑客组织 LuoYu（蠃鱼），�
 
 [^b2irp]: NS-CERT, 《[【安全事件】针对Everything更新劫持的APT攻击事件解析](https://mp.weixin.qq.com/s/30xXiia0USjyWeFv9Dvxmg)》, 微信公众号/绿盟科技CERT, 2022-09-14.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220914144648/https://mp.weixin.qq.com/s/30xXiia0USjyWeFv9Dvxmg), [Archive Today](https://archive.today/2022.09.14-145219/https://mp.weixin.qq.com/s/30xXiia0USjyWeFv9Dvxmg "https://archive.ph/b2irp")）附言：通告编号 NS-2022-0026。
 
-[^sl]: GReAT, *[WinDealer dealing on the side](https://securelist.com/windealer-dealing-on-the-side/105946/)*, Securelist, 2022-06-02.（参照 2026-12-30）
+[^sl]: GReAT, *[WinDealer dealing on the side](https://securelist.com/windealer-dealing-on-the-side/105946/)*, Securelist, 2022-06-02.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220602100321/https://securelist.com/windealer-dealing-on-the-side/105946/)）
 
-[^itw]: 羅正漢, 《[中國駭客組織散布WinDealer惡意軟體有新手法，已具旁觀者攻擊手法能力](https://www.ithome.com.tw/news/151348)》, iThome, 2022-06-09.（参照 2026-12-30）
+[^itw]: 羅正漢, 《[中國駭客組織散布WinDealer惡意軟體有新手法，已具旁觀者攻擊手法能力](https://www.ithome.com.tw/news/151348)》, iThome, 2022-06-09.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230054453/https://www.ithome.com.tw/news/151348)）

@@ -79,13 +79,13 @@ React 团队成员 Dan Abramov（gaearon）回应说，团队支持向乌克兰�
 
 [^logo]: 《[File:React Logo SVG.svg](https://commons.wikimedia.org/wiki/File:React_Logo_SVG.svg)》, Wikimedia Commons.（参照 2026-12-29）
 
-[^rfnd]: Matt Carroll, *[The React Foundation: A New Home for React Hosted by the Linux Foundation](https://react.dev/blog/2026/02/24/the-react-foundation)*, React, 2026-02-24.（参照 2026-12-29）
+[^rfnd]: Matt Carroll, *[The React Foundation: A New Home for React Hosted by the Linux Foundation](https://react.dev/blog/2026/02/24/the-react-foundation)*, React, 2026-02-24.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20260224212306/https://react.dev/blog/2026/02/24/the-react-foundation)）
 
 [^reactjs]: *[React – A JavaScript library for building user interfaces](https://reactjs.org/)*, React.（参照 2022-03-03, [Internet Archive](https://web.archive.org/web/20220303012436/https://reactjs.org/)）
 
-[^vice]: Joseph Cox, *[Facebook Github Repo Spammed with Messages Supporting Russia](https://www.vice.com/en/article/facebook-github-react-ukraine-russia-messages/)*, VICE, 2022-03-03.（参照 2026-12-29）
+[^vice]: Joseph Cox, *[Facebook Github Repo Spammed with Messages Supporting Russia](https://www.vice.com/en/article/facebook-github-react-ukraine-russia-messages/)*, VICE, 2022-03-03.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20250428032420/https://www.vice.com/en/article/facebook-github-react-ukraine-russia-messages/)）
 
-[^4397]: dmitryvinn-fb, *[docs: Adding Social Banner in Support of Ukraine by dmitryvinn-fb · Pull Request #4397 · reactjs/react.dev](https://github.com/reactjs/react.dev/pull/4397)*, GitHub, 2022-03-02.（参照 2026-12-29）
+[^4397]: dmitryvinn-fb, *[docs: Adding Social Banner in Support of Ukraine by dmitryvinn-fb · Pull Request #4397 · reactjs/react.dev](https://github.com/reactjs/react.dev/pull/4397)*, GitHub, 2022-03-02.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230054556/https://github.com/reactjs/react.dev/pull/4397)）
 
 [^issues]: *[Issues · reactjs/reactjs.org](https://github.com/reactjs/reactjs.org/issues)*, GitHub.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220303101922/https://github.com/reactjs/reactjs.org/issues)）
 
@@ -103,4 +103,4 @@ React 团队成员 Dan Abramov（gaearon）回应说，团队支持向乌克兰�
 
 [^4440]: drinkjava2, 《[This community can close. 这个社区可以洗洗睡了，Meta要介入政治却拒绝社区讨论政治 · Issue #4440 · reactjs/react.dev](https://github.com/reactjs/react.dev/issues/4440)》, GitHub, 2022-03-08.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230050033/https://github.com/reactjs/react.dev/issues/4440)）
 
-[^6595]: mattcarrollcode, *[Add React Conf banner by mattcarrollcode · Pull Request #6595 · reactjs/react.dev](https://github.com/reactjs/react.dev/pull/6595)*, GitHub, 2024-02-01.（参照 2026-12-29）
+[^6595]: mattcarrollcode, *[Add React Conf banner by mattcarrollcode · Pull Request #6595 · reactjs/react.dev](https://github.com/reactjs/react.dev/pull/6595)*, GitHub, 2024-02-01.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230054539/https://github.com/reactjs/react.dev/pull/6595)）

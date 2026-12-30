@@ -62,13 +62,13 @@ Share 是 Android 平台的第三方新浪微博客户端，支持转发、评�
 >
 > +   WinterIsComing, 《[share微博客户端宣布关停下架](https://www.solidot.org/story?sid=68243)》, 奇客Solidot, 2021-07-09.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210710031421/https://www.solidot.org/story?sid=68243)）
 
-[^52260]: 克莱德, 《[官方客户端改版不好用？这款第三方客户端让你清爽刷微博：Share](https://sspai.com/post/52260)》, 少数派, 2019-01-04.（参照 2026-12-29）
+[^52260]: 克莱德, 《[官方客户端改版不好用？这款第三方客户端让你清爽刷微博：Share](https://sspai.com/post/52260)》, 少数派, 2019-01-04.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220826134832/https://sspai.com/post/52260)）
 
-[^Xvs5m]: IT之家, 《[被微博官方起诉索赔1000万 第三方微博App VVebo宣布下架](https://tech.ifeng.com/c/8JNROqXvs5m)》, 凤凰网, 2022-09-17.（参照 2026-12-29）
+[^Xvs5m]: IT之家, 《[被微博官方起诉索赔1000万 第三方微博App VVebo宣布下架](https://tech.ifeng.com/c/8JNROqXvs5m)》, 凤凰网, 2022-09-17.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230053620/https://tech.ifeng.com/c/8JNROqXvs5m)）
 
 [^sohu]: 三言财经, 《[微博第三方客户端Share App停止支持并下架](https://www.sohu.com/a/476531700_100117963)》, 搜狐, 2021-07-09.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210710031517/https://www.sohu.com/a/476531700_100117963)）
 
-[^17615]: 韩崇, 《[简洁又精致，这款 App 让你和烦人的微博广告说再见](https://www.ifanr.com/app/917615)》, 爱范儿, 2018-08-12.（参照 2026-12-29）
+[^17615]: 韩崇, 《[简洁又精致，这款 App 让你和烦人的微博广告说再见](https://www.ifanr.com/app/917615)》, 爱范儿, 2018-08-12.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20180812103743/https://www.ifanr.com/app/917615)）
 
 [^ts9HR]: 《[#share微博客户端关停#](https://s.weibo.com/weibo?q=%23share微博客户端关停%23)》, 微博搜索, 2021-07-09.（参照 2026-12-29, [Archive Today](https://archive.today/2021.07.10-033931/https://s.weibo.com/weibo?q=%2523share%E5%BE%AE%E5%8D%9A%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%85%B3%E5%81%9C%2523 "https://archive.today/ts9HR")）
 
@@ -76,4 +76,4 @@ Share 是 Android 平台的第三方新浪微博客户端，支持转发、评�
 
 [^90413]: mikiko, 《[大家有没有推荐的安卓的第三方微博客户端](https://www.v2ex.com/t/790413)》, V2EX, 2021-07-19.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210924203015/https://www.v2ex.com/t/790413)）
 
-[^79299]: 化学心情下2, 《[Mac 上的第三方微博客户端，Maipo 更新 4.1 版本](https://sspai.com/post/79299)》, 少数派, 2023-04-14.（参照 2026-12-29）
+[^79299]: 化学心情下2, 《[Mac 上的第三方微博客户端，Maipo 更新 4.1 版本](https://sspai.com/post/79299)》, 少数派, 2023-04-14.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20230414095743/https://sspai.com/post/79299)）

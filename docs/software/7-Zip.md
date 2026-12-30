@@ -65,11 +65,11 @@ IT之家发邮件询问百度网址安全中心，截至发稿没有收到回复
 >
 > +   [Notepad++](notepad_plus_plus.md)：另一款官网被封锁的 Windows 软件，下载页曾被大陆的浏览器屏蔽。
 
-[^logo]: *[7ziplogo.png](https://www.7-zip.org/7ziplogo.png)*, 7-Zip.（参照 2026-12-30）
+[^logo]: *[7ziplogo.png](https://www.7-zip.org/7ziplogo.png)*, 7-Zip.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20041204200043/http://www.7-zip.org:80/7ziplogo.png)）
 
-[^hist]: *[history.txt](https://www.7-zip.org/history.txt)*, 7-Zip.（参照 2026-12-30）
+[^hist]: *[history.txt](https://www.7-zip.org/history.txt)*, 7-Zip.（参照 2026-12-30, [Archive Today](https://archive.today/2017.12.11-060335/http://www.7-zip.org/history.txt "https://archive.today/FNyZi")）
 
-[^s7]: *[7-Zip](https://www.7-zip.org/)*.（参照 2026-12-30）
+[^s7]: *[7-Zip](https://www.7-zip.org/)*.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261107142300/https://www.7-zip.org/)）
 
 [^gf]: *[Is https://www.7-zip.org blocked in mainland China?](https://en.greatfire.org/https/www.7-zip.org)*, GreatFire, 2026-12-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230045447/https://en.greatfire.org/https/www.7-zip.org)）
 
