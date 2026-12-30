@@ -1,7 +1,7 @@
 ---
 title: 软件
 description: "按软件名称查找应用的地区版本、功能变动、商店上架情况与用户记录，收录 7-Zip、AdGuard、Audacity 等软件。"
-date: "2026-12-22T11:16:15"
+date: "2026-12-30T11:59:00"
 dateCreated: "2021-08-12T21:09:06"
 exclude_from_blog: true
 icon: material/apps
@@ -44,12 +44,17 @@ Apple 在通知里称，下架是因为应用含有「在中国不合法的内�
 
 ### Via 浏览器
 
-2023年9月4日，Via 浏览器更新了隐私政策，「收集、使用您的相关个人信息而无需征求您的授权同意」，而前提仅仅是履行法律法规规定、国家安全这样的大范围情况。[^86655]
+2023年9月4日，Via 浏览器更新了隐私政策，列出 9 种情形，称在这些情形中「可能会收集、使用您的相关个人信息而无需征求您的授权同意」，其中有履行法律法规规定的义务，与国家安全、国防安全直接相关，以及与刑事侦查、起诉直接相关等。[^86655]
+2025年2月26日 更新的版本仍有这些情形。[^olicy]
 
-[^86655]: 20160409, 《[Via 浏览器也在收集、分享和国家安全相关的信息了](https://web.archive.org/web/20231030122147/https://www.v2ex.com/t/986655)》, V2EX, 2023-10-30. (参照 2023-10-31).
+[^86655]: 20160409, 《[Via 浏览器也在收集、分享和国家安全相关的信息了](https://www.v2ex.com/t/986655)》, V2EX, 2023-10-30.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20231030122147/https://www.v2ex.com/t/986655)）
+
+[^olicy]: 《[Via 隐私政策](https://viayoo.com/zh-cn/docs/privacy-policy.html)》, Via, 2025-02-26.（参照 2026-12-29）
 
 ### 小天才电话手表
 
-2024年5月21日，中新经纬报导了小天才电话手表 App 的敏感词问题。「我是你妈」「一天3次」「晚上做」等常用话语都被屏蔽了。[^93018]
+2024年5月，有家长反映，用小天才电话手表 App 和孩子聊天时，「我是你妈」「打断你腿」等话发不出去，系统提示「该消息可能含有不适宜内容」。
+回答咳嗽药一天喝几次的「一天三次」，安排孩子写作业的「晚上做」，也被拦截。
+5月20日，客服对中新经纬说，系统会过滤涉黄、涉暴和有隐藏含义的内容，也有人工审核，最近加强了限制。[^93018]
 
-[^93018]: 闫淑鑫, 《[“我是你妈”不能发，小天才回应！](https://web.archive.org/web/20240521093119/https://www.jwview.com/jingwei/html/05-21/593018.shtml)》, 中新经纬, 2024-05-21. (参照 2024-05-24). [中国数字时代](https://web.archive.org/web/20240523170716/https://chinadigitaltimes.net/chinese/708158.html).
+[^93018]: 闫淑鑫, 《[“我是你妈”不能发，小天才回应！](https://www.jwview.com/jingwei/html/05-21/593018.shtml)》, 中新经纬, 2024-05-21.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20240521093119/https://www.jwview.com/jingwei/html/05-21/593018.shtml)）转载：[中国数字时代](https://chinadigitaltimes.net/chinese/708158.html)（[Internet Archive](https://web.archive.org/web/20240523170716/https://chinadigitaltimes.net/chinese/708158.html)）
