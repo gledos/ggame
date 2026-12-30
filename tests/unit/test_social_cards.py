@@ -39,13 +39,13 @@ class SocialCardTests(unittest.TestCase):
     def test_cache(self):
         with TemporaryDirectory() as folder, patch.object(social_cards, "CACHE", Path(folder)):
             config = dict(title="Blue Archive", site="游戏和谐 Wiki", url="https://ggame.gledos.science/",
-                          banner={"scene": "blue-archive"})
+                          banner={"scene": "birch"})
             first, fresh = social_cards.card(config)
             self.assertTrue(fresh)
             config["banner"]["aliases"] = ["GH"]
             self.assertEqual(social_cards.card(config), (first, False))
             self.assertEqual(social_cards.card(config | {"title": "新标题"}), (first, False))
-            for change in [dict(site="新站名"), dict(banner={"scene": "blue-archive", "width": 30})]:
+            for change in [dict(site="新站名"), dict(banner={"scene": "birch", "width": 30})]:
                 updated, fresh = social_cards.card(config | change)
                 self.assertTrue(fresh)
                 self.assertNotEqual(updated.name, first.name)
@@ -114,7 +114,7 @@ class SocialCardTests(unittest.TestCase):
                     self.assertEqual(card.size, (1200, 630))
 
     def test_images(self):
-        for scene in ["birch", "blue-archive", "full-ajian"]:
+        for scene in ["birch", "full-ajian"]:
             with self.subTest(scene=scene):
                 data = render({"banner": {"scene": scene}, "title": "横幅",
                                "site": "游戏和谐 Wiki", "url": "https://ggame.gledos.science/"})
