@@ -1,7 +1,7 @@
 ---
 title: hololive
 description: "COVER 旗下的虚拟主播团体。2020年9月，赤井心和桐生可可在直播中把台湾与各国并列，哔哩哔哩封锁两人的直播间，COVER 停止两人活动三周。同年 11 月，COVER 宣布 hololive 中国全员毕业。"
-date: "2026-12-30T19:10:50"
+date: "2026-12-30T19:48:14"
 search_aliases: [ホロライブ, hololive production, COVER, カバー株式会社, 木口]
 tags:
   - youtuber
@@ -31,11 +31,11 @@ dateCreated: "2021-03-18T10:33:47"
 >
 > </div>
 
-hololive 是日本公司 COVER 旗下的虚拟主播团体，2018年6月 成立。[^mpany]
+hololive 是日本公司 COVER 旗下的虚拟主播团体，以经营虚拟 YouTuber 为主业，2018年6月 成立。[^mpany]
 hololive production 是 hololive、男性团体 HOLOSTARS 和音乐厂牌 INNK Music 的总称，2019年12月2日 统一使用。[^30268]
 2019年1月，COVER 与哔哩哔哩签约，为 14 名成员和官方账号开设共 15 个频道，同步转播 YouTube 上的直播。[^ibili] 同年又成立面向大陆的「hololive 中国」。[^mbers]
 
-2020年9月，两名成员在直播中把台湾与各国并列，哔哩哔哩封锁了她们的直播间，COVER 停止两人活动三周。
+2020年9月，两名成员在直播中把台湾与各国并列，引发争议。知乎的提问称之为「不当言论」，[^88674] NGA 的帖子称之为「不当言行」。[^08046] 哔哩哔哩封锁了她们的直播间，COVER 停止两人活动三周。
 同年 11 月，COVER 宣布 hololive 中国全员毕业。
 
 ## 直播中把台湾与各国并列
@@ -52,7 +52,7 @@ hololive production 是 hololive、男性团体 HOLOSTARS 和音乐厂牌 INNK M
 次日早晨，<ruby>桐生可可<rt>桐生ココ</rt></ruby> 在节目《早安可可》里展示了自己的后台统计图，台湾占 4.7%，同样排第三。[^21893][^gsan1]
 人民日报海外网综合台湾媒体的报道说，赤井心的直播画面中出现了「青天白日满地红」旗。[^05a21] 台湾频道「志祺七七」在勘误里说，赤井心只是口头念出数据，旗帜是粉丝备份影片时加上的。[^pSk5k]
 
-哔哩哔哩删除了两段直播的录像，封锁了两人的直播间。[^press][^21893] 据「1zhang-san」记录，赤井心的直播间被永久封禁，桐生可可的先封一个月，后来也改为永久。[^gsan1]
+哔哩哔哩删除了两段直播的录像，封锁了两人的直播间。[^press][^21893] 据「1zhang-san」记录，赤井心的直播间被永久封禁，桐生可可的先封一个月，后来也改为永久。[^gsan1] 哔哩哔哩用户「海马sensei」则记录，两人的直播间都是封禁一个月。[^53331]
 哔哩哔哩用户「戌神沁音单推人」写道，除 hololive 中国以外，全社在哔哩哔哩的直播和转播都被取消。
 9月25日 晚，桐生可可照常开播，有大陆观众到评论区要求说明，评论区发生争执，直播随后改为只限会员观看。[^38484]
 
@@ -115,6 +115,8 @@ COVER 社长谷乡元昭 11月16日 发文致歉，说公司刚增加员工来�
 
 <span id="2021年7月1日桐生可可毕业"></span>
 
+桐生可可从 2019年12月28日 开始在 YouTube 活动，自称是对人类文化感兴趣、从异世界来到日本留学语言的幼龙，注重仁义和任侠，充满正义感，全神贯注地维持人类的形态。[^gsan1]
+
 据品葱用户整理，2021年3月7日，桐生可可在直播中说，公司制定了新规，禁止旗下艺人开黑色幽默一类的玩笑，赤井心的多部影片因此下架。[^24553]
 
 2021年6月9日，COVER 宣布桐生可可将在 7月1日 毕业，说经过多次协商，决定尊重本人的意愿。[^0609d][^16219]
@@ -150,7 +152,7 @@ COVER 社长谷乡元昭 11月16日 发文致歉，说公司刚增加员工来�
 
 <span id="hololive-旗下-vtuber-接到了-diablo-immortal-的广告"></span>
 
-2021年6月13日，<ruby>狮白牡丹<rt>獅白ぼたん</rt></ruby> 受邀直播 [暗黑破坏神：不朽](../game/暗黑破坏神不朽.md) 的 α 测试版，视频简介写明得到动视暴雪日本公司的同意。[^DI_AD] 这款游戏的版权由暴雪和网易共有，[^DI_Rights] 有品葱用户说，这是网易的广告。[^33009]
+2021年6月13日，<ruby>狮白牡丹<rt>獅白ぼたん</rt></ruby> 为 [暗黑破坏神：不朽](../game/暗黑破坏神不朽.md) 做了广告，受邀直播游戏的 α 测试版。视频简介写明得到动视暴雪日本公司的同意。[^DI_AD] 这款游戏的版权由暴雪和网易共有，[^DI_Rights] 有品葱用户说，这是网易的广告。[^33009]
 视频简介里附有 COVER 的通告：有人故意诱导艺人说出敏感言论，公司因此设置了屏蔽词；艺人即使说出这类言论，也没有政治或社会意图。[^DI_AD]
 
 ## 恢复在哔哩哔哩的活动
@@ -199,10 +201,9 @@ COVER 社长谷乡元昭 11月16日 发文致歉，说公司刚增加员工来�
 
 <span id="懒人包"></span><span id="未分类"></span>
 
-> [!abstract]- 事件经过的整理（7）
+> [!abstract]- 事件经过的整理（6）
 >
 > +   [hololive production - 维基百科，自由的百科全书](https://web.archive.org/web/20201023030302/https://zh.wikipedia.org/zh-hans/Hololive_production)
-> +   [『9.25桐生可可炎上事件』相关事件个人记录（至10月04日） - 哔哩哔哩](https://archive.is/ZZZGV "https://www.bilibili.com/read/cv7853331")
 > +   [白上吹雪炎上事件 - 哔哩哔哩](https://archive.is/mDORP "https://www.bilibili.com/read/cv7862757")
 > +   [星川莎拉“口嗨”事件 - 哔哩哔哩](https://archive.is/ypO3O "https://www.bilibili.com/read/cv7862820")
 > +   [9.27 hololive “阴阳公告”事件 - 哔哩哔哩](https://archive.is/I9ae6 "https://www.bilibili.com/read/cv7816359")
@@ -259,6 +260,10 @@ COVER 社长谷乡元昭 11月16日 发文致歉，说公司刚增加员工来�
 
 [^mbers]: 歪力, 《[Cover宣布「hololive中國」多名成員畢業](https://www.4gamers.com.tw/news/detail/45551/cover-dismiss-hololive-cn-group-members)》, 4Gamers 官方網站, 2020-11-12.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201112104704/https://www.4gamers.com.tw/news/detail/45551/cover-dismiss-hololive-cn-group-members)）
 
+[^88674]: 《[如何看待Hololive所属Vtuber桐生可可发表不当言论及其造成的影响?](https://www.zhihu.com/question/422888674)》, 知乎.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20200930070253/https://www.zhihu.com/question/422888674), [Archive Today](https://archive.today/LHUxp)）
+
+[^08046]: 《[\[集中讨论\]hololive关于赤井心、桐生可可直播不当言行的处罚公告](https://ngabbs.com/read.php?tid=23508046)》, NGA玩家社区／Vtuber综合讨论区, 2020-09-27.（参照 2026-12-30, [Archive Today](https://archive.today/1Z0JI)）
+
 [^64691]: Kim Morrissy, *[Cover Corp Addresses Discrepancy in Chinese Statement Regarding Virtual YouTubers Akai Haato, Kiryu Coco](https://www.animenewsnetwork.com/interest/2020-09-30/cover-corp-addresses-discrepancy-in-chinese-statement-regarding-virtual-youtubers-akai-haato-kiryu-coco/.164691)*, Anime News Network, 2020-09-30.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201011060927/https://www.animenewsnetwork.com/interest/2020-09-30/cover-corp-addresses-discrepancy-in-chinese-statement-regarding-virtual-youtubers-akai-haato-kiryu-coco/.164691)）
 
 [^gsan1]: 1zhang-san, 《[9.25桐生可可与Hololive炎上事件](https://github.com/1zhang-san/1)》, GitHub.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201023033426/https://github.com/1zhang-san/1)）
@@ -279,9 +284,9 @@ COVER 社长谷乡元昭 11月16日 发文致歉，说公司刚增加员工来�
 
 [^press]: 《[日虚拟主播 赞台“上位之国” 母公司禁播3周并道歉](https://www.chinapress.com.my/20200930/日虚拟主播-赞台上位之国-母公司禁播3周并道/)》, 中國報, 2020-09-30.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20200930070623/https://www.chinapress.com.my/20200930/日虚拟主播-赞台上位之国-母公司禁播3周并道/)）
 
-[^74356]: 《[\[集中讨论\]桐生可可直播间被封](https://nga.178.com/read.php?tid=23474356)》, NGA玩家社区／Vtuber综合讨论区, 2020-09-25.（参照 2026-12-30, [Archive Today](https://archive.today/xQAj2)）
+[^53331]: 海马sensei, 《[『9.25桐生可可炎上事件』相关事件个人记录（至10月04日）](https://www.bilibili.com/read/cv7853331)》, 哔哩哔哩, 2020-10-06.（参照 2026-12-30, [Archive Today](https://archive.today/ZZZGV)）
 
-[^08046]: 《[\[集中讨论\]hololive关于赤井心、桐生可可直播不当言行的处罚公告](https://ngabbs.com/read.php?tid=23508046)》, NGA玩家社区／Vtuber综合讨论区, 2020-09-27.（参照 2026-12-30, [Archive Today](https://archive.today/1Z0JI)）
+[^74356]: 《[\[集中讨论\]桐生可可直播间被封](https://nga.178.com/read.php?tid=23474356)》, NGA玩家社区／Vtuber综合讨论区, 2020-09-25.（参照 2026-12-30, [Archive Today](https://archive.today/xQAj2)）
 
 [^91681]: カバー株式会社, 「[【お知らせ】弊社所属タレントの配信内の一部言動に対する問題につきまして](https://twitter.com/cover_corp/status/1310182796862791681)」, Twitter, 2020-09-27.（参照 2026-12-30, [Archive Today](https://archive.today/OVaUW)）
 
@@ -298,8 +303,6 @@ COVER 社长谷乡元昭 11月16日 发文致歉，说公司刚增加员工来�
 [^99999]: 雀司特, 《[hololive為先前聲明造成混亂致歉，強調一切為了旗下藝人安全](https://game.udn.com/game/story/12982/4899999)》, udn遊戲角落, 2020-09-30.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20200930071800/https://game.udn.com/game/story/12982/4899999)）
 
 [^80060]: 高橋史弥, 《[「一つの中国原則を支持」VTuber所属事務所の声明、日中で批判が寄せられる。台湾めぐる「踏み絵」は過去にも...](https://www.huffingtonpost.jp/entry/story_jp_5f718670c5b61af20e780060)》, ハフポスト, 2020-09-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201011135327/https://www.huffingtonpost.jp/entry/story_jp_5f718670c5b61af20e780060)）
-
-[^88674]: 《[如何看待Hololive所属Vtuber桐生可可发表不当言论及其造成的影响?](https://www.zhihu.com/question/422888674)》, 知乎.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20200930070253/https://www.zhihu.com/question/422888674), [Archive Today](https://archive.today/LHUxp)）
 
 [^01424]: glassmoon (天遙), 《[【情報】對岸論壇正在推特大量公佈桐生可可的私人訊息](https://forum.gamer.com.tw/C.php?bsn=60608&snA=1424)》, 巴哈姆特電玩資訊站／虛擬 Youtuber（Vtuber） 哈啦板, 2020-09-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201001090133/https://forum.gamer.com.tw/C.php?bsn=60608&snA=1424)）附言：2020-09-30 最后编辑。
 
