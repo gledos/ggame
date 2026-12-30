@@ -11,6 +11,7 @@ uv run scripts/banners/find.py commons 关键词              维基共享资源
 uv run scripts/banners/find.py appstore 应用名             App Store 图标和宣传图
 以上都可加 --sheet 图.jpg --limit 12。看中后按打印的网址下载：
 uv run scripts/banners/find.py get 网址 场景名 hero        存进 ggame-media/sources/ggame/banner/场景名/
+uv run scripts/banners/find.py page 网址 文件              存下网页源码，用来找图片网址
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -20,14 +21,18 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 import time
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import Request, urlopen
 
-from PIL import Image, ImageDraw, UnidentifiedImageError
+from PIL import Image, ImageDraw
 
 from turns import turn
+
+sys.path.append(str(Path(__file__).resolve().parents[1] / "archive"))
+import ia_queue  # noqa: E402
 
 MAIN = Path(subprocess.check_output(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
                                     cwd=Path(__file__).parent, text=True).strip()).parent
@@ -36,10 +41,29 @@ AGENT = "banner-image-finder/1.0"  # 如实标明是程序，Wikimedia 会拦冒
 LIMIT = 40 * 1024 * 1024
 
 
+def archived(request):
+    """Internet Archive 和存档脚本共用一个队列。找图可以换来源，正在暂停就直接退出，不占着队。"""
+    with ia_queue._state() as state:
+        until = state.get("until", 0)
+    if until > time.time():
+        raise SystemExit(f"Internet Archive 限流，停到 {time.strftime('%H:%M', time.localtime(until))}。先换别的来源，不要直连")
+    with ia_queue.turn(request.full_url):
+        try:
+            with urlopen(request, timeout=60) as response:
+                return response.read(LIMIT + 1)
+        except HTTPError as error:
+            if error.code == 429:
+                ia_queue.pause(error.headers.get("Retry-After"))
+                raise SystemExit("Internet Archive 返回 429，已让所有会话暂停。先换别的来源") from None
+            raise
+
+
 def fetch(url, data=None):
     headers = {"User-Agent": AGENT, **({"Content-Type": "application/json"} if data else {})}
     request = Request(url, data=data and json.dumps(data).encode(), headers=headers)
     host = urlsplit(url).hostname
+    if ia_queue.is_ia(url):
+        return archived(request)
     # Wikimedia 限得最严，接口一次只放一个请求。等待时不让位，被限流后所有会话一起停
     with turn(host, *((1, 1) if host == "commons.wikimedia.org" else (2, .5) if host.endswith("wikimedia.org") else (6, 0))):
         for wait in (5, 40, None):
@@ -116,7 +140,7 @@ def tmdb(term, kind, limit):
         term = found[0]
     pages = ["images/backdrops"] if kind != "logo" else [f"images/logos?image_language={n}" for n in ("zh", "ja", "en")]
     if kind == "grid":
-        pages = ["images/posters?image_language=zh", "images/posters"]
+        pages = [f"images/posters?image_language={n}" for n in ("zh", "xx", "en")]  # xx 是去掉文字的海报
     rows = []
     for page in pages:
         url = f"https://www.themoviedb.org/{term}/{page}"
@@ -160,7 +184,7 @@ def thumb(row):
     small = row[3] if len(row) > 3 else url if url.endswith(".svg") else url.replace("/t/p/original/", "/t/p/w500/")
     try:
         image = Image.open(BytesIO(fetch(small))).convert("RGBA")
-    except (URLError, UnidentifiedImageError, ValueError, TimeoutError):
+    except (OSError, ValueError):  # 下载失败、图片不完整
         return None
     size = image.size
     image.thumbnail((400, 190), Image.Resampling.LANCZOS)
@@ -169,13 +193,15 @@ def thumb(row):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("site", choices=["steam", "sgdb", "tmdb", "commons", "appstore", "get"])
+    parser.add_argument("site", choices=["steam", "sgdb", "tmdb", "commons", "appstore", "get", "page"])
     parser.add_argument("term")
     parser.add_argument("rest", nargs="*")
     parser.add_argument("--type", choices=["hero", "logo", "grid"])
     parser.add_argument("--limit", type=int, default=12)
     parser.add_argument("--sheet", type=Path)
     args = parser.parse_args()
+    if args.site == "page":
+        return print(Path(args.rest[0]).write_bytes(fetch(args.term)), "字节")
     if args.site == "get":
         scene, name = args.rest
         if not re.fullmatch(r"[a-z0-9-]+", scene) or not re.fullmatch(r"[\w-]+", name):
@@ -187,7 +213,7 @@ def main():
         else:
             with Image.open(BytesIO(data)) as image:
                 image.verify()
-                suffix = {"JPEG": ".jpg", "PNG": ".png", "WEBP": ".webp", "AVIF": ".avif", "GIF": ".gif"}[image.format]
+                suffix = {"JPEG": ".jpg", "MPO": ".jpg", "PNG": ".png", "WEBP": ".webp", "AVIF": ".avif", "GIF": ".gif"}[image.format]
                 print(image.format, image.size)
         dest = SOURCES / scene / (name + suffix)
         dest.parent.mkdir(parents=True, exist_ok=True)
