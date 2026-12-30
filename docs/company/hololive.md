@@ -1,7 +1,7 @@
 ---
 title: hololive
-description: "COVER 旗下的虚拟主播团体。2020年9月，赤井心和桐生可可在直播中把台湾与各国并列，哔哩哔哩封锁两人的直播间，COVER 停止两人活动三周。两个月后，COVER 宣布 hololive 中国全员毕业。"
-date: "2026-12-30T18:40:37"
+description: "COVER 旗下的虚拟主播团体。2020年9月，赤井心和桐生可可在直播中把台湾与各国并列，哔哩哔哩封锁两人的直播间，COVER 停止两人活动三周。同年 11 月，COVER 宣布 hololive 中国全员毕业。"
+date: "2026-12-30T19:10:50"
 search_aliases: [ホロライブ, hololive production, COVER, カバー株式会社, 木口]
 tags:
   - youtuber
@@ -31,11 +31,12 @@ dateCreated: "2021-03-18T10:33:47"
 >
 > </div>
 
-hololive 是日本公司 COVER 旗下的虚拟主播团体，2018 年成立。[^mpany]
+hololive 是日本公司 COVER 旗下的虚拟主播团体，2018年6月 成立。[^mpany]
+hololive production 是 hololive、男性团体 HOLOSTARS 和音乐厂牌 INNK Music 的总称，2019年12月2日 统一使用。[^30268]
 2019年1月，COVER 与哔哩哔哩签约，为 14 名成员和官方账号开设共 15 个频道，同步转播 YouTube 上的直播。[^ibili] 同年又成立面向大陆的「hololive 中国」。[^mbers]
 
 2020年9月，两名成员在直播中把台湾与各国并列，哔哩哔哩封锁了她们的直播间，COVER 停止两人活动三周。
-两个月后，COVER 宣布 hololive 中国全员毕业。
+同年 11 月，COVER 宣布 hololive 中国全员毕业。
 
 ## 直播中把台湾与各国并列
 
@@ -45,7 +46,7 @@ hololive 是日本公司 COVER 旗下的虚拟主播团体，2018 年成立。[^
 >
 > YouTube 的后台统计把台湾和中国分别列出。[^64691] 网友「1zhang-san」解释，英文版的栏目名是「Top countries」，日文版译成「上位の国」。[^gsan1] 知乎专栏「情报姬」说，中文版写作「国家/地区」。[^08924]
 
-2020年6月，<ruby>癒月巧可<rt>癒月ちょこ</rt></ruby> 的直播里出现了把西藏列为国家的选项，在哔哩哔哩的直播间被封一个月。[^gsan1] COVER 道歉，并承诺不会再犯。[^94013]
+2020年6月，<ruby>癒月巧可<rt>癒月ちょこ</rt></ruby> 的直播里出现了把西藏列为国家的选项，在哔哩哔哩的直播间被封一个月。[^gsan1] COVER 道歉，并承诺不会再犯。[^94013][^38484]
 
 2020年9月24日，<ruby>赤井心<rt>赤井はあと</rt></ruby> 在直播中念出频道后台的观众分布，台湾占 7%，排第三。[^21893][^97832]
 次日早晨，<ruby>桐生可可<rt>桐生ココ</rt></ruby> 在节目《早安可可》里展示了自己的后台统计图，台湾占 4.7%，同样排第三。[^21893][^gsan1]
@@ -63,7 +64,7 @@ hololive 是日本公司 COVER 旗下的虚拟主播团体，2018 年成立。[^
 <span id="公司说法"></span>
 
 9月27日 晚，COVER 发表声明，停止两人活动三周，理由是公开了属于机密的频道统计数据，以及对部分地区的居民欠缺考虑的发言。[^91681][^09305][^weeks][^78547]
-COVER 在哔哩哔哩多发了一份声明，说公司「始终尊重中国主权及领土完整」，「坚决拥护一个中国原则」。[^75371][^05a21] 公司官网和 Twitter 上没有这份声明。[^99999][^97832]
+COVER 在哔哩哔哩多发了一份声明，说公司始终尊重中国的主权和领土完整，「坚决拥护一个中国原则」。[^75371][^05a21][^78325] 公司官网和 Twitter 上没有这份声明。[^99999][^97832]
 
 声明内容不一致，在日本和大陆都招来批评，大陆网友要求 COVER 在 Twitter 上发布同样的内容。[^80060] 有知乎用户说这是「阴阳公告」。[^88674]
 
@@ -74,8 +75,8 @@ COVER 决定成立合规委员会，社长减薪。[^93002][^64691]
 
 ## 聊天室屏蔽「台湾」和「中国」
 
-2020年9月28日，有网友给 hololive English 成员 Gawr Gura 发送付费留言，写「Good morning from Taiwan」无法送出，改成「T-words」才成功。也有网友说，「China」同样被屏蔽。[^97832]
-9月30日，有 PTT 用户在紫咲诗音的直播中测试，日文汉字「台湾」被屏蔽，繁体的「台灣」和英文「Taiwan」仍可使用。[^8A6B9]
+2020年9月28日，有网友上传视频，显示给 hololive English 成员 Gawr Gura 发送付费留言时，写「Good morning from Taiwan」无法送出，改成「T-words」才成功。也有网友说，「China」同样被屏蔽。[^97832]
+9月30日，有 PTT 用户在紫咲诗音的直播中测试，日文汉字「台湾」被屏蔽，繁体的「台灣」和英文「Taiwan」好像还可以用。[^8A6B9]
 
 hololive 的英文账号解释，有人借聊天室诱导艺人说出敏感言论，所以设置了一份暂时不能提到的词语清单，这样做没有政治动机。[^64691]
 
@@ -91,16 +92,17 @@ hololive 的英文账号解释，有人借聊天室诱导艺人说出敏感言�
 
 ## 字幕组解散
 
-2020年9月27日 晚，桐生可可在哔哩哔哩的官方字幕组宣布解散，[^gsan1] 并删除所有翻译视频。[^24553]
+2020年9月27日 晚，桐生可可在哔哩哔哩的官方字幕组宣布解散，[^gsan1][^94013] 并删除所有翻译视频。[^24553]
 
 2020年10月6日，[白上吹雪](../people/白上吹雪.md) 发推探望住院的天音彼方，文末提到想用桐生可可的尾巴蹭脸。大量大陆粉丝到她的字幕组账号下发表负面评论，字幕组删除评论、拉黑用户，引起更多不满。[^21642][^5A98B]
 10月7日，PTT 上流传一封署名字幕组副组长的信，信中说即日起停止字幕和剪辑工作，如果组员没有异议，近期还将删除全部稿件。发帖人注明这条消息「未確認真偽」。[^5A98B]
 
 ![署名白上吹雪字幕组副组长的信](https://media.gledos.science/ggame/company/hololive/字幕组的信件.jxl){ id="fnref:5A98B" data-footnote="5A98B" }
 
-10月18日 上午，COVER 宣布两人次日恢复活动。据哔哩哔哩用户「海马sensei」记录，COVER 说赤井心的直播间被封后，公司没有及时通知其他成员，桐生可可才会再次触线，两人都没有挑衅的意图。
+10月18日 上午，COVER 宣布两人次日恢复活动。据哔哩哔哩用户「海马sensei」记录，COVER 说赤井心的直播间被封后，公司没有及时通知其他成员，桐生可可才会再次触线，两人都没有挑衅的意图。COVER 还说，之前把处分原因写成泄露机密，是为了保护两人。
 声明的英文和日文版还说，已把骚扰、诽谤的资料交给律师，哔哩哔哩上的版本没有这一条。
-当晚 23:30 左右，白上吹雪字幕组宣布解散，其他成员的字幕组随后也陆续删除稿件、解散。[^24680] 10月19日 早晨，桐生可可复播。[^78547]
+当晚 23:30 左右，白上吹雪字幕组宣布解散。随后数小时内，多数成员的字幕组也陆续删除稿件或解散，也有的只是停止更新，或暂时保留影片。[^24680][^24553]
+10月19日 早晨，桐生可可复播。[^78547]
 
 ## hololive 中国全员毕业
 
@@ -128,12 +130,13 @@ COVER 社长谷乡元昭 11月16日 发文致歉，说公司刚增加员工来�
 <span id="リーク桐生ココ引退の真相内通者は語る"></span><span id="hololive-高层有中国人"></span>
 
 毕业消息公布的同一天，视频作者鸣神裁也发布了视频，自称消息来自内部人员。
-据巴哈姆特用户「幻真」翻译，视频说 COVER 的股东和赞助商里有很多中国人。视频还说，桐生可可在事件后想直播道歉，被公司阻止，此后不能参加官方直播，得不到代言，企划也被退回，最后心灰意冷，自己提出离开。鸣神裁预计 COVER 会否认。[^91516]
+据巴哈姆特用户「幻真」翻译，视频说 COVER 的股东和赞助商里有很多中国人。视频还说，桐生可可在事件后想直播道歉，被公司阻止；公司随后计划赶走她，不让她参加官方直播，不给代言，退回企划，最后她心灰意冷，自己提出离开。鸣神裁预计 COVER 会否认。[^91516]
 有 PTT 用户说，真假只有本人和公司知道，但鸣神裁能提前得知毕业的消息，或许有一定的可信度。[^9A9B9]
 
 6月13日，有巴哈姆特用户贴出一个领英个人页面，说 COVER 的「企劃總監」是大陆人，以此附和鸣神裁的说法。
 另一名用户说，COVER 在 2020年9月 的事件后聘请此人管理风险，此人让桐生可可无法参加官方企划。也有人回帖说，此人在事件之前就已进入 COVER。[^o7266]
-品葱用户也有争论，有人说此人研究生毕业才一年，不可能是公司高层，也有人说此人的入职时间正是 2020年9月。[^33009]
+品葱用户也有争论，有人说此人研究生毕业才一年，不可能是公司高层，也有人说此人的入职时间正是 2020年9月。
+发帖人 zeroroy 说，鸣神裁只说公司有中资，这名总监是别人自己找到的。[^33009]
 
 ## 其他作品和活动受到的影响
 
@@ -157,7 +160,7 @@ COVER 社长谷乡元昭 11月16日 发文致歉，说公司刚增加员工来�
 
 2024年5月，夏色祭预告 5月24日 重返哔哩哔哩直播。5月23日，hololive 官方账号以「制作上的原因」宣布暂停。
 自称牵线人的主播「乐府」也道歉，说自己在直播中谈到了没有确认的演出者消息。[^ended]
-2024年6月11日，印尼成员 Kobo Kanaeru 首次在哔哩哔哩直播。[^tream] 7月10日，hololive 宣布，时乃空和萝卜子将在 7月14日 参加上海的 Bilibili World，夏色祭和 Kobo Kanaeru 参加同日的演唱会 Bilibili Macro Link。[^90039]
+2024年6月11日，印尼成员 Kobo Kanaeru 首次在哔哩哔哩直播。[^tream][^ction] 7月10日，hololive 宣布，时乃空和萝卜子将在 7月14日 参加上海的 Bilibili World，夏色祭和 Kobo Kanaeru 参加同日的演唱会 Bilibili Macro Link。[^90039]
 
 2025年1月，hololive 在哔哩哔哩推出限定数字收藏品「春晓之约」。[^ction]
 2026年8月10日，4Gamers 报道，hololive 在大陆的首家快闪店将于 8月30日～9月9日 在上海开设。[^e2026]
@@ -194,6 +197,8 @@ COVER 社长谷乡元昭 11月16日 发文致歉，说公司刚增加员工来�
 > +   [弊社所属タレントの配信内の一部言動に対する問題につきまして.pdf](https://archive.is/7bCtI/image)
 > +   [hololive的动态 - 哔哩哔哩](https://archive.is/JopXA "https://space.bilibili.com/286700005/dynamic")
 
+<span id="懒人包"></span><span id="未分类"></span>
+
 > [!abstract]- 事件经过的整理（7）
 >
 > +   [hololive production - 维基百科，自由的百科全书](https://web.archive.org/web/20201023030302/https://zh.wikipedia.org/zh-hans/Hololive_production)
@@ -203,6 +208,8 @@ COVER 社长谷乡元昭 11月16日 发文致歉，说公司刚增加员工来�
 > +   [9.27 hololive “阴阳公告”事件 - 哔哩哔哩](https://archive.is/I9ae6 "https://www.bilibili.com/read/cv7816359")
 > +   [9.25桐生可可与holo炎上事件 - 哔哩哔哩](https://archive.is/vhP1J "https://www.bilibili.com/read/cv7737124")
 > +   [GitHub - hololiveEventCollection/hololive-20200924: 桐生可可炎上事件-20200924](https://web.archive.org/web/20201023032427/https://github.com/hololiveEventCollection/hololive-20200924)
+
+<span id="新闻报道"></span>
 
 > [!abstract]- 报道和视频（11）
 >
@@ -217,6 +224,8 @@ COVER 社长谷乡元昭 11月16日 发文致歉，说公司刚增加员工来�
 > +   [“一个中国”话题登上日本热搜，这是怎么回事](https://archive.is/Mizcq "https://web.archive.org/web/20201023034815/https://mp.weixin.qq.com/s?__biz=MjM5MDk1NzQzMQ%3D%3D&mid=2653380034&idx=8&sn=a5c4ea9e7ee9af22642ef8df0f0c91bf")
 > +   [What Is Going On At HoloLive China? - YouTube](https://archive.is/Ab4sZ "https://www.youtube.com/watch?v=s7giwstT4GU")
 > +   [【Hololive炎上】直播提及台灣，日本Vtuber「赤井心、桐生可可」被中國小粉紅出征 - YouTube](https://archive.is/Z40wx "https://www.youtube.com/watch?v=EBXyBOzESJw")
+
+<span id="讨论"></span>
 
 > [!abstract]- PTT 和巴哈姆特的讨论（4）
 >
@@ -244,6 +253,8 @@ COVER 社长谷乡元昭 11月16日 发文致歉，说公司刚增加员工来�
 
 [^mpany]: 《[COVERについて](https://cover-corp.com/company)》, カバー株式会社.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261206132433/https://cover-corp.com/company)）
 
+[^30268]: カバー株式会社, 《[カバー株式会社、「ホロライブ」「ホロスターズ」および「イノナカミュージック」の総称を『ホロライブプロダクション』へ統一](https://prtimes.jp/main/html/rd/p/000000173.000030268.html)》, PR TIMES, 2019-12-02.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261005004228/https://prtimes.jp/main/html/rd/p/000000173.000030268.html)）
+
 [^ibili]: MoguLive編集部, 《[ホロライブ、bilibiliと正式契約 VTuberの中国展開を開始](https://www.moguravr.com/hololive-bilibili/)》, MoguLive, 2019-01-08.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20190203002816/https://www.moguravr.com/hololive-bilibili/)）
 
 [^mbers]: 歪力, 《[Cover宣布「hololive中國」多名成員畢業](https://www.4gamers.com.tw/news/detail/45551/cover-dismiss-hololive-cn-group-members)》, 4Gamers 官方網站, 2020-11-12.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201112104704/https://www.4gamers.com.tw/news/detail/45551/cover-dismiss-hololive-cn-group-members)）
@@ -256,6 +267,8 @@ COVER 社长谷乡元昭 11月16日 发文致歉，说公司刚增加员工来�
 
 [^94013]: OlingCat-欧林猫, 《[Hololive Moments 的声明（中文翻译）](https://www.bilibili.com/read/cv7794013)》, 哔哩哔哩, 2020-09-30.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201001043301/https://www.bilibili.com/read/cv7794013)）
 
+[^38484]: 戌神沁音单推人, 《[桐生可可行为非常幼稚，Hololive应对缺乏尊重](https://www.bilibili.com/read/cv7738484/)》, 哔哩哔哩, 2020-09-26.（参照 2026-12-30, [Archive Today](https://archive.today/CKXsp)）
+
 [^21893]: 林柏廷, 《[她們將「台灣列為國家」…中國網民崩潰出征](https://www.setn.com/news.aspx?newsid=821893)》, 三立新聞網, 2020-09-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20200930084445/https://www.setn.com/news.aspx?newsid=821893)）
 
 [^97832]: 雀司特, 《[怕延燒旗下Vtuber？ hololive將「Taiwan」 跟「China」都列禁字](https://game.udn.com/game/story/12982/4897832)》, udn遊戲角落, 2020-09-29.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20200930070457/https://game.udn.com/game/story/12982/4897832)）
@@ -265,8 +278,6 @@ COVER 社长谷乡元昭 11月16日 发文致歉，说公司刚增加员工来�
 [^pSk5k]: 志祺七七, 《[虛擬偶像也可以「辱華」？Vtuber「赤井心」與「桐生可可」被小粉紅出征，公司「COVER」的道歉聲明卻大玩兩面手法？](https://www.youtube.com/watch?v=wz1QUOpSk5k)》, YouTube, 2020-09-30.（参照 2026-12-30, [Archive Today](https://archive.today/x3e3M)）附言：视频简介里有勘误。
 
 [^press]: 《[日虚拟主播 赞台“上位之国” 母公司禁播3周并道歉](https://www.chinapress.com.my/20200930/日虚拟主播-赞台上位之国-母公司禁播3周并道/)》, 中國報, 2020-09-30.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20200930070623/https://www.chinapress.com.my/20200930/日虚拟主播-赞台上位之国-母公司禁播3周并道/)）
-
-[^38484]: 戌神沁音单推人, 《[桐生可可行为非常幼稚，Hololive应对缺乏尊重](https://www.bilibili.com/read/cv7738484/)》, 哔哩哔哩, 2020-09-26.（参照 2026-12-30, [Archive Today](https://archive.today/CKXsp)）
 
 [^74356]: 《[\[集中讨论\]桐生可可直播间被封](https://nga.178.com/read.php?tid=23474356)》, NGA玩家社区／Vtuber综合讨论区, 2020-09-25.（参照 2026-12-30, [Archive Today](https://archive.today/xQAj2)）
 
@@ -281,6 +292,8 @@ COVER 社长谷乡元昭 11月16日 发文致歉，说公司刚增加员工来�
 [^78547]: 森田将輝, 《[桐生ココと赤井はあと活動再開　3週間の活動自粛を経て](https://kai-you.net/article/78547)》, KAI-YOU, 2020-10-19.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20260909042419/https://kai-you.net/article/78547)）
 
 [^75371]: hololive, 《[关于近日在敝公司旗下艺人的直播中出现错误内容一事的声明](https://t.bilibili.com/439666396115075371)》, 哔哩哔哩, 2020-09-27.（参照 2026-12-30, [Archive Today](https://archive.today/DSnPL)）
+
+[^78325]: 恩田雄多, 《[ホロライブ運営のカバー、規約違反に追加声明　中国向け発表内容の経緯を報告](https://kai-you.net/article/78325)》, KAI-YOU, 2020-09-30.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20260314082104/https://kai-you.net/article/78325)）
 
 [^99999]: 雀司特, 《[hololive為先前聲明造成混亂致歉，強調一切為了旗下藝人安全](https://game.udn.com/game/story/12982/4899999)》, udn遊戲角落, 2020-09-30.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20200930071800/https://game.udn.com/game/story/12982/4899999)）
 
@@ -322,7 +335,7 @@ COVER 社长谷乡元昭 11月16日 发文致歉，说公司刚增加员工来�
 
 [^38054]: 只是個路人甲, 《[RE:【閒聊】新Vtuber八卦串(\#4638可可畢業相關整理)](https://forum.gamer.com.tw/Co.php?bsn=60076&sn=75038054)》, 巴哈姆特電玩資訊站／場外休憩區, 2021-06-10.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210611003507/https://forum.gamer.com.tw/Co.php?bsn=60076&sn=75038054)）
 
-[^33009]: zeroroy, 《[hololive事件包 6月12日 赤井心宣佈無限期暫停活動](https://pincong.rocks/article/33009)》, 新·品葱, 2021-06-10.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210614133956/https://pincong.rocks/article/33009)）
+[^33009]: zeroroy, 《[hololive事件包 6月12日 赤井心宣佈無限期暫停活動](https://pincong.rocks/article/33009)》, 新·品葱, 2021-06-10.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210614133956/https://pincong.rocks/article/33009)）附言：页面上的日期前后不一致，可能差一天。
 
 [^91516]: 幻真, 《[RE:【閒聊】新Vtuber八卦串(\#3030舊串備份神佬)](https://forum.gamer.com.tw/Co.php?bsn=60076&sn=74991516)》, 巴哈姆特電玩資訊站／場外休憩區, 2021-06-09.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210610103534/https://forum.gamer.com.tw/Co.php?bsn=60076&sn=74991516)）
 
@@ -340,9 +353,9 @@ COVER 社长谷乡元昭 11月16日 发文致歉，说公司刚增加员工来�
 
 [^tream]: 薯泥, 《[hololive ID三期生Kobo進軍Bilibili開限定直播，外加BML門票抽獎活動](https://www.4gamers.com.tw/news/detail/65232/hololive-indonesia-kobo-kanaeru-launches-bilibili-limited-live-stream)》, 4Gamers 官方網站, 2024-06-11.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240617133752/https://www.4gamers.com.tw/news/detail/65232/hololive-indonesia-kobo-kanaeru-launches-bilibili-limited-live-stream)）
 
-[^90039]: KAI-YOU編集部, 《[ホロライブが「Bilibili」主催イベントへの出演を正式発表　中国展開を再開か](https://kai-you.net/article/90039)》, KAI-YOU, 2024-07-10.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20260720134926/https://kai-you.net/article/90039)）
-
 [^ction]: 薯泥, 《[總帥帶貨！hololive數位收藏集「春曉之約」bilibili獨佔推出，夏哥親自做髮型](https://www.4gamers.com.tw/news/detail/69839/hololive-chinese-new-year-2025-bilibili-only-digital-collection)》, 4Gamers 官方網站, 2025-01-26.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230083911/https://www.4gamers.com.tw/news/detail/69839/hololive-chinese-new-year-2025-bilibili-only-digital-collection)）
+
+[^90039]: KAI-YOU編集部, 《[ホロライブが「Bilibili」主催イベントへの出演を正式発表　中国展開を再開か](https://kai-you.net/article/90039)》, KAI-YOU, 2024-07-10.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20260720134926/https://kai-you.net/article/90039)）
 
 [^e2026]: 柳多喜, 《[hololive首場中國實體快閃店登陸上海 「holonatsu Paradise」夏日樂園8/30開幕](https://www.4gamers.com.tw/news/detail/81256/hololive-holonatsu-paradise-shanghai-first-pop-up-store-2026)》, 4Gamers 官方網站, 2026-08-10.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20260812044908/https://www.4gamers.com.tw/news/detail/81256/hololive-holonatsu-paradise-shanghai-first-pop-up-store-2026)）
 
