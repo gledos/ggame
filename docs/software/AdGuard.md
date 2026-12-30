@@ -1,7 +1,7 @@
 ---
 title: AdGuard
-description: "AdGuard 是一系列广告拦截软件。Android 版在 2014年11月 上线两周后被 Google Play 下架，2023年1月，官方宣布 VPN 和 DNS 两项服务的官网在大陆被封锁。"
-date: "2026-12-30T12:21:35"
+description: "AdGuard 是一系列广告拦截软件。Android 版在 2014年11月 上线两周后被 Google Play 下架，2023年1月，官方宣布 VPN 和 DNS 两项服务的官网被封锁。"
+date: "2026-12-30T12:49:52"
 tags:
 - gfw
 - dns
@@ -42,7 +42,8 @@ AdGuard Home 则装在 NAS、路由器等设备上，拦截家中所有设备的
 
 ## 域名被封锁
 
-2023年1月11日，AdGuard 在 Twitter 宣布，VPN 和 DNS 两项服务的官网在大陆被封锁，域名分别是 adguard-vpn.com 和 adguard-dns.io：
+AdGuard 的 VPN 和 DNS 两项服务的官网被 [GFW](../censorship/技术/GFW.md) 封锁，域名分别是 adguard-vpn.com 和 adguard-dns.io。
+2023年1月11日，AdGuard 在 Twitter 宣布了这件事：
 
 > [!quote]+ AdGuard 的推文[^27585]
 >
@@ -70,6 +71,6 @@ adguard-dns.io 最近一次检测在 2026年6月，当时可以访问。同一�
 
 [^27585]: AdGuard, *[🚫Both http://adguard-vpn.com and http://adguard-dns.io were blocked in 🇨🇳 China.](https://twitter.com/AdGuard/status/1612874213781827585)*, Twitter, 2023-01-11.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230111092401/https://twitter.com/AdGuard/status/1612874213781827585)）
 
-[^vpn]: *[Is https://adguard-vpn.com blocked in mainland China?](https://en.greatfire.org/https/adguard-vpn.com)*, GreatFire, 2026-10-18.（参照 2026-12-30）
+[^vpn]: *[Is https://adguard-vpn.com blocked in mainland China?](https://en.greatfire.org/https/adguard-vpn.com)*, GreatFire, 2026-10-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230045431/https://en.greatfire.org/https/adguard-vpn.com)）
 
 [^dns]: *[Is https://adguard-dns.io blocked in mainland China?](https://en.greatfire.org/https/adguard-dns.io)*, GreatFire, 2026-06-26.（参照 2026-12-30）

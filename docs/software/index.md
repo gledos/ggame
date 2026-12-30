@@ -1,7 +1,7 @@
 ---
 title: 软件
 description: "按软件名称查找应用的地区版本、功能变动、商店上架情况与用户记录，收录 7-Zip、AdGuard、Audacity 等软件。"
-date: "2026-12-30T12:41:40"
+date: "2026-12-30T12:53:24"
 dateCreated: "2021-08-12T21:09:06"
 exclude_from_blog: true
 icon: material/apps
@@ -81,7 +81,7 @@ GreatFire 在 2026年12月 的结论是，这个域名的 HTTPS 网址没有被�
 
 [^mvn]: *[Introduction to Repositories](https://maven.apache.org/guides/introduction/introduction-to-repositories.html)*, Apache Maven.（参照 2026-12-30）
 
-[^852385]: johnniang, 《[repo.maven.apache.org 域名被成都电信 DNS Server 解析成 127.0.0.1](https://www.v2ex.com/t/852385)》, V2EX, 2022-05-12.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220512071023/https://www.v2ex.com/t/852385)）
+[^852385]: johnniang, 《[repo.maven.apache.org 域名被成都电信 DNS Server 解析成 127.0.0.1](https://www.v2ex.com/t/852385)》, V2EX, 2022-05-12.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220513085100/https://www.v2ex.com/t/852385)）附言：[5月12日 的快照](https://web.archive.org/web/20220512071023/https://www.v2ex.com/t/852385) 里还没有当天傍晚以后的回复。
 
 [^4638]: 《[repo.maven.apache.org DNS 检测](https://zijian.aliyun.com/detect/dns/DNS_PING-4d24ececaff9db99decd9d9d0b35203b-1652406274446)》, 阿里云网站运维检测平台, 2022-05-13.（参照 2022-05-13, [Internet Archive](https://web.archive.org/web/20220513014638/https://zijian.aliyun.com/detect/dns/DNS_PING-4d24ececaff9db99decd9d9d0b35203b-1652406274446)）附言：存档只保存了网页框架，看不到检测结果。
 

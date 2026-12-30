@@ -1,7 +1,7 @@
 ---
 title: Flickr
 description: "图片分享网站 Flickr 从 2007年6月7日 起在大陆看不到图片，用户猜测与六四和厦门 PX 游行的照片有关。图片后来大多恢复，2014年7月 起整个网站又被屏蔽。"
-date: "2026-12-30T12:22:34"
+date: "2026-12-30T12:49:52"
 tags:
 - gfw
 dateCreated: "2020-11-17T03:01:59"
@@ -49,7 +49,7 @@ Flickr 是一个分享照片的网络相册，功能上像是摄影爱好者的�
 > 中国大部分地区的用户访问我们的图片服务器时，似乎遭到了封锁。我们的技术人员做了深入调查，确定这不是我们这边的技术问题。我们会继续关注，有进展就更新。
 
 雅虎香港的发言人也说，经证实，这不是网站的技术问题，「好像是被限制访问了」。[^60353]
-当时雅虎还没有接到当局的正式通知。[^46271]
+据 BBC 中文网转述，发言人还表示，看来是中国政府限制了对这个网站的使用，但雅虎还没有接到当局的正式通知。[^46271]
 没有人或组织宣称对这件事负责，原因也不确定。
 
 ### 对原因的猜测
@@ -135,6 +135,6 @@ GreatFire 的检测显示，2012年8月～2014年6月，Flickr 大多可以访�
 
 [^pcwor]: Michael Kan, *[Flickr, OneDrive and messaging apps face disruptions in China](https://www.pcworld.com/article/2450960/flickr-onedrive-and-messaging-apps-face-disruptions-in-china.html)*, PCWorld, 2014-07-04.（参照 2026-12-29）
 
-[^lickr]: *[Is https://www.flickr.com blocked in mainland China?](https://en.greatfire.org/https/www.flickr.com)*, GreatFire, 2026-10-04.（参照 2026-12-29）附言：日期是最近一次检测的时间。
+[^lickr]: *[Is https://www.flickr.com blocked in mainland China?](https://en.greatfire.org/https/www.flickr.com)*, GreatFire, 2026-10-04.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230045147/https://en.greatfire.org/https/www.flickr.com)）附言：日期是最近一次检测的时间。
 
 [^logo]: *[File:Flickr wordmark.svg](https://commons.wikimedia.org/wiki/File:Flickr_wordmark.svg)*, Wikimedia Commons.（参照 2026-12-29）

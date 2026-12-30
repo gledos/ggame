@@ -1,7 +1,7 @@
 ---
 title: Everything
 description: "Windows 文件搜索工具。2022年9月，有大陆用户更新时下载到木马 WinDealer，绿盟科技认为是黑客组织 LuoYu 劫持了未加密的更新请求，这篇分析文章随后被删除。"
-date: "2026-12-30T12:21:35"
+date: "2026-12-30T12:53:24"
 tags:
 - 微信公众号
 dateCreated: "2022-09-18T14:22:42"
@@ -78,7 +78,7 @@ WinDealer 是木马的名称，使用它的黑客组织叫 LuoYu（蠃鱼）。[
 
 [^about]: *[Everything](https://www.voidtools.com/support/everything/)*, voidtools.（参照 2026-12-30）
 
-[^878475]: KomeijiSatori, 《[Everything 更新服务疑被劫持](https://www.v2ex.com/t/878475)》, V2EX, 2022-09-07.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220908114128/https://v2ex.com/t/878475)）
+[^878475]: KomeijiSatori, 《[Everything 更新服务疑被劫持](https://www.v2ex.com/t/878475)》, V2EX, 2022-09-07.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220917045453/https://www.v2ex.com/t/878475)）附言：[9月8日 的快照](https://web.archive.org/web/20220908114128/https://v2ex.com/t/878475) 里还没有 9月16日 的回复。
 
 [^vtf]: void, *[Everything update service suspected of being hijacked](https://www.voidtools.com/forum/viewtopic.php?t=11996)*, voidtools forum, 2022-09-08.（参照 2026-12-30）
 
