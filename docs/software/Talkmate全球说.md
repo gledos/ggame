@@ -1,7 +1,7 @@
 ---
 title: Talkmate全球说
 description: "多语言学习软件，联合国教科文组织的合作伙伴。2021年10月29日，官方微博公告称「由于国家政策要求」暂时下架藏语和维吾尔语课程，之后公告和微博账号一度都无法查看。"
-date: "2026-12-29T20:10:41"
+date: "2026-12-29T20:20:20"
 search_aliases: [全球说Talkmate, 藏语课程, 维吾尔语课程, 维语课程]
 dateCreated: "2021-11-15T14:52:01"
 banner:
@@ -43,15 +43,15 @@ banner:
 有网友评论说，全球说直接讲明了下架是因为政府政策，不像腾讯、爱奇艺每次下架都说是「技术原因」。[^vct]
 
 2021年11月7日，2047 论坛有用户贴出官网上维吾尔语和藏语课程页的网址，说这两门课程还在，另一名用户猜测是「可能見事情鬧大又放回去了」。[^16706]
-2021年11月15日，官网没有上架这两种语言。
+直到 2021年11月15日，官网依然没有上架这两种语言。
 
 ## 微博账号无法查看
 
 2021年10月31日，看传媒新闻网报道，在微博上搜索「Talkmate全球说」，显示该用户不存在。[^vct]
-2021年11月1日，公告已经看不到了。[^tibrev]
+据 China Digital Times 报道，到 2021年11月1日 时公告已经看不到了。[^tibrev]
 2021年11月3日，2047 论坛用户通音宽依说，账号的主页无法显示，但更早的微博仍能搜索到。[^16706]
-2021年11月15日，未登录访问它的个人主页，会提示：「该用户不存在(20003)」。[^3ycbP]
-访问别人转发的公告，会显示：「Sorry, current status can only be seen by login user in official client/website!」（当前微博只有登录用户能在官方客户端或网站查看）。[^RMbZQ]
+2021年11月15日，Lia 在未登录时访问它的个人主页，看到提示：「该用户不存在(20003)」。[^3ycbP]
+访问别人转发的公告，则看到：「Sorry, current status can only be seen by login user in official client/website!」（当前微博只有登录用户能在官方客户端或网站查看）。[^RMbZQ]
 
 如今这个微博账号已经恢复，改名为「全球说Talkmate」，2026年10月25日 仍在发微博。[^wb]
 
@@ -61,20 +61,20 @@ banner:
 >
 > +   《[🇨🇳真的没有针对少数民族文化.jpg](https://old.reddit.com/r/China_irl/comments/qiz0a0/真的没有针对少数民族文化jpg/)》, r/China_irl, 2021-10-30.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20211030151643/https://old.reddit.com/r/China_irl/comments/qiz0a0/真的没有针对少数民族文化jpg/)）
 
-[^as]: 《[全球说Talkmate](https://apps.apple.com/cn/app/id959231176)》, App Store.（参照 2026-12-29）
+[^as]: 《[全球说Talkmate-快速开口说英韩西粤沪雅思口语备考商务](https://apps.apple.com/cn/app/id959231176)》, App Store.（参照 2026-12-29）
 
 [^9174]: 《[藏語及維吾爾語網上課程下架 聯合國教科文組織夥伴透露「要配合中國政策」](https://gongjyuhok.hk/articles/9174)》, 港語學, 2021-11-01.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20211031235832/https://gongjyuhok.hk/articles/9174)）
 
 [^vct]: 李妙菡, 《[应中国政府政策要求 “全球说”软件下架藏维语课程](https://vct.news/news/8fced8b7-d037-4925-8d28-b3f5a95913ae)》, 看传媒新闻网, 2021-10-31.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20211115063107/https://vct.news/news/8fced8b7-d037-4925-8d28-b3f5a95913ae)）
 
-[^cV9h4]: Talkmate全球说, 「[【公告】关于藏语和维语课程……](https://weibo.com/5969074833/KF9On35e8)」, 新浪微博, 2021-10-29.（参照 2026-12-29, [Archive Today](https://archive.today/cV9h4)）附言：链接是 @狗鼻子過敏 的转发，存档的是 Google 网页缓存，原微博已看不到。
+[^cV9h4]: Talkmate全球说, 「[【公告】关于藏语和维语课程……](https://weibo.com/5969074833/KF9On35e8)」, 新浪微博, 2021-10-29.（参照 2026-12-29, [Archive Today](https://archive.today/2021.11.15-070015/https://webcache.googleusercontent.com/search?q=cache:bKK8aucsvOYJ:https://weibo.com/5969074833/KF9On35e8 "https://archive.today/cV9h4")）附言：链接是 @狗鼻子過敏 的转发，存档的是 Google 网页缓存，原微博已看不到。
 
 [^16706]: 通音宽依, 《[语言学习网站全球说 (TalkMate) 宣布下架维、藏语课程](https://2047.name/t/16706)》, 2047论坛, 2021-11-03.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20211115071544/https://2047.name/t/16706)）
 
 [^tibrev]: *[Assimilationist China removes Tibetan, Uyghur from two online language and learning apps](https://www.tibetanreview.net/assimilationist-china-removes-tibetan-uyghur-from-two-online-language-and-learning-apps/)*, Tibetan Review, 2021-11-03.（参照 2026-12-29）
 
-[^3ycbP]: 《[个人主页](https://weibo.com/u/5487063021)》, 新浪微博.（参照 2026-12-29, [Archive Today](https://archive.today/3ycbP)）
+[^3ycbP]: 《[个人主页](https://weibo.com/u/5487063021)》, 新浪微博.（参照 2026-12-29, [Archive Today](https://archive.today/2021.11.15-065820/https://weibo.com/u/5487063021 "https://archive.today/3ycbP")）附言：存档只存下空白的页面框架，看不到这句提示。
 
-[^RMbZQ]: 《[微博正文](https://weibo.com/5969074833/KF9On35e8)》, 新浪微博.（参照 2026-12-29, [Archive Today](https://archive.today/RMbZQ)）
+[^RMbZQ]: 《[微博正文](https://weibo.com/5969074833/KF9On35e8)》, 新浪微博.（参照 2026-12-29, [Archive Today](https://archive.today/2021.11.15-065824/https://weibo.com/5969074833/KF9On35e8 "https://archive.today/RMbZQ")）附言：存档只存下空白的页面框架，看不到这句提示。
 
-[^wb]: 《[全球说Talkmate](https://weibo.com/u/5487063021)》, 新浪微博.（参照 2026-12-29）
+[^wb]: 《[全球说Talkmate](https://weibo.com/u/5487063021)》, 新浪微博.（参照 2026-12-29）附言：账号名称和最近发博的日期，通过微博接口 api.weibo.cn/2/users/show 查得。
