@@ -1,7 +1,7 @@
 ---
 title: Audacity
 description: "开源音频编辑软件。2021年7月，新的隐私声明称会为执法收集数据，并可能分享给俄罗斯总部，被指为间谍软件。Audacity 随后道歉，删去年龄限制，写明不为执法额外收集数据。"
-date: "2026-12-29T20:03:43"
+date: "2026-12-29T20:20:40"
 dateCreated: "2021-07-05T16:09:21"
 banner:
   scene: full-audacity
@@ -43,9 +43,9 @@ Audacity 是一款开源的音频编辑软件，2021 年被 Muse Group 收购。
 2021年7月4日，Chryseus 在 Audacity 的 GitHub 仓库发帖，说执法那一项写得含糊，等于没有说明实际收集什么，并劝所有人先卸载。[^1213]
 同一天，FOSS Post 发文称 Audacity 可能已经成为间谍软件，并认为年龄限制违反了 GPL 许可证，因为 GPL 不允许限制软件的使用。[^foss]
 据 LWN 报道，有人很快建立了 Audacity 的分支，承诺不收集数据。Debian、Fedora 和 openSUSE 等发行版的社区里，也有人建议移除或仔细审查 Audacity。[^lwn]
-LWN 则认为，实际情况远没有外界说的那么糟。[^lwn]
+LWN 则认为，实际情况远没有外界说的那么糟，但 Muse Group 接手项目时处理不当，让这类风波更容易发生。[^lwn]
 
-IT Pro 引述了律师 Whitney Merrill 的不同看法：这些条款没有什么不寻常，多数隐私政策都这样写。13 岁的限制则是因为美国的《儿童在线隐私保护法》（COPPA）。[^itpro]
+IT Pro 引述了律师 Whitney Merrill 的不同看法：这些条款没有什么不寻常，多数隐私政策都这样写。Merrill 还说，13 岁的限制是因为美国的《儿童在线隐私保护法》（COPPA）。[^itpro]
 
 ## 说明和修改
 
@@ -63,13 +63,14 @@ IT Pro 引述了律师 Whitney Merrill 的不同看法：这些条款没有什�
 
 2021年7月26日，3.0.3 版发布，加入了检查更新和错误报告。[^303] 检查更新默认开启，会发送 IP 地址、操作系统和 Audacity 的版本，可以在偏好设置里关闭。[^1353]
 
-现在，Audacity 3 的隐私声明写明没有年龄限制，数据控制者改为塞浦路斯公司 MuseCY SM。[^now]
+2026年12月23日 更新的 3.7.2～3.x 版隐私声明（官网标为存档页）写明没有年龄限制，数据控制者改为塞浦路斯公司 MuseCY SM。软件还可以生成随机标识符（UUID），用来统计活跃用户，用户同意才会启用。[^now]
+Audacity 4 另有一份声明，这几项相同。[^aud4]
 
 ## 相关内容
 
 > [!abstract]+ 相关链接
 >
-> +   lovecankill, 「[著名開源聲音編輯軟體 Audacity 被收購後，日前修改了隱私政策以蒐集使用者資料。……](https://twitter.com/lovecankill/status/1411898605036662785)」, Twitter, 2021-07-05.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210705080215/https://twitter.com/lovecankill/status/1411898605036662785)）
+> +   lovecankill, 「[著名開源聲音編輯軟體 Audacity 被收購後，日前修改了隱私政策以蒐集使用者資料。 https://t.co/NCPX4UGRfH](https://twitter.com/lovecankill/status/1411898605036662785)」, Twitter, 2021-07-05.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210705080215/https://twitter.com/lovecankill/status/1411898605036662785)）
 
 [^logo]: 《[File:Audacity Logo.svg](https://commons.wikimedia.org/wiki/File:Audacity_Logo.svg)》, Wikimedia Commons.（参照 2026-12-29）
 
@@ -89,4 +90,6 @@ IT Pro 引述了律师 Whitney Merrill 的不同看法：这些条款没有什�
 
 [^303]: *[Release Audacity 3.0.3 · audacity/audacity](https://github.com/audacity/audacity/releases/tag/Audacity-3.0.3)*, GitHub, 2021-07-26.（参照 2026-12-29）
 
-[^now]: *[Desktop Privacy Policy (Audacity 3)](https://www.audacityteam.org/about/desktop-privacy-notice/)*, Audacity, 2026-12-23.（参照 2026-12-29）
+[^now]: *[\[Archived\] Desktop Privacy Policy (Audacity 3)](https://www.audacityteam.org/about/desktop-privacy-notice/)*, Audacity, 2026-12-23.（参照 2026-12-29）
+
+[^aud4]: *[Desktop Privacy Policy](https://www.audacityteam.org/legal/privacy-notice/)*, Audacity, 2026-12-23.（参照 2026-12-29）
