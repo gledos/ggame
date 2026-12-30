@@ -4,9 +4,7 @@ description: "瑞典音乐、播客流媒体平台，没有在大陆开通服务
 date: "2026-12-24T18:50:14"
 dateCreated: "2022-02-01T11:11:45"
 banner:
-  scene: spotify
-  width: 40
-  shadow: false
+  scene: full-spotify
 ---
 
 ## 简介

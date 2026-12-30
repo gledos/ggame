@@ -4,6 +4,9 @@ description: "哔哩哔哩 UP 主「倒悬的橘子」2021 年用 86 版《西�
 date: "2026-12-26T19:32:09"
 search_aliases: [大唐cypher, 你那叫说唱厂牌吗, 倒悬的橘子]
 dateCreated: "2023-08-02T17:05:24"
+banner:
+  scene: full-datang-gang
+  aliases: [大唐cypher, 你那叫说唱厂牌吗]
 ---
 
 ## 简介

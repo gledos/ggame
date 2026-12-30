@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="kit.css">
+<meta name="source" content="网易《见证》第 1、3、8 期的头图，Internet Archive 存档 | https://web.archive.org/web/20190529155149/http://play.163.com/special/jianzheng_01/">
+<style>
+  body { --bg: #9a0000; }
+  /* 头图 960 × 261，只取栏目角标右边的画面。--at 是斜条左上角在原图里的横坐标 */
+  .strip { position: absolute; top: 0; overflow: hidden; width: calc(var(--in) + var(--cut)); height: var(--h);
+    clip-path: polygon(var(--cut) 0, 100% 0, var(--in) 100%, 0 100%); }
+  .strip img { position: absolute; top: 0; height: 100%; width: auto; left: calc(var(--cut) - var(--at) * var(--h) / 261); }
+  .wide { --h: 400px; --cut: 110px; --in: 264px; } .card { --h: 424px; --cut: 116px; --in: 430px; }
+  .wide .s1 { left: 410px; --at: 742; } .wide .s2 { left: 684px; --at: 722; } .wide .s3 { left: 958px; --at: 762; --in: 290px; }
+  .card .s1 { left: -116px; --at: 672; } .card .s2 { left: 324px; --at: 668; } .card .s3 { left: 764px; --at: 676; --in: 440px; }
+  .wide .name { font-size: 160px; } .card .name { font-size: 150px; }
+  .sub { letter-spacing: .3em; white-space: nowrap; }
+  .card .row { display: flex; align-items: baseline; gap: 36px; } .card .text { bottom: 26px; } .card .sub { margin: 0; font-size: 56px; }
+</style>
+<div class="strip s1"><img src="src/top.jpg"></div><div class="strip s2"><img src="src/b03.jpg"></div><div class="strip s3"><img src="src/b08.jpg"></div>
+<div class="text"><div class="row"><div class="name">见证</div><div class="sub">WITNESS</div></div></div>

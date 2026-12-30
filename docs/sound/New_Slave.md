@@ -4,6 +4,9 @@ description: "上海说唱歌手方略Astro 在 2022 年封城期间写的《New
 date: "2026-12-24T17:15:16"
 search_aliases: [新奴隶, 方略, 方略Astro]
 dateCreated: "2022-04-18T22:46:58"
+banner:
+  scene: full-new-slave
+  aliases: [新奴隶]
 ---
 
 ## 简介

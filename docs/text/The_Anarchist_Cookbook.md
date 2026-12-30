@@ -4,6 +4,8 @@ description: "《无政府主义者的烹饪手册》（The Anarchist Cookbook�
 published: false
 date: "2021-07-11T00:06:53"
 dateCreated: "2021-07-11T00:06:53"
+banner:
+  scene: full-anarchist-cookbook
 ---
 
 ## 待续

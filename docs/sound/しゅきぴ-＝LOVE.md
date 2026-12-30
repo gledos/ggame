@@ -5,10 +5,7 @@ date: "2026-12-24T18:26:09"
 search_aliases: [しゅきぴ, Shukipi, 喜翻你, イコラブ, Equal Love]
 dateCreated: "2021-05-19T14:28:23"
 banner:
-  infobox: true
-  style: vinyl
-  heading: Shukipi · ＝LOVE
-  subtitle: しゅきぴ
+  scene: full-shukipi
   aliases: [しゅきぴ, Shukipi, 喜翻你]
 ---
 

@@ -4,6 +4,9 @@ description: "刘乐妍作词演唱的《CHINA》在 2017 年拍了 MV，制作�
 date: "2026-12-24T17:15:16"
 search_aliases: [劉樂妍, 刘乐妍]
 dateCreated: "2021-10-28T15:03:15"
+banner:
+  scene: full-fanny-liu-china
+  aliases: []
 ---
 
 ## 简介
