@@ -4,6 +4,9 @@ description: "开源中国运营的代码托管平台。2022 年先后禁止图�
 date: "2026-12-23T16:47:46"
 search_aliases: [码云, 开源中国, OSCHINA, Gitee Pages, 红薯]
 dateCreated: "2022-05-19T18:11:45"
+banner:
+  scene: full-gitee
+  aliases: [码云, Gitee Pages]
 ---
 
 ## 简介

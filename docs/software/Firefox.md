@@ -3,6 +3,8 @@ title: Firefox
 description: "Firefox 是 Mozilla 开发的浏览器，大陆版由谋智火狐运营到 2025年9月，同步功能和主页与国际版不同。2022年3月 起，扩展网站限制大陆用户安装 uBlock Origin 等去广告扩展。"
 date: "2026-12-27T23:16:17"
 dateCreated: "2021-12-07T22:46:02"
+banner:
+  scene: full-firefox
 ---
 
 ## 简介

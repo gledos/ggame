@@ -4,6 +4,8 @@ description: "Google翻译自2006年起提供服务，使用自有翻译引擎�
 date: "2022-09-29T15:41:05"
 dateCreated: "2022-09-29T15:41:05"
 icon: material/google-translate
+banner:
+  scene: full-google-translate
 ---
 
 ## 简介

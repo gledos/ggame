@@ -4,6 +4,9 @@ description: "免费的公共 CDN。2016 年在大陆备案，2020 年加入针�
 date: "2026-12-26T19:32:09"
 search_aliases: [cdn.jsdelivr.net, jsd, 网宿科技, 公共CDN, DNS污染]
 dateCreated: "2022-05-28T22:40:46"
+banner:
+  scene: full-jsdelivr
+  aliases: [cdn.jsdelivr.net, jsd]
 ---
 
 ## 简介
