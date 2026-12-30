@@ -1,11 +1,14 @@
 """对照两个提交里的条目，找出改写时丢掉或改淡的内容。结果是线索，要逐条看。
 
-用法：python3 scripts/editorial/compare.py 旧提交 [新提交] [--only 来源|引文|注释|限定词] [--page 路径关键词]
+用法：python3 scripts/editorial/compare.py 旧提交 [新提交] [--only 来源|引文|注释|限定词|旧说法] [--page 路径关键词]
 
 来源    旧页有、新站点任何页面都没有的网址和存档快照
 引文    旧页提示框里的原文，新文档里找不到
 注释    旧页 HTML 注释里的内容，新页里找不到（写成正文的、技术注释会误报）
 限定词  改动较大的页里新增的「据说」「可能」等句子；加 --page 时小改动的页也列出
+旧说法  旧句里的说法、「封锁」一类的词、引语、小数，新页里找不到。
+        在依据 JSON 里登记 {"page": "板块/页面", "old": "旧句开头或其中一段", "why": "去向"}，
+        再用 --evidence 指明这份 JSON，写过去向的就不再列出。old 至少写 6 个字
 
 新提交默认是 HEAD。平时用 check.py，它会把没提交的改动也算进去。
 """
@@ -13,9 +16,11 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import subprocess
 import urllib.parse as U
+from pathlib import Path
 
 
 def git(*args: str) -> str:
@@ -141,7 +146,97 @@ def hedges(old: str, new: str, key: str = "") -> int:
     return found
 
 
-CHECKS = {"来源": sources, "引文": quotes, "注释": comments, "限定词": hedges}
+# ---------- 旧说法 ----------
+
+# 旧句有、新页没有这些词时，多半是把肯定的说法改淡了
+STRONG = ("GFW", "封锁", "劫持", "攻击", "限制", "删除", "审查", "一直", "依然", "仍然", "官方", "大陆")
+
+
+def prose(text: str) -> tuple[str, list[str], list[str]]:
+    """摘要，正文和小标题的各行，脚注各行。去掉注释、信息框、提示框、代码和相关链接。"""
+    text = re.sub(r"<!--.*?-->|^```.*?^```", "", text, flags=re.S | re.M)
+    front = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    summary = re.search(r'^description:\s*"?(.*?)"?$', front[1], re.M) if front else None
+    lines = text[front.end():].splitlines() if front else text.splitlines()
+    body = []
+    for line in lines:
+        # 「> 」由「引文」查，只有链接的列表项由「来源」查
+        if not re.match(r"\s*(?:>|\||\[[^\]]+\]:|[+*-]\s+(?:!?\[[^\]]*\]\([^)]*\)\S{0,8}|相关链接)$|!\[)", line):
+            body.append(line)
+    return summary[1] if summary else "", body, [line.strip() for line in lines if re.match(r"\s*\[\^[^\]]+\]:", line)]
+
+
+def plain(text: str) -> str:
+    """去掉脚注标签、网址和属性，留下读者看见的字。"""
+    text = re.sub(r"\[\^[^\]]+\]|\]\([^)]*\)|\]\[[^\]]*\]|<[^>]+>|https?://\S+|\{[^}]*\}", "", text)
+    return re.sub(r"!?\[", "", text).strip()
+
+
+def squash(text: str) -> str:
+    return re.sub(r"[\W_]+", "", text).lower().replace("帐", "账")
+
+
+def lost_claims(before: str, after: str) -> list[tuple[str, str]]:
+    """旧句，以及它的哪一部分在新页里找不到。"""
+    summary, body, notes = prose(before)
+    new_summary, new_body, _ = prose(after)
+    page, whole = squash(plain("\n".join(new_body))), squash(plain(after))
+    out = []
+    for line in [summary, *body]:
+        heading = line.startswith("#")
+        # 正文里的说法只剩摘要里有，也算丢了
+        kept = page + squash(new_summary) if line is summary else page
+        for sentence in re.split(r"(?<=[。！？])", plain(line.lstrip("#"))):
+            if len(squash(sentence)) < 4:
+                continue
+            gone = []
+            for clause in [] if heading else re.split(r"[，、；。：:！？|「」（）()]", sentence):
+                k = squash(clause)
+                if len(k) < 3 or re.fullmatch(r"[\d年月日]+", k):
+                    continue
+                pairs = [k[i:i + 2] for i in range(len(k) - 1)]
+                if sum(x not in whole for x in pairs) >= len(pairs) / 2:
+                    gone.append(clause.strip())
+            gone += [w for w in STRONG if w in sentence and squash(w) not in kept and not any(w in g for g in gone)]
+            gone += [q for q in re.findall(r"「([^」]{5,})」", sentence) if squash(q) not in whole and not any(q in g or g in q for g in gone)]
+            gone += [n for n in re.findall(r"(?<![\d.])\d+\.\d+(?![\d.])", sentence) if n not in after]
+            if gone:
+                out.append((sentence.strip(), "、".join(gone)))
+    for line in notes:      # 脚注里写在来源前面的说明和附言。作者用半角逗号隔开，说明用全角
+        lead = re.sub(r"[^，]*,\s*$", "", re.match(r"\[\^[^\]]+\]:\s*([^\[《<]*)", line)[1])
+        for remark in [lead] + re.findall(r"附言：([^（(]+)", line):
+            k = squash(plain(remark))
+            if len(k) >= 6 and missing(k, whole, size=min(6, len(k)), step=3):
+                out.append((plain(line.split(":", 1)[1]) or line, "脚注里的说明：" + plain(remark)))
+    return out
+
+
+def settled(evidence: str) -> dict[str, list[str]]:
+    """依据 JSON 里写过去向的旧句，按页分。不到 6 个字的不算，免得一条盖掉好几句。"""
+    told: dict[str, list[str]] = {}
+    for e in json.loads(Path(evidence).read_text(encoding="utf-8")) if evidence else []:
+        part = squash(plain(e.get("old", "")))
+        if e.get("why") and len(part) >= 6:
+            told.setdefault(e["page"], []).append(part)
+    return told
+
+
+def claims(old: str, new: str, key: str = "", evidence: str = "") -> int:
+    told, found = settled(evidence), 0
+    for path in changed(old, new, "M", key):
+        if path.startswith("docs/mkdocs"):
+            continue
+        rows = lost_claims(show(old, path), show(new, path))
+        left = [r for r in rows if not any(t in squash(r[0]) for t in told.get(path[5:-3], []))]
+        if rows:
+            found += len(left)
+            print(f"== {path[5:-3]}" + (f"　另有 {len(rows) - len(left)} 句写过去向" if len(left) < len(rows) else ""))
+            for sentence, gone in left:
+                print(f"   {sentence[:160]}\n      找不到：{gone[:120]}")
+    return found
+
+
+CHECKS = {"来源": sources, "引文": quotes, "注释": comments, "限定词": hedges, "旧说法": claims}
 
 
 def main() -> None:
@@ -150,10 +245,12 @@ def main() -> None:
     ap.add_argument("new", nargs="?", default="HEAD")
     ap.add_argument("--only", choices=CHECKS)
     ap.add_argument("--page", default="")
+    ap.add_argument("--evidence", default="", help="依据 JSON，「旧说法」跳过里面写过去向的旧句")
     a = ap.parse_args()
     for name, check in CHECKS.items():
         if a.only in (None, name):
-            print(f"{name}：{check(a.old, a.new, a.page)} 处要看")
+            extra = [a.evidence] if check is claims else []
+            print(f"{name}：{check(a.old, a.new, a.page, *extra)} 处要看")
 
 
 if __name__ == "__main__":
