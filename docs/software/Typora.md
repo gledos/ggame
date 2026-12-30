@@ -1,7 +1,9 @@
 ---
 title: Typora
-description: "Typora 是由大陆公司开发的所见即所得 Markdown 写作工具。条目记录其收费版支付平台将港澳台标识为国家、官方以白色 div 遮挡，以及2021年12月官网 typora.io 被 GFW 封锁后创建简体中文替代域名。"
-date: "2022-03-19T10:44:33"
+description: "所见即所得的 Markdown 编辑器。2021年11月 开始收费，付款页面把台湾、香港标识为国家，官方用 div 遮住。同年底，官网 typora.io 被 GFW 封锁，软件激活失败，官方后来开设中文站。"
+date: "2026-12-30T12:06:47"
+tags:
+- gfw
 dateCreated: "2022-03-19T10:44:33"
 banner:
   scene: full-typora
@@ -9,22 +11,69 @@ banner:
 
 ## 简介
 
-Typora 是一款所见即所得的 Markdown 跨桌面平台的写作工具，由大陆公司开发、发行。
+> [!summary inline end]+ Typora
+>
+> ![Typora 图标，白色圆角方块上的黑色字母 T](https://media.gledos.science/ggame/software/Typora/logo.jxl){ id="fnref:logo" width="128" data-footnote="logo" }
+> {: align=center }
+>
+> <div markdown=1 class="infobox">
+>
+> | 名称 | Typora |
+> | --- | --- |
+> | 开发者 | Abner Lee[^it] |
+> | 平台 | :material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS<br>:material-linux: Linux |
+> | 类型 | Markdown 编辑器 |
+> | 官网 | <https://typora.io/><br><https://typoraio.cn/> |
+> | GFW 状态 | typora.io<br>[](https://en.greatfire.org/https/typora.io "GreatFire，2026-12-30 查询"){.gfw-blocked} blocked |
+>
+> </div>
+
+Typora 是 Abner Lee 开发的 Markdown 编辑器，特点是所见即所得，编辑时直接显示排版后的效果。[^it]
+中文站的页脚署名是漆云（上海）科技有限公司。[^cn]
+
+2021年11月，Typora 结束长期的免费测试，推出 1.0 版并开始收费，售价 14.99 美元或 89 元人民币。[^it]
+
+## 支付页面的地区标识
+
+开始收费后，Typora 使用的支付平台 FastSpring 在付款页面上把台湾和香港标识为国家。
+知乎用户有木桑针对其他回答提到的「敏感地区问题」查看源码，说这个页面不是 Typora 做的，而是用 iframe 嵌入的 FastSpring 页面。[^471]
+
+Typora 随后在 iframe 外面加了两个白色的 div，把台湾和香港的位置遮住。有木桑在 11月29日 编辑的回答里记下了这种做法，还说它没有考虑不同大小的屏幕。[^471]
 
 ## 官网被封锁
 
-2021年11月底，Typora 更新到 1.0 版本，开始收费，但使用的支付平台 FastSpring 将台湾、香港标识为国家。[^471]
+GreatFire 从 2021年12月3日 起，记录到大陆访问 typora.io 受到干扰。2026年10月 的检测结果仍是被封锁。[^gf]
+同一天，Typora 在 Twitter 说明了情况：
 
-[^471]: 有木桑, 「[Typora 收费了，你还会继续选择使用它吗？](https://web.archive.org/web/20220319124235/https://www.zhihu.com/question/501813614/answer/2247162125)」, 知乎. (参照 2022-03-19).
-
-很快官方通过创建白色的 div，将台湾与香港挡住了。
-
-2021年12月初，Typora 官网 `typora.io` 被 GFW 封锁，下面是 Typora 官方推特的声明：[^1466]
-
-[^1466]: Typora, 「[2021年12月2日 23:06 PST](https://web.archive.org/web/20211203071140/https://twitter.com/Typora/status/1466665114824626179)」, Twitter, 2021-12-03. (参照 2022-03-19).
-
-> [!quote]+ Typora - 2021年12月2日 23:06 PST
+> [!quote]+ Typora 的推文[^1466]
 >
 > Announce (for Chinese User): 由于我们的网站在国内已被封锁，会导致激活失败，现已暂停国内销售。我们正在搭建国内的平台，但相关审核可能需要数天。有类似处理经验的也欢迎指导我们<helpus@typora.io> 🙏
 
-关于台湾与香港的国家标识，与随后被 GFW 封禁问题，两者的联系未知，随后 Typora 创建了简体中文网站 `typoraio.cn`，避免用户因域名被封导致无法连接服务器的情况。
+封锁和支付页面的地区标识是否有关，目前不清楚。
+2022年1月30日，博主 Plum 写道，有人「举报 Typora 首页的付费区域里 Taiwan 列在了 County 里，网站被墙了」，但文章没有给出依据。[^plum]
+
+## 大陆服务器和中文站
+
+激活 Typora 需要连接 store.typora.io。[^act]
+为了解决大陆用户的激活问题，1.0.3 版增加了「Typora 服务使用国内服务器」选项。[^if]
+官方的激活说明建议，连不上授权服务器的大陆用户打开这个选项。[^act]
+
+Typora 还开设了中文站 `typoraio.cn`，提供安装包下载和激活说明。[^cn]
+
+[^logo]: *[Typora](https://typora.io/)*.（参照 2026-12-30）
+
+[^it]: 江离, 《[Markdown 编辑器 Typora 正式推出 1.0 版本，并开始收费](https://www.ithome.com/0/589/159.htm)》, IT之家, 2021-11-27.（参照 2026-12-30）
+
+[^cn]: 《[Typora 中文站](https://typoraio.cn/)》, Typora.（参照 2026-12-30）
+
+[^471]: 有木桑, 《[Typora 收费了，你还会继续选择使用它吗？](https://www.zhihu.com/question/501813614/answer/2247162125)》, 知乎, 2021-11-29.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220319124235/https://www.zhihu.com/question/501813614/answer/2247162125)）附言：截图没有存下来，文字没有写明是哪些地区。
+
+[^gf]: *[Is https://typora.io blocked in mainland China?](https://en.greatfire.org/https/typora.io)*, GreatFire, 2026-10-20.（参照 2026-12-30）
+
+[^1466]: Typora, 《[2021年12月2日 23:06 PST](https://twitter.com/Typora/status/1466665114824626179)》, Twitter, 2021-12-03.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20211203071140/https://twitter.com/Typora/status/1466665114824626179)）
+
+[^plum]: 《[关于 Typora 收费这件事](https://plumz.me/archives/12909/)》, Plum's Blog, 2022-01-30.（参照 2026-12-30）
+
+[^act]: *[Activate Typora](https://support.typora.io/activation/)*, Typora Support.（参照 2026-12-30）
+
+[^if]: 《[「用爱发电」6 年进入正式版，为什么说 Typora 是最好的 Markdown 编辑器？](https://www.ifanr.com/app/1459072)》, 爱范儿.（参照 2026-12-30）
