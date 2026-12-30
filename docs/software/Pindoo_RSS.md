@@ -1,7 +1,7 @@
 ---
 title: 品读RSS
 description: "品读RSS 是 iOS 上的中文 RSS 阅读器。它被苹果从 App Store 大陆区下架后，为争取重新上架而加入内容过滤，煎蛋、纽约时报中文网、BBC 等来源都打不开，2021年1月 又移除了过滤。"
-date: "2026-12-29T20:02:14"
+date: "2026-12-29T20:22:34"
 tags:
 - rss
 search_aliases: [Pindoo RSS]
@@ -18,9 +18,10 @@ banner:
 >
 > | 名称 | 品读RSS<br>Pindoo RSS |
 > | --- | --- |
-> | 类型 | RSS 阅读器 |
 > | 平台 | :material-apple-ios: iOS |
-> | App Store | 大陆区 2021-01-25 前已下架<br>现在各地区都搜不到[^store] |
+> | 类型 | RSS 阅读器 |
+> | 大陆状态 | 2021-01-25 前从 App Store 大陆区下架 |
+> | App Store | 大陆、香港、台湾、美国区搜不到[^store] |
 >
 > </div>
 
@@ -46,11 +47,13 @@ banner:
 
 > [!quote]+ 关于订阅源可用性说明[^shot]
 >
-> 如果在使用过程中，遇到「该订阅源暂不可用」提示，比如在输入订阅源网址时或打开订阅源文章，则代表该订阅源包含或可能包含不合法规的内容，品读 RSS 目前不支持此类订阅源的订阅，如果你已订阅过此类订阅源，则无法更新和查看文章。
+> 如果在使用过程中，遇到「该订阅源暂不可用」提示，比如在输入订阅源网址时或打开订阅源文章，则代表该订阅源包含或可能包含不合法规的内容，品读 RSS 目前不支持此类订阅源的订阅，如果你已订阅过此类订阅源，则无法更新和查看文章。不便之处，敬请原谅！
+>
+> 品读 RSS
 
-### 编者的测试
+### Lia 的测试
 
-据编者不完全的测试，直接在软件里订阅时，似乎会被过滤的来源有：
+据 Lia 不完全的测试，直接在软件里订阅时，似乎会被过滤的来源有：
 
 +   阮一峰的网络日志
 +   NOW電玩
@@ -69,7 +72,7 @@ banner:
 > ![软件里的「特别说明」页面，标题是「关于订阅源可用性说明」](https://media.gledos.science/ggame/photo/Pindoo_RSS/Q&A.jxl){ width="150" data-footnote="shot" }
 > {: align=center }
 
-编者还导入了一份中文独立博客列表，由 yzqzss（[一座桥在水上](https://blog.othing.xyz)）制作，其中至少有 14091 篇文章，品读RSS 只显示了 10500 多篇。
+Lia 还导入了一份中文独立博客列表，由 yzqzss（[一座桥在水上](https://blog.othing.xyz)）制作，其中至少有 14091 篇文章，品读RSS 只显示了 10500 多篇。
 不过软件可能有性能问题，第一次启动时只有 4000 篇，重启后才会增加，最后停在 10500 篇左右，所以这项测试的参考性不大。[^test]
 
 ### 用户的反映
@@ -78,9 +81,9 @@ banner:
 
 ### 移除过滤
 
-2021年1月27日 左右，作者回信给反映问题的用户，说内容过滤已经去掉了。
+2021年1月27日 左右，作者回信给反映问题的用户，说内容过滤已经去掉了，最新的更新不再审查阅读和订阅。
 苹果的审核团队没有认可这项过滤，作者放弃了在大陆区重新上架的打算。
-还有人因为它在美国区给了恶意评论。
+作者说，还有人因为它在美国区给了恶意评论。
 
 > [!email]- 作者的回信[^mail]
 >
@@ -108,12 +111,12 @@ banner:
 > +   [Feedly](Feedly.md)
 > +   [RSS Reader Prime](RSS_Reader_Prime.md)
 
-[^store]: 在 App Store 的大陆、香港、台湾和美国区搜索「品读RSS」和「Pindoo RSS」。（参照 2026-12-29）
+[^store]: 用 iTunes Search API 在 App Store 的大陆、香港、台湾和美国区搜索「品读RSS」和「Pindoo RSS」。（参照 2026-12-29）
 
 [^eader]: Away-Clerk-7941, *[Try this RSS Reader](https://old.reddit.com/r/rss/comments/l33e0n/try_this_rss_reader/)*, Reddit, 2021-01-23.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210125092406/https://old.reddit.com/r/rss/comments/l33e0n/try_this_rss_reader/)）
 
 [^mail]: 品读RSS 作者, 《回复: 品读RSS用户反馈》, 电子邮件, 2021-01.
 
-[^shot]: 编者截图，2021-01.
+[^shot]: Lia 的截图，2021-01.
 
-[^test]: 编者的测试，2021-01.
+[^test]: Lia 的测试，2021-01.
