@@ -1,7 +1,7 @@
 ---
 title: Parler
 description: "Parler 是审查宽松的微型博客社交平台。2021年1月 美国国会大厦遭冲击后，Google 和 Apple 将它下架，Amazon 停止托管，首席执行官说所有供应商都在同一天离开，网站到 2 月才恢复。"
-date: "2026-12-30T15:34:11"
+date: "2026-12-30T18:40:59"
 banner:
   scene: full-parler
 tags:
@@ -32,18 +32,22 @@ dateCreated: "2021-01-12T14:24:04"
 
 Parler 是美国一款审查宽松的微型博客型社交网络服务，2018 年创立，聚集了特朗普的支持者和保守派人士。[^31890][^82220]
 
+2020年6月29日，GreatFire 首次记录到大陆访问 Parler 受到干扰。[^plgf]
+
 ## 下架与关闭服务器
 
 2021年1月6日，特朗普的支持者冲击美国国会大厦。此后，Twitter 等主要社交平台先后封禁或冻结特朗普的账号。[^66615]
 
-1月8日，Google 以 Parler 上不断有煽动暴力的内容为由，把应用从 Play 商店下架。[^esame][^31890]
+1月8日，Google 以 Parler 上不断有煽动暴力的内容为由，把应用从 Play 商店暂时下架，要求它拿出整改措施。[^esame][^31890][^48432]
 次日，Apple 也从 App Store 下架 Parler，称在它解决问题之前不会恢复。[^48432]
 同一天，Amazon 证实将停止服务，并在给 Parler 的信中说，网站上不断增加的暴力内容违反了服务规范，[^31890] 将在 1月10日 太平洋时间 23 时 59 分停止服务器托管。[^66615]
+Amazon 随后停止托管，Parler 在 2 月以前完全无法使用。[^eanno][^53218]
 
 Apple 和 Amazon 都说，国会骚乱后，Parler 没有采取充分措施制止煽动暴力的帖子传播。[^31890]
 
 Parler 首席执行官 John Matze 说，从短信服务、邮件服务商到律师，所有供应商都在同一天抛弃了 Parler。[^pis_ceo_say2]
-公司正尽力寻找新的网络服务提供商，[^31890] 但 Matze 说，谈过的每一家都不愿合作，因为 Apple 和 Google 不认可 Parler。他承认，这些封禁可能让公司倒闭。[^pis_ceo_say]
+Matze 迅速寻找新的服务器供应商，说公司在尽最大努力。[^31890]
+1月9日 晚，他说有许多公司争着做 Parler 的生意，次日接受 Fox News 采访时却说，谈过的每一家都不愿合作，因为 Apple 和 Google 不认可 Parler。[^pis_ceo_say2] 他承认，这些封禁可能让公司倒闭。[^pis_ceo_say]
 他还批评 Amazon、Google 和 Apple 明知 Parler 选择有限，仍采取协调行动，选在特朗普被其他社交平台封禁时造成最大伤害。[^31890]
 Apple 后来在回复议员的信中否认与 Google、Amazon 协调过。[^f21]
 
@@ -59,12 +63,14 @@ Matze 则说，自己在 1月29日 被董事会解雇，此前曾对控制董事
 
 ## 收购与重开
 
-2023年4月14日，收购 Parler 的 Starboard 宣布暂时关闭该平台，并说「No reasonable person believes that a Twitter clone just for conservatives is a viable business any more」（理智的人都不会再相信，只面向保守派的 Twitter 翻版能做成生意）。[^82220]
+2023年4月14日，收购 Parler 的 Starboard 宣布暂时关闭该平台，撤下应用做「战略评估」(strategic assessment)，并计划重新上线。Starboard 说「No reasonable person believes that a Twitter clone just for conservatives is a viable business any more」（理智的人都不会再相信，只面向保守派的 Twitter 翻版能做成生意）。[^82220]
 
 2023年12月，接手的 PDS Partners 准备重开平台，Parler 的首席营销官预计会在 2024 年第一季度重新上线。[^trump]
 
-据 9to5Mac 报道，Parler 没有遵守内容审核的承诺，应用在 2023 年再次被 App Store 移除。
+应用在 2023 年离开 App Store 的原因，9to5Mac 的说法不同：Parler 没有遵守内容审核的承诺，因此再次被移除。
 2024年3月，Parler 重新上架 App Store，Android 版当时还没有获准重回 Google Play。新任首席执行官 Ryan Rhodes 说，平台不会允许威胁人身安全的内容。[^pback]
+
+Parler 官网写明，它现在是 Sovren Technologies, Inc. 的一部分。[^now]
 
 ## 相关内容
 
@@ -80,21 +86,23 @@ Matze 则说，自己在 1月29日 被董事会解雇，此前曾对控制董事
 
 [^82220]: Max Zahn, *[Parler, platform popular among conservatives, temporarily shut down after acquisition](https://abcnews.com/Business/parler-platform-popular-conservatives-temporarily-shut-after-acquisition/story?id=98582220)*, ABC News, 2023-04-14.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261007185604/https://abcnews.com/Business/parler-platform-popular-conservatives-temporarily-shut-after-acquisition/story?id=98582220)）
 
+[^plgf]: *[Is https://parler.com blocked in mainland China?](https://en.greatfire.org/https/parler.com)*, GreatFire.（参照 2026-12-30）
+
 [^66615]: 《[苹果亚马逊封杀 Parler，主要社交平台都与特朗普切割](https://www.solidot.org/story?sid=66615)》, Solidot, 2021-01-10.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210112140003/https://www.solidot.org/story?sid=66615)）
 
 [^esame]: 阿鬼, 《[突發：Google Play把Parler下架　　蘋果曾作同樣威脅、料即將下架](https://www.winandmac.com/2021/01/google-play-app-store-removes-parler-apple-would-do-the-same-soon/)》, winandmac.com, 2021-01-09.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210109020804/https://www.winandmac.com/2021/01/google-play-app-store-removes-parler-apple-would-do-the-same-soon/)）
 
 [^48432]: 《[苹果、亚马逊下架特粉平台Parler](https://news.seehua.com/?p=648432)》, 诗华日报, 2021-01-10.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210112141732/https://news.seehua.com/?p=648432)）
 
+[^eanno]: Frank Bajak, *[Social network Parler announces relaunch after being offline](https://lasvegassun.com/news/2021/feb/16/social-network-parler-the-twitter-alternative-anno/)*, Las Vegas Sun, 2021-02-16.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210216221035/https://lasvegassun.com/news/2021/feb/16/social-network-parler-the-twitter-alternative-anno/)）
+
+[^53218]: Jon Fingas, *[Parler returns to the App Store](https://www.engadget.com/parler-returns-to-app-store-144753218.html)*, Engadget, 2021-05-17.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240805191844/https://www.engadget.com/parler-returns-to-app-store-144753218.html)）
+
 [^pis_ceo_say2]: Jay Peters, *[Parler CEO says even his lawyers are abandoning him](https://www.theverge.com/2021/1/10/22223956/parler-ceo-john-matze-lawyers-vendors-abandoning)*, The Verge, 2021-01-10.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210113000834/https://www.theverge.com/2021/1/10/22223956/parler-ceo-john-matze-lawyers-vendors-abandoning)）
 
 [^pis_ceo_say]: Bruce Haring, *[Parler CEO Says Service Dropped By “Every Vendor” And Could End His Business](https://deadline.com/2021/01/parler-ceo-says-service-dropped-by-every-vendor-and-could-end-the-company-1234670607/)*, Deadline, 2021-01-10.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210113040749/https://deadline.com/2021/01/parler-ceo-says-service-dropped-by-every-vendor-and-could-end-the-company-1234670607/)）
 
 [^f21]: Chris Morris, *[Parler is coming back to Apple’s App Store after suspension due to Capitol riots](https://www.fortune.com/2021/04/19/parler-app-store-apple-far-right-wing-conservative-social-media)*, Fortune, 2021-04-19.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230524131133/https://fortune.com/2021/04/19/parler-app-store-apple-far-right-wing-conservative-social-media/)）
-
-[^eanno]: Frank Bajak, *[Social network Parler announces relaunch after being offline](https://lasvegassun.com/news/2021/feb/16/social-network-parler-the-twitter-alternative-anno/)*, Las Vegas Sun, 2021-02-16.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210216221035/https://lasvegassun.com/news/2021/feb/16/social-network-parler-the-twitter-alternative-anno/)）
-
-[^53218]: Jon Fingas, *[Parler returns to the App Store](https://www.engadget.com/parler-returns-to-app-store-144753218.html)*, Engadget, 2021-05-17.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240805191844/https://www.engadget.com/parler-returns-to-app-store-144753218.html)）
 
 [^eturn]: Taylor Hatmaker, *[Google lets the Parler app back into the Play Store](https://techcrunch.com/2022/09/02/parler-google-play-store-return)*, TechCrunch, 2022-09-02.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261223200527/https://techcrunch.com/2022/09/02/parler-google-play-store-return/)）
 
