@@ -1,7 +1,7 @@
 ---
 title: YouTube
-description: "Google 旗下的视频网站，2009年3月 被大陆封锁，2010 年 Google 称它仍被持续屏蔽。本页还记录自动删除含「五毛」「共匪」的评论、停止公开倒赞数、在香港封锁《願榮光歸香港》的影片和内嵌播放的限制。"
-date: "2026-12-30T16:29:41"
+description: "Google 旗下的视频网站，2009年3月 被大陆封锁。本页还记录 2020 年自动删除含「五毛」「共匪」的评论（YouTube 称是系统错误）、停止公开倒赞数、在香港封锁《願榮光歸香港》的视频和内嵌播放的限制。"
+date: "2026-12-30T18:58:52"
 dateCreated: "2021-11-11T15:09:44"
 icon: material/youtube
 banner:
@@ -33,18 +33,21 @@ YouTube 是供用户上传和观看视频的网站，由三名 PayPal 前员工�
 
 ## 被大陆封锁
 
-2008年3月，西藏发生抗议，YouTube 在大陆被封锁。[^aj08] 保护记者委员会引述英国广播公司的报道称，这次封锁持续了六天。
-此前在 2007 年全国人民代表大会开会期间，YouTube 也曾有 14 天无法访问。[^cpj09]
+2008年3月，西藏发生抗议，YouTube 在大陆被封锁。[^aj08] 保护记者委员会引述英国广播公司的报道称，这次封锁持续了六天，
+此前在 2007 年全国人民代表大会开会期间，也曾有 14 天无法访问。[^cpj09]
 
 2009年3月4日 起，监测网站能否访问的项目 Herdict 收到 137 份 YouTube 在大陆无法访问的报告。
 OpenNet Initiative 指出，这个时间与西藏抗议被镇压一周年、1959 年西藏起事五十周年重合。[^onet09]
 
 2009年3月23日 晚，YouTube 来自大陆的访问量急剧下降，24 日接近于零。Google 在 24 日确认，YouTube 在大陆被封锁。[^onet09]
-外交部发言人拒绝确认封锁，并称中国不害怕互联网。封锁的原因没有公布，有报道称与流亡藏人上传的视频有关，视频内容是藏人抗议者遭到暴力镇压。
+外交部发言人拒绝确认封锁，并称中国不害怕互联网。封锁的原因没有公布，有报道称与流亡藏人上传的视频有关，视频内容是藏人抗议者遭到暴力镇压，
+其中一人据称被警察殴打致死。新华社则称，画面里不是这个人，伤口也是假的。[^gv09]
 全球之声（Global Voices）后来更新文章，称 YouTube 已在 3月27日 解封，带有国家偏好设置（country preference setting），
 但 4月10日 和 4月20日 仍有读者留言说 YouTube 在大陆被封锁。[^gv09]
 
 2010年3月23日，Google 发表声明，停止在 Google.cn 审查搜索结果。声明提到，YouTube 是被大陆持续屏蔽的网站之一。[^g100323]
+
+2014年7月10日 傍晚，`www.google.com` 在大陆短暂解封，YouTube 的加密版也可以正常浏览，次日清晨又被屏蔽。[^2014b]
 
 ## 自动删除评论
 
@@ -52,12 +55,13 @@ OpenNet Initiative 指出，这个时间与西藏抗议被镇压一周年、1959
 >
 > 「五毛」是贬义的俗称，指受雇在网上转移话题、引开对中共的批评的人，名称来自发一条评论得五毛钱的说法。「共匪」是对中国共产党的蔑称，出自国民政府时期。[^verge20]
 
-2019年10月，有用户在 YouTube 的官方帮助页面反映，自己的评论会被删除，多名用户确认遇到同样的问题。[^verge20]
+2019年10月，有用户在 YouTube 的官方帮助页面反映，含有「五毛」的评论会消失，[^ithome20] 多名用户确认遇到同样的问题。[^verge20]
 
 2020年5月，曾铮、Palmer Luckey 等人先后在 Twitter 上指出这一现象。The Verge 报道，视频和直播下的评论只要含有「共匪」或「五毛」，约 15 秒后就会自动删除，
 用在称赞的句子里也一样，对应的英文译名和拼音则不会被删除。
 5月27日，YouTube 发言人答复 The Verge，称这是执法系统（enforcement systems）的错误，正在修复。YouTube 没有说明错误怎样发生，
-只说不是审核政策变化造成的。[^verge20] 据 iThome 报道，The Verge 在当天称问题已经解决。经过测试，含有这两个词的留言已不再被删除。[^ithome20]
+只说不是审核政策变化造成的。[^verge20] 当天晚些时候，YouTube 告诉 The Verge，其中一些词的问题已经修正，
+更深层的原因还在调查。The Verge 测试后称，含有这两个词的评论已不再被删除。[^verge20b][^ithome20]
 
 ## 关闭倒赞公示
 
@@ -68,7 +72,7 @@ YouTube 称，实验显示，观众看不到倒赞数以后，刷倒赞攻击创
 ## 在香港封锁《願榮光歸香港》
 
 2024年5月，香港高等法院上诉法庭裁定香港政府胜诉，对《願榮光歸香港》颁布临时禁制令。美国时间 5月14日，YouTube 表示会遵守裁定，
-按用户的地理位置，在香港封锁 32 个被视为「禁止發布」的影片。这些影片的链接之后也不会出现在香港的 Google 搜索结果里。
+按用户的地理位置，在香港封锁 32 个被法院禁制令视为「禁止發布」的视频。这些视频的链接之后也不会出现在香港的 Google 搜索结果里。
 YouTube 称对裁定结果「很失望」，会继续研究上诉的选项。[^cna24]
 
 ## 内嵌播放限制
@@ -118,13 +122,17 @@ YouTube 视频可以嵌入到别的网站播放，但有些视频会在内嵌播
 
 [^g100323]: David Drummond, 《[关于谷歌中国的最新声明](https://www.google.com/press/new-approach-to-china/update.html)》, Google, 2010-03-23.（参照 2022-09-18, [Internet Archive](https://web.archive.org/web/20220726032957/https://www.google.com/press/new-approach-to-china/update.html)）
 
+[^2014b]: 《[2014年中国大陆屏蔽谷歌服务事件](https://zh.wikipedia.org/wiki/2014年中国大陆屏蔽谷歌服务事件)》, 维基百科, 2022-05-05.（参照 2022-09-29）
+
 [^verge20]: James Vincent, *[YouTube is deleting comments with two phrases that insult China’s Communist Party](https://www.theverge.com/2020/5/26/21270290/youtube-deleting-comments-censorship-chinese-communist-party-ccp)*, The Verge, 2020-05-26.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261117040138/https://www.theverge.com/2020/5/26/21270290/youtube-deleting-comments-censorship-chinese-communist-party-ccp)）
 
 [^ithome20]: 林妍溱, 《[YouTube修補自動刪除「五毛」留言問題](https://www.ithome.com.tw/news/137894)》, iThome, 2020-05-28.（参照 2026-12-30）
 
+[^verge20b]: James Vincent, *[YouTube fixes error that deleted comments critical of the Chinese Communist Party](https://www.theverge.com/2020/5/27/21271611/youtube-deletes-comments-critical-china-communist-party-fixed)*, The Verge, 2020-05-27.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20260819102048/https://www.theverge.com/2020/5/27/21271611/youtube-deletes-comments-critical-china-communist-party-fixed)）
+
 [^au2doy]: The YouTube Team, *[An update to dislikes on YouTube](https://blog.youtube/news-and-events/update-to-youtube/)*, YouTube Official Blog, 2021-11-10.（参照 2021-11-11, [Internet Archive](https://web.archive.org/web/20211111025940/https://blog.youtube/news-and-events/update-to-youtube/)）附言：发布日期是美国时间，北京时间为 11月11日。
 
-[^u2ydc]: *[Update to YouTube Dislike Counts](https://support.google.com/youtube/thread/134791097/update-to-youtube-dislike-counts)*, YouTube Community, 2021-11-10.（参照 2021-11-11, [Internet Archive](https://web.archive.org/web/20211110211750/https://support.google.com/youtube/thread/134791097/update-to-youtube-dislike-counts)）
+[^u2ydc]: Meaghan - TeamYouTube, *[Update to YouTube Dislike Counts](https://support.google.com/youtube/thread/134791097/update-to-youtube-dislike-counts)*, YouTube Community, 2021-11-10.（参照 2021-11-11, [Internet Archive](https://web.archive.org/web/20211110211750/https://support.google.com/youtube/thread/134791097/update-to-youtube-dislike-counts)）
 
 [^cna24]: 曾依璇（译）, 《[「願榮光歸香港」遭禁 YouTube對裁決失望但同意封鎖影片](https://www.cna.com.tw/news/aopl/202405150013.aspx)》, 中央社, 2024-05-15.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20250523074910/https://www.cna.com.tw/news/aopl/202405150013.aspx)）
 
