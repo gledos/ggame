@@ -1,7 +1,7 @@
 ---
 title: chonglangTV
-description: "冲浪TV (chonglangTV) 是 Reddit 上的中文版块，成员自称「浪人」，2022 年发起「大翻译运动」。2022年3月2日，Reddit 以发布个人信息为由将它永久封禁，6 月又关闭了后继版块 CLTV。"
-date: "2026-12-30T18:34:46"
+description: "冲浪TV (chonglangTV) 是 Reddit 上的中文版块，成员多自称「浪人」，2022 年发起「大翻译运动」。2022年3月2日，Reddit 以发布个人信息为由将它永久封禁，6 月又关闭后继版块 CLTV。"
+date: "2026-12-30T18:40:59"
 search_aliases: [冲浪TV, CLTV, 大翻译运动]
 dateCreated: "2022-03-14T16:07:02"
 banner:
@@ -27,7 +27,7 @@ banner:
 > </div>
 
 冲浪TV (chonglangTV) 是 [Reddit](index.md) 上的中文版块，据一名用户回忆，最初由一部分从贴吧翻墙出来的「浪人」与 `r/saraba1st`、`r/saraba2nd` 的用户组成。[^n171wj]
-被封禁前有超过 5 万 3 千名成员。成员多自称「浪人」，多数是翻墙的大陆网民，也有香港、台湾和海外的华人，常以戏谑和黑色幽默谈论大陆政治。[^44155]
+被封禁前有超过 5 万 3 千名成员。成员多自称「浪人」，多数是翻墙的大陆网民，也有香港、台湾和海外的华人。自由亚洲电台说，他们在政治立场上以反对中共和「逆向民族主义」著称，常以戏谑和黑色幽默谈论大陆政治。[^44155]
 
 Reddit 用户 HKKNNT 这样描述它的前身：
 
@@ -59,16 +59,17 @@ Reddit 用户 HKKNNT 这样描述它的前身：
 封禁后，立党说自己开盒当事人，「直接连累了reddit上的一个中文版块被关闭了」。[^31605]
 
 接受德国之声采访的成员则说，封禁与他们曝光一名微博用户的真实身份有关，该用户自称拒绝了从上海往乌克兰的汇款。[^TGTM]
+Global Voices 也提到，一名亲俄的大陆用户在版块里被曝光了身份。[^gv]
 自由亚洲电台也提到此事，但说冲浪TV 创办以来多次「开盒」发表极端言论的人，版块都没有因此被封。该台说，封禁疑与「大翻译运动」和为乌克兰捐款有关，有关注者怀疑背后是中共。[^44155]
 
-除纵容人肉搜索外，冲浪TV 还可能纵容了恋童言论。版块里有人发帖说收留了一名离家出走的 17 岁少女，评论中有恋童言论，被人译成英文发到其他版块。有 Twitter 用户认为，封禁可能也与这件事有关。[^6010]
+除纵容人肉搜索外，冲浪TV 还可能纵容了恋童言论。版块里有人发帖说收留了一名离家出走的 17 岁少女，几天后把她送回了家。评论中有恋童言论，被人译成英文发到其他版块。有 Twitter 用户认为，封禁可能也与这件事有关。[^6010]
 2月28日，用户 Aromatic-Shoulder871 在 `r/JustUnsubbed` 贴出这些评论，以及冲浪TV 用户发现评论外传后的反应。[^t36xcb] `r/SewerFarm` 也有用户发帖追问「近日AromaticShoulder去告洋状是怎个回事」。[^t39cim]
 
 封禁后，成员分散到 Twitter、Telegram、Discord 等平台，用「大翻译运动」等标签继续发布译文。[^TGTM]
 
 ## CLTV 被关闭
 
-冲浪TV 被封后，用户主要转移到 2021年1月28日 创建的 `r/CLTV`。
+冲浪TV 被封后，用户主要转移到 `r/CLTV`。这个版块创建于 2021年1月28日。[^n171wj]
 2022年6月1日，CLTV 也被关闭，理由是「This subreddit was banned due to a violation of Reddit's content policy against creating or repurposing a sub to reconstitute or serve the same objective as a previously banned or quarantined subreddit.」（由于违反了 Reddit 禁止新建或改用版块来重建此前被封禁或隔离的版块、或延续其目的的内容政策，该版块被封禁。）[^CLTV_ban]
 
 一名 CLTV 前管理员说，自己在任时每天能看到超过 25 条举报，只处理其中一半，CLTV 被封「是必然的，只是时间问题」。[^v23yn5]
