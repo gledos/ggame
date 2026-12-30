@@ -1,7 +1,7 @@
 ---
 title: 网站
 description: "网站板块整理论坛、博客、社交平台及其他网站的内容管理、访问限制和运营变迁，收录月光博客、AcFun、CSDN 等条目。"
-date: "2026-12-30T16:26:45"
+date: "2026-12-30T18:36:20"
 dateCreated: "2021-08-12T21:09:29"
 exclude_from_blog: true
 icon: material/web
@@ -140,7 +140,7 @@ OpenStreetMap 是由志愿者编辑的开源地图。
 
 [^38536]: 云中仙客, 《[【龙的天空】第五纪元使用说明（施工中）](https://www.lkong.com/thread/2838536)》, 龙的天空, 2021-07-19.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20211027195232/https://www.lkong.com/thread/2838536)）附言：全站规定引自 2021-08-02 编辑过的版本，版规引自 2021-08-06 编辑过的版本。
 
-[^lk25]: 云中仙客, 《[【龙的天空】第五纪元使用说明（施工中）](https://www.lkong.com/thread/2838536)》, 龙的天空, 2025-09-01.（参照 2026-12-30）
+[^lk25]: 云中仙客, 《[【龙的天空】第五纪元使用说明（施工中）](https://www.lkong.com/thread/2838536)》, 龙的天空, 2025-09-01.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230090541/https://www.lkong.com/thread/2838536)）
 
 [^lkl]: 《[龙的天空lkong.com - 龙空](https://www.lkong.com/)》, 龙的天空.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261021090531/https://www.lkong.com/)）附言：页眉的标志，深色主题的颜色由本站改成浅色。
 
