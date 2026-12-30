@@ -1,7 +1,7 @@
 ---
 title: 华硕
 description: "台湾电脑公司。2020年12月，旗下 ROG 日本与虚拟主播公司 Hololive 的合作直播因大陆网友抗议和大陆官方账号施压取消，账号自称「中国公司」，引起台湾网友不满，有人声称要抵制，华硕随后以内部信回应。"
-date: "2026-12-30T19:48:54"
+date: "2026-12-30T20:29:33"
 search_aliases: [ASUS, 華碩, 玩家国度, ROG, 华硕 Hololive]
 tags:
 - hololive
@@ -80,6 +80,7 @@ Newtalk新聞 12月18日 报道，台湾基进在脸书发文质疑，大陆的�
 12月22日，民进党立委高嘉瑜在脸书发文，呼吁台湾总公司出面表态。镜周刊当天报道，事发五天，华硕还没有发表声明。[^mm]
 截至 2020年12月30日，没有媒体去采访台湾华硕。
 12月27日，台灣達人秀TTshow 整理事件时说，有网友发现，许多台湾媒体原本发了报道，但大多隔天就悄悄下架，原因没有说明。[^tts]
+之前有媒体报道的该新闻也被删除了：据巴哈姆特用户「兵兵」整理，民视的网页新闻打开后会转到首页，YouTube 上的报道影片也转为私人影片；三立新闻 12月18日 凌晨上架的网络新闻，约早上就删除了。[^bh]
 
 ### 华硕的内部信
 
@@ -97,11 +98,10 @@ Newtalk新聞 12月18日 报道，台湾基进在脸书发文质疑，大陆的�
 > +   [hololive](hololive.md)：两名主播提到台湾之后的争议。
 > +   [微星科技](微星科技.md#官网将台湾列为国家)：另一家台湾电脑公司，官网把台湾列为国家的页面被撤下。
 
-> [!abstract]- 相关链接（6）
+> [!abstract]- 相关链接（5）
 >
 > +   [【holo社事情后续】华硕一小时公关 : China_irl](https://archive.is/nnQb8 "https://www.reddit.com/r/China_irl/comments/keuct7/holo社事情后续华硕一小时公关/")
 > +   [如何评级华硕ASUS-ROG与Hololive联动？ - 知乎](https://web.archive.org/web/20201226072825/https://www.zhihu.com/question/435285517)
-> +   [【閒聊】華碩12_17事件媒體報導整理(更新"小編"們說話了) @場外休憩區 哈啦板 - 巴哈姆特](https://archive.is/hMRcS "https://forum.gamer.com.tw/C.php?page=1&bsn=60076&snA=6074275")
 > +   [悶！中國ROG小編狂吃豆腐，台灣華碩和媒體卻只想低調？ 志祺七七 - YouTube](https://archive.is/dPZm1 "https://www.youtube.com/watch?v=Gf82iWhClaY")
 > +   [【閒聊】華碩中國區總經理Tony哥相關資訊整理 @場外休憩區 哈啦板 - 巴哈姆特](https://web.archive.org/web/20201220004720/https://forum.gamer.com.tw/C.php?bsn=60076&snA=6073344)
 > +   [如何评价台湾公司华硕的中国分公司施压日本华硕撤掉ROG与Holo直播？ - 新·品葱](https://web.archive.org/web/20201230081412/https://pincong.rocks/question/34713)
@@ -129,5 +129,7 @@ Newtalk新聞 12月18日 报道，台湾基进在脸书发文质疑，大陆的�
 [^nt669]: 張如嫻, 《[華碩ROG中國社群小編惹議 台灣基進籲企業勿討好中國](https://newtalk.tw/news/view/2020-12-18/510669)》, Newtalk新聞, 2020-12-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201218080732/https://newtalk.tw/news/view/2020-12-18/510669)）
 
 [^ptt]: Nafusica, 《[[公告] 華碩相關討論鎖文](https://www.ptt.cc/bbs/PC_Shopping/M.1608515936.A.A0B.html)》, 批踢踢實業坊 PC_Shopping 板, 2020-12-21.（参照 2026-12-30, [Archive Today](https://archive.is/MxYJG)）
+
+[^bh]: 兵兵, 《[【閒聊】華碩12_17事件媒體報導整理(更新"小編"們說話了)](https://forum.gamer.com.tw/C.php?page=1&bsn=60076&snA=6074275)》, 巴哈姆特 場外休憩區, 2020-12-20.（参照 2026-12-30, [Archive Today](https://archive.is/hMRcS)）
 
 [^logo]: [ASUS Logo.svg](https://commons.wikimedia.org/wiki/File:ASUS_Logo.svg), Wikimedia Commons.（参照 2026-12-30）
