@@ -65,6 +65,24 @@ Internet Archive 对假装浏览器的程序一律回 503，下载它的快照�
 遇到人机验证时，确认验证页停在专用标签页再通知 Lia，保留页面给她操作。先处理其它工作，稍后重试原先的读取或存档任务。
 不要因一次验证失败而跳过后续所有来源。重试仍失败的在批次记录注明，不把验证页当作快照。
 
+## 读原网页和旧快照
+
+写稿时要看来源原文，用 `read.py` 存成网页和文本。它只读，不提交存档，也不写 Zotero。在工作树根目录运行：
+
+```sh
+uv run scripts/archive/read.py 输出目录 --page 标签=板块/页面
+```
+
+`--page` 读旧页引用的全部 Internet Archive 快照，旧页默认取自 `origin/master`，用 `--base` 换别的版本。单读几份时写 `名字=来源`，来源可以是 Internet Archive 或 archive.today 的快照网址、archive.today 的短码、原网址，或已经存下的 `.html` 文件：
+
+```sh
+uv run scripts/archive/read.py 输出目录 旧稿=https://web.archive.org/web/20210111224414/https://github.com/ShirosakiMieru 新京报=M3Bd4
+```
+
++   存成 `名字.html` 和 `名字.txt`，`--page` 的是 `标签-时间`，archive.today 的是 `at-名字`。PDF 存成 `.pdf`，要另外读。已有的跳过，可以原样重跑。
++   验证页、出错页、离线页和只有脚本的空壳会报错，留在 `名字.坏页.html`，不算读到。引的就是这种提示页时加 `--any`。提示「看一眼是不是登录页」的，自己打开确认。
++   退出码 1 是有没读到的。3 是 archive.today 要人机验证，请 Lia 点一次后原样重跑。4 是 Internet Archive 一直限流，过一阵再重跑，不要换代理或另写脚本去抓。
+
 ## 要登录才能看的内容
 
 锁推等只有 Lia 的账号看得到的，请 Lia 在平时的 Chrome 里打开那一页，再运行：
@@ -83,6 +101,12 @@ uv run scripts/archive/archive.py 原网址 --page docs/路径/页面.md --open-
 
 ```sh
 uv run scripts/archive/archive.py 原网址 --page docs/game/Minecraft.md --zotero-only
+```
+
+几个来源一起存时，把 `--zotero-only` 写在批量命令最前面。来源属于别的页面时，在后面再写一个页面，它后面的就归那一页：
+
+```sh
+python3 scripts/archive/batch.py --zotero-only docs/software/React.md 结果文件夹 键=网址 键=网址 docs/software/Audacity.md 键=网址
 ```
 
 `--skip-at` 只跳过 archive.today。

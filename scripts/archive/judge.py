@@ -110,7 +110,7 @@ def is_shell(body: bytes | None, content_type: str) -> bool:
                 and not youtube_video(decode_html(body)) and len(normalize(page_text(body))) < 50)
 
 
-BLOCK_TITLES = {"weixin official accounts platform", "sina visitor system", "访客不能直接访问", "环境异常", "你访问的页面不见了", "attention required! | cloudflare"}
+BLOCK_TITLES = {"weixin official accounts platform", "sina visitor system", "访客不能直接访问", "环境异常", "你访问的页面不见了", "attention required! | cloudflare", "making sure you're not a bot!"}
 
 
 def blocked_title(title: str) -> bool:

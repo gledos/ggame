@@ -3,6 +3,7 @@
 用法：python3 scripts/archive/batch.py docs/路径/页面.md 结果文件夹 键=网址 '键=网址 --date 2026-12-27' …
 
 同时处理三个来源，每个的输出写进 结果文件夹/键.log。已经存好的键跳过，没存成的可以原样重跑。
+来源属于几个页面时，在后面再写一个 docs/….md，它后面的就归那一页。最前面加 --zotero-only 时，全部只存 Zotero，不碰网络存档。
 
 有来源要 archive.today 的人机验证时，其它的照常存完，最后以退出码 3 结束。这时在对话里把网址告诉 Lia，同时在后台
 把同一条命令加上 --wait 重跑（放在最前面）：Lia 一通过就自动接着存，不用再说一声。中途又要验证时接着等，只重跑停下的。
@@ -60,16 +61,22 @@ def archive(page: str, folder: Path, key: str, rest: str) -> str:
     return f"{key} {footnote[0]}" + "".join(f"\n  ⚠️ {key} {found[0].strip()}　日志：{log}" for found in (missing, unsure) if found)
 
 
-def parse(items: list[str]) -> list[tuple[str, str]]:
-    jobs = [tuple(item.split("=", 1)) for item in items]
-    for job in jobs:
-        if len(job) != 2 or not re.fullmatch(r"[\w-]+", job[0]) or not job[1].startswith("http"):
-            sys.exit(f"batch.py: 写成 键=网址：{'='.join(job)}")
+def parse(page: str, items: list[str], extra: str = "") -> list[tuple[str, str, str]]:
+    """每个来源的（页面，键，网址和选项）。"""
+    jobs = []
+    for item in items:
+        if re.fullmatch(r"docs/.+\.md", item):
+            page = item
+            continue
+        key, _, rest = item.partition("=")
+        if not re.fullmatch(r"[\w-]+", key) or not rest.startswith("http"):
+            sys.exit(f"batch.py: 写成 键=网址：{item}")
         try:
-            split(job[1])
+            split(rest)
         except ValueError as error:
-            sys.exit(f"batch.py: 引号没有成对，读不懂（{error}）：{'='.join(job)}")
-    if len({key for key, _ in jobs}) != len(jobs):
+            sys.exit(f"batch.py: 引号没有成对，读不懂（{error}）：{item}")
+        jobs.append((page, key, rest + extra))
+    if len({key for _, key, _ in jobs}) != len(jobs):
         sys.exit("batch.py: 有重复的键")
     return jobs
 
@@ -128,21 +135,24 @@ def run_lists(args: list[str], wait: bool) -> bool:
 
 def main() -> None:
     args = sys.argv[1:]
-    if wait := args[:1] == ["--wait"]:
-        args = args[1:]
+    wait = zotero = False
+    while args[:1] in (["--wait"], ["--zotero-only"]):
+        wait, zotero, args = wait or args[0] == "--wait", zotero or args[0] == "--zotero-only", args[1:]
     listed = args[:1] == ["--list"]
+    if listed and zotero:
+        sys.exit("batch.py: 待存档清单是用来补网络存档的，不能加 --zotero-only")
     if len(args) < (2 if listed else 3):
         sys.exit(__doc__)
     if listed:
         blocked = run_lists(args[1:], wait)
     else:
-        page, folder, jobs = args[0], Path(args[1]), parse(args[2:])
+        folder, jobs = Path(args[1]), parse(args[0], args[2:], " --zotero-only" if zotero else "")
         folder.mkdir(parents=True, exist_ok=True)
 
         def save(jobs: list) -> list:
             stopped = []
             with ThreadPoolExecutor(JOBS) as pool:
-                running = {pool.submit(archive, page, folder, *job): job for job in jobs}
+                running = {pool.submit(archive, page, folder, key, rest): (page, key, rest) for page, key, rest in jobs}
                 for done in as_completed(running):
                     print(done.result(), flush=True)
                     if done.result().endswith(CAPTCHA):

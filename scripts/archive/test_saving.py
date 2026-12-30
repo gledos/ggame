@@ -202,7 +202,25 @@ class Saving(unittest.TestCase):
                          ["https://a/", "--zotero-folder", "software/Oyama's_X", "--date", "2026-12-29"])
         self.assertEqual(batch.split("https://a/ --title '甲 乙' --author \"O'B\""), ["https://a/", "--title", "甲 乙", "--author", "O'B"])
         with self.assertRaisesRegex(SystemExit, "引号没有成对"):
-            batch.parse(['a=https://a/ --title "甲'])
+            batch.parse("docs/a.md", ['a=https://a/ --title "甲'])
+        items = ["a=https://a/", "docs/software/乙.md", "b=https://b/?x=1 --date 2026-12-29"]
+        self.assertEqual(batch.parse("docs/a.md", items), [("docs/a.md", "a", "https://a/"), ("docs/software/乙.md", "b", "https://b/?x=1 --date 2026-12-29")])
+        self.assertEqual([rest for *_, rest in batch.parse("docs/a.md", items, " --zotero-only")],
+                         ["https://a/ --zotero-only", "https://b/?x=1 --date 2026-12-29 --zotero-only"])
+        for wrong, said in ((["a=b"], "写成 键=网址"), (["a=https://a/", "docs/b.md", "a=https://b/"], "重复的键")):
+            with self.assertRaisesRegex(SystemExit, said):
+                batch.parse("docs/a.md", wrong)
+
+    def test_batch_only_into_zotero(self):
+        folder = self.enterContext(tempfile.TemporaryDirectory())
+        self.enterContext(patch.object(batch.channel_queue, "every", return_value=[]))
+        with (patch.object(batch, "archive", return_value="好") as call, contextlib.redirect_stdout(io.StringIO()),
+              patch.object(batch.sys, "argv", ["batch.py", "--zotero-only", "docs/a.md", folder, "a=https://a/", "docs/b.md", "b=https://b/"])):
+            batch.main()
+        self.assertEqual(sorted((c.args[0], *c.args[2:]) for c in call.call_args_list),
+                         [("docs/a.md", "a", "https://a/ --zotero-only"), ("docs/b.md", "b", "https://b/ --zotero-only")])
+        with patch.object(batch.sys, "argv", ["batch.py", "--zotero-only", "--list", "x.md"]), self.assertRaisesRegex(SystemExit, "不能加"):
+            batch.main()
 
     def test_footnote_before_the_page_exists(self):
         self.assertEqual(footnote.existing_footnotes(Path("/没有/这一页.md")), {})
