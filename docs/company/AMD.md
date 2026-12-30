@@ -1,7 +1,7 @@
 ---
 title: AMD
 description: "AMD 是美国的半导体公司。2022年12月 RX 7900 系列显卡在大陆首发时没有公版，爆料者称原因是包装标着「Made in Taiwan」，不符合海关对台湾产地标签的要求。"
-date: "2026-12-30T18:53:24"
+date: "2026-12-30T19:13:56"
 search_aliases: [Advanced Micro Devices, 超威半导体, 超微半导体, 超威, RX 7900]
 dateCreated: "2022-12-15T23:13:22"
 banner:
@@ -47,7 +47,7 @@ AMD 自己推出的版本俗称「公版」，合作厂商的版本俗称「非�
 >
 > 媒体卡有小几十片，我们不属于媒体，会和以往一样正常订货、上货、做内容。
 
-2022年12月5日，「ECSM_Official」在哔哩哔哩说，这批显卡「因为某个小岛的问题无法在大陆销售」，原定 14 日的公版取消，合作厂商的非公版从年底提前到 14 日：[^ch6oX][^it_114]
+2022年12月5日，「ECSM_Official」在哔哩哔哩说，公版显卡「因为某个小岛的问题无法在大陆销售」，原定 14 日的公版取消，合作厂商的非公版从年底提前到 14 日：[^ch6oX][^it_114]
 
 > [!quote]+ ECSM_Official 2022-12-05 22:52[^it_114]
 >
@@ -57,6 +57,7 @@ AMD 自己推出的版本俗称「公版」，合作厂商的版本俗称「非�
 
 2022年12月6日，PC Gamer 和 Tom's Hardware 报道了这一传闻。[^pcg][^toms]
 爆料者 MEGAsizeGPU 当天在推特上说，公版 RX 7900 XTX 和 RX 7900 XT 的包装标着「made in Taiwan」，不符合大陆现行的标准，AMD 需要为大陆另做一版包装。[^pcg][^toms]
+Tom's Hardware 说，据称这违反了大陆对台湾进口货物的标签要求。[^toms]
 两家都向 AMD 询问，报道里没有答复。[^pcg][^toms] PC Gamer 的作者提醒说，这件事也可能不是真的。[^pcg]
 
 大陆海关对产地标签早有要求。2020年4月，深圳海关热线的工作人员告诉观察者网，原产台湾的货物，标签应写「中国台湾（Taiwan，China）」，只写「Taiwan」一般不能进出口，这项规定从 1999 年起施行；违规的货物会不会退回，没有明文规定。[^ifeng]
@@ -77,9 +78,9 @@ IT之家两天后写道，「有消息称这是因为公版型号包装的印刷
 
 [^news]: AMD, 《[AMD发布更为先进且基于突破性AMD RDNA 3架构和小芯片设计的游戏显卡](https://www.amd.com/zh-cn/newsroom/press-releases/2022-11-03-amd-amd-rdna-3.html)》, AMD 官网, 2022-11-03.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20250811082420/https://www.amd.com/zh-cn/newsroom/press-releases/2022-11-03-amd-amd-rdna-3.html)）
 
-[^WyUbe]: 中正评测, 「[某厂新卡，下个月中旬上……](https://t.bilibili.com/730882633711484950)」, 哔哩哔哩, 2022-11-21.（参照 2022-12-15, [Archive Today](https://archive.is/WyUbe)）
+[^WyUbe]: 中正评测, 「[某厂新卡，下个月中旬上……](https://t.bilibili.com/730882633711484950)」, 哔哩哔哩, 2022-11-21.（参照 2026-12-30, [Archive Today](https://archive.is/WyUbe)）
 
-[^ch6oX]: 孤城Hardware, 「[Radeon 7900XT/XTX 公版因为某个小岛的问题无法在大陆销售](https://www.weibo.com/5394952951/MikFAhUZd)」, 新浪微博, 2022-12-05.（参照 2022-12-15, [Archive Today](https://archive.is/ch6oX)）
+[^ch6oX]: 孤城Hardware, 「[Radeon 7900XT/XTX 公版因为某个小岛的问题无法在大陆销售](https://www.weibo.com/5394952951/MikFAhUZd)」, 新浪微博, 2022-12-05.（参照 2026-12-30, [Archive Today](https://archive.is/ch6oX)）
 
 [^it_114]: 孤城, 《[消息称 AMD RX 7900 系列国行首发无公版，非公量少恐加价](https://www.ithome.com/0/659/114.htm)》, IT之家, 2022-12-06.（参照 2022-12-15, [Internet Archive](https://web.archive.org/web/20221207112207/https://www.ithome.com/0/659/114.htm)）
 
