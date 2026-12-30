@@ -1,7 +1,9 @@
 ---
-title: 7-Zip
-description: "开源压缩软件 7-Zip 的官网曾被 GFW 封锁。2023 年 8 月百度将其标记为恶意网站并提示页面遭篡改，《IT之家》曾就此报道后撤稿。"
-date: "2023-08-15T22:19:01"
+title: "7-Zip"
+description: "开源压缩软件 7-Zip 的官网在大陆时通时断，2019 年起就有干扰记录。2023年8月，百度搜索提示官网「可能受到黑客攻击」，点击后先转到安全中心，报道此事的 IT之家文章随后被撤下。"
+date: "2026-12-30T12:06:58"
+tags:
+- gfw
 dateCreated: "2022-02-18T21:12:51"
 banner:
   scene: full-7-zip
@@ -9,22 +11,68 @@ banner:
 
 ## 简介
 
-7-Zip 是知名的开源压缩软件，支持多种压缩格式的解压和压制，特色是支持自己开源的 `.7z` 格式。
+> [!summary inline end]+ 7-Zip
+>
+> ![7-Zip 标志，左边是黑底白字的 7，右边是白底黑字的 ZIP](https://media.gledos.science/ggame/software/7-Zip/logo.jxl){ id="fnref:logo" width="110" data-footnote="logo" }
+> {: align=center }
+>
+> <div markdown=1 class="infobox">
+>
+> | 名称 | 7-Zip |
+> | --- | --- |
+> | 开发者 | Igor Pavlov |
+> | 平台 | :material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS<br>:material-linux: Linux |
+> | 首次发布 | 1999-01-02[^hist] |
+> | 类型 | 压缩软件 |
+> | 官网 | <https://www.7-zip.org/> |
+> | GFW 状态 | [](https://en.greatfire.org/https/www.7-zip.org "GreatFire，2026-12-30 查询"){.gfw-partial} intermittent |
+>
+> </div>
+
+7-Zip 是 Igor Pavlov 开发的免费开源压缩软件，大部分代码以 GNU LGPL 许可证发布。
+它能压缩和解压 7z、ZIP、GZIP、TAR 等格式，另有 RAR、ISO 等许多格式只能解压。其中 `.7z` 是它自己的格式，压缩率较高。[^s7]
 
 ## 官网被封锁
 
-未知时间，7-Zip 的官网 `www.7-zip.org` 被 GFW 封锁。[^sv9a7i]
+GreatFire 在 2019 年首次检测官网 www.7-zip.org，从 6月10日 起记录到大陆的访问受到干扰。2026年12月 的结论仍是时通时断，最近 3 次有效检测都受到干扰。[^gf]
 
-[^sv9a7i]: Visual_Studio_2022, 《[7-Zip官网被墙？阿里云盘也无法分享？到底是为什么？](https://web.archive.org/web/20220326051837/https://www.reddit.com/r/China_irl/comments/sv9a7i/7zip官网被墙阿里云盘也无法分享到底是为什么/)》, r/China_irl, 2022-02-18. (参照 2022-02-18).
+2022年2月18日，有人在 Reddit 发帖问，7-Zip 的官网是不是被墙了，为什么在阿里云盘也无法分享。发帖人说，自己用移动和联通的网络都打不开官网。
+回复者中，有华东地区的移动用户可以直接打开。有人说官网「貌似19年就被ban了」，也有人猜测阿里云盘不让分享部分后缀的文件。[^sv9a7i]
 
-> [!abstract]+ 网络测试
->
-> +   2022-02-18 [www.7-zip.org GET测试结果 网站速度测试 17CE](https://web.archive.org/web/20220218080955/http://www.17ce.com/site/http/20220218_ce7b5690909111ec89545fe60f9332a6:1.html)
+同一天下午用 17CE 检测官网，大陆的 170 个监测点只有 2 个能打开。境外的 13 个监测点也有 9 个连接失败。[^17ce]
 
 ## 被百度标记为恶意网站
 
-2023年8月14日，在 [百度搜索](/company/百度/百度搜索.md) 7-Zip 时，会看到位于竞价排名后多位的 7-Zip 官网，但是官网被百度标记为恶意网站，具体显示的提示是：「提醒：该站点可能收到黑客攻击，部分页面已被非法篡改！」
+2023年8月14日，IT之家报道，在[百度搜索](../company/百度/百度搜索.md)中查找 7-Zip，官网排在第六个，前面有三个是竞价排名的同类软件广告，还有一个是第三方下载站。
+官网的搜索结果带有提示：
 
-然后《IT之家》将此事件作为行为，进行了报导，标题是《百度拦截 7-Zip 压缩软件官网，认定其为恶意网站》，[^s8QLV] 但随后此新闻被撤下，进入此新闻的 URL 会直接被重定向到《IT之家》主页。
+> [!quote]+ 百度网址安全中心的提示[^s8QLV]
+>
+> 百度网址安全中心提醒您：该站点可能受到黑客攻击，部分页面已被非法篡改！
 
-[^s8QLV]: 漾仔, 《[百度拦截 7-Zip 压缩软件官网，认定其为恶意网站](https://web.archive.org/web/20230814142643/https://webcache.googleusercontent.com/search?q=cache:https://www.ithome.com/0/712/320.htm "https://archive.is/s8QLV")》, IT之家, 2023-08-14. (参照 2023-08-15).
+点击这条结果，会先转到百度网址安全中心的页面，上面也是这句提示。再点击查看详情，检测网页却称「该网站为安全」，没有风险记录。[^s8QLV]
+
+IT之家发邮件询问百度，截至发稿没有收到回复。
+网友猜测，原因是官网使用「http」而不是「https」，或者没有备案。[^s8QLV]
+
+编者在 2023年8月15日 查看时，这篇报道已经撤下，打开网址会转到 IT之家的首页。
+
+## 相关内容
+
+> [!abstract]+ 相关链接
+>
+> +   [Notepad++](notepad_plus_plus.md)：另一款官网被封锁的 Windows 软件，下载页曾被大陆的浏览器屏蔽。
+
+[^logo]: *[7ziplogo.png](https://www.7-zip.org/7ziplogo.png)*, 7-Zip.（参照 2026-12-30）
+
+[^hist]: *[history.txt](https://www.7-zip.org/history.txt)*, 7-Zip.（参照 2026-12-30）
+
+[^s7]: *[7-Zip](https://www.7-zip.org/)*.（参照 2026-12-30）
+
+[^gf]: *[Is https://www.7-zip.org blocked in mainland China?](https://en.greatfire.org/https/www.7-zip.org)*, GreatFire, 2026-12-28.（参照 2026-12-30）
+
+[^sv9a7i]: Visual_Studio_2022, 《[7-Zip官网被墙？阿里云盘也无法分享？到底是为什么？](https://www.reddit.com/r/China_irl/comments/sv9a7i/7zip官网被墙阿里云盘也无法分享到底是为什么/)》, r/China_irl, 2022-02-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220326051837/https://www.reddit.com/r/China_irl/comments/sv9a7i/7zip官网被墙阿里云盘也无法分享到底是为什么/)）
+
+[^17ce]: 《[www.7-zip.org GET测试结果](http://www.17ce.com/site/http/20220218_ce7b5690909111ec89545fe60f9332a6:1.html)》, 17CE, 2022-02-18.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220218080955/http://www.17ce.com/site/http/20220218_ce7b5690909111ec89545fe60f9332a6:1.html)）
+
+[^s8QLV]: 漾仔, 《[百度拦截 7-Zip 压缩软件官网，认定其为恶意网站](https://www.ithome.com/0/712/320.htm)》, IT之家, 2023-08-14.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230814142643/https://webcache.googleusercontent.com/search?q=cache:https://www.ithome.com/0/712/320.htm), [Archive Today](https://archive.is/s8QLV)）附言：原网址现在返回 404，存档保存的是 Google 缓存的网页。
