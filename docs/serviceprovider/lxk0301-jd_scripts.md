@@ -3,6 +3,8 @@ title: lxk0301-jd_scripts
 description: "lxk0301 制作的京东脚本项目，2021年1月清空 GitHub 仓库仅留「See you later」，同年6月在 Telegram 频道发布京东活动规则截图并感叹「天下无不散之宴席」，暗示因京东条款变动而终止维护。"
 date: "2021-08-31T16:37:52"
 dateCreated: "2021-08-31T16:37:52"
+banner:
+  scene: full-jd-scripts
 ---
 
 ```YAML

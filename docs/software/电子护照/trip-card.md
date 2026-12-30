@@ -3,6 +3,8 @@ title: trip-card
 description: "trip-card是ilovexjp制作的通信大数据行程卡模拟网页，因GitHub以违反服务条款为由删除原Pages，2022年5月后改用Cloudflare和Netlify托管。"
 date: "2022-10-09T10:54:09"
 dateCreated: "2022-10-09T10:54:09"
+banner:
+  scene: full-trip-card
 ---
 
 ## 简介

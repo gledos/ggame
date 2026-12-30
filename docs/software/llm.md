@@ -4,6 +4,9 @@ description: "大型语言模型。2022年12月起，微信、淘宝等平台封
 date: "2026-12-28T15:45:47"
 search_aliases: [大语言模型, 大模型, ChatGPT, DeepSeek, 生成式人工智能]
 dateCreated: "2023-02-17T11:04:23"
+banner:
+  scene: full-llm
+  aliases: [大语言模型, 大模型, 生成式人工智能]
 ---
 
 ## 简介

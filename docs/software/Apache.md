@@ -3,6 +3,8 @@ title: Apache
 description: "2022 年 5 月四川省成都市电信、联通和移动网络被发现封锁了 Apache 软件基金会域名 repo.maven.apache.org，当地 DNS 将其解析为 127.0.0.1。"
 date: "2022-05-13T11:43:11"
 dateCreated: "2022-05-13T11:43:11"
+banner:
+  scene: full-apache
 ---
 
 ## 简介

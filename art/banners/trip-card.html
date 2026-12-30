@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="kit.css">
+<meta name="source" content="trip-card 网页界面里的标题、绿卡页签和箭头，网址见条目脚注 | https://ggame.gledos.science/software/电子护照/trip-card.html">
+<style>
+  body { --bg: #2ba667; }
+  .panel { position: absolute; background: #fff; border-radius: 34px; overflow: hidden; }
+  .panel img { position: absolute; left: 50%; transform: translateX(-50%); }
+  .panel .tab { width: 101%; top: 0; }
+  .name { font-family: var(--latin); font-weight: 800; letter-spacing: -.03em; white-space: nowrap; }
+  .title { display: block; }
+  .wide .panel { width: 480px; height: 520px; right: 64px; top: 32px; } .wide .panel .arrow { width: 340px; top: 74px; }
+  .card .panel { width: 520px; height: 640px; right: 56px; top: 56px; } .card .panel .arrow { width: 440px; top: 90px; }
+  .wide .name { font-size: 128px; } .wide .title { width: 520px; margin-top: 34px; }
+  .card .name { font-size: 116px; } .card .title { width: 500px; margin-top: 30px; }
+</style>
+<div class="panel"><img class="arrow" src="src/arrow.png"><img class="tab" src="src/title.png"></div>
+<div class="text"><div class="name">trip-card</div><img class="title" data-keep src="src/heading.png"></div>
