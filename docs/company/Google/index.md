@@ -1,7 +1,7 @@
 ---
 title: Google
 description: "Google公司条目，记录其在中国大陆的多次封锁经历，包括2002年google.com被封锁、2006年google.cn域名劫持事件、敏感词提醒功能、2022年大规模封锁，以及Gmail等内容过滤问题。"
-date: "2025-05-13T23:34:54"
+date: "2026-12-30T13:45:41"
 dateCreated: "2022-09-11T21:40:29"
 icon: material/google
 banner:
@@ -145,7 +145,7 @@ Google 现在拥有众多产品，包括电子邮箱 [Gmail](/company/Google/ind
 >     www.google.com.tw 的 Google 台湾网站互联互通的公文。
 >
 > 4.  工业和信息化部批准互联网接入服务提供者中断与域名为
->     www.google.com.sg 的 Google 习近平网站互联互通的公文。
+>     www.google.com.sg 的 Google 新加坡网站互联互通的公文。
 >
 > 5.  工业和信息化部批准互联网接入服务提供者中断与域名为
 >     mail.google.com 的 Gmail 网站互联互通的公文。
