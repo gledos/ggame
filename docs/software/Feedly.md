@@ -1,13 +1,13 @@
 ---
 title: Feedly
-description: "RSS 阅读器 Feedly 从 2013 年起有大陆用户反映无法访问，2014 年 7 月 443 端口被屏蔽，2017 年 10 月应用从 App Store 大陆区下架。"
-date: "2026-12-23T17:50:15"
-banner:
-  scene: full-feedly
+description: "RSS 阅读器 Feedly 从 2013 年起有大陆用户反映无法访问，2014年7月 443 端口被屏蔽，2017年10月 应用从 App Store 大陆区下架，2020年4月 起网站一直被屏蔽。"
+date: "2026-12-29T19:53:15"
 tags:
 - rss
 - gfw
 dateCreated: "2020-10-06T14:59:10"
+banner:
+  scene: full-feedly
 ---
 
 ## 简介
@@ -24,7 +24,7 @@ dateCreated: "2020-10-06T14:59:10"
 > | 平台 | 网页<br>:material-apple-ios: iOS<br>:material-android: Android |
 > | 官网 | [feedly.com](https://feedly.com) |
 > | 大陆状态 | 2017-10 从 App Store 大陆区下架 |
-> | GFW 状态 | [](https://en.greatfire.org/https/feedly.com "GreatFire，2026-12-22 查询"){.gfw-blocked} blocked |
+> | GFW 状态 | [](https://en.greatfire.org/https/feedly.com "GreatFire，2026-12-29 查询"){.gfw-blocked} blocked |
 >
 > </div>
 
@@ -34,22 +34,26 @@ Feedly 是一款 RSS 阅读器，Google Reader 在 2013 年关闭后，成为它
 
 Feedly 从什么时候起受到 DNS 污染，没有确切的时间，可能是从 2013 年开始。2013年6月26日，Feedly 前一天还能打开，当天就必须翻墙了。[^43868]
 
-2014年7月 左右，Feedly 的 443 端口被屏蔽：
+2013年12月～2014年5月，GreatFire 对 `https://feedly.com` 的检测没有发现封锁，6月21日 起检测到被屏蔽。[^feedly]
+
+2014年7月6日，月光博客说，Feedly 的 443 端口被屏蔽：
 
 > [!quote]+ 月光博客《阅读器Feedly被屏蔽》[^19332]
 >
 > 经过测试，该服务的443端口被屏蔽，使其无法通过https的方式进行访问了。
 
-同月，也有 GitHub 用户说访问 Feedly 时连接超时，另一人测试后认为受干扰的是 `s3.feedly.com`，时断时续。[^11702]
+同月，也有 GitHub 用户说访问 Feedly 时连接超时，另一人认为受干扰的是 `s3.feedly.com`，时断时续。
+8 月，又有用户说，原因可能是这个域名用了 Google 的 ghs 服务，而 ghs 是被屏蔽的。[^11702]
 有知乎用户在 hosts 文件里指定了这个域名的 IP 地址，7月8日 测试时可以正常打开。[^61652]
 
 2018年11月，有 GitHub 用户说，Feedly 的主页还能直接打开，其他子域名却已无法访问，用 [Reeder](index.md#reeder-和-fiery-feeds) 也不能同步内容。[^13202]
 
-2020年10月6日，GreatFire 的检测页面显示，`https://www.feedly.com` 在大陆「100% 被封锁」。[^eedly]
+2020年4月3日 起，GreatFire 对 `https://feedly.com` 的检测结果一直是被屏蔽。[^feedly]
+10月6日，GreatFire 的检测页面显示，`https://www.feedly.com` 在大陆「100% 被封锁」。[^eedly]
 
 ## 从 App Store 下架
 
-2017年10月24日，Apple 正在从 App Store 大陆区下架 RSS 应用，Feedly 与 [Inoreader](inoreader.md)、Pocket 等都在其中。[^54239]
+2017年10月24日，据 Solidot 报道，Apple 正在从 App Store 大陆区下架 RSS 应用，Feedly 与 [Inoreader](inoreader.md)、Pocket 等都在其中。[^54239]
 
 ## 相关内容
 
@@ -57,7 +61,7 @@ Feedly 从什么时候起受到 DNS 污染，没有确切的时间，可能是�
 >
 > +   《[Reeder2貌似被墙了， 有解决办法吗？](https://www.zhihu.com/question/24402398)》, 知乎.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006144012/https://www.zhihu.com/question/24402398)）
 
-[^19332]: 月光博客, 《[阅读器Feedly被屏蔽](https://www.williamlong.info/weibo/archives/1933.html)》, 月光微博客, 2014-07.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006145949/https://www.williamlong.info/weibo/archives/1933.html)）
+[^19332]: 月光博客, 《[阅读器Feedly被屏蔽](https://www.williamlong.info/weibo/archives/1933.html)》, 月光微博客, 2014-07-06.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006145949/https://www.williamlong.info/weibo/archives/1933.html)）
 
 [^43868]: 阿郎笑, 《[Feedly今天好像被墙了……](https://www.douban.com/group/topic/40743868/)》, 豆瓣小组, 2013-06-26.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006143826/https://www.douban.com/group/topic/40743868/)）
 
@@ -66,6 +70,8 @@ Feedly 从什么时候起受到 DNS 污染，没有确切的时间，可能是�
 [^61652]: 《[为什么在家中打开 Feedly 是一片空白，什么都没有，而且 ping 不通？](https://www.zhihu.com/question/21461652)》, 知乎, 2014-07-08.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006143757/https://www.zhihu.com/question/21461652)）
 
 [^13202]: 《[feedly 已被墙 · Issue #132](https://github.com/h2y/Shadowrocket-ADBlock-Rules/issues/132)》, GitHub, 2018-11-23.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20201006144036/https://github.com/h2y/Shadowrocket-ADBlock-Rules/issues/132)）
+
+[^feedly]: *[Is https://feedly.com blocked in mainland China?](https://en.greatfire.org/https/feedly.com)*, GreatFire, 2026-09-12.（参照 2026-12-29）附言：日期是最近一次检测的时间。
 
 [^eedly]: *[https://www.feedly.com is 100% blocked in China](https://en.greatfire.org/https/www.feedly.com)*, GreatFire, 2020-10-06.（参照 2026-12-22, [Archive Today](https://archive.today/2020.10.06-142718/https://en.greatfire.org/https/www.feedly.com "https://archive.today/wLKwC")）
 
