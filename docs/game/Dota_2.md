@@ -3,6 +3,8 @@ title: "Dota 2"
 description: "《Dota 2》是 Valve 开发的多人在线竞技游戏。大陆版曾给骷髅王戴上面甲。英雄改名为冥魂大帝后，至宝「真·王」又有了白骨与黑甲两种造型。大陆版还曾屏蔽饰品名称中的文字。"
 date: "2026-12-23T16:22:06"
 dateCreated: "2021-01-29T11:00:39"
+banner:
+  scene: full-dota-2
 tags:
   - steam
   - 骷髅

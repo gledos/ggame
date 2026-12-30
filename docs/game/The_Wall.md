@@ -2,6 +2,9 @@
 title: The Wall 墙
 description: "以防火长城为题材的独立游戏《墙》，2017年6月在 Steam 发行，一个多月后被大陆区锁区，作者玫瑰狗被警方批评教育。回忆「喝茶」的文章遭删除，2018年10月游戏在全球下架。"
 date: "2026-12-23T16:14:13"
+banner:
+  scene: full-the-wall
+  aliases: [墙]
 tags:
 - steam
 search_aliases: [墙, 玫瑰狗, RoseDog, 做不来, ZuoBuLaiGame, 无信者, 十三号治疗室, 喝茶, 奶牛关, 防火长城游戏, Catch Me]

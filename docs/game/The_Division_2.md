@@ -2,6 +2,8 @@
 title: 全境封锁2
 description: "育碧发行的第三人称射击游戏，在Uplay和Epic平台先后锁区大陆，2021年7月腾讯宣布获得国服独家代理权。早期俄区Epic版本曾自带简体中文，后被删除。"
 date: "2021-07-06T11:59:54"
+banner:
+  scene: full-the-division-2
 tags:
 - 腾讯
 dateCreated: "2021-07-06T11:59:54"

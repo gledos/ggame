@@ -4,6 +4,8 @@ description: "《反恐精英 Online》在 2021 年分两步限制未通过实�
 published: false
 date: "2026-12-20T23:39:42"
 dateCreated: "2021-09-17T00:05:50"
+banner:
+  scene: full-csol
 ---
 
 ## 简介
