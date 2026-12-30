@@ -1,7 +1,7 @@
 ---
 title: 健康码演示
 description: "能模拟各地健康码页面的 Android 应用。2021年1月11日 被网友举报，次日从 Google Play 下架，GitHub 源代码删除。杭州警方通报，开发者解某某被采取刑事强制措施，新华社称其涉嫌寻衅滋事罪。"
-date: "2026-12-30T12:04:38"
+date: "2026-12-30T12:09:35"
 search_aliases: [健康码模拟, Health Code Demo]
 tags:
 - github
@@ -38,10 +38,11 @@ banner:
 
 ## 被网友举报
 
-2021年1月11日，微博用户「路诞先生」发博，说在 Google Play 上看到了这款软件，引起关注。[^ifr]
+2021年1月11日 20时40分，Stage1st 论坛有人贴出软件的 GitHub 仓库，写道：「好家伙，这不举报全国都要遭」。[^s1]
+
+21时52分，微博用户「路诞先生」贴出 Google Play 的截图，写道：「谷歌市场上面竟然有这种缺大德的应用。」这条微博引起广泛关注。[^wb][^ifr]
 据品葱的帖子，有微博网友打算找全国卫健委、打 110 或者找网警举报。[^pc]
 
-当天 20时40分，Stage1st 论坛有人贴出软件的 GitHub 仓库，写道：「好家伙，这不举报全国都要遭」。[^s1]
 22时05分，豆瓣小组也有人发帖，附上两个举报网址，请大家帮忙举报。帖子还点名了另一个仓库 [Fuck闽政通](FuckMinZhengTong.md)。[^db]
 
 一名微博用户拨打 110 举报。[^ifr]
@@ -65,6 +66,8 @@ Reddit 上有帖子说，作者被举报的人吓到，自己下架了软件。[
 >
 > 解某某（男，41岁）于2020年4、5月份擅自研发“健康码演示”APP并上传至应用市场，严重扰乱了社会秩序。目前解某某已被西湖区公安分局采取刑事强制措施，案件在进一步侦办。
 
+2021年1月14日，央视新闻在微博转述了通报，[^cctv] 共青团中央也发博说：「抓到了！刑拘！」[^gqt]
+
 《新京报》发现，解某某在多个平台都用「morrowind xie」作网名。[^bj]
 
 2021年1月15日，新华社报道称，解某某「因涉嫌寻衅滋事罪，被依法采取刑事强制措施」。[^xh]
@@ -81,12 +84,9 @@ Reddit 上有帖子说，作者被举报的人吓到，自己下架了软件。[
 > +   [电子护照](index.md)
 > +   [Fuck闽政通](FuckMinZhengTong.md)
 
-> [!abstract]- 官方账号和微博（5）
+> [!abstract]- 官方账号和微博（2）
 >
-> +   [谷歌市场上面竟然有这种缺大德的应用 ... 来自路诞先生 - 微博](https://archive.vn/FP1z5 "https://weibo.com/5103458366/JCJ9fzQkr")
 > +   [共青团中央 的想法: 勿作恶！ - 知乎](https://archive.is/0aDXf "https://www.zhihu.com/pin/1332330654722547712")
-> +   [抓到了！刑拘！ 来自共青团中央 - 微博](https://archive.is/mnBN1)
-> +   [\#男子发布健康码演示APP被查处\# 【\#男子发布健康码演示APP被查处\#】@杭州发布 通报：解某某（男，41岁）于2020年4、5月份擅自研发“健康码演示”APP并上传至应用市场，严重扰乱了社会秩序。目前解某某已被西湖区公安分局采取刑事强制措施，案件在进一步侦办。 来自央视新闻 - 微博](https://archive.is/x9BZ0)
 > +   [\#男子发布健康码演示APP被查处\# 这都不能只能算是缺德了，简直就是丧良心，这么多人力、物力、财力都投入进去了，搞这东西简直就是破坏我们防疫系统！这个简直就是新冠的掩护！ 来自圈内扒娘 - 微博](https://archive.is/QbAf9)
 
 > [!abstract]- 论坛和博客（7）
@@ -105,9 +105,11 @@ Reddit 上有帖子说，作者被举报的人吓到，自己下架了软件。[
 
 [^xh]: 马剑, 《[假“健康码”背后藏了什么“鬼”？](http://www.xinhuanet.com/2021-01/15/c_1126988162.htm)》, 新华网, 2021-01-15.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220525125004/http://www.xinhuanet.com/2021-01/15/c_1126988162.htm)）
 
-[^pc]: 《[中国网民看到谷歌商店里模拟健康码的应用集体高潮，叫嚣举报](https://pincong.rocks/article/28447)》, 品葱, 2021-01-11.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210112165512/https://pincong.rocks/article/28447)）
-
 [^s1]: 史三问, 《[谷歌市场上有模拟健康码的死妈APP](https://bbs.saraba1st.com/2b/thread-1982335-1-1.html)》, Stage1st, 2021-01-11.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210111211240/https://bbs.saraba1st.com/2b/thread-1982335-1-1.html)）
+
+[^wb]: 路诞先生, 「[谷歌市场上面竟然有这种缺大德的应用。](https://weibo.com/5103458366/JCJ9fzQkr)」, 新浪微博, 2021-01-11.（参照 2026-12-29, [Archive Today](https://archive.is/FP1z5)）
+
+[^pc]: 《[中国网民看到谷歌商店里模拟健康码的应用集体高潮，叫嚣举报](https://pincong.rocks/article/28447)》, 品葱, 2021-01-11.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210112165512/https://pincong.rocks/article/28447)）
 
 [^db]: 衬里, 《[Github上有人上传伪造健康码的APP，希望大家帮忙举报](https://www.douban.com/group/topic/207950201/)》, 豆瓣小组, 2021-01-11.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210114032549/https://www.douban.com/group/topic/207950201/)）
 
@@ -116,6 +118,10 @@ Reddit 上有帖子说，作者被举报的人吓到，自己下架了软件。[
 [^rd]: 《[一片好心的作者被爱举报的蜘蛛吓得立即自己下架了 app 没想到它们很爱自己的良民证 绷不住了](https://www.reddit.com/r/chonglangTV/comments/kvkl13)》, Reddit, 2021-01-12.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210113055942if_/https://www.reddit.com/r/chonglangTV/comments/kvkl13)）
 
 [^bak]: 《[对健康码模拟的github备份](https://pincong.rocks/article/28499)》, 品葱, 2021-01-14.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210116031948/https://pincong.rocks/article/28499)）
+
+[^cctv]: 央视新闻, 「[\#男子发布健康码演示APP被查处\#……](https://weibo.com/2656274875/JD6LD1Nk0)」, 新浪微博, 2021-01-14.（参照 2026-12-29, [Archive Today](https://archive.is/x9BZ0)）
+
+[^gqt]: 共青团中央, 「[抓到了！刑拘！](https://weibo.com/3937348351/JD9rxrm4v)」, 新浪微博, 2021-01-14.（参照 2026-12-29, [Archive Today](https://archive.is/mnBN1)）
 
 [^nfzm]: 海阳, 《[健康码伪造案再现杭州：危险的“炫技”](https://new.qq.com/omn/20220127/20220127A00F8X00.html)》, 南方周末／腾讯新闻, 2022-01-27.（参照 2026-12-29）
 
