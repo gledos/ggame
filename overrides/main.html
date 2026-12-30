@@ -18,7 +18,9 @@
 
 {% block extrahead %}
   {{ super() }}
-  {% if page.url == "catalog.html" %}
+  {% if page.meta and page.meta.no_crawl %}
+  <meta name="robots" content="noindex, nofollow, nosnippet, noimageindex">
+  {% elif page.url == "catalog.html" %}
   <meta name="robots" content="noindex, follow">
   {% endif %}
   {% include "partials/favicons.html" %}

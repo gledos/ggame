@@ -16,6 +16,8 @@
 from pathlib import PurePosixPath
 from urllib.parse import quote
 
+from .site import BuildError
+
 HEADERS = """\
 # 由 scripts/sitebuild/cloudflare_files.py 生成，不要手改
 /assets/javascripts/*
@@ -69,6 +71,18 @@ https://:worker.:subdomain.workers.dev/*
 
 def run(site):
     (site.root / "_headers").write_text(HEADERS, encoding="utf-8")
+
+    robots = site.root / "robots.txt"
+    rules = []
+    for page in site:
+        if page.no_crawl:
+            for suffix in (".html", ".md"):
+                rules.append(f"Disallow: /{quote(PurePosixPath(page.path).with_suffix(suffix).as_posix())}")
+    if rules:
+        text = robots.read_text(encoding="utf-8")
+        if text.count("User-agent: *\n") != 1:
+            raise BuildError("robots.txt 缺少唯一的通用抓取规则")
+        robots.write_text(text.replace("User-agent: *\n", "User-agent: *\n" + "\n".join(rules) + "\n"), encoding="utf-8")
 
     lines = ["# 由 scripts/sitebuild/cloudflare_files.py 生成，不要手改", "/ /index.html 200"]
     for page in site:

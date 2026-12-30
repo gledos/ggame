@@ -17,6 +17,20 @@
     其它页面不加包裹层，以免主题里 `.md-content__inner>pre` 这类直接子元素样式失效 -#}
 {% if "国产网络游戏审批信息/" in page.url or "%E5%9B%BD%E4%BA%A7%E7%BD%91%E7%BB%9C%E6%B8%B8%E6%88%8F%E5%AE%A1%E6%89%B9%E4%BF%A1%E6%81%AF/" in page.url %}
 <div data-pagefind-weight="0.1" style="display: contents">{{ page.content }}</div>
+{% elif page.meta.reading_password %}
+<section class="gg-curtain" data-password="{{ page.meta.reading_password | e }}" data-pagefind-ignore>
+  <noscript>请启用 JavaScript 后刷新页面。</noscript>
+  <dialog aria-labelledby="gg-reading-label">
+    <form method="dialog">
+      <label id="gg-reading-label" for="gg-reading-password">请输入阅读密码</label>
+      <input id="gg-reading-password" type="password" required autofocus autocomplete="off" aria-describedby="gg-reading-error">
+      <div role="alert" id="gg-reading-error"></div>
+      <button type="button">取消</button>
+      <button type="submit">解锁</button>
+    </form>
+  </dialog>
+</section>
+<div class="gg-masked" role="button" tabindex="0" aria-label="输入阅读密码" aria-haspopup="dialog"><div inert style="visibility: hidden">{{ page.content }}</div></div>
 {% else %}
 {{ page.content }}
 {% endif %}

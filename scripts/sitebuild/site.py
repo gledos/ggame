@@ -46,6 +46,10 @@ class Page:
         self.path, self._html, self.changed = path, html, changed
 
     @property
+    def no_crawl(self):
+        return '<meta name="robots" content="noindex, nofollow, nosnippet, noimageindex">' in self.html
+
+    @property
     def html(self) -> str:
         return self._html
 

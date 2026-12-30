@@ -1,0 +1,68 @@
+body:has(.gg-curtain) .md-sidebar--secondary,
+body:has(.gg-curtain) .md-nav--secondary,
+body:has(.gg-curtain) label[for="__toc"] { visibility: hidden; }
+
+.gg-masked {
+  cursor: pointer;
+  display: flow-root;
+}
+.gg-masked [inert] { pointer-events: none; }
+/* 文字包好且样式加载后才显示面板和编号。 */
+.gg-masked .gg-ink-ready { visibility: visible !important; }
+.gg-masked .gg-ink,
+.gg-masked img {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  background: var(--gg-redact-ink);
+  border-radius: .16em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.gg-masked img {
+  filter: brightness(0);
+  border-radius: .5rem;
+}
+[data-md-color-scheme="slate"] .gg-masked img { filter: brightness(0) invert(.83); }
+.gg-masked:focus-visible { outline: var(--gg-focus-ring); }
+.gg-curtain dialog {
+  margin: auto;
+  width: min(17rem, 90vw);
+  padding: 1.2rem;
+  border: none;
+  border-radius: 1rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}
+.gg-curtain dialog::backdrop { background: #0008; }
+.gg-curtain form { text-align: right; }
+.gg-curtain label {
+  display: block;
+  text-align: left;
+  font-weight: 600;
+}
+.gg-curtain input {
+  width: 100%;
+  margin-top: .8rem;
+  padding: .5rem;
+  border: 1px solid currentColor;
+  border-radius: .4rem;
+  font-size: 16px;
+  color: inherit;
+  background: transparent;
+}
+.gg-curtain [role="alert"] {
+  min-height: 1.6rem;
+  color: var(--gg-error);
+  text-align: left;
+  font-size: .7rem;
+}
+.gg-curtain form button {
+  padding: .4rem .9rem;
+  border-radius: 2rem;
+  cursor: pointer;
+}
+.gg-curtain button[type="submit"] {
+  color: var(--gg-on-primary);
+  background: var(--gg-primary);
+}
