@@ -4,3 +4,7 @@ pillow==13.0.0
 uniseg==0.10.1
 fonttools[woff]==4.69.1
 pillow-jxl-plugin==1.3.8
+
+# 构建流水线（scripts/sitebuild/）
+pagefind[extended]==1.6.0
+rjsmin==1.2.5

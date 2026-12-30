@@ -19,8 +19,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install uv==0.13.6
-      - run: node --test scripts/test_repo_counts.mjs
       - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+      - run: tests/run.sh unit
       - uses: actions/cache/restore@v4
         id: social
         with:
@@ -29,10 +29,9 @@ jobs:
           restore-keys: social-v2-${{ runner.os }}-
       - run: ./build-preview.sh
         env:
-          GITHUB_TOKEN: ${{ github.token }}  # scripts/contributors.py 读取参与者名单
+          GITHUB_TOKEN: ${{ github.token }}  # scripts/sitebuild/contributors.py 读取参与者名单
       - run: uv run scripts/check_site.py
-      - run: PYTHONPATH=extensions uv run --with-requirements requirements.txt python scripts/test_social_cards.py
-      - run: uv run --with-requirements requirements.txt python scripts/test_infobox_timeline.py
+      - run: tests/run.sh site
       # 每个子目录名已包含标题、排版和素材的摘要，无需再读一遍 JPEG。
       - id: cards
         run: |

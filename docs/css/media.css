@@ -78,7 +78,7 @@
 }
 
 /* -------------------- 点击后加载的视频 --------------------
-   结构由 scripts/video_embeds.py 在构建时排好，点击由 js/video.js 处理。
+   结构由 scripts/sitebuild/video_embeds.py 在构建时排好，点击由 js/video.js 处理。
    播放器盖在封面上面，大小不变，页面不跳。 */
 /* 旁边有信息框时，在剩下的宽度里居中（和 p.gg-solo 一样） */
 .md-typeset .gg-video-row { display: flow-root; margin: 1em 0; }
@@ -169,7 +169,7 @@
 @container (max-width: 14rem) { .md-typeset .gg-video__blocked::before { display: none; } }
 
 /* -------------------- 音频播放器 --------------------
-   结构由 scripts/audio_embeds.py 在构建时排好，操作在 js/audio.js。进度条、音量是 md3.css 的 .gg-slider，
+   结构由 scripts/sitebuild/audio_embeds.py 在构建时排好，操作在 js/audio.js。进度条、音量是 md3.css 的 .gg-slider，
    按钮是 .gg-icon-btn、.gg-button-group、.gg-text-btn，搜索框是 .gg-searchbar，倍速的菜单是 md3.css 的 .gg-menu；这里只写排法和一行行的句子。 */
 .md-typeset .gg-audio {
     container-type: inline-size;

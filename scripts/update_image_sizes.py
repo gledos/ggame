@@ -1,4 +1,4 @@
-"""记录正文里媒体图片的宽高、是否带透明部分，写进 media/image-sizes.csv，构建时由 scripts/image_attrs.py 补到 <img> 上。
+"""记录正文里媒体图片的宽高、是否带透明部分，写进 media/image-sizes.csv，构建时由 scripts/sitebuild/image_attrs.py 补到 <img> 上。
 
 图片补上宽高，浏览器在图片下载完之前就能按比例留出位置，配合延迟加载不会让页面跳动。
 只处理放在 media.gledos.science 的图片：从 Lia 本机的媒体工作目录（和仓库同级的 ggame-media/files/）

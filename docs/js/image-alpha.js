@@ -1,5 +1,5 @@
 // 正文图片带透明通道（多半是标志、图标）时不切圆角，样式见 css/md3.css「图片」一节。
-// 登记在 media/image-sizes.csv 的图，构建时 scripts/image_attrs.py 已经写好（带 data-gg-alpha），这里跳过；
+// 登记在 media/image-sizes.csv 的图，构建时 scripts/sitebuild/image_attrs.py 已经写好（带 data-gg-alpha），这里跳过；
 // 只查没登记的：新图忘了登记，或本机找不到原件。
 // SVG 在 CSS 里直接按扩展名处理；位图（JXL、WebP、AVIF、PNG）加载后在这里抽查像素：
 // 缩到 32×32 画到画布上，有一个像素不是完全不透明，就给图片加上 gg-alpha。

@@ -1,4 +1,4 @@
-// 标签页（tags.html）的排序和筛选。页面内容是构建时生成好的（scripts/tags_page.py），
+// 标签页（tags.html）的排序和筛选。页面内容是构建时生成好的（scripts/sitebuild/tags_page.py），
 // 这里只在点击、输入时才改动页面；加载时只给网址指向的标签换底色，所以不会跳动。
 // 用事件委托挂在 document 上：开了 navigation.instant 换页后也不用重新绑定。点击在捕获阶段处理（见下）。
 //

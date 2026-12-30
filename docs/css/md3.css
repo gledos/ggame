@@ -424,7 +424,7 @@
 
 /* -------------------- 菜单（.gg-menu） --------------------
    点按钮弹出，从几项里选一项：<button popovertarget> 加 <div class="gg-menu" role="menu" popover>，里面是一个个 role="menuitemradio" 的按钮。
-   位置、方向键和焦点由 js/audio.js 的 menu() 处理。HTML 见 scripts/audio_embeds.py 的 RATES。 */
+   位置、方向键和焦点由 js/audio.js 的 menu() 处理。HTML 见 scripts/sitebuild/audio_embeds.py 的 RATES。 */
 .md-typeset .gg-menu {
     position: fixed;
     inset: 0 auto auto 0;
@@ -474,7 +474,7 @@
 
 /* -------------------- 滑块（.gg-slider） --------------------
    MD3 滑块：竖条把手，两边各留一点空；按住时把手变细。底下是 <input type="range">，键盘和读屏软件照常能用。
-   脚本更新 --at（滑到几成，0～1）和 --buffered（已缓冲到几成）。HTML 见 scripts/audio_embeds.py 的 slider()。
+   脚本更新 --at（滑到几成，0～1）和 --buffered（已缓冲到几成）。HTML 见 scripts/sitebuild/audio_embeds.py 的 slider()。
    .gg-slider--wave：MD3 Expressive 的波浪进度条，祖先带 .gg-audio[data-moving] 时前半段变成流动的波浪。 */
 .md-typeset .gg-slider {
     --at: 0;
@@ -532,7 +532,7 @@
 @media (forced-colors: active) { .md-typeset .gg-slider > span { forced-color-adjust: none; } }
 
 /* -------------------- 标签（.gg-tag-chip） --------------------
-   全站的标签都用这一种：条目标题下（overrides/partials/tags.html）、标签页的筛选标签（scripts/tags_page.py）、
+   全站的标签都用这一种：条目标题下（overrides/partials/tags.html）、标签页的筛选标签（scripts/sitebuild/tags_page.py）、
    板块清单每一行里（extensions/category_listing.py）。MD3 的带边框小标签：小圆角、浅色边框，前面一个浅色的 #，
    悬停时出现底色。板块清单里空间小，用紧凑尺寸 .gg-tag-chip--dense。 */
 .md-typeset .gg-tag-chip {
@@ -1081,7 +1081,7 @@ article details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-onl
 .md-typeset a.glightbox > img { border-radius: var(--gg-radius-block); }
 
 /* 带透明通道的图（标志、图标）不切圆角：四角可能有图形，切掉就缺了一块。
-   SVG 按扩展名判断；位图在构建时由 scripts/image_attrs.py 加 gg-alpha，没登记的由 js/image-alpha.js 加载后查；
+   SVG 按扩展名判断；位图在构建时由 scripts/sitebuild/image_attrs.py 加 gg-alpha，没登记的由 js/image-alpha.js 加载后查；
    短边不到 64 像素的小图（旗帜、图标）也加，圆角会切掉一大块。 */
 .md-typeset a.glightbox > :is(img[src$=".svg"], img[src*=".svg#"], img.gg-alpha) { border-radius: 0; }
 
@@ -1356,7 +1356,7 @@ img-comparison-slider.rendered [slot=second] { display: unset; }
 
 /* -------------------- 并排对比（mkdocs/MD3.md） --------------------
    左边是本站的样子，右边的 iframe 载入构建时生成的 MD3-native.html（去掉本站全部样式，只剩 Zensical 原生样式，
-   见 scripts/md3_native.py），只显示同一个示例。iframe 的高度写在条目里，加载时不会跳动。 */
+   见 scripts/sitebuild/md3_native.py），只显示同一个示例。iframe 的高度写在条目里，加载时不会跳动。 */
 
 .md-typeset .gg-compare {
     display: grid;

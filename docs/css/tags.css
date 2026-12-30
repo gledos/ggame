@@ -1,4 +1,4 @@
-/* 标签页（tags.html）。HTML 由 scripts/tags_page.py 在构建后生成，排序和筛选见 js/tags.js。
+/* 标签页（tags.html）。HTML 由 scripts/sitebuild/tags_page.py 在构建后生成，排序和筛选见 js/tags.js。
    上面是一块浅灰底的筛选区（输入框、排序开关、筛选标签），下面每个标签一块 MD3 列表，宽屏两栏。 */
 
 .md-typeset .gg-tags__filter {
@@ -32,7 +32,7 @@
 .md-typeset ul.gg-tags__chips li { margin: 0; }
 
 .md-typeset .gg-filter-chip__count {
-    display: inline-block;   /* 让 scripts/tags_page.py 写的 min-width 生效 */
+    display: inline-block;   /* 让 scripts/sitebuild/tags_page.py 写的 min-width 生效 */
     margin-left: .3rem;
     font-size: var(--gg-font-label-m);
     color: color-mix(in srgb, currentcolor 75%, transparent);
@@ -65,7 +65,7 @@
 }
 
 /* 瀑布流：放得下两栏时，每块按自己的高度接着往上靠（浏览器自带的 grid-lanes 目前只有 Safari 支持）。
-   把网格切成 .1rem 高的细行，每块占的行数按条目数算（--rows、--more 由 scripts/tags_page.py 写在标签上）：
+   把网格切成 .1rem 高的细行，每块占的行数按条目数算（--rows、--more 由 scripts/sitebuild/tags_page.py 写在标签上）：
    每个条目 28 + 1 行；标题、内边距和块间距共 33 行，有「展开其余 N 篇」按钮时 55 行，展开后 44 行。
    行高写 auto 是保险：算少了行会被撑高，不会叠在一起。改了上面这些尺寸要重新算。 */
 .md-typeset .gg-tags { container-type: inline-size; }

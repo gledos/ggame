@@ -1,4 +1,4 @@
-/* 正文图片的排版（类名由 scripts/image_layout.py 在构建时加上），和图片查看器 #ggv（js/image-viewer.js）。
+/* 正文图片的排版（类名由 scripts/sitebuild/image_layout.py 在构建时加上），和图片查看器 #ggv（js/image-viewer.js）。
    圆角、透明图不切圆角等基本样式在 md3.css「图片」一节。 */
 
 /* 正文图片：大小和占位写在链接上，图片还没下载、解码时也占着同样的位置，页面不跳 */

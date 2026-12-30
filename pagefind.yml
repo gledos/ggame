@@ -1,5 +1,5 @@
-# Pagefind 站内搜索：构建后由 build-preview.sh 运行，索引写到 site/pagefind/，搜索框在 docs/js/search.js。
-# 只索引 scripts/mark_pagefind_body.py 标了 data-pagefind-body 的 <article>（正文）。
+# Pagefind 站内搜索：由 scripts/sitebuild/pagefind_index.py 运行，索引写到 site/pagefind/，搜索框在 docs/js/search.js。
+# 只索引 scripts/sitebuild/mark_pagefind_body.py 标了 data-pagefind-body 的 <article>（正文）。
 # 正文全部收录；下面排除的只是页面上的界面元素，不是内容。
 site: site
 exclude_selectors:

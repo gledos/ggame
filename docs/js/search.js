@@ -7,7 +7,7 @@
 //   z 滚动到底的哨兵  o 筛选栏（g 收起）  j 筛选内容  R/X 标题  I 仅读屏可见  F 标签列表
 //   t 标签按钮（h 已选）  q 标签名  A 数量  y 筛选按钮上的角标
 //
-// 排序：Pagefind 按词频排序，标题命中的加分偏弱。构建时 scripts/pagefind_titles.py 生成
+// 排序：Pagefind 按词频排序，标题命中的加分偏弱。构建时 scripts/sitebuild/pagefind_titles.py 生成
 // pagefind/titles.json（结果 id → [页面标题, 别名, 标签]，同义词组，以及可以直达的小标题），这里按标题分档重排：
 // 标题等于搜索词 > 以搜索词开头 > 包含搜索词 > 包含全部词 > 其余；同档内保持 Pagefind 的顺序。
 // 别名（front matter 的 search_aliases）按同样的办法分档，排在同档的标题后面。
@@ -15,7 +15,7 @@
 // 只让位给标题或别名相同的页面。
 //
 // 板块内搜索：入口带 data-gg-search-section="文件夹" 和 data-gg-search-name="板块名" 时，输入框前面出现
-// 「板块名 ×」，只搜这个板块（Pagefind 的筛选项 section，由 scripts/mark_pagefind_body.py 写入）；点掉就改搜全站。
+// 「板块名 ×」，只搜这个板块（Pagefind 的筛选项 section，由 scripts/sitebuild/mark_pagefind_body.py 写入）；点掉就改搜全站。
 //
 // 搜索写法（parse()、find()）："词" 精确匹配，中文引号也行；#标签 按标签筛选；-词、-"词"、-#标签 排除。
 // Pagefind 只认整句加引号，其余都在这里拆开、分别搜索再取交集或去掉。
@@ -88,7 +88,7 @@
     return hits.sort((a, b) => b.exact - a.exact);
   }
 
-  // 同义词（scripts/search-synonyms.txt）：把搜索词里的写法逐个换成同组的其它写法，合并各次的结果，
+  // 同义词（scripts/sitebuild/search-synonyms.txt）：把搜索词里的写法逐个换成同组的其它写法，合并各次的结果，
   // 再只留下构建时核对过、确实含有其中一种写法的页面。
   async function searchAll({ pagefind, pages, synonyms }, query, filters, sectionHits) {
     let queries = [query];

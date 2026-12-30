@@ -1,5 +1,5 @@
 // 键盘和读屏软件：主题没有照顾到的几处。不改外观，只补焦点、名称、展开状态和播报。
-// 构建时就能写好的标记在 scripts/a11y_markup.py 和 overrides/partials/ 里。
+// 构建时就能写好的标记在 scripts/sitebuild/a11y_markup.py 和 overrides/partials/ 里。
 (() => {
   "use strict";
   const $ = selector => document.querySelector(selector);

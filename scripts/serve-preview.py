@@ -81,7 +81,7 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         if not self.auto:  # 后台运行时没人看
             super().log_message(*args)
 
-    # 和线上一致（scripts/cloudflare_files.py 的 _headers）：Markdown 原文、.txt、转录稿和歌词写明 UTF-8，中文才不会乱码
+    # 和线上一致（scripts/sitebuild/cloudflare_files.py 的 _headers）：Markdown 原文、.txt、转录稿和歌词写明 UTF-8，中文才不会乱码
     extensions_map = {
         **SimpleHTTPRequestHandler.extensions_map,
         ".md": "text/markdown; charset=utf-8",

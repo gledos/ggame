@@ -66,7 +66,7 @@
     const { bottom } = group.getBoundingClientRect();
     if (after.some(el => onLeft(el) && el.getBoundingClientRect().top < bottom + 4)) set("fill");
   }
-  // 信息框快到底了才开始的对照表、表格、视频（.gg-beside，scripts/image_layout.py 加的）：旁边只剩一点，收窄不划算，
+  // 信息框快到底了才开始的对照表、表格、视频（.gg-beside，scripts/sitebuild/image_layout.py 加的）：旁边只剩一点，收窄不划算，
   // 加 data-below 排到信息框下面、铺满整行（样式见 css/images.css）。信息框的下外边距也会让它收窄，一起算上。
   function placeBeside(boxes) {
     const items = [...document.querySelectorAll("article .gg-beside")];

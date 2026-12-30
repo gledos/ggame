@@ -25,7 +25,7 @@
 {% macro render_content(nav_item, ref) %}
   {% set ref = ref or nav_item %}
   {% if nav_item.meta and nav_item.meta.icon %}
-    {#- gg：图标不再内嵌 SVG，改用 css/nav-icons.css 里的遮罩图（构建时由 scripts/nav_data.py 生成），
+    {#- gg：图标不再内嵌 SVG，改用 css/nav-icons.css 里的遮罩图（构建时由 scripts/sitebuild/nav_data.py 生成），
         每页能省下约 4 KB（gzip 后），图标文件只下载一次 #}
     <span class="gg-nav-icon gg-i-{{ nav_item.meta.icon | replace('/', '-') }}"></span>
   {% endif %}

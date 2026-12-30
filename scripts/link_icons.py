@@ -18,7 +18,7 @@
 同时更新 docs/mkdocs/外部链接符号.md 里两个标记之间的演示表。
 
 样式里不比对网址：几百个 [href*=…] 要对每个链接逐个试，链接多的页面样式计算要多花几倍时间。
-哪个链接显示哪个图标由下面的 marks() 在构建时按同一张表算好，scripts/link_marks.py 写成链接的 class，样式只认 class。
+哪个链接显示哪个图标由下面的 marks() 在构建时按同一张表算好，scripts/sitebuild/link_marks.py 写成链接的 class，样式只认 class。
 """
 import re
 from pathlib import Path
@@ -140,7 +140,7 @@ def read_icon(name: str) -> str:
     if name.startswith("custom/"):
         base = CUSTOM
     else:
-        import zensical_ui  # 只有生成样式时要用；link_marks.py 引用这个文件时没有装
+        import zensical_ui  # 只有生成样式时要用
         base = Path(zensical_ui.__file__).parent / "templates" / ".icons"
     return (base / f"{name}.svg").read_text(encoding="utf-8").strip()
 

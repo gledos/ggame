@@ -317,7 +317,7 @@
   }
 
   // ── 提前两屏下载图片 ───────────────────────────────────────────────────
-  // 构建时给正文图片加了 loading="lazy"（scripts/image_attrs.py），浏览器自己决定提前多远开始下载，
+  // 构建时给正文图片加了 loading="lazy"（scripts/sitebuild/image_attrs.py），浏览器自己决定提前多远开始下载，
   // 有时要快滚到才开始。这里在图片离屏幕还有两屏时就把它改成 eager，让它马上开始下载。
   var preloader = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {

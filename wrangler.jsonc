@@ -1,6 +1,6 @@
 // 部署到 Cloudflare Workers 静态资源的配置，CI 在构建和检查通过后运行 wrangler deploy。
 // 页面仍由静态资源提供，HTML 入口、来源统计和仓库计数经过脚本。
-// 缓存头和重定向由 scripts/cloudflare_files.py 写进 site/_headers、site/_redirects。
+// 缓存头和重定向由 scripts/sitebuild/cloudflare_files.py 写进 site/_headers、site/_redirects。
 {
   "$schema": "https://www.unpkg.com/wrangler/config-schema.json",
   "name": "ggame",

@@ -1,5 +1,5 @@
 // 侧栏导航按需补全。页面里只带精简的导航（见 overrides/partials/nav-item.html），这里从
-// site/nav/<序号>.json（构建时由 scripts/nav_data.py 生成）取目录数据，做两件事：
+// site/nav/<序号>.json（构建时由 scripts/sitebuild/nav_data.py 生成）取目录数据，做两件事：
 // 1. 当前所在的大文件夹只输出了当前页前后几项（ul[data-gg-lo]），侧栏显示时把其余的补回来。
 // 2. 点收起的文件夹（li[data-gg-path]）时，就地展开它的下一层，不再跳到文件夹首页。
 //    展开出来的子文件夹仍是收起的，点了再展开，数据按第一层条目分文件，用到哪份取哪份。

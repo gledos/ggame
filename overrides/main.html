@@ -32,7 +32,7 @@
   {%- set name = page.meta.title if page.meta and page.meta.title else page.title | striptags -%}
   {%- set og_title = page.meta.seo_title if page.meta and page.meta.seo_title else name -%}
   {%- set og_description = page.meta.description if page.meta and page.meta.description else config.site_description -%}
-  {#- 主页的规范地址是站点根目录（构建后 scripts/homepage_canonical.py 也会改 canonical 和 sitemap） -#}
+  {#- 主页的规范地址是站点根目录（构建后 scripts/sitebuild/sitemap.py 也会改 canonical 和 sitemap） -#}
   {%- set page_url = config.site_url if page.url == "index.html" else page.canonical_url %}
   <meta property="og:type" content="{{ 'website' if page.url == 'index.html' else 'article' }}">
   <meta property="og:site_name" content="{{ config.site_name | e }}">
@@ -110,7 +110,7 @@
   {%- for name in page.meta.page_assets or [] %}
   <link rel="stylesheet" href="{{ ("css/" ~ name ~ ".css") | url }}">
   {%- endfor %}
-  {#- 整站目录数据，构建后由 scripts/nav_data.py 拆成 site/nav/*.json 并从主页删掉 #}
+  {#- 整站目录数据，构建后由 scripts/sitebuild/nav_data.py 拆成 site/nav/*.json 并从主页删掉 #}
   {%- if page.url == "index.html" %}
   {% include "partials/nav-data.html" %}
   {%- endif %}

@@ -11,7 +11,7 @@ from markdown import Extension
 from markdown.util import HTML_PLACEHOLDER_RE
 from markdown.treeprocessors import Treeprocessor
 
-from category_listing import DOCS, entry_pages
+from wiki_content import DOCS, entry_pages
 
 DATE = r"[0-9]{4}(?:-[0-9]{2}(?:-[0-9]{2}(?: [0-9]{2}:[0-9]{2})?)?)?"
 # NUL cannot occur in an XML text node. Mark references only in a temporary

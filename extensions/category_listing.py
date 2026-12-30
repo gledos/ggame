@@ -2,77 +2,21 @@
 from collections import Counter
 from html import escape
 import json
-from pathlib import Path
 import re
 from urllib.parse import quote
 
 from banner_assets import banner_assets, resolve_banner
+from wiki_content import DOCS, entry_pages, is_draft, read_meta, sections
 
-import yaml
 from pymdownx.slugs import slugify
 from markdown.extensions import Extension
 from markdown.preprocessors import Preprocessor
 
-DOCS = Path(__file__).resolve().parents[1] / "docs"
 MARKER = re.compile(r"^(>\s*)?\{\{ blog_content ([\w-]+) \}\}\s*$")
 RECENT = re.compile(r"^\{\{ recent_updates (\d+) \}\}\s*$")
 SECTION_MAP = re.compile(r"^\{\{ section_map \}\}\s*$")
 # 写在一行里任意位置的计数：{{ entry_count }} 条目数，{{ tag_count }} 标签数
 COUNTS = re.compile(r"\{\{ (entry_count|tag_count) \}\}")
-# 首页的四个分组（docs/index.md 里的 wiki-group-xxx），决定各板块的配色
-GROUP = re.compile(r'class="wiki-directory wiki-group-([\w-]+)"')
-GROUP_LINK = re.compile(r"\]\(([\w-]+)/index\.md\)")
-
-
-def read_meta(path):
-    with path.open(encoding="utf-8") as source:
-        if source.readline().strip() != "---":
-            return None
-        header = []
-        for line in source:
-            if line.strip() == "---":
-                break
-            header.append(line)
-    return yaml.safe_load("".join(header)) or {}
-
-
-def is_draft(path):
-    """与 mkdocs.yml 的 draft_docs 保持一致，草稿不进任何列表。"""
-    return path.name.startswith("_") or path.is_relative_to(DOCS / "mkdocs" / "测试")
-
-
-def sections():
-    """各板块的标题、图标（侧栏图标的 CSS 类，见 scripts/nav_data.py）和首页上的分组。"""
-    groups = {}
-    group = None
-    for line in (DOCS / "index.md").read_text(encoding="utf-8").splitlines():
-        found = GROUP.search(line)
-        if found:
-            group = found[1]
-        for folder in GROUP_LINK.findall(line):
-            if group:
-                groups[folder] = group
-    result = {}
-    for index in sorted(DOCS.glob("*/index.md")):
-        meta = read_meta(index) or {}
-        folder = index.parent.name
-        icon = str(meta.get("icon") or "")
-        result[folder] = {
-            "title": str(meta.get("title") or folder),
-            "icon": "gg-i-" + icon.replace("/", "-") if icon else "",
-            "group": groups.get(folder, "other"),
-        }
-    return result
-
-
-def entry_pages():
-    """各板块里的条目（不含板块首页、草稿和建站笔记 mkdocs/）。
-    子文件夹的 index.md（如 company/Apple/index.md）是条目，照算。与 js/random.js 的挑选范围一致。"""
-    for path in DOCS.glob("*/**/*.md"):
-        parts = path.relative_to(DOCS).parts
-        if len(parts) == 2 and path.name == "index.md" or is_draft(path) or parts[0] == "mkdocs":
-            continue
-        yield path
 
 
 def count(kind):

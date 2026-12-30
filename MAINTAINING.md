@@ -16,6 +16,7 @@
 | 搜索框、索引、同义词 | [搜索](maintaining/搜索.md) |
 | 刷新和换页、转场、侧栏、翻译、读屏、存档回放 | [页面加载和导航](maintaining/页面加载和导航.md) |
 | Zensical 或 zensical-ui 的版本 | [升级 Zensical](maintaining/升级Zensical.md) |
+| 构建步骤、`scripts/sitebuild/`、测试 | [构建流水线](maintaining/构建流水线.md) |
 | CI、部署、Cloudflare 设置、缓存和重定向 | [发布](maintaining/发布.md) |
 
 ## 构建和预览
@@ -28,11 +29,11 @@ uv run scripts/check_site.py
 python3 scripts/serve-preview.py
 ```
 
-构建脚本使用 uv 创建隔离环境，并为本地 Markdown 扩展 `extensions/category_listing.py`、`extensions/inline_callouts.py` 设置导入路径。静态文件生成于 `site/`。预览地址是 <http://127.0.0.1:8765/>，要换端口就写在命令后面，例如 `python3 scripts/serve-preview.py 8766`。预览默认隐藏首页游客计数器，加 `--live` 可保留。两种模式都只显示仓库链接，测试 Star 和 Fork 计数用 [Wrangler](maintaining/发布.md)。几个工作树同时预览时用 `--auto`：在后台启动，从 8900～8999 自动找空端口，打印网址就返回，重复运行给出同一个网址，两小时没人访问或工作树被删掉时自己退出；`--here` 查这个工作树的网址，`--stop` 关掉它，`--list` 列出全部。这些只在预览服务器发出网页时处理，`site/` 里的文件不变。用一个不存在的深层地址可以测试自定义 404；预览服务应返回 HTTP 404 并显示 `overrides/404.html` 的内容。修改源文件后重新构建，再刷新预览。
+构建脚本使用 uv 创建隔离环境，并为 `extensions/` 里的本地 Markdown 扩展和 `scripts/sitebuild/` 的[构建步骤](maintaining/构建流水线.md)设置导入路径。静态文件生成于 `site/`。预览地址是 <http://127.0.0.1:8765/>，要换端口就写在命令后面，例如 `python3 scripts/serve-preview.py 8766`。预览默认隐藏首页游客计数器，加 `--live` 可保留。两种模式都只显示仓库链接，测试 Star 和 Fork 计数用 [Wrangler](maintaining/发布.md)。几个工作树同时预览时用 `--auto`：在后台启动，从 8900～8999 自动找空端口，打印网址就返回，重复运行给出同一个网址，两小时没人访问或工作树被删掉时自己退出；`--here` 查这个工作树的网址，`--stop` 关掉它，`--list` 列出全部。这些只在预览服务器发出网页时处理，`site/` 里的文件不变。用一个不存在的深层地址可以测试自定义 404；预览服务应返回 HTTP 404 并显示 `overrides/404.html` 的内容。修改源文件后重新构建，再刷新预览。
 
 `mkdocs.yml` 末尾的「试过但没有采用的设置」注释记着以前试用过的插件和扩展，不参与构建。停用某个设置时，把它移到那里并写明原因，不要留在正文中间注释掉。
 
-默认预览发 `Cache-Control: no-store`。测加载速度和即时换页时用 `python3 scripts/serve-preview.py --auto --cache`，按 `site/_headers` 的目录规则缓存静态文件，HTML 等其余文件用 ETag 重新验证，内容没变就回 304。它只模拟浏览器缓存，游客计数器仍由 `--live` 控制。两种缓存模式可同时启动，用 `--here --cache` 查缓存版地址，`--stop` 会关掉当前工作树的全部自动预览。手动指定端口时给缓存版单独用一个端口，避免浏览器沿用长缓存。构建后运行 `python3 scripts/test_preview_cache.py` 检查缓存头和模式切换。
+默认预览发 `Cache-Control: no-store`。测加载速度和即时换页时用 `python3 scripts/serve-preview.py --auto --cache`，按 `site/_headers` 的目录规则缓存静态文件，HTML 等其余文件用 ETag 重新验证，内容没变就回 304。它只模拟浏览器缓存，游客计数器仍由 `--live` 控制。两种缓存模式可同时启动，用 `--here --cache` 查缓存版地址，`--stop` 会关掉当前工作树的全部自动预览。手动指定端口时给缓存版单独用一个端口，避免浏览器沿用长缓存。构建后运行 `tests/run.sh site` 检查缓存头和模式切换。
 
 ## 页面和导航
 
@@ -49,7 +50,7 @@ python3 scripts/serve-preview.py
 
 ## SEO
 
-`overrides/main.html` 生成标题、Open Graph / Twitter Card 和 JSON-LD（首页 WebSite，其余页面 Article 与面包屑）。页面可在 front matter 写 `seo_title` 整句覆盖标题。Zensical 的模板引擎是 minijinja：没有 `page.is_homepage`、`page.is_index`，也不能调用字符串方法（`.split()`、`.count()`），判断页面类型用 `page.url` 和过滤器。未配置横幅时，分享封面是 `docs/og-cover.png`（1200×630），像素画源文件在 `art/og-cover.px.js`。构建后 `scripts/sitemap_lastmod.py` 按 `date` 给 sitemap 写入 `lastmod`，`scripts/homepage_canonical.py` 把首页的 canonical 和 sitemap 地址改为站点根目录。RSS 和 JSON Feed 输出全文（`mkdocs.yml` 的 `abstract_chars_count: -1`，不加 `utm_` 参数）；构建后 `scripts/feed_fulltext.py` 把条目正文里的站内相对地址改成完整网址，并删除 HTML 注释，`scripts/check_site.py` 会检查这两点。正文没有标题的页面由 `overrides/partials/content.html` 用 `title` 补出 h1，正文里不要再写一级标题。为 SEO 处理过的条目在 front matter 后留有 `<!-- 2026-12-07 SEO：… -->` 注释，说明改了什么、哪些正文待补充。
+`overrides/main.html` 生成标题、Open Graph / Twitter Card 和 JSON-LD（首页 WebSite，其余页面 Article 与面包屑）。页面可在 front matter 写 `seo_title` 整句覆盖标题。Zensical 的模板引擎是 minijinja：没有 `page.is_homepage`、`page.is_index`，也不能调用字符串方法（`.split()`、`.count()`），判断页面类型用 `page.url` 和过滤器。未配置横幅时，分享封面是 `docs/og-cover.png`（1200×630），像素画源文件在 `art/og-cover.px.js`。构建后 `scripts/sitebuild/sitemap.py` 按 `date` 给 sitemap 写入 `lastmod`，并把首页的 canonical 和 sitemap 地址改为站点根目录。RSS 和 JSON Feed 输出全文（`mkdocs.yml` 的 `abstract_chars_count: -1`，不加 `utm_` 参数）；构建后 `scripts/sitebuild/feed_fulltext.py` 把条目正文里的站内相对地址改成完整网址，并删除 HTML 注释，`scripts/check_site.py` 会检查这两点。正文没有标题的页面由 `overrides/partials/content.html` 用 `title` 补出 h1，正文里不要再写一级标题。为 SEO 处理过的条目在 front matter 后留有 `<!-- 2026-12-07 SEO：… -->` 注释，说明改了什么、哪些正文待补充。
 
 ### 批量找横幅素材
 
@@ -65,17 +66,17 @@ PYTHONPATH=extensions uv run --python 3.12 --with-requirements requirements.txt 
 
 ### 横幅分享图
 
-`build-preview.sh` 通过 `scripts/social_cards.py` 启动 Zensical，另一个线程同时读取源文件并提前制图。
+Zensical 构建的同时，`scripts/sitebuild/social_cards.py` 在另一个线程里读取源文件，提前制图。
 图片缓存在工作树根目录 `.social-cache/`。标题、站名、域名、画面设置、背景、标志、站标、字体、生成脚本或依赖版本改变时重新生成。
 单改正文和搜索别名不会重画。Zensical 完成后再按实际生成的 HTML 补齐未提前绘制的卡片，只复制当前页面用到的图片。
 要从头生成，清理本工作树的 `.social-cache/` 即可。
 
 开启 `banner.infobox` 时，`extensions/banner_assets.py` 读取信息框首图，用图址、标题、副标题和封面样式决定场景名。
-`scripts/infobox_banner.py` 首次从本站媒体库下载图片，生成背景和透明字标，缓存在 `.social-cache/infobox/`，构建完成后复制到 `site/assets/search/`。
+`scripts/sitebuild/infobox_banner.py` 首次从本站媒体库下载图片，生成背景和透明字标，缓存在 `.social-cache/infobox/`，构建完成后复制到 `site/assets/search/`。
 换图时用新网址。首图缺失、格式不支持或下载失败时检查条目和图片地址，脚本不会改用正文图片。
 
 条目配置 [横幅](docs/mkdocs/横幅.md) 后，模板把标题和 `banner` 写入临时 JSON。
-`scripts/social_cards.py` 和列表共用 `extensions/banner_assets.py` 选取背景与标志，用 Pillow 合成图片，把 1200 × 630 的 JPEG 放进
+`scripts/sitebuild/social_cards.py` 和列表共用 `extensions/banner_assets.py` 选取背景与标志，用 Pillow 合成图片，把 1200 × 630 的 JPEG 放进
 `site/assets/social/`，按图片内容命名，替换 Open Graph、Twitter Card、Article 的图片地址并移除临时 JSON。
 标题按 Unicode 换行规则分行，按字宽缩放，最多两行。分享图右下角的域名用仓库自带的 Kosugi Maru 西文字体。站内搜索和条目列表仍分别加载背景和标志。改版后检查条目源码的三个地址是否一致，并打开图片核对标题、站标和游戏标志。
 

@@ -22,6 +22,10 @@ markupsafe==3.0.4
     # via jinja2
 packaging==26.4
     # via pillow-jxl-plugin
+pagefind==1.6.0
+    # via -r requirements.in
+pagefind-bin-extended==1.6.0
+    # via pagefind
 pathspec==1.1.1
     # via zensical
 pillow==13.0.0
@@ -40,6 +44,8 @@ pyyaml==6.0.4
     # via
     #   pymdown-extensions
     #   zensical
+rjsmin==1.2.5
+    # via -r requirements.in
 tomli==2.5.0
     # via zensical
 uniseg==0.10.1

@@ -5,7 +5,7 @@ import sys
 from urllib.parse import unquote
 
 from banner_assets import INFOBOX
-from category_listing import DOCS, entry_pages, read_meta
+from wiki_content import DOCS, entry_pages, read_meta
 
 MEDIA = r'https://media\.gledos\.science/([^\s"<>?#]+?)(?=[?#\s"<>]|\)(?:\s|$|\{)|$)'
 IMAGE = re.compile(r"!\[([^\]]*)\]\(" + MEDIA, re.M)

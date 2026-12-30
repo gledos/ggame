@@ -4,7 +4,7 @@
 // - 滑块会先在差得最多的地方扫两次，看不到差异时圈出位置（guide）。
 // - 图片太小、放大后会糊的，给「AI 增强」：在读者自己的显卡上用 WebSR 算（js/vendor/，点了才下载）；不支持 WebGL2 的设备不显示。
 // - 透明又偏暗的图垫浅色底板。
-// 正文里图片的大小、占位和对照表的样子由 scripts/image_layout.py 在构建时写好；样式都在 css/images.css。
+// 正文里图片的大小、占位和对照表的样子由 scripts/sitebuild/image_layout.py 在构建时写好；样式都在 css/images.css。
 // 键盘：←→ 换组（按 Tab 选中滑块时移动滑块），↑↓ 在切换模式里换前后，Esc 关闭。存档回放时不运行，图片照原链接打开。
 (() => {
   "use strict";

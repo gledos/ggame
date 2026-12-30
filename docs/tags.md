@@ -8,7 +8,7 @@ hide:
   - toc
 ---
 
-<!-- 下面是 Zensical 生成的标签列表；构建后由 scripts/tags_page.py 改写成筛选标签 + 分组列表（见 css/tags.css）。
+<!-- 下面是 Zensical 生成的标签列表；构建后由 scripts/sitebuild/tags_page.py 改写成筛选标签 + 分组列表（见 css/tags.css）。
      section_map 是各板块的标题、图标和分组，给那个脚本用，改写后删掉。 -->
 
 {{ section_map }}
