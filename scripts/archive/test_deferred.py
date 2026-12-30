@@ -72,12 +72,13 @@ class Eco(unittest.TestCase):
         self.run_eco("off")
         self.assertFalse(eco.enabled())
 
-    def test_private_material_still_goes_to_qwen(self):
+    def test_ask_follows_the_switch(self):
         with patch.object(eco.os, "execvp") as run:
             with self.assertRaises(SystemExit) as stop:
                 eco.ask(["-i", "a.png", "问"])
             self.assertEqual((stop.exception.code, run.called), (3, False))
-            eco.ask(["--private", "-i", "a.png", "问"])
+            self.run_eco("on")
+            eco.ask(["-i", "a.png", "问"])
             self.assertEqual(run.call_args[0][1], ["qwen4-ask", "-i", "a.png", "问"])
 
     def test_archive_does_not_contact_the_service_when_off(self):

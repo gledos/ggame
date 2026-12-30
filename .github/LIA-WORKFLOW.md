@@ -63,7 +63,7 @@ python3 scripts/editorial/rules.py 书籍
 
 +   **开着**：先用本机 Qwen，命令是 `python3 scripts/eco.py ask`，参数和 `qwen4-ask` 相同。
 +   **关着**：开只读子 agent，按难度选模型。找词、摘录、转写截图用小模型（Haiku），翻译、读长材料、核对依据用中等模型（Sonnet），来源互相矛盾、难判断的自己看。让它交回原文摘句和位置，不要只给结论。
-+   **带私人手机号、证件号、住址的材料**：开关都只用本机 Qwen，运行 `python3 scripts/eco.py ask --private`，不给子 agent，也不输出到对话。
++   **带私人手机号、证件号、住址的材料**：和别的材料一样按开关走。让子 agent 只说在哪里有，不写出号码和地址，对话里也不写。
 
 ## 写条目
 

@@ -3,7 +3,6 @@
     python3 scripts/eco.py                     现在是开是关
     python3 scripts/eco.py on|off              切换，一直有效到下次改
     python3 scripts/eco.py ask 参数…           问本机 Qwen，参数和 qwen4-ask 相同；关着时不问，退出码 3
-    python3 scripts/eco.py ask --private 参数…  带私人手机号、证件号、住址的材料，关着也只能用本机 Qwen
 
 设置放在用户目录，各个工作树共用。脚本每次要用 Qwen 时现查，切换后不用通知正在工作的会话。
 """
@@ -26,12 +25,11 @@ def enabled() -> bool:
 
 
 def ask(args: list[str]) -> None:
-    private = args[:1] == ["--private"]
-    if not private and not enabled():
-        print(f"eco.py: {OFF}。请开只读子 agent 看；带私人手机号、证件号、住址的材料才加 --private。", file=sys.stderr)
+    if not enabled():
+        print(f"eco.py: {OFF}。请开只读子 agent 看。", file=sys.stderr)
         sys.exit(3)
     try:
-        os.execvp("qwen4-ask", ["qwen4-ask", *args[private:]])
+        os.execvp("qwen4-ask", ["qwen4-ask", *args])
     except FileNotFoundError:
         sys.exit("eco.py: 找不到 qwen4-ask")
 
