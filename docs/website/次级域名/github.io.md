@@ -67,7 +67,7 @@ GreatFire 从 2014年8月31日 起就有 `https://github.io` 在大陆受到干�
 
 [^pages]: *[What is GitHub Pages?](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)*, GitHub Docs.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20260310023438/https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)）
 
-[^18176]: 蓝点网, 《[国内部分地区网络出现中间人攻击：GitHub、京东等被劫持](https://www.secrss.com/articles/18176)》, 安全内参, 2020-03-26.（参照 2026-12-30）
+[^18176]: 蓝点网, 《[国内部分地区网络出现中间人攻击：GitHub、京东等被劫持](https://www.secrss.com/articles/18176)》, 安全内参, 2020-03-26.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20200327025231/https://www.secrss.com/articles/18176)）
 
 [^656367]: WoodenRobot, 《[Github pages 的 HTTPS 是不是出问题了？](https://www.v2ex.com/t/656367)》, V2EX, 2020-03-26.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210227062100/https://www.v2ex.com/t/656367)）附言：存档只有 332 条回复的最后一页，其余用 V2EX 的公开接口读取。
 
@@ -75,4 +75,4 @@ GreatFire 从 2014年8月31日 起就有 `https://github.io` 在大陆受到干�
 
 [^696315]: chenz197, 《[github.io 之类的都打不开了 大家也是这样吗](https://www.v2ex.com/t/696315)》, V2EX, 2020-08-07.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220513012914/https://www.v2ex.com/t/696315)）附言：存档只有 103 条回复的第一页，其余用 V2EX 的公开接口读取。
 
-[^gf]: *[Is https://github.io blocked in mainland China?](https://en.greatfire.org/https/github.io)*, GreatFire, 2026-12-07.（参照 2026-12-30）
+[^gf]: *[Is https://github.io blocked in mainland China?](https://en.greatfire.org/https/github.io)*, GreatFire, 2026-12-07.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230093232/https://en.greatfire.org/https/github.io)）
