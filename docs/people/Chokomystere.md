@@ -2,6 +2,8 @@
 title: Chokomystere
 description: "Twitter 账号 Chokomystere（英帝欧）2021 年 6 月争论六四事件时，突然用中文回复「错误 500：此机器人意外关闭」，被当作中共宣传机器人的故障广为流传，也有人认为是真人在开玩笑。"
 date: "2026-12-23T13:06:09"
+banner:
+  scene: full-chokomystere
 tags:
 - bot
 dateCreated: "2021-06-09T13:52:55"

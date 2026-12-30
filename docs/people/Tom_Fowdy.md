@@ -3,6 +3,8 @@ title: Tom Fowdy
 description: "英国时评作者 Tom Fowdy 于 2021年11月 在 RT 批评中国的对外宣传，随后被 CGTN 停止供稿。他谈论此事的微博后来被删除，页面收录微博原文和经过。"
 date: "2026-12-23T13:06:09"
 dateCreated: "2021-12-01T11:08:59"
+banner:
+  scene: full-tom-fowdy
 ---
 
 ## 简介

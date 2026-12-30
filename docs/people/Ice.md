@@ -2,6 +2,8 @@
 title: Ice
 description: "香港作曲家 Ice 曾任雷亚游戏音乐总监。2020年7月，他的个人作品被发现藏有「光复香港，时代革命」的电码，他随后离职，《Cytus II》大陆版下架，并宣布删除六首歌曲。"
 date: "2026-12-23T13:06:09"
+banner:
+  scene: full-ice-composer
 tags:
 - 腾讯
 dateCreated: "2021-05-04T06:42:07"
