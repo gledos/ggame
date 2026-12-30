@@ -1,7 +1,7 @@
 ---
 title: Flickr
 description: "图片分享网站 Flickr 从 2007年6月7日 起在大陆看不到图片，用户猜测与六四和厦门 PX 游行的照片有关。图片后来大多恢复，2014年7月 起整个网站又被屏蔽。"
-date: "2026-12-29T20:02:14"
+date: "2026-12-29T20:22:34"
 tags:
 - gfw
 dateCreated: "2020-11-17T03:01:59"
@@ -20,10 +20,10 @@ banner:
 >
 > | 名称 | Flickr |
 > | --- | --- |
-> | 类型 | 图片分享网站 |
 > | 平台 | 网页<br>:material-apple-ios: iOS<br>:material-android: Android |
+> | 类型 | 图片分享网站 |
 > | 官网 | [flickr.com](https://www.flickr.com) |
-> | App Store | 大陆区搜不到[^store] |
+> | 大陆状态 | App Store 大陆区搜不到[^store] |
 > | GFW 状态 | [](https://en.greatfire.org/https/www.flickr.com "GreatFire，2026-12-29 查询"){.gfw-blocked} blocked |
 >
 > </div>
@@ -33,7 +33,8 @@ Flickr 是一个分享照片的网络相册，功能上像是摄影爱好者的�
 
 ## 2007 年图片被屏蔽
 
-2007年6月7日 起，大陆多地的用户仍能打开 Flickr 的网页，却看不到图片。
+2007年6月7日 起，Flickr 的图片域名被 GFW 封锁。[^tored]
+大陆多地的用户仍能打开网页，却看不到图片。
 西安、上海等地的用户说，存放图片的 `farm1.static.flickr.com` 等域名无法访问。[^72333][^41998]
 另据 cnBeta 的消息，6月1日 起，部分地区已经打不开部分页面。[^75619]
 
@@ -57,7 +58,8 @@ Flickr 是一个分享照片的网络相册，功能上像是摄影爱好者的�
 >
 > 2007年6月1日，厦门市民上街游行，反对在当地兴建 PX（对二甲苯）化工项目。有人在 Flickr 上传了现场的照片。[^tered]
 
-封锁发生在六四纪念日和厦门 PX 游行之后不久，不少用户猜测与这两类照片有关。一名豆瓣用户说：
+封锁发生在六四纪念日和厦门 PX 游行之后不久，不少用户猜测与这两类照片有关。[^99107][^72333]
+一名豆瓣用户说：
 
 > [!quote]+ 慢行火车™長江七號牌機器貓[^igide]
 >
@@ -65,42 +67,49 @@ Flickr 是一个分享照片的网络相册，功能上像是摄影爱好者的�
 >
 > 最忌讳的就是这个，最近那个flickr为什么会被封闭掉呢？就是前两天上传了太多64和厦门游行的照片。
 
-+   自由亚洲电台报道，有分析认为与厦门 PX 游行的照片，以及《成都晚报》刊登的六四广告有关。[^99107] 这则广告在 6月4日 登出，内容是「向坚强的六四遇难者母亲致敬」，三名编辑因此被解职。[^46271]
++   自由亚洲电台报道，有分析认为与厦门 PX 游行的照片，以及《成都晚报》刊登的六四广告有关。[^99107] 这则广告在 6月4日 登出，内容是「向坚强的六四遇难者母亲致敬！」，三名编辑因此被解职。[^46271]
 +   Flickr 联合创始人 Stewart Butterfield 推测，当局发现了有争议的图片，要让它们在大陆无法显示，最简单的办法可能就是屏蔽所有图片。[^inaju]
 +   中国驻美国大使馆发言人原本没有听说过 Flickr，在《旧金山纪事报》记者告知后说，可能是当局要保护儿童，不让他们看到不雅图片。[^56762]
 
-### 恢复
+### 整个网站一度打不开
 
-2007年6月27日 晚上到次日上午，整个网站一度无法打开，[雅虎](../company/雅虎.md)也同时受到影响。一名用户估计持续了大约 15 小时。[^dcore]
+2007年6月28日，博主 John Pasden 说，Flickr 整个网站都打不开了，上午 11:36 时似乎已经恢复。
+评论里有人说，雅虎从前一天晚上起也打不开。另一人认为，问题出在雅虎被屏蔽，因为 Flickr 要跳转到雅虎。
+北京教育网的一名用户仍能打开网页，只是看不到图片。[^dcore]
+
+### 恢复
 
 2007年10月18日，InfoWorld 报道，Flickr 的大部分照片已经重新显示，仍有一些图片被屏蔽，例如用户的头像。[^tored]
 
 ## 2009 年六四前夕
 
-2009年6月 月初，六四事件二十周年前夕，Flickr 和 Twitter、Bing、[YouTube](../company/Google/Youtube.md)、Blogspot 等网站在大陆被屏蔽。
+2009年6月 月初，六四事件二十周年前夕，Flickr 和 Twitter、Bing 等网站在大陆被屏蔽。
+Blogspot 从 5月 中旬起已被屏蔽，[YouTube](../company/Google/Youtube.md) 此前就时断时续。
 6月8日，报道的作者留言说，Flickr 已经可以访问。[^china]
 同一时间，大陆有许多网站进入「维护」状态，见 [互联网维护日](../activities/互联网维护日.md)。
 
 ## 2014 年起网站被屏蔽
 
-2014年7月3日，PCWorld 报道，Flickr 在大陆又被屏蔽，微软的 OneDrive、即时通信软件 Line 和 KakaoTalk 也在这一周出现故障。
+2014年7月4日，PCWorld 报道，Flickr 从 7月3日 起在大陆又被屏蔽，微软的 OneDrive、即时通信软件 Line 和 KakaoTalk 也在这一周出现故障。
 几天前的 7月1日，香港有大批市民上街游行，争取民主。GreatFire 认为，封锁很可能与香港的抗议有关，这些软件大概是因为可以分享照片而受到审查。[^pcwor]
 
-GreatFire 的检测显示，2012年8月～2014年6月，Flickr 大多可以访问，2014年7月2日 起一直被屏蔽。[^lickr]
+GreatFire 的检测显示，2012年8月～2014年6月，Flickr 大多可以访问，从 2014年7月2日 的检测开始，一直显示被屏蔽。[^lickr]
 
 ## 相关内容
 
-> [!abstract]- 2007 年的其他报道和讨论（5 条）
+> [!abstract]- 其他报道和讨论（5 条）
 >
-> +   *[Flickr not even flickering in China](https://www.sfgate.com/cgi-bin/article.cgi?f=/c/a/2007/06/09/FLICKR.TMP)*, SFGate, 2007-06-09.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20111208192648/https://www.sfgate.com/cgi-bin/article.cgi?f=/c/a/2007/06/09/FLICKR.TMP)）附言：与上文《旧金山纪事报》的报道是同一篇，网址不同。
+> +   *[Flickr not even flickering in China / Internet photo site says service is being blocked and hopes it's only temporary](https://www.sfgate.com/cgi-bin/article.cgi?f=/c/a/2007/06/09/FLICKR.TMP)*, SFGate, 2007-06-09.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20111208192648/https://www.sfgate.com/cgi-bin/article.cgi?f=/c/a/2007/06/09/FLICKR.TMP)）附言：与上文《旧金山纪事报》的报道是同一篇，网址不同。
 > +   《[还我 Flickr! 拯救 Flickr 大行动](http://dig.17tech.com/vote/62396.html)》, 17Tech.COM, 2007-06-09.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20071207071059/http://dig.17tech.com/vote/62396.html)）
 > +   《[Flickr被封 国内图片玩家最好退路在哪里？](http://tech.163.com/07/0621/16/3HHBQ087000915AS.html)》, 网易科技, 2007-06-21.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20121023112112/http://tech.163.com/07/0621/16/3HHBQ087000915AS.html)）
 > +   《[Flickr被封 国内图片玩家退路在哪里？](https://digi.tech.qq.com/a/20070627/000166.htm)》, 腾讯数码, 2007-06-27.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20201001100046/https://digi.tech.qq.com/a/20070627/000166.htm)）
 > +   《[flickr为什么被封？](https://www.zhihu.com/question/26779835)》, 知乎, 2014-11-25.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20201001101152/https://www.zhihu.com/question/26779835)）
 
-[^store]: 在 App Store 的大陆、香港、台湾和美国区搜索「Flickr」。（参照 2026-12-29）附言：大陆区没有 Flickr 的官方应用，另外三个地区都有。
+[^store]: 用 iTunes Search API 在 App Store 的大陆、香港、台湾和美国区搜索「Flickr」。（参照 2026-12-29）附言：大陆区没有 Flickr 的官方应用，另外三个地区都有。
 
 [^99107]: 丁小, 《[Flickr網疑因存敏感照片 在中國大陸遭屏蔽](https://www.secretchina.com/news/b5/2007/06/12/199107.html)》, 自由亚洲电台／看中国, 2007-06-12.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20201001101108/https://www.secretchina.com/news/b5/2007/06/12/199107.html)）
+
+[^tored]: Steven Schwankert, *[YouTube blocked in China; Flickr, Blogspot restored](https://www.infoworld.com/article/2315015/youtube-blocked-in-china-flickr-blogspot-restored.html)*, InfoWorld, 2007-10-18.（参照 2026-12-29）
 
 [^72333]: 《[flickr 是不是被封掉了](https://www.flickr.com/groups/chinese/discuss/72157600321172333/)》, Flickr, 2007-06-07.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20170222080208/https://www.flickr.com/groups/chinese/discuss/72157600321172333/)）
 
@@ -118,15 +127,13 @@ GreatFire 的检测显示，2012年8月～2014年6月，Flickr 大多可以访�
 
 [^inaju]: Juan Carlos Perez, *[Flickr investigates blocking of images in China](https://www.networkworld.com/article/820866/data-center-flickr-investigates-blocking-of-images-in-china.html)*, Network World, 2007-06-11.（参照 2026-12-29）
 
-[^56762]: Verne Kopytoff, *[Flickr not even flickering in China](https://www.sfgate.com/business/article/Flickr-not-even-flickering-in-China-Internet-2556762.php)*, SFGate, 2007-06-09.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20201109014312/https://www.sfgate.com/business/article/Flickr-not-even-flickering-in-China-Internet-2556762.php)）
+[^56762]: Verne Kopytoff, *[Flickr not even flickering in China / Internet photo site says service is being blocked and hopes it's only temporary](https://www.sfgate.com/business/article/Flickr-not-even-flickering-in-China-Internet-2556762.php)*, SFGate, 2007-06-09.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20201109014312/https://www.sfgate.com/business/article/Flickr-not-even-flickering-in-China-Internet-2556762.php)）
 
 [^dcore]: John Pasden, *[Flickr Blocked Hardcore](https://www.sinosplice.com/life/archives/2007/06/28/flickr-blocked-hardcore)*, Sinosplice, 2007-06-28.（参照 2026-12-29）
 
-[^tored]: Steven Schwankert, *[YouTube blocked in China; Flickr, Blogspot restored](https://www.infoworld.com/article/2315015/youtube-blocked-in-china-flickr-blogspot-restored.html)*, InfoWorld, 2007-10-18.（参照 2026-12-29）
-
 [^china]: Oiwan Lam, *[Twitter, Flickr, Bing, etc. blocked in China](https://advox.globalvoices.org/2009/06/03/twitter-flickr-bing-etc-blocked-in-china/)*, Global Voices Advox, 2009-06-03.（参照 2026-12-29）
 
-[^pcwor]: Michael Kan, *[Flickr, OneDrive and messaging apps face disruptions in China](https://www.pcworld.com/article/2450960/flickr-onedrive-and-messaging-apps-face-disruptions-in-china.html)*, PCWorld, 2014-07-03.（参照 2026-12-29）
+[^pcwor]: Michael Kan, *[Flickr, OneDrive and messaging apps face disruptions in China](https://www.pcworld.com/article/2450960/flickr-onedrive-and-messaging-apps-face-disruptions-in-china.html)*, PCWorld, 2014-07-04.（参照 2026-12-29）
 
 [^lickr]: *[Is https://www.flickr.com blocked in mainland China?](https://en.greatfire.org/https/www.flickr.com)*, GreatFire, 2026-10-04.（参照 2026-12-29）附言：日期是最近一次检测的时间。
 
