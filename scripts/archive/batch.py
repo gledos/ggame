@@ -6,6 +6,12 @@
 
 有来源要 archive.today 的人机验证时，其它的照常存完，最后以退出码 3 结束。这时在对话里把网址告诉 Lia，同时在后台
 把同一条命令加上 --wait 重跑（放在最前面）：Lia 一通过就自动接着存，不用再说一声。
+
+写稿时延后的存档记在「待存档.md」里，以后在有这些页面的工作树里一起补（格式见 deferred.py）：
+
+    python3 scripts/archive/batch.py --list 待存档.md [更多清单…] [--dry-run]
+
+先存标了「优先」的，存好一条就把存档链接补进页面里的脚注。日志在清单旁边的「待存档-结果」文件夹。--dry-run 只列出读到了什么。
 """
 import re
 import shlex
@@ -16,10 +22,12 @@ from pathlib import Path
 
 import box
 import channel_queue
+import deferred
 
 SCRIPT = Path(__file__).resolve().with_name("archive.py")
 MISSING = re.compile(r"^没有存成：.*$", re.M)
-FOOTNOTE = re.compile(r"^\[\^[^\]]+\]: .*$", re.M)
+FOOTNOTE = re.compile(r"^(?:\[\^[^\]]+\]: |> \+   ).*$", re.M)  # 后一种是「相关链接」里的一行
+UNSURE = re.compile(r"^.*(?:需要人工看一下|没有核对正文).*$", re.M)
 JOBS = 3
 CAPTCHA = "等人机验证，还没有存"
 
@@ -47,7 +55,8 @@ def archive(page: str, folder: Path, key: str, rest: str) -> str:
     footnote, missing = FOOTNOTE.search(text), MISSING.search(text)
     if not footnote or code:
         return f"{key} 需要看日志（退出 {code}）：{log}"
-    return f"{key} {footnote[0]}" + (f"\n  ⚠️ {key} {missing[0]}　日志：{log}" if missing else "")
+    unsure = UNSURE.search(text)
+    return f"{key} {footnote[0]}" + "".join(f"\n  ⚠️ {key} {found[0].strip()}　日志：{log}" for found in (missing, unsure) if found)
 
 
 def parse(items: list[str]) -> list[tuple[str, str]]:
@@ -64,20 +73,57 @@ def parse(items: list[str]) -> list[tuple[str, str]]:
     return jobs
 
 
+def run_lists(args: list[str]) -> bool:
+    """按待存档清单存，并把存档链接补进页面。返回有没有停在人机验证的。"""
+    lists = [Path(arg) for arg in args if arg != "--dry-run"]
+    jobs, problems = deferred.read(lists)
+    if problems:
+        sys.exit("batch.py: 清单里有读不懂的，一条都没有存：\n" + "\n".join(problems))
+    print(f"共 {len(jobs)} 个网址，其中优先 {sum(job.urgent for job in jobs)} 个")
+    if "--dry-run" in args:
+        print("\n".join(f"{'优先 ' if job.urgent else ''}{job.page} {'、'.join(job.labels)} {job.rest}" for job in jobs))
+        return False
+    for job in jobs:
+        job.folder.mkdir(parents=True, exist_ok=True)
+    blocked, todo = False, []
+    with ThreadPoolExecutor(JOBS) as pool:
+        running = {pool.submit(archive, job.page, job.folder, job.key, job.rest): job for job in jobs}
+        for done in as_completed(running):
+            job, result = running[done], done.result()
+            print(result, flush=True)
+            if result.endswith(CAPTCHA):
+                blocked = True
+                continue
+            footnote = FOOTNOTE.search((job.folder / f"{job.key}.log").read_text(encoding="utf-8"))
+            for label in job.labels:  # 都在主线程里改页面，不会互相盖掉
+                state = deferred.fill(Path(job.page), label, footnote[0]) if footnote else "没有存成，看日志"
+                print(f"  {job.page} {label}：{state}", flush=True)
+                if state not in deferred.DONE:
+                    todo.append(f"{job.page} {label}：{state}　{job.url}")
+    print(f"\n页面里还没有补上的 {len(todo)} 条" + "".join(f"\n{line}" for line in todo) if todo else "\n存好的都已补进页面")
+    return blocked
+
+
 def main() -> None:
     args = sys.argv[1:]
     if wait := args[:1] == ["--wait"]:
         args = args[1:]
-    if len(args) < 3:
+    listed = args[:1] == ["--list"]
+    if len(args) < (2 if listed else 3):
         sys.exit(__doc__)
-    page, folder, jobs, blocked = args[0], Path(args[1]), parse(args[2:]), False
-    if wait:
-        box.wait()
-    folder.mkdir(parents=True, exist_ok=True)
-    with ThreadPoolExecutor(JOBS) as pool:
-        for done in as_completed([pool.submit(archive, page, folder, *job) for job in jobs]):
-            print(done.result(), flush=True)
-            blocked = blocked or done.result().endswith(CAPTCHA)
+    if listed:
+        if wait:
+            box.wait()
+        blocked = run_lists(args[1:])
+    else:
+        page, folder, jobs, blocked = args[0], Path(args[1]), parse(args[2:]), False
+        if wait:
+            box.wait()
+        folder.mkdir(parents=True, exist_ok=True)
+        with ThreadPoolExecutor(JOBS) as pool:
+            for done in as_completed([pool.submit(archive, page, folder, *job) for job in jobs]):
+                print(done.result(), flush=True)
+                blocked = blocked or done.result().endswith(CAPTCHA)
     if waiting := channel_queue.every():
         print(f"频道待发清单里有 {len(waiting)} 条：uv run scripts/archive/telegram.py --queue")
     if blocked:
