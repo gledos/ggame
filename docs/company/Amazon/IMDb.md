@@ -1,7 +1,7 @@
 ---
 title: IMDb
-description: "亚马逊旗下的电影资料网站。2010年1月 在大陆被封锁，2 月恢复后又被封，2013年3月 解封，之后首页多数时候能打开，《凛冬烈火》等个别影片页仍被封锁。2018 年网信办要求移除《厉害了，我的国》的链接。大陆注册的亚马逊账号已不能用来登录。"
-date: "2026-12-30T18:53:24"
+description: "亚马逊旗下的电影资料网站。2010 年起两度在大陆被封锁，2013年3月 解封后首页多数时候能打开，《凛冬烈火》等个别影片页仍被封锁。据路透社报道，2018 年网信办要求移除《厉害了，我的国》的链接。大陆注册的亚马逊账号已不能用来登录。"
+date: "2026-12-30T19:13:56"
 search_aliases: [互联网电影数据库, 网络电影资料库, Internet Movie Database]
 dateCreated: "2023-11-01T13:08:38"
 icon: simple/imdb
@@ -22,7 +22,7 @@ banner:
 > | --- | --- |
 > | 类型 | 电影资料网站 |
 > | 网址 | [imdb.com](https://www.imdb.com/) |
-> | 运营者 | IMDb.com, Inc.（[亚马逊](index.md) 子公司） |
+> | 运营者 | IMDb.com, Inc.（[亚马逊](index.md) 子公司）[^wiki] |
 > | 上线时间 | 1990-10-17 |
 > | GFW 状态 | [](https://en.greatfire.org/https/www.imdb.com "GreatFire，2026-12-30 查询"){.gfw-partial} intermittent |
 >
@@ -47,9 +47,9 @@ IMDb（<ruby>互联网电影数据库<rp>(</rp><rt>Internet Movie Database</rt><
 2013年3月6日，IMDb 在大陆又能打开了，英文版和中文版都已解封，最先报道的是《南华早报》。[^gulf][^voa][^gf0]
 《好莱坞报道》说封锁了三年，印度通讯社 IANS 转述《南华早报》说三年多，美国之音说从 2010 年起一直被封，都没有提到 2010年2月 的那次恢复。[^thr][^gulf][^voa]
 复旦大学新闻学教授 Doug Young 对美国之音说，网站也可能几个月前就已经解封，但 GreatFire 在 2013年1月 和 3月2日 测到的仍是封锁。[^voa][^gf0]
-解封的原因同样没有公布。IANS 引述一名网友的话说，不要对审查者抱任何期望，解封一个电影网站说明不了什么。[^gulf]
+解封的原因同样没有公布。[^gulf] 不少网民注意到，解封正赶上两会期间新一届领导层上任。[^gulf][^thr] IANS 引述一名网友的话说，不要对审查者抱任何期望，解封一个电影网站说明不了什么。[^gulf]
 
-GreatFire 检测 `imdb.com` 首页，解封以后只有 2014年10月 又测到两次封锁，其余约三分之二是没有封锁，三成受干扰。[^gf0] 截至 2026年12月9日，`www.imdb.com` 近 90 天的 3 次有效检测里有 1 次受干扰，结论是时通时断。[^gf]
+GreatFire 检测 `imdb.com` 首页，解封以后只有 2014年10月 又测到两次封锁，其余约三分之二是没有封锁，三成受干扰。[^gf0] 到 2026年12月30日 为止的 90 天里，`www.imdb.com` 有 3 次有效检测，其中 12月9日 最近的一次受干扰，结论是时通时断。[^gf]
 
 首页能打开时，个别影片页仍被封锁，例如讲述 2013 至 2014 年乌克兰独立广场抗议的纪录片《凛冬烈火》（*Winter on Fire*）。[^gf0][^gf1][^winter]
 中文维基百科说，2016年3月 测试时，这部片的页面打不开，点开链接以后，有一段时间整个 IMDb 都打不开。[^zhwiki]
@@ -72,9 +72,9 @@ GreatFire 从 2016年4月 起检测这一页，55 次里有 44 次是封锁，�
 IMDb 可以用亚马逊账号登录。按照 IMDb 帮助页面 2025年10月13日 的说明，在大陆注册的亚马逊账号不能再这样登录，已有的用户要改用 IMDb 的邮箱和密码；大陆的新用户要用 Amazon.com 的账号注册，不能用大陆的亚马逊账号。[^cn]
 原有的评分、片单和评论不受影响。[^cn]
 
-[^help]: *[What is IMDb?](https://help.imdb.com/article/imdb/general-information/what-is-imdb/G836CY29Z4SGNMK5)*, IMDb Help.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261123050141/https://help.imdb.com/article/imdb/general-information/what-is-imdb/G836CY29Z4SGNMK5)）
-
 [^wiki]: *[IMDb](https://en.wikipedia.org/wiki/IMDb)*, Wikipedia.（参照 2026-12-30）
+
+[^help]: *[What is IMDb?](https://help.imdb.com/article/imdb/general-information/what-is-imdb/G836CY29Z4SGNMK5)*, IMDb Help.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261123050141/https://help.imdb.com/article/imdb/general-information/what-is-imdb/G836CY29Z4SGNMK5)）
 
 [^d451e]: Jonathan Landreth, *[China blocks access to movie site](http://www.hollywoodreporter.com/hr/content_display/technology/news/e3i3a9920d504eb96547cc1febea85d451e)*, The Hollywood Reporter, 2010-01-08.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20100129154651/http://www.hollywoodreporter.com/hr/content_display/technology/news/e3i3a9920d504eb96547cc1febea85d451e)）
 
@@ -98,7 +98,7 @@ IMDb 可以用亚马逊账号登录。按照 IMDb 帮助页面 2025年10月13日
 
 [^winter]: *[Winter on Fire: Ukraine's Fight for Freedom](https://en.wikipedia.org/wiki/Winter_on_Fire:_Ukraine%27s_Fight_for_Freedom)*, Wikipedia.（参照 2026-12-30）
 
-[^apwcp]: Steve Stecklow, Jeffrey Dastin, *[Amazon partnered with China propaganda arm to win Beijing's favor, document shows](https://www.reuters.com/world/china/amazon-partnered-with-china-propaganda-arm-win-beijings-favor-document-shows-2021-12-17/)*, Reuters, 2021-12-17.（参照 2023-11-01, [Internet Archive](https://web.archive.org/web/20231009124132/https://www.reuters.com/world/china/amazon-partnered-with-china-propaganda-arm-win-beijings-favor-document-shows-2021-12-17/)）
+[^apwcp]: Steve Stecklow, Jeffrey Dastin, *[Amazon partnered with China propaganda arm](https://www.reuters.com/world/china/amazon-partnered-with-china-propaganda-arm-win-beijings-favor-document-shows-2021-12-17/)*, Reuters, 2021-12-18.（参照 2023-11-01, [Internet Archive](https://web.archive.org/web/20231009124132/https://www.reuters.com/world/china/amazon-partnered-with-china-propaganda-arm-win-beijings-favor-document-shows-2021-12-17/)）
 
 [^ksl]: Steve Stecklow, Jeffrey Dastin, *[Amazon partnered with China propaganda arm to win Beijing's favor, document shows](https://www.ksl.com/article/50314080/amazon-partnered-with-china-propaganda-arm-to-win-beijings-favor-document-shows)*, KSL.com／Reuters, 2021-12-17.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20211218015034/https://www.ksl.com/article/50314080/amazon-partnered-with-china-propaganda-arm-to-win-beijings-favor-document-shows)）
 
