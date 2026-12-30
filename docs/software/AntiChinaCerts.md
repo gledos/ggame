@@ -101,7 +101,7 @@ AntiChinaCerts 是一款吊销可疑证书的工具，后来改名为 RevokeChin
 
 [^v1]: *[chengr28/AntiChinaCerts](https://github.com/chengr28/AntiChinaCerts)*, GitHub, 2014-10-05.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20141009161531/https://github.com/chengr28/AntiChinaCerts)）附言：日期是说明文件标注的更新日期。
 
-[^le]: 《[术语表](https://letsencrypt.org/zh-cn/docs/glossary/)》, Let's Encrypt, 2026-10-04.（参照 2026-12-30）
+[^le]: 《[术语表](https://letsencrypt.org/zh-cn/docs/glossary/)》, Let's Encrypt, 2026-10-04.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230060013/https://letsencrypt.org/zh-cn/docs/glossary/)）
 
 [^gr]: *[chengr28/RevokeChinaCerts](https://github.com/chengr28/RevokeChinaCerts)*, GitHub, 2019-08-11.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20190811025104/https://github.com/chengr28/RevokeChinaCerts)）
 

@@ -96,4 +96,4 @@ Audacity 4 另有一份声明，这几项相同，但错误报告在开启后会
 
 [^now]: *[\[Archived\] Desktop Privacy Policy (Audacity 3)](https://www.audacityteam.org/about/desktop-privacy-notice/)*, Audacity, 2026-12-23.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230051253/https://www.audacityteam.org/legal/archive/privacy-notice-audacity-3/)）
 
-[^aud4]: *[Desktop Privacy Policy](https://www.audacityteam.org/legal/privacy-notice/)*, Audacity, 2026-12-23.（参照 2026-12-29）
+[^aud4]: *[Desktop Privacy Policy](https://www.audacityteam.org/legal/privacy-notice/)*, Audacity, 2026-12-23.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230060033/https://www.audacityteam.org/legal/privacy-notice/)）
