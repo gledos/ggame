@@ -1,7 +1,7 @@
 ---
 title: hololive
 description: "COVER 旗下的虚拟主播团体。2020年9月，赤井心和桐生可可在直播中把台湾与各国并列，哔哩哔哩封锁两人的直播间，COVER 停止两人活动三周。同年 11 月，COVER 宣布 hololive 中国全员毕业。"
-date: "2026-12-30T19:48:14"
+date: "2026-12-30T20:04:08"
 search_aliases: [ホロライブ, hololive production, COVER, カバー株式会社, 木口]
 tags:
   - youtuber
@@ -131,8 +131,9 @@ COVER 社长谷乡元昭 11月16日 发文致歉，说公司刚增加员工来�
 
 <span id="リーク桐生ココ引退の真相内通者は語る"></span><span id="hololive-高层有中国人"></span>
 
-毕业消息公布的同一天，视频作者鸣神裁也发布了视频，自称消息来自内部人员。
+毕业消息公布的同一天，视频作者鸣神裁也发布了视频，自称消息来自内部人员。简介说，视频是事先录好的，等桐生可可亲口宣布毕业后才安排首播。[^YEvV4]
 据巴哈姆特用户「幻真」翻译，视频说 COVER 的股东和赞助商里有很多中国人。视频还说，桐生可可在事件后想直播道歉，被公司阻止；公司随后计划赶走她，不让她参加官方直播，不给代言，退回企划，最后她心灰意冷，自己提出离开。鸣神裁预计 COVER 会否认。[^91516]
+视频下也有观众留言说，COVER 的股东里没有中资企业，内容全是谣言。[^YEvV4]
 有 PTT 用户说，真假只有本人和公司知道，但鸣神裁能提前得知毕业的消息，或许有一定的可信度。[^9A9B9]
 
 6月13日，有巴哈姆特用户贴出一个领英个人页面，说 COVER 的「企劃總監」是大陆人，以此附和鸣神裁的说法。
@@ -185,9 +186,8 @@ COVER 社长谷乡元昭 11月16日 发文致歉，说公司刚增加员工来�
 > +   [[Vtub] 桐生可可畢業 COVER官方聲明 - 看板 C_Chat - 批踢踢實業坊](https://web.archive.org/web/20210610103430/https://www.ptt.cc/bbs/C_Chat/M.1623208880.A.817.html)
 > +   [想看看太君和4v是啥反应 NGA玩家社区](https://archive.is/TebIl "https://bbs.nga.cn/read.php?tid=27126347")
 
-> [!abstract]- 关于毕业原因和公司高层的讨论（6）
+> [!abstract]- 关于毕业原因和公司高层的讨论（5）
 >
-> +   [【リーク】桐生ココ引退の真相？内通者は語る - YouTube](https://archive.is/sf8zP "https://web.archive.org/web/20210610080029if_/https://www.youtube.com/watch?v=t3T57HYEvV4")
 > +   [內部人員揭露Cover的黑暗 桐生可可的畢業內幕【鳴神裁】 - YouTube](https://archive.is/7aOk0 "https://web.archive.org/web/20210610100802if_/https://www.youtube.com/watch?v=Rs1KfKH72nc")
 > +   [裁狗发tskk隐退相关的视频了 NGA玩家社区](https://archive.is/u1xNk "https://ngabbs.com/read.php?tid=27127410")
 > +   [不過可以確定是她一定不是日本人就是了 【閒聊】新Vtuber八卦串(\#6974 COVER梗圖集中樓) @場外休憩區 哈啦板 - 巴哈姆特](https://web.archive.org/web/20210614132505/https://forum.gamer.com.tw/C.php?bsn=60076&snA=6367604&to=7288)
@@ -339,6 +339,8 @@ COVER 社长谷乡元昭 11月16日 发文致歉，说公司刚增加员工来�
 [^38054]: 只是個路人甲, 《[RE:【閒聊】新Vtuber八卦串(\#4638可可畢業相關整理)](https://forum.gamer.com.tw/Co.php?bsn=60076&sn=75038054)》, 巴哈姆特電玩資訊站／場外休憩區, 2021-06-10.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210611003507/https://forum.gamer.com.tw/Co.php?bsn=60076&sn=75038054)）
 
 [^33009]: zeroroy, 《[hololive事件包 6月12日 赤井心宣佈無限期暫停活動](https://pincong.rocks/article/33009)》, 新·品葱, 2021-06-10.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210614133956/https://pincong.rocks/article/33009)）附言：页面上的日期前后不一致，可能差一天。
+
+[^YEvV4]: 鳴神裁, 《[【リーク】桐生ココ引退の真相？内通者は語る](https://www.youtube.com/watch?v=t3T57HYEvV4)》, YouTube, 2021-06-09.（参照 2026-12-30, [Archive Today](https://archive.today/sf8zP), [Internet Archive](https://web.archive.org/web/20210610080029if_/https://www.youtube.com/watch?v=t3T57HYEvV4)）附言：存档页面按北美时间显示 2021-06-08。
 
 [^91516]: 幻真, 《[RE:【閒聊】新Vtuber八卦串(\#3030舊串備份神佬)](https://forum.gamer.com.tw/Co.php?bsn=60076&sn=74991516)》, 巴哈姆特電玩資訊站／場外休憩區, 2021-06-09.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210610103534/https://forum.gamer.com.tw/Co.php?bsn=60076&sn=74991516)）
 
