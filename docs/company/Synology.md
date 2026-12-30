@@ -1,7 +1,7 @@
 ---
 title: 群晖
-description: "台湾的网络存储设备品牌。大陆的套件中心先后下架 VPN Server 和 Synology Chat，大陆账号自 2020 年起要绑定手机号，动态域名 myds.me 被广东电信解析到 127.0.0.1，附官方回复。"
-date: "2026-12-30T18:53:24"
+description: "台湾的 NAS 品牌。大陆先后下架 VPN Server 和 Synology Chat 套件（附群晖对 Chat 下架的回复），2020 年起大陆账号要绑定手机号。2022 年有用户发现，广东电信把动态域名 myds.me 解析到 127.0.0.1。"
+date: "2026-12-30T19:13:56"
 search_aliases: [Synology, 群暉, 群晖NAS, QuickConnect, myds.me]
 tags:
 - proxy
@@ -52,6 +52,7 @@ Synology Chat 是在 NAS 上搭建聊天服务的套件。[^chat]
 
 2021年6月1日，V2EX 用户 iiiooiii 说，VPN 与 Chat 套件在大陆「都被和谐掉了，只能去英文版页面下载，手动安装了」。[^780659]
 2021年6月29日，DSM 7.0 正式版发布。V2EX 用户 dianqk 说，升级时有提示，Chat 在大陆不可用了，不过当时还可以从群晖的下载网址直接下载。[^786442]
+有人跟帖说，那个链接里的 Chat 装不上，要去官网另找新版。[^786442]
 
 2021年7月1日，什么值得买用户「遛狗a」贴出群晖技术支持的邮件。这名用户问，新版 DSM 为什么取消了 Chat，对方说下架从 2021年3月11日 开始：[^az3o8gd0]
 
@@ -70,7 +71,7 @@ Synology Chat 是在 NAS 上搭建聊天服务的套件。[^chat]
 QuickConnect 是群晖的远程访问服务，不用公网 IP 也能从外面连上 NAS。
 
 群晖的帮助页面把依据写作《网络安全法》：账号或设备在大陆的用户，必须把手机号绑定到群晖账号，才能使用 QuickConnect 等网络服务，否则服务可能暂停。[^bind]
-住在大陆以外的用户，只有用 QuickConnect 访问位于大陆的设备时，才需要验证手机号。可以把账号的所在地改成「China」，验证后账号和授权资料改存到 `account.synology.cn`，不能撤销；也可以另建一个账号。[^out]
+住在大陆以外的用户，只有用 QuickConnect 访问位于大陆的设备时，才需要验证手机号。可以把账号的所在地改成「China」，验证后账号和授权资料改存到 `account.synology.cn`，不能撤销；也可以在 `account.synology.cn` 另建一个账号，但交易记录会清除，买过的授权不能转过去。[^out]
 
 ## <span id="动态域名被污染"></span>广东电信把动态域名解析到 127.0.0.1
 
@@ -83,6 +84,7 @@ QuickConnect 是群晖的远程访问服务，不用公网 IP 也能从外面连
 2024年2月，仍有用户在 `202.96.128.86` 上遇到同样的问题，kttde 说自己最后换了 DNS。[^903115]
 
 2026年4月23日，深圳电信被发现把另一家 NAS 厂商威联通的动态域名 `myqnapcloud.com` 也解析到 `127.0.0.1`，用户 hyseiya 跟帖说，广东电信「也一样把群晖的域名解析到 127.0.0.1」。[^1207866]
+还有人说广州电信也是这样，发帖人后来说，全国只有深圳和广州两地的电信这么做。[^1207866]
 发帖人说这是「为了防上传过量」。跟帖里有人认为是公安下达了反诈指令，包括发帖人在内的几人不同意，认为是电信自己做的。[^1207866]
 
 [^com]: 《[關於我們](https://www.synology.com/zh-tw/company)》, Synology 群暉科技.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261210012255/https://www.synology.com/zh-tw/company)）
@@ -111,7 +113,7 @@ QuickConnect 是群晖的远程访问服务，不用公网 IP 也能从外面连
 
 [^bind]: 《[Synology 帳戶手機驗證的常見問題](https://kb.synology.com/zh-tw/DSM/tutorial/bind_phone_number_to_Synology_Account)》, Synology 知識中心, 2025-09-29.（参照 2026-12-30）
 
-[^out]: *[I live outside of China. Do I need to verify my phone number for my Synology Account?](https://kb.synology.com/en-global/DSM/tutorial/phone_verification_outside_of_China)*, Synology Knowledge Center.（参照 2026-12-30）
+[^out]: *[I live outside of China. Do I need to verify my phone number for my Synology Account?](https://kb.synology.com/en-global/DSM/tutorial/phone_verification_outside_of_China)*, Synology Knowledge Center, 2025-09-29.（参照 2026-12-30）
 
 [^ddns]: 《[DDNS | DSM](https://kb.synology.com/zh-tw/DSM/help/DSM/AdminCenter/connection_ddns)》, Synology 知識中心.（参照 2026-12-30）
 
