@@ -113,9 +113,9 @@ def render(scenes):
                 dest = outputs(scene)[kind]
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 if kind == "wide":
-                    image.save(dest, "WEBP", quality=84, method=6)
+                    image.save(dest, "WEBP", quality=76, method=6)
                 else:
-                    image.save(dest, "AVIF", quality=72, speed=6, max_threads=2)
+                    image.save(dest, "AVIF", quality=60, speed=3, max_threads=2)
         browser.close()
     return failed
 

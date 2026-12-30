@@ -59,6 +59,7 @@ def archived(request):
 
 
 def fetch(url, data=None):
+    url = quote(url, safe=":/%?=&+,;@()!*'~#[]$")
     headers = {"User-Agent": AGENT, **({"Content-Type": "application/json"} if data else {})}
     request = Request(url, data=data and json.dumps(data).encode(), headers=headers)
     host = urlsplit(url).hostname
@@ -159,9 +160,12 @@ def commons(term, kind, limit):
     for page in sorted(data.get("query", {}).get("pages", {}).values(), key=lambda p: p["index"]):
         info = page["imageinfo"][0]
         meta = info["extmetadata"]
+        # 大图原件常被限流，超过 1920 像素就给站方常备的 1920 像素版
+        small, large = info.get("thumburl") or "", info["width"] > 1920 and not info["url"].endswith(".svg")
+        best = small.replace("/330px-", "/1920px-") if large and "/330px-" in small else info["url"]
         artist = re.sub(r"<[^>]+>|\s+", " ", meta.get("Artist", {}).get("value", "")).strip()[:50]
         rows.append((f"{info['width']}×{info['height']} {meta.get('LicenseShortName', {}).get('value', '')} {artist}"
-                     f" {page['title'][5:60]}", info["url"], info["descriptionurl"], info.get("thumburl")))
+                     f" {page['title'][5:60]}", best, info["descriptionurl"], info.get("thumburl")))
     return rows
 
 
@@ -206,7 +210,7 @@ def main():
         scene, name = args.rest
         if not re.fullmatch(r"[a-z0-9-]+", scene) or not re.fullmatch(r"[\w-]+", name):
             parser.error("场景名和文件名只用小写字母、数字、连字符")
-        data = fetch(quote(args.term, safe=":/%?=&+,;@"))
+        data = fetch(args.term)
         suffix = Path(urlsplit(args.term).path).suffix.lower()
         if suffix == ".svg" or data.lstrip()[:5] in (b"<svg ", b"<?xml"):
             suffix = ".svg"
