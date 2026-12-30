@@ -45,7 +45,7 @@ python3 scripts/archive/machine_lock.py browser -- 命令 参数…
 
 自动识别的作者、网站、日期会列在输出里，不对时加 `--author`、`--site`、`--date`、`--title` 重跑；已经建立的条目和链接不会重复建立。
 
-能用正式版 Chrome 就用 Chrome：脚本开无窗口的临时会话，需要登录时只读取那个网站的 Cookie，用完就关。Lia 的账号登录在 Chrome 里（知乎、NGA 等），不用再到别处登录。NGA 的账号登录在 `bbs.nga.cn`，别的 NGA 域名都换成它。
+能用正式版 Chrome 就用 Chrome：脚本开无窗口的临时会话，需要登录时只读取那个网站的 Cookie，用完就关。Lia 的账号登录在 Chrome 里（知乎、NGA 等），不用再到别处登录。日志说「系统不让读取 Chrome 的文件」时，是 macOS 没有允许运行脚本的程序读取，重试、复制文件都没有用，也不要另找办法去读；要不要允许由 Lia 决定，在那之前先找不用登录的来源。NGA 的账号登录在 `bbs.nga.cn`，别的 NGA 域名都换成它。
 
 **小红书不用 Lia 的账号**：它把第三方脚本当成违规，警告过账号。不读取、不复制它的 Cookie，也不在 `ggame-archive` 窗口里登录后用脚本打开。不登录看不到的就跳过。
 

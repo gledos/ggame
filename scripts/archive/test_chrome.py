@@ -4,6 +4,7 @@
 # ///
 """离线运行：uv run scripts/archive/test_chrome.py"""
 import contextlib
+import sqlite3
 import unittest
 from unittest.mock import MagicMock, patch
 
@@ -56,6 +57,15 @@ class HeadlessFetch(unittest.TestCase):
             database.assert_not_called()
             with self.assertRaises(AssertionError):  # 别的网站照常读
                 chrome.read_cookies(chrome.cookie_hosts("https://www.zhihu.com/question/1"))
+
+    def test_says_when_the_system_forbids_reading(self):
+        hosts = chrome.cookie_hosts("https://www.zhihu.com/question/1")
+        with patch.object(chrome.sqlite3, "connect", side_effect=sqlite3.OperationalError("unable to open database file")):
+            with patch.object(chrome.Path, "open", side_effect=PermissionError(1, "Operation not permitted")), \
+                    self.assertRaisesRegex(chrome.ChromeError, "系统不让读取"):
+                chrome.read_cookies(hosts)
+            with patch.object(chrome.Path, "open"), self.assertRaises(sqlite3.OperationalError):  # 读得到，是别的毛病
+                chrome.read_cookies(hosts)
 
     def test_missing_note_is_not_taken_as_text(self):
         footer = f"<html><head><title>小红书 - 你访问的页面不见了</title></head><body><p>{'备案信息' * 40}</p></body></html>".encode()

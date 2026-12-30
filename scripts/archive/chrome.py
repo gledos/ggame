@@ -19,6 +19,8 @@ from pathlib import Path
 PROXIES = ("HTTPS_PROXY", "HTTP_PROXY", "ALL_PROXY", "https_proxy", "http_proxy", "all_proxy")
 NO_COOKIES = ("xiaohongshu.com", "rednote.com", "xhslink.com")  # 小红书
 
+NOT_ALLOWED = "系统不让读取 Chrome 的文件，没能带上登录。重试没有用，不要另找办法去读，告诉 Lia"
+
 
 class ChromeError(RuntimeError):
     """无窗口 Chrome 或 Cookie 用不了。"""
@@ -49,12 +51,16 @@ def read_cookies(hosts: tuple[str, ...], profile: str = "Default") -> list[dict]
     from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
     database = Path.home() / "Library/Application Support/Google/Chrome" / profile / "Cookies"
-    con = sqlite3.connect(f"{database.as_uri()}?mode=ro", uri=True, timeout=5)
     try:
-        rows = con.execute(f"SELECT host_key, name, path, value, encrypted_value FROM cookies WHERE host_key IN "
-                           f"({','.join('?' * len(hosts))})", hosts).fetchall()
-    finally:
-        con.close()
+        with contextlib.closing(sqlite3.connect(f"{database.as_uri()}?mode=ro", uri=True, timeout=5)) as con:
+            rows = con.execute(f"SELECT host_key, name, path, value, encrypted_value FROM cookies WHERE host_key IN "
+                               f"({','.join('?' * len(hosts))})", hosts).fetchall()
+    except sqlite3.OperationalError:
+        try:  # SQLite 只说打不开，分不出是不是系统不让读
+            database.open("rb").close()
+        except PermissionError:
+            raise ChromeError(NOT_ALLOWED) from None
+        raise
     if not rows:
         return []
     asked = subprocess.run(["/usr/bin/security", "find-generic-password", "-w", "-s", "Chrome Safe Storage"],
