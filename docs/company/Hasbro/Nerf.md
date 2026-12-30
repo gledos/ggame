@@ -1,7 +1,7 @@
 ---
 title: Nerf
 description: "Nerf 是孩之宝旗下的玩具品牌，以发射软弹的玩具枪闻名。部分发射器分橙色和灰色两种扳机，新西兰、德国和大陆等地出售灰色扳机版。它为符合当地的玩具安全法规换用较弱的弹簧，初速和射程都不如橙色扳机版。"
-date: "2026-12-30T16:45:00"
+date: "2026-12-30T19:10:00"
 search_aliases: [热火, NERF, 孩之宝热火, 橙机, 灰机, 软弹枪]
 dateCreated: "2022-05-25T11:59:10"
 banner:
@@ -71,19 +71,19 @@ Urban Taggers 请人拆开了两种扳机的 Retaliator，内部几乎一样，�
 
 [^logo]: 孩之宝, 《[Nerf logo](https://commons.wikimedia.org/wiki/File:Nerf_logo.svg)》, Wikimedia Commons, 公有领域.（参照 2026-12-30）
 
-[^nerfwiki]: *[Nerf](https://en.wikipedia.org/wiki/Nerf)*, Wikipedia.（参照 2026-12-30）
+[^nerfwiki]: *[Nerf](https://en.wikipedia.org/wiki/Nerf)*, Wikipedia.（参照 2026-12-30）附言：正文写泡棉球在 1970 年推出，信息框写的是 1969 年。
 
 [^nmmotvg]: UK Nerf War, *[NERF MEGA Magnus - Orange Trigger vs. Grey](https://uknerf.blogspot.com/2015/01/nerf-mega-magnus-orange-trigger-vs-grey.html)*, UK Nerf, 2015-01-24.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20150207025217/https://uknerf.blogspot.com/2015/01/nerf-mega-magnus-orange-trigger-vs-grey.html)）
 
-[^orange]: *[N-Strike Elite Retaliator: orange vs grey trigger](https://urbantaggers.blogspot.com/2012/10/n-strike-elite-retaliator-orange-vs.html)*, Urban Taggers, 2012-10-18.（参照 2026-12-30）
+[^orange]: Pocket. Esq., *[N-Strike Elite Retaliator: orange vs grey trigger](https://urbantaggers.blogspot.com/2012/10/n-strike-elite-retaliator-orange-vs.html)*, Urban Taggers, 2012-10-18.（参照 2026-12-30）
 
 [^297820]: VillageHead, 《[Hasbro 孩之宝 Nerf N-Strike Elite 系列晒单 篇一：A0713 远程速瞄发射器 - 复仇 (蓝色灰机、橙机)](https://post.smzdm.com/p/297820/)》, 什么值得买, 2015-06-03.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20150829083413/https://post.smzdm.com/p/297820/)）
 
-[^bigshock]: *[Review: Nerf Mega Bigshock (grey trigger)](https://cplnerf.blogspot.com/2015/07/review-nerf-mega-bigshock-grey-trigger.html)*, Outback Nerf, 2015-07-01.（参照 2026-12-30）
+[^bigshock]: P13c30fch33s3, *[Review: Nerf Mega Bigshock (grey trigger)](https://cplnerf.blogspot.com/2015/07/review-nerf-mega-bigshock-grey-trigger.html)*, Outback Nerf, 2015-07-01.（参照 2026-12-30）
 
 [^fps]: 这里的 fps 是指 英尺每秒、[foot per second](https://en.wikipedia.org/wiki/Foot_per_second)（复数为 feet per second），常用在描述弓箭速度。
 
-[^confusion]: *[Nerf N-Strike Elite grey trigger confusion: solved!](https://urbantaggers.blogspot.com/2013/04/nerf-n-strike-elite-grey-trigger.html)*, Urban Taggers, 2013-04-16.（参照 2026-12-30）
+[^confusion]: Pocket. Esq., *[Nerf N-Strike Elite grey trigger confusion: solved!](https://urbantaggers.blogspot.com/2013/04/nerf-n-strike-elite-grey-trigger.html)*, Urban Taggers, 2013-04-16.（参照 2026-12-30）
 
 [^307612]: 职业爆料人, 《[入新坑 — 孩之宝 NERF发射器 篇二十三：ThunderBow 雷霆之弓](https://post.smzdm.com/p/307612/)》, 什么值得买, 2015-08-24.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20170510065834/https://post.smzdm.com/p/307612/)）
 
