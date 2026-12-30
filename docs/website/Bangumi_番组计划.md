@@ -1,7 +1,7 @@
 ---
 title: Bangumi 番组计划
 description: "Bangumi 是动画、书籍、游戏的条目数据库和社区。它在 2009、2010 年两次「自我规避」，2018年3月起隐藏受限条目，发言有敏感词检测。2026年5月 下旬，几个域名在大陆大面积无法访问。"
-date: "2026-12-30T15:32:52"
+date: "2026-12-30T18:47:45"
 dateCreated: "2021-11-10T23:42:36"
 banner:
   scene: full-bangumi
@@ -23,8 +23,8 @@ search_aliases: [Bangumi, 番组计划, 番組計画, bgm.tv, bangumi.tv, chii.i
 > | 网址 | <https://bangumi.tv/><br><https://bgm.tv/><br><https://chii.in/> |
 > | 创始人 | Sai |
 > | 上线时间 | 2008-08-01 公开测试[^bgmtl] |
-> | 状态 | 运营中，大陆大部分地区无法直接访问[^17173] |
-> | GFW 状态 | [](https://en.greatfire.org/https/bangumi.tv "GreatFire，2026-12-29 查询"){.gfw-blocked} blocked（bangumi.tv）<br>[](https://en.greatfire.org/https/bgm.tv "GreatFire，2026-12-29 查询"){.gfw-partial} partially blocked（bgm.tv）<br>[](https://en.greatfire.org/https/chii.in "GreatFire，2026-12-29 查询"){.gfw-blocked} blocked（chii.in） |
+> | 状态 | 运营中，大陆大面积无法直接访问（2026-05 起）[^17173] |
+> | GFW 状态 | [](https://en.greatfire.org/https/bangumi.tv "GreatFire，2026-12-29 查询"){.gfw-blocked} blocked（bangumi.tv）<br>[](https://en.greatfire.org/https/bgm.tv "GreatFire，2026-12-29 查询"){.gfw-partial} partially blocked（bgm.tv）<br>[](https://en.greatfire.org/https/chii.in "GreatFire，最近一次测试 2026-07-21，2026-12-29 查询"){.gfw-blocked} blocked（chii.in） |
 >
 > </div>
 
@@ -46,7 +46,7 @@ Bangumi 的编年史在 2009年12月5日 这天写着「第一次自我规避」
 ## 第二次自我规避
 
 编年史在 Beta 5 一节写道：「Bangumi Beta5 的上线可谓一波三折，不仅经历了第二次自我规避，而且还遭遇了代码回滚的惨剧。」
-第二次自我规避发生在 Beta 5 版本时期，在 2010年1月。Beta 5 从 1月15日 开始更新，编年史没有写规避的具体日期和经过。[^bgmtl]
+第二次自我规避发生在 Beta 5 版本时期，在 2010年1月。编年史这一节的标题是「Jan 2010 - Beta 5」，Beta 5 从 1月15日 开始更新，没有写规避的具体日期和经过。[^bgmtl]
 
 ## 「标记受限内容」
 
@@ -71,8 +71,8 @@ Bangumi 的编年史在 2009年12月5日 这天写着「第一次自我规避」
 
 ## 敏感词系统
 
-Bangumi 的敏感词系统诞生时间未知，直到 2021年11月 依然只作用于发表新话题、日志和吐槽（对条目的短评）。
-吐槽中有敏感词时，会「被强行【自己可见】」。日志中有敏感词时，会发不出去。[^349681]
+Bangumi 的敏感词系统诞生时间未知，直到 2021年11月11日 依然只作用于发表新话题、日志和吐槽（对条目的短评）。发表的新话题触发敏感词后，会变成只有好友可见。
+据帖子里的用户说，吐槽中有敏感词时，会「被强行【自己可见】」。另一名用户说，自己的一篇日志「死活发不出来」。[^349681]
 网站不提示是哪个词触发的，用户只能用 [二分法测试](../anti-censorship/二分法测试.md) 一段一段地找。[^349681]
 
 2019年2月18日，用户君寻发布了检测敏感词的浏览器脚本，它在发表新话题、日志、吐槽时起作用。[^349681] 被发现的敏感词，大部分是广告机器人使用的广告词，比如「皮肤病」「代考」「窃听器」「发票」。[^userjsw]
@@ -83,7 +83,8 @@ Bangumi 的敏感词系统诞生时间未知，直到 2021年11月 依然只作�
 +   「隐形眼镜」会触发，「隐形」和「眼镜」分开写不会。
 +   「大发」和「聊天记录」也会触发。
 
-2026年7月25日，有用户贴出检测结果，「枪」「隐形眼镜」「大发」「聊天记录」都不再触发，「騰訊」仍会触发。到 2026年8月，仍有用户在帖子里补充敏感词。[^349681now]
+2025 年，用户又补充了一批词，比如「春节」「当场死亡」「医疗政策」。有用户想写「甲状腺功能减退」，「发现死活不行」，改成「甲减」就可以了。[^349681now]
+2026年7月25日，有用户贴出检测结果，「枪」「隐形眼镜」「大发」「聊天记录」「春节」都不再触发，「騰訊」仍会触发。到 2026年8月，仍有用户在帖子里补充敏感词。[^349681now]
 
 <!-- 详细敏感词
 
@@ -97,7 +98,7 @@ Bangumi 的敏感词系统诞生时间未知，直到 2021年11月 依然只作�
 
 ## 被封锁
 
-GreatFire 从 2017年7月1日 起记录到 bangumi.tv 在大陆受到干扰，bgm.tv 从 2018年5月11日 起，chii.in 从 2024年1月6日 起。[^greatfire]
+GreatFire 首次记录到在大陆受到干扰的日期，<https://bangumi.tv> 是 2017年7月1日，<https://bgm.tv> 是 2018年5月11日，<https://chii.in> 是 2024年1月6日。这不代表此后一直无法访问。[^greatfire]
 
 17173 的文章说，2026 年早些时候，网站频繁卡顿，甚至需要用代理打开。5月 月初，Bangumi 的几个域名已经时好时坏。5月26日 前后，bgm.tv、bangumi.tv、chii.in 都出现大面积连接故障。
 文章说，网站在大部分大陆节点连接超时，DNS 解析返回了境外站点的地址，符合防火长城或运营商 DNS 污染的典型特征。[^17173]
@@ -105,7 +106,7 @@ GreatFire 从 2017年7月1日 起记录到 bangumi.tv 在大陆受到干扰，bg
 使用 Bangumi 数据的软件也受到影响：
 
 +   番剧应用 Kazumi 在 5月27日 公告，Bangumi「因不明原因遭到大规模网络封锁」，大陆用户无法正常加载番剧的封面和名称，确认被封锁的有 api.bgm.tv、next.bgm.tv、chii.in 和 bangumi.tv。5月29日，开发者说，带镜像功能的 2.1.3 版已经发布。[^kazumi]
-+   追番工具 Auto_Bangumi 的番剧日历无法更新，10月21日，开发者说 3.3.0 版起可以自己填写 bgm.tv 的地址，换成能访问的镜像。[^autobgm]
++   6月7日，有用户报告追番工具 Auto_Bangumi 的番剧日历无法更新。10月21日，开发者说 3.3.0 版起可以自己填写 bgm.tv 的地址，换成能访问的镜像。[^autobgm]
 
 [^logo]: 《[Bangumi 番组计划](https://bangumi.tv/)》, Bangumi 番组计划.（参照 2026-12-29）附言：标志取自网站页面顶部。
 
@@ -125,7 +126,7 @@ GreatFire 从 2017年7月1日 起记录到 bangumi.tv 在大陆受到干扰，bg
 
 [^17173]: 老宅二不动, 《[Bangumi被墙了，二次元的精神角落还会回来吗？](https://news.17173.com/content/05302026/145056389.shtml)》, 17173, 2026-05-30.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230071845/https://news.17173.com/content/05302026/145056389.shtml)）
 
-[^greatfire]: 见 GreatFire 对 [bangumi.tv](https://en.greatfire.org/https/bangumi.tv)、[bgm.tv](https://en.greatfire.org/https/bgm.tv)、[chii.in](https://en.greatfire.org/https/chii.in) 的检测页，日期是首次记录到干扰的时间，首次测试也在同一年。（参照 2026-12-29）
+[^greatfire]: 见 GreatFire 对 [bangumi.tv](https://en.greatfire.org/https/bangumi.tv)、[bgm.tv](https://en.greatfire.org/https/bgm.tv)、[chii.in](https://en.greatfire.org/https/chii.in) 的检测页，日期是这三个 https 网址首次记录到干扰的时间，首次测试也在同一年。[bgm.tv 这个域名](https://zh.greatfire.org/domain/bgm.tv) 从 2012 年就有测试。（参照 2026-12-29）
 
 [^kazumi]: ChouChiu, 《[[Announcement] 对于近期无法正常使用问题的回复](https://github.com/Predidit/Kazumi/issues/2133)》, GitHub, 2026-05-27.（参照 2026-12-29）
 
