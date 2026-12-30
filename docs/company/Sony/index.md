@@ -2,7 +2,7 @@
 title: Sony
 site_logo: custom/playstation-off
 description: "索尼 2021 年因把新品发布时间定在 7月7日 被罚款 100 万元；2023 年新浪微博账号被禁言一年，据报道是因为一张黑狗照片。条目还记录官媒的批评，以及索尼影业为进大陆删改《像素大战》等影片的经过。"
-date: "2026-12-30T19:34:09"
+date: "2026-12-30T19:41:01"
 search_aliases: [索尼, Sony, 索尼中国, 索尼影业, 邱少云, 待到山花烂漫时, 有尼更精彩, WI-1000XM2, 像素大战, 被解救的姜戈, 好莱坞往事]
 dateCreated: "2021-07-01T14:20:18"
 banner:
@@ -76,7 +76,7 @@ banner:
 这句诗出自毛泽东的《卜算子·咏梅》，10月12日 又是志愿军士兵邱少云在朝鲜战争中阵亡的日子。[^78062]
 所以有人认为，索尼用狗侮辱毛泽东，照片又很像邱少云的一张宣传画。[^78062][^01487]
 
-索尼很快删除了这条微博，又关闭了所有微博的评论。[^78062][^69650]
+索尼很快删除了这条微博，[^91425] 又关闭了所有微博的评论。[^78062][^69650]
 有用户发微博批评索尼，附上删除前的截图，这些截图后来基本都被新浪微博移除。[^GRZGz]
 
 这件事的热度很快退去，自媒体发的文章极少，关注较多的有《请彻底封杀，索尼又一次挑衅中国》。[^Qs3DQ]
@@ -209,6 +209,8 @@ unwire.hk 说，微博后来解释，违规的就是 [这张黑狗照片](#引�
 [^unwire0211]: Oscar, 《[Sony 涉辱華被微博禁言 1 年 有「尼」更精彩等宣傳圖片多次違規](https://unwire.hk/2023/02/11/sony-banned-by-weibo-again/fun-tech/)》, unwire.hk, 2023-02-11.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230629020521/https://unwire.hk/2023/02/11/sony-banned-by-weibo-again/fun-tech/)）
 
 [^01487]: 不忍此态, 《[如何看待索尼10月12日发布的微博？](https://www.zhihu.com/question/559201487)》, 知乎, 2022-10-13.（参照 2023-01-05, [Archive Today](https://archive.ph/uIL5S)）
+
+[^91425]: 張献 〇〇〇, 「[“索尼中国”又乳化啦🤣🤣🤣](https://twitter.com/i/status/1580480303893991425)」, Twitter, 2022-10-13.（参照 2023-01-05）
 
 [^69650]: 光明网, 《[禁言！索尼官微被处理](https://mp.weixin.qq.com/s?__biz=MjM5OTYyNzAyMA==&mid=2650269650&idx=2&sn=1b59cb387831eeaba46e4137c2a69d41&chksm=bf3bd7b1884c5ea76b58588be99af8098af649df4bcb8ff6eeabfbbc8030341cedfbe973b8c1)》, 微信公众号, 2023-01-07.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20241130000536/https://mp.weixin.qq.com/s?__biz=MjM5OTYyNzAyMA==&mid=2650269650&idx=2&sn=1b59cb387831eeaba46e4137c2a69d41&chksm=bf3bd7b1884c5ea76b58588be99af8098af649df4bcb8ff6eeabfbbc8030341cedfbe973b8c1)）
 
