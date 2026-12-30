@@ -22,7 +22,12 @@ browser)
     ;;
 archive)
     # 每个文件写明了自己的依赖，各开一个环境，三个一起跑；没通过的才打印输出
-    printf '%s\n' scripts/archive/test_*.py | xargs -P 3 -n 1 sh -c '
+    # 用户目录换成空的，免得读到、改到本机真实的存档记录
+    UV_CACHE_DIR=$(uv cache dir) UV_PYTHON_INSTALL_DIR=$(uv python dir)
+    export UV_CACHE_DIR UV_PYTHON_INSTALL_DIR
+    home=$(mktemp -d)
+    trap 'rm -rf "$home"' EXIT
+    printf '%s\n' scripts/archive/test_*.py | HOME="$home" xargs -P 3 -n 1 sh -c '
         if said=$(uv run -q --python 3.12 "$0" 2>&1); then echo "通过 $0"; else printf "没通过 %s\n%s\n" "$0" "$said"; exit 1; fi'
     ;;
 *)

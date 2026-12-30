@@ -4,7 +4,9 @@ from fnmatch import fnmatch
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
+import sys
 import unittest
+from unittest.mock import patch
 
 import wiki_content
 from sitebuild import pipeline, sitemap
@@ -22,6 +24,15 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(len(names), len(set(names)))
         for module in pipeline.STEPS:
             self.assertLessEqual(set(getattr(module, "AFTER", ())), set(names), module.__name__)
+
+    def test_only_two_builds_at_once(self):
+        from archive import machine_lock
+        with TemporaryDirectory() as folder, patch.object(machine_lock, "LOCK_FOLDER", Path(folder)):
+            with pipeline.turn():
+                self.assertEqual(sorted(path.name for path in Path(folder).iterdir()), ["site-build-2.lock", "site-build.lock"])
+        with patch.dict(sys.modules, {"archive.machine_lock": None}):  # 用不了排队锁时照常构建
+            with pipeline.turn():
+                pass
 
     def test_wrong_order_stops_before_running(self):
         ran = []

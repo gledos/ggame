@@ -6,6 +6,7 @@
 加步骤时在这里登记，并在模块开头说明它改什么、为什么放在这个位置。
 """
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from pathlib import Path
 import re
 import subprocess
@@ -46,6 +47,15 @@ STEPS = (
     asset_versions,       # css/、js/ 引用加 ?v=内容哈希
     cloudflare_files,     # _headers、_redirects、.assetsignore
 )
+
+
+def turn():
+    """几个工作树同时构建会互相拖慢，全机最多两个一起跑，其余排队。"""
+    try:
+        from archive.machine_lock import machine_lock
+    except ImportError:  # Windows 没有 fcntl
+        return nullcontext()
+    return machine_lock("site-build", slots=2)
 
 
 def name(step) -> str:

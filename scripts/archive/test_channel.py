@@ -174,7 +174,8 @@ class Refused(unittest.TestCase):
         tab.state.return_value = (True, "https://archive.ph/wip/AbCdE", "")
         tab.html.return_value = WIP.format(403, URL)
         with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stderr(None), \
-                patch.object(sites, "RESULTS", Path(folder) / "r.jsonl"), patch.object(at, "BoxTab", return_value=tab), \
+                patch.object(sites, "RESULTS", Path(folder) / "r.jsonl"), patch.object(sites, "STALL", Path(folder) / "s.json"), \
+                patch.object(at, "BoxTab", return_value=tab), \
                 patch.object(at.time, "sleep"), patch.object(at.time, "time", side_effect=lambda: next(clock)):
             for page in "12":
                 tab.html.return_value = WIP.format(403, URL + page)
