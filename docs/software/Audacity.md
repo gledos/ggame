@@ -1,7 +1,7 @@
 ---
 title: Audacity
 description: "开源音频编辑软件。2021年7月，新的隐私声明称会为执法收集数据，并可能分享给俄罗斯总部，被指为间谍软件。Audacity 随后道歉，删去年龄限制，写明不为执法额外收集数据。"
-date: "2026-12-29T20:20:40"
+date: "2026-12-30T12:20:40"
 dateCreated: "2021-07-05T16:09:21"
 banner:
   scene: full-audacity

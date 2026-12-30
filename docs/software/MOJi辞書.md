@@ -1,7 +1,7 @@
 ---
 title: MOJi辞書
 description: "日语学习词典软件。2022年3月23日，MOJi辞書称「依据相关法律法规和整改要求」，将下线新闻板块和第三方网页搜索功能，Android 和 iOS 版本都受影响，查词不受影响。"
-date: "2026-12-29T20:20:20"
+date: "2026-12-30T12:20:20"
 search_aliases: [MOJi辞书, mojidict, 日语词典]
 dateCreated: "2022-04-09T14:53:01"
 banner:

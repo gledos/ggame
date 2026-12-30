@@ -1,7 +1,7 @@
 ---
 title: 品读RSS
 description: "品读RSS 是 iOS 上的中文 RSS 阅读器。它被苹果从 App Store 大陆区下架后，为争取重新上架而加入内容过滤，煎蛋、纽约时报中文网、BBC 等来源都打不开，2021年1月 又移除了过滤。"
-date: "2026-12-29T20:22:34"
+date: "2026-12-30T12:22:34"
 tags:
 - rss
 search_aliases: [Pindoo RSS]

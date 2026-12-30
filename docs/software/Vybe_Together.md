@@ -1,7 +1,7 @@
 ---
 title: Vybe Together
 description: "美国纽约的一款 iOS 聚会应用，在新冠疫情期间宣传秘密聚会。2020年12月 被《纽约时报》记者批评后，苹果把它从 App Store 下架，TikTok 也移除了它的账号。"
-date: "2026-12-29T20:20:29"
+date: "2026-12-30T12:20:29"
 dateCreated: "2021-01-05T14:00:43"
 banner:
   scene: full-vybe-together

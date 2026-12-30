@@ -1,7 +1,7 @@
 ---
 title: React
 description: "用来构建用户界面的开源 JavaScript 库，原由 Meta 维护，2026年2月 归 React 基金会所有。2022年3月，官网挂出支持乌克兰的横幅后，GitHub Issues 被反对美国、支持俄罗斯的讨论占据，随后被删除或锁定。"
-date: "2026-12-29T20:22:00"
+date: "2026-12-30T12:22:00"
 dateCreated: "2022-03-03T18:44:46"
 banner:
   scene: full-react
