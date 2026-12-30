@@ -4,6 +4,8 @@ description: "记录亚马逊旗下IMDb自2010年起多次被GFW封锁解封，�
 date: "2023-11-01T13:08:38"
 dateCreated: "2023-11-01T13:08:38"
 icon: simple/imdb
+banner:
+  scene: full-imdb
 ---
 
 ## 简介

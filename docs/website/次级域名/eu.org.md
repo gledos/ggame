@@ -3,6 +3,8 @@ title: eu.org
 description: "eu.org是提供免费域名的网站，2015年12月起HTTP连接被封锁，需强制HTTPS访问。2024年3月封锁变化，HTTPS连接也失败，疑针对SNI封锁。"
 date: "2024-03-29T21:51:34"
 dateCreated: "2022-01-29T21:51:34"
+banner:
+  scene: full-eu-org
 ---
 
 ## 简介

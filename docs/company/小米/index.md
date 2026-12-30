@@ -4,6 +4,8 @@ description: "小米公司条目，记录部分手机在古巴等六地被锁机
 date: "2025-01-12T19:21:44"
 dateCreated: "2021-09-14T23:16:45"
 icon: simple/xiaomi
+banner:
+  scene: full-xiaomi
 ---
 
 ## 简介
