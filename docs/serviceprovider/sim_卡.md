@@ -4,6 +4,8 @@ description: "SIM 卡条目涵盖 MVNO 虚拟运营商概念、万众卡信号�
 date: "2024-10-25T12:20:14"
 dateCreated: "2021-01-04T06:47:43"
 icon: material/sim
+banner:
+  scene: full-sim-card
 ---
 
 ## 简介

@@ -4,6 +4,8 @@ description: "2021年11月11日，YouTube官方公布新政策，停止公开显
 date: "2026-12-24T17:38:09"
 dateCreated: "2021-11-11T15:09:44"
 icon: material/youtube
+banner:
+  scene: full-youtube
 ---
 
 ## 关闭倒赞公示

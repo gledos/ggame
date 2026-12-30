@@ -5,6 +5,8 @@ date: "2026-12-23T14:30:00"
 icon: simple/appstore
 search_aliases: [苹果应用商店, 苹果商店]
 dateCreated: "2021-12-17T23:11:34"
+banner:
+  scene: full-app-store
 ---
 
 ## 简介

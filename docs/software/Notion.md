@@ -4,9 +4,7 @@ description: "Notion 是集笔记、知识库、数据表格于一体的协作�
 date: "2026-12-27T17:39:56"
 dateCreated: "2023-01-29T13:47:15"
 banner:
-  scene: notion
-  width: 40
-  shadow: false
+  scene: full-notion
 ---
 
 ## 简介

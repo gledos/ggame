@@ -3,6 +3,8 @@ title: WPS Office
 description: "WPS Office 是金山软件的办公软件。2022年6月，有网络小说作者发现稿件被 WPS 以含违禁内容为由锁定，官方称只是禁止访问违规的分享链接。2023年11月，又因隐私政策称会用文档训练 AI 引发争议而致歉。"
 date: "2026-12-27T17:43:32"
 dateCreated: "2022-07-10T19:23:38"
+banner:
+  scene: full-wps-office
 ---
 
 ## 简介

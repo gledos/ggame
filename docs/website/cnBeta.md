@@ -2,6 +2,8 @@
 title: "cnBeta"
 description: "cnBeta 是 2003 年上线的中文 IT 资讯网站。2010 年起评论只保留两三天，后来缩短到 24 小时。2022年10月域名停止在大陆解析，站方没有说明原因，11 月换用 cnbeta.com.tw。"
 date: "2026-12-23T16:22:06"
+banner:
+  scene: full-cnbeta
 tags:
   - 回审
 search_aliases: [cβ, cnbeta.com.tw, ugmbbc]

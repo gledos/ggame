@@ -2,6 +2,8 @@
 title: 多邻国
 description: "多邻国是美国的语言学习应用，曾有题目把中国地图换成旗帜。2021年8月5日，多邻国从大陆多个 Android 应用商店下架，公司称接到指示要加强内容规范。2022年6月 重新上架。"
 date: "2026-12-27T23:16:03"
+banner:
+  scene: full-duolingo
 tags:
 - 地图
 - restraint

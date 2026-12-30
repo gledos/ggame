@@ -3,6 +3,8 @@ title: Wix.com
 description: "Wix.com是以色列建站服务提供商。2021年5月末因流程错误下架一个网站，6月18日该网站被部分港ISP封锁，Wix随后确认系误操作并恢复网站、致歉。"
 date: "2021-08-08T23:56:17"
 dateCreated: "2021-08-08T23:56:17"
+banner:
+  scene: full-wix
 ---
 
 ## 错误下架网站
