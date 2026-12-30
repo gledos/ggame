@@ -28,6 +28,7 @@ WAIT = 3600  # 最多等多久（秒）：前面的人可能在等人机验证�
 PROXY_VARIABLES = {"HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY", "AGENT_BROWSER_PROXY", "AGENT_BROWSER_PROXY_BYPASS"}
 
 _held: dict[str, int] = {}
+_told: set[str] = set()  # 已经说过在排队的，每个进程只说一次
 
 
 def browser_env() -> dict[str, str]:
@@ -49,7 +50,7 @@ def machine_lock(name: str, wait: float = WAIT, slots: int = 1):
     with contextlib.ExitStack() as files:
         handles = [files.enter_context((LOCK_FOLDER / f"{name}{f'-{slot}' if slot > 1 else ''}.lock").open("a+"))
                    for slot in range(1, slots + 1)]
-        deadline, told, taken = time.monotonic() + wait, False, None
+        deadline, taken = time.monotonic() + wait, None
         while taken is None:
             for handle in handles:
                 with contextlib.suppress(BlockingIOError):
@@ -59,9 +60,9 @@ def machine_lock(name: str, wait: float = WAIT, slots: int = 1):
             else:
                 if time.monotonic() >= deadline:
                     raise TimeoutError(f"等了 {wait:.0f} 秒，{NAMES.get(name, name)}还在被别的进程使用")
-                if not told and time.monotonic() > deadline - wait + 1:  # 一转眼就轮到的不用说
+                if name not in _told and time.monotonic() > deadline - wait + 1:  # 一转眼就轮到的不用说
                     print(f"{NAMES.get(name, name)}正在被别的进程使用，排队等待……", file=sys.stderr, flush=True)
-                    told = True
+                    _told.add(name)
                 time.sleep(0.5)
         _held[name] = 1
         try:

@@ -28,6 +28,15 @@ GONE_TITLE = re.compile(r"\W*(?:(?:404|error|出错了?|很?抱歉|对不起|[�
                         r"(?:(?:不存在|未找到|没有找到|已被删除|已删除|not found|404)(?:或者?|、|/)?)+\W*(?:\s*[-_|–—·].*)?", re.I)
 
 
+def too_early(snapshot: str, since: str) -> bool:
+    """快照比 since（年、年月或年月日）早一天以上，那时还没有所引的内容。时间戳是 UTC，差一天以内可能只是时区。"""
+    taken = re.search(r"/(\d{4})\.?(\d\d)\.?(\d\d)-?\d{6}", snapshot)
+    try:
+        return bool(taken and since) and (dt.date.fromisoformat((since + "-01-01")[:10]) - dt.date(*map(int, taken.groups()))).days > 1
+    except ValueError:
+        return False
+
+
 def normalize(text: str) -> str:
     """去掉空白和引号再比较：同一篇文章前后存的，弯引号和直引号常常不同。"""
     return re.sub(r"[\s\"'“”‘’「」『』]+", "", text).lower()

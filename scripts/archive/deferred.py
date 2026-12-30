@@ -31,6 +31,8 @@ TARGET = r"\(((?:[^()\s]|\([^()\s]*\))+)(?: \"[^\"]+\")?\)"  # 网址里可以�
 FIRST_LINK = re.compile(rf"\]{TARGET}")
 SNAPSHOTS = re.compile(rf"\[(?:Internet Archive|Archive Today)\]{TARGET}")
 ACCESSED = re.compile(rf"（参照 [\d-]*((?:, \[[^\]]+\]{TARGET})*)）")
+SAVED = re.compile(r"^  这次存下：(.*)$", re.M)  # archive.py 打印的，第一行是来源本身，后面的是附件
+DATED = r"^{}:.*?, (\d{{4}}(?:-\d\d){{0,2}})(?: \d\d:\d\d)?\.（参照"  # 脚注里来源自己的日期
 
 
 @dataclass
@@ -41,6 +43,7 @@ class Job:
     urgent: bool = False
     options: str = ""
     labels: list[str] = field(default_factory=list)
+    dates: dict[str, str] = field(default_factory=dict)  # 脚注标签 → 它引的内容的日期
 
     @property
     def key(self) -> str:
@@ -49,9 +52,15 @@ class Job:
         return f"{page}-{hashlib.sha1(self.url.encode()).hexdigest()[:8]}"
 
     @property
+    def since(self) -> str:
+        """旧快照不能早于这一天。"""
+        return max(self.dates.values(), default="")
+
+    @property
     def rest(self) -> str:
         related = " --related" if self.labels == [RELATED] else ""
-        return shlex.quote(self.url) + related + (f" {self.options}" if self.options else "")
+        since = f" --since {self.since}" if self.since else ""
+        return shlex.quote(self.url) + related + since + (f" {self.options}" if self.options else "")
 
 
 def title(page: Path) -> str:
@@ -112,17 +121,27 @@ def read(lists: list[Path]) -> tuple[list[Job], list[str]]:
                 job.options = job.options or " ".join(OPTIONS.findall(text))
                 if name not in job.labels:
                     job.labels.append(name)
+                if label and (dated := re.search(DATED.format(re.escape(name)), Path(page).read_text(encoding="utf-8"), re.M)):
+                    job.dates[name] = dated[1]
     return sorted(jobs.values(), key=lambda job: not job.urgent), problems
 
 
-def fill(page: Path, label: str, footnote: str) -> str:
-    """把 archive.py 打印的脚注里的存档链接，补进页面里同一标签、同一网址的那行。
+def saved(log: str, footnote: str, label: str) -> list[str]:
+    """这次真正存下的存档链接。
+
+    不能直接抄打印的脚注：同一页有两条脚注用同一个网址时，打印的是前一条，带的是它那一版的旧链接。"""
+    made = SAVED.search(log)
+    if not made and (label == RELATED or footnote.startswith(f"{label}:")):  # 以前的日志没有「这次存下」
+        made = ACCESSED.search(footnote)
+    return [found[0] for found in SNAPSHOTS.finditer(made[1])] if made else []
+
+
+def fill(page: Path, label: str, footnote: str, links: list[str]) -> str:
+    """把存档链接补进页面里同一标签、同一网址的那行，网址看 archive.py 打印的脚注。
 
     只加链接，作者、标题、附言等人改过的地方不动。频道转存的链接留在最后。"""
-    made = ACCESSED.search(footnote)
-    links = [found[0] for found in SNAPSHOTS.finditer(made[1])] if made else []
     if not links:
-        return "没有网络存档可补"
+        return "这次没有存下能用的，没有补，看日志"
     url = FIRST_LINK.search(footnote)[1]
     prefix = r"\s*>\s*[-+*]\s+" if label == RELATED else re.escape(label) + ":"
     lines = page.read_text(encoding="utf-8").split("\n")

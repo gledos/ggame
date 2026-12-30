@@ -108,9 +108,14 @@ def run_lists(args: list[str], wait: bool) -> bool:
                 if result.endswith(CAPTCHA):
                     blocked.append(job)
                     continue
-                footnote = FOOTNOTE.search((job.folder / f"{job.key}.log").read_text(encoding="utf-8"))
+                log = (job.folder / f"{job.key}.log").read_text(encoding="utf-8")
+                footnote = FOOTNOTE.search(log)
                 for label in job.labels:  # 都在主线程里改页面，不会互相盖掉
-                    state = deferred.fill(Path(job.page), label, footnote[0]) if footnote else "没有存成，看日志"
+                    if job.dates.get(label, job.since) != job.since:
+                        state = f"这条引的是 {job.dates[label]} 的内容，这次存的是 {job.since} 的，没有补，请手工挑快照"
+                    else:
+                        state = (deferred.fill(Path(job.page), label, footnote[0], deferred.saved(log, footnote[0], label))
+                                 if footnote else "没有存成，看日志")
                     print(f"  {job.page} {label}：{state}", flush=True)
                     if state not in deferred.DONE:
                         todo.append(f"{job.page} {label}：{state}　{job.url}")

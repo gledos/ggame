@@ -40,9 +40,9 @@ class ReuseSnapshot(unittest.TestCase):
     def download(_source, _window=False):
         return False
 
-    def run_process(self, existing, verdicts, save=NEW, failures=None, policy=("可", "可"), at=None, **options):
+    def run_process(self, existing, verdicts, save=NEW, failures=None, policy=("可", "可"), at=None, since="", **options):
         """verdicts：快照网址 → 核对结论。"""
-        self.source = archive.Source(URL, "", "", "", "")
+        self.source = archive.Source(URL, "", "", "", "", since)
         self.source.body, self.source.content_type = b"original", "text/html"
         raw = {archive.ia_raw(url): url for url in verdicts}
         with (redirect_stderr(io.StringIO()),
@@ -396,6 +396,45 @@ class ReuseSnapshot(unittest.TestCase):
         self.run_process([OLD], {OLD: BAD}, save=RuntimeError("存不了"))
         self.assertEqual(self.source.ia, "")
         self.at.assert_called_once()
+
+    def test_snapshot_older_than_the_cited_day_is_not_reused(self):
+        self.run_process([OLDER, OLD], {OLDER: OK, OLD: OK}, since="2024-06")
+        self.assertEqual(self.source.ia, OLD)  # 有够新的就沿用
+        self.save.assert_not_called()
+        self.run_process([OLDER, OLD], {OLDER: OK, OLD: OK, NEW: OK}, since="2026-12-23")
+        self.assertEqual(self.source.ia, NEW)
+        self.assertTrue(any("早于 2026-12-23" in note and OLD in note for note in self.source.notes))
+        self.run_process([OLD], {OLD: OK}, save=RuntimeError("存不了"), at=RuntimeError("也存不了"), since="2026-12-23")
+        self.assertEqual((self.source.ia, self.source.at), ("", None))  # 宁可说没有存成
+        self.assertEqual(self.at.call_args.kwargs["since"], "2026-12-23")
+
+    def test_older_snapshot_of_a_vanished_page_needs_a_look(self):
+        def gone(source, _window=False):
+            source.body, source.dead = None, True
+            return True
+        with patch.object(type(self), "download", staticmethod(gone)):
+            self.run_process([OLDER, OLD], {OLDER: OK, OLD: OK}, at=RuntimeError("没有找到旧快照"), since="2026-12-23")
+        self.assertEqual(self.source.ia, OLD)  # 离所引的日子最近的一份
+        self.assertIn("需要人工看一下", self.source.verdict.reason)
+        self.save.assert_not_called()
+
+    def test_cited_day_is_read_from_the_page(self):
+        page = '<html><head><title>题</title><meta property="article:published_time" content="2026-04-25"></head><body>x</body></html>'
+        source = archive.Source(URL, body=page.encode(), content_type="text/html")
+        self.assertEqual((archive.cited_day(source), source.title, source.notes), ("2026-04-25", "", []))
+        source.since = "2026-12-23"
+        self.assertEqual(archive.cited_day(source), "2026-12-23")
+
+    def test_too_early(self):
+        for link, since, expected in ((OLD, "2025-01-03", True), (OLD, "2025-01-02", False), (OLD, "2025", False), (OLD, "2025-02", True),
+                                      (OLD, "", False), (f"https://archive.today/2024.12.30-010203/{URL}", "2025-01-01", True),
+                                      ("https://archive.md/AbCdE", "2025-01-01", False)):
+            self.assertEqual(judge.too_early(link, since), expected, (link, since))
+
+    def test_only_this_run_is_reported(self):
+        self.assertEqual(archive.saved_links(archive.Source(URL)), "")
+        source = archive.Source(URL, ia=OLD, at=(f"https://archive.today/2024.12.30-010203/{URL}", "https://archive.today/AbCdE"))
+        self.assertEqual(archive.saved_links(source), f"[Internet Archive]({OLD}), [Archive Today]({source.at[0]} \"{source.at[1]}\")")
 
     def test_fresh_skips_old(self):
         self.run_process([OLD], {OLD: OK, NEW: OK}, fresh=True)

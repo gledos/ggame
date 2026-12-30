@@ -4,6 +4,7 @@
 # ///
 """Internet Archive 的队列。离线运行：uv run scripts/archive/test_ia_queue.py"""
 import contextlib
+import fcntl
 import io
 import subprocess
 import sys
@@ -42,6 +43,16 @@ class Queue(unittest.TestCase):
         self.enterContext(patch.object(ia_queue, "time", clock))
         self.enterContext(patch.object(ia_queue, "_waited", 0.0))
         return now
+
+    def test_waiting_is_said_once(self):
+        path = self.folder / "zotero.lock"
+        self.enterContext(patch.object(machine_lock, "_told", set()))
+        with path.open("w") as held:
+            fcntl.flock(held, fcntl.LOCK_EX)
+            for _ in range(2):
+                with self.assertRaises(TimeoutError), machine_lock.machine_lock("zotero", wait=1.2):
+                    pass
+        self.assertEqual(self.err.getvalue().count("排队等待"), 1)
 
     def test_requests_are_spaced(self):
         now, seen = self.fake_time(), []

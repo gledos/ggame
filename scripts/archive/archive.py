@@ -10,7 +10,7 @@
 加 --zotero-only 时，只下载原文和附件、存进 Zotero 并生成脚注，不查找或提交网络存档。
 
 默认流程（详见 .github/LIA-ARCHIVE.md）：
-1. 下载原网页，先查 Internet Archive 已有的快照，从最老的查起，正文对得上就直接沿用，不再存新的（要存当天的样子时加 --fresh）。
+1. 下载原网页，先查 Internet Archive 已有的快照，从最老的查起，正文对得上、又不早于所引内容的日期，就直接沿用，不再存新的（要存当天的样子时加 --fresh）。
    比较正文时拿不准的，交给本机常驻的 Qwen 服务判断。
 2. 没有合用的旧快照，才用 Internet Archive 的 Save Page Now API 存档（密钥在 .secrets/ia-s3.env），存完同样核对。
 3. 都不行时，在虚拟屏幕里提交到 archive.today（原网页已经 4xx 时不提交）。
@@ -48,7 +48,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from html import unescape
 from pathlib import Path
 
@@ -67,8 +67,7 @@ from internet_archive import (ExcludedFromWayback, SnapshotUnreachable, fetch_ne
 from verify import Qwen, Verdict, verify  # noqa: E402
 from archive_today import ArchiveMismatch, CaptchaNeeded, at_old_note, at_save  # noqa: E402
 from download import comparable_url, fetch, log  # noqa: E402
-from judge import (coverage, is_pdf, is_shell, looks_blocked, looks_gone, normalize, page_text,  # noqa: E402
-                   )
+from judge import coverage, is_pdf, is_shell, looks_blocked, looks_gone, normalize, page_text, too_early  # noqa: E402
 import site_rules  # noqa: E402
 import sites  # noqa: E402
 from sites import SiteRefused  # noqa: E402
@@ -160,6 +159,7 @@ class Source:
     author: str = ""
     site: str = ""
     date: str = ""
+    since: str = ""  # 引的是这一天的内容，更早的快照不沿用
     body: bytes | None = None
     content_type: str = ""
     ia: str = ""
@@ -443,6 +443,14 @@ def spread(items: list[str], count: int) -> list[str]:
     return [items[round(i * (len(items) - 1) / (count - 1))] for i in range(count)]
 
 
+def cited_day(source: Source) -> str:
+    """引的是哪天的内容：--since、--date 指定的，没有就看网页上写的日期。"""
+    if source.since or source.date or not source.body:
+        return source.since or source.date
+    guess_metadata(probe := replace(source, notes=[]), None)
+    return probe.date
+
+
 def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh: bool = False,
             window: bool = False) -> None:
     gone = download_original(source, window)
@@ -476,6 +484,9 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
         except ExcludedFromWayback as error:
             source.notes.append(f"Internet Archive：{error}")
             ia_skip = True
+    since = "" if fresh else cited_day(source)  # --fresh 本来就不沿用旧的
+    early = [link for link in existing if too_early(link, since)]
+    existing = [link for link in existing if link not in early]
     if not ia_skip and not submit:
         # 这些网站的旧快照有好有坏，从头到尾均匀挑几份核对；没核对过的不采用，留给 archive.today
         if fresh or not reuse_snapshot(source, spread(existing, 5), qwen, "沿用已有的快照；", ("ok", "uncertain"), unchecked=False):
@@ -542,7 +553,7 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
         try:
             log(f"archive.today：{source.url}")
             original = "" if gone or not source.body or is_pdf(source.body, source.content_type) else page_text(source.body)
-            source.at = at_save(source.url, original, source.notes, fresh=fresh and not gone, existing_only=gone, lost=(lost := []))
+            source.at = at_save(source.url, original, source.notes, fresh=fresh and not gone, existing_only=gone, lost=(lost := []), since=since)
             if lost and not source.ia:
                 source.lost = f"archive.today 漏了 {lost[0]} 张图"
         except CaptchaNeeded:
@@ -552,8 +563,11 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
             source.notes.append(f"archive.today {error}")
         except (RuntimeError, OSError, subprocess.TimeoutExpired) as error:
             source.notes.append(f"archive.today 失败：{error}")
+    if early and not (gone and not source.ia and not source.at  # 原网页没了，又没有别的，才用更早的
+                      and reuse_snapshot(source, early[::-1][:3], qwen, f"快照早于 {since}，需要人工看一下；", ("ok", "uncertain"))):
+        source.notes.append(f"Internet Archive 有早于 {since} 的旧快照，没有沿用；引用的是旧内容时请手动改用，最近的一份：{early[-1]}")
     if source.ia and source.snapshot[:5] != b"%PDF-":
-        missing, seen = lost_images(source.ia, source.snapshot, new=source.ia not in existing) if source.snapshot else (0, 0)
+        missing, seen = lost_images(source.ia, source.snapshot, new=source.ia not in existing + early) if source.snapshot else (0, 0)
         if missing:
             source.lost = f"Internet Archive 漏了图：抽查 {seen} 张，缺 {missing} 张"
     if source.lost:
@@ -578,6 +592,12 @@ def channel_step(source: Source, page: Path, skip_at: bool) -> None:
         queue_for_channel(source, page)
 
 
+def saved_links(source: Source) -> str:
+    """这次采用的存档链接，写法和脚注里的一样；batch.py --list 用它补脚注。"""
+    links = {footnote_mod.IA: source.ia, **dict(zip((footnote_mod.AT, footnote_mod.AT_SHORT), source.at or ()))}
+    return ", ".join(footnote_mod.archive_links([{"linkMode": "linked_url", "title": name, "url": url} for name, url in links.items()]))
+
+
 def not_saved(source: Source, zotero_only: bool) -> str:
     """哪些没有存成；batch.py 会把这一行显示出来。名单上本来就不存网络存档的网站不算。"""
     lost = [] if source.body else ["Zotero 里没有正文"]
@@ -598,6 +618,7 @@ def main() -> None:
     parser.add_argument("--author", default="", help="覆盖自动识别的作者")
     parser.add_argument("--site", default="", help="覆盖自动识别的网站名")
     parser.add_argument("--date", default="", help="覆盖自动识别的发布日期")
+    parser.add_argument("--since", default="", metavar="日期", help="引的是这一天的内容，更早的快照不沿用（默认用 --date 或网页上的日期）")
     parser.add_argument("--zotero-folder", help="Zotero 文件夹（ggame_mac 之下），默认按页面路径")
     parser.add_argument("--skip-at", action="store_true", help="不使用 archive.today")
     parser.add_argument("--fresh", action="store_true", help="不沿用旧快照，直接存新的（检测结果、首页等会变的网页）")
@@ -623,7 +644,7 @@ def main() -> None:
     qwen = Qwen({} if args.no_qwen else load_env("archive.env"))
     accessed = dt.date.today().isoformat()
 
-    main_source = Source(site_rules.open_url(args.url), args.title, args.author, args.site or site_rules.find(args.url).default_site, args.date)
+    main_source = Source(site_rules.open_url(args.url), args.title, args.author, args.site or site_rules.find(args.url).default_site, args.date, args.since)
     attachments = [Source(site_rules.open_url(u), title) for u, title in zip(args.attach, args.attach_title + [""] * len(args.attach))]
     try:
         if args.open_tab:
@@ -664,6 +685,8 @@ def main() -> None:
             print(f"  Internet Archive：{source.ia or '（无）'}" + (f"（{source.verdict.reason}）" if source.verdict else ""))
         if source.at:
             print(f"  Archive Today：{source.at[0]}（短链 {source.at[1]}）")
+        if not args.zotero_only:
+            print(f"  这次存下：{saved_links(source) or '（无）'}")
         for note in source.notes:
             print(f"  注意：{note}")
         if missing := not_saved(source, args.zotero_only):

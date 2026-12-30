@@ -17,7 +17,7 @@ import images
 import sites
 from box import SCREEN, BoxTab
 from download import comparable_url, fetch, log
-from judge import BLOCK_MARKERS, blocked_title, coverage, normalize
+from judge import BLOCK_MARKERS, blocked_title, coverage, normalize, too_early
 from sites import SiteRefused
 
 class ArchiveMismatch(RuntimeError):
@@ -276,7 +276,7 @@ def at_visit(tab: BoxTab, address: str, url: str, deadline: float, listed_too: b
 
 
 def at_save(url: str, original: str = "", notes: list[str] | None = None, fresh: bool = False,
-            existing_only: bool = False, lost: list[int] | None = None) -> tuple[str, str]:
+            existing_only: bool = False, lost: list[int] | None = None, since: str = "") -> tuple[str, str]:
     """返回 (完整地址, 短地址)。original 是原网页正文，用来核对。采用的快照漏了图时，把张数放进 lost。
 
     顺序：
@@ -286,6 +286,7 @@ def at_save(url: str, original: str = "", notes: list[str] | None = None, fresh:
     3. 存新的。被拦时换个写法再存，最多存方案给的次数。
     4. 都没存成，但有一份没被拦的旧快照，就沿用它并提醒。
     existing_only 只做第 1 步，用于原网页已经打不开时。
+    早于 since 的旧快照不沿用；existing_only 时没有别的可用，照样沿用，提醒要人工看。
     """
     notes = [] if notes is None else notes
     lost = [] if lost is None else lost
@@ -299,8 +300,12 @@ def at_save(url: str, original: str = "", notes: list[str] | None = None, fresh:
         chosen = plan or sites.at_plan(url) or (1, "")
         return (1, "") if fresh and not chosen[0] and not existing_only else chosen  # 明确要求存新的，再没把握也试一次
 
+    def usable(links: list[str]) -> list[str]:
+        return [link for link in links if existing_only or not too_early(link, since)]
+
+    listed = []
     try:
-        olds = at_mementos(url)
+        olds = usable(listed := at_mementos(url))
     except OSError as error:
         log(f"  {error}，改看 archive.today 的网页列表")
         olds = None
@@ -311,9 +316,11 @@ def at_save(url: str, original: str = "", notes: list[str] | None = None, fresh:
         page, reminder, problem, spare, saves, seen = {}, "", RuntimeError("没有找到旧快照"), None, 0, set()
         tried = False
         if olds is None:
-            olds = copies(read_list(tab, AT_HOME + url))
+            olds = usable(listed := copies(read_list(tab, AT_HOME + url)))
             if not olds and plan and not plan[0] and (existing_only or not fresh):
                 raise RuntimeError(plan[1])
+
+        seen.update(set(listed) - set(olds))  # 提交时要说明旧的看过了，否则只会给回那份
 
         def look(address: str, asked: str = url, listed_too: bool = False) -> bool:
             """打开一份，判断能不能用，结果放进 page、reminder、problem。返回是不是新存的。"""
@@ -330,6 +337,8 @@ def at_save(url: str, original: str = "", notes: list[str] | None = None, fresh:
                 problem, made = error, False
             if page:
                 reminder, problem = judge_at(asked, original, page)
+                if not problem and not existing_only and too_early(page["l"], since):
+                    problem = RuntimeError(f"没有存成新快照，只有早于 {since} 的")
             elif not problem:
                 problem = RuntimeError("没有找到旧快照" if existing_only else "没有得到存档页")
             return made
@@ -397,6 +406,8 @@ def at_save(url: str, original: str = "", notes: list[str] | None = None, fresh:
             raise problem
         if reminder:
             notes.append(reminder)
+        if too_early(page["l"], since):
+            notes.append(f"archive.today 的快照早于 {since}，需要人工看一下有没有所引的内容")
         if not original:
             day = re.search(r"/(\d{4}\.\d\d\.\d\d)-", page["l"])
             notes.append("archive.today 存了新的，没有原文可以核对，请打开看一下" if saves else

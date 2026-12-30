@@ -129,15 +129,46 @@ class Deferred(unittest.TestCase):
 
     def test_fill_only_adds_links(self):
         made = f"[^x1]: 《[甲](https://a.org/x_(1))》, 站.（参照 2026-12-30, {IA}, {AT}）"
-        self.assertEqual(deferred.fill(self.page, "[^x1]", made), deferred.FILLED)
-        self.assertEqual(deferred.fill(self.page, "[^logo]", made), deferred.FILLED)
+        self.assertEqual(deferred.fill(self.page, "[^x1]", made, [IA, AT]), deferred.FILLED)
+        self.assertEqual(deferred.fill(self.page, "[^logo]", made, [IA, AT]), deferred.FILLED)
         text = self.page.read_text(encoding="utf-8")
         self.assertIn(f"[^x1]: 改过的作者, 《[甲](https://a.org/x_(1))》, 站.（参照 2026-12-29, {IA}, {AT}）\n", text)
         self.assertIn(f"（参照 2026-12-29, {IA}, {AT}, [Telegram 转存](https://t.me/ggame_archive/1)）\n", text)
-        self.assertEqual(deferred.fill(self.page, "[^x1]", made), deferred.ALREADY)
+        self.assertEqual(deferred.fill(self.page, "[^x1]", made, [IA]), deferred.ALREADY)
         self.assertEqual(self.page.read_text(encoding="utf-8"), text)
-        self.assertIn("找不到", deferred.fill(self.page, "[^b]", made))
-        self.assertIn("没有网络存档", deferred.fill(self.page, "[^b]", "[^b]: 《[乙](https://b.org/)》.（参照 2026-12-30）"))
+        self.assertIn("找不到", deferred.fill(self.page, "[^b]", made, [IA]))
+        self.assertIn("没有存下", deferred.fill(self.page, "[^b]", "[^b]: 《[乙](https://b.org/)》.（参照 2026-12-30）", []))
+
+    def test_links_come_from_this_run_not_from_the_printed_footnote(self):
+        old = IA.replace("2026", "2021")
+        printed = f"[^x1]: 《[甲](https://a.org/x_(1))》, 站.（参照 2026-12-29, {old}）"
+        self.assertEqual(deferred.saved(f"  这次存下：{IA}, {AT}\n  这次存下：{old}\n{printed}", printed, "[^logo]"), [IA, AT])
+        self.assertEqual(deferred.saved(f"  这次存下：（无）\n{printed}", printed, "[^x1]"), [])  # 没存成就不填
+        # 以前的日志没有「这次存下」，打印的就是要补的那条时才用
+        self.assertEqual(deferred.saved(printed, printed, "[^x1]"), [old])
+        self.assertEqual(deferred.saved(printed, printed, "[^logo]"), [])
+
+    def test_two_footnotes_citing_different_versions(self):
+        """同一网址，一条引旧版、一条引现行版：现行版那条得到这次的快照，旧版那条不碰。"""
+        old = "[^old]: 《[声明](https://d.org/)》, 站, 2021-07-02.（参照 2026-12-29）"
+        now = "[^now]: 《[声明](https://d.org/)》, 站, 2026-12-23.（参照 2026-12-29）"
+        self.page.write_text(f"{PAGE}\n{old}\n\n{now}\n", encoding="utf-8")
+        self.list.write_text("## 软件／友加\n+   [^old] https://d.org/\n+   [^now] https://d.org/\n", encoding="utf-8")
+        [job] = deferred.read([self.list])[0]
+        self.assertEqual(job.rest, "https://d.org/ --since 2026-12-23")
+
+        def run(command, stdout, **_options):
+            stdout.write(f"  这次存下：{IA}\n{old}\n")
+            return subprocess.CompletedProcess([], 0)
+
+        out = io.StringIO()
+        with patch.object(batch.subprocess, "run", side_effect=run), patch.object(batch.channel_queue, "every", return_value=[]), \
+                contextlib.redirect_stdout(out), patch.object(batch.sys, "argv", ["batch.py", "--list", str(self.list)]):
+            batch.main()
+        text = self.page.read_text(encoding="utf-8")
+        self.assertIn(old, text)
+        self.assertIn(now.replace("2026-12-29）", f"2026-12-29, {IA}）"), text)
+        self.assertIn("[^old]：这条引的是 2021-07-02 的内容", out.getvalue())
 
     def test_batch_archives_the_list_and_resumes_after_a_captcha(self):
         waiting = {"https://c.org/"}
@@ -147,8 +178,9 @@ class Deferred(unittest.TestCase):
             if url in waiting:
                 return subprocess.CompletedProcess([], 3)
             prefix = "> +   " if "--related" in command else "[^new]: "
-            stdout.write(f"{prefix}《[题]({url})》.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/1/{url})）\n"
-                         "  Internet Archive：x（正文覆盖 50%，需要人工看一下）\n")
+            stdout.write("  Internet Archive：x（正文覆盖 50%，需要人工看一下）\n"
+                         f"  这次存下：[Internet Archive](https://web.archive.org/web/1/{url})\n"
+                         f"{prefix}《[题]({url})》.（参照 2026-12-30）\n")
             return subprocess.CompletedProcess([], 0)
 
         out = io.StringIO()

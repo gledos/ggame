@@ -178,6 +178,17 @@ class ArchiveToday(unittest.TestCase):
         self.assertTrue(self.tab.opened[1].endswith("&anyway=1"))
         self.assertIn(OLD_LINK, self.notes[0])
 
+    def test_old_snapshot_from_before_the_cited_day(self):
+        listed = ["http://archive.md/20230102030405/" + URL]
+        links = self.save([(HOME + "wip/AbCdE", "", ""), (HOME + "AbCdE", "新闻", saved())], mementos=listed, since="2026-12-23")
+        self.assertEqual(links[1], "https://archive.today/AbCdE")
+        self.assertTrue(self.tab.opened[0].endswith("&anyway=1"))  # 旧的不打开，直接存新的
+        with self.assertRaisesRegex(RuntimeError, "只有早于 2026-12-23"):  # 给回来的还是旧的
+            self.save([(HOME + "OldOn", "新闻", OLD)], mementos=listed, since="2026-12-23")
+        links = self.save([(HOME + "OldOn", "新闻", OLD)], mementos=listed, since="2026-12-23", original="", existing_only=True)
+        self.assertEqual(links[0], OLD_LINK)  # 原网页没了，只有这份
+        self.assertTrue(any("需要人工看一下" in note for note in self.notes))
+
     def test_fresh_saves_again_even_when_matching(self):
         self.save([(HOME + "OldOn", "新闻", saved("OldOn", "2023.01.02-030405"))], [(HOME + "AbCdE", "新闻", saved())], fresh=True)
         self.assertEqual(len(self.tab.opened), 2)
