@@ -63,10 +63,10 @@ XSS 是俄语的黑客论坛，用来交流漏洞、漏洞利用、恶意软件�
 
 [^67770]: WinterIsComing, 《[俄语黑客论坛禁止讨论勒索软件](https://www.solidot.org/story?sid=67770)》, Solidot, 2021-05-14.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210517135946/https://www.solidot.org/story?sid=67770)）
 
-[^krebs]: Brian Krebs, *[Who Got Arrested in the Raid on the XSS Crime Forum?](https://krebsonsecurity.com/2025/08/who-got-arrested-in-the-raid-on-the-xss-crime-forum/)*, Krebs on Security, 2025-08-06.（参照 2026-12-30）
+[^krebs]: Brian Krebs, *[Who Got Arrested in the Raid on the XSS Crime Forum?](https://krebsonsecurity.com/2025/08/who-got-arrested-in-the-raid-on-the-xss-crime-forum/)*, Krebs on Security, 2025-08-06.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20250806122510/https://krebsonsecurity.com/2025/08/who-got-arrested-in-the-raid-on-the-xss-crime-forum/)）
 
-[^bc25]: Bill Toulas, *[Ukraine arrests suspected admin of XSS Russian hacking forum](https://www.bleepingcomputer.com/news/security/ukraine-arrests-suspected-admin-of-xss-russian-hacking-forum/)*, BleepingComputer, 2025-07-23.（参照 2026-12-30）附言：文中说论坛从 2013 年开始活动。
+[^bc25]: Bill Toulas, *[Ukraine arrests suspected admin of XSS Russian hacking forum](https://www.bleepingcomputer.com/news/security/ukraine-arrests-suspected-admin-of-xss-russian-hacking-forum/)*, BleepingComputer, 2025-07-23.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230080021/https://www.bleepingcomputer.com/news/security/ukraine-arrests-suspected-admin-of-xss-russian-hacking-forum/)）附言：文中说论坛从 2013 年开始活动。
 
-[^heise]: Christopher Kunz, *[Cybercrime hotspot XSS: Admin arrested, forum confiscated – or not?](https://heise.de/-10498359)*, heise online, 2025-07-24.（参照 2026-12-30）
+[^heise]: Christopher Kunz, *[Cybercrime hotspot XSS: Admin arrested, forum confiscated – or not?](https://heise.de/-10498359)*, heise online, 2025-07-24.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230084932/https://www.heise.de/en/news/Cybercrime-hotspot-XSS-Admin-arrested-forum-confiscated-or-not-10498359.html)）
 
 [^now]: 访问 `https://xss.is/`，网页标题是「Вход | XSS.is (ex DaMaGeLaB)」。（参照 2026-12-30）附言：只看到登录页，不清楚由谁运营。
