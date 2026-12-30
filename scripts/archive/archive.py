@@ -58,6 +58,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import footnote as footnote_mod  # noqa: E402
 import box  # noqa: E402
 import channel_queue  # noqa: E402
+import ia_queue  # noqa: E402
 import images  # noqa: E402
 import open_tab  # noqa: E402
 from capture import browser_fetch, headless_fetch, public_page  # noqa: E402
@@ -384,10 +385,10 @@ def reuse_snapshot(source: Source, candidates: list[str], qwen: Qwen, reason: st
     都没有对上、又有取不到的，用其中最老的一份并注明待核对：Internet Archive 忙的时候存新的也核对不了。
     unchecked=False 时没核对过的不采用，只在提示里列出。"""
     queue, retried, unreachable = [(url, False) for url in candidates], False, []
-    deadline = time.monotonic() + 90  # Internet Archive 忙的时候每份都要等到超时，不值得一直等
+    deadline = ia_queue.clock() + 90  # Internet Archive 忙的时候每份都要等到超时，不值得一直等
     while queue:
         existing, again = queue.pop(0)
-        if time.monotonic() > deadline:
+        if ia_queue.clock() > deadline:
             unreachable.append(existing)
             continue
         if again and not retried:
@@ -426,7 +427,8 @@ def verify_rendered(source: Source, qwen: Qwen) -> Verdict | None:
     """正文要运行脚本才有的网页，快照的源码只是空壳。用没登录的 Chrome 打开快照，再和原文核对；对不上返回空。"""
     log("  快照的源码没有正文，用 Chrome 打开快照再核对")
     try:
-        shown = public_page(re.sub(r"(/web/\d+)/", r"\1if_/", source.ia, count=1))
+        with ia_queue.turn(source.ia):
+            shown = public_page(re.sub(r"(/web/\d+)/", r"\1if_/", source.ia, count=1))
     except (OSError, RuntimeError, subprocess.TimeoutExpired) as error:
         log(f"  快照打不开：{type(error).__name__}")
         return None

@@ -27,6 +27,7 @@ from pathlib import Path
 import requests
 
 import archive
+import ia_queue
 
 RESULTS = Path.home() / ".local/share/ggame-archive/audit.jsonl"
 DOCS = Path(__file__).resolve().parents[2] / "docs"
@@ -38,7 +39,7 @@ LINK = re.compile("|".join((
 )))
 RECENT = "20250701"  # 比这更早的快照说明不了网站现在的情况
 LARGEST, SECONDS = 3_000_000, 60  # 每份最多读多少字节、多少秒
-WORKERS = 2  # 再多会被 Internet Archive 断开连接
+WORKERS = 2  # 实际快慢由 ia_queue 的队列决定，和别的会话合起来最多两路
 BAD = ("打不开", "验证页或错误页", "空白")
 _pause = threading.Event()
 _write = threading.Lock()
@@ -86,15 +87,18 @@ def get(session: requests.Session, url: str, params: dict | None = None) -> requ
         while _pause.is_set():
             time.sleep(1)
         try:
-            reply = session.get(url, params=params, timeout=40, stream=True)
-            # 只读开头：视频、安装包不必整个下载，一直断续传来数据的连接也不能占住线程
-            body, deadline = b"", time.monotonic() + SECONDS
-            for part in reply.iter_content(65536):
-                body += part
-                if len(body) >= LARGEST or time.monotonic() > deadline:
-                    break
-            reply._content = body
-            reply.close()
+            with ia_queue.turn(url):
+                reply = session.get(url, params=params, timeout=40, stream=True)
+                # 只读开头：视频、安装包不必整个下载，一直断续传来数据的连接也不能占住线程
+                body, deadline = b"", time.monotonic() + SECONDS
+                for part in reply.iter_content(65536):
+                    body += part
+                    if len(body) >= LARGEST or time.monotonic() > deadline:
+                        break
+                reply._content = body
+                reply.close()
+                if reply.status_code == 429:
+                    ia_queue.pause(reply.headers.get("Retry-After"))
             if reply.status_code not in (429, 502, 503, 504):
                 return reply
             problem = str(reply.status_code)

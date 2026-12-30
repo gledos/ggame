@@ -3,6 +3,7 @@
 # dependencies = ["trafilatura>=2.0", "ruamel.yaml>=0.18"]
 # ///
 """先沿用旧快照、没有才存新的。离线运行：uv run scripts/archive/test_reuse_snapshot.py"""
+import contextlib
 import gzip
 import io
 import tempfile
@@ -157,7 +158,8 @@ class ReuseSnapshot(unittest.TestCase):
         def answer(request, _timeout):
             seen.append(request.get_header("User-agent"))
             raise urllib.error.HTTPError(request.full_url, 404, "", None, None)
-        with patch.object(download, "open_direct_first", side_effect=answer):
+        with patch.object(download, "open_direct_first", side_effect=answer), \
+                patch.object(download.ia_queue, "turn", side_effect=lambda _url: contextlib.nullcontext()):
             for url in ("https://web.archive.org/web/2id_/https://a.org/", "https://notarchive.org/"):
                 with self.assertRaises(urllib.error.HTTPError):
                     download.fetch(url)

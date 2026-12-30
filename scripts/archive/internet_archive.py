@@ -12,10 +12,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import ia_queue
 import images
 import sites
 from download import ARCHIVE_UA, ascii_url, fetch, log, open_direct_first
 from footnote import TWEET_URL, tweet_time
+from machine_lock import machine_lock
 from sites import SiteRefused
 
 # 2023年6月30日 起 Twitter 要求登录才能看推文，此后 Internet Archive 基本存不到推文正文。
@@ -33,7 +35,15 @@ class SnapshotUnreachable(RuntimeError):
     """快照存上了，只是现在打不开。"""
 
 
+SAVING = 3  # 本机同时有几个网址在存；账号的上限没有公开写明，多了会被拒绝
+
+
 def ia_save(url: str, keys: dict, fresh: bool = False) -> str:
+    with machine_lock("ia-save", wait=ia_queue.WAIT, slots=SAVING):
+        return _ia_save(url, keys, fresh)
+
+
+def _ia_save(url: str, keys: dict, fresh: bool) -> str:
     """用 SPN2 API 存档，返回存档地址。同一网址不久前存过时，它可能直接给出那一份，见 minutes_old()。
     fresh=True 时要求新存，它不一定照办。"""
     auth = {"Authorization": f"LOW {keys['IA_ACCESS_KEY']}:{keys['IA_SECRET_KEY']}", "Accept": "application/json"}
@@ -42,18 +52,22 @@ def ia_save(url: str, keys: dict, fresh: bool = False) -> str:
     for attempt in range(3):
         try:
             request = urllib.request.Request("https://web.archive.org/save", data=data, headers=auth, method="POST")
-            with open_direct_first(request, 60, retry=False) as response:
-                job = json.load(response)
+
+            def submit() -> dict:
+                with open_direct_first(request, 60, retry=False) as response:
+                    return json.load(response)
+
+            job = ia_queue.run(request.full_url, submit)
             break
         except OSError as error:
-            if attempt == 2:
+            if attempt == 2 or getattr(error, "code", 0) == 429:
                 raise RuntimeError(f"提交到 Internet Archive 失败：{error}") from error
             time.sleep(10)
     if not job.get("job_id"):
         raise RuntimeError(f"Internet Archive 拒绝了提交：{job.get('message') or job}")
-    deadline = time.time() + 300  # 正常一两分钟；再等多半也存不成
-    while time.time() < deadline:
-        time.sleep(6)
+    deadline = ia_queue.clock() + 300  # 正常一两分钟；再等多半也存不成
+    while ia_queue.clock() < deadline:
+        time.sleep(10)
         try:
             body, _ = fetch(f"https://web.archive.org/save/status/{job['job_id']}", auth, tries=2)
         except OSError:
@@ -84,9 +98,13 @@ def first_capture(url: str, archive_url: str, submitted: float, waits: tuple[int
     for wait in waits:
         time.sleep(wait)
         request = urllib.request.Request(f"https://web.archive.org/web/{asked}id_/{ascii_url(url)}", headers={"User-Agent": ARCHIVE_UA})
-        try:
+
+        def landed() -> str:
             with open_direct_first(request, 30) as response:
-                found = re.match(r"https?://web\.archive\.org/web/(\d{14})id_/(.+)", response.geturl())
+                return response.geturl()
+
+        try:
+            found = re.match(r"https?://web\.archive\.org/web/(\d{14})id_/(.+)", ia_queue.run(request.full_url, landed))
         except OSError:
             continue
         if found and found[1] >= asked:  # 比提交还早的是以前的快照，新的还没就绪

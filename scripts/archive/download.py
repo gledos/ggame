@@ -13,6 +13,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import ia_queue
+
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0 Safari/537.36"
 
 ARCHIVE_UA = "archive-client/1.0"  # Internet Archive 对假装浏览器的程序一律回 503，如实写就正常（2026-12-29 各测六次）
@@ -58,6 +60,11 @@ def straight(request: urllib.request.Request, timeout: float):
     return urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPSHandler(context=TLS)).open(request, timeout=timeout)
 
 
+def refused_by_ia(url: str) -> bool:
+    """刚收到过 Internet Archive 的 429，又连不上：多半是被封了，不换路绕过去。"""
+    return ia_queue.is_ia(url) and ia_queue.limited()
+
+
 def open_direct_first(request: urllib.request.Request, timeout: float, retry: bool = True):
     """先直连，连不上再走代理（环境变量或系统设置里的）。代理常常断线，直连多半更快（2026-12-28）。
 
@@ -76,9 +83,11 @@ def open_direct_first(request: urllib.request.Request, timeout: float, retry: bo
         except urllib.error.URLError as error:
             if not retry and isinstance(error.reason, TimeoutError):
                 raise
+            if refused_by_ia(request.full_url):
+                raise
             PROXY_HOSTS.add(host)  # 这次运行里，这个网站以后直接走代理
         except (TimeoutError, ConnectionError):
-            if not retry:
+            if not retry or refused_by_ia(request.full_url):
                 raise
             PROXY_HOSTS.add(host)
     return urllib.request.urlopen(request, timeout=timeout, context=TLS)
@@ -92,16 +101,22 @@ def fetch(url: str, headers: dict | None = None, tries: int = 3, timeout: int = 
         host = urllib.parse.urlsplit(url).hostname or ""
         agent = ARCHIVE_UA if re.search(r"(^|\.)archive\.(org|today)$", host) else UA
         request = urllib.request.Request(url, headers={"User-Agent": agent, "Accept-Encoding": "gzip", **(headers or {})})
-        try:
+
+        def download() -> tuple[bytes, str]:
             with open_direct_first(request, timeout) as response:
                 body = response.read()
                 if response.headers.get("Content-Encoding") == "gzip" or body[:2] == b"\x1f\x8b":
                     body = gzip.decompress(body)
                 return body, response.headers.get("Content-Type", "")
+
+        try:
+            return ia_queue.run(url, download)
         except urllib.error.HTTPError as error:
             if error.code < 500 and error.code != 429:
                 raise
             last = error
+            if error.code == 429 and ia_queue.is_ia(url):
+                break  # 队列里已经停过几次了
         except (OSError, http.client.HTTPException) as error:  # 后者是传到一半断了
             last = error
             if isinstance(getattr(error, "reason", None), (socket.gaierror, ssl.SSLCertVerificationError)):

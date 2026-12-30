@@ -233,5 +233,10 @@ class OpenTab(unittest.TestCase):
         find.assert_not_called()
 
 
+def setUpModule():
+    """不占用真实的 Internet Archive 队列。"""
+    unittest.enterModuleContext(patch.object(internet_archive.ia_queue, "turn", side_effect=lambda _url: contextlib.nullcontext()))
+
+
 if __name__ == "__main__":
     unittest.main()

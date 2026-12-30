@@ -20,7 +20,8 @@ import time
 from pathlib import Path
 
 LOCK_FOLDER = Path.home() / ".cache" / "ggame-archive"
-NAMES = {"qwen": "本机 Qwen ", "browser": "ggame-archive 浏览器窗口", "zotero": "Zotero", "archive-today": "archive.today 的标签页", "box": "archive.today 的虚拟屏幕", "telegram": "Telegram 转存"}
+NAMES = {"qwen": "本机 Qwen ", "browser": "ggame-archive 浏览器窗口", "zotero": "Zotero", "archive-today": "archive.today 的标签页", "box": "archive.today 的虚拟屏幕", "telegram": "Telegram 转存",
+         "internet-archive": "Internet Archive ", "ia-save": "Internet Archive 的存档名额"}
 WAIT = 3600  # 最多等多久（秒）：前面的人可能在等人机验证（最长 15 分钟）
 
 # agent-browser 把这些变量当成启动参数；和窗口启动时不同就会重启浏览器，关掉已经打开的网页，只列标签页也会
@@ -58,7 +59,7 @@ def machine_lock(name: str, wait: float = WAIT, slots: int = 1):
             else:
                 if time.monotonic() >= deadline:
                     raise TimeoutError(f"等了 {wait:.0f} 秒，{NAMES.get(name, name)}还在被别的进程使用")
-                if not told:
+                if not told and time.monotonic() > deadline - wait + 1:  # 一转眼就轮到的不用说
                     print(f"{NAMES.get(name, name)}正在被别的进程使用，排队等待……", file=sys.stderr, flush=True)
                     told = True
                 time.sleep(0.5)
