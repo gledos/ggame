@@ -1,7 +1,7 @@
 ---
 title: Apple Watch
 description: "苹果公司的智能手表，在大陆的功能和宣传与其他地区不同：心电图到 2021年12月 才开放，指南针不显示坐标，2022 年彩虹表带的商店页面不提骄傲和 LGBTQ+，2024 年起新闻稿也不再出现 LGBTQ+。"
-date: "2026-12-30T19:03:12"
+date: "2026-12-30T19:47:24"
 banner:
   scene: full-apple-watch
 tags:
@@ -32,16 +32,18 @@ dateCreated: "2021-06-26T19:52:48"
 
 Apple Watch 是苹果公司的智能手表，2015年4月24日 在大陆、香港、美国、日本等地同时发售。[^ril24]
 
-## 心电图功能 { #心电图功能受限 }
+## 心电图功能受限
 
-心电图功能（ECG）属于医疗器械，需要在各国获得批准后才能使用。[^awe] 由于各地区的法律差异，这个功能需要向当地医疗部门提交证明。
+心电图功能（ECG）属于医疗器械，需要在各国获得批准后才能使用。[^awe] 由于各地区的法律差异，这个功能需要向当地医疗部门提交证明，因此长期只在少数地区解锁。
 
-2018年9月，心电图功能随 Apple Watch Series 4 公布，先在美国推出。2019年3月，扩大到香港和 19 个欧洲国家。[^HE_F]
+2018年9月，心电图功能随 Apple Watch Series 4 公布，先在美国推出。[^HE_F] 刚推出时，仅有个位数的地区支持这项功能。
+2019年3月，扩大到香港和 19 个欧洲国家。[^HE_F]
 
 2020 年下半年，华为和 OPPO 都在大陆推出了支持心电图的智能手表。[^howe]
 HUAWEI WATCH GT 2 Pro ECG款 的官网写着：「华为首款获得国家药品监督管理局  二类医疗器械注册证的智能穿戴医疗设备」[^hw_gt2]
 
-2021年6月，苹果公司的「移动心电图房颤提示软件」获得国家药品监督管理局批准，批准日期是 6月21日，6月25日 公布。[^nmp][^awe]
+直到 2021年6月，才传出 Apple Watch 心电图功能通过审核的消息。
+苹果公司的「移动心电图房颤提示软件」获得国家药品监督管理局批准，批准日期是 6月21日，6月25日 公布。[^nmp][^awe]
 
 2021年12月13日，苹果公司宣布在大陆开放这项功能，Apple Watch Series 4 及以后的型号（SE 除外）更新到 watchOS 8.3，iPhone 更新到 iOS 15.2 后可以使用。[^china]
 
@@ -53,7 +55,7 @@ HUAWEI WATCH GT 2 Pro ECG款 的官网写着：「华为首款获得国家药品
 ### 2022 年的商店页面
 
 2022年5月24日，苹果公司在官网上线了当年的新款彩虹表带。[^GHh5E]
-大陆官网商店页面的宣传语完全没有提到「骄傲（旗）」和「LGBTQ+」，与台湾和英语页面不同：
+大陆官网商店页面的宣传语完全没有提到「骄傲（旗）」和「LGBTQ+」，与台湾、香港和英语页面不同：
 
 > [!quote]+ 简体中文（大陆）主页宣传语[^bands1]
 >
@@ -73,7 +75,7 @@ HUAWEI WATCH GT 2 Pro ECG款 的官网写着：「华为首款获得国家药品
 >
 > Celebrate all year long with bands inspired by the inclusivity, strength, and beauty of the LGBTQ+ community.
 
-大陆的商品概述只剩下材质和佩戴方式，没有写表带的颜色有什么含义，也没有列出苹果公司资助的 LGBTQ+ 组织：
+大陆的商品概述也没剩下什么描述，只有材质和佩戴方式，没有写表带的颜色有什么含义，也没有列出苹果公司资助的 LGBTQ+ 组织：
 
 > [!quote]+ 简体中文（大陆）商品概述[^MN6K3FE_2]
 >
@@ -191,7 +193,7 @@ HUAWEI WATCH GT 2 Pro ECG款 的官网写着：「华为首款获得国家药品
 >
 > ILGA World is a worldwide federation committed to advancing the human rights of all people, regardless of their sexual orientations, gender identities, gender expressions, and sex characteristics. They have more than 1,700 member organizations from over 160 countries campaigning for the advancement of LGBTI human rights.
 
-台湾的商品页面里还有一张海报，写着「Apple 為各個維護 LGBTQ+ 權益的團體提供資金支持，並以此為傲」，[^MN6K3FE_1] 英语页面也有同样意思的海报，[^MN6K3FE_3] 大陆的页面没有。[^MN6K3FE_2]
+除此之外，商品页面里的海报也被移除了。台湾的海报写着「Apple 為各個維護 LGBTQ+ 權益的團體提供資金支持，並以此為傲」，[^MN6K3FE_1] 英语页面也有同样意思的海报，[^MN6K3FE_3] 大陆的页面没有。[^MN6K3FE_2]
 
 ### 历年的新闻稿
 
