@@ -4,6 +4,9 @@ description: "2020年7月，育碧承诺免费赠送《看门狗2》，大陆区
 date: "2026-12-26T19:32:09"
 search_aliases: [Watch Dogs 2, 看門狗2, 光之子, Ubisoft Forward]
 dateCreated: "2020-09-28T02:57:15"
+banner:
+  scene: full-watch-dogs-2
+  aliases: [Watch Dogs 2, 看門狗2]
 ---
 
 ## 简介

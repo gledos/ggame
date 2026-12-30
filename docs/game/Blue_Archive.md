@@ -4,10 +4,7 @@ description: "《蔚蓝档案》是 Nexon 旗下 NAT Games 开发的校园美少
 date: "2026-12-26T19:32:09"
 search_aliases: [蔚蓝档案, 碧蓝档案, 蔚藍檔案]
 banner:
-  scene: blue-archive
-  position: right
-  width: 39
-  shadow: false
+  scene: full-blue-archive
 dateCreated: "2022-11-14T21:57:06"
 ---
 

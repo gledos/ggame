@@ -4,6 +4,8 @@ description: "跨平台游戏引擎。大陆长期只能下载带「c1」后缀�
 date: "2026-12-26T19:32:09"
 search_aliases: [团结引擎, Tuanjie, Unity 中国, Unity 6]
 dateCreated: "2023-01-02T23:08:21"
+banner:
+  scene: full-unity
 ---
 
 ## 简介

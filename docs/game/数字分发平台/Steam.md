@@ -2,6 +2,9 @@
 title: Steam
 description: "Valve 推出的游戏发行平台。页面记录大陆玩家遇到的问题：全球流量图引发的领土争议、好友头像违规连坐、强制转区，2021年12月 起商店被封锁，以及色情游戏锁区和新年特惠的名称等。"
 date: "2026-12-23T12:46:13"
+banner:
+  scene: full-steam
+  aliases: [蒸汽平台, 蒸汽动力]
 tags:
 - steam
 - 游戏平台

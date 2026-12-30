@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="kit.css">
+<meta name="source" content="Draw Something Classic 商店截图 | https://www.taptap.io/app/5849">
+<style>
+  body { --bg: #6fb3e0; }
+  .wood, .shot { position: absolute; overflow: hidden; }
+  .wood img, .shot img { position: absolute; }
+  /* 左侧木纹取自同一张图上没有东西的地方 */
+  .wood { left: 0; width: 760px; }
+  .wood img { width: calc(1600px * var(--s)); left: calc(-275px * var(--s)); top: calc(-630px * var(--s)); }
+  .wide .wood { top: 0; height: 400px; --s: 1.8; }
+  .card .wood { top: 0; height: 316px; --s: 1.42; } .card .flip { top: 315px; transform: scaleY(-1); }
+  .wide .shot { right: 0; top: 0; width: 600px; height: 400px; }
+  .wide .shot img { width: 600px; top: -505px; }
+  .card .shot { right: 0; top: 0; width: 760px; height: 630px; }
+  .card .shot img { width: 760px; top: -585px; }
+  .shot { mask-image: linear-gradient(90deg, transparent, #000 9%); }
+  /* 猜词用的字母块 */
+  .tiles { position: absolute; display: grid; gap: 18px; }
+  .tiles b { display: grid; place-items: center; background: #00c0ff; color: #fff; border-radius: 14%; font-weight: 900; box-shadow: 0 .09em 0 #1b9bd0, 0 .16em .14em #0b3f6655; }
+  .wide .tiles { left: 48px; top: 126px; grid-template-columns: repeat(4, 134px); grid-auto-rows: 134px; font-size: 92px; }
+  .card .tiles { left: 60px; top: 158px; grid-template-columns: repeat(2, 190px); grid-auto-rows: 190px; font-size: 130px; }
+</style>
+<div class="wood"><img src="src/shot.png"></div><div class="wood flip only-card"><img src="src/shot.png"></div><div class="shot"><img src="src/shot.png"></div>
+<div class="tiles" data-keep><b>你</b><b>画</b><b>我</b><b>猜</b></div>

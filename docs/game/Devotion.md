@@ -3,6 +3,9 @@ title: 還願
 description: "台湾赤烛游戏的恐怖游戏《還願》，2019年2月 因一张符咒引发大陆玩家不满，从 Steam 下架，大陆发行商被吊销营业执照。2020年12月，GOG 宣布上架后数小时又取消。"
 date: "2026-12-26T19:32:09"
 search_aliases: [还愿, Devotion, 赤烛游戏, 赤燭遊戲, Red Candle Games, GOG]
+banner:
+  scene: full-devotion
+  aliases: [还愿, Devotion]
 tags:
 - steam
 - gog

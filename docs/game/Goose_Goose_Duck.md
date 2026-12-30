@@ -4,6 +4,9 @@ description: "又称鹅鸭杀的多人推理游戏。2023年1月，有人用敏�
 date: "2026-12-26T19:32:09"
 search_aliases: [鹅鸭杀, 鵝鴨殺, 鸭鸭杀, 鹅鹅鸭, 鵝鵝鴨鴨叫, 炸弹人]
 dateCreated: "2023-01-10T10:45:37"
+banner:
+  scene: full-goose-goose-duck
+  aliases: [鹅鸭杀, 鵝鴨殺, 鸭鸭杀, 鹅鹅鸭, 鵝鵝鴨鴨叫]
 ---
 
 ## 简介
