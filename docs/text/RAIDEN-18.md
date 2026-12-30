@@ -2,6 +2,8 @@
 title: "RAIDEN-18"
 description: "荒川弘短篇漫画《RAIDEN-18》因第三话中出现恶搞毛泽东的角色引发中国网友争议，热情汉化组曾删减相关内容，百度贴吧相关词条一度被封禁，B站UP主称漫画内容无法通过审核。"
 date: "2022-07-15T12:35:00"
+banner:
+  scene: full-raiden-18
 tags:
 - 漫画
 dateCreated: "2021-06-15T09:42:51"

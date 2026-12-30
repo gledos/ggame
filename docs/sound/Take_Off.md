@@ -4,6 +4,9 @@ description: "杜德伟 2004 年的专辑，因为主打歌〈脱掉〉和〈刺
 date: "2026-12-24T17:58:38"
 search_aliases: [脫掉, Take Off, 杜德伟]
 dateCreated: "2020-11-28T15:29:54"
+banner:
+  scene: full-take-off
+  aliases: [脫掉, Take Off]
 ---
 
 ## 简介

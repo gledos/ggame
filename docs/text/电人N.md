@@ -4,6 +4,8 @@ description: "《电人N》是日本科幻恐怖漫画。汉化组给第 30 话�
 date: "2026-12-26T23:30:57"
 dateCreated: "2022-07-29T08:56:17"
 search_aliases: [電人N]
+banner:
+  scene: full-dennjin-n
 ---
 
 ## 简介

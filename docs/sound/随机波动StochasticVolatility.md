@@ -4,6 +4,8 @@ description: "三位女性媒体人发起的泛文化播客，前身是《剩余
 date: "2026-12-24T23:25:24"
 search_aliases: [随机波动, Stochastic Volatility]
 dateCreated: "2022-02-24T18:22:15"
+banner:
+  scene: full-stochastic-volatility
 ---
 
 ## 简介
