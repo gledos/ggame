@@ -1,7 +1,7 @@
 ---
 title: eu.org
-description: "eu.org 是免费提供子域名的网站，与欧盟无关。2015年12月 月初 左右起，子域名的 HTTP 连接在大陆被封锁，要用 HTTPS 访问。2024年3月27日，HTTPS 连接被阻断，HTTP 则能访问，同年 4 月解封。"
-date: "2026-12-30T16:57:49"
+description: "eu.org 免费提供子域名，与欧盟无关。2015年12月 起，子域名的 HTTP 连接在大陆被封锁。2024年3月27日，HTTPS 连接被阻断，HTTP 则能访问，4 月有多名用户说已解封。2026年12月，各子域名检测结果不一。"
+date: "2026-12-30T18:44:03"
 dateCreated: "2022-01-29T21:51:34"
 banner:
   scene: full-eu-org
@@ -23,10 +23,12 @@ banner:
 >
 > </div>
 
-`eu.org` 从 1996 年起免费提供子域名，主要目标是服务付不起部分注册机构费用的用户和非营利组织。它虽然叫这个名字，但与欧盟无关。[^nic]
-Telegram 频道「VPS信号旗播报」说，它的子域名能通过 Cloudflare 的验证，一直受到许多人青睐。[^xh545]
+`eu.org` 从 1996 年起免费提供子域名，主要目标是服务付不起部分注册机构费用的用户和非营利组织。
+它虽然与欧盟无关，[^nic] 但也有一些知名度。Telegram 频道「VPS信号旗播报」说，它的子域名能通过 Cloudflare 的验证，一直受到许多人青睐。[^xh545]
 
 ## 2015 年起封锁 HTTP 连接
+
+<span id="被封锁"></span>
 
 2015年12月 月初 左右，`*.eu.org` 的 HTTP 连接被 [GFW](../../censorship/技术/GFW.md) 封锁，需要启用 HSTS，强制使用 HTTPS 才能连接。[^22795][^52009]
 
@@ -46,6 +48,8 @@ Telegram 频道「VPS信号旗播报」说，它的子域名能通过 Cloudflare
 
 ## 2024 年阻断 HTTPS 连接
 
+<span id="封锁变化"></span>
+
 在 2024 年以前，已有中国移动的用户说无法连接 `eu.org`。2022年11月19日，GitHub 用户 rkygogo 在翻墙工具 Xray-core 的讨论里说，
 `eu.org` 被中国移动封锁，Xray 的 WebSocket 和 TCP 都无法连接，Naive 和 hy 不受影响。[^x1351]
 2023年12月11日，用户 zhaohongxuan 在 Xray-core 的另一则讨论里回复说，上海移动无法访问 `eu.org` 域名，应该是被 [SNI](../../anti-censorship/域前置.md) 阻断。[^x2707]
@@ -54,16 +58,17 @@ Telegram 频道「VPS信号旗播报」说，它的子域名能通过 Cloudflare
 改用 HTTP 则访问畅通。[^xh545] 移动因为墙中墙，仍然无法直连。HTTP 连接的解封时间未知。
 
 3月28日，V2EX 用户 snoopygao 说，自己用于 V2Ray 的 `eu.org` 域名从前一天开始无法使用 TLS，关闭后正常。
-回复里有人说，这是 SNI 阻断。[^27631]
+回复里有人说，这是 SNI 阻断，也有人说在河南联通的网络下确定无法访问。[^27631]
 
 4月5日，GitHub 用户 xtexx 在讨论翻墙技术的 net4people 上说，中国电信和中国移动的网络都能确认这次封锁。
 没有发现 DNS 污染，HTTP 的 80 端口也没有被封锁，但尝试在 443 端口建立 TLS 连接后，连接会被重置，之后几分钟内发往该端口的数据包都会被丢弃。
-其他端口没有测试。4月13日，xtexx 贴出测试步骤，认为封锁看来针对的是 SNI。[^n4p]
+其他端口没有测试。4月13日，xtexx 贴出测试步骤，认为封锁看来针对的是 SNI。
+4月16日，用户 7c 说，刚测试过，看来根域名 `eu.org` 没有被封，被封的是它的子域名。[^n4p]
 
 4月18日，V2EX 有人提到 `eu.org` 的 SNI 也已解封，次日另一名用户确认。[^v2jf]
 4月19日，net4people 上有人听说封锁已经解除，请别人确认。7c 当天回复说看来如此，试的是 nl 和 cy 两个子域名，xtexx 在 4月20日 也这样说。[^n4p]
 
-GreatFire 测试过的 `eu.org` 网址结果不一，有的被封锁，有的时通时断，有的可以访问。[^gf]
+2026年12月，GreatFire 测试过的 `eu.org` 网址结果不一，有的被封锁，有的时通时断，有的可以访问。[^gf]
 
 [^nic]: *[EU.org: free domain names since 1996](https://nic.eu.org/)*, EU.org.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20161023142220/https://nic.eu.org/)）
 
