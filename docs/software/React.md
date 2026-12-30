@@ -1,7 +1,7 @@
 ---
 title: React
-description: "Meta 维护的开源 JavaScript 库。2022年3月，官网挂出支持乌克兰的横幅后，GitHub Issues 被反对美国、支持俄罗斯的中英文讨论占据，相关讨论随后被删除或锁定。"
-date: "2026-12-29T20:03:43"
+description: "用来构建用户界面的开源 JavaScript 库，原由 Meta 维护，2026年2月 归 React 基金会所有。2022年3月，官网挂出支持乌克兰的横幅后，GitHub Issues 被反对美国、支持俄罗斯的讨论占据，随后被删除或锁定。"
+date: "2026-12-29T20:22:00"
 dateCreated: "2022-03-03T18:44:46"
 banner:
   scene: full-react
@@ -19,12 +19,13 @@ banner:
 > | 名称 | React |
 > | --- | --- |
 > | 类型 | JavaScript 库 |
-> | 开发者 | Meta |
+> | 开发者 | Meta<br>React 基金会（2026-02-24 起）[^rfnd] |
 > | 官网 | [react.dev](https://react.dev/) |
 >
 > </div>
 
-React 是 Meta（原 Facebook）维护的开源 JavaScript 库，用来构建用户界面。[^reactjs][^vice]
+React 是用来构建用户界面的开源 JavaScript 库，原由 Meta（原 Facebook）维护。[^reactjs][^vice]
+2026年2月24日，React 官方宣布，React 不再归 Meta 所有，改由 Linux 基金会旗下的 React 基金会（React Foundation）所有。Meta 是八个创始成员之一。[^rfnd]
 
 ## 乌克兰争议
 
@@ -51,7 +52,7 @@ React 是 Meta（原 Facebook）维护的开源 JavaScript 库，用来构建用
 ## 删除和锁定讨论
 
 React 团队成员 Dan Abramov（gaearon）回应说，团队支持向乌克兰提供人道主义援助，而用重复的 issue 和评论刷屏违反 GitHub 的服务条款，GitHub 会删除这类内容。[^vice]
-这条回应原先发在 React 主仓库的第 23402 号 issue，那条 issue 后来被删除。3月7日，Dan Abramov 在另一条讨论里重发了一次：[^gone]
+这条回应原先发在 React 主仓库的第 23402 号 issue，那条 issue 后来被删除。3月7日，Dan Abramov 在另一条讨论里重发了一次：[^4401][^gone]
 
 > [!quote]- Dan Abramov 的回应[^4433]
 >
@@ -66,7 +67,7 @@ React 团队成员 Dan Abramov（gaearon）回应说，团队支持向乌克兰�
 > Thank you!
 
 上面列出的 9 条讨论，现在都打不开了。[^gone]
-3月5日～8日 新开的几条还在，都已关闭并锁定。[^4433][^4440]
+3月5日～8日 新开的第 4430～4433、4437 和 4440 号还在，都已关闭并锁定。[^later]
 
 2022年3月7日，hmmhmmhm 提议把横幅改成更中立的措辞，Dan Abramov 回复说：「Thank you, but we are satisfied with the existing wording.」（谢谢，但我们对现有措辞感到满意。）[^4438]
 
@@ -76,7 +77,9 @@ React 团队成员 Dan Abramov（gaearon）回应说，团队支持向乌克兰�
 
 [^logo]: 《[File:React Logo SVG.svg](https://commons.wikimedia.org/wiki/File:React_Logo_SVG.svg)》, Wikimedia Commons.（参照 2026-12-29）
 
-[^reactjs]: *[React – A JavaScript library for building user interfaces](https://reactjs.org/)*, React.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220303012436/https://reactjs.org/)）
+[^rfnd]: Matt Carroll, *[The React Foundation: A New Home for React Hosted by the Linux Foundation](https://react.dev/blog/2026/02/24/the-react-foundation)*, React, 2026-02-24.（参照 2026-12-29）
+
+[^reactjs]: *[React – A JavaScript library for building user interfaces](https://reactjs.org/)*, React.（参照 2022-03-03, [Internet Archive](https://web.archive.org/web/20220303012436/https://reactjs.org/)）
 
 [^vice]: Joseph Cox, *[Facebook Github Repo Spammed with Messages Supporting Russia](https://www.vice.com/en/article/facebook-github-react-ukraine-russia-messages/)*, VICE, 2022-03-03.（参照 2026-12-29）
 
@@ -90,8 +93,10 @@ React 团队成员 Dan Abramov（gaearon）回应说，团队支持向乌克兰�
 
 [^4433]: liguonan888, *[🌶️ rubbish · Issue #4433 · reactjs/react.dev](https://github.com/reactjs/react.dev/issues/4433)*, GitHub, 2022-03-06.（参照 2026-12-29）
 
-[^4440]: drinkjava2, 《[This community can close. 这个社区可以洗洗睡了，Meta要介入政治却拒绝社区讨论政治 · Issue #4440 · reactjs/react.dev](https://github.com/reactjs/react.dev/issues/4440)》, GitHub, 2022-03-08.（参照 2026-12-29）
+[^later]: 在 GitHub 逐条打开 [#4430](https://github.com/reactjs/react.dev/issues/4430)、[#4431](https://github.com/reactjs/react.dev/issues/4431)、[#4432](https://github.com/reactjs/react.dev/issues/4432)、[#4433](https://github.com/reactjs/react.dev/issues/4433)、[#4437](https://github.com/reactjs/react.dev/issues/4437)、[#4440](https://github.com/reactjs/react.dev/issues/4440)。（参照 2026-12-29）
 
 [^4438]: hmmhmmhm, *[docs: Change to a more neutral message of ukraine support. #4429 by hmmhmmhm · Pull Request #4438 · reactjs/react.dev](https://github.com/reactjs/react.dev/pull/4438)*, GitHub, 2022-03-07.（参照 2026-12-29）
+
+[^4440]: drinkjava2, 《[This community can close. 这个社区可以洗洗睡了，Meta要介入政治却拒绝社区讨论政治 · Issue #4440 · reactjs/react.dev](https://github.com/reactjs/react.dev/issues/4440)》, GitHub, 2022-03-08.（参照 2026-12-29）
 
 [^6595]: mattcarrollcode, *[Add React Conf banner by mattcarrollcode · Pull Request #6595 · reactjs/react.dev](https://github.com/reactjs/react.dev/pull/6595)*, GitHub, 2024-02-01.（参照 2026-12-29）
