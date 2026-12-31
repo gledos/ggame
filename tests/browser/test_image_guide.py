@@ -103,6 +103,8 @@ def scenario(browser, base, mode):
                 expect(banner).to_have_text(text)
                 expect(marks).to_have_count(2)
                 expect(marks.first).to_have_css("animation-name", animation)
+                if motion == "no-preference":
+                    expect(marks.first).to_have_css("animation-iteration-count", "2")
             page.get_by_role("button", name="并排", exact=True).click()
             expect(page.locator("#ggv .spot")).to_have_count(0)
     page.keyboard.press("Escape")
