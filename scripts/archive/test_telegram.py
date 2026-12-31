@@ -5,6 +5,7 @@
 """离线运行：uv run scripts/archive/test_telegram.py"""
 import io
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -193,6 +194,33 @@ class Telegram(unittest.TestCase):
             parts = telegram.split_text(text, 4096)
             self.assertEqual("".join(parts), text)
             self.assertTrue(all(telegram.tg_length(part) <= 4096 for part in parts))
+
+    def test_mentions_are_monospace(self):
+        for text, names in (
+            ("@abc 你好", ["@abc"]),
+            ("转发@abc：好", ["@abc"]),
+            ("//@a_b1://@cd:(@ef)", ["@a_b1", "@cd", "@ef"]),
+            ("谢谢 @abc.", ["@abc"]),
+            ("@me.bsky.social 和 @me@mastodon.social", ["@me.bsky.social", "@me@mastodon.social"]),
+            ("https://t.cn/A6x @abc", ["@abc"]),
+            ("https://t.cn/A6x转发@abc", ["@abc"]),
+            ("联系a.b+c@example.com，或 x-y@mail.example.co.uk", []),
+            ("mailto:a@example.com", []),
+            ("https://www.youtube.com/@abc youtube.com/@abc https://a:b@example.com/?q=@abc", []),
+            ("icon@2x.png、5 @ 3、@中文名", []),
+        ):
+            with self.subTest(text):
+                marked = telegram.markup(text)
+                self.assertEqual(re.findall("<code>(.*?)</code>", marked), names)
+                self.assertEqual(re.sub("</?code>", "", marked), text)
+        self.assertEqual(telegram.markup("a<b @abc & c", "b"), "<b>a&lt;b </b><code>@abc</code><b> &amp; c</b>")
+
+    def test_mentions_everywhere_in_a_post(self):
+        bot = FakeBot()
+        telegram.send(bot, self.post(title="题 @t1", author="甲 @a1", text="@b1\n" + "字" * 5000 + "\n@c1"), "2026-12-28")
+        sent = "".join(call[1]["text"] for call in bot.calls)
+        self.assertEqual(re.findall("<code>(.*?)</code>", sent), ["@t1", "@a1", "@b1", "@c1"])
+        self.assertTrue(all(telegram.shown_length(call[1]["text"]) <= 4096 for call in bot.calls))
 
     def test_short_post_is_one_message(self):
         bot = FakeBot()

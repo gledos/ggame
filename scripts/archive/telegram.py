@@ -125,10 +125,38 @@ def finish(item: dict, link: str) -> None:
 # ---------------------------------------------------------------- 排版
 
 
+# 网址和邮箱排在前面，先整段认出来，里面的 @ 就不会当成用户名。只认 ASCII：中文紧挨着 @ 时也要认得出。
+MENTION = re.compile(r"""
+    https?://[!-~]+
+  | (?<![A-Za-z0-9_@.-])(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}/[!-~]*              # 没写 https 的网址
+  | [A-Za-z0-9_][A-Za-z0-9_.+%-]*@(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}          # 邮箱
+  | (?<![A-Za-z0-9_])(?P<name>@[A-Za-z0-9_]+(?:[.-][A-Za-z0-9_]+)*(?:@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)?)
+""", re.X)
+
+
+def markup(text: str, tag: str = "") -> str:
+    """转成 HTML，@用户名 用等宽字体，免得 Telegram 链接到同名的别人。tag 是其余文字的样式，等宽不能和它嵌套。"""
+    def styled(part: str) -> str:
+        part = html.escape(part)
+        return f"<{tag}>{part}</{tag}>" if tag and part else part
+
+    done, place = "", 0
+    for found in MENTION.finditer(text):
+        if found["name"]:
+            done += f"{styled(text[place:found.start()])}<code>{found['name']}</code>"
+            place = found.end()
+    return done + styled(text[place:])
+
+
+def shown_length(markup: str) -> int:
+    """去掉标签以后的长度，Telegram 的上限按这个算。"""
+    return tg_length(html.unescape(re.sub(r"</?(?:b|code)>", "", markup)))
+
+
 def header(post: Post, saved: str) -> str:
     """消息开头：标题、作者、日期、原网址。返回 HTML。"""
-    lines = [f"<b>{html.escape(post.title)}</b>"] if post.title else []
-    lines.append(html.escape("，".join(x for x in (post.author, site_name(post.url), post.date) if x)))
+    lines = [markup(post.title, "b")] if post.title else []
+    lines.append(markup("，".join(x for x in (post.author, site_name(post.url), post.date) if x)))
     lines += [html.escape(post.url), f"存档日期：{saved}", *(f"注：{html.escape(note)}" for note in post.notes)]
     return "\n".join(lines)
 
@@ -241,17 +269,16 @@ def send(bot: Bot, post: Post, saved: str) -> int:
         else:
             post.notes.append(f"{path.suffix.lstrip('.')} 文件超过 50 MB 或为空，没有上传")
     head, groups, first = header(post, saved), albums(files), None
-    whole = f"{head}\n\n{html.escape(post.text)}".strip()
-    visible = tg_length(html.unescape(re.sub(r"</?b>", "", whole)))
-    if groups and visible <= CAPTION_LIMIT:
+    whole = f"{head}\n\n{markup(post.text)}".strip()
+    if groups and shown_length(whole) <= CAPTION_LIMIT:
         first = bot.album(groups.pop(0), whole, None)
     else:
-        room = TEXT_LIMIT - tg_length(html.unescape(head)) - 2
+        room = TEXT_LIMIT - shown_length(head) - 2
         start = split_text(post.text, room)[:1]
         rest = post.text[len(start[0]):] if start else ""
-        first = bot.text(f"{head}\n\n{html.escape(start[0]) if start else ''}".strip(), None)
+        first = bot.text(f"{head}\n\n{markup(start[0]) if start else ''}".strip(), None)
         for part in split_text(rest, TEXT_LIMIT):
-            bot.text(html.escape(part), first)
+            bot.text(markup(part), first)
     for group in groups:
         bot.album(group, "", first)
     return first
