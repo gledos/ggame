@@ -1,7 +1,7 @@
 ---
 title: "Oyama's HRT Tracker"
 description: "开源的激素替代疗法用药记录工具，作者称大陆执法机关询问后，网站在 2026年12月28日 停止服务。此前，从该工具保存的图片在抖音上被限流和删除。"
-date: "2026-12-29T20:38:52"
+date: "2026-12-31T19:37:05"
 dateCreated: "2026-12-29T19:58:10"
 search_aliases: [HRT Tracker, hrt.mahiro.uk, Oyama Journal, Oyama Health]
 banner:
@@ -98,6 +98,10 @@ Oyama's HRT Tracker 的自部署版本和桌面版不受影响。[^pr409]
 
 共同维护者 fantuanmtf 称，Oyama Journal 含有非法药物和管制精神活性物质的内容，作者又没有做好安全防护，执法人员因此找上门。[^13271] 另有 X 用户称「成员被👮‍♂️了，现在公安强制要求关停服务」。[^31321]
 
+2026年12月30日，X 账号 Oyama Health 再次发布两个网站的停止运营公告，称原因是「不可抗力因素」。
+公告说，两款应用一直免费、开源，Oyama Journal 的初衷是减少物质使用造成的伤害，编写减害资料是为了公益。[^31977]
+该账号的运营者 Liquid Trifolium 称公告由自己撰写，并贴出两个项目的源码链接作为纪念。[^31977]
+
 ## 后续项目
 
 2026年12月28日，作者在 X 上推荐用户改用 Kira HRT Tracker，称「请大家使用 Kira」「数学无罪，算法无罪」。[^86300]
@@ -154,3 +158,5 @@ Kira HRT Tracker 的界面和思路分叉自 Oyama's HRT Tracker，可以导入�
 [^xgone]: 未登录时打开 [@smianya01](https://x.com/smianya01) 的主页。（参照 2026-12-29）附言：当天 19:46 账号仍在，设为受保护。
 
 [^logo]: SmirnovaOyama, 「[SmirnovaOyama/Oyama-s-HRT-Tracker](https://github.com/SmirnovaOyama/Oyama-s-HRT-Tracker/blob/main/src-tauri/icons/icon.png)」的应用图标, GitHub.（参照 2026-12-29）
+
+[^31977]: Oyama Health 🧬, 「[Oyama's HRT Tracker 与 Oyama Journal 网站停止运营公告 因不可抗力因素，Oyama'……](https://x.com/Oyama_Health/status/2138129954135031977)」, X, 2026-12-30.（参照 2026-12-31）附言：无法保存到 Internet Archive 或 Archive Today。
