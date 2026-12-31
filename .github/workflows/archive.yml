@@ -1,13 +1,7 @@
 name: Test archive scripts
 
-# 只在改到存档脚本时跑。条目投稿用不到这些脚本，它们没通过也不影响网站发布。
+# 只能手动运行。改了存档脚本，提交前在本机跑 tests/run.sh archive。
 on:
-  pull_request:
-    branches: [master]
-    paths: [scripts/archive/**, scripts/eco.py, tests/run.sh, .github/workflows/archive.yml]
-  push:
-    branches: [master]
-    paths: [scripts/archive/**, scripts/eco.py, tests/run.sh, .github/workflows/archive.yml]
   workflow_dispatch:
 
 permissions:

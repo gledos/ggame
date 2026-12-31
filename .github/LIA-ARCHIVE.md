@@ -208,6 +208,7 @@ uv run scripts/archive/telegram.py 原网址 --discard
 ## 增加或修改网站规则
 
 怎么整理网址、怎么认标题和日期、怎么取正文、`@用户名` 链接到哪里，都写在 [`scripts/archive/site_rules/`](../scripts/archive/site_rules/__init__.py)，一个网站一个文件，`archive.py` 和 `telegram.py` 共用。加网站的步骤写在 `__init__.py` 开头。不要在别的脚本里按域名另写判断。
+改了 `scripts/archive/` 或 `scripts/eco.py`，提交前在本机运行 `tests/run.sh archive`，没通过就不提交。GitHub 不会自动跑这组测试。
 能不能网络存档写在 `archive_unavailable.yml`，链接旁的图标写在 `scripts/link_icons.py`。
 
 ## Zotero 文件夹
