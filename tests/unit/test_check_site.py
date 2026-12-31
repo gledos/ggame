@@ -13,7 +13,7 @@ class FileNames(unittest.TestCase):
         self.assertEqual(self.errors("game/看门狗_军团.md", "people/Björk.md", "game/_草稿.md", "software/7-Zip.md", "game/.nav.yml"), [])
 
     def test_symbols_and_leading_marks_fail(self):
-        for name in ("World's_End.md", "FIFA 22.md", "只狼：影逝二度.md", "a(1).md", "a$b.md", "a`b.md", "-a.md"):
+        for name in ("World's_End.md", "FIFA 22.md", "只狼：影逝二度.md", "a(1).md", "a$b.md", "a&b.md", "a＆b.md", "a`b.md", "-a.md"):
             self.assertEqual(len(self.errors(f"game/{name}")), 1, name)
         self.assertEqual(len(self.errors("a b/c.md")), 1)
 
