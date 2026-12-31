@@ -14,15 +14,17 @@
     ["01001000", "01011110", "11101010", "01001010", "01111110", "11001000", "00010110", "00000000"]
   ];
   const blocks = " ▗▖▄▝▐▞▟▘▚▌▙▀▜▛█";
-  const cells = glyphs.flatMap((rows, sign) => Array.from({length: 16}, (_, i) => {
+  const cells = glyphs.flatMap((rows, glyph) => Array.from({length: 16}, (_, i) => {
     const x = i % 4, y = Math.floor(i / 4);
     const pair = row => rows[row].slice(x * 2, x * 2 + 2);
     const bits = parseInt(pair(y * 2) + pair(y * 2 + 1), 2);
-    return {x, y, sign, bits, char: blocks[bits]};
+    return {x, y, glyph, bits, char: blocks[bits]};
   }));
   const sample = cells[1];
   const mix = (a, b, f) => a + (b - a) * f;
-  const ease = t => t * t * (3 - 2 * t);
+  // 位移带一次轻微回弹，透明度和像素间距只在 0～1 之间变化。
+  const spatial = t => 1 - (1-t)**3 * (1-3.6*t);
+  const effects = t => 1 - (1-t)**3;
   const clamp = t => Math.max(0, Math.min(1, t));
   const css = getComputedStyle(root);
   const color = name => css.getPropertyValue("--gg-" + name).trim();
@@ -53,11 +55,19 @@
   }
   if (!root.isConnected) return;
 
-  function drawSigns() {
-    for (const center of [112,320,528]) {
-      ctx.drawImage(texture, 2,16,2,14, center-8,172,16,112);
-      ctx.drawImage(texture, 2,2,24,12, center-96,76,192,96);
-    }
+  const centers = [178,462];
+  function drawSigns(progress) {
+    centers.forEach((center, i) => {
+      const rise = progress(7160+i*135, 760, spatial);
+      if (!rise) return;
+      ctx.save();
+      ctx.translate(center, 328 + (1-rise)*100);
+      ctx.scale(.88+.12*rise, rise);
+      ctx.globalAlpha = clamp(rise);
+      ctx.drawImage(texture, 2,16,2,14, -11,-154,22,154);
+      ctx.drawImage(texture, 2,2,24,12, -132,-286,264,132);
+      ctx.restore();
+    });
   }
 
   // 把块元素按四个象限绘制，避免系统字体替换、字距和抗锯齿造成白缝。
@@ -82,64 +92,83 @@
   }
 
   function draw(ms) {
-    const step = (a,b) => ease(clamp((ms-a)/(b-a)));
+    const progress = (start, duration, curve = effects) => curve(clamp((ms-start)/duration));
     ctx.setTransform(canvas.width/640,0,0,canvas.height/360,0,0);
     ctx.imageSmoothingEnabled = false;
     ctx.clearRect(0,0,640,360);
     const ink = color("primary"), text = color("on-surface");
     const paper = color("primary-container"), accent = color("tertiary-container");
-    const reveal = step(1240,2020), group = step(2450,3230);
-    const zoom = step(3460,4160) - step(5400,6030);
-    const finish = step(7220,8330);
-    if (finish) {
-      ctx.globalAlpha = finish;
-      drawSigns();
-      ctx.globalAlpha = 1;
-    }
+    const reveal = progress(1240,620);
+    const zoom = progress(3460,710,spatial) - progress(5410,650,spatial);
+    const focus = clamp(zoom);
+    drawSigns(progress);
     if (reveal < 1) {
       ctx.globalAlpha = 1-reveal;
-      box(150,96,340,116,paper,32);
-      const typed = "草方块".slice(0, Math.max(0, Math.floor((ms-120)/200)));
-      if (typed) label(typed,320,154,72,text);
-      box(326+36*typed.length,118,4,72,ink);
+      const count = Math.min(3, Math.max(0, Math.floor((ms-60)/210)));
+      const pulse = progress(270+(count-1)*210,330,spatial);
+      const width = 118+72*(count ? count-1+pulse : 0);
+      box(320-width/2,96,width,116,paper,58-count*8);
+      for (let n=0; n<count; n++) {
+        const pop = progress(270+n*210,350,spatial);
+        if (pop) label("草方块"[n],320+72*n-(width-118)/2,154+18*(1-pop),72*pop,text);
+      }
+      box(325+(width-118)/2,118,4,72,ink);
     }
-    const pitch = mix(mix(18,40,reveal)+group*5,20,finish)+zoom*20;
-    const spacing = mix(72,208,reveal);
-    const first = mix(320-spacing,176,zoom);
     for (const [i,cell] of cells.entries()) {
-      const opacity = reveal * (cell.sign ? 1-zoom : 1);
+      const {glyph, x:col, y:row} = cell;
+      const offset = glyph*62 + (col+row)*23;
+      const spread = progress(1240+offset,680,spatial);
+      const group = progress(2350+offset,550,spatial);
+      const opacity = progress(1240+offset,290) * (glyph ? (1-focus)**2 : 1);
       if (!opacity) continue;
-      const delay = (cell.y*12+cell.sign*4+cell.x)*23;
-      const merged = i===1 ? step(4370,4930) : step(5860+delay,6300+delay);
-      const land = step(7260+cell.y*170,8200+cell.y*170);
-      const x = first + cell.sign*spacing + (cell.x-1.5)*pitch + 5*finish;
-      const y = 154 + (cell.y-1.5)*pitch - land*25 - Math.sin(land*Math.PI)*22;
-      const size = pitch - group*(1-finish)*9;
-      ctx.globalAlpha = opacity*(1-finish);
+      const delay = (row*12+glyph*4+col)*22;
+      const merged = i===1 ? progress(4370,460) : progress(5860+delay,380);
+      const arrival = 7480+glyph*185+row*22;
+      const land = progress(arrival,830,spatial);
+      const settle = progress(arrival,520);
+      const pitch = 18+22*spread+group*5+(glyph ? 0 : zoom*20);
+      const origin = 320+(glyph-1)*mix(72,208,spread) + (glyph ? 190 : 64)*zoom;
+      // 普通牌宽 20 点。每字 8 点，第三个字从下一块牌的左端起排。
+      const target = centers[Math.floor(glyph/2)] + (glyph%2*8-6)*12;
+      const x = mix(origin+(col-1.5)*pitch,target+(col-1.5)*24,land);
+      const y = mix(154+(row-1.5)*pitch,114+(row-1.5)*24,land)
+        - Math.sin(Math.PI*clamp(land))*32;
+      const size = mix(pitch-group*9,24,land);
+      ctx.globalAlpha = opacity*(1-settle);
       if (group) box(x-size/2,y-size/2,size,size,i===1 && zoom ? accent : paper,6*group);
-      ctx.globalAlpha = opacity*(1-land);
       tile(cell.bits,x-size/2,y-size/2,size,4*(1-merged),ink,group ? null : paper);
-      if (land) {
-        ctx.globalAlpha = land;
+      if (settle) {
+        ctx.globalAlpha = settle;
         tile(blocks.indexOf(cell.char),x-size/2,y-size/2,size,0,"#1d1d21");
       }
     }
-    if (zoom) {
-      ctx.globalAlpha = zoom;
-      const join = step(4370,4930);
-      const x = mix(first-pitch/2,470,zoom), y = mix(154-1.5*pitch,144,zoom), size = mix(pitch-9,144,zoom);
-      box(x-size/2-10,y-size/2-10,size+20,size+20,accent,16);
+    if (focus) {
+      ctx.globalAlpha = focus;
+      const join = progress(4370,460);
+      const x = mix(89.5,470,zoom), y = mix(86.5,144,zoom)-52*Math.sin(focus*Math.PI);
+      const size = mix(36,144,zoom);
+      box(x-size/2-10,y-size/2-10,size+20,size+20,accent,35-19*join);
       tile(sample.bits,x-size/2,y-size/2,size,8*(1-join),color("on-tertiary-container"));
-      ctx.globalAlpha = zoom*join;
+      ctx.globalAlpha = focus*join;
       label("U+"+sample.char.codePointAt(0).toString(16).toUpperCase(),470,254,25,text);
     }
-    ctx.globalAlpha = 1-finish;
-    const caption = ms<1250 ? "输入「草方块」" : ms<2600 ? "拆成 8 行像素" :
-      ms<3720 ? "每 2 × 2 个像素分成一组" : ms<5650 ? "右上角留空，拼成「▙」" : "换成四行块元素";
-    label(caption,320,316,25,text);
+    for (const [start,end,caption] of captions) {
+      if (ms<start || ms>end) continue;
+      const enter = progress(start,360,spatial);
+      const exit = progress(end-170,170);
+      ctx.globalAlpha = clamp(enter)*(1-exit);
+      label(caption,320,316+18*(1-enter)-10*exit,25,text);
+    }
     ctx.globalAlpha = 1;
   }
 
+  const captions = [
+    [0,1290,"输入「草方块」"],
+    [1260,2480,"拆成 8 行像素"],
+    [2450,3650,"每 2 × 2 个像素分成一组"],
+    [3620,5630,"右上角留空，拼成「▙」"],
+    [5600,7280,"换成四行块元素"]
+  ];
   const control = document.createElement("button");
   control.type = "button";
   control.className = "gg-icon-btn";

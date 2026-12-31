@@ -19,8 +19,8 @@
     color: var(--gg-on-primary-container);
 }
 @media (prefers-reduced-motion: no-preference) {
-    #sign-demo [data-end] { animation: mc-replay .4s cubic-bezier(.2,1.5,.5,1); }
-    @keyframes mc-replay { from { opacity: 0; scale: .5; } }
+    #sign-demo [data-end] { animation: mc-replay .4s var(--gg-ease-spatial); }
+    @keyframes mc-replay { from { opacity: 0; scale: .5; rotate: -60deg; } }
 }
 @media print {
     #sign-demo .gg-icon-btn { display: none; }
