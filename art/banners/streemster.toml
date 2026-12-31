@@ -1,0 +1,7 @@
+version = "a1df3044-auto"
+sources = ["网站图标和首页的「Coming soon」 | https://web.archive.org/web/20210701200244/https://streemster.com/"]
+name = "Streemster"
+object = "src/icon.png"
+round = 0.08
+wide = 331
+card = 474

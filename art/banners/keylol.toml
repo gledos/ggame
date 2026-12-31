@@ -1,0 +1,7 @@
+version = "6b9fca95-auto"
+sources = ["其乐社区标志，页码照论坛的翻页栏排版 | https://keylol.com/f161-1"]
+name = "其乐"
+object = "src/logo.png"
+tint = true
+wide = 480
+card = 600

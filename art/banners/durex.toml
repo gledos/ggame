@@ -1,0 +1,7 @@
+version = "a6522070-auto"
+sources = ["杜蕾斯官方微博与喜茶的联名海报，左边是最初的，右边是最终的 | https://www.digitaling.com/articles/133797.html"]
+name = "杜蕾斯"
+object = "src/heytea-after.jpg"
+round = 0.08
+wide = 219
+card = 313

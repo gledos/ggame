@@ -1,0 +1,11 @@
+version = "8b87b34e-auto"
+sources = [
+  "条目里妖刀姬【阴阳师·樱雨刀舞】的对比图，左为原版，右为改版 | https://ggame.gledos.science/game/永劫无间.html",
+  "Steam 商店库简体中文标志，裁去赛季名 | https://store.steampowered.com/app/1203220/",
+]
+logo = "src/logo.png"
+crop = [0, 0, 460, 691]
+object = "media/game/永劫无间/妖刀姬【阴阳师·樱雨刀舞】_1.jxl"
+round = 0.06
+wide = 224
+card = 302

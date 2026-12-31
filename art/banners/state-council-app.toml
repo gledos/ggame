@@ -1,0 +1,7 @@
+version = "f74e96ce-auto"
+sources = ["国务院 App 的 App Store 官方图标 | https://apps.apple.com/cn/app/id1077644533"]
+name = "国务院"
+object = "src/icon.png"
+round = 0.08
+wide = 328
+card = 470

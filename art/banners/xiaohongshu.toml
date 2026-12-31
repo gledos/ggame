@@ -1,0 +1,8 @@
+version = "fb7b36d4-auto"
+sources = ["条目信息框标志，2021年6月4日 的微博原文 | https://ggame.gledos.science/software/小红书.html"]
+name = "小红书"
+object = "media/software/小红书/logo.svg"
+crop = [0, 20, 1600, 593]
+tint = true
+wide = 480
+card = 600

@@ -32,10 +32,10 @@ class Reading(unittest.TestCase):
     def setUp(self):
         self.out = Path(self.enterContext(tempfile.TemporaryDirectory()))
 
-    def go(self, *sources, answers=(), anything=False):
+    def go(self, *sources, answers=(), anything=False, wait=False):
         self.said = io.StringIO()
         with patch.object(read, "fetch", side_effect=list(answers)) as self.fetch, contextlib.redirect_stdout(self.said):
-            return read.run(self.out, [read.parse(source) for source in sources], anything)
+            return read.run(self.out, [read.parse(source) for source in sources], anything, wait)
 
     def names(self):
         return sorted(path.name for path in self.out.iterdir())
@@ -154,6 +154,17 @@ class Reading(unittest.TestCase):
             visit.side_effect = [(page, False), read.archive_today.CaptchaNeeded()]
             self.assertEqual(self.go("a=AbCdE", "d=DbCdE", "e=EbCdE", "f=FbCdE", f"g={WAYBACK}", answers=[http(429)]), 3)
             self.assertIn("没读的：at-e at-f", self.said.getvalue())
+            with patch.object(read.box, "wait") as wait:  # --wait：点完从停下的那份接着读，前面读过的不重读
+                visit.reset_mock()
+                visit.side_effect = [(page, False), read.archive_today.CaptchaNeeded(), (page, False), ({}, False), (page, False)]
+                self.assertEqual(self.go("i=IbCdE", "j=JbCdE", "k=KbCdE", "l=LbCdE", wait=True), 1)
+                self.assertEqual((wait.call_count, visit.call_count), (1, 5))
+                self.assertIn("没读到 1 份：at-k", self.said.getvalue())
+                wait.reset_mock()
+                visit.side_effect = read.archive_today.CaptchaNeeded()  # 点了也没用时不会一直等
+                self.assertEqual(self.go("m=MbCdE", wait=True), 3)
+                self.assertEqual(wait.call_count, read.AGAIN)
+            visit.side_effect = None
             tab.side_effect = read.BoxError("没有启动")
             self.assertEqual(self.go("h=HbCdE"), 1)
             self.assertIn("虚拟屏幕用不了", self.said.getvalue())

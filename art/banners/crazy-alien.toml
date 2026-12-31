@@ -1,0 +1,6 @@
+version = "140c014d"
+sources = ["官方剧照和片名标志 | https://www.themoviedb.org/movie/574037/images/backdrops"]
+logo = "src/logo.png"
+full = "src/cage.jpg"
+wide = [0, -101, 1240]
+card = [0, -15, 1200]

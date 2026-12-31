@@ -1,0 +1,9 @@
+version = "9d71cf8b-auto"
+sources = [
+  "维基百科拼图球标志 | https://commons.wikimedia.org/wiki/File:Wikipedia-logo-v2.svg",
+  "中文维基百科页首的字标 | https://zh.wikipedia.org/",
+]
+logo = "src/wordmark-hans.svg"
+object = "src/globe.svg"
+wide = 364
+card = 474

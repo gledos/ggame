@@ -1,0 +1,7 @@
+version = "5a2f0511-auto"
+sources = ["条目信息框标志 | https://zh.wikipedia.org/wiki/File:Songshuhui_logo.gif"]
+name = "科学松鼠会"
+object = "media/people/科学松鼠会/logo.jxl"
+round = 0.05
+wide = 480
+card = 600

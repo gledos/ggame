@@ -2,34 +2,17 @@
 from pathlib import Path
 import math
 import re
-from http.client import HTTPSConnection
 from io import BytesIO
 from tempfile import NamedTemporaryFile
-from urllib.parse import quote, unquote, urlsplit
 
 from PIL import Image, ImageDraw, ImageFilter, ImageOps, ImageFont
 import pillow_jxl  # 注册 JPEG XL 解码器
 
-
-def read_bytes(url):
-    # 只向本站媒体库请求图片，不跟随重定向。
-    path = quote(unquote(urlsplit(url).path), safe="/")
-    connection = HTTPSConnection("media.gledos.science", timeout=20)
-    try:
-        connection.request("GET", path)
-        response = connection.getresponse()
-        if response.status != 200:
-            raise ValueError(f"媒体库图片 HTTP {response.status}：{url}")
-        data = response.read(25 * 1024 * 1024 + 1)
-    finally:
-        connection.close()
-    if len(data) > 25 * 1024 * 1024:
-        raise ValueError(f"媒体库图片过大：{url}")
-    return data
+from . import media
 
 
 def read_image(url):
-    with Image.open(BytesIO(read_bytes(url))) as image:
+    with Image.open(BytesIO(media.read_bytes(url))) as image:
         return ImageOps.exif_transpose(image).convert("RGBA")
 
 

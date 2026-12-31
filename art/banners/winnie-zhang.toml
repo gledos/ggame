@@ -1,0 +1,9 @@
+version = "620ab156"
+sources = ["条目信息框照片，和TYZ一起荡秋千，CC BY 2.5 | https://commons.wikimedia.org/wiki/File:Zi_Ning_At_the_Guangzhou_Rocket_Girls_Concert.jpg"]
+name = "张紫宁"
+full = "media/people/张紫宁/张紫宁.webp"
+color = "#550f08"
+tone = 17
+shared = true
+wide = [600, 0, 640]
+card = [200, 0, 1000]

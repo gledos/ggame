@@ -1,0 +1,12 @@
+version = "1cba6a9f-auto"
+sources = [
+  "条目里骷髅巨人的前后对比截图 | https://ggame.gledos.science/game/皇室战争.html",
+  "腾讯服官网标志 | https://cr.qq.com/",
+]
+logo = "src/logo.png"
+crop = [780, 42, 1455, 523]
+object = "media/ShareX/game_皇室战争_202411_骷髅巨人.avif"
+round = 0.06
+wide = 472
+card = 600
+keep = true

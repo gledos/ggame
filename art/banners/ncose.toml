@@ -1,0 +1,7 @@
+version = "726ac718-auto"
+sources = ["NCOSE 标志里的石柱 | https://en.wikipedia.org/wiki/File:NCOSE_logo.jpg"]
+name = "NCOSE"
+object = "src/column.png"
+round = 0.08
+wide = 182
+card = 261

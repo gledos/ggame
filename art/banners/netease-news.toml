@@ -1,0 +1,7 @@
+version = "d7b4aaef-auto"
+sources = ["被删除的视频《如此打工30年》片头截图和条目信息框标志 | https://www.secretchina.com/news/gb/2024/01/11/1053275.html"]
+name = "网易新闻"
+object = "src/sc.jpg"
+round = 0.05
+wide = 560
+card = 620

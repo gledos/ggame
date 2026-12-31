@@ -1,0 +1,10 @@
+version = "87ca311f-auto"
+sources = [
+  ".xyz 注册局标志 | https://web.archive.org/web/20201231214723/https://gen.xyz/",
+  ".top 注册局标志 | https://www.nic.top/",
+]
+name = "机场中转域名"
+object = "src/top-large.png"
+wide = 470
+card = 520
+tint = true

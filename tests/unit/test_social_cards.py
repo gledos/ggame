@@ -1,20 +1,42 @@
 """横幅分享图：标题断行、缓存、信息框首图和封面样式。不联网。"""
-from io import BytesIO
+from contextlib import redirect_stderr
+from io import BytesIO, StringIO
 from pathlib import Path
+from ssl import SSLEOFError
 from tempfile import TemporaryDirectory
+import tomllib
 import unittest
 from unittest.mock import patch
 
 from PIL import Image
 
 from banner_assets import resolve_banner, versioned
-from sitebuild import social_cards
+from sitebuild import media, social_cards
 from sitebuild.infobox_banner import background, lettering
-from sitebuild.site import DOCS, ROOT
+from sitebuild.site import DOCS, ROOT, main_checkout
 from sitebuild.social_cards import fit_title, font, render
 from wiki_content import read_meta
 
 ROOM, SIZES = 552, range(124, 47, -2)
+
+
+class ReadBytesTests(unittest.TestCase):
+    def test_dropped_connection_is_tried_again(self):
+        with patch.object(media.time, "sleep"), redirect_stderr(StringIO()), patch.object(media, "HTTPSConnection") as connect:
+            good = connect.return_value.getresponse.return_value
+            good.status, good.read.return_value = 200, b"ok"
+            connect.return_value.request.side_effect = [SSLEOFError(), None]
+            self.assertEqual(media.read_bytes("https://media.gledos.science/a.jxl"), b"ok")
+            connect.return_value.request.side_effect = SSLEOFError()
+            connect.reset_mock()
+            with self.assertRaises(SSLEOFError):
+                media.read_bytes("https://media.gledos.science/a.jxl")
+            self.assertEqual(connect.call_count, media.TRIES)
+            connect.return_value.request.side_effect, good.status = None, 404
+            connect.reset_mock()
+            with self.assertRaises(ValueError):  # 图片不存在，重试也没用
+                media.read_bytes("https://media.gledos.science/a.jxl")
+            self.assertEqual(connect.call_count, 1)
 
 
 class SocialCardTests(unittest.TestCase):
@@ -35,6 +57,15 @@ class SocialCardTests(unittest.TestCase):
                 if not clipped:
                     self.assertEqual("".join(lines).replace(" ", ""), "".join(title.split()))
         self.assertTrue(fit_title("斯科特·约翰·莫里森", ROOM, SIZES)[1][0].endswith("·"))
+
+    def test_worktrees_share_the_cache(self):
+        with TemporaryDirectory() as folder:
+            main, tree, module = (Path(folder).resolve() / name for name in ("main", "main/.claude/worktrees/a", "main/module"))
+            (main / ".git/worktrees/a").mkdir(parents=True)
+            for path, link in ((tree, f"gitdir: {main}/.git/worktrees/a\n"), (module, "gitdir: ../.git/modules/module\n")):
+                path.mkdir(parents=True)
+                (path / ".git").write_text(link)
+            self.assertEqual([main_checkout(path) for path in (main, tree, module)], [main, main, module])
 
     def test_cache(self):
         with TemporaryDirectory() as folder, patch.object(social_cards, "CACHE", Path(folder)), \
@@ -102,12 +133,20 @@ class SocialCardTests(unittest.TestCase):
         used = [scene[5:] for path in DOCS.rglob("*.md")
                 if (scene := str(((read_meta(path) or {}).get("banner") or {}).get("scene", ""))).startswith("full-")]
         self.assertEqual(sorted(used), sorted(set(used)))
-        self.assertEqual(set(used), {file.stem for file in (ROOT / "art/banners").glob("*.html")})
+        art = ROOT / "art/banners"
+        sources = [file.stem for kind in ("*.html", "*.toml") for file in art.glob(kind)]
+        self.assertEqual(sorted(used), sorted(sources))
         for name in used:
             with self.subTest(scene=name):
-                source = (ROOT / f"art/banners/{name}.html").read_text(encoding="utf-8")
-                self.assertRegex(source, r'<meta name="source" content="[^"|]+ \| https?://[^"]+">|content="本站绘制">')
-                self.assertRegex(versioned(f"full-{name}"), rf"^full-{name}-[0-9a-f]{{8}}$")
+                if (art / f"{name}.toml").is_file():
+                    data = tomllib.loads((art / f"{name}.toml").read_text(encoding="utf-8"))
+                    self.assertTrue(data["sources"])
+                    for line in data["sources"]:
+                        self.assertRegex(line, r"^[^|]+ \| https?://\S+$|^本站绘制$")
+                else:
+                    source = (art / f"{name}.html").read_text(encoding="utf-8")
+                    self.assertRegex(source, r'<meta name="source" content="[^"|]+ \| https?://[^"]+">|content="本站绘制">')
+                self.assertRegex(versioned(f"full-{name}"), rf"^full-{name}-[0-9a-f]{{8}}(-auto)?$")
 
     def test_images(self):
         plate = Image.new("RGB", (1200, 630), "navy")

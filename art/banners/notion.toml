@@ -1,0 +1,7 @@
+version = "59ab2a2a-auto"
+sources = ["Notion 官网分享图 | https://www.notion.com/front-static/meta/global-evergreen-02.png"]
+name = "Notion"
+object = "src/keyart.png"
+round = 0.05
+wide = 560
+card = 620

@@ -1,0 +1,6 @@
+version = "999fcdd2-auto"
+sources = ["条目信息框标志和 7.8.1 版「Free Uyghur」公告配图 | https://notepad-plus-plus.org/news/v781-free-uyghur-edition/"]
+name = "Notepad++"
+object = "src/free-uyghur.png"
+wide = 444
+card = 520

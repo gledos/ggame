@@ -1,0 +1,7 @@
+version = "a5998775-auto"
+sources = ["《Cytus II》ConneR 原声集封面，收有大陆版删除的两首歌 | https://music.apple.com/tw/album/cytus-ii-conner-original-soundtrack/1445607805"]
+name = "Ice"
+object = "src/conner.jpg"
+round = 0.06
+wide = 336
+card = 454

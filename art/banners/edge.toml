@@ -1,0 +1,9 @@
+version = "39307c94-auto"
+sources = [
+  "2021 年 8 月 24 日大陆版新标签页的截图，红框和箭头是发帖人画的 | https://web.archive.org/web/20210825035010/https://answers.microsoft.com/zh-hans/microsoftedge/forum/all/突发/7324bc7c-58ec-4ee5-b01b-7bca795ca7a8",
+  "Microsoft Edge 标志 | https://commons.wikimedia.org/wiki/File:Microsoft_Edge_logo_(2019).svg",
+]
+name = "EDGE"
+object = "src/logo.svg"
+wide = 320
+card = 432

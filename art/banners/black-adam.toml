@@ -1,0 +1,6 @@
+version = "83f94a20"
+sources = ["TMDB 官方主视觉（右侧是命运博士）和中文片名标志 | https://www.themoviedb.org/movie/436270-black-adam/images/backdrops"]
+logo = "src/logo-hans.png"
+full = "src/cast.jpg"
+wide = [0, -9, 1240]
+card = [0, -1, 1200]

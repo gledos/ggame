@@ -1,0 +1,9 @@
+version = "6b408fa7"
+sources = [
+  "官网主视觉和标志 | https://www.deathmarchclub.com/",
+  "SteamGridDB 收录的官方横版主视觉 | https://www.steamgriddb.com/grid/531209",
+]
+logo = "src/head_img_title_b.png"
+full = "src/kv.png"
+wide = [0, -63, 1240]
+card = [0, 0, 1200]

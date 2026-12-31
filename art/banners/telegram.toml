@@ -1,0 +1,7 @@
+version = "859f2d15-auto"
+sources = ["2018 年 4 月 30 日加里宁格勒，抗议俄罗斯封锁 Telegram 的集会，Alexandr Podgorchuk（Klops.ru）摄，CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Rally_in_Telegram_support_in_Kaliningrad_(2018-04-30)_01.jpg"]
+name = "Telegram"
+object = "src/rally-plane.jpg"
+round = 0.05
+wide = 492
+card = 620

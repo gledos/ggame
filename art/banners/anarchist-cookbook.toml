@@ -1,0 +1,7 @@
+version = "aba37025-auto"
+sources = ["初版封面，维基共享资源 | https://commons.wikimedia.org/wiki/File:The_Anarchist_Cookbook_front_cover.jpg"]
+name = "The Anarchist Cookbook"
+object = "src/cover.jpg"
+round = 0.08
+wide = 255
+card = 365

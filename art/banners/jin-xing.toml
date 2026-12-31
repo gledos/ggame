@@ -1,0 +1,6 @@
+version = "1100e4fc"
+sources = ["维基共享资源照片，世界经济论坛，CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Jin_Xing.jpg"]
+name = "金星"
+full = "src/davos.jpg"
+wide = [0, -74, 1240]
+card = [0, -11, 1200]

@@ -1,0 +1,9 @@
+version = "4b8bb1a2"
+sources = [
+  "SteamGridDB 收录的官方封面横图 | https://www.steamgriddb.com/hero/98999",
+  "Steam 商店标志 | https://store.steampowered.com/app/2853730/",
+]
+logo = "src/logo-line.png"
+full = "src/wheel.png"
+wide = [0, 0, 1240]
+card = [-451, 0, 1951]

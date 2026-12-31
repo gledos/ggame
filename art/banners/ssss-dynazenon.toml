@@ -1,0 +1,9 @@
+version = "60be1896-auto"
+sources = ["条目里第九集的原版和哔哩哔哩版截图、TMDB 中文标志 | https://www.themoviedb.org/tv/96451-ssss-dynazenon/images/logos"]
+logo = "src/logo.png"
+white = true
+crop = [203, 109, 563, 338]
+object = "media/ssss_dynazenon/无纹身.webp"
+round = 0.06
+wide = 528
+card = 600

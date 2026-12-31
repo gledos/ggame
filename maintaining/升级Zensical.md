@@ -33,3 +33,4 @@
 8.  **改了外观的主题部件**：`md3.css` 按主题的类名改了回到顶部（`.md-top`）、窄窗口右下角的目录按钮（`.md-sidebar--secondary .md-sidebar-button`）、页脚（`.md-footer`、`.md-footer-meta__inner`、`.md-social__link`）、提示框、脚注、表格、灯箱；`footnotes.css` 改了脚注的悬浮预览（`.md-tooltip2[role="dialog"]`，开关是 `content.footnote.tooltips`）。类名变了，这些部件会悄悄变回主题原样（不会报错）。主题选择器的优先级变高也会盖掉这里的样式，目录按钮就是因为主题写的是 `.md-sidebar--secondary .md-sidebar-button` 才跟着写成两级。升级后用 `./build-preview.sh --drafts` 打开 `mkdocs/测试/` 的四个测试页，右下角的自动检查全部通过；再看一眼页脚和窄窗口的目录按钮，亮色、暗色各一次。
 9.  **侧边栏和目录**：连续拖动窗口、改变阅读宽度、展开和折叠提示框，检查侧边栏旁的文字绕排和下方标题。用空格、回车打开窄屏目录，Esc 关闭后焦点应回到按钮。
 10. **音频**：直接打开音频页，再从普通页即时导航进入，检查时间链接、键盘快进、倍速菜单和换页暂停。模拟脚本下载失败，确认能使用原生控件，重新进入时能重试。
+11. **[阅读黑幕](条目组件.md#阅读黑幕)**：构建后运行 `tests/run.sh site` 和 `uv run --with playwright --with pyyaml python tests/browser/test_reading_curtain.py`。检查未解锁时源码没有正文和章节标题，信息框、脚注编号仍可见。解锁后点目录、图片、脚注和返回箭头，再刷新确认重新遮住。若目录结构或 `window.document$` 有变化，核对 `reading_curtain.py` 的 `extract_toc` 和 `reading-curtain.js` 的 `mountContent`。

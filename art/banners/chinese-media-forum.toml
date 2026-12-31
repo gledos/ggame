@@ -1,0 +1,7 @@
+version = "1dfa3049-auto"
+sources = ["2017 年第九届论坛官方专题的页头，裁去「第九届」 | https://web.archive.org/web/20211105062418/http://www.chinanews.com/gn/z/huawenluntan/index.shtml"]
+logo = "src/title.png"
+object = "src/emblem.png"
+wide = 470
+card = 520
+tint = true

@@ -1,0 +1,8 @@
+version = "0884807e-auto"
+sources = ["本站存的真假健康码对比图 | https://media.gledos.science/ggame/software/电子护照/Health_Code_Demo/compare.jxl"]
+name = "健康码模拟"
+crop = [0, 0, 392, 454]
+object = "src/compare.png"
+round = 0.06
+wide = 290
+card = 392

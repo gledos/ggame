@@ -1,0 +1,11 @@
+version = "11b242c8-auto"
+sources = [
+  "条目里育碧公布的 Y3S4 改动对比图 | https://ggame.gledos.science/game/彩虹六号：围攻.html",
+  "标志 | https://www.steamgriddb.com/logo/34154",
+]
+logo = "src/logo.png"
+crop = [520, 0, 980, 440]
+object = "media/ShareX/game_彩虹六号：围攻_Y3S4_changes2_337189.jxl"
+round = 0.06
+wide = 351
+card = 474

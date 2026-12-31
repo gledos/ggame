@@ -1,0 +1,6 @@
+version = "0938c319-auto"
+sources = ["Steam 开发者主页的头像，描成矢量 | https://store.steampowered.com/developer/DSGame"]
+name = "DSGame"
+object = "src/rabbit.svg"
+wide = 266
+card = 347

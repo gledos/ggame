@@ -1,0 +1,10 @@
+version = "d8981245-auto"
+sources = [
+  "条目里的骷髅王原版和低暴力版肖像 | https://liquipedia.net/dota2/Low_Violence#Skeleton_King",
+  "条目信息框标志和 Steam 商店标志 | https://store.steampowered.com/app/570/",
+]
+object = "media/game/Dota_2/skeleton-king-portrait-lv.jxl"
+round = 0.08
+wide = 254
+card = 363
+name = "DOTA 2"

@@ -1,0 +1,7 @@
+version = "3f436409-auto"
+sources = ["Wolff Olins 的 Patreon 2023 年品牌主视觉 | https://wolffolins.com/work/patreon"]
+name = "Patreon"
+object = "src/hero.jpg"
+round = 0.05
+wide = 492
+card = 620

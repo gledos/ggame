@@ -1,0 +1,8 @@
+version = "716ed81f-auto"
+sources = ["宝塔面板官网标志 | https://www.bt.cn/new/index.html"]
+name = "宝塔面板"
+object = "src/logo.svg"
+crop = [0, 0, 1597, 859]
+tint = true
+wide = 480
+card = 600

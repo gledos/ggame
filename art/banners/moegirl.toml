@@ -1,0 +1,6 @@
+version = "3ce10548-auto"
+sources = ["站内标题字标和首页看板娘，黑条是萌娘百科的「黑幕」样式 | https://zh.moegirl.org.cn/Mainpage"]
+logo = "src/title.svg"
+object = "src/girl.png"
+wide = 251
+card = 328

@@ -1,0 +1,10 @@
+version = "99f44844-auto"
+sources = [
+  "迈克尔·杰克逊官方频道监狱版 MV 的画面 | https://www.youtube.com/watch?v=t1pqi8vjTLY",
+  "条目里的单曲封面，取手写歌名 | https://ggame.gledos.science/video/They_don't_care_about_us.html",
+]
+name = "They Don't Care About Us"
+object = "media/video/They_don't_care_about_us/cover.jxl"
+round = 0.08
+wide = 328
+card = 470

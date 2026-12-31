@@ -1,0 +1,9 @@
+version = "c293a5c1"
+sources = [
+  "Steam 商店主图裁切放大，左侧和下方用同图的墙和草地延展（schoolyard.png） | https://store.steampowered.com/app/589590/",
+  "SteamGridDB 收录的官方标志 | https://www.steamgriddb.com/logo/164732",
+]
+logo = "src/logo.png"
+full = "src/schoolyard.png"
+wide = [0, -41, 1240]
+card = [-114, 0, 1390]

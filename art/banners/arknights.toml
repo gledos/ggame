@@ -1,0 +1,10 @@
+version = "3e3a26f6"
+sources = [
+  "官网壁纸《启航》 | https://ak.hypergryph.com/",
+  "游戏标志 | https://commons.moegirl.org.cn/File:明日方舟_logo白_无字.png",
+]
+logo = "src/logo.png"
+full = "src/sail.png"
+bright = 0.86
+wide = [-30, -235, 1760]
+card = [-20, -150, 1700]

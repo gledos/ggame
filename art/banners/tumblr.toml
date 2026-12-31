@@ -1,0 +1,7 @@
+version = "33652d1c-auto"
+sources = ["App Store 宣传图和 tumblr.com/logo 的字标 | https://apps.apple.com/cn/app/id305343404"]
+logo = "src/wordmark.png"
+object = "src/p4.jpg"
+round = 0.08
+wide = 184
+card = 264

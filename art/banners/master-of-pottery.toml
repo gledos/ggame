@@ -1,0 +1,6 @@
+version = "8d1b4722"
+sources = ["Steam 商店库横图、背景图和中文标志 | https://store.steampowered.com/app/1160490/"]
+logo = "src/logo.png"
+full = "src/bg.jpg"
+wide = [0, -149, 1240]
+card = [0, -23, 1200]

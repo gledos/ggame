@@ -1,0 +1,10 @@
+version = "69802452-auto"
+sources = [
+  "改名前的频道头像，2023-06-03 存档 | https://web.archive.org/web/20230603213412/https://www.youtube.com/channel/UC5xunxPS6oZ1zzKufgREFuA",
+  "改名为 LIFEANO CLUB 后的频道头像 | https://www.youtube.com/channel/UC5xunxPS6oZ1zzKufgREFuA",
+]
+name = "袁腾飞"
+object = "src/old-avatar.jpg"
+round = 0.06
+wide = 334
+card = 451

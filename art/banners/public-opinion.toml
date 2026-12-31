@@ -1,0 +1,6 @@
+version = "4648429d-auto"
+sources = ["TOOM 舆情官网产品图 | https://www.toom.cn/"]
+name = "网络舆情"
+object = "src/toom-laptop.png"
+wide = 470
+card = 520

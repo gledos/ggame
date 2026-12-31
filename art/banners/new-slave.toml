@@ -1,0 +1,7 @@
+version = "0965c194-auto"
+sources = ["条目里的视频截图 | https://ggame.gledos.science/sound/New_Slave.html"]
+name = "NewSlave"
+object = "media/sound/New_Slave/poster.jxl"
+round = 0.05
+wide = 560
+card = 620

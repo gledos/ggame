@@ -1,0 +1,7 @@
+version = "0815e05c-auto"
+sources = ["条目里动画第一集的人物介绍画面 | https://ggame.gledos.science/video/恋爱Flops.html"]
+name = "恋爱Flops"
+object = "media/video/恋爱Flops/动画_保加利亚.jxl"
+round = 0.06
+wide = 560
+card = 600

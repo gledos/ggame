@@ -1,0 +1,6 @@
+version = "bdc5d1d4"
+sources = ["Arch 的 YouTube 频道横幅 | https://www.youtube.com/channel/UChS9wazLlTUHSTeKVG39hZw"]
+name = "Arch"
+full = "src/header.png"
+wide = [0, -74, 1240]
+card = [0, -11, 1200]

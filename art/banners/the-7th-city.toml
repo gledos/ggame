@@ -1,0 +1,10 @@
+version = "391db2c9-auto"
+sources = [
+  "网易官方立绘，角色朝奈 | https://zh.moegirl.org.cn/朝奈",
+  "官网标志 | https://f7.163.com/",
+]
+logo = "src/logo.png"
+object = "src/asana.jpg"
+round = 0.08
+wide = 246
+card = 352

@@ -1,0 +1,7 @@
+version = "9dff6831-auto"
+sources = ["19 世纪末《国际歌》歌谱封面，J. Jonchère 绘，公有领域 | https://commons.wikimedia.org/wiki/File:L%27Internationale_-illustration_couleurs_J_Jonch%C3%A8re_(18_-19_)-_(M%C3%A9diHAL_543122).jpg"]
+name = "国际歌"
+object = "src/cover.jpg"
+round = 0.08
+wide = 268
+card = 384

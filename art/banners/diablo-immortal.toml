@@ -1,0 +1,10 @@
+version = "4ab183c4-auto"
+sources = [
+  "游戏登录画面里的迪亚波罗，SteamGridDB 收录的官方图 | https://www.steamgriddb.com/grid/658307",
+  "大陆服官网的中文标志 | https://di.blizzard.cn/index.html",
+]
+object = "src/demon.png"
+round = 0.08
+wide = 219
+card = 313
+name = "暗黑破坏神：不朽"

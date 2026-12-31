@@ -1,0 +1,10 @@
+version = "5812564c-auto"
+sources = [
+  "条目里激流大行动布章的原版和国服版 | https://ggame.gledos.science/game/CSGO.html",
+  "Steam 商店库横图和简体中文标志 | https://store.steampowered.com/app/730/",
+]
+logo = "src/logo.png"
+crop = [246, 0, 491, 177]
+object = "media/game/csgo/布章1.webp"
+wide = 420
+card = 567

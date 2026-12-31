@@ -1,0 +1,7 @@
+version = "0afbba57-auto"
+sources = ["《倒退的帝国》2020 年版封面，豆瓣 | https://book.douban.com/subject/34971432/"]
+name = "倒退的帝国"
+object = "src/cover-2020.jpg"
+round = 0.08
+wide = 226
+card = 323

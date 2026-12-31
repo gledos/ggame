@@ -1,0 +1,8 @@
+version = "61ca0902-auto"
+sources = ["赛雷三分钟和赛雷话金的 YouTube 频道头像 | https://www.youtube.com/channel/UCWYt5sNnIGxUZS11IX9XY1Q"]
+name = "赛雷"
+full = "src/jin.jpg"
+color = "#dbd173"
+bright = 0.8
+wide = [640, -36, 600]
+card = [500, -13, 700]

@@ -1,0 +1,6 @@
+version = "265c4778"
+sources = ["Steam 商店库《街霸V》横图 | https://store.steampowered.com/app/310950/"]
+name = "街"
+full = "src/hero.jpg"
+wide = [0, 0, 1240]
+card = [-451, 0, 1951]

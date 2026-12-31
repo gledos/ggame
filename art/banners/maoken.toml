@@ -1,0 +1,7 @@
+version = "65c35121-auto"
+sources = ["官网标志，什锦黑字样 | https://www.maoken.com/assorted"]
+name = "猫啃网"
+object = "src/as-preview.png"
+wide = 303
+card = 395
+tint = true

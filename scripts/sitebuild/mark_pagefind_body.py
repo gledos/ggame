@@ -21,7 +21,7 @@ UNLISTED = {"404.html", "catalog.html", "tags.html"}
 def run(site):
     marked = 0
     for page in site:
-        if page.path in UNLISTED or page.html.count(ARTICLE) != 1:
+        if page.no_crawl or page.path in UNLISTED or page.html.count(ARTICLE) != 1:
             continue
         folder, nested, _ = page.path.partition("/")
         section = f' data-pagefind-filter="section:{escape(folder)}"' if nested else ""

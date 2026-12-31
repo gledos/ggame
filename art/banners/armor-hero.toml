@@ -1,0 +1,6 @@
+version = "e0b7150c"
+sources = ["TMDB《铠甲勇士刑天》剧照和片名标志 | https://www.themoviedb.org/tv/122079/images/backdrops"]
+logo = "src/logo.png"
+full = "src/three.jpg"
+wide = [0, -15, 1240]
+card = [0, -2, 1200]

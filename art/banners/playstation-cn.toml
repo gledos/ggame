@@ -1,0 +1,9 @@
+version = "ff142d1d-auto"
+sources = [
+  "DualShock 4，Evan-Amos 摄，公有领域，去掉白底 | https://commons.wikimedia.org/wiki/File:DualShock_4.jpg",
+  "PS4 6.20 系统解除锁区的按键组合，条目正文 | https://ggame.gledos.science/company/Sony/playstation.html",
+]
+name = "PlayStation"
+object = "src/ds4-cut.png"
+wide = 379
+card = 493

@@ -1,0 +1,7 @@
+version = "9388d247-auto"
+sources = ["条目信息框里 2008 年的牛博网页头，描边放大 | https://ggame.gledos.science/website/牛博网.html"]
+name = "牛博网"
+object = "src/niu.png"
+wide = 316
+card = 412
+tint = true

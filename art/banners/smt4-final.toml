@@ -1,0 +1,10 @@
+version = "b4010adf"
+sources = [
+  "SteamGridDB 上的横图，未找到官方原始出处 | https://www.steamgriddb.com/game/5250176/heroes",
+  "日版标志 | https://www.steamgriddb.com/game/5250176/logos",
+]
+logo = "src/logo.png"
+full = "src/hero-dark.png"
+wide = [0, 0, 1240]
+card = [-751, 0, 1951]
+keep = true

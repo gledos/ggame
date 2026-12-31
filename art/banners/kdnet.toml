@@ -1,0 +1,11 @@
+version = "80c36f36-auto"
+sources = [
+  "2021年3月30日 的关闭公告，照澎湃新闻刊登的截图重排 | https://www.thepaper.cn/newsDetail_forward_11984198",
+  "官网的书法标志，取自图标字体 | https://www.9kd.com/",
+]
+logo = "src/logo.svg"
+lines = [{ dots = "公告", text = "关闭" }, { text = "《猫眼看人》" }]
+mark = "#f2623d"
+color = "#f2623d"  # 公告的橙点
+wide = 80
+card = 82

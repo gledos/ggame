@@ -60,7 +60,9 @@ def main() -> None:
     # 用索引的副本，免得同时跑两个检查时抢索引锁
     with tempfile.TemporaryDirectory() as folder:
         index = shutil.copy(git("rev-parse", "--path-format=absolute", "--git-path", "index"), folder)
-        new = git("stash", "create", env={**os.environ, "GIT_INDEX_FILE": index}) or git("rev-parse", "HEAD")
+        env = {**os.environ, "GIT_INDEX_FILE": index}
+        git("update-index", "-q", "--refresh", env=env)  # 只有修改时间变了时，不先刷新，stash create 会报错
+        new = git("stash", "create", env=env) or git("rev-parse", "HEAD")
     if a.brief is not None:
         print(brief.text(base, new, a.evidence[0], a.evidence[1:], a.brief))
         return

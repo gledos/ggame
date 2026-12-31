@@ -1,0 +1,11 @@
+version = "d574a5a6-auto"
+sources = [
+  "第一财经的搜索结果截图，2023-05-23，照截图重排 | https://www.yicai.com/news/101764660.html",
+  "条目信息框标志 | https://ggame.gledos.science/company/百度/百度搜索.html",
+]
+logo = "media/company/百度/百度搜索/Baidu.svg"
+lines = [{ text = "爱奇艺", box = true }, { text = "抱歉没有找到" }]
+mark = "#4e6ef2"
+color = "#4e6ef2"  # 截图里搜索框和按钮的蓝，标志里红字更多，不自动取
+wide = 70
+card = 76

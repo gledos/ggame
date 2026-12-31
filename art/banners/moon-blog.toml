@@ -1,0 +1,7 @@
+version = "a86ddbe1-auto"
+sources = ["2010 年 5 月 17 日《焦点访谈》里的月光论坛，月光博客转载的电视画面 | https://www.williamlong.info/archives/2182.html"]
+name = "月光博客"
+object = "src/cctv.jpg"
+round = 0.05
+wide = 437
+card = 620

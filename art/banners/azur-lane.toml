@@ -1,0 +1,11 @@
+version = "60abdb4f-auto"
+sources = [
+  "条目里库尔斯克的通常版和规制版立绘 | https://tieba.baidu.com/p/8315800369",
+  "条目信息框标志 | https://ggame.gledos.science/game/碧蓝航线.html",
+]
+crop = [27, 88, 512, 773]
+object = "media/ShareX/game_碧蓝航线_Azur_Lane_库尔斯克2.jxl"
+round = 0.06
+wide = 238
+card = 321
+name = "碧蓝航线"

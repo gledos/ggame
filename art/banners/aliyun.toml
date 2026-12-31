@@ -1,0 +1,7 @@
+version = "0bfdadb4-auto"
+sources = ["香港軒尼詩道电车站的阿里云广告牌，2019年1月，Fooksou Lamimo，CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:HK_CWB_銅鑼灣_Causeway_Bay_軒尼詩道_Hennessy_Road_tram_station_ads_阿里雲_Alibaba_Cloud_X_開飯喇_OpenRice_night_January_2019_SSG.jpg"]
+name = "阿里云"
+object = "src/tram.jpg"
+round = 0.05
+wide = 437
+card = 620

@@ -1,0 +1,11 @@
+version = "4fdb1936-auto"
+sources = [
+  "阿里云标志 | https://www.aliyun.com/",
+  "条目收录的获准顶级域名列表，出自 域名.信息 | https://archive.is/YnFEJ",
+]
+name = "阿里云域名注册商"
+object = "src/logo.svg"
+crop = [0, 2, 1577, 354]
+tint = true
+wide = 480
+card = 600

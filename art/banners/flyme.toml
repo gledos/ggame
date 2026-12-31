@@ -1,0 +1,7 @@
+version = "33df179d-auto"
+sources = ["发现者的手机截图和还原出的二维码，中间原已遮盖 | https://web.archive.org/web/20170922101101/http://www.jianshu.com/p/a1119d547f3d"]
+name = "Flyme"
+object = "src/j3.png"
+round = 0.08
+wide = 312
+card = 448

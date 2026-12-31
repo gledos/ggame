@@ -1,0 +1,9 @@
+version = "64eb566d"
+sources = [
+  "条目里首播（有旗帜）和重播（无旗帜）的画面 | https://ggame.gledos.science/video/半泽直树2.html",
+  "简体中文标志 | https://www.themoviedb.org/tv/55925/images/logos?image_language=zh",
+]
+name = "半泽直树2"
+full = "media/video/半泽直树2/重播.jxl"
+wide = [0, -75, 1240]
+card = [0, -12, 1200]

@@ -1,0 +1,11 @@
+version = "da74196c-auto"
+sources = [
+  "React 官网 2022 年 3 月 3 日的顶部公告 | https://web.archive.org/web/20220303012436/https://reactjs.org/",
+  "条目所用的 React 标志 | https://react.dev/",
+]
+name = "React"
+crop = [156, 0, 1404, 280]
+object = "src/bar-2.png"
+round = 0.06
+wide = 560
+card = 600

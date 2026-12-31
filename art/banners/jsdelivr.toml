@@ -1,0 +1,10 @@
+version = "38138865-auto"
+sources = [
+  "条目信息框标志 | https://ggame.gledos.science/serviceprovider/jsDelivr.html",
+  "jsDelivr 官网的大陆节点地图 | https://www.jsdelivr.com/network",
+]
+crop = [32, 0, 416, 444]
+object = "media/serviceprovider/jsDelivr/logo-white.svg"
+wide = 280
+card = 378
+name = "jsDelivr"

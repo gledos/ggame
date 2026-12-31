@@ -1,0 +1,9 @@
+version = "df31c891"
+sources = [
+  "官网 2021 年主视觉 | https://love.qq.com/main.html",
+  "官网标志 | https://love.qq.com/",
+]
+logo = "src/logo.png"
+full = "src/kv.jpg"
+wide = [0, -39, 1240]
+card = [-124, 0, 1407]

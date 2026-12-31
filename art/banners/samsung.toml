@@ -1,0 +1,7 @@
+version = "eb64be6c-auto"
+sources = ["条目引用的推文截图：波罗的海三国的三星官网，Galaxy Z Fold3 已改叫 Galaxy Fold3 | https://twitter.com/TheGalox_/status/1508604944831631362"]
+name = "三星"
+object = "src/fold.jpg"
+round = 0.08
+wide = 309
+card = 442

@@ -1,0 +1,6 @@
+version = "4c671589-auto"
+sources = ["《阴阳师》官网式神录的辉夜姬立绘，由竹达彩奈配音 | https://yys.163.com/shishen/280.html"]
+name = "竹达彩奈"
+object = "src/kaguya.png"
+wide = 357
+card = 465

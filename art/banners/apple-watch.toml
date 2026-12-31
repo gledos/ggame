@@ -1,0 +1,7 @@
+version = "64b97b88-auto"
+sources = ["Apple 2022 年彩虹表带新闻稿配图 | https://www.apple.com/newsroom/2022/05/apple-unveils-new-apple-watch-pride-edition-bands/"]
+name = "Apple\nWatch"
+object = "src/side.jpg"
+round = 0.08
+wide = 328
+card = 470

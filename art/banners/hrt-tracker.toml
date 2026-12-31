@@ -1,0 +1,7 @@
+version = "4b6a5fb4-auto"
+sources = ["项目仓库里的应用图标和分享图中的雌二醇浓度曲线 | https://github.com/SmirnovaOyama/Oyama-s-HRT-Tracker"]
+name = "Oyama's\nHRT Tracker"
+object = "src/icon.png"
+round = 0.08
+wide = 328
+card = 470

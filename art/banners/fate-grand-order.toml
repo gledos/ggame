@@ -1,0 +1,11 @@
+version = "70789651-auto"
+sources = [
+  "虞美人〔Assassin〕原卡面，Atlas Academy 收录的游戏素材 | https://apps.atlasacademy.io/db/JP/servant/230",
+  "2021 年改成的 Assassin 卡背，Mooncell 收录的游戏素材 | https://fgo.wiki/w/文件:Assassin金卡背.png",
+  "条目信息框标志 | https://ggame.gledos.science/game/命运_冠位指定.html",
+]
+object = "src/back.png"
+round = 0.08
+wide = 192
+card = 275
+name = "命运 冠位指定"

@@ -1,0 +1,11 @@
+version = "fa587b34-auto"
+sources = [
+  "百度软件中心的 PuTTY 下载页，FreeBuf 截图 | https://www.freebuf.com/news/171211.html",
+  "条目信息框标志 | https://ggame.gledos.science/company/百度/百度软件中心.html",
+]
+name = "百度软件中心"
+crop = [283, 0, 589, 239]
+object = "src/putty-page.png"
+round = 0.06
+wide = 430
+card = 581

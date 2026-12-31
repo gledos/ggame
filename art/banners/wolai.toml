@@ -1,0 +1,10 @@
+version = "5d24123a-auto"
+sources = [
+  "条目所用的「我来」标志 | https://ggame.gledos.science/software/我来(wolai).html",
+  "官网页眉的 wolai 字标 | https://www.wolai.com/",
+]
+logo = "src/logo-text.svg"
+object = "media/software/我来(wolai)/logo.jxl"
+round = 0.24
+wide = 324
+card = 450

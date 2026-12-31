@@ -70,6 +70,9 @@ def run(site):
     index = f"{site.url}index.html"
     xml = add_lastmod(file.read_text(encoding="utf-8"), last_modified())
     xml = replace_once(xml, f"<loc>{index}</loc>", f"<loc>{site.url}</loc>", "站点地图")
+    excluded = site.excluded_urls
+    xml = re.sub(r"<url>\s*<loc>([^<]+)</loc>.*?</url>\s*",
+                 lambda m: "" if unquote(m[1]) in excluded else m[0], xml, flags=re.S)
     home = site["index.html"]
     home.html = replace_once(home.html, f'<link rel="canonical" href="{index}"', f'<link rel="canonical" href="{site.url}"', "首页")
     (site.root / "sitemap-full.xml").write_text(CATALOG.sub("", xml), encoding="utf-8")

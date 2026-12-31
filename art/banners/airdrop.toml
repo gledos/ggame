@@ -1,0 +1,7 @@
+version = "cceb1027-auto"
+sources = ["9to5Mac 报道里的 iOS 16.1.1 设置画面，「所有人」只剩 10 分钟 | https://9to5mac.com/2022/11/09/everyone-option-airdrop-10-minutes-china/"]
+name = "AirDrop"
+object = "src/everyone-cn.jpg"
+round = 0.05
+wide = 560
+card = 620

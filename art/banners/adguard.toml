@@ -1,0 +1,11 @@
+version = "6d28b6e1-auto"
+sources = [
+  "App Store 里 AdGuard VPN 的两张宣传图 | https://apps.apple.com/us/app/adguard-vpn/id1525373602",
+  "条目信息框标志 | https://ggame.gledos.science/software/AdGuard.html",
+]
+name = "AdGuard"
+crop = [0, 979, 1287, 2656]
+object = "src/ninja.jpg"
+round = 0.06
+wide = 258
+card = 348

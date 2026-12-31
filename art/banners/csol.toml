@@ -1,0 +1,9 @@
+version = "853cfec0"
+sources = [
+  "SteamGridDB 收录的《反恐精英 Online》主视觉 | https://www.steamgriddb.com/hero/19766",
+  "条目信息框标志 | https://www.steamgriddb.com/logo/99355",
+]
+logo = "media/game/CSOL/logo-99355.jxl"
+full = "src/team.jpg"
+wide = [0, 0, 1240]
+card = [-451, 0, 1951]

@@ -1,0 +1,6 @@
+version = "46f7d595"
+sources = ["TMDB 电影主视觉和中文片名标志 | https://www.themoviedb.org/movie/458576-monster-hunter/images/backdrops"]
+logo = "src/logo-zh.png"
+full = "src/dragon.jpg"
+wide = [0, -65, 1240]
+card = [0, -10, 1200]

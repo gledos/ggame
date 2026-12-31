@@ -1,0 +1,7 @@
+version = "79c556de-auto"
+sources = ["《임을 위한 행진곡》单曲封面，Apple Music | https://music.apple.com/tw/album/1514032251"]
+name = "献给你的进行曲"
+object = "src/cover.jpg"
+round = 0.08
+wide = 328
+card = 470

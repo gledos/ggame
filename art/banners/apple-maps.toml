@@ -1,0 +1,8 @@
+version = "24129471-auto"
+sources = ["条目引用的推文截图：挂代理时的「中華民国総統府」和直连时的「小蒙牛顶级麻辣养生锅」 | https://web.archive.org/web/20211005015339/https://twitter.com/kwwmkt/status/1444690006237347845"]
+name = "苹果地图"
+crop = [38, 251, 562, 774]
+object = "src/p2.jpg"
+round = 0.06
+wide = 337
+card = 454

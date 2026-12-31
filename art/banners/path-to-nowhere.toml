@@ -1,0 +1,9 @@
+version = "dc773351-auto"
+sources = [
+  "温蒂立绘调整前后 | https://wiki.biligame.com/wqmt/游戏调整记录",
+  "官方标志，截自宣传片 | https://www.biubiu001.com/news/48338.html",
+]
+name = "无期迷途"
+object = "src/wendy-new.png"
+wide = 422
+card = 520

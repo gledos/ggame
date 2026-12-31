@@ -1,0 +1,7 @@
+version = "5b7e927c"
+sources = ["TMDB 横版主视觉和中文标志 | https://www.themoviedb.org/tv/1429/images/backdrops"]
+logo = "src/logo.png"
+full = "src/hero.jpg"
+wide = [0, -137, 1240]
+card = [0, -21, 1200]
+keep = true

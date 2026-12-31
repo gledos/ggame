@@ -1,0 +1,13 @@
+version = "46b0a765-auto"
+sources = [
+  "voidtools 官网的软件界面，照截图重排 | https://www.voidtools.com/support/everything/",
+  "Everything 图标 | https://commons.wikimedia.org/wiki/File:Everything_(software)_icon.png",
+]
+name = "Everything"
+lens = ["Windows Proximity Notification.wav", "Windows Proximity Connection.wav", "Windows Startup.wav", "Windows Shutdown.wav", "Windows Ringout.wav"]
+on = "Windows Startup.wav"
+fill = "#ff8000"
+mark = "#0275d9"
+color = "#0275d9"  # 截图里选中行的蓝，图标的橙色留给放大镜
+wide = [930, 190, 440]
+card = [930, 254, 400]

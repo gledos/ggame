@@ -1,0 +1,8 @@
+version = "0a133a94-auto"
+sources = ["早稻叽的哔哩哔哩头像 | https://space.bilibili.com/1950658"]
+name = "早稻叽"
+full = "src/avatar.jpg"
+color = "#f1dbdb"
+bright = 0.8
+wide = [640, -36, 600]
+card = [500, -13, 700]

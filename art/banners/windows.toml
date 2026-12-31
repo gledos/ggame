@@ -1,0 +1,11 @@
+version = "81516a19-auto"
+sources = [
+  "Windows 11 壁纸 | https://blogs.windows.com/windowsexperience/2021/06/24/introducing-windows-11/",
+  "微软电脑管家官网界面图 | https://pcmanager.microsoft.com/zh-cn",
+]
+name = "Windows"
+crop = [0, 0, 702, 554]
+object = "src/pcmanager.webp"
+round = 0.06
+wide = 426
+card = 575

@@ -1,0 +1,7 @@
+version = "47713e2f"
+sources = ["Steam 商店库横图和标志 | https://store.steampowered.com/app/960170/"]
+logo = "src/logo.png"
+full = "src/hero.jpg"
+wide = [0, 0, 1240]
+card = [-330, 0, 1951]
+keep = true

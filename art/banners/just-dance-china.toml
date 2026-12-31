@@ -1,0 +1,6 @@
+version = "d6487d89"
+sources = ["国行版里被下架的《大碗宽面》舞蹈画面，3DM 评测截图 | https://www.3dmgame.com/score/3742428.html"]
+name = "舞力全开"
+full = "src/noodle.jpg"
+wide = [0, -74, 1240]
+card = [0, -11, 1200]

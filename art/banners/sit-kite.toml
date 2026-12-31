@@ -1,0 +1,7 @@
+version = "b8d5bad9-auto"
+sources = ["上应小风筝开发组 SIT-kite 的 GitHub 头像，放大后描边 | https://github.com/SIT-kite"]
+name = "学生自制学校系统"
+object = "src/kite-big.png"
+round = 0.08
+wide = 328
+card = 470

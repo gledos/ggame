@@ -1,0 +1,7 @@
+version = "6f271ffe-auto"
+sources = ["小米盒子和遥控器，Galaxyharrylion 摄，CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:XIAOMI_HD_Internet_TV_Box.jpg"]
+name = "智能机顶盒"
+object = "src/hero.jpg"
+round = 0.05
+wide = 521
+card = 620

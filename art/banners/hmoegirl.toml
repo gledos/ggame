@@ -1,0 +1,9 @@
+version = "2667491b-auto"
+sources = [
+  "H萌娘（net 域名）的网页背景图 | https://hmoegirl.net/images/a/a6/F004d7asadasd.png",
+  "条目引用的 H萌娘（net 域名）首页公告，文字照原文重排 | https://web.archive.org/web/20261222044450/https://hmoegirl.net/Mainpage",
+]
+name = "H萌娘"
+object = "src/a6.png"
+wide = 320
+card = 417

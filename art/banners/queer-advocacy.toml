@@ -1,0 +1,6 @@
+version = "fafb90e4-auto"
+sources = ["公众号注销后的页面截图。原图标志只有 28 像素宽，照原样描成矢量，灰字照录 | https://web.archive.org/web/20211105102240/https://www.rfa.org/cantonese/news/lgbt-11052021034546.html"]
+name = "同志平等权益促进会"
+object = "src/mark.svg"
+wide = 396
+card = 516

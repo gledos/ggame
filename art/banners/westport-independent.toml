@@ -1,0 +1,10 @@
+version = "c23e6ad0"
+sources = [
+  "Steam 商店页背景图 | https://store.steampowered.com/app/352240/",
+  "游戏标志 | https://www.steamgriddb.com/game/6822",
+]
+logo = "src/logo.png"
+full = "src/fist.png"
+wide = [0, -75, 1240]
+card = [0, -11, 1200]
+white = true

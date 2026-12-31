@@ -1,0 +1,6 @@
+version = "4b881a5f"
+sources = ["Steam 商店库横图和繁体中文版封面 | https://store.steampowered.com/app/720560/"]
+logo = "src/logo-tc.png"
+full = "src/hero.jpg"
+wide = [0, 0, 1240]
+card = [-375, 0, 1951]

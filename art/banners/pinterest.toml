@@ -1,0 +1,7 @@
+version = "cc64dc14-auto"
+sources = ["App Store 官方截图里的瀑布流和条目信息框标志 | https://apps.apple.com/us/app/pinterest/id429047995"]
+name = "Pinterest"
+object = "src/app2.jpg"
+round = 0.08
+wide = 138
+card = 186

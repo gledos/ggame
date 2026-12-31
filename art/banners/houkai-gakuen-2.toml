@@ -1,0 +1,11 @@
+version = "5fec75c9"
+sources = [
+  "官网主视觉 | https://www.benghuai.com/index/",
+  "条目信息框标志 | https://ggame.gledos.science/game/崩坏学园2.html",
+]
+logo = "media/game/崩坏学园2/logo.jxl"
+crop = [0, 0, 1920, 744]
+full = "src/hero.jpg"
+wide = [0, -24, 1240]
+card = [-213, 0, 1626]
+keep = true

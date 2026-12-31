@@ -1,0 +1,8 @@
+version = "f5bf3240-auto"
+sources = ["官方网站分享图里的标志 | https://tenkafuma.com/"]
+name = "天下布魔"
+crop = [32, 300, 576, 720]
+object = "src/og.jpg"
+round = 0.06
+wide = 435
+card = 588

@@ -457,8 +457,9 @@
       delete link.dataset.scene;
     }, { once: true });
     link.prepend(art);
-    // 信息框横幅由构建生成，其余在媒体库
-    art.src = (scene.startsWith("infobox-") ? asset("assets/search/") : media) + scene + ".webp";
+    // 信息框横幅由构建生成，其余在媒体库。-auto 的另有一张浅色版
+    const light = scene.endsWith("-auto") && document.body.dataset.mdColorScheme !== "slate";
+    art.src = (scene.startsWith("infobox-") ? asset("assets/search/") : media) + scene + (light ? "-light.webp" : ".webp");
   }
 
   function startBanner() {

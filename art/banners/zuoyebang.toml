@@ -1,0 +1,11 @@
+version = "63a125db-auto"
+sources = [
+  "App Store 宣传图 | https://apps.apple.com/cn/app/id803781859",
+  "条目信息框图标 | https://ggame.gledos.science/software/作业帮.html",
+]
+name = "作业帮"
+crop = [62, 662, 1180, 1877]
+object = "src/sheet.jpg"
+round = 0.06
+wide = 309
+card = 417

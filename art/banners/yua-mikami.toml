@@ -1,0 +1,9 @@
+version = "3039ce09"
+sources = ["2019 年活动照片，Bject，CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mikami_Yua_to_K-POP_CIMG6553.jpg"]
+name = "三上悠亚"
+full = "src/photo.jpg"
+color = "#b39265"
+tone = 48
+shared = true
+wide = [640, -9, 600]
+card = [360, 0, 840]

@@ -1,0 +1,8 @@
+version = "9d77fbd4-auto"
+sources = ["条目引用的薛剑推文，2021 年 | https://twitter.com/xuejianosaka/status/1459331541671510017"]
+name = "薛剑"
+crop = [0, 0, 1080, 972]
+object = "src/tweet.png"
+round = 0.06
+wide = 373
+card = 504

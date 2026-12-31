@@ -1,0 +1,7 @@
+version = "7b128063-auto"
+sources = ["香港中文大学出版社的繁体中文版封面 | https://cup.cuhk.edu.hk/image/catalog/books/9789882372511_cover.jpg"]
+name = "茶馆"
+object = "src/cover.jpg"
+round = 0.08
+wide = 221
+card = 317

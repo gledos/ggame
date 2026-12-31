@@ -1,0 +1,9 @@
+version = "d8b9f04f"
+sources = [
+  "Steam 商店库横图 | https://store.steampowered.com/app/1671200/",
+  "官方简体中文标志，SteamGridDB 收录 | https://www.steamgriddb.com/logo/18956",
+]
+logo = "src/logo.png"
+full = "src/hero.jpg"
+wide = [0, 0, 1240]
+card = [0, 0, 1951]

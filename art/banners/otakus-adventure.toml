@@ -1,0 +1,9 @@
+version = "9f899d36"
+sources = [
+  "Steam 商店页背景图 | https://store.steampowered.com/app/937170/",
+  "条目信息框标志 | https://ggame.gledos.science/game/宅男的人间冒险.html",
+]
+logo = "media/game/宅男的人间冒险/logo.jxl"
+full = "src/bg.png"
+wide = [0, -60, 1240]
+card = [0, -9, 1200]

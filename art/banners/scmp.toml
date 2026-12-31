@@ -1,0 +1,7 @@
+version = "e8acdf38-auto"
+sources = ["2018 年 1 月 30 日的《南华早报》，Yammiswuicum 摄，CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:HK_newspaper_headline_Lego_candidate_%E5%A7%9A%E6%9D%BE%E7%82%8E_Edward_Yiu_Chung-yim_%E5%8D%97%E8%8F%AF%E6%97%A9%E5%A0%B1_South_China_Morning_Post_SCMP_30-Jan-2018_IX1.jpg"]
+name = "南华早报"
+object = "src/paper.jpg"
+round = 0.05
+wide = 491
+card = 620

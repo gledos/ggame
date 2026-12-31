@@ -1,0 +1,7 @@
+version = "9d409966-auto"
+sources = ["2021 年首页的背景图，右边是条目所引服务条款禁止上传的内容 | https://web.archive.org/web/20210305014151/https://imgtu.com/page/tos"]
+name = "路过图床"
+object = "src/cover.jpg"
+round = 0.05
+wide = 560
+card = 620

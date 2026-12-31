@@ -1,0 +1,10 @@
+version = "0772ca41"
+sources = [
+  "SteamGridDB 收录的 Uplay 官方标志 | https://www.steamgriddb.com/game/35345",
+  "《看门狗2》Steam 商店背景图 | https://store.steampowered.com/app/447040/",
+  "《光之子》Steam 商店截图 | https://store.steampowered.com/app/256290/",
+]
+logo = "src/logo.png"
+full = "src/child-of-light.jpg"
+wide = [0, -74, 1240]
+card = [0, -11, 1200]

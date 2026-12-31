@@ -1,0 +1,7 @@
+version = "d5242132-auto"
+sources = ["华为官网的浏览器图标 | https://consumer.huawei.com/cn/mobileservices/browser/"]
+name = "华ZWJ"
+object = "src/icon.png"
+round = 0.08
+wide = 328
+card = 470

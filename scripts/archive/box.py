@@ -30,6 +30,15 @@ FILES = Path(__file__).resolve().parent / "box"
 TABS = 3  # 最多同时存几条，再多容易被 archive.today 限制
 
 HOME = "https://archive.ph/"  # 验证记录按域名保存，不要换
+TARGETS = """import json, urllib.request
+from websocket import create_connection
+home = "http://127.0.0.1:9222"
+version = json.load(urllib.request.urlopen(home + "/json/version", timeout=10))
+socket = create_connection(version["webSocketDebuggerUrl"], timeout=10, origin=home)
+socket.send('{"id": 1, "method": "Target.getTargets"}')
+while (answer := json.loads(socket.recv())).get("id") != 1:
+    pass
+print(json.dumps(answer["result"]["targetInfos"]))"""
 
 
 class BoxError(RuntimeError):
@@ -87,6 +96,8 @@ class BoxTab:
         return self
 
     def __exit__(self, *_exc) -> None:
+        with contextlib.suppress(BoxError, ValueError, KeyError):  # 没关成的下次再关
+            sweep()
         try:
             self._process.communicate(timeout=20)
         except (OSError, ValueError, subprocess.TimeoutExpired):
@@ -135,6 +146,19 @@ def show_captcha() -> bool:
     if stuck:
         browser(f"activate/{stuck[0]}")
     return bool(stuck)
+
+
+def sweep() -> None:
+    """关掉点过验证以后剩下的标签页：停在验证页时留给 Lia 的那一页，通过后会跳到网页，已经没有脚本管它。
+
+    有脚本在用的（attached）、还停在验证页的、正在存的都不动。
+    """
+    for page in json.loads(docker("exec", NAME, "/usr/bin/python3", "-c", TARGETS)):
+        url, title = page["url"], page["title"]
+        ours = re.fullmatch(r"archive\.[a-z]+", urllib.parse.urlsplit(url).hostname or "")
+        if page["type"] == "page" and not page["attached"] and ours and "/wip/" not in url and not is_captcha(url, title):
+            with contextlib.suppress(BoxError):  # 别的脚本刚好先关掉了
+                browser(f"close/{page['targetId']}")
 
 
 def wait(hours: float = 12) -> None:

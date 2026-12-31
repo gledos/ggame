@@ -1,0 +1,6 @@
+version = "fb01e6e0-auto"
+sources = ["PlayGM 论坛页头标志，描边放大 | https://www.playgm.cc/"]
+name = "PlayGM"
+object = "src/ball.png"
+wide = 408
+card = 520

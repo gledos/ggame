@@ -14,7 +14,7 @@ The feeds hold their own copy of each page, so no other step affects them.
 """
 from html import escape, unescape
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import unquote, urljoin
 import json
 import re
 
@@ -44,7 +44,7 @@ def fix_html(html: str, page_url: str) -> tuple[str, int]:
     return URL_ATTR.sub(absolute, html), count
 
 
-def fix_rss(path: Path) -> int:
+def fix_rss(path: Path, excluded=frozenset()) -> int:
     xml = path.read_text(encoding="utf-8")
     total = 0
 
@@ -54,6 +54,9 @@ def fix_rss(path: Path) -> int:
         link = re.search(r"<link>(.*?)</link>", block, re.S)
         if not link:
             return block
+
+        if unquote(unescape(link[1].strip())) in excluded:
+            return ""
 
         def description(m):
             nonlocal total
@@ -68,10 +71,11 @@ def fix_rss(path: Path) -> int:
     return total
 
 
-def fix_json(path: Path) -> int:
+def fix_json(path: Path, excluded=frozenset()) -> int:
     feed = json.loads(path.read_text(encoding="utf-8"))
     total = 0
-    for entry in feed.get("items", []):
+    feed["items"] = [item for item in feed["items"] if unquote(item.get("url") or "") not in excluded]
+    for entry in feed["items"]:
         page_url = entry.get("url")
         if not page_url:
             continue
@@ -87,5 +91,6 @@ def run(site):
     feeds = sorted(site.root.glob("feed_rss_*.xml")) + sorted(site.root.glob("feed_json_*.json"))
     if not feeds:
         raise BuildError("site/ 里没有订阅文件，检查 mkdocs.yml 的 rss 设置")
-    count = sum(fix_rss(path) if path.suffix == ".xml" else fix_json(path) for path in feeds)
+    excluded = site.excluded_urls
+    count = sum(fix_rss(path, excluded) if path.suffix == ".xml" else fix_json(path, excluded) for path in feeds)
     return f"{len(feeds)} 份订阅，{count} 个站内地址改为完整网址"

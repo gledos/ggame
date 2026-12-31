@@ -1,0 +1,9 @@
+version = "373ea863"
+sources = [
+  "SteamGridDB 上的横图，未找到官方原始出处 | https://www.steamgriddb.com/game/27691/heroes",
+  "标志 | https://store.steampowered.com/app/8500/",
+]
+logo = "src/logo.png"
+full = "src/hero.png"
+wide = [0, 0, 1240]
+card = [-751, 0, 1951]

@@ -1,0 +1,7 @@
+version = "426f1938-auto"
+sources = ["条目信息框封面 | https://ggame.gledos.science/text/全球通史.html"]
+name = "全球通史"
+object = "media/ShareX/text_全球通史_封面.jxl"
+round = 0.08
+wide = 229
+card = 329

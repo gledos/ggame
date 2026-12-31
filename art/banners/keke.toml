@@ -1,0 +1,6 @@
+version = "d7965268"
+sources = ["TMDB 上的官方剧照 | https://www.themoviedb.org/tv/106055/images/backdrops"]
+name = "唐可可"
+full = "src/still.jpg"
+wide = [0, -39, 1240]
+card = [0, -6, 1200]

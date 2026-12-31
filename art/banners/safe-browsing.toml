@@ -1,0 +1,8 @@
+version = "7e10fc9e-auto"
+sources = ["Chrome 触发 Safe Browsing 时的拦截页，截自浏览器自带的 chrome://interstitials/safebrowsing?type=phishing | https://safebrowsing.google.com/"]
+name = "Safe\nBrowsing"
+crop = [0, 144, 1608, 2016]
+object = "src/warning.png"
+round = 0.06
+wide = 289
+card = 390

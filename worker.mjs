@@ -46,6 +46,18 @@ const publicKey = "MCowBQYDK2VwAyEAPNMAURcs6nPdGywmXOoeGZu6uS1d/PpCPdx83Xr2+pU="
 const dayAt = time => new Date(time + 8 * hour).toISOString().slice(0, 10);
 const bytes = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
 
+const automation = /bot|spider|crawl|fetch|preview|headless|scrap|lighthouse|monitor|python|curl|wget|slurp|scanner|selenium|playwright|phantom|prerender|puppeteer|gpt|claude|perplexity|facebookexternalhit/i;
+
+function blockCrawler(request, url, blocked) {
+  let path;
+  try { path = decodeURIComponent(url.pathname); }
+  catch { return false; }
+  if (!blocked.has(path)) return false;
+  const ua = request.headers.get("user-agent");
+  return request.cf?.verifiedBotCategory || request.cf?.botManagement?.verifiedBot ||
+    !ua || automation.test(ua) || /agent|chatgpt|openai|anthropic|gemini|cohere|bytespider|diffbot|googleother|meta-external/i.test(ua);
+}
+
 function referral(request, url, response) {
   if (request.method !== "GET" || response.status !== 200 ||
       !/^text\/html\b/i.test(response.headers.get("content-type") || "") ||
@@ -55,7 +67,7 @@ function referral(request, url, response) {
   const bot = url.hostname === "localhost" ? undefined : request.cf?.botManagement;
   if (request.cf?.verifiedBotCategory || bot?.verifiedBot || (bot?.score > 0 && bot.score < 30) ||
       !/(Chrome|Firefox|Safari|CriOS|FxiOS|Edg)\//i.test(ua) ||
-      /bot|spider|crawl|fetch|preview|headless|scrap|lighthouse|monitor|python|curl|wget|slurp|scanner|selenium|playwright|phantom|prerender|puppeteer|gpt|claude|perplexity|facebookexternalhit/i.test(ua) ||
+      automation.test(ua) ||
       h.get("sec-fetch-mode") !== "navigate" || h.get("sec-fetch-dest") !== "document" ||
       /prefetch|prerender/i.test([h.get("purpose"), h.get("sec-purpose")].join(" "))) return;
   const ref = new URL(h.get("referer"));
@@ -117,11 +129,19 @@ export class Referrals {
   }
 }
 
-export default {
-  async fetch(request, env, ctx) {
+export function createWorker(paths) {
+  const blocked = new Set(paths);
+  return { fetch };
+
+  async function fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/referrals") return exportCounts(request, url, env);
     if (url.pathname !== "/api/repo") {
+      if (blockCrawler(request, url, blocked)) {
+        return new Response(null, { status: 403, headers: {
+          "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow"
+        } });
+      }
       const response = await env.ASSETS.fetch(request);
       if (ctx && (url.hostname === "ggame.gledos.science" || url.hostname === "localhost")) {
         ctx.waitUntil(record(request, url, response, env).catch(() => {}));
@@ -132,4 +152,4 @@ export default {
     const repo = env.REPO.get(env.REPO.idFromName("gledos/ggame"));
     return repo.fetch(url.origin + "/api/repo");
   }
-};
+}

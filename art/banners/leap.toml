@@ -1,0 +1,6 @@
+version = "6d9b8f3c"
+sources = ["TMDB 横版主视觉和片名标志 | https://www.themoviedb.org/movie/638032/images/backdrops"]
+logo = "src/logo-h.png"
+full = "src/hero.jpg"
+wide = [0, -12, 1240]
+card = [0, -2, 1200]

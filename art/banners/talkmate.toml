@@ -1,0 +1,10 @@
+version = "b3384776-auto"
+sources = [
+  "全球说官网标志 | https://www.talkmate.com/",
+  "全球说官网的藏语、维吾尔语课程图标 | https://course-assets1.talkmate.com/course/icons/TIB-3x.webp",
+]
+logo = "src/logo.svg"
+object = "src/uyg.webp"
+round = 0.08
+wide = 328
+card = 470

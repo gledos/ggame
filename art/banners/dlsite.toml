@@ -1,0 +1,10 @@
+version = "5493b58c-auto"
+sources = [
+  "DLsite 官网标志 | https://www.dlsite.com/modpub/images/common/logo_dlsite_color_01.svg",
+  "2024年3月26日站内信里的替换词，条目原文 | https://ggame.gledos.science/website/DLsite.html",
+]
+name = "DLsite"
+object = "src/logo.svg"
+tint = true
+wide = 480
+card = 600

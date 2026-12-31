@@ -1,0 +1,7 @@
+version = "7926e16b-auto"
+sources = ["TabbyCloud 通知频道的标志和 2021 年 8 月 20 日公告 | https://web.archive.org/web/20210821021648/https://t.me/s/TabbyCloud_Notice/305"]
+name = "TabbyCloud"
+object = "src/mark.svg"
+wide = 425
+card = 520
+tint = true

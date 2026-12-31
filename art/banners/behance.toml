@@ -1,0 +1,11 @@
+version = "d512c1c0-auto"
+sources = [
+  "大陆账号看到的页面截图，条目脚注引用的推文 | https://twitter.com/hahazwei/status/1559593084098269184",
+  "条目信息框标志 | https://ggame.gledos.science/company/Adobe/Behance.html",
+]
+logo = "media/company/Adobe/Behance/Behance_logo.svg"
+crop = [307, 54, 1741, 589]
+object = "src/no-access.jpg"
+round = 0.06
+wide = 560
+card = 600

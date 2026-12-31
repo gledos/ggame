@@ -1,0 +1,10 @@
+version = "bf4a3fea-auto"
+sources = [
+  "旧门头，南京新街口店，Haha169 摄，CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Miniso_Nanjing.jpg",
+  "换成中文后的门头，2024年9月，Shwangtianyuan 摄，CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Miniso_Xinlanhui-20240921.jpg",
+]
+name = "名创优品"
+object = "src/after.jpg"
+round = 0.05
+wide = 437
+card = 620

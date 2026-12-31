@@ -1,0 +1,7 @@
+version = "4497b8d0-auto"
+sources = ["湾仔皇后大道东路牌，作者 ILADHSL，CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:HK_Wan_Chai_Queen%27s_Road_East_name_sign_view_McGregor_Street_June-2013.JPG"]
+name = "皇后大道东"
+object = "src/sign.jpg"
+round = 0.05
+wide = 437
+card = 620

@@ -1,0 +1,7 @@
+version = "b9743461-auto"
+sources = ["条目信息框里的专辑《生无所求》封面 | https://music.apple.com/tw/album/1353747711"]
+name = "雨天的回忆"
+object = "media/sound/雨天的回忆/cover.jxl"
+round = 0.08
+wide = 328
+card = 470

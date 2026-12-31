@@ -1,0 +1,7 @@
+version = "23239d61-auto"
+sources = ["google.cn 首页的搜索图和跳转提示 | https://www.google.cn/"]
+name = "Google"
+object = "src/search.png"
+round = 0.05
+wide = 560
+card = 620

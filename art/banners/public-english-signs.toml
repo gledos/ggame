@@ -1,0 +1,10 @@
+version = "0f4768c0-auto"
+sources = [
+  "北京东大桥路路牌，Scott Meltzer，公有领域 | https://commons.wikimedia.org/wiki/File:Dongdaqiao_Lu_street_sign.JPG",
+  "上海甜爱路路牌，Emcc83，CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Tian%27ai_Road.JPG",
+]
+name = "公共服务领域\n英文标识"
+object = "src/rd.jpg"
+round = 0.05
+wide = 437
+card = 620

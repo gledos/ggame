@@ -1,0 +1,7 @@
+version = "daa2bd81-auto"
+sources = ["《随机波动》播客封面，Apple Podcasts | https://podcasts.apple.com/us/podcast/id1504681387"]
+name = "随机波动"
+object = "src/cover.jpg"
+round = 0.08
+wide = 328
+card = 470

@@ -1,0 +1,7 @@
+version = "1f76874d-auto"
+sources = ["徐州站的彩票销售亭，2018 年 6 月，MNXANL 摄，CC BY-SA 4.0，有裁切 | https://commons.wikimedia.org/wiki/File:201806_Lottery_Kiosk_at_Xuzhou_Station.jpg"]
+name = "网络代购彩票"
+object = "src/kiosk.jpg"
+round = 0.05
+wide = 494
+card = 620

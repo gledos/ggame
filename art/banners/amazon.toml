@@ -1,0 +1,10 @@
+version = "45a6e872-auto"
+sources = [
+  "亚马逊购物应用图标，包装箱、胶带和微笑箭头 | https://apps.apple.com/cn/app/id342576766",
+  "亚马逊中国标志里的中文名，放大后描边 | https://zh.wikipedia.org/wiki/File:Amazon.cn.png",
+]
+logo = "src/yamaxun.png"
+object = "src/icon.jpg"
+round = 0.08
+wide = 328
+card = 470

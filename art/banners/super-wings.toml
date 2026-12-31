@@ -1,0 +1,6 @@
+version = "c86cc6c3"
+sources = ["剧照和中文标志 | https://www.themoviedb.org/tv/71026/images/backdrops"]
+logo = "src/logo.png"
+full = "src/earth.jpg"
+wide = [0, -89, 1240]
+card = [0, -14, 1200]

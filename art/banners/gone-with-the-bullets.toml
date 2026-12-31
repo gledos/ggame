@@ -1,0 +1,6 @@
+version = "71e23bd4"
+sources = ["TMDB 剧照和片名标志 | https://www.themoviedb.org/movie/312408/images/backdrops"]
+logo = "src/logo.png"
+full = "src/dance.jpg"
+wide = [0, -74, 1240]
+card = [0, -11, 1200]

@@ -1,0 +1,7 @@
+version = "0f315f68-auto"
+sources = ["流出 MV 的片头和画面，条目信息框与正文图片 | https://www.youtube.com/watch?v=Y8BoMJJ5AK4"]
+name = "CHINA"
+object = "media/sound/CHINA/poster.jxl"
+round = 0.05
+wide = 560
+card = 620

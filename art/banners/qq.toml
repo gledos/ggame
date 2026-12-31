@@ -1,0 +1,10 @@
+version = "e4fa6507-auto"
+sources = [
+  "App Store 应用图标 | https://apps.apple.com/cn/app/qq/id444934666",
+  "气泡文字是条目记录的图片屏蔽提示 | https://ggame.gledos.science/company/腾讯/QQ.html",
+]
+name = "QQ"
+object = "src/icon.png"
+round = 0.08
+wide = 328
+card = 470

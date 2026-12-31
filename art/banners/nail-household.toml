@@ -1,0 +1,6 @@
+version = "2ad07c20"
+sources = ["游戏标题画面，RFI 2010 年 9 月 21 日报道配图 | https://www.rfi.fr/cn/中国/20100921-电脑游戏钉子户大战拆迁队迅速走红引热议"]
+name = "钉子户大战拆迁队"
+full = "src/rfi.jpg"
+wide = [0, -197, 1240]
+card = [0, -30, 1200]

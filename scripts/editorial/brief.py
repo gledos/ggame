@@ -28,7 +28,11 @@ TEXT = """只读任务：核对条目的新稿。不改文件，不联网，不�
 
 ## 二、旧稿逐句找去向
 
-6.  旧稿有、新稿没有的说法逐条列出。换成较弱的词、丢了「某某说」、引文改成转述，也要列。脚本找到下面这些，只是线索，不全，也有正常的改写：
+6.  先运行下面的命令，它把旧稿逐句列出来（只读）。从第一句对到最后一句，不能只看抽样或脚本报的：
+
+        {command}
+
+    旧稿有、新稿没有的说法逐条列出。换成较弱的词、丢了「某某说」、引文改成转述，也要列。脚本找到下面这些，只是线索，不全，也有正常的改写：
 
 {lost}
 
@@ -41,7 +45,7 @@ TEXT = """只读任务：核对条目的新稿。不改文件，不联网，不�
 +   **必须改**：与来源不符，丢了是谁说的或限定，引文有错，自相矛盾，旧说法丢了或改弱。
 +   **建议改**：只写改了以后意思会变的。近义词、语序、可有可无的修饰不列。
 
-每条写页名、句子、问题、来源原文摘句、快照文件名和行号、改法。拿不准的标「拿不准」，没有依据的不凑数。最后写每页查了多少句，哪些没核实。
+每条写页名、句子、问题、来源原文摘句、快照文件名和行号、改法。拿不准的标「拿不准」，没有依据的不凑数。最后写每页新稿查了多少句、旧稿对了多少句，哪些没核实。
 """
 
 REMINDER = """（以上发给子 agent，这一段不发。全文只核对这一次：有协调会话另派人复核的，写稿会话不用再开。
@@ -97,5 +101,7 @@ def text(old: str, new: str, listing: str, folders: list[str], names: list[str])
         where.append(f"    +   旧稿：git -C {root} show {old[:10]}:{path}")
         lost += [f"    +   {page.split('/')[-1]}：{sentence}（找不到：{gone}）" for sentence, gone in lost_claims(show(old, path), show(new, now))]
     print(REMINDER, file=sys.stderr)
-    return TEXT.format(pages="\n".join(where), listing=Path(listing).resolve(), folders="、".join(str(Path(f).resolve()) for f in folders),
+    before = [f"'{page}'" for page in pages if f"docs/{page}.md" in modified]
+    command = f"cd '{root}' && python3 '{Path(__file__).resolve().with_name('check.py')}' {old[:10]} --old {' '.join(before)}" if before else "（都是新页，没有旧稿，这一节跳过）"
+    return TEXT.format(command=command, pages="\n".join(where), listing=Path(listing).resolve(), folders="、".join(str(Path(f).resolve()) for f in folders),
                        lost="\n".join(lost) or "    （没有）")

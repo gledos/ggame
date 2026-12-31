@@ -1,0 +1,6 @@
+version = "cfca5a4a"
+sources = ["Steam 商店库横图和简体中文标志 | https://store.steampowered.com/app/736190/"]
+logo = "src/logo.png"
+full = "src/hero.jpg"
+wide = [0, 0, 1240]
+card = [-451, 0, 1951]

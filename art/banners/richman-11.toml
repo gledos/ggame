@@ -1,0 +1,9 @@
+version = "0cc75e11"
+sources = [
+  "条目正文的宣传图，左为 Steam 国际版，右为蒸汽平台过审版 | https://ggame.gledos.science/game/大富翁.html",
+  "Steam 商店简体中文标志 | https://store.steampowered.com/app/2074800/",
+]
+logo = "src/logo.png"
+full = "media/ShareX/game_大富翁_蒸汽平台.jxl"
+wide = [0, -104, 1240]
+card = [0, -40, 1200]

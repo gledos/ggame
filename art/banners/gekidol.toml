@@ -1,0 +1,9 @@
+version = "e2eab741"
+sources = [
+  "TMDB 剧照 | https://www.themoviedb.org/tv/110207/images/backdrops",
+  "哔哩哔哩封面上的中文标志 | https://www.bilibili.com/bangumi/play/ss36289",
+]
+logo = "src/logo-outline.png"
+full = "src/c.jpg"
+wide = [0, -36, 1240]
+card = [0, -5, 1200]

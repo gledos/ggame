@@ -1,0 +1,8 @@
+version = "f7235648-auto"
+sources = ["papi酱《中文＋英文的混搭八法》视频封面 | https://www.bilibili.com/video/BV1Ws411k7tj"]
+name = "papi酱"
+full = "src/b9.jpg"
+color = "#c7c3bf"
+bright = 0.8
+wide = [601, 0, 639]
+card = [200, 0, 1000]

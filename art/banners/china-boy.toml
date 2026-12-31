@@ -1,0 +1,9 @@
+version = "4907702e"
+sources = ["中国BOY超级大猩猩的哔哩哔哩头像 | https://space.bilibili.com/562197"]
+name = "中国boy"
+full = "src/avatar.jpg"
+color = "#d63707"
+tone = 48
+shared = true
+wide = [640, -36, 600]
+card = [500, -12, 700]

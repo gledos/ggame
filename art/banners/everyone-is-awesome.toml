@@ -1,0 +1,7 @@
+version = "3ac6e42a-auto"
+sources = ["乐高官方情境照，条目引用的 Vogue Taiwan 报道刊载 | https://web.archive.org/web/20210916151729/https://www.vogue.com.tw/lifestyle/article/lego-lgbtq-everyone-is-awesome"]
+name = "Everyone is Awesome"
+object = "src/a.jpg"
+round = 0.05
+wide = 438
+card = 620

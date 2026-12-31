@@ -1,0 +1,9 @@
+version = "af46d57f"
+sources = [
+  "游戏里的战斗巴士，SteamGridDB 收录 | https://www.steamgriddb.com/hero/91298",
+  "官方标志，中文名照国服官网标志写在下面 | https://fn.qq.com/",
+]
+logo = "src/logo-white.png"
+full = "src/bus.png"
+wide = [0, 0, 1240]
+card = [-451, 0, 1951]

@@ -13,11 +13,11 @@ unit)
     uv run --isolated --python 3.12 --with-requirements requirements.txt python -m unittest discover -s tests/unit
     ;;
 site)
-    uv run --no-project --python 3.12 python -m unittest discover -s tests/site
+    uv run --isolated --python 3.12 --with-requirements requirements.txt python -m unittest discover -s tests/site
     ;;
 browser)
     for file in tests/browser/test_*.py; do
-        uv run --no-project --python 3.12 --with playwright python "$file"
+        uv run --no-project --python 3.12 --with playwright --with pyyaml python "$file"
     done
     ;;
 archive)

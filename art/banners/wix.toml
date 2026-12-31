@@ -1,0 +1,7 @@
+version = "cbaa20df-auto"
+sources = ["Wix 官网的标志和建站编辑器演示图 | https://www.wix.com/"]
+logo = "src/logo.svg"
+object = "src/editor.jpg"
+round = 0.08
+wide = 368
+card = 527
