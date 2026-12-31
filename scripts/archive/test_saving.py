@@ -219,6 +219,11 @@ class Saving(unittest.TestCase):
         self.assertEqual(batch.split("https://a/ --zotero-folder software/Oyama's_X --date 2026-12-29"),
                          ["https://a/", "--zotero-folder", "software/Oyama's_X", "--date", "2026-12-29"])
         self.assertEqual(batch.split("https://a/ --title '甲 乙' --author \"O'B\""), ["https://a/", "--title", "甲 乙", "--author", "O'B"])
+        self.assertEqual(batch.split("https://a/ --zotero-folder Oyama's_X --title Bob's"), ["https://a/", "--zotero-folder", "Oyama's_X", "--title", "Bob's"])
+        self.assertEqual(batch.split("https://a/?b=1&c=$d --title='甲 乙'"), ["https://a/?b=1&c=$d", "--title=甲 乙"])
+        self.assertEqual(batch.split(batch.deferred.shlex.quote("https://a/O'B (1)")), ["https://a/O'B (1)"])
+        with self.assertRaises(ValueError):
+            batch.split("https://a/ --title '甲 乙")
         with self.assertRaisesRegex(SystemExit, "引号没有成对"):
             batch.parse("docs/a.md", ['a=https://a/ --title "甲'])
         items = ["a=https://a/", "docs/software/乙.md", "b=https://b/?x=1 --date 2026-12-29"]

@@ -15,7 +15,6 @@
 先存标了「优先」的，存好一条就把存档链接补进页面里的脚注。日志在清单旁边的「待存档-结果」文件夹。--dry-run 只列出读到了什么。
 """
 import re
-import shlex
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -29,19 +28,26 @@ SCRIPT = Path(__file__).resolve().with_name("archive.py")
 MISSING = re.compile(r"^没有存成：.*$", re.M)
 FOOTNOTE = re.compile(r"^(?:\[\^[^\]]+\]: |> \+   ).*$", re.M)  # 后一种是「相关链接」里的一行
 UNSURE = re.compile(r"^.*(?:需要人工看一下|没有核对正文).*$", re.M)
+PART = re.compile(r"'[^']*'|\"[^\"]*\"")
+QUOTED = re.compile(rf"(?:{PART.pattern})+")
+OPTION = re.compile(r"(--[\w-]+=)?(.*)", re.S)
+WORD = re.compile(rf"(?:--[\w-]+=)?(?:{PART.pattern})+(?!\S)|\S+")
 JOBS = 3
 ROUNDS = 5  # --wait 最多等几次验证
 CAPTCHA = "等人机验证，还没有存"
 
 
 def split(rest: str) -> list[str]:
-    """拆开「网址 --选项 值」。文件夹名里的单个撇号（Oyama's）不是引号，按原样留着。"""
-    try:
-        return shlex.split(rest)
-    except ValueError:
-        parts = shlex.shlex(rest, posix=True)
-        parts.whitespace_split, parts.quotes, parts.escape, parts.commenters = True, '"', "", ""
-        return list(parts)
+    """拆开「网址 --选项 值」。只有整个值用引号包住时才算引号，文件夹名里的撇号（Oyama's）和反斜杠、$ 等都按原样留着。"""
+    words = []
+    for word in WORD.findall(rest):
+        option, value = OPTION.fullmatch(word).groups()
+        if value[:1] in ("'", '"'):
+            if not QUOTED.fullmatch(value):
+                raise ValueError(value)
+            value = "".join(part[1:-1] for part in PART.findall(value))
+        words.append((option or "") + value)
+    return words
 
 
 def archive(page: str, folder: Path, key: str, rest: str) -> str:

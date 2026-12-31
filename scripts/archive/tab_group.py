@@ -101,8 +101,12 @@ def groups(data: bytes) -> dict[str, list[tuple[str, str]]]:
 def read() -> dict[str, list[tuple[str, str]]]:
     """每个用户资料夹只看最新的会话文件，同名群组合在一起。"""
     found: dict[str, list[tuple[str, str]]] = {}
-    for folder in CHROME.glob("*/Sessions"):
-        files = sorted(folder.glob("Session_*"), key=lambda path: path.stat().st_mtime)
+    # 不用 glob：没有权限时它不报错，只当作没有文件
+    for folder in (profile / "Sessions" for profile in sorted(CHROME.iterdir())):
+        try:
+            files = sorted((path for path in folder.iterdir() if path.name.startswith("Session_")), key=lambda path: path.stat().st_mtime)
+        except (FileNotFoundError, NotADirectoryError):
+            continue
         if files:
             for name, tabs in groups(files[-1].read_bytes()).items():
                 found.setdefault(name, []).extend(tab for tab in tabs if tab not in found[name])
@@ -113,7 +117,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="取出 Chrome 里 ggame_ 开头的标签页群组")
     parser.add_argument("name", nargs="?", help="群组名，不写就列出全部")
     args = parser.parse_args()
-    found = read()
+    try:
+        found = read()
+    except PermissionError:
+        sys.exit("没有权限读取 Chrome 资料夹，被 macOS 的隐私设置拦住了。换到 Claude 的终端面板里运行同一条命令。")
+    except FileNotFoundError:
+        sys.exit(f"没有找到 Chrome 资料夹：{CHROME}")
     if not args.name:
         for name, tabs in found.items():
             print(f"{name}\t{len(tabs)} 个标签页")

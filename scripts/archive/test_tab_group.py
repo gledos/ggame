@@ -1,5 +1,8 @@
 import struct
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 import tab_group
 
@@ -51,6 +54,22 @@ class TabGroupTest(unittest.TestCase):
     def test_half_written_last_record(self):
         self.assertEqual(self.read(page(1, 0, "https://a.org/1", "一"), join(1, 1), name(1, "ggame_甲"), b"\xff\x00\x06ab"),
                          {"ggame_甲": [("https://a.org/1", "一")]})
+
+
+    def test_no_permission_is_reported(self):
+        with patch.object(tab_group.Path, "iterdir", side_effect=PermissionError), patch("sys.argv", ["tab_group.py"]), \
+                self.assertRaisesRegex(SystemExit, "没有权限"):
+            tab_group.main()
+
+    def test_folders_without_sessions_are_skipped(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "Default/Sessions").mkdir(parents=True)
+            (Path(folder) / "Crashpad").mkdir()
+            (Path(folder) / "Local State").write_text("")
+            (Path(folder) / "Default/Sessions/Session_1").write_bytes(
+                b"SNSS" + struct.pack("<i", 3) + page(1, 0, "https://a.org/1", "一") + join(1, 1) + name(1, "ggame_甲"))
+            with patch.object(tab_group, "CHROME", Path(folder)):
+                self.assertEqual(tab_group.read(), {"ggame_甲": [("https://a.org/1", "一")]})
 
 
 if __name__ == "__main__":
