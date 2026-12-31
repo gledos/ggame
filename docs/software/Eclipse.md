@@ -1,7 +1,7 @@
 ---
 title: Eclipse
 description: "开源集成开发环境。2022年2月，龙芯中科的 fang yaling 提交支持 LoongArch64 的代码，有开发者以中国在联合国的投票和 LoongArch 的独立性为由投票反对。代码 3 月合入，但官方一直没有发布龙芯版。"
-date: "2026-12-30T13:22:58"
+date: "2026-12-30T20:30:52"
 dateCreated: "2022-03-08T17:02:18"
 banner:
   scene: full-eclipse-ide
@@ -65,6 +65,6 @@ Lia 推测，这次争议可能影响了龙芯BBS 与龙芯问答社区，并导
 
 [^eswt]: fang yaling, *[Bug 578951 - Add LoongArch64 support](https://eclipse.googlesource.com/platform/eclipse.platform.swt/+/3f8b90af7b5b14184beab6d8674280d69b37bd98)*, Eclipse Git, 2022-03-17.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230054812/https://eclipse.googlesource.com/platform/eclipse.platform.swt/+/3f8b90af7b5b14184beab6d8674280d69b37bd98)）
 
-[^0301]: 玛丽亚·庞巴迪, 《[依领导要求，龙芯BBS和问答社区即将关闭。](https://micronews.godson.ac.cn/2022/1646161415.html)》, 狗剩微闻, 2022-03-01.（参照 2022-03-08, [Internet Archive](https://web.archive.org/web/20220302114903/https://micronews.godson.ac.cn/2022/1646161415.html)）
+[^0301]: 玛丽亚·庞巴迪, 《[依领导要求，龙芯BBS和问答社区即将关闭。](https://micronews.godson.ac.cn/2022/1646161415.html)》, 狗剩微闻, 2022-03-01.（参照 2022-03-08, [Internet Archive](https://web.archive.org/web/20220302114903/https://micronews.godson.ac.cn/2022/1646161415.html)）附言：网页写的 3月1日 19:03 是协调世界时，北京时间是 3月2日 03:03。
 
 [^1135]: tianxu1997, *[Updated the code related to LoongArch and added the necessary so files. by tianxu1997 · Pull Request #1135 · eclipse-platform/eclipse.platform.swt](https://github.com/eclipse-platform/eclipse.platform.swt/pull/1135)*, GitHub, 2024-03-22.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230054623/https://github.com/eclipse-platform/eclipse.platform.swt/pull/1135)）
