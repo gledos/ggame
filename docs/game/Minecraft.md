@@ -1,13 +1,13 @@
 ---
 title: Minecraft
 description: "Mojang 开发的沙盒游戏，大陆由网易代理。网易版 2019 年因联机房间涉黄被罚，2020 年禁止告示牌和书显示文字，后来又屏蔽「64」；国际版则遇到下架、官网锁区、连接受干扰和直播地图争议。"
-date: "2026-12-23T20:18:16"
+date: "2026-12-31T19:26:00"
 tags:
 - 地图
 - restraint
 search_aliases: [我的世界, 当个创世神, 麦块, 网易我的世界, 我的世界中国版, 网易版, MCBBS, PCL2, 籽岷, 19w13a]
 dateCreated: "2020-10-10T09:00:29"
-page_assets: [mc-book]
+page_assets: [mc-book, slider, mc-skin]
 banner:
   scene: birch
   aliases: [我的世界, 当个创世神, 麦块]
@@ -431,6 +431,42 @@ utf-block-sign-art 把 7 px 的 [寒蝉点阵字体][] 拆成 2 × 2 的小格�
 
 2025年7月21日，网易公告说，因「响应相关政策」加强管理皮肤区，暂时限制用快捷验证登录的用户上传皮肤。[^dev1]
 网易又开始严格审查皮肤，可能是因为这段时间 [有人](https://www.bilibili.com/video/BV1VggAzzEdd/) 利用双层皮肤：外层看起来正常，隐藏外层后就露出裸露的内层。
+
+<div class="mc-skin" id="skin-demo" data-pagefind-ignore>
+  <div class="mc-title"><strong>网易版皮肤审查模拟器</strong><button data-reset>重置</button></div>
+  <div class="mc-options" role="group" aria-label="选择一条审核记录">
+    <button data-rule="neck">2021年5月 月初</button>
+    <button data-rule="knee">2021年5月 中旬</button>
+    <button data-rule="leg">2025年7月</button>
+    <button data-rule="waist">腰背 · 时间不明</button>
+  </div>
+  <div class="mc-info" aria-live="polite"><b></b> <span></span></div>
+  <div class="mc-stage">
+    <div class="mc-flat">
+      <svg viewBox="0 0 44 36" role="img" aria-label="皮肤正面、背面和侧面"></svg>
+      <div><span>正面</span><span>背面</span><span>侧面</span></div>
+    </div>
+    <div class="mc-solid">
+      <svg viewBox="-12 -18 24 36" tabindex="0" role="slider" aria-label="旋转立体皮肤" aria-valuemin="0" aria-valuemax="359"></svg>
+      <div><button data-turn="-45" aria-label="向左转">↶</button>拖动旋转<button data-turn="45" aria-label="向右转">↷</button></div>
+    </div>
+  </div>
+  <div class="mc-legend"><span>对照区域</span><span>范围内的肤色</span><label><input type="checkbox" checked> 标注</label></div>
+  <div class="mc-options" role="group" aria-label="选择皮肤图层">
+    <button data-layer="both">完整皮肤</button>
+    <button data-layer="inner">仅内层</button>
+    <button data-layer="outer">仅外层</button>
+  </div>
+  <div class="mc-controls">
+    <div data-gg-slider=" 格"><label for="mc-neck">领口深度</label><input id="mc-neck" type="range" min="0" max="3" value="1"><output for="mc-neck"></output></div>
+    <div data-gg-slider=" 格"><label for="mc-shirt">上衣长度</label><input id="mc-shirt" type="range" min="5" max="12" value="12"><output for="mc-shirt"></output></div>
+    <div data-gg-slider=" 格"><label for="mc-legs">裤腿长度</label><input id="mc-legs" type="range" min="0" max="8" value="4"><output for="mc-legs"></output></div>
+    <div data-gg-slider="%"><label for="mc-opacity">外层不透明度</label><input id="mc-opacity" type="range" min="0" max="100" step="5" value="100"><output for="mc-opacity"></output></div>
+  </div>
+  <div class="mc-note">选「2025年7月」，把裤腿从 4 格调到 5 格，再点「仅内层」，看第 5 格怎么变。滑块只调整外层。</div>
+  <div class="mc-note">每次只对照上文的一条记录。肤色位置按示例贴图标出，无法预测实际审核结果。</div>
+  <div class="mc-note">双层效果由两张旧版贴图叠加演示。内层取自 rexyGYM 的 <a href="https://skinsdb.terraqueststudios.net/api/v1/content?client=script&amp;per_page=2&amp;page=881">chica azul</a>（<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>），外层截取 Glory! 的 <a href="https://skinsdb.terraqueststudios.net/api/v1/content?client=script&amp;per_page=1&amp;page=189">Casual Matt</a>（<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>）的衣裤。</div>
+</div>
 
 > [!quote]- 抗议网易皮肤不公平审核!!抗议网易审核不合理尺度!!抗议网易官方...[^20202]
 >
