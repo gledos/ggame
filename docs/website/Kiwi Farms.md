@@ -1,7 +1,7 @@
 ---
 title: Kiwi Farms
 description: "Kiwi Farms 是美国的霸凌论坛。2021 年，模拟器开发者 Near 受论坛用户骚扰后自杀，DreamHost 停止提供域名服务；2022 年 Cloudflare 等多家服务商相继停止服务，论坛数次中断。"
-date: "2026-12-31T12:03:48"
+date: "2026-12-31T12:03:52"
 banner:
   scene: full-kiwi-farms
 tags:
@@ -50,7 +50,7 @@ Moon 回信说：「Is this a joke? I'm not turning over information about my us
 2021年6月27日，知名模拟器开发者 Near（曾用名 Byuu）自杀，同为开发者的 Hector Martin 说警方已向他确认死讯。[^44656] Near 开发过 bsnes 和 higan。[^90587]
 Near 去世前在 Twitter 上说，Kiwi Farms 让自己受到的骚扰变本加厉，朋友也遭到攻击和人肉搜索。[^90587]
 
-同年 7 月，因为 Near 受论坛用户骚扰后自杀，kiwifarms.net 的域名注册商 DreamHost 停止服务，[^arxiv] 只给了 14 天让 Moon 转移域名。
+Near 因 Kiwi Farms 的霸凌而自杀。同年 7 月，kiwifarms.net 的域名注册商 DreamHost 因此停止服务，[^arxiv] 只给了 14 天让 Moon 转移域名。
 Moon 在帖子里说，促使 DreamHost 行动的似乎就是这件事，但否认论坛与 Near 之死有关。
 DreamHost 没有证实曾要求 Moon 另找注册商，说政策不允许谈论具体客户，又说自己是内容中立的服务商，不对客户网站的内容和注册的域名进行编辑管控，但客户都受使用政策和服务条款约束。[^strar]
 

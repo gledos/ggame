@@ -2,7 +2,7 @@
 title: DIYgod
 description: "DIYgod 是个人博客，原来的域名 diygod.me 在 2021年7月31日 被 GFW 封锁。leohearts.com 在 7月29日 左右被封锁，兔子鮮笙也在 7月31日 说域名 tuzi.moe 被封锁。"
 website: diygod.me
-date: "2026-12-30T18:38:59"
+date: "2026-12-31T12:03:52"
 banner:
   scene: full-diygod
 tags:
@@ -41,7 +41,8 @@ DIYgod 的推文下，有两人回复说自己的网站也被封锁：
 
 +   2021年7月29日 左右，Leohearts 的博客 [leohearts.com](https://leohearts.com/) 被 GFW 封锁。
     博主「芋头Leohearts」 7月31日 说，博客「在两天前也被封了443」。[^leo] 443 是 HTTPS 使用的端口。
-+   2021年7月31日，Usagi Ryuu 兔子鮮笙说，网站域名 tuzi.moe 「也喜提 GFW 认证」，没有说是哪天被封锁的。[^tuzi]
++   2021年7月31日 前不久的未知时间，Usagi Ryuu 兔子鮮笙的网站域名 tuzi.moe 被 GFW 封锁。
+    兔子鮮笙 7月31日 说，域名「也喜提 GFW 认证」，没有说是哪天被封锁的。[^tuzi]
 
 [^SSHub]: DIYgod, *[RSSHub](https://github.com/DIYgod/RSSHub)*, GitHub.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261229092823/https://github.com/diygod/rsshub)）
 

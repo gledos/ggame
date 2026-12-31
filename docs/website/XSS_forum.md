@@ -1,7 +1,7 @@
 ---
 title: 黑客论坛 XSS
-description: "XSS 是俄语网络犯罪论坛，前身是 DaMaGeLaB。2021年5月 禁止推广勒索软件的话题。2025年7月 疑似管理员在乌克兰被捕，域名 xss.is 被法国和乌克兰的执法机构查封。"
-date: "2026-12-30T18:38:59"
+description: "XSS 是俄语网络犯罪论坛，前身是 DaMaGeLaB。2021年5月 禁止所有推广勒索软件的话题。2025年7月 疑似管理员在乌克兰被捕，域名 xss.is 被法国和乌克兰的执法机构查封。"
+date: "2026-12-31T12:03:52"
 banner:
   scene: full-xss-forum
 tags:

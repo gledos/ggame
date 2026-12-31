@@ -1,7 +1,7 @@
 ---
 title: Parler
 description: "Parler 是审查宽松的微型博客社交平台。2021年1月 美国国会大厦遭冲击后，Google 和 Apple 将它下架，Amazon 停止托管，首席执行官说所有供应商都在同一天离开，网站到 2 月才恢复。"
-date: "2026-12-31T12:03:48"
+date: "2026-12-31T12:03:52"
 banner:
   scene: full-parler
 tags:
@@ -47,7 +47,7 @@ Amazon 随后停止托管，Parler 在 2 月以前完全无法使用。[^eanno][
 
 Apple 和 Amazon 都说，国会骚乱后，Parler 没有采取充分措施制止煽动暴力的帖子传播。[^31890]
 
-Parler 首席执行官 John Matze 说，从短信服务、邮件服务商到律师，所有供应商都在同一天抛弃了 Parler。[^pis_ceo_say2]
+Parler 首席执行官 John Matze 说，短信服务、邮件服务商甚至律师，所有供应商都在同一天抛弃了 Parler。[^pis_ceo_say2]
 Matze 迅速寻找新的服务器供应商，说公司在尽最大努力。[^31890]
 1月9日 晚，他说有许多公司争着做 Parler 的生意，次日接受 Fox News 采访时却说，谈过的每一家都不愿合作，因为 Apple 和 Google 不认可 Parler。[^pis_ceo_say2] 他承认，这些封禁可能让公司倒闭。[^pis_ceo_say]
 他还批评 Amazon、Google 和 Apple 明知 Parler 选择有限，仍采取协调行动，选在特朗普被其他社交平台封禁时造成最大伤害。[^31890]
