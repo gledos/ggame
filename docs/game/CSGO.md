@@ -30,24 +30,6 @@ dateCreated: "2021-09-28T23:09:13"
 >
 > </div>
 
-> [!summary inline end]+ 反恐精英2
->
-> ![CS2 标志，深色的 COUNTER STRIKE 字样和数字 2](https://media.gledos.science/ggame/game/csgo/cs2_logo.svg#only-light){ width="240" data-footnote="2logo" }
-> ![CS2 标志，白色的 COUNTER STRIKE 字样和数字 2](https://media.gledos.science/ggame/game/csgo/cs2_logo_white.svg#only-dark){ width="240" data-footnote="2logo" }
-> {: id="fnref:2logo" align=center }
->
-> <div markdown=1 class="infobox">
->
-> | 名称 | 反恐精英2<br>Counter-Strike 2<br>絕對武力2（台湾） |
-> | ---- | ------------------------------------------------------------------------------------------------ |
-> | 平台 | :material-microsoft-windows: Microsoft Windows<br>:simple-linux: Linux |
-> | 开发 | Valve                                                                                            |
-> | 运营 | Valve（全球）<br>完美世界（大陆） |
-> | 发行时间 | 2023-09-27[^rike2] |
-> | 引擎 | :simple-sourceengine: Source 2                                                            |
->
-> </div>
-
 <ruby>维尔福<rt>Valve</rt></ruby>公司开发的第一人称射击游戏。于 2012年8月21日 全球发售。
 
 2023年9月27日，《反恐精英：全球攻势》更新为了《反恐精英2》（CS2）。
@@ -391,6 +373,24 @@ CS:GO 在开发时，似乎有 [红卫兵][]（T 阵营）、[PLA][]（CT 阵营
 [^49505]: 李老师不是你老师, 《[在这两天的IEM成都比赛上，巴西CSGO选手Chelo因为使用一张毛泽东的MEME做头像，引发国内玩家不满](https://twitter.com/whyyoutouzhele/status/1777664860710449505)》, X (formerly Twitter), 2024-04-09. (参照 2024-04-11).
 
 ## 完美世界二代问题
+
+> [!summary inline end]+ 反恐精英2
+>
+> ![CS2 标志，深色的 COUNTER STRIKE 字样和数字 2](https://media.gledos.science/ggame/game/csgo/cs2_logo.svg#only-light){ width="240" data-footnote="2logo" }
+> ![CS2 标志，白色的 COUNTER STRIKE 字样和数字 2](https://media.gledos.science/ggame/game/csgo/cs2_logo_white.svg#only-dark){ width="240" data-footnote="2logo" }
+> {: id="fnref:2logo" align=center }
+>
+> <div markdown=1 class="infobox">
+>
+> | 名称 | 反恐精英2<br>Counter-Strike 2<br>絕對武力2（台湾） |
+> | ---- | ------------------------------------------------------------------------------------------------ |
+> | 平台 | :material-microsoft-windows: Microsoft Windows<br>:simple-linux: Linux |
+> | 开发 | Valve                                                                                            |
+> | 运营 | Valve（全球）<br>完美世界（大陆） |
+> | 发行时间 | 2023-09-27[^rike2] |
+> | 引擎 | :simple-sourceengine: Source 2                                                            |
+>
+> </div>
 
 2023年9月28日，CS2 正式取代 CS:GO，但是出现了一些问题。
 
