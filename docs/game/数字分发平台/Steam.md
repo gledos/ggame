@@ -1,7 +1,7 @@
 ---
 title: Steam
 description: "Valve 推出的游戏发行平台。页面记录大陆玩家遇到的问题：全球流量图引发的领土争议、好友头像违规连坐、强制转区，2021年12月 起商店被封锁，以及色情游戏锁区和新年特惠的名称等。"
-date: "2026-12-23T12:46:13"
+date: "2026-12-31T21:10:00"
 banner:
   scene: full-steam
   aliases: [蒸汽平台, 蒸汽动力]
@@ -174,7 +174,7 @@ PC Gamer 说，这是用春季特惠取代了农历新年特惠。[^02911]
 > [!note]+ 相似情况
 >
 > 2025年1月，茶饮品牌 [霸王茶姬](/company/霸王茶姬.md) 在社交媒体上发文庆祝新年。
-> 但其在 Instagram 上使用了「Lunar New Year」，与微信公众号、新浪微博上的「Chinese New Year」不同。所以引发了争议。
+> 但其在 Facebook、Instagram 等海外社交媒体上使用了「Lunar New Year」，与微信公众号、新浪微博上的「Chinese New Year」不同。所以引发了争议。
 
 ## 相关内容
 

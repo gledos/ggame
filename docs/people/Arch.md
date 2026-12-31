@@ -1,7 +1,7 @@
 ---
 title: Arch
-description: "前战锤游戏视频YouTuber Arch Warhammer（后改名Arch）的相关事件：2019年被Reddit的r/40kLore板块禁止发言，2020年《战舰世界》官方以反对歧视等理由终止与他的合作并停止赞助，另有一次游戏实况直播邀请记录。"
-date: "2021-11-12T09:30:32"
+description: "前战锤游戏视频 YouTuber，原名 Arch Warhammer。2019 年被 Reddit 的 r/40kLore 板块禁止讨论，2020 年《战舰世界》终止与其合作，同年 Studio FOW 把 Subverse 的首段实机演示交给其发布。"
+date: "2026-12-31T21:10:00"
 banner:
   scene: full-arch-warhammer
 tags:
@@ -25,6 +25,7 @@ dateCreated: "2021-11-12T09:30:32"
 
 [^t953]: [World of Warships on Twitter: "… "](https://web.archive.org/web/20211112092953/https://twitter.com/WorldofWarships/status/1278984829242085377)
 
-## 邀请 Arch 做游戏的首次实况直播
+## 发布 Subverse 的首段实机演示
 
+<span id="邀请-arch-做游戏的首次实况直播"></span>
 详细内容需跳转至 [Studio FOW](/company/Studio_FOW.md) 条目查看。

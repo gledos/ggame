@@ -1,7 +1,7 @@
 ---
 title: LGBT 主题
 description: "LGBT 主题条目按清单、阴柔化男性与女权相关板块编排，收录 2013 年浙大 BBS 禁同性征友、《彩虹伴我心》下架及范坡坡诉广电总局案、2016 年网剧下架、《网络视听节目内容审核通则》等事件。"
-date: "2025-02-04T23:37:29"
+date: "2026-12-31T21:10:00"
 tags:
 - lgbt
 dateCreated: "2022-09-23T12:46:22"
@@ -66,7 +66,7 @@ dateCreated: "2022-09-23T12:46:22"
 2021年4月，漫画《[崩坏3rd 绀海篇](/game/Honkai_Impact_3rd.md#漫画百合情节)》里面的百合画面被删除。（条目尚未编写完成，
 仅有链接清单）
 
-2021年5月，乐高公司推出了「[Everyone is Awesome](/company/LEGO/Everyone%20is%20Awesome.md)」这款「彩虹」主题的 18+ 年龄限制的积木，但大陆部分商店将此下架了。
+2021年5月20日，乐高公司公布了「[Everyone is Awesome](../company/LEGO/Everyone%20is%20Awesome.md)」这款「彩虹」主题的 18+ 年龄限制的积木，6月1日 发售，但大陆部分商店将此下架了。
 
 2021年7月，「[同志平等权益促进会](/company/NGO/同志平等权益促进会.md)」改名为<ruby>同促在线<rt>Queer Advocacy
 Online</rt></ruby>，最后在 2021年11月4日 宣布关闭。

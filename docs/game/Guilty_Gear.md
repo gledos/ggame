@@ -1,7 +1,7 @@
 ---
 title: Guilty Gear
 description: "格斗游戏《Guilty Gear -Strive-》因世界观描述将台湾列为国家而引发讨论，官方随后修改相关描述。另有玩家因PS4截图被索尼封锁PSN账号七天。"
-date: "2022-07-08T13:52:16"
+date: "2026-12-31T21:10:00"
 dateCreated: "2022-07-07T16:52:07"
 banner:
   scene: full-guilty-gear
@@ -42,7 +42,7 @@ banner:
 
 ## 用户截图被审查
 
-2022年3月29日，[Twitter](/website/Twitter.md) 用户 ippo 表示因为使用 PS4 的 [PlayStation](/company/Sony/playstation.md#psn) 分享功能，将游戏《Guilty Gear -Strive-》的截图到 Twitter，导致 PSN 被封锁了 7 天。理由是：「成人向けまたは性的な性質を持つコンテンツ。」（成人内容或具有性的内容。）。[^1509088559495774213]
+2022年3月30日，[Twitter](../website/Twitter.md) 用户 ippo 表示因为使用 PS4 的 [PlayStation](../company/Sony/playstation.md#psn) 分享功能，将游戏《Guilty Gear -Strive-》的截图到 Twitter，导致 PSN 被封锁了 7 天。理由是：「成人向けまたは性的な性質を持つコンテンツ。」（成人内容或具有性的内容。）。[^1509088559495774213]
 
 [^1509088559495774213]: ippo, 《[どうやらこのSSがH過ぎたらしくPSNアカウント１週間停止させられました！ みんなも気を付けようね…](https://web.archive.org/web/20220403202818/https://twitter.com/ippoxbox360/status/1509088559495774213)》, Twitter, 2022-03-30. (参照 2022-07-07).
 

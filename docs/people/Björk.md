@@ -1,7 +1,7 @@
 ---
 title: Björk
 description: "冰岛歌手 Björk 2008 年在上海演唱会上高喊「Tibet」，中国驻冰岛大使馆谴责她，文化部宣布加强管理外国艺人演出。2020年9月，QQ音乐因此下架了她的全部作品并移除个人主页，网易云音乐也做了相同处理。"
-date: "2026-12-23T17:50:15"
+date: "2026-12-31T21:10:00"
 search_aliases: [比约克, 碧玉, 比約克, Bjork]
 dateCreated: "2021-10-13T14:45:07"
 banner:
@@ -40,7 +40,7 @@ Björk 是冰岛歌手，常把歌曲《Declare Independence》（宣布独立�
 下架是因为 2008 年她在上海演唱会上喊过「Tibet」。大陆经常倒查数年甚至十多年前的言行。
 2021年7月 的快照里，她在 QQ音乐的主页网址打开后，显示「没有找到相关内容」。[^bqq]
 
-2021年10月，[門唱片](/company/門唱片.md) 的工作人员自述，店铺因为免费送出「某冰岛女歌手」的 CD，被举报后查封。
+2021年10月，播客主播 [健崔](../company/門唱片.md#工作人员的微博被封禁) 自述，自己的唱片店因为免费送出「某冰岛女歌手」的 CD，被举报后查封。[^671960]
 
 [^photo]: Frédéric Vicomte, 《[Bjork Orkestral Paris (cropped)](https://commons.wikimedia.org/wiki/File:Bjork_Orkestral_Paris_(cropped).png)》, Wikimedia Commons, 2022-06-21, CC BY-SA 4.0.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261122200624/https://commons.wikimedia.org/wiki/File%3ABjork_Orkestral_Paris_(cropped).png)）
 
@@ -53,3 +53,5 @@ Björk 是冰岛歌手，常把歌曲《Declare Independence》（宣布独立�
 [^btt]: 《[Bjork's call for Tibetan independence draws China's ire](https://taipeitimes.com/News/lang/archives/2008/03/17/2003405992)》, Taipei Times, 2008-03-17.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222094615/https://www.taipeitimes.com/News/lang/archives/2008/03/17/2003405992)）
 
 [^bqq]: 《[404 - QQ音乐](https://y.qq.com/n/yqq/singer/002gXH5Z30Mta0.html)》, QQ音乐.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20210717030859/https://y.qq.com/n/yqq/singer/002gXH5Z30Mta0.html)）
+
+[^671960]: 《[健崔jiancui｜一个月前我的唱片店也被举报了，至今被查封](https://chinadigitaltimes.net/chinese/671960.html)》, 中国数字时代, 2021-10-12.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20211012111530/https://chinadigitaltimes.net/chinese/671960.html)）
