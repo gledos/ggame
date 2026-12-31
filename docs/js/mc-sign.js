@@ -7,16 +7,19 @@
   canvas.setAttribute("role", "img");
   canvas.setAttribute("aria-label", root.textContent.trim());
 
-  // 寒蝉点阵体 7px「草」，按原工具的 8 行画布采样。四位从左上读到右下。
-  const rows = ["00101000", "11111110", "01000100", "01111100",
-                "00010000", "11111110", "00010000", "00000000"];
+  // 寒蝉点阵体 7px「草方块」，按原工具的 8 行画布采样。四位从左上读到右下。
+  const glyphs = [
+    ["00101000", "11111110", "01000100", "01111100", "00010000", "11111110", "00010000", "00000000"],
+    ["00010000", "11111110", "00100000", "00111100", "00100100", "01000100", "10001100", "00000000"],
+    ["01001000", "01011110", "11101010", "01001010", "01111110", "11001000", "00010110", "00000000"]
+  ];
   const blocks = " ▗▖▄▝▐▞▟▘▚▌▙▀▜▛█";
-  const cells = Array.from({length: 16}, (_, i) => {
+  const cells = glyphs.flatMap((rows, sign) => Array.from({length: 16}, (_, i) => {
     const x = i % 4, y = Math.floor(i / 4);
     const pair = row => rows[row].slice(x * 2, x * 2 + 2);
     const bits = parseInt(pair(y * 2) + pair(y * 2 + 1), 2);
-    return {x, y, bits, char: blocks[bits]};
-  });
+    return {x, y, sign, bits, char: blocks[bits]};
+  }));
   const sample = cells[1];
   const mix = (a, b, f) => a + (b - a) * f;
   const ease = t => t * t * (3 - 2 * t);
@@ -83,23 +86,21 @@
       rect(x,y-4,1,5,"#38562f");
       rect(x-1,y-5,3,2,x%2 ? "#fff1b7" : "#ff995f");
     }
-    rect(65,80,42,2,"#20232655");
-    rect(75,58,10,23,"#684125");
-    rect(76,60,6,21,"#a36c3d");
-    rect(77,63,1,17,"#c98b52");
-    rect(30,15,100,51,"#51311f");
-    rect(31,16,98,48,"#93582f");
-    for (let y=16;y<64;y+=12) {
-      rect(31,y,98,11,"#db9e5d");
-      rect(31,y,98,1,"#ffd693");
-      for (let i=0;i<38;i++) {
-        const x=32+random(94);
-        rect(x,y+1+random(10),Math.min(129-x,2+random(13)),1,i%2 ? "#ffd28b66" : "#9a562c40");
+    for (const center of [28,80,132]) {
+      rect(center-7,76,22,2,"#20232655");
+      rect(center-3,51,6,26,"#684125");
+      rect(center-2,54,3,23,"#a36c3d");
+      rect(center-2,56,1,20,"#c98b52");
+      rect(center-25,30,50,26,"#51311f");
+      rect(center-24,31,48,24,"#93582f");
+      for (let y=31;y<55;y+=6) {
+        rect(center-24,y,48,5,"#db9e5d");
+        rect(center-24,y,48,1,"#ffd693");
+        for (let i=0;i<16;i++) {
+          const x=center-24+random(46);
+          rect(x,y+1+random(4),Math.min(center+24-x,2+random(8)),1,i%2 ? "#ffd28b66" : "#9a562c40");
+        }
       }
-    }
-    for (const x of [34,124]) for (const y of [20,58]) {
-      rect(x,y,2,2,"#715039");
-      rect(x,y,1,1,"#fff2b4");
     }
   }
 
@@ -131,7 +132,7 @@
     ctx.clearRect(0,0,640,360);
     const ink = color("primary"), text = color("on-surface");
     const paper = color("primary-container"), accent = color("tertiary-container");
-    const reveal = step(900,1750), group = step(2450,3230);
+    const reveal = step(1240,2020), group = step(2450,3230);
     const zoom = step(3460,4160) - step(5400,6030);
     const finish = step(7220,8330);
     if (finish) {
@@ -141,21 +142,26 @@
     }
     if (reveal < 1) {
       ctx.globalAlpha = 1-reveal;
-      box(180,96,280,116,paper,32);
-      if (ms>390) label("草",320,154,78,text);
-      if (ms<310 || ms>445) box(ms>390 ? 367 : 318,115,4,78,ink);
+      box(150,96,340,116,paper,32);
+      const typed = "草方块".slice(0, Math.max(0, Math.floor((ms-120)/200)));
+      if (typed) label(typed,320,154,72,text);
+      box(326+36*typed.length,118,4,72,ink);
     }
-    const pitch = mix(mix(26,52,reveal)+group*13,40,finish);
-    const center = 320 - zoom*144;
+    const pitch = mix(mix(18,40,reveal)+group*5,22,finish)+zoom*20;
+    const spacing = mix(72,208,reveal);
+    const first = mix(320-spacing,176,zoom);
     for (const [i,cell] of cells.entries()) {
-      const merged = i===1 ? step(4370,4930) : step(5750+i*71,6210+i*71);
+      const opacity = reveal * (cell.sign ? 1-zoom : 1);
+      if (!opacity) continue;
+      const delay = (cell.y*12+cell.sign*4+cell.x)*23;
+      const merged = i===1 ? step(4370,4930) : step(5860+delay,6300+delay);
       const land = step(7260+cell.y*170,8200+cell.y*170);
-      const x = center + (cell.x-1.5)*pitch;
-      const y = 154 + (cell.y-1.5)*pitch + land*16 - Math.sin(land*Math.PI)*22;
+      const x = first + cell.sign*spacing + (cell.x-1.5)*pitch + 5.5*finish;
+      const y = 154 + (cell.y-1.5)*pitch + land*23.5 - Math.sin(land*Math.PI)*22;
       const size = pitch - group*(1-finish)*9;
-      ctx.globalAlpha = reveal*(1-finish);
+      ctx.globalAlpha = opacity*(1-finish);
       if (group) box(x-size/2,y-size/2,size,size,i===1 && zoom ? accent : paper,6*group);
-      ctx.globalAlpha = reveal*(1-land);
+      ctx.globalAlpha = opacity*(1-land);
       tile(cell.bits,x-size/2,y-size/2,size,4*(1-merged),ink,group ? null : paper);
       if (land) {
         ctx.globalAlpha = land;
@@ -165,14 +171,14 @@
     if (zoom) {
       ctx.globalAlpha = zoom;
       const join = step(4370,4930);
-      const x = mix(center-32.5,470,zoom), y = mix(56.5,144,zoom), size = mix(56,144,zoom);
+      const x = mix(first-pitch/2,470,zoom), y = mix(154-1.5*pitch,144,zoom), size = mix(pitch-9,144,zoom);
       box(x-size/2-10,y-size/2-10,size+20,size+20,accent,16);
       tile(sample.bits,x-size/2,y-size/2,size,8*(1-join),color("on-tertiary-container"));
       ctx.globalAlpha = zoom*join;
       label("U+"+sample.char.codePointAt(0).toString(16).toUpperCase(),470,254,25,text);
     }
     ctx.globalAlpha = 1-finish;
-    const caption = ms<1250 ? "输入「草」" : ms<2600 ? "拆成 8 行像素" :
+    const caption = ms<1250 ? "输入「草方块」" : ms<2600 ? "拆成 8 行像素" :
       ms<3720 ? "每 2 × 2 个像素分成一组" : ms<5650 ? "右上角留空，拼成「▙」" : "换成四行块元素";
     label(caption,320,316,25,text);
     ctx.globalAlpha = 1;
