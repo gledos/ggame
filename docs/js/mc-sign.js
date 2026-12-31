@@ -7,20 +7,66 @@
   canvas.setAttribute("role", "img");
   canvas.setAttribute("aria-label", root.textContent.trim());
 
-  // 寒蝉点阵体 7px「草方块」，按原工具的 8 行画布采样。四位从左上读到右下。
-  const glyphs = [
-    ["00101000", "11111110", "01000100", "01111100", "00010000", "11111110", "00010000", "00000000"],
-    ["00010000", "11111110", "00100000", "00111100", "00100100", "01000100", "10001100", "00000000"],
-    ["01001000", "01011110", "11101010", "01001010", "01111110", "11001000", "00010110", "00000000"]
-  ];
+  // 固定示例的字形数据。每行八位，最高位在左，末行留空。
+  const example = [..."草方块"];
+  const font = {
+    草: [0x28, 0xfe, 0x44, 0x7c, 0x10, 0xfe, 0x10, 0x00],
+    方: [0x10, 0xfe, 0x20, 0x3c, 0x24, 0x44, 0x8c, 0x00],
+    块: [0x48, 0x5e, 0xea, 0x4a, 0x7e, 0xc8, 0x16, 0x00]
+  };
+  if (example.some(char => !font[char])) return;
   const blocks = " ▗▖▄▝▐▞▟▘▚▌▙▀▜▛█";
-  const cells = glyphs.flatMap((rows, glyph) => Array.from({length: 16}, (_, i) => {
-    const x = i % 4, y = Math.floor(i / 4);
-    const pair = row => rows[row].slice(x * 2, x * 2 + 2);
-    const bits = parseInt(pair(y * 2) + pair(y * 2 + 1), 2);
-    return {x, y, glyph, bits, char: blocks[bits]};
-  }));
-  const sample = cells[1];
+  const glyphWidth = 8, capacity = 20, dot = 12;
+  const perSign = Math.floor(capacity / glyphWidth);
+  const signCount = Math.ceil(example.length / perSign);
+  const centers = Array.from({length: signCount}, (_, i) => 320+(i-(signCount-1)/2)*284);
+
+  // 每段只写时长。字幕相对本段起点入场，相邻两句交叠 30 毫秒。
+  const stages = [
+    ["input", 1240, 0, "输入「"+example.join("")+"」"],
+    ["font", 1500, 20, "换成 7 px 的寒蝉点阵体"],
+    ["pixels", 1110, 20, "拆成 8 行像素"],
+    ["groups", 1110, 100, "每 2 × 2 个像素分成一组"],
+    ["detail", 1950, 160, "右上角留空，拼成「▙」"],
+    ["merge", 1750, 190, "换成四行块元素"],
+    ["signs", 1840, 90, ""]
+  ];
+  const start = {};
+  const captions = [];
+  let duration = 0;
+  for (const [name, length, delay, text] of stages) {
+    start[name] = duration;
+    const enter = duration + delay;
+    if (captions.length && !captions.at(-1).end) captions.at(-1).end = enter + 30;
+    if (text) captions.push({enter, text});
+    duration += length;
+  }
+  if (!captions.at(-1).end) captions.at(-1).end = duration;
+  const stagger = {key:210, font:60, glyph:62, diagonal:23, merge:22, sign:135, land:185, row:22};
+  const joinStart = start.detail + 910;
+
+  // 每个 2 × 2 小格按左上、右上、左下、右下取四位。落点和错时只算一次。
+  function prepareGlyph(char, glyph) {
+    const rows = font[char];
+    const center = centers[Math.floor(glyph/perSign)];
+    const left = center + (glyph%perSign*glyphWidth-capacity/2)*dot;
+    return Array.from({length: 16}, (_, i) => {
+      const col = i%4, row = Math.floor(i/4);
+      const shift = 6-2*col;
+      const bits = ((rows[row*2] >> shift & 3) << 2) | (rows[row*2+1] >> shift & 3);
+      return {
+        glyph, bits, dx:col-1.5, dy:row-1.5,
+        targetX:left+(col*2+1)*dot,
+        offset:glyph*stagger.glyph+(col+row)*stagger.diagonal,
+        merge:start.merge+450+((row*example.length+glyph)*4+col)*stagger.merge,
+        arrival:start.signs+320+glyph*stagger.land+row*stagger.row
+      };
+    });
+  }
+  const cells = example.flatMap(prepareGlyph);
+  const sample = cells.find(cell => cell.glyph === 0 && blocks[cell.bits] === "▙");
+  if (!sample) return;
+  const code = "U+" + blocks[sample.bits].codePointAt(0).toString(16).toUpperCase();
   const mix = (a, b, f) => a + (b - a) * f;
   // 位移带一次轻微回弹，透明度和像素间距只在 0～1 之间变化。
   const spatial = t => 1 - (1-t)**3 * (1-3.6*t);
@@ -55,10 +101,9 @@
   }
   if (!root.isConnected) return;
 
-  const centers = [178,462];
   function drawSigns(progress) {
     centers.forEach((center, i) => {
-      const rise = progress(8660+i*135, 760, spatial);
+      const rise = progress(start.signs+i*stagger.sign, 760, spatial);
       if (!rise) return;
       ctx.save();
       ctx.translate(center, 328 + (1-rise)*100);
@@ -90,99 +135,121 @@
     if (!gap) ctx.restore();
   }
 
+  function drawInput(ms, progress, {paper, text, ink}) {
+    const reveal = progress(start.font,400);
+    if (reveal === 1) return;
+    ctx.globalAlpha = 1-reveal;
+    const firstKey = start.input+270;
+    const count = Math.min(example.length, Math.max(0, 1+Math.floor((ms-firstKey)/stagger.key)));
+    if (count < example.length) nextDraw = Math.min(nextDraw, firstKey+count*stagger.key);
+    const pulse = progress(firstKey+(count-1)*stagger.key,330,spatial);
+    const width = 118+72*(count ? count-1+pulse : 0);
+    box(320-width/2,96,width,116,paper,58-count*8);
+    for (let n=0; n<count; n++) {
+      const pop = progress(firstKey+n*stagger.key,350,spatial);
+      if (pop) label(example[n],320+72*n-(width-118)/2,154+18*(1-pop),72*pop,text);
+    }
+    box(325+(width-118)/2,118,4,72,ink);
+  }
+
+  function drawCells(progress, zoom, {ink, paper, accent}) {
+    const focus = clamp(zoom);
+    const glyphs = example.map((_, i) => {
+      const at = start.font+i*stagger.font;
+      return {
+        scale:progress(at,610,spatial),
+        opacity:progress(at,300) * (i ? (1-focus)**2 : 1)
+      };
+    });
+    for (const cell of cells) {
+      const {glyph, dx, dy, offset, arrival, bits} = cell;
+      const {scale, opacity} = glyphs[glyph];
+      if (!opacity) continue;
+      const settle = progress(arrival,520);
+      if (!bits && settle === 1) continue;
+      const spread = progress(start.pixels+offset,680,spatial);
+      const split = progress(start.pixels+offset,480);
+      const group = progress(start.groups+offset,550,spatial);
+      const merged = cell === sample ? progress(joinStart,460) : progress(cell.merge,380);
+      const land = progress(arrival,830,spatial);
+      const pitch = 18+14*scale+8*spread+group*5+(glyph ? 0 : zoom*20);
+      const origin = 320+(glyph-(example.length-1)/2)*(72+80*scale+56*spread) + (glyph ? 190 : 64)*zoom;
+      const x = mix(origin+dx*pitch,cell.targetX,land);
+      const y = mix(154+dy*pitch,114+dy*2*dot,land) - Math.sin(Math.PI*clamp(land))*32;
+      const size = mix(pitch-group*9,2*dot,land);
+      const left = x-size/2, top = y-size/2;
+      if (settle < 1) {
+        ctx.globalAlpha = opacity*(1-settle);
+        if (group) box(left,top,size,size,cell === sample && zoom ? accent : paper,6*group);
+        const gap = 4*split*(1-merged);
+        if (split && !group) {
+          ctx.globalAlpha = opacity*split;
+          tile(15,left,top,size,gap,paper);
+          ctx.globalAlpha = opacity;
+        }
+        if (bits) tile(bits,left,top,size,gap,ink);
+      }
+      if (settle && bits) {
+        ctx.globalAlpha = settle;
+        tile(bits,left,top,size,0,"#1d1d21");
+      }
+    }
+  }
+
+  function drawDetail(progress, zoom, {accent, onAccent, text}) {
+    const focus = clamp(zoom);
+    if (!focus) return;
+    ctx.globalAlpha = focus;
+    const join = progress(joinStart,460);
+    const sourceX = 320-(example.length-1)*104+sample.dx*45;
+    const x = mix(sourceX,470,zoom);
+    const y = mix(154+sample.dy*45,144,zoom)-52*Math.sin(focus*Math.PI);
+    const size = mix(36,144,zoom);
+    box(x-size/2-10,y-size/2-10,size+20,size+20,accent,35-19*join);
+    tile(sample.bits,x-size/2,y-size/2,size,8*(1-join),onAccent);
+    ctx.globalAlpha = focus*join;
+    label(code,470,254,25,text);
+  }
+
+  function palette() {
+    return {
+      ink:color("primary"), text:color("on-surface"), paper:color("primary-container"),
+      accent:color("tertiary-container"), onAccent:color("on-tertiary-container")
+    };
+  }
+  let colors = palette();
+  let nextDraw = 0;
   function draw(ms) {
-    const progress = (start, duration, curve = effects) => curve(clamp((ms-start)/duration));
+    // 记录下一次可能改变画面的时间。静止时保留画布，缩放和配色变化仍可直接重画。
+    nextDraw = duration;
+    function progress(at, length, curve = effects) {
+      if (ms < at) nextDraw = Math.min(nextDraw, at);
+      else if (ms < at+length) nextDraw = ms;
+      return curve(clamp((ms-at)/length));
+    }
     ctx.setTransform(canvas.width/640,0,0,canvas.height/360,0,0);
     ctx.imageSmoothingEnabled = false;
     ctx.clearRect(0,0,640,360);
-    const ink = color("primary"), text = color("on-surface");
-    const paper = color("primary-container"), accent = color("tertiary-container");
-    const reveal = progress(1240,400);
-    const zoom = progress(4960,710,spatial) - progress(6910,650,spatial);
-    const focus = clamp(zoom);
+    const zoom = progress(start.detail,710,spatial) - progress(start.merge,650,spatial);
     drawSigns(progress);
-    if (reveal < 1) {
-      ctx.globalAlpha = 1-reveal;
-      const count = Math.min(3, Math.max(0, Math.floor((ms-60)/210)));
-      const pulse = progress(270+(count-1)*210,330,spatial);
-      const width = 118+72*(count ? count-1+pulse : 0);
-      box(320-width/2,96,width,116,paper,58-count*8);
-      for (let n=0; n<count; n++) {
-        const pop = progress(270+n*210,350,spatial);
-        if (pop) label("草方块"[n],320+72*n-(width-118)/2,154+18*(1-pop),72*pop,text);
-      }
-      box(325+(width-118)/2,118,4,72,ink);
-    }
-    for (const [i,cell] of cells.entries()) {
-      const {glyph, x:col, y:row} = cell;
-      const offset = glyph*62 + (col+row)*23;
-      const fontScale = progress(1240+glyph*60,610,spatial);
-      const spread = progress(2740+offset,680,spatial);
-      const split = progress(2740+offset,480);
-      const group = progress(3850+offset,550,spatial);
-      const opacity = progress(1240+glyph*60,300) * (glyph ? (1-focus)**2 : 1);
-      if (!opacity) continue;
-      const delay = (row*12+glyph*4+col)*22;
-      const merged = i===1 ? progress(5870,460) : progress(7360+delay,380);
-      const arrival = 8980+glyph*185+row*22;
-      const land = progress(arrival,830,spatial);
-      const settle = progress(arrival,520);
-      const pitch = 18+14*fontScale+8*spread+group*5+(glyph ? 0 : zoom*20);
-      const origin = 320+(glyph-1)*(72+80*fontScale+56*spread) + (glyph ? 190 : 64)*zoom;
-      // 普通牌宽 20 点。每字 8 点，第三个字从下一块牌的左端起排。
-      const target = centers[Math.floor(glyph/2)] + (glyph%2*8-6)*12;
-      const x = mix(origin+(col-1.5)*pitch,target+(col-1.5)*24,land);
-      const y = mix(154+(row-1.5)*pitch,114+(row-1.5)*24,land)
-        - Math.sin(Math.PI*clamp(land))*32;
-      const size = mix(pitch-group*9,24,land);
-      ctx.globalAlpha = opacity*(1-settle);
-      if (group) box(x-size/2,y-size/2,size,size,i===1 && zoom ? accent : paper,6*group);
-      // 先连成完整字形。拆分时才显示空白格，包括字形下方的第八行。
-      const gap = 4*split*(1-merged);
-      if (split && !group) {
-        ctx.globalAlpha = opacity*split;
-        tile(15,x-size/2,y-size/2,size,gap,paper);
-        ctx.globalAlpha = opacity;
-      }
-      tile(cell.bits,x-size/2,y-size/2,size,gap,ink);
-      if (settle) {
-        ctx.globalAlpha = settle;
-        tile(blocks.indexOf(cell.char),x-size/2,y-size/2,size,0,"#1d1d21");
-      }
-    }
-    if (focus) {
-      ctx.globalAlpha = focus;
-      const join = progress(5870,460);
-      const x = mix(89.5,470,zoom), y = mix(86.5,144,zoom)-52*Math.sin(focus*Math.PI);
-      const size = mix(36,144,zoom);
-      box(x-size/2-10,y-size/2-10,size+20,size+20,accent,35-19*join);
-      tile(sample.bits,x-size/2,y-size/2,size,8*(1-join),color("on-tertiary-container"));
-      ctx.globalAlpha = focus*join;
-      label("U+"+sample.char.codePointAt(0).toString(16).toUpperCase(),470,254,25,text);
-    }
-    for (const [start,end,caption] of captions) {
-      if (ms<start || ms>end) continue;
-      const enter = progress(start,360,spatial);
+    drawInput(ms, progress, colors);
+    drawCells(progress, zoom, colors);
+    drawDetail(progress, zoom, colors);
+    for (const {enter, end, text} of captions) {
+      if (ms>end) continue;
+      const rise = progress(enter,360,spatial);
+      if (ms<enter) continue;
       const exit = progress(end-170,170);
-      ctx.globalAlpha = clamp(enter)*(1-exit);
-      label(caption,320,316+18*(1-enter)-10*exit,25,text);
+      ctx.globalAlpha = clamp(rise)*(1-exit);
+      label(text,320,316+18*(1-rise)-10*exit,25,colors.text);
     }
     ctx.globalAlpha = 1;
   }
 
-  const captions = [
-    [0,1290,"输入「草方块」"],
-    [1260,2790,"换成 7 px 的寒蝉点阵体"],
-    [2760,3980,"拆成 8 行像素"],
-    [3950,5150,"每 2 × 2 个像素分成一组"],
-    [5120,7130,"右上角留空，拼成「▙」"],
-    [7100,8780,"换成四行块元素"]
-  ];
   const control = document.createElement("button");
   control.type = "button";
   control.className = "gg-icon-btn";
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const duration = 10500;
   let elapsed = motion.matches ? duration : 0;
   let paused = false, visible = false, frame = 0, previous = null;
   function icon() {
@@ -198,7 +265,7 @@
   function tick(now) {
     elapsed = Math.min(duration, elapsed + now - (previous ?? now));
     previous = now;
-    draw(elapsed);
+    if (elapsed >= nextDraw) draw(elapsed);
     if (elapsed < duration) frame = requestAnimationFrame(tick);
     else icon();
   }
@@ -208,8 +275,10 @@
     if (visible && !paused && !document.hidden && elapsed < duration) frame = requestAnimationFrame(tick);
   }
   control.onclick = () => {
-    if (elapsed === duration) elapsed = 0;
-    else paused = !paused;
+    if (elapsed === duration) {
+      elapsed = 0;
+      nextDraw = 0;
+    } else paused = !paused;
     icon();
     sync();
   };
@@ -234,7 +303,10 @@
     sync();
   },{threshold:.5});
   view.observe(root);
-  const theme = new MutationObserver(() => draw(elapsed));
+  const theme = new MutationObserver(() => {
+    colors = palette();
+    draw(elapsed);
+  });
   theme.observe(document.body,{attributes:true,attributeFilter:["data-md-color-scheme"]});
   motion.addEventListener("change",reduce);
   document.addEventListener("visibilitychange",sync);
