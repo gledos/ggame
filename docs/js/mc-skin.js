@@ -3,65 +3,95 @@
   if (!root || document.documentElement.hasAttribute("data-gg-archive")) return;
   const get = s => root.querySelector(s);
   const base = document.currentScript.src;
-  const cases = {base:"autumnscarf", neck:"bleu", legs:"illaria", waist:"bleu"};
   const skins = {
-    bleu: ["Bleu", "#dbe7fa","tallymarks"],
-    autumnscarf: ["Autumn Scarf", "#f5e1cd","ebb"],
-    illaria: ["Illaria", "#eadff1","Mwahaha"]
+    bleu: {
+      name: "Bleu", author: "tallymarks", tint: "#dbe7fa",
+      collar: "neck",
+      collarNote: "从头部下方向下数，第二行中间还有 4 个肤色像素。按当时创作者的说法，领口需要再提高一格。",
+      legTitle: "第 2 至 5 行有肤色",
+      legNote: "短裤只盖住第一行。"
+    },
+    autumnscarf: {
+      name: "Autumn Scarf", author: "ebb", tint: "#f5e1cd",
+      collar: "base",
+      collarNote: "红围巾从第二行开始，只有第一行中央露出肤色，符合当时创作者描述的领口要求。",
+      legTitle: "袜口上方露出两行",
+      legNote: "第 2、3 行在这个范围内，白袜从第 4 行开始。"
+    },
+    illaria: {
+      name: "Illaria", author: "Mwahaha", tint: "#eadff1",
+      collar: "base",
+      collarNote: "白色衣领从第二行开始，只有第一行中央露出肤色，符合当时创作者描述的领口要求。",
+      legTitle: "裙摆下方露出两行",
+      legNote: "第 1 行两侧和第 2、3 行都有肤色，第 4 行才到白袜。"
+    }
   };
+
+  // crop 是起始行和行数。框选坐标从躯干正面左上角算起，腿部从第 12 行开始（从零计）。
+  const cases = {
+    base: { skin: "autumnscarf", title: "只露出一格", region: [3,0,2,1], compare: "neck", action: "对照两格领口" },
+    neck: { skin: "bleu", title: "第二格仍有肤色", region: [2,0,4,2], compare: "base", action: "对照一格领口" },
+    legs: { skin: "illaria", region: [0,12,8,5] }
+  };
+
+  function describe(topic, skin, early) {
+    const example = cases[topic];
+    if (topic !== "legs") {
+      return {
+        date: "2021年5月初 · 领口", caption: "从脖子下方开始数",
+        title: example.title, note: skin.collarNote, action: example.action,
+        crop: [0,5], region: example.region
+      };
+    }
+    return {
+      date: early ? "2021年5月中旬 · 膝盖" : "2025年7月 · 腿部",
+      title: early ? "膝盖在哪里？" : skin.legTitle,
+      note: early ? "当时有创作者说肤色不能高于膝盖，但没说膝盖对应哪一格。图中保留行号，方便与后来的五格要求对照。" :
+        "从腿顶往下数，前 5 行不能出现肤色。" + skin.legNote,
+      action: early ? "看五格要求" : "对照早期说法",
+      caption: "从腿部顶端开始数", crop: [12,6], region: early ? null : example.region
+    };
+  }
+
   const images = {};
   const stage = get(".mc-model");
   const canvas = get(".mc-webgl");
   const closeup = get(".mc-zoom svg");
   const outline = get(".mc-model polygon");
   const flat = get(".mc-fallback");
-  let topic = "base", skin = cases.base, alternative = false, angle = -24;
+  let topic = "base", skin = cases.base.skin, early = false, angle = -24;
   let viewer, resize, loaded, region;
 
-  function explain() {
-    const blue = skin === "bleu";
-    const scarf = skin === "autumnscarf";
-    const [name,tint,author] = skins[skin];
+  function render() {
+    const sample = skins[skin];
+    const { name, tint, author } = sample;
+    const detail = describe(topic, sample, early);
+    region = detail.region;
     const source = get(".mc-source");
-    source.href = "https://www.minecraftskins.net/"+skin;
-    source.textContent = name+"（"+author+"）";
-    flat.setAttribute("aria-label", name+" 正面");
-    // x、y 从正面中心八列的左上角起算，y=12 是腿部第一行。
-    let date, title, note, action, crop, mark, caption;
-    if (topic === "base" || topic === "neck") {
-      date = "2021年5月初 · 领口";
-      title = blue ? "第二格仍有肤色" : "只露出一格";
-      note = blue ? "从头部下方向下数，第二行中间还有 4 个肤色像素。按当时创作者的说法，领口需要再提高一格。" :
-        (scarf ? "红围巾从第二行开始，" : "白色衣领从第二行开始，") + "只有第一行中央露出肤色，符合当时创作者描述的领口要求。";
-      action = blue ? "对照一格领口" : "对照两格领口";
-      crop = [0,5]; mark = blue ? [2,0,4,2] : [3,0,2,1]; caption = "从脖子下方开始数";
-    } else if (topic === "legs") {
-      date = alternative ? "2021年5月中旬 · 膝盖" : "2025年7月 · 腿部";
-      title = alternative ? "膝盖在哪里？" : blue ? "第 2 至 5 行有肤色" : skin === "illaria" ? "裙摆下方露出两行" : "袜口上方露出两行";
-      note = alternative ? "当时有创作者说肤色不能高于膝盖，但没说膝盖对应哪一格。图中保留行号，方便与后来的五格要求对照。" :
-        "从腿顶往下数，前 5 行不能出现肤色。" + (blue ? "短裤只盖住第一行。" : skin === "illaria" ? "第 1 行两侧和第 2、3 行都有肤色，第 4 行才到白袜。" : "第 2、3 行在这个范围内，白袜从第 4 行开始。");
-      action = alternative ? "看五格要求" : "对照早期说法";
-      crop = [12,6]; mark = [0,12,8,alternative ? 0 : 5]; caption = "从腿部顶端开始数";
-    } else if (topic === "waist") {
-      const rows = alternative ? 3 : 4;
-      date = "时间不明 · 腹部与后背";
-      title = alternative ? "三格正好到边界" : "四格会超过限制";
-      note = "这件衣服盖住了腰部。虚线框假设衣摆与裤腰之间露出 " + rows + " 格。上文记录的是超过 3 格会被退回。";
-      action = alternative ? "试看四格" : "试看三格";
-      crop = [6,6]; mark = [0,12-rows,8,rows]; caption = "高度示意 · 未改动原图";
-    }
-    region = mark;
-    get(".mc-text span").textContent = date;
-    get(".mc-text strong").textContent = title;
-    get(".mc-text div").textContent = note;
-    get(".mc-compare").textContent = action;
-    get(".mc-caption").textContent = caption;
+    source.href = "https://www.minecraftskins.net/" + skin;
+    source.textContent = name + "（" + author + "）";
+    flat.setAttribute("aria-label", name + " 正面");
+    get(".mc-text span").textContent = detail.date;
+    get(".mc-text strong").textContent = detail.title;
+    get(".mc-text div").textContent = detail.note;
+    get(".mc-compare").textContent = detail.action;
+    get(".mc-caption").textContent = detail.caption;
     get(".mc-stage").style.setProperty("--tint",tint);
     canvas.setAttribute("aria-label", name + "，可拖动或按左右方向键旋转");
     for (const b of root.querySelectorAll("[data-case],[data-skin]")) {
       b.setAttribute("aria-pressed",b.dataset.case === topic || b.dataset.skin === skin);
     }
-    const image = images[skin];
+    if (loaded !== skin) {
+      drawFront(images[skin]);
+      viewer?.loadSkin(images[skin], {model: "slim"});
+      loaded = skin;
+    }
+    zoom(...detail.crop);
+    closeup.setAttribute("aria-label", name + " 正面，" + detail.title);
+    turn(angle);
+  }
+
+  function drawFront(image) {
     const ctx = flat.getContext("2d");
     ctx.clearRect(0,0,16,32);
     // 细手臂模型正面。内外层按各自的 UV 坐标合成，放大图与无 WebGL 时的正面图共用。
@@ -73,15 +103,10 @@
       ctx.drawImage(image,u,v,w,h,x,y,w,h);
       ctx.drawImage(image,a,b,w,h,x,y,w,h);
     }
-    zoom(ctx,...crop);
-    if (viewer) {
-      if (loaded !== skin) viewer.loadSkin(image,{model:"slim"});
-      loaded = skin;
-      turn(angle);
-    }
   }
 
-  function zoom(ctx,start,count) {
+  function zoom(start,count) {
+    const ctx = flat.getContext("2d");
     const pixels = ctx.getImageData(4,8+start,8,count).data;
     let svg = "";
     const offset = (118-count*18)/2;
@@ -93,23 +118,21 @@
         svg += `<rect x="${37+18*col}" y="${top}" width="18" height="18" fill="rgb(${pixels.slice(i,i+3).join(",")})" stroke="#80808066" stroke-width=".7"/>`;
       }
     }
-    const [x,y,w,h] = region;
-    if (h) {
+    if (region) {
+      const [x,y,w,h] = region;
       const top = offset+(y-start)*18;
       const box = `x="${37+x*18}" y="${top}" width="${w*18}" height="${h*18}" fill="none"`;
-      const dash = topic === "waist" ? 'stroke-dasharray="5 3"' : "";
-      svg += `<rect ${box} ${dash} stroke="white" stroke-width="4"/><rect ${box} ${dash} stroke="#cc3654" stroke-width="2"/>`;
+      svg += `<rect ${box} stroke="white" stroke-width="4"/><rect ${box} stroke="#cc3654" stroke-width="2"/>`;
       svg += `<path d="M187 ${top}h5v${18*h}h-5" fill="none" stroke="currentColor"/>
         <text x="199" y="${top+9*h+4}">${h}</text>`;
     }
     closeup.innerHTML = svg;
-    closeup.setAttribute("aria-label",skins[skin][0]+" 正面，"+get(".mc-text strong").textContent);
   }
 
   function turn(degrees) {
-    angle = degrees;
+    angle = (degrees%360+360)%360;
     for (const b of root.querySelectorAll(".mc-angles .gg-button-group button")) {
-      b.setAttribute("aria-pressed", Number(b.dataset.turn) === (degrees%360+360)%360);
+      b.setAttribute("aria-pressed", Number(b.dataset.turn) === angle);
     }
     if (!viewer) return;
     const camera = viewer.camera;
@@ -123,10 +146,27 @@
       const p = camera.position.clone().set(i-4,8-j,2.32).project(camera);
       return [50+50*p.x,50-50*p.y].join(",");
     };
+    if (!region || Math.cos(a) <= .62) {
+      outline.setAttribute("points", "");
+      return;
+    }
     const [x,y,w,h] = region;
-    outline.setAttribute("stroke-dasharray",topic === "waist" ? "4 3" : "none");
-    outline.setAttribute("points",h && Math.cos(a) > .62 ?
-      [point(x,y),point(x+w,y),point(x+w,y+h),point(x,y+h)].join(" ") : "");
+    outline.setAttribute("points", [point(x,y),point(x+w,y),point(x+w,y+h),point(x,y+h)].join(" "));
+  }
+
+  function select(data) {
+    if (data.skin) {
+      skin = data.skin;
+      if (topic !== "legs") topic = skins[skin].collar;
+    } else if (data.case || cases[topic].compare) {
+      topic = data.case || cases[topic].compare;
+      skin = cases[topic].skin;
+      early = false;
+    } else {
+      early = !early;
+    }
+    if (data.case || Math.cos(angle*Math.PI/180) <= .62) angle = -24;
+    render();
   }
 
   function bind() {
@@ -138,19 +178,7 @@
         const n = Number(data.turn);
         return turn(Math.abs(n) === 45 ? angle+n : n);
       }
-      if (data.case) {
-        topic = data.case;
-        skin = cases[topic];
-        alternative = false;
-      } else if (data.skin) {
-        skin = data.skin;
-        if (topic === "base" || topic === "neck") topic = skin === "bleu" ? "neck" : "base";
-      } else if (topic === "base" || topic === "neck") {
-        topic = topic === "base" ? "neck" : "base";
-        skin = cases[topic];
-      } else alternative = !alternative;
-      if (data.case || Math.cos(angle*Math.PI/180) <= .62) angle = -24;
-      explain();
+      select(data);
     };
     canvas.onkeydown = e => {
       if (!["ArrowLeft","ArrowRight","Home"].includes(e.key)) return;
@@ -185,7 +213,7 @@
     }
     if (!root.isConnected) return;
     bind();
-    explain();
+    render();
     flat.hidden = false;
     try {
       await import(new URL("skinview3d-3.4.1.js",base).href);
@@ -196,8 +224,9 @@
       });
       viewer.controls.enabled = false;
       canvas.style.touchAction = "pan-y";
+      viewer.loadSkin(images[skin], {model: "slim"});
       flat.hidden = true;
-      explain();
+      turn(angle);
       resize = new ResizeObserver(() => {
         if (!stage.clientWidth || !stage.clientHeight) return;
         viewer.setSize(stage.clientWidth,stage.clientHeight);

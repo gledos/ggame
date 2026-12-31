@@ -1,7 +1,7 @@
 ---
 title: Minecraft
 description: "Mojang 开发的沙盒游戏，大陆由网易代理。网易版 2019 年因联机房间涉黄被罚，2020 年禁止告示牌和书显示文字，后来又屏蔽「64」；国际版则遇到下架、官网锁区、连接受干扰和直播地图争议。"
-date: "2026-12-31T20:45:00"
+date: "2026-12-31T20:57:00"
 tags:
 - 地图
 - restraint
@@ -438,7 +438,6 @@ utf-block-sign-art 把 7 px 的 [寒蝉点阵字体][] 拆成 2 × 2 的小格�
     <button data-case="base" aria-pressed="true">正常领口</button>
     <button data-case="neck">领口过低</button>
     <button data-case="legs">短裙</button>
-    <button data-case="waist">露腰</button>
   </div>
   <div class="mc-display">
     <div class="mc-stage">
