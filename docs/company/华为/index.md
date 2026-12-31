@@ -199,6 +199,7 @@ NCC 还要求电信公司和经销商暂停销售这三款手机。[^27024] 到 
 > +   [HUAWEI P50](HUAWEI_P50.md)
 > +   [华为浏览器](华为浏览器.md)
 > +   [旗帜主题](../../theme/旗帜主题.md)
+> +   [圣诞节：华为删除祝福推文](../../activities/圣诞节.md#华为删除祝福推文)
 > +   [网站平台受理处置涉企网络侵权信息举报工作规范](../../rule/国家互联网信息办公室/网站平台受理处置涉企网络侵权信息举报工作规范.md)
 
 [^logo]: 华为标志取自 《[File:Huawei Standard logo.svg](https://en.wikipedia.org/wiki/File:Huawei_Standard_logo.svg)》, 维基百科.（参照 2026-12-30）附言：深色主题的一张把字母改成了白色。
