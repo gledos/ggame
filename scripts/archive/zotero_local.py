@@ -14,6 +14,7 @@ from pathlib import Path
 
 from machine_lock import machine_lock
 
+ROOT = Path(__file__).resolve().parents[2]
 API = "http://127.0.0.1:23119/api"
 USER = API + "/users/0"
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -96,38 +97,49 @@ def collections() -> list[dict]:
         start += 100
 
 
-def ensure_collection(path: str) -> str:
-    """按「ggame_mac/game/Steam」这样的路径找文件夹，缺的逐级建立，返回最后一级的 KEY。
-
-    查找和建立之间占着锁，免得两个进程同时建出两个同名文件夹。"""
-    with machine_lock("zotero"):
-        return _ensure_collection(path)
-
-
-def _ensure_collection(path: str) -> str:
+def find_collection(path: str, create: bool = False) -> str:
+    """按「ggame_mac/game/Steam」这样的路径找文件夹，返回最后一级的 KEY。没有时返回空，create=True 时逐级建立。"""
     existing = collections()
     parent: str | bool = False
     for name in [part for part in path.split("/") if part]:
         match = next((c for c in existing if c["name"] == name and (c.get("parentCollection") or False) == parent), None)
         if match:
             parent = match["key"]
-            continue
-        key = _created_key(_request("POST", "/collections", [{"name": name, "parentCollection": parent}]))
-        existing.append({"key": key, "name": name, "parentCollection": parent})
-        parent = key
-    return parent  # type: ignore[return-value]
+        elif create:
+            key = _created_key(_request("POST", "/collections", [{"name": name, "parentCollection": parent}]))
+            existing.append({"key": key, "name": name, "parentCollection": parent})
+            parent = key
+        else:
+            return ""
+    return parent or ""
+
+
+def ensure_collection(path: str) -> str:
+    """找文件夹，缺的建立。查找和建立之间占着锁，免得两个进程同时建出两个同名文件夹。"""
+    with machine_lock("zotero"):
+        return find_collection(path, create=True)
+
+
+def page_folder(page: Path, override: str | None = None) -> str:
+    """docs/game/Steam.md 对应 ggame_mac/game/Steam。"""
+    if override:
+        return "ggame_mac/" + override.strip("/")
+    relative = page.resolve().relative_to(ROOT / "docs")
+    return "/".join(["ggame_mac", *relative.parent.parts, relative.stem])
+
+
+def items(collection: str) -> list[dict]:
+    out, start = [], 0
+    while True:
+        page = get(f"/collections/{collection}/items/top?limit=100&start={start}")
+        out += [item["data"] for item in page]
+        if len(page) < 100:
+            return out
+        start += 100
 
 
 def find_item(collection: str, url: str) -> dict | None:
-    start = 0
-    while True:
-        page = get(f"/collections/{collection}/items/top?limit=100&start={start}")
-        for item in page:
-            if item["data"].get("url") == url:
-                return item["data"]
-        if len(page) < 100:
-            return None
-        start += 100
+    return next((item for item in items(collection) if item.get("url") == url), None)
 
 
 def create_item(fields: dict) -> str:
@@ -163,6 +175,14 @@ def attach_file(parent: str, path: Path) -> None:
         ok = False
     if not ok:
         raise ZoteroError(f"上传附件失败：{(result.stdout or result.stderr)[-300:]}")
+
+
+def set_tags(item: dict, tags: list[dict]) -> None:
+    """换掉条目的全部标签，用读取时的版本防止覆盖编辑中的条目。"""
+    path = "/items/" + item["key"]
+    _request("PATCH", path, {"version": item["version"], "tags": tags})
+    if {tag["tag"] for tag in get(path)["data"]["tags"]} != {tag["tag"] for tag in tags}:
+        raise ZoteroError(f"{item['key']} 的标签没有写成")
 
 
 def update_metadata(item: dict, changes: dict) -> dict:

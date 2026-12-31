@@ -81,7 +81,7 @@ python3 scripts/archive/tab_group.py ggame_群组名
 4.  每引用一个**新来源**，运行一次存档脚本。它会存档、存进 Zotero，并打印写好的脚注。脚注不用手写。放在后台跑，等待时继续写稿，多个来源见[存档流程](LIA-ARCHIVE.md#存档流程)里的批量命令：
 
     ```sh
-    uv run scripts/archive/archive.py 原网址 --page docs/路径/页面.md
+    uv run scripts/archive/archive.py 原网址 --page docs/路径/页面.md --uses text
     ```
 
 5.  把脚注贴到页面底部，在正文引用处写上标签。「相关链接」里的外部链接加 `--related`，打印的是没有标签的一行。

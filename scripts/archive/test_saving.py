@@ -307,7 +307,7 @@ class OpenTab(unittest.TestCase):
         body = f"<!DOCTYPE html><title>X 上的 甲：“锁推的正文” / X</title><p>{'锁推的正文。' * 5}</p>".encode()
         with (contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()), patch.object(archive.sys, "argv", argv),
               patch.object(archive.footnote_mod, "open_zotero"), patch.object(archive.footnote_mod, "footnote", return_value="[^a]: 甲"),
-              patch.object(archive, "machine_lock"), patch.object(archive, "zot"), patch.object(open_tab, "read", return_value=body),
+              patch.object(archive, "machine_lock"), patch.object(archive, "zot"), patch.object(archive.uses, "mark", return_value=()), patch.object(open_tab, "read", return_value=body),
               patch.object(archive, "save_to_zotero", return_value="K") as saved, patch.object(archive, "process") as process,
               patch.object(archive, "channel_step") as channel):
             archive.main()

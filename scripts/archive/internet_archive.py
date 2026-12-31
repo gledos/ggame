@@ -224,11 +224,11 @@ def fetch_new_snapshot(archive_url: str, waits: tuple[int, ...] = (5, 10, 20, 30
     raise SnapshotUnreachable("已经存好，但暂时取不到，没有核对正文")
 
 
-def lost_images(archive_url: str, body: bytes, new: bool = False) -> tuple[int, int]:
-    """抽查正文里的图，返回 (缺了几张, 查了几张)。只有明确的 404 才算缺，忙的时候取不到的不算。"""
+def lost_images(archive_url: str, body: bytes, new: bool = False, every: bool = False) -> tuple[int, int]:
+    """抽查正文里的三张图，every=True 时全查（最多 40 张），返回 (缺了几张, 查了几张)。只有明确的 404 才算缺，忙的时候取不到的不算。"""
     _, _, _, _, stamp, page = archive_url.split("/", 5)
     links = images.in_article(body, page)
-    links = links if len(links) <= 3 else [links[0], links[len(links) // 2], links[-1]]
+    links = links[:40] if every or len(links) <= 3 else [links[0], links[len(links) // 2], links[-1]]
 
     def lost(link: str) -> bool | None:
         for wait in (10, 0) if new else (0,):  # 刚存的图可能还没就绪，隔一会儿再查一次
