@@ -1,7 +1,7 @@
 ---
 title: Studio FOW
 description: "制作成人 3D 动画的团队，据称收到过暴雪的停止侵权函。2018 年，Patreon 以美化性暴力为由永久封禁其页面；2020年11月，团队把游戏首段实机演示交给有争议的 YouTube 主播 Arch，招来大量反对和抵制。"
-date: "2026-12-30T19:46:25"
+date: "2026-12-31T14:18:49"
 search_aliases: [StudioFOW, FOW Interactive, 马头社]
 dateCreated: "2021-11-11T20:40:21"
 banner:
@@ -35,8 +35,8 @@ Studio FOW 是制作成人 3D 动画的团队，2014 年开始制片，不少作
 
 2018年10月，Studio FOW 因为制作了关于「兽交」的作品，上传到 [Patreon](../website/Patreon.md)，违反网站的社区准则，被 Patreon 封禁。
 
-10月15日，有 Reddit 用户说，Studio FOW 在众筹平台 Patreon 的页面停用，显示正在审查，赞助者都收到了告别信。
-11月27日，另一名用户在同一帖里贴出告别信。信末署名 DC，说 Patreon 发邮件通知，将永久关闭他们的页面。
+10月15日，Reddit 用户 FrostMan22 说，Studio FOW 在众筹平台 Patreon 的页面停用，显示正在审查，赞助者都收到了告别信。
+11月27日，用户 bigwheese 在同一帖里贴出告别信。信末署名 DC，说 Patreon 发邮件通知，将永久关闭他们的页面。
 信里说，前两年 Patreon 还给他们颁过奖；Patreon 四年来从他们的收入里抽走了 20 多万美元，如今拿这些钱养一个封禁创作者的审核团队，所以他们不会申诉。
 信里还说，Patreon 在邮件里提到正在监视他们的网上活动，所以不会改名重开；他们正在筹备自己的平台，预计年底前后启用，供支持者直接赞助。[^9o6pme]
 同一帖里，一名自称成人内容创作者的 Reddit 用户说，Patreon 曾多次就兽交内容和公开的露骨图片警告 Studio FOW，要求撤下部分内容，Studio FOW 撤下几天后又放了回去。[^9o6pme]
@@ -59,10 +59,10 @@ Arch 原名 Arch Warhammer，主要做《战锤》视频。《战锤》的版权
 PC Gamer 列举了 Arch 以往针对黑人、亚洲人和吉普赛人的歧视言论。Arch 说这些话是自己的幽默，并对 PC Gamer 说，种族主义很荒谬，所以适合拿来开玩笑。[^acktracked]
 
 视频贴到 Reddit 的 r/Games 版后，招来大量反对，版主说以后会自动删除这位主播的内容。[^acktracked] 许多人抵制了这次合作。
-同一天（北京时间 29日 凌晨），r/subverse 版也有人发帖，说 Arch 是出了名的种族主义者，质问 Studio FOW 为什么与其来往。[^k2uji2]
+同一天（北京时间 29日 凌晨），r/subverse 版的用户 Buttermilkman 也发帖，说 Arch 是出了名的种族主义者，质问 Studio FOW 为什么与其来往。[^k2uji2]
 
 社区经理 FOWChan 先在 Discord 上说，团队事前不知道 Arch 发表过种族主义和其他有争议的言论，没有充分了解其背景，这是一个错误，[^acktracked][^rarch] 并宣布终止与 Arch 的合作。
-有 Reddit 用户转述别人的评论说，Studio FOW 立刻与 Arch 断绝了关系；另一人回复，声明后来删了，双方仍在合作。[^k2uji2]
+有 Reddit 用户转述别人的评论说，Studio FOW 立刻与 Arch 断绝了关系；TangiTiki7 回复，声明后来删了，双方仍在合作。[^k2uji2]
 
 第一条声明很快被删除，换成了另一条，为仓促卷入政治争论道歉，说此前突然被不同政治团体的帖子淹没，无意冒犯 Arch 的粉丝，对 Arch 个人没有意见。声明称这次合作与政治无关，只是想请 Arch 展示一段玩法，Subverse 没有政治立场。Discord 上的第二条后来也被删除，[^acktracked][^rarch] r/subverse 版的置顶评论里留有全文。[^k2uji2]
 
@@ -70,7 +70,7 @@ PC Gamer 列举了 Arch 以往针对黑人、亚洲人和吉普赛人的歧视�
 PC Gamer 说，这等于不再让 Arch 或其他外人参与宣传，只是没有提到 Arch 的名字。[^acktracked]
 据 Daily Dot 报道，道歉发出后，立场不同的众筹支持者都有人说要退款或不再支持，其中要求退款的多数不满 Studio FOW 不肯与 Arch 划清界限。[^efund]
 
-12月2日，游民星空有用户转述了这件事，称马头社卷入了「政治正确风波」。[^443436]
+12月2日，游民星空用户「今天开始写点什么」转述了这件事，称马头社卷入了「政治正确风波」。[^443436]
 
 12月4日，PC Gamer 补充了 Arch 的回应。Arch 不接受种族主义者的说法，说自己在多部视频里反对过种族主义，与 Wargaming 的合约也一直履行到期满。PC Gamer 认为，这似乎与 Wargaming 此前说提前终止合作的推文矛盾。[^acktracked]
 
