@@ -877,6 +877,24 @@ article details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-onl
 /* 短字段较多的表格可保留自然宽度，窄屏沿用主题的横向滚动。 */
 @media screen {
     .md-typeset .gg-table-natural .md-typeset__table > table:not([class]) { width: max-content; }
+
+    /* 遮罩比容器宽时，把已到头一侧的渐变移到可视区外。无溢出时两侧都在外面。 */
+    @supports (animation-timeline: scroll(self x)) {
+        .gg-table-natural .md-typeset__scrollwrap {
+            --fade: 1.6rem;
+            mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+            mask-size: calc(100% + 2 * var(--fade)) 100%;
+            mask-position: center;
+            animation: gg-table-edges auto linear both;
+            animation-timeline: scroll(self x);
+        }
+
+        @keyframes gg-table-edges {
+            from { mask-size: calc(100% + var(--fade)) 100%; mask-position: right; }
+            6%, 94% { mask-size: 100% 100%; mask-position: center; }
+            to { mask-size: calc(100% + var(--fade)) 100%; mask-position: left; }
+        }
+    }
 }
 
 .md-typeset table:not([class]) {
