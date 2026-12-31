@@ -4,7 +4,6 @@
     margin: 1em auto;
     overflow: hidden;
     border-radius: var(--gg-radius-l);
-    background: var(--gg-surface-container);
     scroll-margin-top: 5rem;
 }
 #sign-demo p { margin: 1em; }

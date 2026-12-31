@@ -1,4 +1,4 @@
-(() => {
+(async () => {
   const root = document.querySelector("#sign-demo");
   if (!root || document.documentElement.hasAttribute("data-gg-archive")) return;
   const canvas = document.createElement("canvas");
@@ -44,63 +44,19 @@
     ctx.fillText(text, x, y);
   }
 
-  // 自绘低分辨率场景。整张牌和远景只在切换配色时重画。
-  const scene = document.createElement("canvas");
-  scene.width = 160;
-  scene.height = 90;
-  function landscape() {
-    const c = scene.getContext("2d");
-    const night = document.body.dataset.mdColorScheme === "slate";
-    const rect = (x,y,w,h,ink) => {
-      c.fillStyle = ink;
-      c.fillRect(x,y,w,h);
-    };
-    let seed = 41;
-    const random = n => Math.floor((seed = seed * 16807 % 2147483647) / 2147483647 * n);
-    const sky = c.createLinearGradient(0,0,0,70);
-    sky.addColorStop(0, night ? "#20234c" : "#78bcee");
-    sky.addColorStop(1, night ? "#927998" : "#ffe7bb");
-    rect(0,0,160,90,sky);
-    if (night) for (let i=0; i<45; i++) rect(random(160),random(42),1,1,"#ffefc6");
-    rect(131,9,12,12,night ? "#fff3cf" : "#fff9cc");
-    for (const [x,y] of [[-5,21],[17,9],[113,30],[139,26]]) {
-      const cloud = night ? "#615e88" : "#fff9ec";
-      rect(x,y,28,3,cloud);
-      rect(x+7,y-3,13,3,cloud);
-    }
-    for (let i=0; i<3; i++) {
-      const layer = (night ? ["#59577c","#344864","#213949"] : ["#91b5ba","#64968a","#447764"])[i];
-      for (let x=0; x<160; x+=5) {
-        const y = 43 + 10*i + Math.round(6*Math.sin(x/11+i)) + random(5);
-        rect(x,y,5,90-y,layer);
-      }
-    }
-    for (const [x,y] of [[5,56],[21,60],[145,54],[154,61]]) {
-      rect(x-1,y,3,14,"#503831");
-      for (let i=0;i<4;i++) rect(x-8+2*i,y-4*i,17-4*i,5,night ? "#162e39" : "#335e4c");
-    }
-    rect(0,70,160,20,night ? "#22413e" : "#78a847");
-    for (let i=0;i<135;i++) rect(random(160),70+random(20),1+random(5),1,i%2 ? "#132c352e" : "#ffe97438");
-    for (const x of [7,13,27,32,116,124,150]) {
-      const y = 73 + random(12);
-      rect(x,y-4,1,5,"#38562f");
-      rect(x-1,y-5,3,2,x%2 ? "#fff1b7" : "#ff995f");
-    }
-    for (const center of [28,80,132]) {
-      rect(center-7,76,22,2,"#20232655");
-      rect(center-3,51,6,26,"#684125");
-      rect(center-2,54,3,23,"#a36c3d");
-      rect(center-2,56,1,20,"#c98b52");
-      rect(center-25,30,50,26,"#51311f");
-      rect(center-24,31,48,24,"#93582f");
-      for (let y=31;y<55;y+=6) {
-        rect(center-24,y,48,5,"#db9e5d");
-        rect(center-24,y,48,1,"#ffd693");
-        for (let i=0;i<16;i++) {
-          const x=center-24+random(46);
-          rect(x,y+1+random(4),Math.min(center+24-x,2+random(8)),1,i%2 ? "#ffd28b66" : "#9a562c40");
-        }
-      }
+  const texture = new Image();
+  texture.src = new URL("../css/mc-sign/sign.png", document.currentScript.src);
+  try {
+    await texture.decode();
+  } catch {
+    return;
+  }
+  if (!root.isConnected) return;
+
+  function drawSigns() {
+    for (const center of [112,320,528]) {
+      ctx.drawImage(texture, 2,16,2,14, center-8,172,16,112);
+      ctx.drawImage(texture, 2,2,24,12, center-96,76,192,96);
     }
   }
 
@@ -137,7 +93,7 @@
     const finish = step(7220,8330);
     if (finish) {
       ctx.globalAlpha = finish;
-      ctx.drawImage(scene,0,0,640,360);
+      drawSigns();
       ctx.globalAlpha = 1;
     }
     if (reveal < 1) {
@@ -147,7 +103,7 @@
       if (typed) label(typed,320,154,72,text);
       box(326+36*typed.length,118,4,72,ink);
     }
-    const pitch = mix(mix(18,40,reveal)+group*5,22,finish)+zoom*20;
+    const pitch = mix(mix(18,40,reveal)+group*5,20,finish)+zoom*20;
     const spacing = mix(72,208,reveal);
     const first = mix(320-spacing,176,zoom);
     for (const [i,cell] of cells.entries()) {
@@ -156,8 +112,8 @@
       const delay = (cell.y*12+cell.sign*4+cell.x)*23;
       const merged = i===1 ? step(4370,4930) : step(5860+delay,6300+delay);
       const land = step(7260+cell.y*170,8200+cell.y*170);
-      const x = first + cell.sign*spacing + (cell.x-1.5)*pitch + 5.5*finish;
-      const y = 154 + (cell.y-1.5)*pitch + land*23.5 - Math.sin(land*Math.PI)*22;
+      const x = first + cell.sign*spacing + (cell.x-1.5)*pitch + 5*finish;
+      const y = 154 + (cell.y-1.5)*pitch - land*25 - Math.sin(land*Math.PI)*22;
       const size = pitch - group*(1-finish)*9;
       ctx.globalAlpha = opacity*(1-finish);
       if (group) box(x-size/2,y-size/2,size,size,i===1 && zoom ? accent : paper,6*group);
@@ -165,7 +121,7 @@
       tile(cell.bits,x-size/2,y-size/2,size,4*(1-merged),ink,group ? null : paper);
       if (land) {
         ctx.globalAlpha = land;
-        tile(blocks.indexOf(cell.char),x-size/2,y-size/2,size,0,"#301d16");
+        tile(blocks.indexOf(cell.char),x-size/2,y-size/2,size,0,"#1d1d21");
       }
     }
     if (zoom) {
@@ -229,7 +185,6 @@
   }
   icon();
   root.replaceChildren(canvas,control);
-  landscape();
   const resize = new ResizeObserver(() => {
     canvas.width = Math.round(root.clientWidth * devicePixelRatio);
     canvas.height = Math.round(canvas.width * 9/16);
@@ -241,10 +196,7 @@
     sync();
   },{threshold:.5});
   view.observe(root);
-  const theme = new MutationObserver(() => {
-    landscape();
-    draw(elapsed);
-  });
+  const theme = new MutationObserver(() => draw(elapsed));
   theme.observe(document.body,{attributes:true,attributeFilter:["data-md-color-scheme"]});
   motion.addEventListener("change",reduce);
   document.addEventListener("visibilitychange",sync);
