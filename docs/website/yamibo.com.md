@@ -1,7 +1,7 @@
 ---
 title: 百合会Yamibo
 description: "百合会是百合题材的论坛和小说、漫画网站。2020年12月，微信公众号「300百合会」停更，论坛里有人说是被举报、被封，之后又几次停更。论坛还曾把禁止发布政治内容的公告置顶在管理版第一位。"
-date: "2026-12-30T18:47:45"
+date: "2026-12-31T12:03:48"
 banner:
   scene: full-yamibo
 tags:
@@ -60,7 +60,7 @@ dateCreated: "2020-12-07T14:17:57"
 
 [^forum]: 《[论坛 - 百合会](https://bbs.yamibo.com/forum.php)》, 百合会.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230072629/https://bbs.yamibo.com/forum.php)）
 
-[^www]: 《[小说 - 百合会](https://www.yamibo.com/)》, 百合会.（参照 2026-12-29）
+[^www]: 《[小说 - 百合会](https://www.yamibo.com/)》, 百合会.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230123427/https://www.yamibo.com/site/novel)）
 
 [^bind]: 筱林透, 《[关于新站和论坛账号绑定问题的说明](https://bbs.yamibo.com/thread-496286-1-1.html)》, 百合会, 2019-03-03.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261209054921/https://bbs.yamibo.com/thread-496286-1-1.html)）
 
@@ -84,4 +84,4 @@ dateCreated: "2020-12-07T14:17:57"
 
 [^admin]: 《[管理版 - 百合会](https://bbs.yamibo.com/forum-16-1.html)》, 百合会.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230071506/https://bbs.yamibo.com/forum-16-1.html)）
 
-[^dmq]: 《[動漫區 - 百合会](https://bbs.yamibo.com/forum-5-1.html)》, 百合会.（参照 2026-12-29）
+[^dmq]: 《[動漫區 - 百合会](https://bbs.yamibo.com/forum-5-1.html)》, 百合会.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230123517/https://bbs.yamibo.com/forum-5-1.html)）

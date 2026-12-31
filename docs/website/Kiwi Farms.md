@@ -1,7 +1,7 @@
 ---
 title: Kiwi Farms
 description: "Kiwi Farms 是美国的霸凌论坛。2021 年，模拟器开发者 Near 受论坛用户骚扰后自杀，DreamHost 停止提供域名服务；2022 年 Cloudflare 等多家服务商相继停止服务，论坛数次中断。"
-date: "2026-12-30T19:32:25"
+date: "2026-12-31T12:03:48"
 banner:
   scene: full-kiwi-farms
 tags:
@@ -95,7 +95,7 @@ Kiwi Farms 向英国访客显示「You are accessing this website from the Unite
 
 [^arxiv]: Anh V. Vu, Alice Hutchings, Ross Anderson, *[No Easy Way Out: the Effectiveness of Deplatforming an Extremist Forum to Suppress Hate and Harassment](https://arxiv.org/html/2304.07037v7)*, arXiv, 2024-04-13.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20250625222101/https://arxiv.org/html/2304.07037v7)）
 
-[^sider]: Charlotte Colombo, *[Kiwi Farms, the forum that has been linked to 3 suicides, was made to troll Chris Chan years before she was arrested on an incest charge](https://www.insider.com/chris-chan-arrest-what-is-kiwifarms-the-forum-exposed-her-2021-8)*, Insider, 2021-08-03.（参照 2026-12-30）附言：无法保存到 Internet Archive。
+[^sider]: Charlotte Colombo, *[Kiwi Farms, the forum that has been linked to 3 suicides, was made to troll Chris Chan years before she was arrested on an incest charge](https://www.insider.com/chris-chan-arrest-what-is-kiwifarms-the-forum-exposed-her-2021-8)*, Insider, 2021-08-03.（参照 2026-12-30, [Archive Today](https://archive.today/2022.09.05-235720/https://www.insider.com/chris-chan-arrest-what-is-kiwifarms-the-forum-exposed-her-2021-8 "https://archive.today/16MEC")）附言：无法保存到 Internet Archive。
 
 [^nzh]: NZ Herald, *[Christchurch mosque shootings: Website Kiwi Farms refuses to surrender data linked to accused](https://www.nzherald.co.nz/northern-advocate/news/christchurch-mosque-shootings-website-kiwi-farms-refuses-to-surrender-data-linked-to-accused/YYMW2OF5GE3C7EYAMJAPSDANKI)*, The New Zealand Herald, 2019-03-19.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230073439/https://www.nzherald.co.nz/northern-advocate/news/christchurch-mosque-shootings-website-kiwi-farms-refuses-to-surrender-data-linked-to-accused/YYMW2OF5GE3C7EYAMJAPSDANKI/)）
 

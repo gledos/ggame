@@ -1,7 +1,7 @@
 ---
 title: Bangumi 番组计划
 description: "Bangumi 是动画、书籍、游戏的条目数据库和社区。它在 2009、2010 年两次「自我规避」，2018年3月起隐藏受限条目，发言有敏感词检测。2026年5月 下旬，几个域名在大陆大面积无法访问。"
-date: "2026-12-30T18:47:45"
+date: "2026-12-31T12:03:48"
 dateCreated: "2021-11-10T23:42:36"
 banner:
   scene: full-bangumi
@@ -108,7 +108,7 @@ GreatFire 首次记录到在大陆受到干扰的日期，<https://bangumi.tv> �
 +   番剧应用 Kazumi 在 5月27日 公告，Bangumi「因不明原因遭到大规模网络封锁」，大陆用户无法正常加载番剧的封面和名称，确认被封锁的有 api.bgm.tv、next.bgm.tv、chii.in 和 bangumi.tv。5月29日，开发者说，带镜像功能的 2.1.3 版已经发布。[^kazumi]
 +   6月7日，有用户报告追番工具 Auto_Bangumi 的番剧日历无法更新。10月21日，开发者说 3.3.0 版起可以自己填写 bgm.tv 的地址，换成能访问的镜像。[^autobgm]
 
-[^logo]: 《[Bangumi 番组计划](https://bangumi.tv/)》, Bangumi 番组计划.（参照 2026-12-29）附言：标志取自网站页面顶部。
+[^logo]: 《[Bangumi 番组计划](https://bangumi.tv/)》, Bangumi 番组计划.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230123540/https://bangumi.tv/)）附言：标志取自网站页面顶部。
 
 [^bgmtl]: 《[关于 Bangumi 番组计划](https://bangumi.tv/about)》, Bangumi 番组计划.（参照 2021-11-08, [Internet Archive](https://web.archive.org/web/20211108164159/http://bangumi.tv/about)）
 
@@ -118,7 +118,7 @@ GreatFire 首次记录到在大陆受到干扰的日期，<https://bangumi.tv> �
 
 [^349681]: 君寻, 《[[脚本]敏感词检测](https://bangumi.tv/group/topic/349681)》, Bangumi 番组计划, 2019-02-18.（参照 2021-11-10, [Internet Archive](https://web.archive.org/web/20211110162311/https://bangumi.tv/group/topic/349681)）
 
-[^349681now]: 君寻, 《[[脚本]敏感词检测](https://bangumi.tv/group/topic/349681)》, Bangumi 番组计划, 2019-02-18.（参照 2026-12-29）
+[^349681now]: 君寻, 《[[脚本]敏感词检测](https://bangumi.tv/group/topic/349681)》, Bangumi 番组计划, 2019-02-18.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230121315/https://bangumi.tv/group/topic/349681)）
 
 [^userjsw]: Liaune, 《[bangumi 敏感词检测](https://raw.githubusercontent.com/bangumi/scripts/master/liaune/bangumi_sensitive_words_check.user.js)》, GitHub.（参照 2021-11-10, [Internet Archive](https://web.archive.org/web/20211110162224/https://raw.githubusercontent.com/bangumi/scripts/master/liaune/bangumi_sensitive_words_check.user.js)）
 
@@ -126,8 +126,8 @@ GreatFire 首次记录到在大陆受到干扰的日期，<https://bangumi.tv> �
 
 [^17173]: 老宅二不动, 《[Bangumi被墙了，二次元的精神角落还会回来吗？](https://news.17173.com/content/05302026/145056389.shtml)》, 17173, 2026-05-30.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230071845/https://news.17173.com/content/05302026/145056389.shtml)）
 
-[^greatfire]: 见 GreatFire 对 [bangumi.tv](https://en.greatfire.org/https/bangumi.tv)、[bgm.tv](https://en.greatfire.org/https/bgm.tv)、[chii.in](https://en.greatfire.org/https/chii.in) 的检测页，日期是这三个 https 网址首次记录到干扰的时间，首次测试也在同一年。[bgm.tv 这个域名](https://zh.greatfire.org/domain/bgm.tv) 从 2012 年就有测试。（参照 2026-12-29）
+[^greatfire]: 见 GreatFire 对 [bangumi.tv](https://en.greatfire.org/https/bangumi.tv)、[bgm.tv](https://en.greatfire.org/https/bgm.tv)、[chii.in](https://en.greatfire.org/https/chii.in) 的检测页，日期是这三个 https 网址首次记录到干扰的时间，首次测试也在同一年。[bgm.tv 这个域名](https://zh.greatfire.org/domain/bgm.tv) 从 2012 年就有测试。（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230123526/https://en.greatfire.org/https/bangumi.tv)）
 
-[^kazumi]: ChouChiu, 《[[Announcement] 对于近期无法正常使用问题的回复](https://github.com/Predidit/Kazumi/issues/2133)》, GitHub, 2026-05-27.（参照 2026-12-29）
+[^kazumi]: ChouChiu, 《[[Announcement] 对于近期无法正常使用问题的回复](https://github.com/Predidit/Kazumi/issues/2133)》, GitHub, 2026-05-27.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230123706/https://github.com/Predidit/Kazumi/issues/2133)）
 
 [^autobgm]: YLYCTS, 《[[错误报告]bangumi被墙，导致番剧日历无法更新](https://github.com/EstrellaXD/Auto_Bangumi/issues/1040)》, GitHub, 2026-06-07.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230073134/https://github.com/EstrellaXD/Auto_Bangumi/issues/1040)）

@@ -1,7 +1,7 @@
 ---
 title: 机核网
 description: "机核网（GCORES）是 2010 年从电台做起的游戏文化网站。早期节目「我爱暴力」「我爱18X」和《H游戏编年史》已经下架；2023年8月，子品牌吉考斯工业的负责人因为谈论核废水被解除劳动合作关系。"
-date: "2026-12-30T19:31:58"
+date: "2026-12-31T12:03:48"
 banner:
   scene: full-gcores
 tags:
@@ -108,13 +108,13 @@ NOWnews 的报道把这些话写成个人微博上的贴文。按它的转述，
 
 [^pro]: 《[Gadio Pro](https://www.gcores.com/categories/12)》, 机核.（参照 2026-12-30）附言：查的是这个分类的全部节目标题。
 
-[^143234]: yn27, 《[「机组成员」概念从何而来？这期吉考斯聊天室解开你的疑惑](https://www.gcores.com/articles/143234)》, 机核, 2021-10-28.（参照 2026-12-30）
+[^143234]: yn27, 《[「机组成员」概念从何而来？这期吉考斯聊天室解开你的疑惑](https://www.gcores.com/articles/143234)》, 机核, 2021-10-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230313011531/https://www.gcores.com/articles/143234)）
 
 [^nownews]: 楊智傑, 《[科普「核廢水非核污水」被炒！中國爆首例開除事件　反日情緒發酵](https://www.nownews.com/news/6241618)》, NOWnews今日新聞, 2023-08-27.（参照 2026-12-30）
 
 [^50996]: 机核GCORES, 「[8月25日，机核服装类子品牌“吉考斯工业”项目负责人在微信朋友圈中发布“核污水”话题的错误观点……](https://www.gcores.com/talks/650996)」, 机核, 2023-08-27.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230827152543/https://www.gcores.com/talks/650996)）
 
-[^163]: 大张的自留地, 《[高管朋友圈发布日本核污水错误言论，爆出新的后续了](https://www.163.com/dy/article/ID82N1HT0553XRVS.html)》, 网易号, 2023-08-28.（参照 2026-12-30）附言：机核的公告没有写名字，网名见于这篇文章。
+[^163]: 大张的自留地, 《[高管朋友圈发布日本核污水错误言论，爆出新的后续了](https://www.163.com/dy/article/ID82N1HT0553XRVS.html)》, 网易号, 2023-08-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230121722/https://www.163.com/dy/article/ID82N1HT0553XRVS.html)）附言：机核的公告没有写名字，网名见于这篇文章。
 
 [^67477]: 李老师不是你老师, 「[国内第一起因“核废水”言论被开除事件……](https://twitter.com/whyyoutouzhele/status/1695750275544367477)」, Twitter, 2023-08-27.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230829065530/https://twitter.com/whyyoutouzhele/status/1695750275544367477)）
 

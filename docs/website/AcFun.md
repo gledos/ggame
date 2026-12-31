@@ -1,7 +1,7 @@
 ---
 title: "AcFun"
 description: "AcFun（A站）是首个中文弹幕网站，2015、2017 年都因无证经营被罚，2017 年的理由还包括内容违规，影视、时政、军事频道关闭。2021年4月 起动画先审后播，它买的新番大多不能按时上线。"
-date: "2026-12-30T18:47:45"
+date: "2026-12-31T12:03:48"
 dateCreated: "2023-06-14T18:13:07"
 banner:
   scene: full-acfun
@@ -123,21 +123,21 @@ CNMO科技 2026年5月 的文章说，AcFun 的版权资源、审核资源规模
 
 [^logo]: 《[AcFun弹幕视频网](https://www.acfun.cn/)》, AcFun弹幕视频网.（参照 2026-12-29）附言：标志取自网站页面顶部。
 
-[^footer]: 《[番剧列表 - AcFun弹幕视频网](https://www.acfun.cn/bangumilist)》, AcFun弹幕视频网.（参照 2026-12-29）附言：公司名称在页面底部。
+[^footer]: 《[番剧列表 - AcFun弹幕视频网](https://www.acfun.cn/bangumilist)》, AcFun弹幕视频网.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230123839/https://www.acfun.cn/bangumilist)）附言：公司名称在页面底部。
 
 [^pedaily]: 尹子璇, 《[死生AB站丨A站侵权、亏损、内斗的10年！](https://news.pedaily.cn/201802/427132.shtml)》, 猎云网, 投资界, 2018-02-05.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20180208154741/http://news.pedaily.cn:80/201802/427132.shtml)）
 
-[^cns]: 尹力, 《[知名弹幕网站AcFun因内容违规受到北京官方处罚](https://www.chinanews.com.cn/m/sh/2017/09-05/8323124.shtml)》, 中国新闻网, 2017-09-05.（参照 2026-12-29）
+[^cns]: 尹力, 《[知名弹幕网站AcFun因内容违规受到北京官方处罚](https://www.chinanews.com.cn/m/sh/2017/09-05/8323124.shtml)》, 中国新闻网, 2017-09-05.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230123801/https://www.chinanews.com.cn/m/sh/2017/09-05/8323124.shtml)）
 
-[^qq2026]: 《[弹幕鼻祖的落幕：AcFun从辉煌到落寞的兴衰复盘](https://news.qq.com/rain/a/20260512A06LJO00)》, CNMO科技, 腾讯新闻, 2026-05-12.（参照 2026-12-29）
+[^qq2026]: 《[弹幕鼻祖的落幕：AcFun从辉煌到落寞的兴衰复盘](https://news.qq.com/rain/a/20260512A06LJO00)》, CNMO科技, 腾讯新闻, 2026-05-12.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230124021/https://news.qq.com/rain/a/20260512A06LJO00)）
 
 [^sina2015]: 钱瑜; 姜红, 《[AcFun涉嫌八年无证经营遭处罚](http://tech.sina.com.cn/i/2015-12-01/doc-ifxmaznc5829888.shtml)》, 北京商报, 新浪科技, 2015-12-01.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20151204085848/http://tech.sina.com.cn:80/i/2015-12-01/doc-ifxmaznc5829888.shtml)）
 
-[^jiemian]: 张家欣, 《[AcFun，我真的还想再活五百年](https://www.jiemian.com/article/1924527.html)》, 娱乐硬糖, 界面新闻, 2018-02-04.（参照 2026-12-29）
+[^jiemian]: 张家欣, 《[AcFun，我真的还想再活五百年](https://www.jiemian.com/article/1924527.html)》, 娱乐硬糖, 界面新闻, 2018-02-04.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230124122/https://www.jiemian.com/article/1924527.html)）
 
-[^jiemian2]: 达伦糕, 《[有没有人来救一救A站：ACFUN危机四伏](https://m.jiemian.com/article/1573907.html)》, 犀牛娱乐, 界面新闻, 2017.（参照 2026-12-29）
+[^jiemian2]: 达伦糕, 《[有没有人来救一救A站：ACFUN危机四伏](https://m.jiemian.com/article/1573907.html)》, 犀牛娱乐, 界面新闻, 2017.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230124137/https://m.jiemian.com/article/1573907.html)）
 
-[^thepaper]: 陈宇曦, 《[A站内容整改：下线不合规影视剧，严禁无证机构上传视听节目](https://www.thepaper.cn/newsDetail_forward_1738285)》, 澎湃新闻, 2017-07-20.（参照 2026-12-29）
+[^thepaper]: 陈宇曦, 《[A站内容整改：下线不合规影视剧，严禁无证机构上传视听节目](https://www.thepaper.cn/newsDetail_forward_1738285)》, 澎湃新闻, 2017-07-20.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20170721090550/http://www.thepaper.cn/newsDetail_forward_1738285)）
 
 [^qdaily]: 韩方航, 《[A站和B站又一批影视作品下架 A站影视区全部消失](https://tech.sina.cn/i/gn/2017-07-12/detail-ifyiakwa3968089.d.html)》, 好奇心日报, 手机新浪网, 2017-07-12.（参照 2023-10-12, [Internet Archive](https://web.archive.org/web/20231012041550/https://tech.sina.cn/i/gn/2017-07-12/detail-ifyiakwa3968089.d.html)）
 
@@ -145,13 +145,13 @@ CNMO科技 2026年5月 的文章说，AcFun 的版权资源、审核资源规模
 
 [^yicai]: 《[“A站”因违法违规被罚12万元 相关频道已关闭整改](https://www.yicai.com/news/5340922.html)》, 第一财经, 2017-09-05.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20181226121851/https://www.yicai.com/news/5340922.html)）
 
-[^jiemian3]: 宋佳楠, 《[A站连续多天无法登陆 这一次真的会被关吗？](https://www.jiemian.com/article/1776524.html)》, 界面新闻, 2017-11-27.（参照 2026-12-29）
+[^jiemian3]: 宋佳楠, 《[A站连续多天无法登陆 这一次真的会被关吗？](https://www.jiemian.com/article/1776524.html)》, 界面新闻, 2017-11-27.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20171201005108/http://www.jiemian.com:80/article/1776524.html)）
 
 [^digitaling]: 《[传A站被关停，网站已三天无法登录](https://www.digitaling.com/articles/41677.html)》, 腾讯科技, 数英, 2017-11-27.（参照 2026-12-29）
 
-[^iachina]: 《[A站再次关停 多家上市公司投资恐打水漂](http://www.iachina.cn/art/2017/11/28/art_25_96552.html)》, 证券日报, 中国保险行业协会, 2017-11-28.（参照 2026-12-29）
+[^iachina]: 《[A站再次关停 多家上市公司投资恐打水漂](http://www.iachina.cn/art/2017/11/28/art_25_96552.html)》, 证券日报, 中国保险行业协会, 2017-11-28.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230124314/https://www.iachina.cn/art/2017/11/28/art_25_96552.html)）
 
-[^danmu]: 魏蔚, 《[B站、A站、斗鱼、虎牙暂停弹幕功能](https://tech.sina.com.cn/i/2019-05-31/doc-ihvhiqay2611791.shtml)》, 北京商报, 新浪科技, 2019-05-31.（参照 2026-12-29）
+[^danmu]: 魏蔚, 《[B站、A站、斗鱼、虎牙暂停弹幕功能](https://tech.sina.com.cn/i/2019-05-31/doc-ihvhiqay2611791.shtml)》, 北京商报, 新浪科技, 2019-05-31.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20190530212728/https://tech.sina.com.cn/i/2019-05-31/doc-ihvhiqay2611791.shtml)）
 
 [^huxiu]: 张晓欣; 海德, 《[动荡的四月新番：“先审后播”不再是“狼来了”](https://www.huxiu.com/article/423716.html)》, 次元研究, 虎嗅, 2021-04-24.（参照 2022-12-24, [Internet Archive](https://web.archive.org/web/20221224112902/https://www.huxiu.com/article/423716.html)）
 
@@ -161,6 +161,6 @@ CNMO科技 2026年5月 的文章说，AcFun 的版权资源、审核资源规模
 
 [^moegirl]: 《[AcFun](https://zh.moegirl.org.cn/AcFun)》, 萌娘百科.（参照 2026-12-29）
 
-[^ithome]: 《[消息称 ACFun 弹幕视频网去年日活仅剩 10 万出头](https://view.inews.qq.com/a/20260508A07ODY00)》, IT之家, 腾讯新闻, 2026-05-08.（参照 2026-12-29）
+[^ithome]: 《[消息称 ACFun 弹幕视频网去年日活仅剩 10 万出头](https://view.inews.qq.com/a/20260508A07ODY00)》, IT之家, 腾讯新闻, 2026-05-08.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230124346/https://news.qq.com/rain/a/20260508A07ODY00?id=20260508A07ODY00&path=a&app=news&suid=&redirect_pc=1)）
 
 [^FlFz3]: 二封度字幕组Official, 《[二封度字幕组致A站观众的一则通知](https://www.acfun.cn/a/ac33495008)》, AcFun弹幕视频网, 2022-02-05.（参照 2026-12-29, [Archive Today](https://archive.is/FlFz3)）

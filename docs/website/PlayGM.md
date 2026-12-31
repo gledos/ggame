@@ -1,7 +1,7 @@
 ---
 title: PlayGM
 description: "PlayGM 是《足球经理》汉化团队爆棚小组的论坛。2019年3月11日，它接到北京网警通知后宣布永久关闭，站长说起因是没有在公安局备案；不久后，论坛换用 .cc 域名和境外服务器重新开放。"
-date: "2026-12-30T19:31:41"
+date: "2026-12-31T12:03:48"
 banner:
   scene: full-playgm
 tags:
@@ -88,15 +88,15 @@ PlayGM 旧网站的页脚有「京ICP备13052528号-1」。[^cn2019][^icp_cn]
 >
 > +   [备案主题](../theme/备案及许可证主题.md)
 
-[^cc]: 《[爆棚小组 PlayGM论坛](http://www.playgm.cc/)》, PlayGM论坛.（参照 2026-12-30）
+[^cc]: 《[爆棚小组 PlayGM论坛](http://www.playgm.cc/)》, PlayGM论坛.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230124756/https://www.playgm.cc/)）
 
-[^3dm]: 《[19年曲终人散！《足球经理》汉化站爆棚小组宣布关站](https://www.cnbeta.com.tw/articles/game/826161.htm)》, cnBeta, 2019-03-11.（参照 2026-12-30）附言：转载自 3DMGame。
+[^3dm]: 《[19年曲终人散！《足球经理》汉化站爆棚小组宣布关站](https://www.cnbeta.com.tw/articles/game/826161.htm)》, cnBeta, 2019-03-11.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230124849/https://www.cnbeta.com.tw/articles/game/826161.htm)）附言：转载自 3DMGame。
 
 [^lanxiong]: 丁梦垚, 《[爆棚小组接网警通知，即日起论坛永久关停](http://www.lanxiongsports.com/posts/view/id/14976.html)》, 懒熊体育, 2019-03-11.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20190320154813/http://www.lanxiongsports.com:80/posts/view/id/14976.html)）
 
 [^weibo]: 《[国内游戏论坛PlayGM关闭 关停原因不详，不解散会重启](https://archive.is/LNYua)》.（参照 2020-09-21）附言：引文中「永久」后面疑漏「关闭」二字。
 
-[^gamersky]: 旧城七喜, 《[国内游戏论坛PlayGM关闭 官方表示不解散、准备再重启](https://www.gamersky.com/news/201903/1161728.shtml)》, 游民星空, 2019-03-11.（参照 2026-12-30）
+[^gamersky]: 旧城七喜, 《[国内游戏论坛PlayGM关闭 官方表示不解散、准备再重启](https://www.gamersky.com/news/201903/1161728.shtml)》, 游民星空, 2019-03-11.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230124813/https://www.gamersky.com/news/201903/1161728.shtml)）
 
 [^cn2019]: 《[爆棚小组 PlayGM论坛](http://www.playgm.cn/)》, PlayGM论坛.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20190309015859/http://www.playgm.cn/)）
 

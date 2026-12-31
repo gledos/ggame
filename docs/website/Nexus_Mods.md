@@ -1,7 +1,7 @@
 ---
 title: Nexus Mods
 description: "Nexus Mods 是全球最大的 MOD 托管和分发网站。2020年10月，它禁止上传与美国社会政治问题有关的 MOD，最晚在 2021年1月 改为无限期禁止；2025年1月，它删除了《漫威争锋》的特朗普和拜登 MOD。"
-date: "2026-12-30T18:42:04"
+date: "2026-12-31T12:03:48"
 banner:
   scene: full-nexus-mods
 tags:
@@ -86,7 +86,7 @@ The Verge 报道说，此前几天有用户抱怨网站上出现了用来表达�
 
 [^tos]: *[Terms of Service](https://help.nexusmods.com/article/18-terms-of-service)*, Nexus Mods.（参照 2026-12-30）
 
-[^owner]: Rich Stanton, *[Nexus Mods founder steps back after 24 years and hands over ownership: 'The strain of being responsible for the behemoth I created has taken its toll'](https://www.pcgamer.com/games/nexus-mods-founder-steps-back-after-24-years-and-hands-over-ownership-the-strain-of-being-responsible-for-the-behemoth-i-created-has-taken-its-toll/)*, PC Gamer, 2025-06-16.（参照 2026-12-30）
+[^owner]: Rich Stanton, *[Nexus Mods founder steps back after 24 years and hands over ownership: 'The strain of being responsible for the behemoth I created has taken its toll'](https://www.pcgamer.com/games/nexus-mods-founder-steps-back-after-24-years-and-hands-over-ownership-the-strain-of-being-responsible-for-the-behemoth-i-created-has-taken-its-toll/)*, PC Gamer, 2025-06-16.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20250616181435/https://www.pcgamer.com/games/nexus-mods-founder-steps-back-after-24-years-and-hands-over-ownership-the-strain-of-being-responsible-for-the-behemoth-i-created-has-taken-its-toll/)）
 
 [^verge]: Adi Robertson, *[Game modding site Nexus Mods is banning US political mods for the rest of 2020](https://www.theverge.com/2020/10/1/21497067/nexus-mods-bans-us-political-troll-content-moderation-policy-change)*, The Verge, 2020-10-01.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20201003124730/https://www.theverge.com/2020/10/1/21497067/nexus-mods-bans-us-political-troll-content-moderation-policy-change)）
 
@@ -96,7 +96,7 @@ The Verge 报道说，此前几天有用户抱怨网站上出现了用来表达�
 
 [^rules2021]: *[File Submission Guidelines](https://help.nexusmods.com/article/28-file-submission-guidelines)*, Nexus Mods.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210523204334/https://help.nexusmods.com/article/28-file-submission-guidelines)）
 
-[^rules]: *[File Submission Guidelines](https://help.nexusmods.com/article/28-file-submission-guidelines)*, Nexus Mods.（参照 2026-12-30）
+[^rules]: *[File Submission Guidelines](https://help.nexusmods.com/article/28-file-submission-guidelines)*, Nexus Mods.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230124918/https://help.nexusmods.com/article/28-file-submission-guidelines)）
 
 [^radar]: Catherine Lewis, *[Nexus Mods got death threats after removing Trump and Biden mods for Marvel Rivals, owner says it's been site policy for years: "It's so dumb, and these people are so dumb"](https://www.gamesradar.com/games/third-person-shooter/nexus-mods-got-death-threats-after-removing-trump-and-biden-mods-for-marvel-rivals-owner-says-its-been-site-policy-for-years-its-so-dumb-and-these-people-are-so-dumb/)*, GamesRadar+, 2025-01-08.（参照 2026-12-30）
 

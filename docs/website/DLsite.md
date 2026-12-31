@@ -1,7 +1,7 @@
 ---
 title: DLsite
 description: "DLsite 是日本的二次元数字内容商店，2016年2月 左右封锁大陆用户访问，2021年6月 微博账号被封禁。2024年3月 按信用卡品牌的要求替换敏感词，4 月仍暂停使用 Visa 等信用卡，之后又限制海外用户。"
-date: "2026-12-30T18:47:45"
+date: "2026-12-31T12:03:48"
 banner:
   scene: full-dlsite
 tags:
@@ -163,13 +163,13 @@ DLsite 的英文推特账号说，因为各种情况（Due to various circumstan
 
 [^4345824545]: wazxy, 《[恭喜dlsite又把大陆封禁了.](https://tieba.baidu.com/p/4345824545)》, 百度贴吧, 2016-02-09.（参照 2021-06-10, [Internet Archive](https://web.archive.org/web/20210610093524/https://tieba.baidu.com/p/4345824545)）
 
-[^poplite]: poplite, 《[[失效]使用虎之穴帐号购买 DLsite 数字商品](https://poplite.xyz/post/2018/06/30/how-to-purchase-digital-items-on-dlsite-with-toranoana-account.html)》, poplite's blog, 2018-06-30.（参照 2026-12-29）
+[^poplite]: poplite, 《[[失效]使用虎之穴帐号购买 DLsite 数字商品](https://poplite.xyz/post/2018/06/30/how-to-purchase-digital-items-on-dlsite-with-toranoana-account.html)》, poplite's blog, 2018-06-30.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20191023150656/https://poplite.xyz/post/2018/06/30/how-to-purchase-digital-items-on-dlsite-with-toranoana-account.html)）
 
-[^cv]: WH黑企鹅, 《[DLsite常见使用问题解答(09/13更新共99题)](https://www.bilibili.com/read/cv13388887/)》, 哔哩哔哩, 2021-09-29.（参照 2026-12-29）
+[^cv]: WH黑企鹅, 《[DLsite常见使用问题解答(09/13更新共99题)](https://www.bilibili.com/read/cv13388887/)》, 哔哩哔哩, 2021-09-29.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20221004122637/https://www.bilibili.com/read/cv13388887)）
 
-[^greatfire]: 见 GreatFire 对 [www.dlsite.com](https://en.greatfire.org/https/www.dlsite.com) 的检测页，日期是首次记录到干扰的时间，首次测试也在同一年。（参照 2026-12-29）
+[^greatfire]: 见 GreatFire 对 [www.dlsite.com](https://en.greatfire.org/https/www.dlsite.com) 的检测页，日期是首次记录到干扰的时间，首次测试也在同一年。（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230124426/https://en.greatfire.org/https/www.dlsite.com)）
 
-[^kurix]: くりした善行, 「[3つ目。海外からのDLsiteでの購入は全体の1割程度……](https://x.com/zkurishi/status/1535253632006131714)」, X, 2022-06-10.（参照 2026-12-29）
+[^kurix]: くりした善行, 「[3つ目。海外からのDLsiteでの購入は全体の1割程度……](https://x.com/zkurishi/status/1535253632006131714)」, X, 2022-06-10.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220610133336/https://twitter.com/zkurishi/status/1535253632006131714)）
 
 [^TvuRs]: 魔剑士达纳托斯的苦痛, 「[草，DLsite微博被封了？？](https://weibo.com/5422699801/KiF9YtXch)」, 微博.（[Archive Today](https://archive.is/TvuRs)）
 
@@ -185,28 +185,28 @@ DLsite 的英文推特账号说，因为各种情况（Due to various circumstan
 
 [^47297]: 一 葵, 「[DLsite、クレカ会社の圧力に負けず置き換えで抵抗してくれるの……](https://twitter.com/aoi_ninomae_/status/1772472052961747297)」, X, 2024-03-26.（参照 2024-03-27）
 
-[^nlab]: 「[DLsite、Visaなど一時停止中のクレジットカードブランドと交渉も『利用再開は難しい状況』](https://nlab.itmedia.co.jp/cont/articles/3376787/)」, ねとらぼ, 2024-04-23.（参照 2026-12-29）
+[^nlab]: 「[DLsite、Visaなど一時停止中のクレジットカードブランドと交渉も『利用再開は難しい状況』](https://nlab.itmedia.co.jp/cont/articles/3376787/)」, ねとらぼ, 2024-04-23.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230124526/https://nlab.itmedia.co.jp/cont/articles/3376787/)）
 
-[^moegirl]: 《[DLsite](https://zh.moegirl.org.cn/DLsite)》, 萌娘百科.（参照 2026-12-29）
+[^moegirl]: 《[DLsite](https://zh.moegirl.org.cn/DLsite)》, 萌娘百科.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20260710024910/https://zh.moegirl.org.cn/DLsite)）
 
 [^21c06]: DLsite, 「[【重要】Visa、Mastercardをご利用のお客様へ【4/4追記】](https://info.eisys.co.jp/dlsite/69dd17c1c4b21c06)」, DLsite｜サービスインフォメーション, 2024-04-03.（参照 2024-04-04, [Internet Archive](https://web.archive.org/web/20240404103102/https://info.eisys.co.jp/dlsite/69dd17c1c4b21c06)）
 
-[^automaton]: Amber V, *[Adult content platform DLsite disables Visa/Mastercard payment after attempt to outsmart credit card companies](https://automaton-media.com/en/news/dlsite-disables-visa-mastercard-payment-after-attempt-to-outsmart-credit-card-companies/)*, AUTOMATON WEST, 2024-04-04.（参照 2026-12-29）
+[^automaton]: Amber V, *[Adult content platform DLsite disables Visa/Mastercard payment after attempt to outsmart credit card companies](https://automaton-media.com/en/news/dlsite-disables-visa-mastercard-payment-after-attempt-to-outsmart-credit-card-companies/)*, AUTOMATON WEST, 2024-04-04.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20240406193422/https://automaton-media.com/en/news/dlsite-disables-visa-mastercard-payment-after-attempt-to-outsmart-credit-card-companies/)）
 
-[^eisys2]: DLsite, 「[【重要】Visa、Mastercard、American Expressをご利用のお客様へ【続報】](https://info.eisys.co.jp/dlsite/6c533868dbcc3a4e?locale=default)」, DLsite｜サービスインフォメーション, 2024-04-22.（参照 2026-12-29）
+[^eisys2]: DLsite, 「[【重要】Visa、Mastercard、American Expressをご利用のお客様へ【続報】](https://info.eisys.co.jp/dlsite/6c533868dbcc3a4e?locale=default)」, DLsite｜サービスインフォメーション, 2024-04-22.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20240422190154/https://info.eisys.co.jp/dlsite/6c533868dbcc3a4e?locale=default)）
 
-[^133e0]: DLsite, 「[【復旧】海外クレジットカード決済での障害について【追記あり】](https://info.eisys.co.jp/dlsite/b1e2ce7bc97133e0?locale=default)」, DLsite｜サービスインフォメーション, 2026-11-19.（参照 2026-12-30）
+[^133e0]: DLsite, 「[【復旧】海外クレジットカード決済での障害について【追記あり】](https://info.eisys.co.jp/dlsite/b1e2ce7bc97133e0?locale=default)」, DLsite｜サービスインフォメーション, 2026-11-19.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261203214157/https://info.eisys.co.jp/dlsite/b1e2ce7bc97133e0?locale=default)）
 
-[^sjtu]: OceanScope, 《[DLsite生肉的食用方法](https://github.com/ValoHalo/SJTU-Gal-Manual/blob/main/%E8%BF%9B%E9%98%B6%E8%AF%9D%E9%A2%98/02-DLsite%E7%9A%84%E9%A3%9F%E7%94%A8%E6%96%B9%E6%B3%95.md)》, SJTU-Gal-Manual, GitHub.（参照 2026-12-29）附言：文中的点数汇率写于 2025年7月12日。
+[^sjtu]: OceanScope, 《[DLsite生肉的食用方法](https://github.com/ValoHalo/SJTU-Gal-Manual/blob/main/%E8%BF%9B%E9%98%B6%E8%AF%9D%E9%A2%98/02-DLsite%E7%9A%84%E9%A3%9F%E7%94%A8%E6%96%B9%E6%B3%95.md)》, SJTU-Gal-Manual, GitHub.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230124543/https://github.com/ValoHalo/SJTU-Gal-Manual/blob/main/进阶话题/02-DLsite的食用方法.md)）附言：文中的点数汇率写于 2025年7月12日。
 
-[^gamespark]: 三ツ矢, 「[VisaやMastercard利用停止中の『DLsite』が新たな決済手段『みんなの銀行決済』提供開始](https://www.gamespark.jp/article/2025/10/06/158099.html)」, Game*Spark, 2025-10-06.（参照 2026-12-29）
+[^gamespark]: 三ツ矢, 「[VisaやMastercard利用停止中の『DLsite』が新たな決済手段『みんなの銀行決済』提供開始](https://www.gamespark.jp/article/2025/10/06/158099.html)」, Game*Spark, 2025-10-06.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20251006091357/https://www.gamespark.jp/article/2025/10/06/158099.html)）
 
-[^ptt2025]: angle999, 《[[悲報] DLsite將對特定國家或地區實施限制](https://www.pttweb.cc/bbs/C_Chat/M.1738655732.A.B51)》, 批踢踢, 2025-02-04.（参照 2026-12-29）附言：原帖已删，这是 PTT 网页版的备份。
+[^ptt2025]: angle999, 《[[悲報] DLsite將對特定國家或地區實施限制](https://www.pttweb.cc/bbs/C_Chat/M.1738655732.A.B51)》, 批踢踢, 2025-02-04.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230121448/https://www.pttweb.cc/bbs/C_Chat/M.1738655732.A.B51)）附言：原帖已删，这是 PTT 网页版的备份。
 
-[^ptt]: knight45683, 《[[閒聊] 悲報 DLsite於部分作品限制海外IP](https://www.ptt.cc/bbs/C_Chat/M.1780313321.A.DE8.html)》, 批踢踢, 2026-06-01.（参照 2026-12-29）附言：见 6月1日 的推文。
+[^ptt]: knight45683, 《[[閒聊] 悲報 DLsite於部分作品限制海外IP](https://www.ptt.cc/bbs/C_Chat/M.1780313321.A.DE8.html)》, 批踢踢, 2026-06-01.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20260601175946/https://www.ptt.cc/bbs/C_Chat/M.1780313321.A.DE8.html)）附言：见 6月1日 的推文。
 
-[^pino]: 《[紳士淨土失守？DLsite 鎖 IP 隱藏標籤事件重演，兩種方法免 VPN 繞過限制](https://pinogamer.com/20805)》, 皮諾電玩, 2026-06-02.（参照 2026-12-29）
+[^pino]: 《[紳士淨土失守？DLsite 鎖 IP 隱藏標籤事件重演，兩種方法免 VPN 繞過限制](https://pinogamer.com/20805)》, 皮諾電玩, 2026-06-02.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20260611014014/https://pinogamer.com/20805)）
 
-[^ptt2026]: nobady98, 《[[洽特] DLsite鎖tag，不是官方的行為？](https://www.pttweb.cc/bbs/AC_In/M.1784447091.A.E40)》, 批踢踢, 2026-07-19.（参照 2026-12-29）
+[^ptt2026]: nobady98, 《[[洽特] DLsite鎖tag，不是官方的行為？](https://www.pttweb.cc/bbs/AC_In/M.1784447091.A.E40)》, 批踢踢, 2026-07-19.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230121625/https://www.pttweb.cc/bbs/AC_In/M.1784447091.A.E40)）
 
-[^sankaku]: BlackAshes, *[DLsite Blocks American Users & Restricts Access to Other Regions Without Explanation](https://news.sankakucomplex.com/n/gOI8DWUZ9ZPRaG9dWv-NVw/)*, Sankaku Complex, 2026-12-23.（参照 2026-12-29）
+[^sankaku]: BlackAshes, *[DLsite Blocks American Users & Restricts Access to Other Regions Without Explanation](https://news.sankakucomplex.com/n/gOI8DWUZ9ZPRaG9dWv-NVw/)*, Sankaku Complex, 2026-12-23.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230121606/https://news.sankakucomplex.com/n/gOI8DWUZ9ZPRaG9dWv-NVw/)）

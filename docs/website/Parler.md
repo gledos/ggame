@@ -1,7 +1,7 @@
 ---
 title: Parler
 description: "Parler 是审查宽松的微型博客社交平台。2021年1月 美国国会大厦遭冲击后，Google 和 Apple 将它下架，Amazon 停止托管，首席执行官说所有供应商都在同一天离开，网站到 2 月才恢复。"
-date: "2026-12-30T19:25:18"
+date: "2026-12-31T12:03:48"
 banner:
   scene: full-parler
 tags:
@@ -82,7 +82,7 @@ Parler 官网写明，它现在是 Sovren Technologies, Inc. 的一部分。[^no
 
 [^logo]: *[File:Parler logo (2024–).svg](https://commons.wikimedia.org/wiki/File:Parler_logo_(2024%E2%80%93).svg)*, Wikimedia Commons.（参照 2026-12-30）附言：深色版将黑色文字改为白色。
 
-[^now]: 打开 [parler.com](https://parler.com) 和 [Apple App Store 美区的 Parler 页面](https://apps.apple.com/us/app/parler/id1402727988)。（参照 2026-12-30）
+[^now]: 打开 [parler.com](https://parler.com) 和 [Apple App Store 美区的 Parler 页面](https://apps.apple.com/us/app/parler/id1402727988)。（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230123307/https://www.parler.com/)）
 
 [^31890]: 赵婉成, 《[继谷歌之后亚马逊、苹果把特朗普粉丝平台Parler下架](https://www.voachinese.com/a/amazon-pushes-parler-offline-after-capitol-attack/5731890.html)》, 美国之音, 2021-01-10.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210110164845/https://www.voachinese.com/a/amazon-pushes-parler-offline-after-capitol-attack/5731890.html)）
 

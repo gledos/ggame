@@ -1,7 +1,7 @@
 ---
 title: V2EX
 description: "V2EX 是信息技术交流论坛，2007 年、2015 年、2021 年三次遭 GFW 封锁，2021年4月 起大陆无法直接访问。有隐藏节点「水深火热」、敏感词和降权机制，2025 年收到顺丰告知函后删帖，并封禁发帖人。"
-date: "2026-12-30T19:25:00"
+date: "2026-12-31T12:03:48"
 banner:
   scene: full-v2ex
 tags:
@@ -887,7 +887,7 @@ Livid 在帖中贴出《侵权删帖告知函》的邮件截图，说：「如�
 
 [^63413]: Morii, 《[刚才👮‍♀️来电，询问是否关注了博主李老师](https://www.v2ex.com/t/1063413)》, V2EX, 2024-08-08.（参照 2024-08-27）附言：该页面已显示 404 Topic Not Found
 
-[^0lhms]: Apprehensive-Yard385, 《[简单说一下我因为关注李老师被喝茶的经过](https://www.reddit.com/r/China_irl/comments/1b0lhms/简单说一下我因为关注李老师被喝茶的经过/)》, r/China_irl, 2024-02-26.（参照 2024-12-12）
+[^0lhms]: Apprehensive-Yard385, 《[简单说一下我因为关注李老师被喝茶的经过](https://www.reddit.com/r/China_irl/comments/1b0lhms/简单说一下我因为关注李老师被喝茶的经过/)》, r/China_irl, 2024-02-26.（参照 2024-12-12, [Internet Archive](https://web.archive.org/web/20241201234901/https://www.reddit.com/r/China_irl/comments/1b0lhms/简单说一下我因为关注李老师被喝茶的经过/), [Archive Today](https://archive.today/2025.01.13-011334/https://www.reddit.com/r/China_irl/comments/1b0lhms/简单说一下我因为关注李老师被喝茶的经过/ "https://archive.today/CO6pz")）
 
 [^62239]: oooolongtea, 《[因为关注推特上某大 V，被请喝茶了。](https://www.v2ex.com/t/1062239 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-08-03.（参照 2026-12-29）
 
@@ -954,7 +954,7 @@ Livid 在帖中贴出《侵权删帖告知函》的邮件截图，说：「如�
 
 [^38278]: jinliming2, 《[回复主题而被 ban ip](https://www.v2ex.com/t/838278)》, V2EX, 2022-03-06.（参照 2026-12-29）
 
-[^QtKOs]: Imgur, 《[Imgur: The magic of the Internet](https://imgur.com/7AQtKOs)》, Imgur.（参照 2024-03-16）
+[^QtKOs]: Imgur, 《[Imgur: The magic of the Internet](https://imgur.com/7AQtKOs)》, Imgur.（参照 2024-03-16, [Internet Archive](https://web.archive.org/web/20240316031721/https://imgur.com/7AQtKOs)）
 
 [^04257]: agood, 《[什么样的人才会买 lianhua qingwen？](https://www.v2ex.com/t/904257)》, V2EX, 2022-12-23.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20230217153706/https://v2ex.com/t/904257)）
 
@@ -986,13 +986,13 @@ Livid 在帖中贴出《侵权删帖告知函》的邮件截图，说：「如�
 
 [^33787]: eggt, 《[有 1 个 socks5 代理，如何提供给 docker 做透明代理？](https://www.v2ex.com/t/1033787 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-04-19.（参照 2026-12-29）
 
-[^34113]: zf1968, 《[迷茫： 10 年后端开发应该具备什么能力](https://www.v2ex.com/t/1034113 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-04-20.（参照 2026-12-29）
+[^34113]: zf1968, 《[迷茫： 10 年后端开发应该具备什么能力](https://www.v2ex.com/t/1034113 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-04-20.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20240521170901/https://v2ex.com/t/1034113)）
 
 [^37534]: kilasuelika, 《[PowerBI 在开启代理时无法登录](https://www.v2ex.com/t/1037534 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-05-03.（参照 2026-12-29）
 
 [^38323]: shrugginG, 《[关于一个 http_proxy 与 https_proxy 的问题](https://www.v2ex.com/t/1038323 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-05-07.（参照 2026-12-29）
 
-[^38338]: lwldcr, 《[给大家乐呵一下](https://www.v2ex.com/t/1038338 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-05-07.（参照 2026-12-29）
+[^38338]: lwldcr, 《[给大家乐呵一下](https://www.v2ex.com/t/1038338 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-05-07.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20240524175245/https://www.v2ex.com/t/1038338)）
 
 [^41266]: matony, 《[博主们吹爆的 Unifi、全球第三的网通公司就这？](https://www.v2ex.com/t/1041266?p=2)》, V2EX, 2024-05-16.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20240519111445/https://www.v2ex.com/t/1041266?p=2)）
 
