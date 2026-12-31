@@ -1,10 +1,10 @@
 ---
-title: appledaily
+title: 苹果日报
 description: "《苹果日报》是黎智英创办的香港报纸。2021年6月 警方搜查大楼，保安局冻结资产，6月24日 出版最后一份报纸后停刊，网站内容随即移除。黎智英 2026 年被判监禁 20 年，三间相关公司被解散。"
-date: "2026-12-30T19:04:06"
+date: "2026-12-31T14:51:54"
 banner:
   scene: full-apple-daily
-search_aliases: [苹果日报, 蘋果日報, Apple Daily, 壹传媒, 果灵闻库]
+search_aliases: [苹果日报, 蘋果日報, Apple Daily, appledaily, 壹传媒, 果灵闻库]
 dateCreated: "2021-06-23T22:28:20"
 ---
 

@@ -2,7 +2,7 @@
 title: "Xbox"
 site_logo: material/microsoft-xbox-controller-off
 description: "Xbox 是微软的游戏机。条目记录 Xbox 360 测试机用来追查泄密的隐藏序列号，Xbox 进入大陆的经过，国行主机的锁区和切换外服的方法，2020 年的国服实名认证，以及 2026 年主机重置后无法登录的情况。"
-date: "2026-12-31T14:39:32"
+date: "2026-12-31T14:51:54"
 banner:
   scene: full-xbox-region
 tags:
@@ -20,7 +20,7 @@ dateCreated: "2020-09-19T03:02:57"
 > | 名称 | Xbox |
 > | --- | --- |
 > | 类型 | 游戏机 |
-> | 开发 | [Microsoft](index.md) |
+> | 开发 | [微软](index.md) |
 > | 大陆发售 | 2014-09-29 Xbox One[^11852] |
 > |  | 2017-11-07 Xbox One X[^52424] |
 > |  | 2021-06-10 Xbox Series X/S[^22605] |
@@ -359,7 +359,7 @@ Xbox 社群里讨论此事的帖子也被删除，只剩下公告。[^51926][^jV
 >
 > +   [PlayStation](../Sony/playstation.md)
 > +   [Switch](../任天堂/switch.md)
-> +   [Microsoft](index.md)
+> +   [微软](index.md)
 
 > [!abstract]- 相关网页（1）
 >

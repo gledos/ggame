@@ -1,8 +1,8 @@
 ---
-title: EDGE
+title: Microsoft Edge
 description: "微软的浏览器。大陆版的新标签页带有无法清除的「增值电信业务经营许可证」链接，2021年8月24日 又出现无法关闭的广告，当天下午恢复了关闭开关。"
-date: "2026-12-31T14:18:49"
-search_aliases: [Microsoft Edge, 微软浏览器]
+date: "2026-12-31T14:51:54"
+search_aliases: [EDGE, 微软浏览器]
 dateCreated: "2021-08-25T12:32:02"
 banner:
   scene: full-edge
@@ -10,7 +10,7 @@ banner:
 
 ## 简介
 
-> [!summary inline end]+ EDGE
+> [!summary inline end]+ Microsoft Edge
 >
 > ![Edge 标志，蓝绿色的波浪](https://media.gledos.science/ggame/company/Microsoft/EDGE/logo.svg){ id="fnref:logo" width="128" data-footnote="logo" }
 > {: align=center }
@@ -20,7 +20,7 @@ banner:
 > | 名称 | Microsoft Edge |
 > | --- | --- |
 > | 类型 | 浏览器 |
-> | 开发者 | [Microsoft](index.md) |
+> | 开发者 | [微软](index.md) |
 > | 平台 | :material-microsoft-windows: Microsoft Windows<br>:material-apple: macOS<br>:simple-linux: Linux<br>:material-android: Android<br>:material-apple-ios: iOS |
 > | 首次发布 | 2015 旧版<br>2020-01-15 新版 |
 > | 官网 | [microsoft.com/edge](https://www.microsoft.com/edge/) |
@@ -58,7 +58,7 @@ IT之家当天报道时测试，广告已经消失，但左下角的许可证仍
 
 > [!abstract]+ 相关链接
 >
-> +   [Microsoft](index.md)
+> +   [微软](index.md)
 > +   [Windows](Windows.md)，其中的 [微软电脑管家](Windows.md#微软电脑管家) 曾由 Edge 下载安装
 
 [^logo]: *[File:Microsoft Edge logo (2019).svg](https://commons.wikimedia.org/wiki/File:Microsoft_Edge_logo_(2019).svg)*, Wikimedia Commons.（参照 2026-12-30）

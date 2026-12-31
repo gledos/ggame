@@ -1,7 +1,7 @@
 ---
 title: Microsoft Bing
 description: "2009年6月 上线后即出现简体中文审查，微软称是无意的错误，但未完全修复。本页记录 GreatFire 等机构的审查测试、2019 年和 2021 年的网络故障，以及搜索建议先后被关闭 30 天、7 天和 15 天。"
-date: "2026-12-31T14:18:49"
+date: "2026-12-31T14:51:54"
 search_aliases: [必应, 微软必应, Bing]
 dateCreated: "2021-12-17T23:44:06"
 banner:
@@ -246,7 +246,7 @@ Windows 自带的搜索和使用必应数据的 DuckDuckGo 同样如此。[^eric
 
 > [!abstract]+ 相关链接
 >
-> +   [Microsoft](index.md)
+> +   [微软](index.md)
 > +   [LinkedIn](../../software/LinkedIn.md)
 > +   [GFW](../../censorship/技术/GFW.md)
 

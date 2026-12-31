@@ -1,7 +1,7 @@
 ---
 title: Windows
 description: "微软的桌面操作系统。2014 年起中央国家机关采购电脑排除 Windows 8，2017 年推出 Windows 10 中国政府版；2021 年连通性测试域名在大陆部分地区被劫持；2023 年起向大陆电脑推送电脑管家。"
-date: "2026-12-31T14:18:49"
+date: "2026-12-31T14:51:54"
 search_aliases: [微软电脑管家, Windows 10 中国政府版, 视窗]
 dateCreated: "2021-10-08T22:25:51"
 banner:
@@ -20,7 +20,7 @@ banner:
 > | 名称 | Microsoft Windows |
 > | --- | --- |
 > | 类型 | 操作系统 |
-> | 开发者 | [Microsoft](index.md) |
+> | 开发者 | [微软](index.md) |
 > | 首次发布 | 1985-11-20 |
 > | 官网 | [microsoft.com/windows](https://www.microsoft.com/windows/) |
 > | 大陆状态 | 2014-01 中央国家机关采购电脑开始排除 Windows 8 |
@@ -71,7 +71,7 @@ Windows 会检测能不能连接 `www.msftconnecttest.com`，以此判断电脑�
 2022年1月，微软电脑管家 1.0 内测版发布在小众软件的论坛上。[^29410] 2022年6月，2.0 公开测试版上线。[^22456]
 
 2023年6月1日，蓝点网报道，最近一周接到大量网友反馈，称电脑被装上了微软电脑管家。推送的对象是大陆的 Windows 10/11 用户。
-安装包由 [EDGE](EDGE.md) 浏览器下载，有的电脑没有任何提示就自动安装，有的先弹出窗口，点击「立即开启」后安装。
+安装包由 [Microsoft Edge](EDGE.md) 浏览器下载，有的电脑没有任何提示就自动安装，有的先弹出窗口，点击「立即开启」后安装。
 蓝点网称，系统区域不是中国大陆的用户不会收到推送，并把它称作「国内特供版」。此前，微软还通过系统更新向大陆用户静默安装过 Office Plus 插件。[^98949]
 
 2024年2月13日，小众软件报道，微软电脑管家正式上架微软商店，面向全球用户，当时的版本是 v3.3。[^24541] 之前仅限大陆。[^29410][^98949]
@@ -89,8 +89,8 @@ Windows 会检测能不能连接 `www.msftconnecttest.com`，以此判断电脑�
 
 > [!abstract]+ 相关链接
 >
-> +   [EDGE](EDGE.md)
-> +   [Microsoft](index.md)
+> +   [Microsoft Edge](EDGE.md)
+> +   [微软](index.md)
 
 [^logo]: *[File:Windows logo and wordmark - 2021.svg](https://commons.wikimedia.org/wiki/File:Windows_logo_and_wordmark_-_2021.svg)*, Wikimedia Commons.（参照 2026-12-30）
 

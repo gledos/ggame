@@ -1,9 +1,9 @@
 ---
-title: "Microsoft"
+title: 微软
 site_logo: material/microsoft-xbox-controller-off
 description: "美国的科技公司，中文名为微软。2002 年，时任微软中国区总裁唐骏对《南风窗》谈与政府的关系，说「领导凌驾于你之上是应该的」。近年微软在大陆的业务逐渐收缩。"
-date: "2026-12-30T19:46:21"
-search_aliases: [微软, 微软中国]
+date: "2026-12-31T14:51:54"
+search_aliases: [Microsoft, 微软中国]
 dateCreated: "2024-05-10T10:02:41"
 banner:
   scene: full-microsoft
@@ -11,7 +11,7 @@ banner:
 
 ## 简介
 
-> [!summary inline end]+ Microsoft
+> [!summary inline end]+ 微软
 >
 > ![微软标志，四色方块和灰色的 Microsoft 字样](https://media.gledos.science/ggame/company/Microsoft/logo.svg#only-light){ width="220" data-footnote="logo" }
 > ![微软标志，四色方块和白色的 Microsoft 字样](https://media.gledos.science/ggame/company/Microsoft/logo-white.svg#only-dark){ width="220" data-footnote="logo" }
@@ -57,7 +57,7 @@ Microsoft（微软）是美国知名的科技公司，1975年4月4日 成立，�
 > [!abstract]+ 相关链接
 >
 > +   [Microsoft Bing](Bing.md)
-> +   [EDGE](EDGE.md)
+> +   [Microsoft Edge](EDGE.md)
 > +   [Windows](Windows.md)
 > +   [Xbox](xbox.md)
 > +   [领英](../../software/LinkedIn.md)
