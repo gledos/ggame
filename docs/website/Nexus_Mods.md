@@ -1,7 +1,7 @@
 ---
 title: Nexus Mods
 description: "Nexus Mods 是全球最大的 MOD 托管和分发网站。2020年10月，它禁止上传与美国社会政治问题有关的 MOD，最晚在 2021年1月 改为无限期禁止；2025年1月，它删除了《漫威争锋》的特朗普和拜登 MOD。"
-date: "2026-12-31T12:03:48"
+date: "2026-12-31T13:09:17"
 banner:
   scene: full-nexus-mods
 tags:
@@ -98,6 +98,6 @@ The Verge 报道说，此前几天有用户抱怨网站上出现了用来表达�
 
 [^rules]: *[File Submission Guidelines](https://help.nexusmods.com/article/28-file-submission-guidelines)*, Nexus Mods.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230124918/https://help.nexusmods.com/article/28-file-submission-guidelines)）
 
-[^radar]: Catherine Lewis, *[Nexus Mods got death threats after removing Trump and Biden mods for Marvel Rivals, owner says it's been site policy for years: "It's so dumb, and these people are so dumb"](https://www.gamesradar.com/games/third-person-shooter/nexus-mods-got-death-threats-after-removing-trump-and-biden-mods-for-marvel-rivals-owner-says-its-been-site-policy-for-years-its-so-dumb-and-these-people-are-so-dumb/)*, GamesRadar+, 2025-01-08.（参照 2026-12-30）
+[^radar]: Catherine Lewis, *[Nexus Mods got death threats after removing Trump and Biden mods for Marvel Rivals, owner says it's been site policy for years: "It's so dumb, and these people are so dumb"](https://www.gamesradar.com/games/third-person-shooter/nexus-mods-got-death-threats-after-removing-trump-and-biden-mods-for-marvel-rivals-owner-says-its-been-site-policy-for-years-its-so-dumb-and-these-people-are-so-dumb/)*, GamesRadar+, 2025-01-08.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261231041804/https://www.gamesradar.com/games/third-person-shooter/nexus-mods-got-death-threats-after-removing-trump-and-biden-mods-for-marvel-rivals-owner-says-its-been-site-policy-for-years-its-so-dumb-and-these-people-are-so-dumb/)）
 
 [^logo]: *[File:Nexus Mods Logo.svg](https://commons.wikimedia.org/wiki/File:Nexus_Mods_Logo.svg)*, Wikimedia Commons.（参照 2026-12-30）

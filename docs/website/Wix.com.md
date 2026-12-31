@@ -1,7 +1,7 @@
 ---
 title: Wix.com
 description: "Wix.com 是总部设在以色列的建站平台。2021年5月 月底至 6月 月初，它在香港警方去信后一度下架《2021 香港约章》网站，6月3日 恢复，称是误删并道歉。6月18日 起，这个网站被香港多家电讯商封锁。"
-date: "2026-12-30T18:44:03"
+date: "2026-12-31T13:09:17"
 dateCreated: "2021-08-08T23:56:17"
 banner:
   scene: full-wix
@@ -110,4 +110,4 @@ GreatFire 从 2015年7月27日 起记录到大陆访问 `www.wix.com` 受干扰�
 
 [^oncc]: 《[警方再引用國安法封網　「香港約章」網站被禁](https://hk.on.cc/hk/bkn/cnt/news/20210620/bkn-20210620122128347-0620_00822_001.html)》, on.cc東網, 2021-06-20.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210621183130/https://hk.on.cc/hk/bkn/cnt/news/20210620/bkn-20210620122128347-0620_00822_001.html)）
 
-[^hkfp]: Tom Grundy, *[Website of NGO Hong Kong Watch partially blocked amid rising fears of internet censorship](https://hongkongfp.com/2022/02/15/website-of-ngo-hong-kong-watch-appears-blocked-amid-rising-fears-of-internet-censorship/)*, Hong Kong Free Press HKFP, 2022-02-15.（参照 2026-12-30）
+[^hkfp]: Tom Grundy, *[Website of NGO Hong Kong Watch partially blocked amid rising fears of internet censorship](https://hongkongfp.com/2022/02/15/website-of-ngo-hong-kong-watch-appears-blocked-amid-rising-fears-of-internet-censorship/)*, Hong Kong Free Press HKFP, 2022-02-15.（参照 2026-12-30, [Archive Today](https://archive.today/2022.02.15-103744/https://hongkongfp.com/2022/02/15/website-of-ngo-hong-kong-watch-appears-blocked-amid-rising-fears-of-internet-censorship/ "https://archive.today/ir7j5")）
