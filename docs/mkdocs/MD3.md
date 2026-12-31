@@ -1,7 +1,7 @@
 ---
 title: Material Design 3 视觉
 description: "游戏和谐 Wiki 按 Material Design 3 重做的外观：设计原则，颜色、圆角、字阶、状态层、动效、间距等设计变量，按钮、标签、列表、提示框、脚注等组件的用法，并把每个组件和 Zensical 原生样式并排渲染对比。"
-date: "2026-12-31T19:01:34"
+date: "2026-12-31T21:53:28"
 page_assets: [slider]
 dateCreated: "2026-12-19T21:27:09"
 ---
@@ -359,6 +359,9 @@ Zensical 原生的按钮是 `.md-button`，本站已不再使用。
 ### 表格
 
 表头和行之间只用细线分隔，悬停的行换成面板底色。
+
+日期、编号等短字段挤在一起容易断行时，可用 `<div class="gg-table-natural" markdown>` 和 `</div>` 包住表格，表格前后各留一个空行。
+表格按内容的自然宽度排版，窄屏上可以左右滑动，见 [Minecraft 的语言选项](../game/Minecraft.md#语言选项)。
 
 <div class="gg-compare" markdown>
 <div class="gg-compare__side" markdown>

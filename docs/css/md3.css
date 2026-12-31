@@ -874,6 +874,11 @@ article details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-onl
 .md-typeset .md-typeset__table { margin-bottom: 0; }
 .md-typeset .md-typeset__table > table { vertical-align: top; }
 
+/* 短字段较多的表格可保留自然宽度，窄屏沿用主题的横向滚动。 */
+@media screen {
+    .md-typeset .gg-table-natural .md-typeset__table > table:not([class]) { width: max-content; }
+}
+
 .md-typeset table:not([class]) {
     border: 1px solid var(--gg-outline-variant);
     border-radius: var(--gg-radius-block);
