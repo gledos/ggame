@@ -235,10 +235,12 @@
   }
 
   // ── 自动对齐：两张图有位移或缩放时，先算出差多少 ──
-  const lined = new Map();
+  const lined = new WeakMap();
   const bmp = async (i, [l, , r] = [0, 0, 1]) => {
     const m = await createImageBitmap(await (await fetch(i.currentSrc || i.src)).blob());
-    return r - l === 1 ? m : createImageBitmap(m, m.width * l, 0, m.width * (r - l), m.height);
+    if (r - l === 1) return m;
+    try { return await createImageBitmap(m, m.width * l, 0, m.width * (r - l), m.height); }
+    finally { m.close(); }
   };
   // 两张比例不同时（同一画面裁切不同），较宽的先从中间取成一样的比例再对齐
   const level = g => {
@@ -250,32 +252,52 @@
     waits = new Map();
   let worker,
     jobs = 0;
-  const lineUp = (a, b, q) =>
-    new Promise(ok => {
-      // 在后台线程算，不卡动画；开不了线程就当作不用对齐
+  function stopWorker() {
+    worker?.terminate();
+    worker = null;
+    for (const finish of waits.values()) finish(null);
+  }
+  function lineUp(a, b, q) {
+    return new Promise(ok => {
+      const id = ++jobs, timer = setTimeout(stopWorker, 10000);
+      const finish = r => {
+        clearTimeout(timer);
+        waits.delete(id);
+        ok(r || (q ? [] : same0));
+      };
       try {
-        worker ??= Object.assign(new Worker(asset("js/image-align.js")), {
-          onmessage: e => {
-            waits.get(e.data.id)?.(e.data.r || same0);
-            waits.delete(e.data.id);
-          },
-          onerror: () => {
-            waits.forEach(f => f(same0));
-            waits.clear();
-          },
-        });
-        waits.set(++jobs, ok);
-        worker.postMessage({ id: jobs, a, b, ...q }, [a, b]);
-      } catch (e) {
-        ok(same0);
+        if (!worker) {
+          const thread = new Worker(asset("js/image-align.js"));
+          worker = thread;
+          thread.onmessage = e => waits.get(e.data.id)?.(e.data.r);
+          thread.onerror = thread.onmessageerror = () => {
+            if (thread === worker) stopWorker();
+          };
+        }
+        waits.set(id, finish);
+        worker.postMessage({ id, a, b, ...q }, [a, b]);
+      } catch {
+        a.close();
+        b.close();
+        finish(null);
       }
     });
+  }
+  // 部分图片取不到像素时也释放已经解码的位图。
+  async function bitmaps(g, boxes) {
+    const results = await Promise.allSettled(g.items.map((x, i) => bmp(x.i, boxes?.[i])));
+    if (results.some(r => r.status === "rejected")) {
+      results.forEach(r => r.value?.close());
+      throw Error("无法读取对照图");
+    }
+    return results.map(r => r.value);
+  }
   function align(g) {
-    if (g.items.some(isPx)) return same0; // 像素画按格子排好，重复的小人还会骗过对齐，不裁
+    if (g.items.some(isPx) || !g.items.every(readable)) return same0; // 像素画按格子排好，重复的小人还会骗过对齐，不裁
     const k = g.items[0].a;
     if (!lined.has(k)) {
       lined.set(k, null);
-      Promise.all(level(g).map((q, n) => bmp(g.items[n].i, q)))
+      bitmaps(g, level(g))
         .then(
           ([a, b]) => lineUp(a, b),
           () => same0,
@@ -288,81 +310,124 @@
     return lined.get(k);
   }
   // ── 引导：两张图差在哪（对齐后算出最多三块）。圈住大半张图的等于没说，不要 ──
-  const spots = new Map();
-  let hand; // 滑块是用鼠标、手指点的（不是按 Tab 选中的）
-  let toured; // 这一组已经自动滑过，或读者自己动过
+  const spots = new WeakMap();
+  let hand, toured, endGuide, effect = "pulse";
+  // 编辑者按图一原图填写至多三个矩形。裁切后只显示共同画面内的部分。
+  function manualRegions(value, [l, t, r, b]) {
+    if (!value) return null;
+    try {
+      const boxes = JSON.parse(value);
+      if (!Array.isArray(boxes) || !boxes.length || boxes.length > 3) return null;
+      return boxes.map(box => {
+        if (!Array.isArray(box) || box.length !== 4 || !box.every(n => Number.isFinite(n) && n >= 0 && n <= 1)) throw Error();
+        const x0 = (Math.max(l, box[0]) - l) / (r - l), x1 = (Math.min(r, box[2]) - l) / (r - l),
+          y0 = (Math.max(t, box[1]) - t) / (b - t), y1 = (Math.min(b, box[3]) - t) / (b - t);
+        if (!(x1 > x0 && y1 > y0)) throw Error();
+        return { x0, x1, y0, y1, cx: (x0 + x1) / 2 };
+      });
+    } catch { return null; }
+  }
   function spot(g, [qa, qb]) {
-    const k = g.items[0].a;
-    if (!spots.has(k))
-      spots.set(
-        k,
-        Promise.all(g.items.map(x => bmp(x.i)))
-          .then(([a, b]) => lineUp(a, b, { qa, qb }))
-          .then(
-            r => (Array.isArray(r) ? r.filter(b => (b.x1 - b.x0) * (b.y1 - b.y0) < 0.5) : []),
-            () => [],
-          ),
-      );
+    const k = g.items[0].a, value = g.items[0].i.dataset.ggRegions;
+    if (value === "off") return Promise.resolve([]);
+    if (!g.items.every(readable)) return Promise.resolve(manualRegions(value, qa) || []);
+    if (!spots.has(k)) {
+      const manual = manualRegions(value, qa);
+      spots.set(k, bitmaps(g)
+        .then(([a, b]) => lineUp(a, b, { qa, qb, manual }))
+        .then(r => manual ? (r?.length ? r : manual) : r.filter(b => (b.x1-b.x0)*(b.y1-b.y0) < .5))
+        .catch(() => manual || []));
+    }
     return spots.get(k);
   }
-  // 刚进入一组：圈出这几块，滑块在变化最多的那块来回扫两次，停在它中间。
-  // 之后分隔线停在看不到差异的地方 2.5 秒，再圈出来；一动就消失。开了「减少动效」时不扫，直接停在那里
   async function guide(g, s, f, cut, alive) {
     const list = await spot(g, cut);
-    await customElements.whenDefined("img-comparison-slider");
     if (!list.length || !alive()) return;
-    const marks = list.map(b => {
-      const m = el("span", "spot"),
-        pc = v => v * 100 + "%";
+    await customElements.whenDefined("img-comparison-slider");
+    if (!alive()) return;
+    let marks;
+    if (list[0].colors) {
+      try {
+        const { highlights } = await import(asset("js/compare/highlight.js"));
+        if (!alive()) return;
+        marks = highlights(list, f, g.items.some(isPx));
+      } catch { /* 绘制模块不可用时仍可用矩形提示。 */ }
+    }
+    if (!alive()) return;
+    marks ??= list.map(b => {
+      const m = el("span", "spot"), pc = v => v * 100 + "%";
       m.setAttribute("aria-hidden", "true");
       m.style.cssText = `left:${pc(b.x0)};top:${pc(b.y0)};width:${pc(b.x1 - b.x0)};height:${pc(b.y1 - b.y0)}`;
       return m;
     });
     f.append(...marks);
-    const mark = on =>
-      marks.forEach(m => {
-        if (m.classList.contains("on") === on) return;
-        const o = getComputedStyle(m).opacity; // 闪到一半也从当前的深浅接着淡
-        m.classList.toggle("on", on);
-        m.getAnimations().forEach(a => a.id === "off" && a.cancel());
-        if (!on) m.animate([{ opacity: o, scale: 1 }, { opacity: 0, scale: still.matches ? 1 : 1.12 }], { id: "off", duration: 450, easing: "ease-out" });
-      });
-    let timer, frame, held;
+    const controller = new AbortController(), { signal } = controller;
+    let timer, frame, held = false;
+    endGuide = () => {
+      controller.abort();
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+      marks.forEach(m => m.remove());
+      endGuide = null;
+    };
+    const mark = on => {
+      for (const m of marks) {
+        m.classList.toggle("on", effect !== "off" && (on || effect === "still"));
+        m.classList.toggle("pulse", effect === "pulse");
+      }
+    };
     const rest = () => {
       clearTimeout(timer);
+      if (effect !== "pulse" || held || document.hidden || frame || !alive()) return;
       timer = setTimeout(() => {
         const v = s.value / 100;
-        if (alive() && !held && !list.some(b => v > b.x0 - 0.01 && v < b.x1 + 0.01)) mark(true);
+        if (alive() && !held && !list.some(b => v >= b.x0 - .01 && v <= b.x1 + .01)) mark(true);
       }, 2500);
     };
-    const still1 = () => {
+    const stop = () => {
       cancelAnimationFrame(frame);
       frame = 0;
       mark(false);
       rest();
     };
-    f.addEventListener("pointerdown", () => {
-      held = true;
-      mark(false);
-      const up = () => {
-        held = false;
-        rest();
-        removeEventListener("pointerup", up);
-        removeEventListener("pointercancel", up);
-      };
-      addEventListener("pointerup", up);
-      addEventListener("pointercancel", up);
-    });
-    s.addEventListener("slide", () => frame || still1());
+    const button = dlg.querySelector('[data-k="hint"]');
+    const label = () => {
+      const title = {pulse:still.matches ? "静态提醒" : "呼吸高亮",still:"常亮",off:"关闭"}[effect];
+      button.title = "变化提示（" + title + "），点击切换为" + (effect==="pulse" ? "常亮" : effect==="still" ? "关闭" : "自动提醒");
+      button.setAttribute("aria-label", button.title);
+      button.dataset.effect = effect;
+      return title;
+    };
+    button.hidden = false;
+    label();
+    button.onclick = () => {
+      effect = {pulse:"still",still:"off",off:"pulse"}[effect];
+      stop();
+      const title = label();
+      mark(true);
+      dlg.querySelector(".live").textContent = "变化提示已切换为" + title;
+    };
+    const up = () => {
+      if (!held) return;
+      held = false;
+      rest();
+    };
+    f.addEventListener("pointerdown", () => { held = true; stop(); }, {signal, capture:true});
+    for (const n of ["pointerup","pointercancel","blur"]) addEventListener(n, up, {signal});
+    s.addEventListener("slide", () => { if (!frame) stop(); }, {signal});
+    dlg.addEventListener("keydown", () => { if (frame) stop(); }, {signal, capture:true});
+    still.addEventListener("change", () => { stop(); label(); }, {signal});
+    document.addEventListener("visibilitychange", () => document.hidden ? stop() : rest(), {signal});
     rest();
     const to = v => s.slide(v - s.value), // 库自带的方法，直接到位，没有过渡，右边那张也跟着
       b = list[0],
       mid = b.cx * 100,
       lo = Math.max(1, Math.min(b.x0 * 100 - 2, mid - 7)),
       hi = Math.min(99, Math.max(b.x1 * 100 + 2, mid + 7));
-    if (toured === g) return s.value === 50 && to(mid); // 从别的查看方式回来：不再扫，停在那里；读者挪过的不动
+    if (toured === g || document.hidden) return mark(false); // 包括计算尚未完成时的手动接管
+    if (effect === "off") return;
     toured = g;
-    if (still.matches) return to(mid);
+    if (still.matches) { to(mid); mark(true); return; }
     const near = Math.abs(s.value - lo) < Math.abs(s.value - hi),
       legs = [...(near ? [lo, hi, lo] : [hi, lo, hi]), mid];
     mark(true);
@@ -379,11 +444,9 @@
         t0 = t;
       }
       if (legs.length) frame = requestAnimationFrame(step);
-      else still1();
+      else { frame = 0; rest(); }
     };
     frame = requestAnimationFrame(step);
-    // 读者一动手就让开
-    for (const n of ["pointerdown", "keydown"]) dlg.addEventListener(n, () => frame && still1(), { capture: true, once: true });
   }
   // 图片正在飞的时候不重画，落地后再说
   const calm = f => (flight ? flight.wait.push(f) : f());
@@ -500,6 +563,7 @@
   dlg.setAttribute("aria-label", "图片");
   document.body.append(dlg);
   const ICON = {
+    hint: "M12 2l2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8z",
     prev: "M15.41 16.58 10.83 12l4.58-4.59L14 6l-6 6 6 6z",
     next: "M8.59 16.58 13.17 12 8.59 7.41 10 6l6 6-6 6z",
     close: "M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z",
@@ -608,6 +672,7 @@
     return Math.abs(k - 1) < 0.06 ? 1 : k < 1.4 && k > 1 / 1.4 ? 2 : 0;
   };
   function draw(focus, opening = false) {
+    endGuide?.();
     const g = groups[at],
       pair = g.items.length > 1,
       my = ++turn;
@@ -647,6 +712,11 @@
       btn("next", "下一组", () => go(1), at === groups.length - 1),
       btn("close", "关闭", () => shut()),
     );
+    if (mode === "slide") {
+      const hint = btn("hint", "变化提示");
+      hint.hidden = true;
+      name.after(hint);
+    }
     const stage = el("div", "stage"),
       foot = el("div", "foot"),
       cap = el("div", "cap"),
@@ -837,8 +907,8 @@
       // 右边那张只露出分隔线右侧，透明的地方才不会漏出来。点一下时库会让左图用 100 毫秒滑过去，右图照样慢慢跟上，不然中间露出黑幕
       const cut2 = () => {
         const t = s.shadowRoot?.getElementById("first")?.style.getPropertyValue("--transition-time") || "";
-        s.style.setProperty("--slide", /^[\d.]+m?s$/.test(t) ? t : "0s"); // 拖动、按键时是 var(…)，即不过渡
-        s.style.setProperty("--at", (s.value ?? 50) + "%");
+        f.style.setProperty("--slide", /^[\d.]+m?s$/.test(t) ? t : "0s"); // 拖动、按键时是 var(…)，即不过渡
+        f.style.setProperty("--at", (s.value ?? 50) + "%");
       };
       s.addEventListener("slide", cut2);
       f.classList.add("md-typeset");
@@ -930,7 +1000,7 @@
       const s = stage.querySelector("img-comparison-slider");
       if (s && last.v != null) {
         s.value = last.v;
-        s.style.setProperty("--at", last.v + "%");
+        s.parentNode.style.setProperty("--at", last.v + "%");
       }
     }
     stage.view = {
@@ -1220,6 +1290,7 @@
     hush();
     flight?.end();
     dlg.classList.remove("bye");
+    endGuide?.();
     turn++;
     opener?.isConnected && opener.focus({ preventScroll: true });
     releaseLater();
@@ -1317,6 +1388,8 @@
         flight?.end();
         dlg.open && dlg.close();
       }
+      endGuide?.();
+      stopWorker();
       kept.clear();
       groups = [];
       opener = null;

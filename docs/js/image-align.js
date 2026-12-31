@@ -86,5 +86,38 @@ self.ggDiff = (A, B, qa = [0, 0, 1, 1], qb = [0, 0, 1, 1]) => {
   return top.map(r => ({ x0: at(r.px, r.sum, .04) / W, x1: (at(r.px, r.sum, .96) + 1) / W, y0: at(r.py, r.sum, .04) / H, y1: (at(r.py, r.sum, .96) + 1) / H, cx: (at(r.px, r.sum, .5) + .5) / W }));
 };
 
-// 在后台线程里用：收两张位图，回结果；带了 qa、qb 就是找差异
-if (!self.document) onmessage = e => { const { id, a, b, qa, qb } = e.data; let r; try { r = qa ? ggDiff(a, b, qa, qb) : ggAlign(a, b); } catch (x) { r = null; } a.close(); b.close(); postMessage({ id, r }); };
+// 保留站内消息格式。WASM 加载或运算失败时仍能使用上面的纯 JS 算法。
+if (!self.document) {
+  const kernels = new Map();
+  let loaded = false;
+  async function compute({ a, b, qa, qb, manual }) {
+    if (!loaded) {
+      try {
+        importScripts("./compare/engine.js");
+        loaded = true;
+      } catch { /* 静态资源缺失或浏览器禁用脚本导入 */ }
+    }
+    if (loaded) {
+      for (const path of ["./compare/simd.wasm", "./compare/scalar.wasm"]) {
+        try {
+          if (!kernels.has(path)) kernels.set(path, loadKernel(path));
+          if (!kernels.get(path)) continue;
+          const create = await kernels.get(path);
+          const wasm = create();
+          return qa ? rustDiff(wasm, a, b, qa, qb, manual) : rustAlign(wasm, a, b);
+        } catch {
+          // 不支持 SIMD 的设备不必为本页的每一张图重复请求。
+          kernels.set(path, null);
+        }
+      }
+    }
+    return qa ? manual || ggDiff(a, b, qa, qb) : ggAlign(a, b);
+  }
+  self.onmessage = async ({data}) => {
+    let r = null;
+    try { r = await compute(data); }
+    catch { /* 无法读像素时保留手动对比 */ }
+    finally { data.a.close(); data.b.close(); }
+    postMessage({id:data.id, r});
+  };
+}
