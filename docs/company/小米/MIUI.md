@@ -1,7 +1,7 @@
 ---
 title: MIUI
 description: "MIUI 是小米基于 Android 的手机系统，2023 年起由澎湃OS 接替。收录 Bootloader 解锁限制、ROM 互刷限制、浏览器黑名单、相机敏感词、应用安装拦截、上传应用列表和论坛关停等记录。"
-date: "2026-12-31T14:18:49"
+date: "2026-12-31T14:39:32"
 search_aliases: [米柚, 澎湃OS, HyperOS, Xiaomi HyperOS]
 banner:
   scene: full-miui
@@ -597,7 +597,7 @@ Lia 推测，造成这项审查的直接原因可能与限制 [AirDrop](../Apple
 Eisberg 还说明，大陆版和全球版的区别只是接收列表的网址不同，全球版发送到 `https://flash.sec.intl.miui.com/detect/app`。[^68146]
 
 2023年7月27日，一名 V2EX 用户说，自己用校园网通过 Play 商店自动安装 ChatGPT 之后，旁边的派出所打来电话，称监测到这部手机安装了名为「chat」的诈骗软件。
-跟帖里有人因为手机装了 imToken，被派出所连续打电话，也有不少 MIUI 用户说没有遇到。
+跟帖里，zhuifeng1017 因为手机装了 imToken，被派出所连续打电话，也有不少 MIUI 用户说没有遇到。
 还有人怀疑是校园网在监控，发帖人认为不是，因为上网用的是别人的账号。[^60313]
 
 2023年12月28日，V2EX 用户 zhangyu33159 称，自己到黑龙江某市三天后，被派出所以诈骗预警为由叫去。
