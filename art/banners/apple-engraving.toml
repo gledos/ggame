@@ -1,7 +1,0 @@
-version = "3b5cae5a-auto"
-sources = ["公民实验室报告里的苹果官网截图 | https://web.archive.org/web/20210820114511/https://citizenlab.ca/2021/08/engrave-danger-an-analysis-of-apple-engraving-censorship-across-six-regions/"]
-name = "激光镌刻服务"
-object = "src/engrave.png"
-round = 0.05
-wide = 560
-card = 620

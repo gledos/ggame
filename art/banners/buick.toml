@@ -1,7 +1,0 @@
-version = "6e281dfe-auto"
-sources = ["别克官网世纪 CENTURY 车型图 | https://www.buick.com.cn/century"]
-name = "别克"
-object = "src/front.jpg"
-round = 0.05
-wide = 560
-card = 620
