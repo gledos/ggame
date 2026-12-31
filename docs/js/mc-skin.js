@@ -3,26 +3,28 @@
   if (!root || document.documentElement.hasAttribute("data-gg-archive")) return;
   const get = s => root.querySelector(s);
   const base = document.currentScript.src;
-  const cases = {base:"autumnscarf", neck:"bleu", legs:"illaria", waist:"bleu", layers:"autumnscarf"};
+  const cases = {base:"autumnscarf", neck:"bleu", legs:"illaria", waist:"bleu"};
   const skins = {
-    bleu: ["Bleu", "#dbe7fa"],
-    autumnscarf: ["Autumn Scarf", "#f5e1cd"],
-    illaria: ["Illaria", "#eadff1"]
+    bleu: ["Bleu", "#dbe7fa","tallymarks"],
+    autumnscarf: ["Autumn Scarf", "#f5e1cd","ebb"],
+    illaria: ["Illaria", "#eadff1","Mwahaha"]
   };
   const images = {};
   const stage = get(".mc-model");
   const canvas = get(".mc-webgl");
   const closeup = get(".mc-zoom svg");
-  const outlines = root.querySelectorAll(".mc-model polygon");
+  const outline = get(".mc-model polygon");
   const flat = get(".mc-fallback");
   let topic = "base", skin = cases.base, alternative = false, angle = -24;
-  let viewer, resize, loaded, regions;
+  let viewer, resize, loaded, region;
 
   function explain() {
     const blue = skin === "bleu";
     const scarf = skin === "autumnscarf";
-    const inner = topic === "layers" && alternative;
-    const name = skins[skin][0];
+    const [name,tint,author] = skins[skin];
+    const source = get(".mc-source");
+    source.href = "https://www.minecraftskins.net/"+skin;
+    source.textContent = name+"（"+author+"）";
     flat.setAttribute("aria-label", name+" 正面");
     // x、y 从正面中心八列的左上角起算，y=12 是腿部第一行。
     let date, title, note, action, crop, mark, caption;
@@ -47,21 +49,14 @@
       note = "这件衣服盖住了腰部。虚线框假设衣摆与裤腰之间露出 " + rows + " 格。上文记录的是超过 3 格会被退回。";
       action = alternative ? "试看四格" : "试看三格";
       crop = [6,6]; mark = [0,12-rows,8,rows]; caption = "高度示意 · 未改动原图";
-    } else {
-      date = "双层皮肤 · " + (inner ? "仅内层" : "完整");
-      title = scarf ? (inner ? "两侧各露出一格" : "外层盖住了两格") : "哪些像素在外层？";
-      note = scarf ? "看腿顶第一行的左右两端。切换外层，深灰色衣摆和内层肤色会互相替换。这个例子只演示遮盖关系。" :
-        (blue ? "看白色上衣下方的高光和蓝色外套。" : "看发梢和衣服下摆的深色细节。") + "切换外层，观察哪些像素来自另一张贴图层。";
-      action = inner ? "恢复外层" : "隐藏外层";
-      crop = scarf ? [12,5] : [7,6]; mark = scarf ? [0,12,8,1] : [0,7,8,6]; caption = scarf ? "比较第一行两端" : "比较衣服下摆";
     }
-    regions = topic === "layers" && scarf ? [[0,12,1,1],[7,12,1,1]] : [mark];
+    region = mark;
     get(".mc-text span").textContent = date;
     get(".mc-text strong").textContent = title;
     get(".mc-text div").textContent = note;
     get(".mc-compare").textContent = action;
     get(".mc-caption").textContent = caption;
-    get(".mc-stage").style.setProperty("--tint",skins[skin][1]);
+    get(".mc-stage").style.setProperty("--tint",tint);
     canvas.setAttribute("aria-label", name + "，可拖动或按左右方向键旋转");
     for (const b of root.querySelectorAll("[data-case],[data-skin]")) {
       b.setAttribute("aria-pressed",b.dataset.case === topic || b.dataset.skin === skin);
@@ -76,13 +71,12 @@
       [4,20,4,12,4,20,4,36],[8,20,4,12,20,52,4,52]
     ]) {
       ctx.drawImage(image,u,v,w,h,x,y,w,h);
-      if (!inner) ctx.drawImage(image,a,b,w,h,x,y,w,h);
+      ctx.drawImage(image,a,b,w,h,x,y,w,h);
     }
     zoom(ctx,...crop);
     if (viewer) {
       if (loaded !== skin) viewer.loadSkin(image,{model:"slim"});
       loaded = skin;
-      viewer.playerObject.skin.setOuterLayerVisible(!inner);
       turn(angle);
     }
   }
@@ -99,13 +93,13 @@
         svg += `<rect x="${37+18*col}" y="${top}" width="18" height="18" fill="rgb(${pixels.slice(i,i+3).join(",")})" stroke="#80808066" stroke-width=".7"/>`;
       }
     }
-    for (const [x,y,w,h] of regions) {
-      if (!h) continue;
+    const [x,y,w,h] = region;
+    if (h) {
       const top = offset+(y-start)*18;
       const box = `x="${37+x*18}" y="${top}" width="${w*18}" height="${h*18}" fill="none"`;
       const dash = topic === "waist" ? 'stroke-dasharray="5 3"' : "";
       svg += `<rect ${box} ${dash} stroke="white" stroke-width="4"/><rect ${box} ${dash} stroke="#cc3654" stroke-width="2"/>`;
-      if (regions.length === 1) svg += `<path d="M187 ${top}h5v${18*h}h-5" fill="none" stroke="currentColor"/>
+      svg += `<path d="M187 ${top}h5v${18*h}h-5" fill="none" stroke="currentColor"/>
         <text x="199" y="${top+9*h+4}">${h}</text>`;
     }
     closeup.innerHTML = svg;
@@ -114,6 +108,9 @@
 
   function turn(degrees) {
     angle = degrees;
+    for (const b of root.querySelectorAll(".mc-angles .gg-button-group button")) {
+      b.setAttribute("aria-pressed", Number(b.dataset.turn) === (degrees%360+360)%360);
+    }
     if (!viewer) return;
     const camera = viewer.camera;
     const a = angle*Math.PI/180, d = camera.position.length();
@@ -126,12 +123,10 @@
       const p = camera.position.clone().set(i-4,8-j,2.32).project(camera);
       return [50+50*p.x,50-50*p.y].join(",");
     };
-    outlines.forEach((outline,index) => {
-      const [x,y,w,h] = regions[index] || [];
-      outline.setAttribute("stroke-dasharray",topic === "waist" ? "4 3" : "none");
-      outline.setAttribute("points",h && Math.cos(a) > .62 ?
-        [point(x,y),point(x+w,y),point(x+w,y+h),point(x,y+h)].join(" ") : "");
-    });
+    const [x,y,w,h] = region;
+    outline.setAttribute("stroke-dasharray",topic === "waist" ? "4 3" : "none");
+    outline.setAttribute("points",h && Math.cos(a) > .62 ?
+      [point(x,y),point(x+w,y),point(x+w,y+h),point(x,y+h)].join(" ") : "");
   }
 
   function bind() {
@@ -215,7 +210,6 @@
       canvas.hidden = true;
       flat.hidden = false;
       get(".mc-angles").textContent = "正面预览";
-      get(".mc-hint").textContent = "当前浏览器仅显示平面图。";
     }
   }
 

@@ -1,7 +1,7 @@
 ---
 title: Minecraft
 description: "Mojang 开发的沙盒游戏，大陆由网易代理。网易版 2019 年因联机房间涉黄被罚，2020 年禁止告示牌和书显示文字，后来又屏蔽「64」；国际版则遇到下架、官网锁区、连接受干扰和直播地图争议。"
-date: "2026-12-31T19:40:00"
+date: "2026-12-31T20:45:00"
 tags:
 - 地图
 - restraint
@@ -433,22 +433,28 @@ utf-block-sign-art 把 7 px 的 [寒蝉点阵字体][] 拆成 2 × 2 的小格�
 网易又开始严格审查皮肤，可能是因为这段时间 [有人](https://www.bilibili.com/video/BV1VggAzzEdd/) 利用双层皮肤：外层看起来正常，隐藏外层后就露出裸露的内层。
 
 <div class="mc-skin" id="skin-demo" data-pagefind-ignore>
-  <div class="mc-heading"><strong>皮肤审查案例</strong><span>网易版 · 创作者反馈</span></div>
-  <div class="mc-cases" role="group" aria-label="选择案例">
+  <div class="mc-heading"><strong>皮肤审查示例</strong></div>
+  <div class="mc-cases gg-button-group gg-button-group--s" role="group" aria-label="选择示例">
     <button data-case="base" aria-pressed="true">正常领口</button>
     <button data-case="neck">领口过低</button>
     <button data-case="legs">短裙</button>
     <button data-case="waist">露腰</button>
-    <button data-case="layers">双层皮肤</button>
   </div>
   <div class="mc-display">
     <div class="mc-stage">
       <div class="mc-model">
         <canvas class="mc-webgl" tabindex="0" aria-label="皮肤模型，可拖动或按左右方向键旋转"></canvas>
         <canvas class="mc-fallback" width="16" height="32" hidden aria-label="皮肤正面"></canvas>
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon/><polygon/></svg>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon/></svg>
       </div>
-      <div class="mc-angles"><button data-turn="-45" aria-label="向左转">↶</button><button data-turn="0">正面</button><button data-turn="180">背面</button><button data-turn="45" aria-label="向右转">↷</button></div>
+      <div class="mc-angles">
+        <button class="gg-icon-btn" data-turn="-45" aria-label="向左转"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 4.07V1L8.45 5.55 13 10V6.09c2.84.48 5 2.94 5 5.91s-2.16 5.43-5 5.91v2.02c3.95-.49 7-3.85 7-7.93s-3.05-7.44-7-7.93M7.1 18.32c1.16.9 2.51 1.44 3.9 1.61V17.9c-.87-.15-1.71-.49-2.46-1.03zM6.09 13H4.07c.17 1.39.72 2.73 1.62 3.89l1.41-1.42c-.52-.75-.87-1.59-1.01-2.47m1.02-4.47L5.7 7.11C4.8 8.27 4.24 9.61 4.07 11h2.02c.14-.87.49-1.72 1.02-2.47"/></svg></button>
+        <div class="gg-button-group gg-button-group--s" role="group" aria-label="模型朝向">
+          <button data-turn="0">正面</button>
+          <button data-turn="180">背面</button>
+        </div>
+        <button class="gg-icon-btn" data-turn="45" aria-label="向右转"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m16.89 15.5 1.42 1.39c.9-1.16 1.45-2.5 1.62-3.89h-2.02c-.14.87-.48 1.72-1.02 2.5M13 17.9v2.02c1.39-.17 2.74-.71 3.9-1.61l-1.44-1.44c-.75.54-1.59.89-2.46 1.03m6.93-6.9a7.9 7.9 0 0 0-1.62-3.89l-1.42 1.42c.54.75.88 1.6 1.02 2.47m-2.36-5.45L11 1v3.07C7.06 4.56 4 7.92 4 12s3.05 7.44 7 7.93v-2.02c-2.84-.48-5-2.94-5-5.91s2.16-5.43 5-5.91V10z"/></svg></button>
+      </div>
     </div>
     <div class="mc-detail">
       <div aria-live="polite" class="mc-text"><span></span><strong></strong><div>正在加载皮肤…</div></div>
@@ -456,15 +462,15 @@ utf-block-sign-art 把 7 px 的 [寒蝉点阵字体][] 拆成 2 × 2 的小格�
         <div class="mc-caption"></div>
         <svg role="img" aria-label="正面像素放大图" viewBox="0 0 218 118"></svg>
       </div>
-      <button class="mc-compare"></button>
+      <button class="mc-compare gg-btn gg-btn--filled"></button>
     </div>
   </div>
-  <div class="mc-choices" role="group" aria-label="换一款皮肤对照">
+  <div class="mc-choices gg-button-group" role="group" aria-label="换一款皮肤对照">
     <button data-skin="bleu"><canvas width="8" height="8"></canvas>Bleu</button>
     <button data-skin="autumnscarf"><canvas width="8" height="8"></canvas>Autumn Scarf</button>
     <button data-skin="illaria"><canvas width="8" height="8"></canvas>Illaria</button>
   </div>
-  <div class="mc-credit"><span class="mc-hint">拖动模型可旋转。</span>案例仅对照上文的记录，不能预测审核结果。<br>皮肤来自 <a href="https://www.minecraftskins.net/bleu">Bleu（tallymarks）</a>、<a href="https://www.minecraftskins.net/autumnscarf">Autumn Scarf（ebb）</a>、<a href="https://www.minecraftskins.net/illaria">Illaria（Mwahaha）</a>。</div>
+  <div class="mc-credit">皮肤来自 <a class="mc-source" href="https://www.minecraftskins.net/autumnscarf">Autumn Scarf（ebb）</a>。</div>
 </div>
 
 > [!quote]- 抗议网易皮肤不公平审核!!抗议网易审核不合理尺度!!抗议网易官方...[^20202]
