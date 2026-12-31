@@ -474,22 +474,31 @@
 
 /* -------------------- 滑块（.gg-slider） --------------------
    MD3 滑块：竖条把手，两边各留一点空；按住时把手变细。底下是 <input type="range">，键盘和读屏软件照常能用。
-   脚本更新 --at（滑到几成，0～1）和 --buffered（已缓冲到几成）。HTML 见 scripts/sitebuild/audio_embeds.py 的 slider()。
+   脚本更新 --at（滑到几成，0～1）和 --buffered（已缓冲到几成）。音频的 HTML 见 scripts/sitebuild/audio_embeds.py 的 slider()。
+   条目里的数值滑块用 page_assets: [slider]，写法见 maintaining/外观.md「数值滑块」。
    .gg-slider--wave：MD3 Expressive 的波浪进度条，祖先带 .gg-audio[data-moving] 时前半段变成流动的波浪。 */
 .md-typeset .gg-slider {
     --at: 0;
     --buffered: 0;
+    --gg-slider-track-height: 4px;
+    --gg-slider-thumb-height: 1.2rem;
+    --gg-slider-rest-start: min(100%, var(--gg-slider-x) + 8px);
     --gg-slider-x: calc(var(--at) * (100% - 4px));   /* 把手左缘；把手宽 4px */
     position: relative;
     display: block;
     height: 1.8rem;
     color: var(--gg-primary);
 }
-.md-typeset .gg-slider > span { position: absolute; top: calc(50% - 2px); height: 4px; pointer-events: none; }
+.md-typeset .gg-slider > span {
+    position: absolute;
+    top: calc(50% - var(--gg-slider-track-height) / 2);
+    height: var(--gg-slider-track-height);
+    pointer-events: none;
+}
 .md-typeset .gg-slider__rest {
     inset-inline: 0;
     background: linear-gradient(to right, color-mix(in srgb, currentcolor 50%, var(--gg-secondary-container)) calc(var(--buffered) * 100%), color-mix(in srgb, currentcolor 22%, var(--gg-secondary-container)) 0);
-    clip-path: inset(0 0 0 min(100%, var(--gg-slider-x) + 8px) round 2px);
+    clip-path: inset(0 0 0 var(--gg-slider-rest-start) round 2px);
 }
 .md-typeset .gg-slider__done { left: 0; width: max(0px, var(--gg-slider-x) - 4px); border-radius: 2px; background: currentcolor; }
 .md-typeset .gg-slider > .gg-slider__tick { left: calc(var(--tick) * (100% - 4px)); width: 4px; background: var(--gg-slider-gap, var(--gg-surface-container-low)); }
@@ -505,8 +514,8 @@
     cursor: pointer;
     touch-action: pan-y;
 }
-.md-typeset .gg-slider > input::-webkit-slider-thumb { appearance: none; width: 4px; height: 1.2rem; border: 0; border-radius: 2px; background: var(--gg-primary); transition: transform var(--gg-motion-fast); }
-.md-typeset .gg-slider > input::-moz-range-thumb { width: 4px; height: 1.2rem; border: 0; border-radius: 2px; background: var(--gg-primary); transition: transform var(--gg-motion-fast); }
+.md-typeset .gg-slider > input::-webkit-slider-thumb { appearance: none; width: 4px; height: var(--gg-slider-thumb-height); border: 0; border-radius: 2px; background: var(--gg-primary); transition: transform var(--gg-motion-fast); }
+.md-typeset .gg-slider > input::-moz-range-thumb { width: 4px; height: var(--gg-slider-thumb-height); border: 0; border-radius: 2px; background: var(--gg-primary); transition: transform var(--gg-motion-fast); }
 .md-typeset .gg-slider > input:active::-webkit-slider-thumb { transform: scaleX(.5); }
 .md-typeset .gg-slider > input:active::-moz-range-thumb { transform: scaleX(.5); }
 .md-typeset .gg-slider > input:focus-visible { outline: var(--gg-focus-ring); outline-offset: 2px; }

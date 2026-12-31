@@ -1,7 +1,8 @@
 ---
 title: Material Design 3 视觉
 description: "游戏和谐 Wiki 按 Material Design 3 重做的外观：设计原则，颜色、圆角、字阶、状态层、动效、间距等设计变量，按钮、标签、列表、提示框、脚注等组件的用法，并把每个组件和 Zensical 原生样式并排渲染对比。"
-date: "2026-12-28T21:39:29"
+date: "2026-12-31T19:01:34"
+page_assets: [slider]
 dateCreated: "2026-12-19T21:27:09"
 ---
 
@@ -430,6 +431,17 @@ Zensical 原生的按钮是 `.md-button`，本站已不再使用。
 YouTube 视频是一张居中的卡片：16:9 的封面，中间是圆形播放按钮，下面写说明和「在 YouTube 打开」。点了封面才连接 YouTube，播放按钮变成加载动画，连上后播放器在原地淡入，页面不动。10 秒没连上时，视频框里显示火墙标志，提示可能被 [GFW](../censorship/技术/GFW.md) 屏蔽，可以重试；之后又连上了，提示自动消失。封面取不到时显示浅色底板。写法见 [视频](图片和媒体.md#视频)。
 
 [![《Metal Storm》的多重卷轴](https://media.gledos.science/ggame/game/彩虹六号：围攻/metal-storm.jxl)](https://www.youtube.com/watch?v=D_xGOAnpCqQ&t=65s){ .gg-video }
+
+### 数值滑块
+
+拖动竖条或点按轨道可以调节数值。用 Tab 键选中滑块后，方向键每次调一格，Home 和 End 跳到两端。
+[隐蔽的追踪水印主题](../theme/隐蔽的追踪水印主题.md#实例) 用它调节水印的色差。
+
+<div data-gg-slider="%">
+  <label for="gg-slider-demo">示例值</label>
+  <input id="gg-slider-demo" type="range" min="0" max="100" step="5" value="40">
+  <output for="gg-slider-demo">40%</output>
+</div>
 
 ### 音频
 

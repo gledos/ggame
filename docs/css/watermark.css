@@ -1,0 +1,41 @@
+/* 同一视口坐标系。裁剪框随正文移动，内部的水印留在原位。 */
+.gg-wm-print {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  background-position: center top;
+  background-repeat: repeat;
+  opacity: .005;
+  z-index: 3;
+}
+[data-md-color-scheme=slate] .gg-wm-print {
+  filter: invert(1);
+}
+.gg-wm-qr {
+  background-image: var(--wm-text, none), url(watermark-qr.svg);
+  background-size: 240px 168px;
+}
+.gg-wm-window {
+  position: relative;
+  z-index: 4;
+  clip-path: inset(0 round .65rem);
+  background: var(--md-default-bg-color);
+  height: 340px;
+  isolation: isolate;
+}
+.gg-wm-window .gg-wm-print {
+  opacity: var(--gain, 1);
+}
+.gg-wm-controls {
+  padding: .35rem .7rem;
+  background: var(--md-code-bg-color);
+}
+.gg-wm-frame {
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: .65rem;
+  overflow: hidden;
+}
+@media print {
+  .gg-wm-print, .gg-wm-frame { display: none; }
+}

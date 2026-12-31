@@ -1,0 +1,58 @@
+/* 数值调节沿用 md3.css 的 .gg-slider，独立于播放器的细轨道。 */
+[data-gg-slider] {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  min-height: 48px;
+  font-size: var(--gg-font-body-m);
+  font-weight: var(--gg-weight-label);
+}
+[data-gg-slider] > label { cursor: pointer; }
+[data-gg-slider] > output {
+  min-width: 4.5ch;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  color: var(--gg-primary);
+}
+.md-typeset [data-gg-slider] > :is(input, .gg-slider) {
+  min-width: 0;
+  flex: 1;
+  height: 48px;
+}
+.md-typeset [data-gg-slider] .gg-slider {
+  --gg-slider-track-height: 16px;
+  --gg-slider-thumb-height: 44px;
+}
+.md-typeset [data-gg-slider] .gg-slider__done {
+  border-radius: 8px 2px 2px 8px;
+}
+.md-typeset [data-gg-slider] .gg-slider__rest {
+  background: var(--gg-secondary-container);
+  clip-path: none;
+  left: var(--gg-slider-rest-start);
+  border-radius: 2px 8px 8px 2px;
+  overflow: hidden;
+}
+[data-gg-slider] .gg-slider__rest::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 4px;
+  height: 4px;
+  background: currentcolor;
+  border-radius: 50%;
+}
+.md-typeset [data-gg-slider] .gg-slider > input {
+  padding: 0;
+  border: 0;
+  direction: ltr;
+}
+.md-typeset [data-gg-slider] input:focus-visible::-webkit-slider-thumb { transform: scaleX(.5); }
+.md-typeset [data-gg-slider] input:focus-visible::-moz-range-thumb { transform: scaleX(.5); }
+[data-gg-slider]:has(input:disabled) { opacity: .38; }
+.md-typeset [data-gg-slider] input:disabled { cursor: default; }
+@media (forced-colors: active) {
+  .md-typeset [data-gg-slider] .gg-slider > span { display: none; }
+  .md-typeset [data-gg-slider] .gg-slider > input { appearance: auto; }
+}
