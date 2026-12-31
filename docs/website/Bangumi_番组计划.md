@@ -1,7 +1,7 @@
 ---
 title: Bangumi 番组计划
 description: "Bangumi 是动画、书籍、游戏的条目数据库和社区。它在 2009、2010 年两次「自我规避」，2018年3月起隐藏受限条目，发言有敏感词检测。2026年5月 下旬，几个域名在大陆大面积无法访问。"
-date: "2026-12-31T12:03:48"
+date: "2026-12-31T12:28:36"
 dateCreated: "2021-11-10T23:42:36"
 banner:
   scene: full-bangumi
@@ -126,7 +126,7 @@ GreatFire 首次记录到在大陆受到干扰的日期，<https://bangumi.tv> �
 
 [^17173]: 老宅二不动, 《[Bangumi被墙了，二次元的精神角落还会回来吗？](https://news.17173.com/content/05302026/145056389.shtml)》, 17173, 2026-05-30.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230071845/https://news.17173.com/content/05302026/145056389.shtml)）
 
-[^greatfire]: 见 GreatFire 对 [bangumi.tv](https://en.greatfire.org/https/bangumi.tv)、[bgm.tv](https://en.greatfire.org/https/bgm.tv)、[chii.in](https://en.greatfire.org/https/chii.in) 的检测页，日期是这三个 https 网址首次记录到干扰的时间，首次测试也在同一年。[bgm.tv 这个域名](https://zh.greatfire.org/domain/bgm.tv) 从 2012 年就有测试。（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230123526/https://en.greatfire.org/https/bangumi.tv)）
+[^greatfire]: 见 GreatFire 对 [bangumi.tv](https://en.greatfire.org/https/bangumi.tv)（[Internet Archive](https://web.archive.org/web/20261230123526/https://en.greatfire.org/https/bangumi.tv)）、[bgm.tv](https://en.greatfire.org/https/bgm.tv)（[Internet Archive](https://web.archive.org/web/20261230123559/https://en.greatfire.org/https/bgm.tv)）、[chii.in](https://en.greatfire.org/https/chii.in)（[Internet Archive](https://web.archive.org/web/20261231041251/https://en.greatfire.org/https/chii.in)）的检测页，日期是这三个 https 网址首次记录到干扰的时间，首次测试也在同一年。[bgm.tv 这个域名](https://zh.greatfire.org/domain/bgm.tv)（[Internet Archive](https://web.archive.org/web/20261230123726/https://zh.greatfire.org/domain/bgm.tv)）从 2012 年就有测试。（参照 2026-12-29）
 
 [^kazumi]: ChouChiu, 《[[Announcement] 对于近期无法正常使用问题的回复](https://github.com/Predidit/Kazumi/issues/2133)》, GitHub, 2026-05-27.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230123706/https://github.com/Predidit/Kazumi/issues/2133)）
 

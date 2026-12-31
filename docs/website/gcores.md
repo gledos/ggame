@@ -1,7 +1,7 @@
 ---
 title: 机核网
 description: "机核网（GCORES）是 2010 年从电台做起的游戏文化网站。早期节目「我爱暴力」「我爱18X」和《H游戏编年史》已经下架；2023年8月，子品牌吉考斯工业的负责人因为谈论核废水被解除劳动合作关系。"
-date: "2026-12-31T12:03:52"
+date: "2026-12-31T12:28:36"
 banner:
   scene: full-gcores
 tags:
@@ -98,19 +98,19 @@ NOWnews 的报道把这些话写成个人微博上的贴文。按它的转述，
 
 [^life]: 《[GadioLife](https://www.gcores.com/categories/13)》, 机核.（参照 2026-12-30）附言：查的是这个分类的全部节目标题。
 
-[^116486]: Nameless101, 「[说几个不能播的，说几个印象很深的早期的现在所有平台都下架了的几个节目……](https://www.gcores.com/talks/116486)」, 机核, 2021-09-04.（参照 2026-12-30）
+[^116486]: Nameless101, 「[说几个不能播的，说几个印象很深的早期的现在所有平台都下架了的几个节目……](https://www.gcores.com/talks/116486)」, 机核, 2021-09-04.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261231041033/https://www.gcores.com/talks/116486)）
 
 [^gadio_vol_90]: 《[Gadio Life](https://www.gcores.com/categories/13?page=20)》, 机核.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210526153934/https://www.gcores.com/categories/13?page=20)）
 
 [^vol189]: 《[H游戏编年史－八十年代篇【GADIOPRO VOL.189】](https://music.weibo.com/web/jiemu/detail?id=100247526)》, 微博音乐.（参照 2026-12-30）附言：页面显示系统维护中，标题见于搜索引擎的结果。
 
-[^podchaser]: 《[H游戏编年史－之四【GADIOPRO VOL.284】](https://www.podchaser.com/podcasts/190308/episodes/hgadiopro-vol284-9763200)》, Podchaser, 2016-09-04.（参照 2026-12-30）
+[^podchaser]: 《[H游戏编年史－之四【GADIOPRO VOL.284】](https://www.podchaser.com/podcasts/190308/episodes/hgadiopro-vol284-9763200)》, Podchaser, 2016-09-04.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261231041942/https://www.podchaser.com/podcasts/190308/episodes/hgadiopro-vol284-9763200)）
 
 [^pro]: 《[Gadio Pro](https://www.gcores.com/categories/12)》, 机核.（参照 2026-12-30）附言：查的是这个分类的全部节目标题。
 
 [^143234]: yn27, 《[「机组成员」概念从何而来？这期吉考斯聊天室解开你的疑惑](https://www.gcores.com/articles/143234)》, 机核, 2021-10-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230313011531/https://www.gcores.com/articles/143234)）
 
-[^nownews]: 楊智傑, 《[科普「核廢水非核污水」被炒！中國爆首例開除事件　反日情緒發酵](https://www.nownews.com/news/6241618)》, NOWnews今日新聞, 2023-08-27.（参照 2026-12-30）
+[^nownews]: 楊智傑, 《[科普「核廢水非核污水」被炒！中國爆首例開除事件　反日情緒發酵](https://www.nownews.com/news/6241618)》, NOWnews今日新聞, 2023-08-27.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20260412192046/https://www.nownews.com/news/6241618)）
 
 [^50996]: 机核GCORES, 「[8月25日，机核服装类子品牌“吉考斯工业”项目负责人在微信朋友圈中发布“核污水”话题的错误观点……](https://www.gcores.com/talks/650996)」, 机核, 2023-08-27.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230827152543/https://www.gcores.com/talks/650996)）
 

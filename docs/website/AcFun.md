@@ -1,7 +1,7 @@
 ---
 title: "AcFun"
 description: "AcFun（A站）是首个中文弹幕网站，2015、2017 年都因无证经营被罚，2017 年的理由还包括内容违规，影视、时政、军事频道关闭。2021年4月 起动画先审后播，它买的新番大多不能按时上线。"
-date: "2026-12-31T12:03:48"
+date: "2026-12-31T12:28:36"
 dateCreated: "2023-06-14T18:13:07"
 banner:
   scene: full-acfun
@@ -121,7 +121,7 @@ CNMO科技 2026年5月 的文章说，AcFun 的版权资源、审核资源规模
 > +   [哔哩哔哩弹幕网](哔哩哔哩弹幕网.md)
 > +   《[只有B站老大才能救A站](https://www.pingwest.com/chenrui-save-acfun/)》, 品玩, 2017-07-24.（参照 2026-12-29）
 
-[^logo]: 《[AcFun弹幕视频网](https://www.acfun.cn/)》, AcFun弹幕视频网.（参照 2026-12-29）附言：标志取自网站页面顶部。
+[^logo]: 《[AcFun弹幕视频网](https://www.acfun.cn/)》, AcFun弹幕视频网.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261231041444/https://www.acfun.cn/)）附言：标志取自网站页面顶部。
 
 [^footer]: 《[番剧列表 - AcFun弹幕视频网](https://www.acfun.cn/bangumilist)》, AcFun弹幕视频网.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230123839/https://www.acfun.cn/bangumilist)）附言：公司名称在页面底部。
 
@@ -159,7 +159,7 @@ CNMO科技 2026年5月 的文章说，AcFun 的版权资源、审核资源规模
 
 [^zhihu2]: Antares, 《[为什么acfun的4月番剧几乎一个都没更新？](https://www.zhihu.com/question/468001063/answer/1964959736)》, 知乎, 2021-06-27.（参照 2026-12-29）
 
-[^moegirl]: 《[AcFun](https://zh.moegirl.org.cn/AcFun)》, 萌娘百科.（参照 2026-12-29）
+[^moegirl]: 《[AcFun](https://zh.moegirl.org.cn/AcFun)》, 萌娘百科.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261009032415/https://zh.moegirl.org.cn/AcFun)）
 
 [^ithome]: 《[消息称 ACFun 弹幕视频网去年日活仅剩 10 万出头](https://view.inews.qq.com/a/20260508A07ODY00)》, IT之家, 腾讯新闻, 2026-05-08.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230124346/https://news.qq.com/rain/a/20260508A07ODY00?id=20260508A07ODY00&path=a&app=news&suid=&redirect_pc=1)）
 
