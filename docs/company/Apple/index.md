@@ -1,7 +1,7 @@
 ---
 title: Apple
 description: "苹果在大陆不提供 FaceTime 音频等功能，隐藏中华民国国旗 emoji，iCloud 由云上贵州运营，Safari 使用腾讯安全浏览。2024 年起，部分地区无法激活 FaceTime 和 iMessage。"
-date: "2026-12-31T14:39:32"
+date: "2026-12-31T15:37:01"
 banner:
   scene: full-apple
 tags:
@@ -1051,7 +1051,7 @@ GreatFire 于 2013 年开始监控 Apple 的审查制度。2019 年，它启动�
 
 [^48737]: abchendai00, 《[目前有关 imessage， facetime， homekit 等服务在国内出现网络问题的信息](https://www.v2ex.com/t/1048737)》, V2EX／Apple, 2024-06-12.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240612041655/https://www.v2ex.com/t/1048737)）
 
-[^49075]: abchendai00, 《[关于 imessage， facetime， homekit 等服务部分地区无法使用的原因](https://www.v2ex.com/t/1049075)》, V2EX／[水深火热](../../website/V2EX.md#水深火热), 2024-06-13.（参照 2026-12-30）
+[^49075]: abchendai00, 《[关于 imessage， facetime， homekit 等服务部分地区无法使用的原因](https://www.v2ex.com/t/1049075)》, V2EX／[水深火热](../../website/V2EX.md#水深火热), 2024-06-13.（参照 2026-12-30, [Telegram 转存](https://t.me/ggame_archive/100)）
 
 [^gc798]: China_in_real_life, 《[湖北电信和安徽电信在屏蔽FaceTime时，误伤到了iMessage](https://www.reddit.com/r/China_irl/comments/1dgc798/湖北电信和安徽电信在屏蔽facetime时误伤到了imessage/)》, r/China_irl, 2024-06-15.（参照 2024-06-18）
 
@@ -1059,13 +1059,13 @@ GreatFire 于 2013 年开始监控 Apple 的审查制度。2019 年，它启动�
 
 [^lNlZ7]: skyrocketing, 《[归属地 0719，中国电信（湖北）因为打 FaceTime 多了涉嫌电诈封号](https://www.v2ex.com/t/1050130)》, V2EX／[水深火热](../../website/V2EX.md#水深火热), 2024-06-17.（参照 2024-06-18, [Archive Today](https://archive.is/lNlZ7)）
 
-[^44539]: cwcauc, 《[iOS 今天提示紧急更新，关于 Facetime 通话反欺诈](https://www.v2ex.com/t/1044539)》, V2EX／[水深火热](../../website/V2EX.md#水深火热), 2024-05-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240528085903/https://www.v2ex.com/t/1044539)）
+[^44539]: cwcauc, 《[iOS 今天提示紧急更新，关于 Facetime 通话反欺诈](https://www.v2ex.com/t/1044539)》, V2EX／[水深火热](../../website/V2EX.md#水深火热), 2024-05-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240528085903/https://www.v2ex.com/t/1044539), [Telegram 转存](https://t.me/ggame_archive/75)）
 
 [^98680]: ranki, 《[收到iphone紧急更新，关于FaceTime通话反欺诈](https://linux.do/t/topic/98680)》, LINUX DO／搞七捻三, 2024-05-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240605085231/https://linux.do/t/topic/98680)）
 
 [^04156]: 山外的鸭子哥, 《[苹果在iPhone中弹出紧急更新可协助FaceTime通话反欺诈 但具体原理不清楚](https://www.landiannews.com/archives/104156.html)》, 蓝点网, 2024-05-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240528065904/https://www.landiannews.com/archives/104156.html)）附言：存档里写的是「iOS 15.9」，原网页后来改成「iOS 15.8」。
 
-[^46169]: abchendai00, 《[苹果客服已经确认了关于 facetime 反诈更新的事实](https://www.v2ex.com/t/1046169)》, V2EX／Apple, 2024-06-02.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240603004532/https://www.v2ex.com/t/1046169)）附言：[「紧急更新」通知的截图](https://web.archive.org/web/20240605082047/https://smms.app/image/vUapNEZHd1yzw2X)，客服对话截图 [1](https://web.archive.org/web/20240603062156/https://sm.ms/image/6GXbS8glD2MkZqx)、[2](https://web.archive.org/web/20240606083004/https://sm.ms/image/sIFRgxUkJreVy7m)。
+[^46169]: abchendai00, 《[苹果客服已经确认了关于 facetime 反诈更新的事实](https://www.v2ex.com/t/1046169)》, V2EX／Apple, 2024-06-02.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240603004532/https://www.v2ex.com/t/1046169), [Telegram 转存](https://t.me/ggame_archive/55)）附言：[「紧急更新」通知的截图](https://web.archive.org/web/20240605082047/https://smms.app/image/vUapNEZHd1yzw2X)，客服对话截图 [1](https://web.archive.org/web/20240603062156/https://sm.ms/image/6GXbS8glD2MkZqx)、[2](https://web.archive.org/web/20240606083004/https://sm.ms/image/sIFRgxUkJreVy7m)。
 
 [^3c813]: *[Block unwanted callers in FaceTime on iPhone](https://support.apple.com/guide/iphone/block-unwanted-callers-iphcd8d3c813/17.0/ios/17.0)*, Apple Support.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20260919023033/https://support.apple.com/guide/iphone/block-unwanted-callers-iphcd8d3c813/17.0/ios/17.0)）
 
@@ -1073,7 +1073,7 @@ GreatFire 于 2013 年开始监控 Apple 的审查制度。2019 年，它启动�
 
 [^63171]: takeshima, 《[中国电信屏蔽了 iMessage 激活的短信](https://www.v2ex.com/t/1063171)》, V2EX／[水深火热](../../website/V2EX.md#水深火热), 2024-08-07.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240807043052/https://www.v2ex.com/t/1063171)）
 
-[^70406]: dyyhobby, 《[杭州电信号码 FaceTime 无法激活了](https://www.v2ex.com/t/1070406)》, V2EX／Apple, 2024-09-05.（参照 2026-12-30）
+[^70406]: dyyhobby, 《[杭州电信号码 FaceTime 无法激活了](https://www.v2ex.com/t/1070406)》, V2EX／Apple, 2024-09-05.（参照 2026-12-30, [Telegram 转存](https://t.me/ggame_archive/83)）
 
 [^87382]: ab, 《[最近有同学遇到 imessage 无法激活的吗？](https://www.v2ex.com/t/1087382)》, V2EX／iPhone, 2024-11-07.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20241112155847/https://www.v2ex.com/t/1087382)）
 

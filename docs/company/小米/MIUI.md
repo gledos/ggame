@@ -1,7 +1,7 @@
 ---
 title: MIUI
 description: "MIUI 是小米基于 Android 的手机系统，2023 年起由澎湃OS 接替。收录 Bootloader 解锁限制、ROM 互刷限制、浏览器黑名单、相机敏感词、应用安装拦截、上传应用列表和论坛关停等记录。"
-date: "2026-12-31T14:39:32"
+date: "2026-12-31T15:37:01"
 search_aliases: [米柚, 澎湃OS, HyperOS, Xiaomi HyperOS]
 banner:
   scene: full-miui
@@ -971,11 +971,11 @@ Lia 推测，硬编码的 DNS 也许是为了避免用户配置错误而断网�
 
 [^i2470]: sabpprook, *[Xiaomi cross region flash hacks by sabpprook · Pull Request #2470 · topjohnwu/Magisk](https://github.com/topjohnwu/Magisk/pull/2470)*, GitHub, 2020-02-17.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230092225/https://github.com/topjohnwu/Magisk/pull/2470)）
 
-[^05108]: Kacper Skrzypek, 「[Have you tried using Global ROM on CN #Xiaomi device? Probably soon you won't be able to pass the first setup!……](https://x.com/kacskrz/status/1809956388182905108)」, X (formerly Twitter), 2024-07-07.（参照 2026-12-30）
+[^05108]: Kacper Skrzypek, 「[Have you tried using Global ROM on CN #Xiaomi device? Probably soon you won't be able to pass the first setup!……](https://x.com/kacskrz/status/1809956388182905108)」, X (formerly Twitter), 2024-07-07.（参照 2026-12-30, [Telegram 转存](https://t.me/ggame_archive/57)）
 
-[^00123]: Kacper Skrzypek, 「[@SanGraphic If you meant Xiaomi.eu, it's already patched as we got to know about that today :)](https://x.com/kacskrz/status/1810002087713100123)」, X (formerly Twitter), 2024-07-08.（参照 2026-12-30）
+[^00123]: Kacper Skrzypek, 「[@SanGraphic If you meant Xiaomi.eu, it's already patched as we got to know about that today :)](https://x.com/kacskrz/status/1810002087713100123)」, X (formerly Twitter), 2024-07-08.（参照 2026-12-30, [Telegram 转存](https://t.me/ggame_archive/81)）
 
-[^82338]: wtdd, 《[小米对 Bootloader (BL) 跨区解锁权限施加了新限制](https://www.v2ex.com/t/1082338)》, V2EX, 2024-10-21.（参照 2026-12-30）
+[^82338]: wtdd, 《[小米对 Bootloader (BL) 跨区解锁权限施加了新限制](https://www.v2ex.com/t/1082338)》, V2EX, 2024-10-21.（参照 2026-12-30, [Telegram 转存](https://t.me/ggame_archive/96)）
 
 [^xoxXq]: Remik1r3n, 《[不登陆小米账号启用 MIUI 的 ADB 调试（安全设置）和 ADB 应用安装](http://www.bilibili.com/read/cv21517358)》, 哔哩哔哩, 2023-01-31.（参照 2026-12-30, [Archive Today](https://archive.is/xoxXq)）
 
@@ -1027,7 +1027,7 @@ Lia 推测，硬编码的 DNS 也许是为了避免用户配置错误而断网�
 
 [^81933]: 「[微博搜索小爱同学](https://s.weibo.com/weibo?q=小爱同学)」, 新浪微博, 2023-09-14.（参照 2026-12-30, [Archive Today](http://archive.today/2023.09.14-081933/https://s.weibo.com/weibo?q=小爱同学)）
 
-[^53659]: chanwang, 《[如果一个手机厂商连手机设置名称都要审核你还会买吗？](https://www.v2ex.com/t/1053659)》, V2EX／[水深火热](../../website/V2EX.md#水深火热), 2024-06-30.（参照 2026-12-30）
+[^53659]: chanwang, 《[如果一个手机厂商连手机设置名称都要审核你还会买吗？](https://www.v2ex.com/t/1053659)》, V2EX／[水深火热](../../website/V2EX.md#水深火热), 2024-06-30.（参照 2026-12-30, [Telegram 转存](https://t.me/ggame_archive/85)）
 
 [^94144]: realme UI, 《[240622系统更新日志：真我 V50&真我 V50s 14.0.0.105已开始发布](https://www.realmebbs.com/post-details/1802979521017094144)》, realme 真我社区, 2024-06-18.（参照 2024-06-30, [Internet Archive](https://web.archive.org/web/20240630081852/https://www.realmebbs.com/post-details/1802979521017094144)）
 
@@ -1101,7 +1101,7 @@ Lia 推测，硬编码的 DNS 也许是为了避免用户配置错误而断网�
 
 [^04257]: zhangyu33159, 《[小米 MIUI14 应该会把已安装应用信息上传到反诈中心](https://www.v2ex.com/t/1004257)》, V2EX／[水深火热](../../website/V2EX.md#水深火热), 2023-12-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20231228201651/https://www.v2ex.com/t/1004257)）
 
-[^19009]: Slice1129, 《[大早上被叔叔电话问候了](https://www.v2ex.com/t/1119009)》, V2EX／[水深火热](../../website/V2EX.md#水深火热), 2025-03-17.（参照 2026-12-30）
+[^19009]: Slice1129, 《[大早上被叔叔电话问候了](https://www.v2ex.com/t/1119009)》, V2EX／[水深火热](../../website/V2EX.md#水深火热), 2025-03-17.（参照 2026-12-30, [Telegram 转存](https://t.me/ggame_archive/77)）
 
 [^63610]: unshiliu, 《[小米手机无法更新 telegram 了](https://v2ex.com/t/963610)》, V2EX, 2023-08-09.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230809064733/https://v2ex.com/t/963610)）
 
@@ -1137,7 +1137,7 @@ Lia 推测，硬编码的 DNS 也许是为了避免用户配置错误而断网�
 
 [^04632]: 匿名用户, 《[为什么MIUI论坛删除（屏蔽）了大量的内容？](https://www.zhihu.com/question/347404632)》, 知乎, 2019-09-23.（参照 2026-12-30, [Archive Today](https://archive.is/iMQoj)）
 
-[^99586]: harlfIndoorsy, 《[MIUI 国际站屏蔽了大陆访问？](https://www.v2ex.com/t/899586 "需登录 V2EX 查看"){.login-required}》, V2EX, 2022-12-02.（参照 2026-12-30）附言：未登录时会被重定向到 V2EX 主页。
+[^99586]: harlfIndoorsy, 《[MIUI 国际站屏蔽了大陆访问？](https://www.v2ex.com/t/899586 "需登录 V2EX 查看"){.login-required}》, V2EX, 2022-12-02.（参照 2026-12-30, [Telegram 转存](https://t.me/ggame_archive/79)）附言：未登录时会被重定向到 V2EX 主页。
 
 [^60608]: Skymnana, 《[小米全球社区屏蔽中国 DNS](https://www.v2ex.com/t/1060608)》, V2EX, 2024-07-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240728044200/https://www.v2ex.com/t/1060608)）
 

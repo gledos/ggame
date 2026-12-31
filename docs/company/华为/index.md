@@ -1,7 +1,7 @@
 ---
 title: "华为"
 description: "华为是大陆的通信设备和手机公司。页面记录手机把「台北」「台湾」标成哪国引发的争议、李洪元被羁押 251 天的讨论被删、极客湾的麒麟芯片评测下架、投诉「竹知了」视频，以及尊界 V800 的刹车测试视频消失。"
-date: "2026-12-31T14:51:54"
+date: "2026-12-31T15:37:01"
 search_aliases: [Huawei, 華為, 李洪元, 251, 极客湾, 麒麟9000S, 竹知了, 竹蝉, 鸿蒙智行, 尊界, 懂车帝]
 dateCreated: "2023-01-25T23:57:38"
 banner:
@@ -269,7 +269,7 @@ NCC 还要求电信公司和经销商暂停销售这三款手机。[^27024] 到 
 
 [^qah3U]: 快科技, 《[韬定律有多牛！Mate 90 Pro Max下麒麟9050 Pro性能完全展示 部分场景完胜第五代骁龙8至尊版](https://i.ifeng.com/c/8wy1HXqah3U)》, 凤凰网, 2026-10-05.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230091634/https://i.ifeng.com/c/8wy1HXqah3U)）
 
-[^83605]: 李老师不是你老师, 「[12月4日，辽宁沈阳。华为零售商“亮哥”透露：今年我们家华为Mate 70系列销量非常惨淡……](https://x.com/whyyoutouzhele/status/1866440154661183605)」, X, 2024-12-10.（参照 2024-12-11）
+[^83605]: 李老师不是你老师, 「[12月4日，辽宁沈阳。华为零售商“亮哥”透露：今年我们家华为Mate 70系列销量非常惨淡……](https://x.com/whyyoutouzhele/status/1866440154661183605)」, X, 2024-12-10.（参照 2024-12-11, [Telegram 转存](https://t.me/ggame_archive/87)）
 
 [^94452]: 《[評Mate 70手機銷售差！瀋陽經銷商慘遭華為斷貨](https://ec.ltn.com.tw/article/breakingnews/4894452)》, 自由財經, 2024-12-16.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20241216015434/https://ec.ltn.com.tw/article/breakingnews/4894452)）
 

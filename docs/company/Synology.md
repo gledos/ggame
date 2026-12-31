@@ -1,7 +1,7 @@
 ---
 title: 群晖
 description: "台湾的知名 NAS 品牌。大陆先后下架 VPN Server 和 Synology Chat 套件（附群晖对 Chat 下架的回复），2020 年起大陆账号要绑定手机号。2022 年有用户发现，动态域名 myds.me 被广东电信污染到 127.0.0.1。"
-date: "2026-12-31T15:21:14"
+date: "2026-12-31T15:37:01"
 search_aliases: [Synology, 群暉, 群晖NAS, QuickConnect, myds.me]
 tags:
 - proxy
@@ -95,7 +95,7 @@ cloudsong 说这是「为了防上传过量」。跟帖里有人认为是公安�
 
 [^vpn]: 《[VPN Server](https://www.synology.com/zh-tw/dsm/packages/VPNCenter)》, Synology 群暉科技.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240527210356/https://www.synology.com/zh-tw/dsm/packages/VPNCenter)）
 
-[^714998]: guidozeng, 《[今天收到群晖的邮件，关于国区群晖账号的验证（手机号）。](https://www.v2ex.com/t/714998)》, V2EX, 2020-10-14.（参照 2026-12-30）
+[^714998]: guidozeng, 《[今天收到群晖的邮件，关于国区群晖账号的验证（手机号）。](https://www.v2ex.com/t/714998)》, V2EX, 2020-10-14.（参照 2026-12-30, [Telegram 转存](https://t.me/ggame_archive/98)）
 
 [^786442]: dianqk, 《[群晖 DSM7.0 正式发布了](https://www.v2ex.com/t/786442)》, V2EX, 2021-06-29.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210714132419/https://www.v2ex.com/t/786442)）
 
