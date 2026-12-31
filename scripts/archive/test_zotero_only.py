@@ -21,6 +21,7 @@ class ZoteroOnly(unittest.TestCase):
         self.enterContext(redirect_stderr(self.err))
         self.zot = self.enterContext(patch.object(archive, "zot"))
         self.enterContext(patch.object(archive, "machine_lock"))
+        self.mark = self.enterContext(patch.object(archive.uses, "mark", side_effect=lambda key, kinds: kinds))
         self.open_zotero = self.enterContext(patch.object(archive.footnote_mod, "open_zotero"))
         self.env = self.enterContext(patch.object(archive, "load_env", return_value={}))
         self.fetch = self.enterContext(patch.object(archive, "fetch"))
@@ -42,13 +43,14 @@ class ZoteroOnly(unittest.TestCase):
         self.zot.create_item.side_effect = lambda data: items.update({data["url"]: data}) or data["url"]
         self.read.side_effect = lambda key: (items[key], {}, [])
         with patch.object(archive.footnote_mod, "policy_entry", side_effect=AssertionError("policy_entry")):
-            self.run_cli("--zotero-only", "--no-qwen", "--title", "发售公告", "--date", "2020-11-13",
+            self.run_cli("--zotero-only", "--no-qwen", "--title", "发售公告", "--date", "2020-11-13", "--uses", "text",
                          "--attach", pdf, "--attach-title", "日期表")
         self.env.assert_not_called()
         self.assertEqual(self.open_zotero.call_count, 2)  # 开头一次；存之前再确认一次，排队时 Zotero 可能崩溃
         self.assertEqual([c.args[0] for c in self.fetch.call_args_list], [self.url, pdf])
         self.assertEqual([c.args[1].suffix for c in self.zot.attach_file.call_args_list], [".html", ".pdf"])
         self.zot.add_link.assert_not_called()
+        self.mark.assert_called_once_with(self.url, ("text",))
         self.assertIn("[^12345]: 《[发售公告]", self.out.getvalue())
         self.assertIn("附件：〈[日期表]", self.out.getvalue())
         self.assertNotIn("网络存档", self.err.getvalue() + self.out.getvalue())

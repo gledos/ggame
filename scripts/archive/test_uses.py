@@ -1,4 +1,9 @@
-"""「参考……」标签怎样读写，标完怎样处理频道待发清单。离线运行：python3 scripts/archive/test_uses.py"""
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["ruamel.yaml>=0.18", "requests>=2.32"]
+# ///
+"""「参考……」标签怎样读写，标完怎样处理频道待发清单。离线运行：uv run scripts/archive/test_uses.py"""
+import argparse
 import contextlib
 import io
 import tempfile
@@ -32,32 +37,37 @@ class Uses(unittest.TestCase):
             uses.main()
 
     def test_parse(self):
-        self.assertEqual(zot.parse_uses("图片，文字"), ("文字", "图片"))
-        for wrong in ("", "照片", "文字,照片"):
-            self.assertRaises(ValueError, zot.parse_uses, wrong)
+        self.assertEqual(uses.parse("image,text"), ("text", "image"))
+        for wrong in ("", "图片", "text,photo", "text，image"):
+            self.assertRaises(argparse.ArgumentTypeError, uses.parse, wrong)
 
     def test_add_and_replace_keep_other_tags(self):
-        self.assertEqual(zot.uses(self.item), ())
-        zot.set_uses("K", ("文字",))
-        self.assertEqual(zot.set_uses("K", ("图片",)), ("文字", "图片"))
+        self.assertEqual(uses.of(self.item), ())
+        uses.mark("K", ("text",))
+        self.assertEqual(uses.mark("K", ("image",)), ("text", "image"))
         version = self.item["version"]
-        zot.set_uses("K", ())  # archive.py 没写 --uses 时不改旧标签
+        uses.mark("K", ())  # archive.py 没写 --uses 时不改旧标签
         self.assertEqual(self.item["version"], version)
-        self.assertEqual(zot.set_uses("K", ("声音",), replace=True), ("声音",))
+        self.assertEqual(uses.mark("K", ("audio",), replace=True), ("audio",))
         self.assertEqual(self.item["tags"], [{"tag": "ggame"}, {"tag": "自动", "type": 1}, {"tag": "参考声音"}])
 
     def test_queue(self):
-        for why, kinds, left in (("漏了图", "文字", 0), ("漏了图", "文字,图片", 1), ("", "文字", 1)):
+        for why, kinds, left in (("漏了图", "text", 0), ("漏了图", "text,image", 1), ("", "text", 1)):
             channel_queue.add(URL, {"title": "题", "why": why})
             self.run_main(kinds, URL)
             self.assertEqual(len(channel_queue.every()), left, (why, kinds))
         self.found.assert_called_with("ggame_mac/game/甲")
 
+    def test_temporary_parameters_are_ignored(self):
+        self.item["url"] = "https://www.xiaohongshu.com/explore/65f000000000000000000001"
+        self.run_main("text", self.item["url"] + "?xsec_token=abc")
+        self.assertEqual(uses.of(self.item), ("text",))
+
     def test_list_and_missing(self):
         self.run_main()
         self.assertIn("没有标\t题", self.out.getvalue())
         with self.assertRaises(SystemExit):
-            self.run_main("文字", "https://example.org/other")
+            self.run_main("text", "https://example.org/other")
 
 
 if __name__ == "__main__":

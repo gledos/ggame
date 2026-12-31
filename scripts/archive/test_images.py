@@ -45,6 +45,16 @@ class Images(unittest.TestCase):
         with patch.object(internet_archive, "fetch", side_effect=answer), patch.object(internet_archive.time, "sleep"):
             self.assertEqual(internet_archive.lost_images("https://web.archive.org/web/20200101000000/https://a.org/x", body), (1, 2))
 
+    def test_every_image_is_checked_when_images_were_used(self):
+        body = page(*(f'<img src="/{name}.jpg">' for name in "abcdefg"))  # 缺的 b 不在抽查的第一、中间、最后三张里
+        def answer(url, **_):
+            if url.endswith("/b.jpg"):
+                raise urllib.error.HTTPError(url, 404, "", None, None)
+            return b"x", "image/jpeg"
+        with patch.object(internet_archive, "fetch", side_effect=answer):
+            for every, found in ((False, (0, 3)), (True, (1, 7))):
+                self.assertEqual(internet_archive.lost_images("https://web.archive.org/web/20200101000000/https://a.org/x", body, every=every), found)
+
 
 if __name__ == "__main__":
     unittest.main()

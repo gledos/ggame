@@ -14,12 +14,12 @@ from pathlib import Path
 
 from machine_lock import machine_lock
 
+ROOT = Path(__file__).resolve().parents[2]
 API = "http://127.0.0.1:23119/api"
 USER = API + "/users/0"
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 CONFIG = Path.home() / ".config" / "zotero-mcp" / "config.json"
 
-USES = ("文字", "图片", "视频", "声音")  # 条目参考了来源里的什么，标签写作「参考文字」等
 IA, AT, AT_SHORT = "Internet Archive", "Archive Today", "Archive Today（短链）"
 
 
@@ -97,37 +97,35 @@ def collections() -> list[dict]:
         start += 100
 
 
-def ensure_collection(path: str) -> str:
-    """按「ggame_mac/game/Steam」这样的路径找文件夹，缺的逐级建立，返回最后一级的 KEY。
-
-    查找和建立之间占着锁，免得两个进程同时建出两个同名文件夹。"""
-    with machine_lock("zotero"):
-        return _ensure_collection(path)
-
-
-def find_collection(path: str) -> str:
-    """已有文件夹的 KEY；没有时返回空，不新建。"""
-    existing, parent = collections(), False
-    for name in [part for part in path.split("/") if part]:
-        match = next((c for c in existing if c["name"] == name and (c.get("parentCollection") or False) == parent), None)
-        if not match:
-            return ""
-        parent = match["key"]
-    return parent or ""
-
-
-def _ensure_collection(path: str) -> str:
+def find_collection(path: str, create: bool = False) -> str:
+    """按「ggame_mac/game/Steam」这样的路径找文件夹，返回最后一级的 KEY。没有时返回空，create=True 时逐级建立。"""
     existing = collections()
     parent: str | bool = False
     for name in [part for part in path.split("/") if part]:
         match = next((c for c in existing if c["name"] == name and (c.get("parentCollection") or False) == parent), None)
         if match:
             parent = match["key"]
-            continue
-        key = _created_key(_request("POST", "/collections", [{"name": name, "parentCollection": parent}]))
-        existing.append({"key": key, "name": name, "parentCollection": parent})
-        parent = key
-    return parent  # type: ignore[return-value]
+        elif create:
+            key = _created_key(_request("POST", "/collections", [{"name": name, "parentCollection": parent}]))
+            existing.append({"key": key, "name": name, "parentCollection": parent})
+            parent = key
+        else:
+            return ""
+    return parent or ""
+
+
+def ensure_collection(path: str) -> str:
+    """找文件夹，缺的建立。查找和建立之间占着锁，免得两个进程同时建出两个同名文件夹。"""
+    with machine_lock("zotero"):
+        return find_collection(path, create=True)
+
+
+def page_folder(page: Path, override: str | None = None) -> str:
+    """docs/game/Steam.md 对应 ggame_mac/game/Steam。"""
+    if override:
+        return "ggame_mac/" + override.strip("/")
+    relative = page.resolve().relative_to(ROOT / "docs")
+    return "/".join(["ggame_mac", *relative.parent.parts, relative.stem])
 
 
 def items(collection: str) -> list[dict]:
@@ -179,32 +177,12 @@ def attach_file(parent: str, path: Path) -> None:
         raise ZoteroError(f"上传附件失败：{(result.stdout or result.stderr)[-300:]}")
 
 
-def parse_uses(text: str) -> tuple[str, ...]:
-    """「文字,图片」拆成标准顺序的几种；写错了抛出 ValueError。"""
-    kinds = {part.strip() for part in text.replace("，", ",").replace("、", ",").split(",") if part.strip()}
-    if not kinds or not kinds <= set(USES):
-        raise ValueError(f"只能写{'、'.join(USES)}，几种用逗号隔开")
-    return tuple(kind for kind in USES if kind in kinds)
-
-
-def uses(item: dict) -> tuple[str, ...]:
-    """这个条目标了参考哪几种；空的表示没有标过。"""
-    tags = {tag["tag"] for tag in item.get("tags", [])}
-    return tuple(kind for kind in USES if f"参考{kind}" in tags)
-
-
-def set_uses(key: str, kinds: tuple[str, ...], replace: bool = False) -> tuple[str, ...]:
-    """打上「参考……」标签，别的标签不动。默认只添加，replace=True 时换掉原来标的那几种。"""
-    item = get(f"/items/{key}")["data"]
-    had = uses(item)
-    want = tuple(kind for kind in USES if kind in kinds or (not replace and kind in had))
-    if want != had:
-        ours = {f"参考{kind}" for kind in USES}
-        tags = [tag for tag in item.get("tags", []) if tag["tag"] not in ours] + [{"tag": f"参考{kind}"} for kind in want]
-        _request("PATCH", f"/items/{key}", {"version": item["version"], "tags": tags})
-        if uses(get(f"/items/{key}")["data"]) != want:
-            raise ZoteroError(f"{key} 的标签没有写成")
-    return want
+def set_tags(item: dict, tags: list[dict]) -> None:
+    """换掉条目的全部标签，用读取时的版本防止覆盖编辑中的条目。"""
+    path = "/items/" + item["key"]
+    _request("PATCH", path, {"version": item["version"], "tags": tags})
+    if {tag["tag"] for tag in get(path)["data"]["tags"]} != {tag["tag"] for tag in tags}:
+        raise ZoteroError(f"{item['key']} 的标签没有写成")
 
 
 def update_metadata(item: dict, changes: dict) -> dict:

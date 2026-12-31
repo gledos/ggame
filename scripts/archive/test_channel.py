@@ -83,10 +83,10 @@ class Channel(unittest.TestCase):
         self.assertEqual(page, b'<img src="/real.jpg" class="a" data-src="/real.jpg"><img src="/b.jpg" srcset="x 2x">')
 
     def test_lost_images_matter_only_when_images_were_used(self):
-        for uses, queued in (((), 1), (("文字", "图片"), 1), (("文字",), 0)):  # 没有标过的照旧列入
+        for uses, queued in (((), 1), (("text", "image"), 1), (("text",), 0)):  # 没有标过的照旧列入
             self.queue(source=self.source(ia="https://web.archive.org/web/1/x", lost="漏了图", uses=uses))
             self.assertEqual(len(channel_queue.every()), queued, uses)
-        self.queue(source=self.source(uses=("文字",)))  # 两种都没存成，只用文字也要发
+        self.queue(source=self.source(uses=("text",)))  # 两种都没存成，只用文字也要发
         self.assertEqual(len(channel_queue.every()), 1)
 
     def test_only_when_both_archives_failed(self):

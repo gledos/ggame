@@ -69,6 +69,7 @@ from archive_today import ArchiveMismatch, CaptchaNeeded, at_old_note, at_save  
 from download import comparable_url, fetch, log  # noqa: E402
 from judge import coverage, is_pdf, is_shell, looks_blocked, looks_gone, normalize, page_text, too_early  # noqa: E402
 import site_rules  # noqa: E402
+import uses  # noqa: E402
 import sites  # noqa: E402
 from sites import SiteRefused  # noqa: E402
 from metadata import clean_author, decode_html, fallback_title, guessed_from_domain, is_domain, is_site_itself, missing_fields, published_date, short_site, site_from_title, url_date
@@ -174,7 +175,7 @@ class Source:
     submitted: float = 0.0  # 这次新存的快照是什么时候提交的
     stale: str = ""  # 加了 --fresh，Internet Archive 给的却是以前的快照
     lost: str = ""  # 网络存档漏了图，写明是哪一边、几张
-    uses: tuple[str, ...] = ()  # 条目参考了文字、图片、视频、声音里的哪几种，空的是没有标过
+    uses: tuple[str, ...] = ()  # 条目参考了来源里的什么（见 uses.py），空的是没有标过
 
     @property
     def cited(self) -> str:
@@ -278,13 +279,6 @@ def guess_metadata(source: Source, qwen: Qwen | None) -> None:
     source.title = re.sub(r"\s+(?=[（《「〈])|(?<=[）》」〉])\s+", "", source.title.strip())
     if not source.title:
         source.title = fallback_title(source.url)
-
-
-def zotero_folder(page: Path, override: str | None) -> str:
-    if override:
-        return "ggame_mac/" + override.strip("/")
-    relative = page.resolve().relative_to((ROOT / "docs").resolve())
-    return "/".join(["ggame_mac", *relative.parent.parts, relative.stem])
 
 
 def save_to_zotero(source: Source, collection: str, accessed: str, publisher_default: str = "", fresh: bool = False) -> str:
@@ -588,9 +582,9 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
                       and reuse_snapshot(source, early[::-1][:3], qwen, f"快照早于 {since}，需要人工看一下；", ("ok", "uncertain"))):
         source.notes.append(f"Internet Archive 有早于 {since} 的旧快照，没有沿用；引用的是旧内容时请手动改用，最近的一份：{early[-1]}")
     if source.ia and source.snapshot[:5] != b"%PDF-":
-        missing, seen = lost_images(source.ia, source.snapshot, new=source.ia not in existing + early) if source.snapshot else (0, 0)
+        missing, seen = lost_images(source.ia, source.snapshot, new=source.ia not in existing + early, every="image" in source.uses) if source.snapshot else (0, 0)
         if missing:
-            source.lost = f"Internet Archive 漏了图：抽查 {seen} 张，缺 {missing} 张"
+            source.lost = f"Internet Archive 漏了图：查了 {seen} 张，缺 {missing} 张"
     if source.lost:
         source.notes.append(source.lost)
     if source.body and not source.plain and (missing := images.missing_in(source.body)):
@@ -605,7 +599,7 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
 def channel_step(source: Source, page: Path, skip_at: bool) -> None:
     """存成了就从频道待发清单里移走；两样都没存成，或者漏了图，就列入。标明没有参考图片的，漏了图也算存成。"""
     policy = footnote_mod.archive_policy(source.url)
-    if source.lost and (not source.uses or "图片" in source.uses):
+    if source.lost and uses.needs_images(source.uses):
         queue_for_channel(source, page)
     elif source.ia or source.at:
         channel_queue.drop(source.url)
@@ -629,13 +623,6 @@ def not_saved(source: Source, zotero_only: bool) -> str:
     return "、".join(lost) + f"（{source.url}）" if lost else ""
 
 
-def uses_argument(text: str) -> tuple[str, ...]:
-    try:
-        return zot.parse_uses(text)
-    except ValueError as error:
-        raise argparse.ArgumentTypeError(str(error)) from error
-
-
 def main() -> None:
     parser = argparse.ArgumentParser(description="存档一个脚注来源，存进 Zotero，并生成脚注。")
     parser.add_argument("url", help="来源的原网址")
@@ -647,7 +634,7 @@ def main() -> None:
     parser.add_argument("--site", default="", help="覆盖自动识别的网站名")
     parser.add_argument("--date", default="", help="覆盖自动识别的发布日期")
     parser.add_argument("--since", default="", metavar="日期", help="引的是这一天的内容，更早的快照不沿用（默认用 --date 或网页上的日期）")
-    parser.add_argument("--uses", type=uses_argument, default=(), metavar="文字,图片", help="条目参考了来源里的什么：文字、图片、视频、声音，几种用逗号隔开；在 Zotero 打上「参考……」标签")
+    parser.add_argument("--uses", type=uses.parse, default=(), metavar="text,image", help=uses.HELP + "；在 Zotero 打上「参考……」标签")
     parser.add_argument("--zotero-folder", help="Zotero 文件夹（ggame_mac 之下），默认按页面路径")
     parser.add_argument("--skip-at", action="store_true", help="不使用 archive.today")
     parser.add_argument("--fresh", action="store_true", help="不沿用旧快照，直接存新的（检测结果、首页等会变的网页）")
@@ -673,7 +660,7 @@ def main() -> None:
     qwen = Qwen({} if args.no_qwen else load_env("archive.env"))
     accessed = dt.date.today().isoformat()
 
-    main_source = Source(site_rules.open_url(args.url), args.title, args.author, args.site or site_rules.find(args.url).default_site, args.date, args.since)
+    main_source = Source(site_rules.open_url(args.url), args.title, args.author, args.site or site_rules.find(args.url).default_site, args.date, args.since, uses=args.uses)
     attachments = [Source(site_rules.open_url(u), title) for u, title in zip(args.attach, args.attach_title + [""] * len(args.attach))]
     try:
         if args.open_tab:
@@ -695,18 +682,16 @@ def main() -> None:
     finally:
         qwen.close()
 
-    folder = zotero_folder(args.page, args.zotero_folder)
+    folder = zot.page_folder(args.page, args.zotero_folder)
     if not args.no_zotero:
         with machine_lock("zotero"):
             footnote_mod.open_zotero()  # 前面可能排队很久，Zotero 中途关掉或崩溃了就再打开
             collection = zot.ensure_collection(folder)
             for source in [main_source, *attachments]:
                 source.key = save_to_zotero(source, collection, accessed, fresh=args.fresh)
-            main_source.uses = zot.set_uses(main_source.key, args.uses)
-        if not main_source.uses:
-            main_source.notes.append("没有标明参考了什么，用 uses.py 补上")
-        elif {"视频", "声音"} & set(main_source.uses):
-            main_source.notes.append("参考了视频或声音，确认文件本身存下来了，不只是网页")
+            main_source.uses = uses.mark(main_source.key, args.uses)
+        if not args.related and (note := uses.reminder(main_source.uses)):
+            main_source.notes.append(note)
         if not args.zotero_only:
             for source in [main_source, *attachments]:
                 channel_step(source, args.page, args.skip_at)
