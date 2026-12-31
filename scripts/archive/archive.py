@@ -174,6 +174,7 @@ class Source:
     submitted: float = 0.0  # 这次新存的快照是什么时候提交的
     stale: str = ""  # 加了 --fresh，Internet Archive 给的却是以前的快照
     lost: str = ""  # 网络存档漏了图，写明是哪一边、几张
+    uses: tuple[str, ...] = ()  # 条目参考了文字、图片、视频、声音里的哪几种，空的是没有标过
 
     @property
     def cited(self) -> str:
@@ -602,9 +603,9 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
 
 
 def channel_step(source: Source, page: Path, skip_at: bool) -> None:
-    """存成了就从频道待发清单里移走；两样都没存成，或者漏了图，就列入。"""
+    """存成了就从频道待发清单里移走；两样都没存成，或者漏了图，就列入。标明没有参考图片的，漏了图也算存成。"""
     policy = footnote_mod.archive_policy(source.url)
-    if source.lost:
+    if source.lost and (not source.uses or "图片" in source.uses):
         queue_for_channel(source, page)
     elif source.ia or source.at:
         channel_queue.drop(source.url)
@@ -628,6 +629,13 @@ def not_saved(source: Source, zotero_only: bool) -> str:
     return "、".join(lost) + f"（{source.url}）" if lost else ""
 
 
+def uses_argument(text: str) -> tuple[str, ...]:
+    try:
+        return zot.parse_uses(text)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError(str(error)) from error
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="存档一个脚注来源，存进 Zotero，并生成脚注。")
     parser.add_argument("url", help="来源的原网址")
@@ -639,6 +647,7 @@ def main() -> None:
     parser.add_argument("--site", default="", help="覆盖自动识别的网站名")
     parser.add_argument("--date", default="", help="覆盖自动识别的发布日期")
     parser.add_argument("--since", default="", metavar="日期", help="引的是这一天的内容，更早的快照不沿用（默认用 --date 或网页上的日期）")
+    parser.add_argument("--uses", type=uses_argument, default=(), metavar="文字,图片", help="条目参考了来源里的什么：文字、图片、视频、声音，几种用逗号隔开；在 Zotero 打上「参考……」标签")
     parser.add_argument("--zotero-folder", help="Zotero 文件夹（ggame_mac 之下），默认按页面路径")
     parser.add_argument("--skip-at", action="store_true", help="不使用 archive.today")
     parser.add_argument("--fresh", action="store_true", help="不沿用旧快照，直接存新的（检测结果、首页等会变的网页）")
@@ -693,6 +702,11 @@ def main() -> None:
             collection = zot.ensure_collection(folder)
             for source in [main_source, *attachments]:
                 source.key = save_to_zotero(source, collection, accessed, fresh=args.fresh)
+            main_source.uses = zot.set_uses(main_source.key, args.uses)
+        if not main_source.uses:
+            main_source.notes.append("没有标明参考了什么，用 uses.py 补上")
+        elif {"视频", "声音"} & set(main_source.uses):
+            main_source.notes.append("参考了视频或声音，确认文件本身存下来了，不只是网页")
         if not args.zotero_only:
             for source in [main_source, *attachments]:
                 channel_step(source, args.page, args.skip_at)
