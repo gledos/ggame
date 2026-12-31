@@ -881,18 +881,20 @@ article details.abstract:not(.inline) > summary + ul:last-child > li.gg-link-onl
     /* 遮罩比容器宽时，把已到头一侧的渐变移到可视区外。无溢出时两侧都在外面。 */
     @supports (animation-timeline: scroll(self x)) {
         .gg-table-natural .md-typeset__scrollwrap {
-            --fade: 1.6rem;
-            mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
-            mask-size: calc(100% + 2 * var(--fade)) 100%;
+            --gg-table-fade: 1.6rem;
+            mask-image: linear-gradient(to right, transparent, #000 var(--gg-table-fade), #000 calc(100% - var(--gg-table-fade)), transparent);
+            mask-size: calc(100% + 2 * var(--gg-table-fade)) 100%;
             mask-position: center;
             animation: gg-table-edges auto linear both;
             animation-timeline: scroll(self x);
+            /* 末帧提前到达，避免 Chrome 在最右端扩宽至无溢出时仍保留末帧。 */
+            animation-range-end: 101%;
         }
 
         @keyframes gg-table-edges {
-            from { mask-size: calc(100% + var(--fade)) 100%; mask-position: right; }
+            from { mask-size: calc(100% + var(--gg-table-fade)) 100%; mask-position: right; }
             6%, 94% { mask-size: 100% 100%; mask-position: center; }
-            to { mask-size: calc(100% + var(--fade)) 100%; mask-position: left; }
+            99%, to { mask-size: calc(100% + var(--gg-table-fade)) 100%; mask-position: left; }
         }
     }
 }
