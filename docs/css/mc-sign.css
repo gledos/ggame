@@ -25,3 +25,23 @@
 @media print {
     #sign-demo .gg-icon-btn { display: none; }
 }
+
+/* 两张截图的原图等宽，高度分别为 446 和 295，按比例分栏后图注对齐。 */
+.mc-sign-examples {
+    display: grid;
+    grid-template-columns: minmax(0, 295fr) minmax(0, 446fr);
+    gap: 1em;
+    margin: 1em auto;
+}
+.md-typeset .mc-sign-examples figure,
+.md-typeset .mc-sign-examples figure p { margin: 0; }
+.md-typeset .mc-sign-examples figcaption {
+    margin: .5em auto 0;
+    color: var(--gg-on-surface-variant);
+    font-size: var(--gg-font-body-m);
+    font-style: normal;
+    text-align: center;
+}
+@media (max-width: 40em) {
+    .mc-sign-examples { grid-template-columns: minmax(0, 1fr); }
+}

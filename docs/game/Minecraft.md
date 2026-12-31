@@ -352,39 +352,50 @@ iOS 大陆区和 Microsoft Store 大陆区都下架了国际版。
 
 ### 敏感词与反制
 
-据维基百科，网易版的房间名、用户名、聊天框、告示牌、激活码和旗帜都会过滤敏感词，只要出现敏感词，整段话就变成「\*\*\*」。[^wpzh]
-2020年5月，有作者发现「草」字也被屏蔽，于是聊天时打不出「草方块」。[^txt]
-
-玩家想出了各种绕过的办法：
-
-+   把物品放进铁砧改名，再放到展示框里，名字就会显示出来，不过只有手机版可用；[^txt]
-+   用 `/tellraw`、`/title` 等命令输出文字；[^txt]
-+   用方块搭出点阵文字；
-+   用「▛」「▟」这样的块元素字符拼出文字，例如 [utf-block-sign-art][]。
-
-| 展示框 | `/tellraw` 命令 |
-| :---: | :---: |
-| ![箱子放进展示框，上方浮现名字「食品箱」](https://media.gledos.science/ggame/game/Minecraft/item-frame.jxl){ width="320" data-footnote="txt" } | ![聊天栏里，普通发言变成星号，用命令输出的「草方块」正常显示](https://media.gledos.science/ggame/game/Minecraft/tellraw.jxl){ width="320" data-footnote="txt" } |
-
-[utf-block-sign-art]: https://github.com/kqakqakqa/utf-block-sign-art
-
-utf-block-sign-art 把 7 px 的 [寒蝉点阵字体][] 拆成 2 × 2 的小格，每格换成对应的块元素。
-这些字符过去用来绘制 [文本用户界面][TUI]。如果字体能让相邻的块元素无缝衔接，就能像下面这样，用四行字符在告示牌上拼出一个大字。[^art]
-
-<div id="sign-demo" data-pagefind-ignore>
-  <p>给存放草方块的箱子做标记，可以在第一块告示牌上拼出「草方」，在第二块上拼出「块」。比如「草」字上方有一组像素，只有右上角是空的，就用「▙」表示。</p>
-</div>
-
-[寒蝉点阵字体]: https://github.com/Warren2060/ChillBitmap_7px
-
-[TUI]: https://en.wikipedia.org/wiki/Text-based_user_interface
-
-### 「64」成为敏感词
+据维基百科，网易版会过滤房间名、用户名、聊天框、告示牌、激活码和旗帜里的敏感词。一旦出现敏感词，整段文字就会变成「\*\*\*」。[^wpzh]
+2020年5月，有作者发现「草」字也被屏蔽了，连「草方块」都没法在聊天里打出来。[^txt]
 
 2024年12月21日，有人在 [哔哩哔哩弹幕网](/website/哔哩哔哩弹幕网.md) 发布视频《不吐不快——冈易新增屏蔽词！我的世界从此再无64？》，说网易版新增了敏感词「64」。[^66348]
 视频很快被下架，发布者「米閣瑞芬」的账号也被封禁。[^03200]
+也有玩家说，早在 2018 年，「64」就已经是禁词。[^03200]
+{: id="64成为敏感词" }
+
 网友普遍认为，屏蔽这个数字与六四事件有关。64 恰好也是游戏里一格物品的最大数量，有人调侃是不是得改成 63 或 65。[^03200]
-也有玩家说，早在 2018年，「64」就已经是禁词。[^03200]
+
+聊天里打不出「草方块」，玩家就改用 `/tellraw`、`/title` 等命令来显示文字。[^txt]
+把物品放进铁砧改名，再放进展示框，物品名称就会浮现在上方，不过只有手机版可用。[^txt]
+
+<div class="mc-sign-examples" markdown="1">
+<figure markdown="1">
+
+![聊天栏里，普通发言变成星号，用命令输出的「草方块」正常显示](https://media.gledos.science/ggame/game/Minecraft/tellraw.jxl){ width="360" data-footnote="txt" }
+
+<figcaption markdown="1">用 `/tellraw` 显示「草方块」</figcaption>
+</figure>
+<figure markdown="1">
+
+![箱子放进展示框，上方浮现名字「食品箱」](https://media.gledos.science/ggame/game/Minecraft/item-frame.jxl){ width="544" data-footnote="txt" }
+
+<figcaption>展示框上方的「食品箱」</figcaption>
+</figure>
+</div>
+
+#### 用字符拼出文字
+
+玩家可以用方块搭出点阵文字。要给存放草方块的箱子做标记，也可以在告示牌上用「▛」「▟」这样的块元素字符拼出「草方块」。[^art]
+
+<div id="sign-demo" data-pagefind-ignore>
+  <p>第一块告示牌上写「草方」，第二块上写「块」。「草」字上方有一组像素，只有右上角是空的，就用「▙」表示。</p>
+</div>
+
+[utf-block-sign-art][] 就是这样拼字的工具。它先用 7 px 的 [寒蝉点阵字体][] 显示文字，再把每个字的 8 行像素分成 2 × 2 的小格。
+每格换成一个对应的块元素，四行字符就能拼出一个大字。[^art]
+
+这些块元素过去也用来绘制 [文本用户界面][TUI]（TUI）。只要字体能让相邻的块元素无缝衔接，它们就能拼成连续的图案。
+
+[utf-block-sign-art]: https://github.com/kqakqakqa/utf-block-sign-art
+[寒蝉点阵字体]: https://github.com/Warren2060/ChillBitmap_7px
+[TUI]: https://en.wikipedia.org/wiki/Text-based_user_interface
 
 ### 标志去掉英文
 
