@@ -1,7 +1,7 @@
 ---
 title: 群晖
 description: "台湾的知名 NAS 品牌。大陆先后下架 VPN Server 和 Synology Chat 套件（附群晖对 Chat 下架的回复），2020 年起大陆账号要绑定手机号。2022 年有用户发现，动态域名 myds.me 被广东电信污染到 127.0.0.1。"
-date: "2026-12-31T14:18:49"
+date: "2026-12-31T15:21:14"
 search_aliases: [Synology, 群暉, 群晖NAS, QuickConnect, myds.me]
 tags:
 - proxy
@@ -105,7 +105,7 @@ cloudsong 说这是「为了防上传过量」。跟帖里有人认为是公安�
 
 [^7279904426]: moffemoffe, 《[chat下架了吗？【群晖吧】](https://tieba.baidu.com/p/7279904426)》, 百度贴吧, 2021-03-29.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210714140652/https://tieba.baidu.com/p/7279904426)）
 
-[^780659]: iCong, 《[群晖 DSM 7.0 正式版要来了](https://www.v2ex.com/t/780659)》, V2EX, 2021-06-01.（参照 2026-12-30）
+[^780659]: iCong, 《[群晖 DSM 7.0 正式版要来了](https://www.v2ex.com/t/780659)》, V2EX, 2021-06-01.（参照 2026-12-30, [Telegram 转存](https://t.me/ggame_archive/51)）
 
 [^az3o8gd0]: 吉呈吉佑, 《[NAS 篇四：群晖 D(大)S(色)M(魔) 7.0 正式版发布了，它还带来了一款密码管理套件。](https://post.smzdm.com/p/az3o8gd0/)》, 什么值得买, 2021-06-30.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210714140646/https://post.smzdm.com/p/az3o8gd0/)）邮件见评论。
 

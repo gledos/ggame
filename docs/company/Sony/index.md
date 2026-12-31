@@ -2,7 +2,7 @@
 title: 索尼
 site_logo: custom/playstation-off
 description: "索尼 2021 年因把新品发布时间定在 7月7日 被罚款 100 万元；2023 年新浪微博账号被禁言一年，据报道是因为一张黑狗照片。条目还记录官媒的批评，以及索尼影业为进大陆删改《像素大战》等影片的经过。"
-date: "2026-12-31T15:02:40"
+date: "2026-12-31T15:21:14"
 search_aliases: [索尼, Sony, 索尼中国, 索尼影业, 邱少云, 待到山花烂漫时, 有尼更精彩, WI-1000XM2, 像素大战, 被解救的姜戈, 好莱坞往事]
 dateCreated: "2021-07-01T14:20:18"
 banner:
@@ -234,7 +234,7 @@ banner:
 
 [^lRyPx]: 来去之间, 「[攻击医护专家 //@孔二狗: @刘春 因为啥啊 它流程长吗？……](https://weibo.com/1111681197/MmTkxh7sn)」, 新浪微博, 2023-01-05.（参照 2023-01-05, [Archive Today](https://archive.is/lRyPx)）
 
-[^sthl3184611]: 《[攻擊專家學者 微博1120個賬號被禁言 包括曾辱罵港人的孔慶東](https://www.stheadline.com/realtime-china/3184611/)》, 星島頭條, 2023-01-05.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230104440/https://www.stheadline.com/realtime-china/3184611/)）
+[^sthl3184611]: 《[攻擊專家學者 微博1120個賬號被禁言 包括曾辱罵港人的孔慶東](https://www.stheadline.com/realtime-china/3184611/)》, 星島頭條, 2023-01-05.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230104440/https://www.stheadline.com/realtime-china/3184611/), [Telegram 转存](https://t.me/ggame_archive/53)）
 
 [^pandaily0105]: *[Sony China's Weibo Account Banned](https://pandaily.com/sony-chinas-weibo-account-banned)*, Pandaily, 2023-01-06.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20260410192403/https://pandaily.com/sony-chinas-weibo-account-banned)）
 

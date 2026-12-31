@@ -2,7 +2,7 @@
 title: "Xbox"
 site_logo: material/microsoft-xbox-controller-off
 description: "Xbox 是微软的游戏机。条目记录 Xbox 360 测试机用来追查泄密的隐藏序列号，Xbox 进入大陆的经过，国行主机的锁区和切换外服的方法，2020 年的国服实名认证，以及 2026 年主机重置后无法登录的情况。"
-date: "2026-12-31T14:51:54"
+date: "2026-12-31T15:21:14"
 banner:
   scene: full-xbox-region
 tags:
@@ -421,7 +421,7 @@ Xbox 社群里讨论此事的帖子也被删除，只剩下公告。[^51926][^jV
 
 [^45273]: UID:25323627, 《[自昨晚爆出后门之后，XSX官网也没货了](https://bbs.nga.cn/read.php?tid=26845273 "需登录 NGA 查看"){.login-required}》, NGA玩家社区, 2021-05-20.（参照 2026-12-29）
 
-[^57190]: ASCending, 「[These files have been discovered that……](https://twitter.com/as_cending/status/1395351760705757190)」, X, 2021-05-20.（参照 2026-12-29）附言：[续帖](https://twitter.com/as_cending/status/1395357828781461506)同日发布。
+[^57190]: ASCending, 「[These files have been discovered that……](https://twitter.com/as_cending/status/1395351760705757190)」, X, 2021-05-20.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/49)）附言：[续帖](https://twitter.com/as_cending/status/1395357828781461506)同日发布。
 
 [^25449]: 游戏早知道, 《[【国行在手 天下我有】游戏早知道国行Xbox Series X\|S Xbox One主机解锁外服完整方法说明及常见问题解答](https://www.yxzzd.com/25449.html)》, 游戏早知道, 2021-05-21.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20211103042116/https://www.yxzzd.com/25449.html)）
 
