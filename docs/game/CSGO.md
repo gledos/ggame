@@ -1,7 +1,7 @@
 ---
 title: CSGO
 description: "CSGO（反恐精英：全球攻势）由 Valve 开发、完美世界代理国服，页面记录了完美世界运营期间的和谐与反和谐、激流大行动和谐、箱子皮肤和谐、旗帜与音乐盒名称修改、趴地问题等多项内容调整。"
-date: "2026-12-26T19:32:09"
+date: "2026-12-31T22:32:30"
 tags:
 - steam
 search_aliases: [CS2, "CS:GO", Counter-Strike 2, 反恐精英2, 反恐精英：全球攻势]
@@ -32,6 +32,10 @@ dateCreated: "2021-09-28T23:09:13"
 
 > [!summary inline end]+ 反恐精英2
 >
+> ![CS2 标志，深色的 COUNTER STRIKE 字样和数字 2](https://media.gledos.science/ggame/game/csgo/cs2_logo.svg#only-light){ width="240" data-footnote="2logo" }
+> ![CS2 标志，白色的 COUNTER STRIKE 字样和数字 2](https://media.gledos.science/ggame/game/csgo/cs2_logo_white.svg#only-dark){ width="240" data-footnote="2logo" }
+> {: id="fnref:2logo" align=center }
+>
 > <div markdown=1 class="infobox">
 >
 > | 名称 | 反恐精英2<br>Counter-Strike 2<br>絕對武力2（台湾） |
@@ -57,6 +61,13 @@ CS:GO 在开发时，似乎有 [红卫兵][]（T 阵营）、[PLA][]（CT 阵营
 [PLA]: https://counterstrike.fandom.com/wiki/PLA
 [宪兵特勤队]: https://counterstrike.fandom.com/wiki/MPSSC
 
+| 红卫兵（男） | 红卫兵（女） | PLA（男） | PLA（女） |
+| :--: | :--: | :--: | :--: |
+| ![戴绿色军帽、系红领巾的男子，胸前挂着弹药包，脚穿凉鞋](https://media.gledos.science/ggame/game/csgo/红卫兵_男.jxl){ id="fnref:aries" width="140" data-footnote="aries" data-gg-regions="off" } | ![戴绿色军帽、系红领巾的女子，衣着和男版相同](https://media.gledos.science/ggame/game/csgo/红卫兵_女.jxl){ width="140" data-footnote="aries" } | ![穿数码迷彩背心和蓝色制服的男子，臂章是红底黄边](https://media.gledos.science/ggame/game/csgo/PLA_男.jxl){ id="fnref:PLA" width="140" data-footnote="PLA" data-gg-regions="off" } | ![穿数码迷彩背心和蓝色制服的女子，臂章是红底黄边](https://media.gledos.science/ggame/game/csgo/PLA_女.jxl){ width="140" data-footnote="PLA" } |
+
+2012年4月24日，Steam 论坛用户 En Ex 按文件名整理了 37 张设计图，说明它们都出自 Valve 和 HPE（Hidden Path Entertainment），
+其中红卫兵归在 T 阵营，PLA 归在 CT 阵营。他称自己不是最早发布的人，很多人早已见过这些图。[^67090]
+
 > [!note]+ 附言
 >
 > 毕竟标题是《反恐精英：全球攻势》，就需要寻找世界上各地的破坏与保卫的情况。
@@ -69,6 +80,12 @@ CS:GO 在开发时，似乎有 [红卫兵][]（T 阵营）、[PLA][]（CT 阵营
 
 虽然概念艺术设计中的红卫兵，服装像越南战争期间的援老越南志愿军的军服，但这个名字应该来自游戏数据挖掘出的文件名。
 只是 The Cutting Room Floor 没有注明，这些图片究竟源自什么地方，也许是泄漏文件？[^03001]
+
+[^aries]: *[Cultural Revolutionaries](https://counterstrike.fandom.com/wiki/Cultural_Revolutionaries)*, Counter-Strike Wiki.（参照 2026-12-31, [Internet Archive](https://web.archive.org/web/20261231143307/https://counterstrike.fandom.com/wiki/Cultural_Revolutionaries)）
+
+[^PLA]: *[PLA](https://counterstrike.fandom.com/wiki/PLA)*, Counter-Strike Wiki.（参照 2026-12-31, [Internet Archive](https://web.archive.org/web/20261231143332/https://counterstrike.fandom.com/wiki/PLA)）
+
+[^67090]: En Ex, *[Concept art: Getting to know who's who in terrorism/counter-terrorism (37 images)](http://forums.steampowered.com/forums/showthread.php?t=2667090)*, Steam Users' Forums, 2012-04-24.（参照 2026-12-31, [Internet Archive](https://web.archive.org/web/20151104100606/http://forums.steampowered.com/forums/showthread.php?t=2667090)）
 
 [^03001]: [Prerelease:Counter-Strike: Global Offensive](https://tcrf.net/Prerelease:Counter-Strike:_Global_Offensive), The Cutting Room Floor, 2024-06-21. ([Internet Archive](https://web.archive.org/web/20241223203001/https://tcrf.net/Prerelease:Counter-Strike:_Global_Offensive), 参照 2025-04-21).
 
@@ -425,3 +442,5 @@ CS:GO 在开发时，似乎有 [红卫兵][]（T 阵营）、[PLA][]（CT 阵营
 [^1c7d6]: 太宰雪, 《[CS2趴下BUG竟是经典复刻……？](https://www.bilibili.com/video/BV1Vp4y1c7d6/)》, 哔哩哔哩, 2023-09-29. (参照 2023-10-19).
 
 [^rike2]: *[Counter-Strike 2](https://en.wikipedia.org/wiki/Counter-Strike_2)*, Wikipedia, 2023-03-22.（参照 2026-12-26）
+
+[^2logo]: *[File:Counter-Strike 2 logo.svg](https://commons.wikimedia.org/wiki/File:Counter-Strike_2_logo.svg)*, Wikimedia Commons, 2025-06-24.（参照 2026-12-31）
