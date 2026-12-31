@@ -120,7 +120,7 @@ NPR 采访的研究者也提醒，不能断定是政府所为，但认为其中�
 
 [^24530]: 王亚秋, 《[中国打压社交媒体，剑指推特](https://www.hrw.org/zh-hans/news/2018/11/21/324530)》, 人权观察, 2018-11-21.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20211021061841/https://www.hrw.org/zh-hans/news/2018/11/21/324530)）
 
-[^rsary]: AFP, *[Twitter apologises after suspending accounts critical of China ahead of Tiananmen Massacre anniversary](https://www.hongkongfp.com/2019/06/03/twitter-apologises-suspending-accounts-critical-china-ahead-tiananmen-massacre-anniversary/)*, Hong Kong Free Press, 2019-06-03.（参照 2026-12-30）附言：无法保存到 Internet Archive。
+[^rsary]: AFP, *[Twitter apologises after suspending accounts critical of China ahead of Tiananmen Massacre anniversary](https://www.hongkongfp.com/2019/06/03/twitter-apologises-suspending-accounts-critical-china-ahead-tiananmen-massacre-anniversary/)*, Hong Kong Free Press, 2019-06-03.（参照 2026-12-30, [Telegram 转存](https://t.me/ggame_archive/160)）
 
 [^48634]: 黑絲小姊姊, 《[【情報】台灣的流行趨勢太前衛了吧](https://forum.gamer.com.tw/C.php?bsn=60076&snA=6748634)》, 巴哈姆特／場外休憩區, 2021-11-25.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20211128102850/https://forum.gamer.com.tw/C.php?bsn=60076&snA=6748634)）
 
@@ -144,6 +144,6 @@ NPR 采访的研究者也提醒，不能断定是政府所为，但认为其中�
 
 [^66686]: Leeing, 「[我是一个极力避免恩怨的人，所以推特上成天那些事儿我是不站队的……](https://mastodon.social/@Leeing/110264714255366686)」, Mastodon, 2023-04-26.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20230429055101/https://webcache.googleusercontent.com/search?q=cache:https://mastodon.social/@Leeing/110264714255366686)）附言：存档页要查看源码才能读到全文。
 
-[^46848]: 王局拍案, 「[各位关心王局的朋友，通报一个新近的进展……](https://twitter.com/wangjupaian/status/1650852422519246848)」, Twitter, 2023-04-25.（参照 2026-12-30）附言：无法保存到 Internet Archive。
+[^46848]: 王局拍案, 「[各位关心王局的朋友，通报一个新近的进展……](https://twitter.com/wangjupaian/status/1650852422519246848)」, Twitter, 2023-04-25.（参照 2026-12-30, [Telegram 转存](https://t.me/ggame_archive/111)）
 
-[^23360]: 王局拍案, 「[官宣：经过六天的努力，王局推特账号于东京时间今天凌晨一点左右正式解封……](https://twitter.com/wangjupaian/status/1651636272430223360)」, Twitter, 2023-04-28.（参照 2026-12-30）附言：无法保存到 Internet Archive。
+[^23360]: 王局拍案, 「[官宣：经过六天的努力，王局推特账号于东京时间今天凌晨一点左右正式解封……](https://twitter.com/wangjupaian/status/1651636272430223360)」, Twitter, 2023-04-28.（参照 2026-12-30, [Telegram 转存](https://t.me/ggame_archive/149)）

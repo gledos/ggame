@@ -251,19 +251,13 @@ class Saving(unittest.TestCase):
     def test_archive_link_is_added_next_to_the_channel_link(self):
         url, channel = "https://a.example/12345", "[Telegram 转存](https://t.me/ggame_archive/33)"
         snapshot = "[Internet Archive](https://web.archive.org/web/20261229132802/https://a.example/12345)"
-        old = f"[^12345]: 甲, 《[乙]({url})》, 丙.（参照 2026-12-29, {channel}）附言：无法保存到 Internet Archive 或 Archive Today。\n"
+        old = f"[^12345]: 甲, 《[乙]({url})》, 丙.（参照 2026-12-29, {channel}）\n"
         with tempfile.TemporaryDirectory() as folder:
             page = Path(folder) / "a.md"
             page.write_text(old, encoding="utf-8")
             for links in ([snapshot], [snapshot, channel]):
                 with patch.object(footnote, "fetch", return_value=({"url": url}, {}, [])), patch.object(footnote, "archive_links", return_value=links):
                     self.assertEqual(footnote.footnote("K", [], page), f"[^12345]: 甲, 《[乙]({url})》, 丙.（参照 2026-12-29, {snapshot}, {channel}）")
-
-        with tempfile.TemporaryDirectory() as folder:  # 只写了一种存不了的旧附言
-            page = Path(folder) / "a.md"
-            page.write_text(f"[^12345]: 《[乙]({url})》.（参照 2026-12-23）附言：无法保存到 Internet Archive。\n", encoding="utf-8")
-            with patch.object(footnote, "fetch", return_value=({"url": url}, {}, [])), patch.object(footnote, "archive_links", return_value=[snapshot]):
-                self.assertEqual(footnote.footnote("K", [], page), f"[^12345]: 《[乙]({url})》.（参照 2026-12-23, {snapshot}）")
 
     def test_short_labels_get_a_number_only_when_taken(self):
         self.assertEqual(footnote.choose_label("https://github.com/a/b/pull/409", {}), ("409", False))

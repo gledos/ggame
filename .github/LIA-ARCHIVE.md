@@ -101,7 +101,7 @@ uv run scripts/archive/archive.py 原网址 --page docs/路径/页面.md --open-
 
 ## 选择存档方式
 
-游戏发售日等只需核对出处的资料，可以加 `--zotero-only`。脚本仍会下载原文和附件，保存本地快照并生成脚注。它会跳过 Internet Archive 和 archive.today 的提交及旧快照查询，无需 Internet Archive 密钥。已有的存档链接仍会出现在脚注里。日后用 `footnote.py` 重新生成时也可加 `--zotero-only`，省略缺少网络存档的提示和附言。检查脚注时，注意区分报道发布日期和游戏发售日。
+游戏发售日等只需核对出处的资料，可以加 `--zotero-only`。脚本仍会下载原文和附件，保存本地快照并生成脚注。它会跳过 Internet Archive 和 archive.today 的提交及旧快照查询，无需 Internet Archive 密钥。已有的存档链接仍会出现在脚注里。日后用 `footnote.py` 重新生成时也可加 `--zotero-only`，省略缺少网络存档的提示。检查脚注时，注意区分报道发布日期和游戏发售日。
 
 ```sh
 uv run scripts/archive/archive.py 原网址 --page docs/game/Minecraft.md --zotero-only

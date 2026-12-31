@@ -353,9 +353,7 @@ def footnote(key: str, attach: list[str], page: Path | None, related: bool = Fal
 
                 added = re.sub(r"（(参照 [\d-]+)(?:, (\[Telegram[^\]]*\]\([^)]+\)))?）", fill, body, count=1)
                 if added != body:
-                    body = added if only_telegram(links) else added.replace("附言：无法保存到 Internet Archive 或 Archive Today。", "")
-                    if any("web.archive.org/web/" in link for link in links):
-                        body = body.replace("附言：无法保存到 Internet Archive。", "")
+                    body = added
                     warn(f"页面里已有脚注 [^{label}]，但没有存档链接；下面这行已补上，用它替换原来那行。")
                     return f"[^{label}]: {body}"
             warn(f"这个来源在页面里已有脚注 [^{label}]，请沿用，不要新建。")
@@ -383,10 +381,7 @@ def footnote(key: str, attach: list[str], page: Path | None, related: bool = Fal
         line += "附件：" + ("".join("<br>" + part for part in parts) if len(parts) > 1 else parts[0])
 
     if only_telegram(links) and not zotero_only:
-        status = archive_policy(url)
-        if set(status) == {"否"}:
-            line += "附言：无法保存到 Internet Archive 或 Archive Today。"
-        elif "可" in status:
+        if "可" in archive_policy(url):
             warn("这个来源还没有网络存档；存好后把地址作为链接附件加进 Zotero 条目，再重新生成。")
     return line
 
@@ -397,7 +392,7 @@ def main() -> None:
     parser.add_argument("--attach", nargs="*", default=[], metavar="KEY", help="网页附件对应的 Zotero 条目 KEY")
     parser.add_argument("--page", type=Path, help="脚注要放入的页面，用来检查标签是否重复")
     parser.add_argument("--related", action="store_true", help="生成「相关链接」提示框里的一行，而不是脚注")
-    parser.add_argument("--zotero-only", action="store_true", help="来源仅需存入 Zotero，省略缺少网络存档的提示和附言")
+    parser.add_argument("--zotero-only", action="store_true", help="来源仅需存入 Zotero，省略缺少网络存档的提示")
     parser.add_argument("--copy", action="store_true", help="在 macOS 上复制到剪贴板")
     args = parser.parse_args()
     open_zotero()

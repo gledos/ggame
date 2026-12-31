@@ -35,7 +35,7 @@ class Channel(unittest.TestCase):
         for name in ("LEDGER", "PREVIEWS", "PENDING"):
             self.enterContext(patch.object(telegram, name, self.folder / f"{name}.json"))
         self.page = self.folder / "页面.md"
-        self.page.write_text(f"正文[^a]\n\n[^a]: 甲, 《[题]({URL})》, 例子.（参照 2026-12-29）附言：无法保存到 Internet Archive 或 Archive Today。\n", encoding="utf-8")
+        self.page.write_text(f"正文[^a]\n\n[^a]: 甲, 《[题]({URL})》, 例子.（参照 2026-12-29）\n", encoding="utf-8")
 
     def source(self, body=HTML.encode(), kind="text/html", **values):
         return archive.Source(URL, "题", "甲", "例子", "2026-12-28", body=body, content_type=kind, key="KEY", **values)
@@ -116,7 +116,7 @@ class Channel(unittest.TestCase):
         post = self.send.call_args.args[1]
         self.assertEqual((post.title, post.author, [p.name for p in post.files]), ("题", "甲", ["题.html"]))
         self.link.assert_called_once_with("KEY", "Telegram 转存", "https://t.me/test/30")
-        self.assertIn("（参照 2026-12-29, [Telegram 转存](https://t.me/test/30)）附言：", self.page.read_text(encoding="utf-8"))
+        self.assertIn("（参照 2026-12-29, [Telegram 转存](https://t.me/test/30)）", self.page.read_text(encoding="utf-8"))
         self.assertEqual(channel_queue.every(), [])
 
     def test_interrupted_run_is_finished_without_sending_again(self):
@@ -159,12 +159,12 @@ class Channel(unittest.TestCase):
         self.assertIn("[Zotero](https://z.org/1), [Telegram 转存](https://t.me/test/1)）", self.page.read_text(encoding="utf-8"))
         self.assertEqual(self.page.read_text(encoding="utf-8").count("t.me/test/1"), 1)
 
-    def test_new_footnote_keeps_the_note(self):
+    def test_new_footnote_has_no_note(self):
         data = {"url": "https://weibo.com/1/A", "title": "题", "accessDate": "2026-12-29"}
         child = [{"title": "Telegram 转存", "linkMode": "linked_url", "url": "https://t.me/test/1"}]
         with patch.object(footnote, "fetch", return_value=(data, {}, child)):
             line = footnote.footnote("KEY", [], None)
-        self.assertTrue(line.endswith("（参照 2026-12-29, [Telegram 转存](https://t.me/test/1)）附言：无法保存到 Internet Archive 或 Archive Today。"), line)
+        self.assertTrue(line.endswith("（参照 2026-12-29, [Telegram 转存](https://t.me/test/1)）"), line)
 
 
 class Refused(unittest.TestCase):

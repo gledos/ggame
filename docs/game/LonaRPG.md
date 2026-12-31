@@ -143,6 +143,6 @@ LonaRPG 是 eccma417 制作的成人角色扮演游戏，强调硬核生存和�
 
 [^pol]: 这里的「政治不正确」，指的是大陆语境下的「政治不正确」，而不是美国的。
 
-[^80993]: realEmperorPooh, 「[破解（盗版）并加料……](https://twitter.com/realEmperorPooh/status/1400102023085780993)」, Twitter, 2021-06-02.（参照 2026-12-22）附言：无法保存到 Internet Archive 或 Archive Today。
+[^80993]: realEmperorPooh, 「[破解（盗版）并加料……](https://twitter.com/realEmperorPooh/status/1400102023085780993)」, Twitter, 2021-06-02.（参照 2026-12-22）
 
 [^rpgblue]: chd114, 《[关于lonaRPG的脚本加密问题](https://rpg.blue/thread-487851-1-1.html)》, Project1, 2021-11-23.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20261222045647/https://rpg.blue/thread-487851-1-1.html)）

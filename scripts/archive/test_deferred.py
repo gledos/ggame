@@ -28,7 +28,7 @@ title: "友加"
 
 > +   作者, 《[丙](https://c.org/)》, 站.（参照 2026-12-29）
 
-[^x1]: 改过的作者, 《[甲](https://a.org/x_(1))》, 站.（参照 2026-12-29）附言：无法保存到 Internet Archive 或 Archive Today。
+[^x1]: 改过的作者, 《[甲](https://a.org/x_(1))》, 站.（参照 2026-12-29）
 
 [^logo]: 《[甲](https://a.org/x_(1))》, 站.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/1)）
 

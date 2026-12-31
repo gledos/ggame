@@ -96,7 +96,7 @@ Niconico 英文站在 Facebook 上说，来自大陆的用户激增，英文站�
 
 [^03]: 《[マリオ系一斉削除事件とは (マリオケイイッセイサクジョジケンとは) [単語記事]](https://dic.nicovideo.jp/id/3880095)》, ニコニコ大百科, 2019-12-08. (参照 2022-08-01).
 
-[^giga]: 「[任天堂の著作権を侵害するとこのような『警告書』が送られてくるらしい](https://gigazine.net/news/20081017_nintendo_keikoku/)」, GIGAZINE, 2008-10-17.（参照 2026-12-23）附言：未能保存到 Internet Archive。
+[^giga]: 「[任天堂の著作権を侵害するとこのような『警告書』が送られてくるらしい](https://gigazine.net/news/20081017_nintendo_keikoku/)」, GIGAZINE, 2008-10-17.（参照 2026-12-23）
 
 [^term_patch]: 「[パッチ - ゲーム用語集](http://emu.web-g-p.com/info/term/term_patch.html)」, エミュレータ情報局.（参照 2026-12-23, [Internet Archive](https://web.archive.org/web/20210302110839/http://emu.web-g-p.com/info/term/term_patch.html)）
 

@@ -156,9 +156,6 @@ def fill(page: Path, label: str, footnote: str, links: list[str]) -> str:
             return ALREADY
         at = accessed.start(1)
         line = line[:at] + "".join(f", {link}" for link in links) + line[at:]
-        line = line.replace("附言：无法保存到 Internet Archive 或 Archive Today。", "")
-        if any(link.startswith("[Internet Archive]") for link in links):
-            line = line.replace("附言：无法保存到 Internet Archive。", "")
         lines[number] = line
         page.write_text("\n".join(lines), encoding="utf-8")
         return FILLED

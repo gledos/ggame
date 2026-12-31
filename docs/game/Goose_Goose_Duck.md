@@ -188,7 +188,7 @@ YouTube 频道「冲浪之音」从 1月12日 起发布了多段直播间被炸�
 
 [^tOpPG]: 新闻公告, 《[鹅鸭杀1月15日直播规范](https://link.bilibili.com/p/eden/news#/newsdetail?id=3276)》, 哔哩哔哩直播, 2023-01-15.（参照 2026-12-22, [Archive Today](https://archive.today/2023.01.15-071121/https://link.bilibili.com/p/eden/news%23/newsdetail?id=3276 "https://archive.today/tOpPG")）
 
-[^ca]: 《[鹅鸭杀直播申请](https://www.bilibili.com/blackboard/activity-J1RYHts5of.html "需登录哔哩哔哩查看"){.login-required}》, 哔哩哔哩.（参照 2023-01-15）附言：需要登录，无法存档。
+[^ca]: 《[鹅鸭杀直播申请](https://www.bilibili.com/blackboard/activity-J1RYHts5of.html "需登录哔哩哔哩查看"){.login-required}》, 哔哩哔哩.（参照 2023-01-15）
 
 [^6900707]: 芋仔, 《[連3天60萬上線！Steam當紅〈鵝鴨殺〉遭攻擊關服維護 開發商：對方後台很硬](https://game.udn.com/game/story/122089/6900707)》, udn遊戲角落, 2023-01-10.（参照 2026-12-22, [Internet Archive](https://web.archive.org/web/20230110092322/https://game.udn.com/game/story/122089/6900707)）
 

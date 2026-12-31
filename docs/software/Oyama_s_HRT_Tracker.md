@@ -159,4 +159,4 @@ Kira HRT Tracker 的界面和思路分叉自 Oyama's HRT Tracker，可以导入�
 
 [^logo]: SmirnovaOyama, 「[SmirnovaOyama/Oyama-s-HRT-Tracker](https://github.com/SmirnovaOyama/Oyama-s-HRT-Tracker/blob/main/src-tauri/icons/icon.png)」的应用图标, GitHub.（参照 2026-12-29）
 
-[^31977]: Oyama Health 🧬, 「[Oyama's HRT Tracker 与 Oyama Journal 网站停止运营公告 因不可抗力因素，Oyama'……](https://x.com/Oyama_Health/status/2138129954135031977)」, X, 2026-12-30.（参照 2026-12-31）附言：无法保存到 Internet Archive 或 Archive Today。
+[^31977]: Oyama Health 🧬, 「[Oyama's HRT Tracker 与 Oyama Journal 网站停止运营公告 因不可抗力因素，Oyama'……](https://x.com/Oyama_Health/status/2138129954135031977)」, X, 2026-12-30.（参照 2026-12-31, [Telegram 转存](https://t.me/ggame_archive/113)）
