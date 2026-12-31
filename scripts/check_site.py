@@ -8,6 +8,8 @@ from pathlib import Path
 import html
 import json
 import re
+import subprocess
+import unicodedata
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
@@ -94,6 +96,20 @@ class SideNav(HTMLParser):
     def handle_data(self, data):
         if self.title:
             self.title[1].append(data)
+
+
+SAFE_NAME = re.compile(r"(?![-.])[\w.-]+")
+OLD_NAMES = ROOT / "scripts/old_filenames.txt"
+
+
+def check_names(paths, old, errors):
+    """文件名会用在命令行、Markdown 链接、网址和存档里，新文件只用安全的字符。以 . 开头的是设置文件，不查。"""
+    for path in sorted(unicodedata.normalize("NFC", path) for path in paths):
+        parts = path.split("/")
+        if path in old or parts[-1].startswith("."):
+            continue
+        if bad := [part for part in parts if not SAFE_NAME.fullmatch(part)]:
+            errors.append(f"docs/{path}：「{bad[0]}」里有不能用的符号。文件和文件夹名只用文字、数字、_、-、.，不以 - 或 . 开头，其它符号换成 _；见 docs/mkdocs/新建页面.md 的「标题和文件名」。")
 
 
 # 排成时间线的格子以 <ol> 开头。还以这些写法开头的，就是写错后原样显示出来的
@@ -236,6 +252,10 @@ def main():
         if description in descriptions:
             errors.append(f"{rel}：description 和 {descriptions[description]} 的完全相同。每页的摘要要不同，写出本页独有的内容。")
         descriptions[description] = rel
+    files = subprocess.run(["git", "-c", "core.quotepath=off", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                           cwd=ROOT / "docs", check=True, capture_output=True, encoding="utf-8").stdout.split("\0")
+    check_names([f for f in files if f and (ROOT / "docs" / f).is_file()], set(OLD_NAMES.read_text(encoding="utf-8").splitlines()), errors)
+
     stray = [f.relative_to(ROOT).as_posix() for folder in ("docs/src", "docs/assets/search")
              for f in sorted((ROOT / folder).rglob("*"))
              if f.is_file() and f.name != ".DS_Store" and "[HD]" not in f.parts]
