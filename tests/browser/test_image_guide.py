@@ -83,12 +83,26 @@ def scenario(browser, base, mode):
             slider.evaluate("s=>s.slide(95-s.value)")
             expect(page.locator("#ggv .spot.on")).to_have_count(0)
             expect(page.locator("#ggv .spot.on")).to_have_count(2, timeout=4000)
-            for effect in ("still", "off", "pulse"):
+            banner = page.locator("#ggv .note.md-dialog--active")
+            marks = page.locator("#ggv .spot.on")
+            expect(hint).to_have_attribute("aria-pressed", "true")
+            for motion, text, animation in (
+                ("reduce", "变化提示已开启（已减少动效）", "none"),
+                ("no-preference", "变化提示已开启（呼吸高亮）", "ggv-spot"),
+            ):
+                page.emulate_media(reduced_motion=motion)
                 hint.click()
-                expect(hint).to_have_attribute("data-effect", effect)
-                expect(page.locator("#ggv .spot.on")).to_have_count(
-                    0 if effect == "off" else 2
-                )
+                expect(hint).to_have_attribute("aria-pressed", "false")
+                expect(banner).to_have_text("变化提示已关闭")
+                expect(marks).to_have_count(0)
+                if motion == "reduce":
+                    expect(banner).to_have_count(0, timeout=5500)
+                    expect(marks).to_have_count(0)
+                hint.click()
+                expect(hint).to_have_attribute("aria-pressed", "true")
+                expect(banner).to_have_text(text)
+                expect(marks).to_have_count(2)
+                expect(marks.first).to_have_css("animation-name", animation)
             page.get_by_role("button", name="并排", exact=True).click()
             expect(page.locator("#ggv .spot")).to_have_count(0)
     page.keyboard.press("Escape")

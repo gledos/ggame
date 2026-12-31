@@ -311,7 +311,7 @@
   }
   // ── 引导：两张图差在哪（对齐后算出最多三块）。圈住大半张图的等于没说，不要 ──
   const spots = new WeakMap();
-  let hand, toured, endGuide, effect = "pulse";
+  let hand, toured, endGuide, hintsEnabled = true;
   // 编辑者按图一原图填写至多三个矩形。裁切后只显示共同画面内的部分。
   function manualRegions(value, [l, t, r, b]) {
     if (!value) return null;
@@ -371,14 +371,11 @@
       endGuide = null;
     };
     const mark = on => {
-      for (const m of marks) {
-        m.classList.toggle("on", effect !== "off" && (on || effect === "still"));
-        m.classList.toggle("pulse", effect === "pulse");
-      }
+      for (const m of marks) m.classList.toggle("on", hintsEnabled && on);
     };
     const rest = () => {
       clearTimeout(timer);
-      if (effect !== "pulse" || held || document.hidden || frame || !alive()) return;
+      if (!hintsEnabled || held || document.hidden || frame || !alive()) return;
       timer = setTimeout(() => {
         const v = s.value / 100;
         if (alive() && !held && !list.some(b => v >= b.x0 - .01 && v <= b.x1 + .01)) mark(true);
@@ -392,20 +389,18 @@
     };
     const button = dlg.querySelector('[data-k="hint"]');
     const label = () => {
-      const title = {pulse:still.matches ? "静态提醒" : "呼吸高亮",still:"常亮",off:"关闭"}[effect];
-      button.title = "变化提示（" + title + "），点击切换为" + (effect==="pulse" ? "常亮" : effect==="still" ? "关闭" : "自动提醒");
-      button.setAttribute("aria-label", button.title);
-      button.dataset.effect = effect;
-      return title;
+      button.title = hintsEnabled ? "关闭变化提示" : "开启变化提示";
+      button.setAttribute("aria-pressed", String(hintsEnabled));
     };
     button.hidden = false;
     label();
     button.onclick = () => {
-      effect = {pulse:"still",still:"off",off:"pulse"}[effect];
+      hintsEnabled = !hintsEnabled;
       stop();
-      const title = label();
+      label();
       mark(true);
-      dlg.querySelector(".live").textContent = "变化提示已切换为" + title;
+      say(!hintsEnabled ? "变化提示已关闭" :
+        still.matches ? "变化提示已开启（已减少动效）" : "变化提示已开启（呼吸高亮）");
     };
     const up = () => {
       if (!held) return;
@@ -416,7 +411,7 @@
     for (const n of ["pointerup","pointercancel","blur"]) addEventListener(n, up, {signal});
     s.addEventListener("slide", () => { if (!frame) stop(); }, {signal});
     dlg.addEventListener("keydown", () => { if (frame) stop(); }, {signal, capture:true});
-    still.addEventListener("change", () => { stop(); label(); }, {signal});
+    still.addEventListener("change", stop, {signal});
     document.addEventListener("visibilitychange", () => document.hidden ? stop() : rest(), {signal});
     rest();
     const to = v => s.slide(v - s.value), // 库自带的方法，直接到位，没有过渡，右边那张也跟着
@@ -425,7 +420,7 @@
       lo = Math.max(1, Math.min(b.x0 * 100 - 2, mid - 7)),
       hi = Math.min(99, Math.max(b.x1 * 100 + 2, mid + 7));
     if (toured === g || document.hidden) return mark(false); // 包括计算尚未完成时的手动接管
-    if (effect === "off") return;
+    if (!hintsEnabled) return;
     toured = g;
     if (still.matches) { to(mid); mark(true); return; }
     const near = Math.abs(s.value - lo) < Math.abs(s.value - hi),

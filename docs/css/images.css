@@ -157,11 +157,10 @@ html:has(#ggv[open]) { overflow:hidden; scrollbar-gutter:stable; }
 #ggv .glow.right { clip-path:inset(0 0 0 calc(var(--at, 50%) + 1px)); }
 #ggv:not(.bye,.fly) .spot.on { opacity:.85; }
 #ggv .bar button[hidden] { display:none; }
-#ggv .bar button[data-effect=pulse] { --gg-fill:#d0bcfe; color:#37265d; }
-#ggv .bar button[data-effect=still] { --gg-fill:#cff991; color:#213600; }
-#ggv .bar button[data-effect=off] svg { fill:none; stroke:currentColor; stroke-width:1.5; }
+#ggv .bar button[data-k=hint][aria-pressed=true] { --gg-fill:#d0bcfe; color:#37265d; }
+#ggv .bar button[data-k=hint][aria-pressed=false] svg { fill:none; stroke:currentColor; stroke-width:1.5; }
 @media (prefers-reduced-motion:no-preference) {
-  #ggv:not(.bye,.fly) .spot.on.pulse { animation:ggv-spot 1.65s ease-in-out 3 forwards; }
+  #ggv:not(.bye,.fly) .spot.on { animation:ggv-spot 1.65s ease-in-out 3 forwards; }
 }
 @keyframes ggv-spot { 0%,100% { opacity:0; } 50% { opacity:1; } }
 /* 图很矮时，「修改前」「修改后」放到图的上方，不压住内容 */
