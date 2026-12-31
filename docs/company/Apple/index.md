@@ -1,11 +1,12 @@
 ---
 title: Apple
 description: "苹果在大陆不提供 FaceTime 音频等功能，隐藏中华民国国旗 emoji，iCloud 由云上贵州运营，Safari 使用腾讯安全浏览。2024 年起，部分地区无法激活 FaceTime 和 iMessage。"
-date: "2026-12-31T14:18:49"
+date: "2026-12-31T14:39:32"
 banner:
   scene: full-apple
 tags:
 - apple
+- 关键词
 - proxy
 - roc_flag
 search_aliases: [苹果]
@@ -45,10 +46,7 @@ dateCreated: "2022-08-03T09:18:38"
 > [App Store](App_Store.md)、
 > [AirDrop](AirDrop.md)、
 > [苹果地图](苹果地图.md)、
-> [指南针](指南针.md)、
-> [Apple Watch](Apple_Watch.md)、
-> [激光镌刻服务](激光镌刻服务.md)、
-> [为万物，齐创造 系列活动](为万物，齐创造_系列活动.md)。
+> [Apple Watch](Apple_Watch.md)。
 
 ## 在大陆不支持的服务
 
@@ -71,7 +69,7 @@ dateCreated: "2022-08-03T09:18:38"
 > 11. Apple 钱包：Apple Card
 > 12. Apple Books
 > 13. App Store：大陆版AppStore有相当多App不提供订购与下载
-> 14. [指南针](指南针.md)：经纬、海拔 **iOS 15.1正式版及其以后版本** 据 [@JasonCai](https://www.zhihu.com/people/ce48983a6c29fe447e5fb45f2e6cb1cb) 提供资讯不仅是大陆版iPhone不能用，任何版本的iPhone任何国家的sim卡只要在中国大陆境内接入通讯基站，均不显示经纬度。
+> 14. [指南针](#指南针)：经纬、海拔 **iOS 15.1正式版及其以后版本** 据 [@JasonCai](https://www.zhihu.com/people/ce48983a6c29fe447e5fb45f2e6cb1cb) 提供资讯不仅是大陆版iPhone不能用，任何版本的iPhone任何国家的sim卡只要在中国大陆境内接入通讯基站，均不显示经纬度。
 > 15. 健康：下载健康记录到 iPhone
 > 16. 健康：与医疗服务提供者共享“健康”App 数据
 > 17. 健康：器官捐赠
@@ -299,7 +297,6 @@ iBooks 是苹果的电子书 App，在部分地区，可以在 iBooks 商店购�
 其他地区销售的设备没有这个提示，只能设置 App 能否使用蜂窝数据。[^35720]
 大陆版还可以控制 Wi-Fi 网络连接，精度更高，但苹果公司缺少对此功能的重视程度，所以此功能的 Bug 不少。
 
-尚不明确苹果增加这项功能的原因。
 少数派的作者 Yvesss 认为，这是苹果响应规定的体现：据他了解，这项功能与工业和信息化部 2015 年底起草的《移动智能终端应用软件（APP）预置和分发管理暂行规定》有关，其中要求，未经明示且经用户同意，不得擅自收集使用用户个人信息、强制开启应用软件。[^35720]
 这份规定后来在 2016年12月16日 正式印发，写明「未经明示且经用户同意，不得实施收集使用用户个人信息、开启应用软件、捆绑推广其他应用软件等侵害用户合法权益或危害网络安全的行为」。[^82761][^17517]
 
@@ -334,7 +331,7 @@ iBooks 是苹果的电子书 App，在部分地区，可以在 iBooks 商店购�
 <!-- dateCreated: "2021-07-15T12:51:31" -->
 
 2017年9月 发布的 iPhone 8 和 iPhone X，背面不再有「Designed by Apple in California」（加利福尼亚州苹果公司设计）这句话。[^64240]
-苹果没有说明原因，无法验证具体的原因。
+无法验证具体的原因。
 
 《纽约时报》在 2021年5月17日 报道说，苹果在中国设立研发中心后，为新来的中国工程师和设计师开会，播放了以这句话结尾的视频，在场的中国员工非常愤怒，下一代 iPhone 就去掉了这句话。
 员工愤怒的说法来自当时在苹果工作的 Doug Guthrie 和另一名在场的人。[^00722]
@@ -464,6 +461,74 @@ Apple News 是苹果设备自带的新闻聚合 App，只在美国、英国、�
 2022年12月7日，苹果公司宣布放弃检测 iCloud 照片的计划，这项功能从未上线。[^mr1207]
 2023年8月，苹果负责用户隐私和儿童安全的主管 Erik Neuenschwander 解释说，扫描某一类内容会为大规模监控打开大门。[^mr0901]
 
+## 激光镌刻服务 {: data-search-aliases="镌刻, AirTag, Engraving" }
+
+<!-- dateCreated: "2022-06-10T15:53:57" -->
+
+> [!summary inline end]+ 激光镌刻服务
+>
+> <div markdown=1 class="infobox">
+>
+> | 名称 | 激光镌刻服务 |
+> | --- | --- |
+> | 提供者 | Apple |
+> | 类型 | 产品定制服务 |
+> | 适用产品 | AirPods、AirTag、iPad、Apple Pencil Pro、Apple Pencil（第二代）[^twrap] |
+> | 费用 | 免费[^twrap] |
+> | 官网 | [定制镌刻和个性化服务](https://www.apple.com.cn/shop/engraving-and-gift-wrap) |
+> | 大陆状态 | 提供，过滤敏感词[^rtag] |
+>
+> </div>
+
+在苹果公司官网购买 iPad、AirTag 等产品时，可以免费镌刻自己输入的文字、数字和表情符号，[^twrap] 比如刻在 iPad 和 AirTag 的背面。
+
+### 大陆官网的敏感词 { #敏感词以及过滤系统 }
+
+2014年2月7日，《洛杉矶时报》报道，在苹果公司的大陆官网为 iPad 输入达赖喇嘛的中文名，会提示镌刻文字不合适，「西藏独立」「新疆独立」「台湾独立」也是如此，「美国独立」则可以通过。
+有顾客在天涯社区抱怨，自己无法镌刻一句称钓鱼岛历来是中国领土的话。单独输入「钓鱼岛」也会被拒绝，苹果公司的客服建议改用拼音。
+另一名客服在被问到禁用词时称，某个政府部门不允许镌刻。苹果公司发言人则说，公司在世界各地都遵守当地的法律和要求。[^story]
+
+2018年11月2日，Hong Kong Free Press 报道，部分国家领导人的中文姓名，在苹果公司的大陆官网和中文版香港官网都不能镌刻。报道还提到，刘晓波妻子刘霞的名字和「法轮功」也被拒绝。
+因为「操」字被当作脏话，「曹操」和「體操」也不能镌刻，这类误伤见 [斯肯索普问题](../../theme/斯肯索普问题.md)。[^sites]
+
+2021年4月30日，中国数字时代报道，大陆官网的 AirTag 镌刻同样有敏感词过滤，网友测试出的词包括「武汉肺炎」「六四」「五大诉求」。[^665481]
+
+2026年12月，在大陆官网为 AirTag 镌刻「8964」或「人权」，会提示「请重新提交你的镌刻信息」，「8965」和「你好」可以通过。[^rtag]
+
+> [!info]+ 大陆官网拒绝镌刻「8964」
+>
+> ![AirTag 的镌刻界面，输入框里是「8964」，下方红字提示「请重新提交你的镌刻信息。镌刻字母缩写、幸运数字和喜爱的表情符号，刻出你的十足个性。」](https://media.gledos.science/ggame/company/Apple/激光镌刻服务/rejected.jxl){ width="560" data-footnote="rtag" }
+
+### 香港和台湾的敏感词
+
+2020 年，香港一名化名「Mr. Chen」的顾客称，自己想在苹果产品上镌刻「liberate HKERS」，网页没有拦截，之后却有苹果公司的员工来电，说上级没有批准。
+这名顾客说，苹果公司不愿意用电邮沟通，是因为不想留下白纸黑字。[^edaaoa]
+
+2021年8月18日，多伦多大学公民实验室公布了对六个国家和地区的苹果官网的测试，测试在 5月～6月 进行，共找到 1105 条过滤规则，包括脏话、色情和政治等内容，其中大陆有 1045 条。[^edaaoa]
+公民实验室没有发现日本、加拿大和美国的官网过滤政治内容。[^edaaoa]
+原本不同地区的敏感词也不同，但大陆的政治审查有一部分渗入了香港和台湾。[^24572][^edaaoa]
+公民实验室认为，香港的过滤有许多超出了苹果公司的法律义务，在台湾则找不到法律依据。[^edaaoa] 这三地的政治敏感词数量如下：
+
+| 地区 | 政治敏感词 | 例子 |
+| --- | --- | --- |
+| 大陆 | 458 个 | 人权、五大诉求、武漢肺炎 |
+| 香港 | 其中 174 个 | 艾未未、新聞自由、雙普選 |
+| 台湾 | 其中 29 个 | 毛主席、法輪功 |
+
+台湾的中文规则全部包含在香港的规则里，香港的又全部包含在大陆的规则里。公民实验室认为，香港和台湾的词表更可能是从大陆的词表删减而来。
+公民实验室还认为，苹果公司的词表里，许多词似乎是从别处照搬来的，苹果公司并不完全清楚自己过滤了什么：
+大陆的词表里有十个姓「张」或「章」的人名，大多看不出政治含义，新浪Show 的词表里也有；还有 2005 年就停止运营的网站「SNK.NI8.NET」，网易一款游戏的词表里也有。[^edaaoa]
+
+不同地区的官网支持的文字也不同，通常与当地使用的语言一致：台湾不支持部分简体字，美国不支持汉字，大陆不支持韩文。[^edaaoa]
+
+报告公布前一天，苹果公司回信给公民实验室，称镌刻请求按地区处理，没有全球统一的词表，由团队根据当地的法律，以及团队对文化敏感之处的判断来决定，很大程度上依靠人工整理。
+团队会参考多种来源的信息，但没有第三方或政府机构参与。[^72021]
+
+2022年3月22日，公民实验室公布 2月 下旬的复测结果：台湾官网的政治敏感词已经取消，香港官网依旧过滤「信仰自由」「新聞自由」「真普選」等词。[^gkong]
+
+2026年12月，香港官网的 AirTag 不能镌刻「新聞自由」「法輪功」「國務院」「軍委」和「宗教」，「真普選」和「8964」可以通过。
+在台湾官网输入「法輪功」和「軍委」，网页没有拒绝。[^rtag]
+
 ## iCloud 专用代理不在大陆提供 { #private-relay-功能在部分地区受限 }
 
 2021年6月7日，苹果在开发者大会上公布 <ruby>iCloud 专用代理<rp>(</rp><rt>iCloud Private Relay</rt><rp>)</rp></ruby>。[^cnbc21]
@@ -475,6 +540,133 @@ CNBC 说，它有点像 VPN，严格说不是 VPN，但作用类似。[^cnbc21]
 2021年6月7日 公布时，苹果说由于监管原因，这项功能不在中国提供。没有提供的还有白俄罗斯、哥伦比亚、埃及、哈萨克斯坦、沙特、南非、土库曼斯坦、乌干达和菲律宾。[^67988][^DK07J]
 2021年6月8日，V2EX 的用户在测试版里打开这项功能，dadachen1997 用美区 Apple ID，看到的是「中国不支持转接代理」；wofave 和 bazingarick7 把系统地区设为美国，看到的却是美国不支持。[^782064]
 截至 2026年12月，苹果功能可用性页面的「iCloud：专用代理」一项仍没有中国大陆。[^feature]
+
+## 指南针 {: data-search-aliases="Compass, 经纬度, 海拔" }
+
+<!-- dateCreated: "2021-10-27T22:23:34" -->
+
+> [!summary inline end]+ 指南针
+>
+> ![指南针的应用图标，黑色刻度盘上有红色的指北箭头](https://media.gledos.science/ggame/company/Apple/指南针/logo.jxl){ id="fnref:compass" width="120" data-footnote="compass" }
+> {: align=center }
+>
+> <div markdown=1 class="infobox">
+>
+> | 名称 | 指南针<br>*Compass* |
+> | --- | --- |
+> | 开发者 | Apple |
+> | 平台 | iOS、watchOS |
+> | 首次发布 | 2009-06（iPhone 3GS）[^onYet]<br>2019-09（Apple Watch Series 5）[^ries5] |
+> | 类型 | 系统自带应用 |
+> | 大陆状态 | 不显示坐标，部分设备不显示海拔[^85008] |
+>
+> </div>
+
+「指南针」是苹果 iPhone 和 [Apple Watch](Apple_Watch.md) 自带的应用，显示设备朝向、所在位置的坐标和海拔。[^b663i][^watch]
+
+### iPhone 不再显示坐标和海拔 { #移除查看坐标和海拔功能 }
+
+2021年10月26日，iOS 15.1 正式版推送后，V2EX 用户 imTerry 发现「指南针」不再显示坐标和海拔：
+
+> [!quote]+ iOS15.1 的「指南针」疑似关闭了中国大陆用户查看坐标和海拔的功能[^810587]
+>
+> 今天推送的 iOS15.1 正式版升级后会发现「指南针」下方不再显示「位置坐标和海拔高度」的信息。
+>
+> 但是当我打开飞行模式，使用全局代理后，「位置坐标和海拔高度」便恢复显示了。
+>
+> 目前，Apple Watch 上的指南针仍可正常显示。
+>
+> 另外，此前 iOS 版本的指南针坐标其实是真实坐标，不是火星坐标，不知道是不是因为政策原因关掉了。希望是个 bug…
+
+回复里，有人用美版 iPhone 登录美区账号，也不显示坐标；一名港版 iPhone 用户仍然能看到；还有人说，之前坐飞机时就发现，自己的美版 iPhone 有坐标和海拔，大陆版没有。[^810587]
+
+随后不到一天，V2EX 管理员把这个帖子移到 [水深火热](../../website/V2EX.md#水深火热) 节点，无法轻易阅读。
+
+2021年11月7日，IT之家报道，苹果公司已经更新 iPhone 使用手册，删去查看坐标和海拔的说明，截图里也不再有这两项信息。[^85192]
+大陆官网的手册加了一行小字：「某些‘指南针’功能并非在所有国家和地区都可用」。[^85008]
+
+### Apple Watch
+
+2021年12月，watchOS 8.3 的 RC 版（正式版之前的候选版本）把限制扩大到 Apple Watch。
+数码博主 Hackl0us 发现，只要系统判定设备位于大陆，「指南针」就会隐藏下列信息：[^85008]
+
+| 设备 | 系统 | 坐标 | 海拔 |
+| --- | --- | --- | --- |
+| iPhone | iOS 15.1 起 | 不显示 | 不显示 |
+| Apple Watch Series 5 及更早 | watchOS 8.3 RC 起 | 不显示 | 不显示 |
+| Apple Watch Series 6 及更新 | watchOS 8.3 RC 起 | 不显示 | 显示 |
+
+用户原本可以打开飞行模式，再用代理恢复显示。Hackl0us 发现，同期的 iOS 候选版本也进一步封锁了坐标和海拔。第三方应用和快捷指令仍然能读取坐标和海拔。[^85008]
+
+2022年9月14日，V2EX 用户 qinxi 发帖称，前一天升级到 watchOS 9 后，手表不显示坐标。
+有用户回复，大陆版手表在 watchOS 8 后期就不显示了，另一人说，watchOS 8.1 之后在大陆使用就没有坐标了，也有大陆版用户说，自己的好像仍然能显示。
+澳门版 Series 6 用户 hcven 仍然能看到坐标和海拔。
+美版手表的用户说法不一：两人看不到坐标，其中一人认为是按地理位置屏蔽的；也有人升级后仍然能看到。
+另一名用户说，自己的大陆版手表和手机离开大陆后就会显示坐标。
+还有用户说，iPhone 打开飞行模式，再连接 Wi-Fi 使用 VPN，仍然可以显示。[^879879]
+
+苹果公司现在的简体中文使用手册又写有查看坐标和海拔的方法，同时注明坐标和海拔并非在所有国家或地区都可用。[^b663i][^watch]
+
+## 为万物，齐创造 系列活动 {: #为万物齐创造 data-search-aliases="Today at Apple, 剪映, 环保课程" }
+
+<!-- dateCreated: "2022-05-11T11:17:53" -->
+
+> [!summary inline end]+ 为万物，齐创造
+>
+> ![穿红色太空服的人悬在月球表面，上方是地球，画面叠着视频剪辑软件的时间轴](https://media.gledos.science/ggame/company/Apple/为万物，齐创造_系列活动/cover.jxl){ id="fnref:cover" width="240" data-footnote="cover" }
+> {: align=center }
+>
+> <div markdown=1 class="infobox">
+>
+> | 名称 | 为万物，齐创造 |
+> | --- | --- |
+> | 类型 | 免费课程（Today at Apple）[^e4407] |
+> | 主办 | 苹果公司 |
+> | 合作 | 北京市企业家环保基金会[^680P9] |
+> | 地点 | 北京、成都、昆明的 Apple Store<br>线上 |
+> | 2022 年 | 2022-04-19～2022-08-30[^680P9][^96337] |
+> | 2023 年 | 2023-05-27 收官[^49760] |
+>
+> </div>
+
+「为万物，齐创造」是苹果公司为世界地球日推出的系列课程，[^680P9] 属于 Apple Store 的免费课程 Today at Apple，[^e4407] 目的是带动更多人加入环保行动。[^96337]
+苹果公司与北京市企业家环保基金会合作，召集北京、成都和昆明多家环保组织的数十名工作人员，作为固定学员参加。[^680P9]
+课程由摄影师、设计师等嘉宾讲授，带参与者从创意的角度了解生物多样性、气候变化等环境议题，
+再用 iPhone 或 iPad 拍摄照片和视频、设计海报。[^680P9][^96337]
+
+2022年4月，苹果公司宣布课程从 4月19日 开到 5月29日，共 11 场嘉宾分享课，其中 9 场在北京 Apple 三里屯，另外两场在成都和昆明。[^680P9]
+
+### 捕风捉影
+
+2022年5月，原定 5月13日 星期五 晚上的在线课「跟着剪映制作环保主题 Vlog」被取消，[^mail] 苹果官网也删除了这节课的网页，原因不明。
+
+> [!quote]+ 取消通知[^mail]
+>
+> ✉️ **Apple** _<concierge@email.apple.com>_<br>
+> To: **<example@example.example>**<br>
+> 在线创意空间：跟着剪映制作环保主题 Vlog已取消。
+>
+> \*\*\*\*\*\*\*\*<br>
+> 我们也深感遗憾。<br>
+> \*\*\*\*\*\*\*\*<br>
+> 你预约的 Today at Apple 课程已取消。不过，我们还有更多精彩课程值得关注。<br>
+> 你的已被取消课程：<br>
+> 为万物，齐创造<br>
+> 在线创意空间：跟着剪映制作环保主题 Vlog<br>
+> \----------------------<br>
+> 5 月 13 日 星期五<br>
+> 20:00 - 21:30 (北京时间)<br>
+> \-------------------<br>
+> 在线课程<br>
+> 继续探索 Today at Apple。<br>
+> 发现更多充满创意和启发的课程。<br>
+> [看看有哪些精彩活动](https://www.apple.com/cn/today/)
+
+2022年8月12日，「视频实验室：跟着剪映制作环保主题Vlog」在北京 Apple 三里屯开课，由剪映产品经理张天奇讲解。[^e4407]
+
+2022年8月30日，系列课程收官。嘉宾分享课最后办了 10 场，其中 8 场在 Apple 三里屯。[^96337]
+
+2023 年，苹果公司再次与北京市企业家环保基金会合作，在北京、成都和昆明办了 9 场嘉宾分享课，5月27日 收官。[^49760]
 
 ## 供应商的产地标注 { #供应商产地问题 }
 
@@ -633,8 +825,8 @@ abchendai00 说这次更新是「国区特供」。YJMe 说，用英文搜索只
 回帖人 shinsekai 说，这个功能是 iOS 17 引入的，收到推送的人可以检查 iOS 15 或 16 里有没有这个选项；国行默认开启，非国行默认关闭。iAndychan 认为这个功能应该早就有了，也没看到有提到反诈。[^46169]
 
 2024年6月10日，abchendai00 发现 FaceTime 的「屏蔽的联系人」里多出一批号码，iMessage 也一样，怀疑这就是反诈更新的内容。
-fbcskpebfr 指出，名单里有不可能注册 FaceTime 的固定电话，而 iOS 的屏蔽名单由电话、短信、FaceTime 和 iMessage 共用，这些号码最可能是以前按骚扰电话加入的。seven2f 和 wellblink 说，可能由拦截软件或腾讯手机管家写入。zhandouji2023 和 ShuWei 说，自己用的是最新系统，名单是空的。bao3 说「几年前就这样了」；另一名用户的 Wi-Fi 版 iPad 没有拉过黑名单，也有 8 个号码。[^48186]
-这名用户还说，用日本区的 iPad 给大陆区的 iPhone 打 FaceTime，10 分钟后收到中国移动提醒「小心诈骗」的短信。[^48186]
+fbcskpebfr 指出，名单里有不可能注册 FaceTime 的固定电话，而 iOS 的屏蔽名单由电话、短信、FaceTime 和 iMessage 共用，这些号码最可能是以前按骚扰电话加入的。seven2f 和 wellblink 说，可能由拦截软件或腾讯手机管家写入。zhandouji2023 和 ShuWei 说，自己用的是最新系统，名单是空的。bao3 说「几年前就这样了」；MeteorVIP 的 Wi-Fi 版 iPad 没有拉过黑名单，也有 8 个号码。[^48186]
+MeteorVIP 还说，用日本区的 iPad 给大陆区的 iPhone 打 FaceTime，10 分钟后收到中国移动提醒「小心诈骗」的短信。[^48186]
 「屏蔽的联系人」里多出的号码，实际上是腾讯手机管家等 App 所添加的防骚扰功能，只是 iPhone 会同步「屏蔽的联系人」到通话、FaceTime 以及 iMessage。
 
 > [!note]+ 原创研究
@@ -902,3 +1094,51 @@ GreatFire 于 2013 年开始监控 Apple 的审查制度。2019 年，它启动�
 [^24049]: *[New Report Unveils App Censorship in China’s Apple App Store Amid Recent Developments](https://www.appcensorship.org/news/new-report-unveils-app-censorship-in-chinas-apple-app-store-amid-recent-developments)*, AppCensorship, 2024-06-20.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240625224049/https://www.appcensorship.org/news/new-report-unveils-app-censorship-in-chinas-apple-app-store-amid-recent-developments)）
 
 [^logo]: *[File:Apple logo black.svg](https://commons.wikimedia.org/wiki/File:Apple_logo_black.svg)*, Wikimedia Commons, 2026-07-14.（参照 2026-12-30）
+
+[^compass]: 《[指南针](https://apps.apple.com/cn/app/id1067456176)》, App Store.（参照 2026-12-30）
+
+[^onYet]: *[Apple Announces the New iPhone 3GS—The Fastest, Most Powerful iPhone Yet](https://www.apple.com/newsroom/2009/06/08Apple-Announces-the-New-iPhone-3GS-The-Fastest-Most-Powerful-iPhone-Yet/)*, Apple, 2009-06-08.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20170802092619/https://www.apple.com/newsroom/2009/06/08Apple-Announces-the-New-iPhone-3GS-The-Fastest-Most-Powerful-iPhone-Yet/)）
+
+[^ries5]: *[Apple unveils Apple Watch Series 5](https://www.apple.com/newsroom/2019/09/apple-unveils-apple-watch-series-5/)*, Apple, 2019-09-10.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261216143250/https://www.apple.com/newsroom/2019/09/apple-unveils-apple-watch-series-5/)）
+
+[^b663i]: 《[在 iPhone 上使用指南针](https://support.apple.com/zh-cn/guide/iphone/iph1ac0b663/ios)》, Apple 支持.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20260919002947/https://support.apple.com/zh-cn/guide/iphone/iph1ac0b663/ios)）
+
+[^watch]: 《[在 Apple Watch 上使用“指南针” App](https://support.apple.com/zh-cn/guide/watch/apd1cd7aad2c/watchos)》, Apple 支持.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20260918180851/https://support.apple.com/zh-cn/guide/watch/apd1cd7aad2c/watchos)）
+
+[^810587]: imTerry, 《[iOS15.1 的「指南针」疑似关闭了中国大陆用户查看坐标和海拔的功能](https://www.v2ex.com/t/810587)》, V2EX, 2021-10-26.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20211026125600/https://v2ex.com/t/810587)）
+
+[^85192]: 江离, 《[苹果官网更新 iPhone 使用手册，确认指南针不再显示坐标、海拔等信息](https://www.ithome.com/0/585/192.htm)》, IT之家, 2021-11-07.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20211107053918/https://www.ithome.com/0/585/192.htm)）
+
+[^85008]: 刘文轩, 《[新 iOS 和 watchOS 限制中国用户查看指南针应用的海拔与经纬度](https://www.donews.com/news/detail/5/3185008.html)》, DoNews, 2021-12-09.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20211209030719/https://www.donews.com/news/detail/5/3185008.html)）
+
+[^879879]: qinxi, 《[watchOS 9 的指南针也不显示经纬度了? 海外也是这样的吗?](https://www.v2ex.com/t/879879)》, V2EX, 2022-09-14.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220924053407/https://www.v2ex.com/t/879879), [较早的存档](https://web.archive.org/web/20220915002739/https://www.v2ex.com/t/879879)）
+
+[^twrap]: 《[定制镌刻和个性化服务](https://www.apple.com.cn/shop/engraving-and-gift-wrap)》, Apple (中国大陆).（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230092749/https://www.apple.com.cn/shop/engraving)）
+
+[^rtag]: 在苹果公司 [大陆](https://www.apple.com.cn/shop/buy-airtag/airtag)、[香港](https://www.apple.com/hk-zh/shop/buy-airtag/airtag)、[台湾](https://www.apple.com/tw/shop/buy-airtag/airtag) 官网的 AirTag 购买页选择添加镌刻，逐个输入词语。（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230093031/https://www.apple.com.cn/shop/buy-airtag/airtag)）附言：未登录，没有下单，只记录网页的提示。
+
+[^story]: Julie Makinen, *[In China, Apple will engrave iPads — if the words aren’t too political](https://www.latimes.com/business/la-xpm-2014-feb-07-la-fi-apple-china-censors-20140207-story.html)*, Los Angeles Times, 2014-02-07.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210424212416/https://www.latimes.com/business/la-xpm-2014-feb-07-la-fi-apple-china-censors-20140207-story.html)）
+
+[^sites]: Kris Cheng, *[Apple censors sensitive names and phrases from gadget engraving offer on Hong Kong and China websites](https://hongkongfp.com/2018/11/02/apple-censors-sensitive-names-phrases-gadget-engraving-offer-hong-kong-china-websites/)*, Hong Kong Free Press, 2018-11-02.（参照 2026-12-29）
+
+[^665481]: 《[【敏感词库】苹果防丢神器AirTag中国版：不得镌刻敏感词](https://web.archive.org/web/20220609060716/https://chinadigitaltimes.net/chinese/665481.html)》, 中国数字时代, 2021-04-30. (参照 2022-06-10).
+
+[^24572]: Anny, 《[蘋果鐳射鐫刻服務內容審查 最新調查發現：中國被禁字眼滲透香港、台灣！](https://web.archive.org/web/20210820113942/https://www.inside.com.tw/article/24572-apple-engraving-bans)》, INSIDE, 2021-08-20. (参照 2022-06-10).
+
+[^edaaoa]: Jeffrey Knockel 与 Lotus Ruan, 《[Engrave Danger: An Analysis of Apple Engraving Censorship across Six Regions](https://web.archive.org/web/20210820114511/https://citizenlab.ca/2021/08/engrave-danger-an-analysis-of-apple-engraving-censorship-across-six-regions/)》, University of Toronto, Citizen Lab Research Report No. 140, 8月 2021. 参照: 2022-06-10. [Online].
+
+[^72021]: Jane Horvath, [苹果公司给公民实验室的回信](https://citizenlab.ca/wp-content/uploads/2021/08/Citizen-Lab-Letter-08172021.pdf), 2021-08-17.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210818184739/https://citizenlab.ca/wp-content/uploads/2021/08/Citizen-Lab-Letter-08172021.pdf)）
+
+[^gkong]: Jeffrey Knockel, Lotus Ruan, *[Engrave Condition: Apple’s Political Censorship Leaves Taiwan, Remains in Hong Kong](https://citizenlab.ca/2022/03/engrave-condition-apples-political-censorship-leaves-taiwan-remains-in-hong-kong/)*, The Citizen Lab, 2022-03-22.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230091432/https://citizenlab.ca/research/engrave-condition-apples-political-censorship-leaves-taiwan-remains-in-hong-kong/)）
+
+[^680P9]: 网易数码, 《[苹果推出「世界地球日」Today at Apple系列课程](https://c.m.163.com/news/a/H4GS0RUH001680P9.html)》, 网易, 2022-04-09.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230090646/https://c.m.163.com/news/a/H4GS0RUH001680P9.html)）
+
+[^cover]: 「跟着剪映制作环保主题 Vlog」的 [课程封面图](https://digitalassets-taa.cdn-apple.com/zh/cn/video-lab-capcut-051322-wwvideo-lab-capcut-051322-wwvideo-lab-capcut-051322_16x9.jpg), Apple.（参照 2022-05-11, [Internet Archive](https://web.archive.org/web/20220511031205/https://digitalassets-taa.cdn-apple.com/zh/cn/video-lab-capcut-051322-wwvideo-lab-capcut-051322-wwvideo-lab-capcut-051322_16x9.jpg)）
+
+[^mail]: 苹果公司发给预约者的邮件，由条目编者收录，收件人已隐去。（参照 2022-05-11）
+
+[^e4407]: 《[剪映联合Today at Apple开设视频实验课，分享如何制作环保主题Vlog](https://cn.chinadaily.com.cn/a/202208/17/WS62fcb25ea3101c3ee7ae4407.html)》, 中国日报网, 江西网络广播电视台, 2022-08-17.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230085242/https://cn.chinadaily.com.cn/a/202208/17/WS62fcb25ea3101c3ee7ae4407.html)）
+
+[^96337]: 《[Today at Apple “为万物，齐创造”系列课程毕业 学员展示新技能](https://finance.sina.com.cn/tech/mobile/n/n/2022-08-30/doc-imizmscv8396337.shtml)》, 新浪数码, 2022-08-30.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230092816/https://finance.sina.com.cn/tech/mobile/n/n/2022-08-30/doc-imizmscv8396337.shtml)）
+
+[^49760]: 《[苹果「为万物，齐创造」课程收官](https://www.ifanr.com/digest/1549760)》, 爱范儿, 2023-05-29.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20230529075444/https://www.ifanr.com/digest/1549760)）

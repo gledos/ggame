@@ -1,7 +1,7 @@
 ---
 title: 公司
 description: "按公司与组织查找游戏机、商店、软件和媒体服务的地区差异、内容变动与政策记录，包括微软、索尼和任天堂等专题。"
-date: "2026-12-31T14:18:49"
+date: "2026-12-31T14:39:32"
 dateCreated: "2021-08-12T21:08:56"
 exclude_from_blog: true
 icon: material/office-building
@@ -57,6 +57,50 @@ company 即公司，一些公司相关的内容会被收录到此版块（文件
 [^1i73b]: 桔梗長眠, 《[卫龙亲嘴道](https://www.bilibili.com/video/BV1P34y1i73b/)》, 哔哩哔哩, 2022-04-17.（参照 2025-10-04）附言：「打次」「胖次」见视频封面。
 
 [^9715]: 左雨晴, 《[辣条包装也玩色情套路？卫龙致歉！](https://www.chinanews.com.cn/cj/2022/03-30/9715407.shtml)》, 中国新闻网, 2022-03-30.（参照 2022-07-03, [Internet Archive](https://web.archive.org/web/20220426200136/https://www.chinanews.com.cn/cj/2022/03-30/9715407.shtml)）
+
+### 别克世纪椅子 {: data-search-aliases="别克, Buick, 别克世纪, Buick Century" }
+
+<!-- dateCreated: "2022-11-04T06:50:54" -->
+
+> [!summary inline end]+ 别克
+>
+> ![别克标志，三个盾形并排，下方是 BUICK 字样](https://media.gledos.science/ggame/company/别克/logo.jxl){ .only-light width="200" data-footnote="buick" }
+> ![别克标志，三个盾形并排，下方是 BUICK 字样](https://media.gledos.science/ggame/company/别克/logo-white.jxl){ .only-dark width="200" data-footnote="buick" }
+> {: id="fnref:buick" align=center }
+>
+> <div markdown=1 class="infobox">
+>
+> | 名称 | 别克<br>Buick |
+> | --- | --- |
+> | 类型 | 汽车品牌 |
+> | 成立时间 | 1899 |
+> | 创始人 | 大卫·邓巴·别克 |
+> | 所属公司 | 通用汽车公司 |
+>
+> </div>
+
+别克是美国的汽车品牌，由大卫·邓巴·别克在 1899 年创办，现在归通用汽车公司所有。[^buickwiki]
+
+2022年11月2日，别克<ruby>世纪<rt>CENTURY</rt></ruby>在微信公众号发布文章《倒计时1天，邀你入席这1把坐上去就不想下来的椅子》，宣传这款次日上市的多用途车的座椅，[^92928][^06108] 随后文章被删除。[^ykpvo6]
+网上转述这篇文章时，用的都是同一个截图。也有人分享了广告的视频版，[^07329] Lia 推测，这是交给第三方车商发布的物料。之后这些内容也全部被清空。
+
+Marketing-Interactive 援引 Taiwan Daily 报道，这句广告语被指影射领导人不肯离任，广告已从大陆的网络平台撤下，上海的一场宣传活动据报也取消了。[^flak]
+
+别克世纪在 11月3日 上市，配有「160度云感座椅」。[^06108]
+
+[^buick]: *[File:Buick logo 2023.svg](https://en.wikipedia.org/wiki/File:Buick_logo_2023.svg)*, Wikipedia.（参照 2026-12-30）附言：深色版把字改成了白色。
+
+[^buickwiki]: 《[别克](https://zh.wikipedia.org/zh-cn/别克)》, 维基百科, 2026-11-02.（参照 2026-12-30, [固定版本](https://zh.wikipedia.org/w/index.php?title=别克&oldid=95370909)）
+
+[^92928]: 但丁老哥就是我(互fo), 「[别克的公关团队胆子太肥了](https://twitter.com/Danteequi/status/1587845142349692928)」, Twitter, 2022-11-03.（参照 2022-11-04, [Internet Archive](https://web.archive.org/web/20221103154837/https://twitter.com/Danteequi/status/1587845142349692928)）
+
+[^06108]: 王辉, 《[上汽通用别克旗舰MPV“世纪CENTURY”正式上市 售价52.99万元起](https://cs.com.cn/qc/202211/t20221104_6306108.html)》, 中证网, 2022-11-04.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20221104081850/https://cs.com.cn/qc/202211/t20221104_6306108.html)）
+
+[^ykpvo6]: Monnviolin, 《[别克很勇噢](https://www.reddit.com/r/China_irl/comments/ykpvo6/别克很勇噢/)》, r/China_irl, 2022-11-03.（参照 2022-11-04, [Internet Archive](https://web.archive.org/web/20221103101522/https://www.reddit.com/r/China_irl/comments/ykpvo6/别克很勇噢/)）
+
+[^07329]: 白流苏, 「[别克轿车的广告被大陆当局封杀！](https://twitter.com/bailiusu505/status/1589193120167907329)」, Twitter, 2022-11-06.（参照 2022-11-07, [Internet Archive](https://web.archive.org/web/20221107135048/https://twitter.com/bailiusu505/status/1589193120167907329)）
+
+[^flak]: *[Buick's latest Chinese ad cops flak for sensitive wordings](https://www.marketing-interactive.com/buick-chinese-ad-cops-flak)*, Marketing-Interactive, 2022-11-08.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230092100/https://www.marketing-interactive.com/buick-chinese-ad-cops-flak)）
 
 ### 英伟达断供中国 {: data-search-aliases="NVIDIA, 英伟达旗舰店, 反垄断调查" }
 

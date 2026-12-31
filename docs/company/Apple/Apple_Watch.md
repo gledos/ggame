@@ -1,7 +1,7 @@
 ---
 title: Apple Watch
 description: "苹果公司的智能手表，在大陆的功能和宣传与其他地区不同：心电图到 2021年12月 才开放，指南针不显示坐标，2022 年彩虹表带的商店页面不提骄傲和 LGBTQ+，2024 年起新闻稿也不再出现 LGBTQ+。"
-date: "2026-12-30T19:47:24"
+date: "2026-12-31T14:39:32"
 banner:
   scene: full-apple-watch
 tags:
@@ -214,7 +214,7 @@ HUAWEI WATCH GT 2 Pro ECG款 的官网写着：「华为首款获得国家药品
 
 ## 指南针
 
-2021年12月，watchOS 8.3 的候选版本开始在大陆隐藏指南针的坐标，部分型号还隐藏海拔，[^85008] 见 [指南针](指南针.md#apple-watch) 条目。
+2021年12月，watchOS 8.3 的候选版本开始在大陆隐藏指南针的坐标，部分型号还隐藏海拔，[^85008] 见 [Apple](index.md#apple-watch) 条目。
 
 ## 钓鱼岛
 
