@@ -7,7 +7,7 @@ tags:
 - restraint
 search_aliases: [我的世界, 当个创世神, 麦块, 网易我的世界, 我的世界中国版, 网易版, MCBBS, PCL2, 籽岷, 19w13a]
 dateCreated: "2020-10-10T09:00:29"
-page_assets: [mc-book, mc-skin]
+page_assets: [mc-book, mc-sign, mc-skin]
 banner:
   scene: birch
   aliases: [我的世界, 当个创世神, 麦块]
@@ -369,36 +369,15 @@ iOS 大陆区和 Microsoft Store 大陆区都下架了国际版。
 [utf-block-sign-art]: https://github.com/kqakqakqa/utf-block-sign-art
 
 utf-block-sign-art 把 7 px 的 [寒蝉点阵字体][] 拆成 2 × 2 的小格，每格换成对应的块元素。
-这些字符过去用来绘制 [文本用户界面][TUI]，字符之间没有空隙，Minecraft 自带的字体也刚好合适。
+这些字符过去用来绘制 [文本用户界面][TUI]。如果字体能让相邻的块元素无缝衔接，就能像下面这样，用四行字符在告示牌上拼出一个大字。[^art]
 
-> [!info]+ utf-block-sign-art 的网页
->
-> ![utf-block-sign-art 的网页，左侧输入文字，右侧生成由方块组成的大字](https://media.gledos.science/ggame/game/Minecraft/block-sign-art.jxl){ width="600" data-footnote="art" }
+<div id="sign-demo" data-pagefind-ignore>
+  <p>例如「草」字上方有一组像素，只有右上角是空的，就用「▙」表示。把每组换成相应的字符，排回原位，就能在告示牌上读出「草」。</p>
+</div>
 
 [寒蝉点阵字体]: https://github.com/Warren2060/ChillBitmap_7px
 
 [TUI]: https://en.wikipedia.org/wiki/Text-based_user_interface
-
-> [!abstract]- 块元素与 2 × 2 小格的对应关系
->
-> | 字符  | 描述       | 二进制 |
-> | ----- | ---------- | ------ |
-> | &nbsp;| 无         | 0000   |
-> | ▘     | 左上       | 0001   |
-> | ▝     | 右上       | 0010   |
-> | ▀     | 上半       | 0011   |
-> | ▖     | 左下       | 0100   |
-> | ▌     | 左半       | 0101   |
-> | ▞     | 右上、左下 | 0110   |
-> | ▛     | 缺右下     | 0111   |
-> | ▗     | 右下       | 1000   |
-> | ▚     | 左上、右下 | 1001   |
-> | ▐     | 右半       | 1010   |
-> | ▜     | 缺左下     | 1011   |
-> | ▄     | 下半       | 1100   |
-> | ▙     | 缺右上     | 1101   |
-> | ▟     | 缺左上     | 1110   |
-> | █     | 全         | 1111   |
 
 ### 「64」成为敏感词
 

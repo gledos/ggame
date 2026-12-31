@@ -1,0 +1,28 @@
+#sign-demo {
+    position: relative;
+    max-width: 36rem;
+    margin: 1em auto;
+    overflow: hidden;
+    border-radius: var(--gg-radius-l);
+    background: var(--gg-surface-container);
+    scroll-margin-top: 5rem;
+}
+#sign-demo p { margin: 1em; }
+#sign-demo canvas { display: block; width: 100%; aspect-ratio: 16 / 9; }
+#sign-demo .gg-icon-btn {
+    position: absolute;
+    right: .45rem;
+    bottom: .45rem;
+    box-shadow: var(--gg-elevation-1);
+}
+#sign-demo .gg-icon-btn[data-end] {
+    --gg-fill: var(--gg-primary-container);
+    color: var(--gg-on-primary-container);
+}
+@media (prefers-reduced-motion: no-preference) {
+    #sign-demo [data-end] { animation: mc-replay .4s cubic-bezier(.2,1.5,.5,1); }
+    @keyframes mc-replay { from { opacity: 0; scale: .5; } }
+}
+@media print {
+    #sign-demo .gg-icon-btn { display: none; }
+}
