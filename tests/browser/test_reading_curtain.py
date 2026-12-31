@@ -13,13 +13,27 @@ sys.path.insert(0, str(ROOT / "extensions"))
 from wiki_content import DOCS, read_meta
 
 
-def check(browser, base, path, password, width):
+def check(browser, base, path, meta, width):
+    password = meta["reading_password"]
     page = browser.new_page(viewport={"width": width, "height": 900})
     page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
     errors = []
     page.on("pageerror", errors.append)
     page.goto(base + quote(path))
     mask = page.locator(".gg-masked")
+    notice = page.locator("[data-reading-notice]")
+
+    def check_notice():
+        if "reading_notice" not in meta:
+            expect(notice).to_have_count(0)
+            return
+        expect(notice).to_be_visible()
+        expect(notice.locator("p:last-child")).to_have_text(meta["reading_notice"])
+
+    check_notice()
+    if "reading_notice" in meta:
+        box = notice.bounding_box()
+        assert box["y"] + box["height"] <= mask.bounding_box()["y"] + 1
     field = page.locator("#gg-reading-password")
     expected = page.locator("[data-reading-toc]").count()
     if mask.locator(".footnote").count():
@@ -33,10 +47,12 @@ def check(browser, base, path, password, width):
     field.fill(password)
     field.press("Enter")
     expect(mask).to_have_count(0)
+    check_notice()
     expect(page.locator(".md-nav--secondary")).to_have_count(expected)
     expect(page.locator(".gg-ink")).to_have_count(0)
     page.reload()
     expect(mask).to_be_visible()
+    check_notice()
     assert not errors, errors
     page.close()
 
@@ -50,5 +66,5 @@ if __name__ == "__main__":
             meta = read_meta((DOCS / path).with_suffix(".md"))
             if meta.get("reading_password"):
                 for width in (1440, 390):
-                    check(browser, base, path, meta["reading_password"], width)
+                    check(browser, base, path, meta, width)
         browser.close()

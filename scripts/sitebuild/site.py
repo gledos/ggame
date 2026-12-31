@@ -51,6 +51,12 @@ class Page:
         self.reading_password = meta.get("reading_password")
         if "reading_password" in meta and (not isinstance(self.reading_password, str) or not self.reading_password.strip()):
             raise BuildError(f"{path} 的 reading_password 应为非空字符串，请用引号包住口令")
+        if "reading_notice" in meta:
+            if not self.reading_password:
+                raise BuildError(f"{path} 的 reading_notice 需要同时设置 reading_password")
+            notice = meta["reading_notice"]
+            if not isinstance(notice, str) or not notice.strip():
+                raise BuildError(f"{path} 的 reading_notice 应为非空字符串")
         self.no_crawl = bool(self.reading_password or meta.get("no_crawl"))
 
     @property

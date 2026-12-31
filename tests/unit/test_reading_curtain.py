@@ -47,6 +47,7 @@ class CurtainTest(unittest.TestCase):
             source = Path(folder) / "示例.md"
             for fields, blocked, password in [
                 ('reading_password: "0123"', True, "0123"),
+                ('reading_password: "0123"\nreading_notice: "公开提示"', True, "0123"),
                 ('no_crawl: true', True, None),
                 ('title: 普通条目', False, None),
             ]:
@@ -56,6 +57,19 @@ class CurtainTest(unittest.TestCase):
             source.write_text("---\nreading_password: 123\n---\n", encoding="utf-8")
             with self.assertRaises(BuildError):
                 Page("示例.html", "")
+
+    def test_invalid_reading_notice(self):
+        with TemporaryDirectory() as folder, patch("sitebuild.site.DOCS", Path(folder)):
+            source = Path(folder) / "示例.md"
+            source.write_text("---\nreading_notice: 公开提示\n---\n", encoding="utf-8")
+            with self.assertRaisesRegex(BuildError, "reading_notice.*reading_password"):
+                Page("示例.html", "")
+            for value in ("", '""', '"   "', "123", "false", "[提示]"):
+                with self.subTest(value=value):
+                    fields = f'reading_password: "0123"\nreading_notice: {value}'
+                    source.write_text(f"---\n{fields}\n---\n", encoding="utf-8")
+                    with self.assertRaisesRegex(BuildError, "reading_notice.*非空字符串"):
+                        Page("示例.html", "")
 
     def test_missing_marker_stops_build(self):
         with self.assertRaises(BuildError):

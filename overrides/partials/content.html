@@ -17,7 +17,7 @@
     其它页面不加包裹层，以免主题里 `.md-content__inner>pre` 这类直接子元素样式失效 -#}
 {% if page.meta.reading_password %}
 {% if page.meta.reading_notice %}
-<div class="admonition warning">
+<div class="admonition warning" data-reading-notice>
   <p class="admonition-title">阅读提示</p>
   <p>{{ page.meta.reading_notice | e }}</p>
 </div>
