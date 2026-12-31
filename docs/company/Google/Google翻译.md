@@ -1,7 +1,7 @@
 ---
 title: Google翻译
 description: "Google 的翻译服务。2014 年 Google 在大陆被大规模干扰后，.cn 域名的网页版仍可使用，2017 年手机应用也不再需要代理。2022年9月，Google 以使用率低为由停止大陆服务。"
-date: "2026-12-30T19:58:43"
+date: "2026-12-31T14:26:27"
 dateCreated: "2022-09-29T15:41:05"
 icon: material/google-translate
 banner:
@@ -49,10 +49,10 @@ Google 向 TechCrunch 确认，应用由它在大陆的合资公司维护，要�
 
 ## 停止大陆服务
 
-2022年9月29日，有 V2EX 用户发现，打开 `translate.google.cn` 有时会看到跳转提示页，上面写着「translate.google.com.hk 请收藏我们的网址」。
+2022年9月29日，V2EX 用户 872517414 发现，打开 `translate.google.cn` 有时会看到跳转提示页，上面写着「translate.google.com.hk 请收藏我们的网址」。
 Chrome 内置的翻译使用 `translate.googleapis.com`，这个域名原来会分配大陆的服务器地址，能够直连，发帖时已不再分配，内置翻译随之失效。
-手动把域名指向大陆服务器的 IP 地址，还可以继续使用。当天有用户说前几天就见过这个跳转提示，
-也有用户说 Chrome 内置的网页翻译这几天都用不了，还有用户表示 `translate.google.cn` 仍能正常访问。[^883802]
+手动把域名指向大陆服务器的 IP 地址，还可以继续使用。当天，fengtalk 说前几天就见过这个跳转提示，
+kttde 说 Chrome 内置的网页翻译这几天都用不了，bclerdx 则表示 `translate.google.cn` 仍能正常访问。[^883802]
 
 2022年10月1日，Google 发言人告诉 TechCrunch，Google 已经停止大陆的 Google 翻译，原因是「使用率低」（due to low usage）。
 TechCrunch 引述《南华早报》转引的 Similarweb 数据称，这项服务当年 8 月约有 5350 万次访问。据报道，受影响的还有阅读器 KOReader 等应用的翻译功能。
