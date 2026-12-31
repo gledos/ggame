@@ -2,7 +2,7 @@
 title: 索尼
 site_logo: custom/playstation-off
 description: "索尼 2021 年因把新品发布时间定在 7月7日 被罚款 100 万元；2023 年新浪微博账号被禁言一年，据报道是因为一张黑狗照片。条目还记录官媒的批评，以及索尼影业为进大陆删改《像素大战》等影片的经过。"
-date: "2026-12-31T14:51:54"
+date: "2026-12-31T15:02:40"
 search_aliases: [索尼, Sony, 索尼中国, 索尼影业, 邱少云, 待到山花烂漫时, 有尼更精彩, WI-1000XM2, 像素大战, 被解救的姜戈, 好莱坞往事]
 dateCreated: "2021-07-01T14:20:18"
 banner:
@@ -208,7 +208,7 @@ banner:
 
 [^GRZGz]: 郎言志, 「[索尼你要不知礼节、不知道怎么尊重中国人民，那就滚回你的岛国去！……](https://weibo.com/2900393027/MaaCdBCmz)」, 新浪微博, 2022-10-13.（参照 2023-01-05, [Archive Today](https://archive.is/GRZGz)）
 
-[^91425]: 張献 〇〇〇, 「[“索尼中国”又乳化啦🤣🤣🤣](https://twitter.com/i/status/1580480303893991425)」, Twitter, 2022-10-13.（参照 2023-01-05）
+[^91425]: 張献 〇〇〇, 「[“索尼中国”又乳化啦🤣🤣🤣](https://twitter.com/i/status/1580480303893991425)」, Twitter, 2022-10-13.（参照 2023-01-05, [Telegram 转存](https://t.me/ggame_archive/44)）
 
 [^69650]: 光明网, 《[禁言！索尼官微被处理](https://mp.weixin.qq.com/s?__biz=MjM5OTYyNzAyMA==&mid=2650269650&idx=2&sn=1b59cb387831eeaba46e4137c2a69d41&chksm=bf3bd7b1884c5ea76b58588be99af8098af649df4bcb8ff6eeabfbbc8030341cedfbe973b8c1)》, 微信公众号, 2023-01-07.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20241130000536/https://mp.weixin.qq.com/s?__biz=MjM5OTYyNzAyMA==&mid=2650269650&idx=2&sn=1b59cb387831eeaba46e4137c2a69d41&chksm=bf3bd7b1884c5ea76b58588be99af8098af649df4bcb8ff6eeabfbbc8030341cedfbe973b8c1)）
 
