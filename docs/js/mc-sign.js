@@ -58,7 +58,7 @@
   const centers = [178,462];
   function drawSigns(progress) {
     centers.forEach((center, i) => {
-      const rise = progress(7160+i*135, 760, spatial);
+      const rise = progress(8660+i*135, 760, spatial);
       if (!rise) return;
       ctx.save();
       ctx.translate(center, 328 + (1-rise)*100);
@@ -71,21 +71,20 @@
   }
 
   // 把块元素按四个象限绘制，避免系统字体替换、字距和抗锯齿造成白缝。
-  function tile(bits, x, y, size, gap, ink, paper) {
+  function tile(bits, x, y, size, gap, ink) {
     const sx = canvas.width / 640, sy = canvas.height / 360;
     if (!gap) {
       ctx.save();
       ctx.resetTransform();
     }
     for (let k=0;k<4;k++) {
-      const fill = bits & (8 >> k) ? ink : paper;
-      if (!fill) continue;
+      if (!(bits & (8 >> k))) continue;
       const left = x + k%2 * size/2, top = y + (k>>1) * size/2;
       if (gap) {
-        box(left+gap/2, top+gap/2, size/2-gap, size/2-gap, fill, gap*.6);
+        box(left+gap/2, top+gap/2, size/2-gap, size/2-gap, ink, gap*.6);
       } else {
         const l = Math.round(left*sx), t = Math.round(top*sy);
-        box(l, t, Math.round((left+size/2)*sx)-l, Math.round((top+size/2)*sy)-t, fill);
+        box(l, t, Math.round((left+size/2)*sx)-l, Math.round((top+size/2)*sy)-t, ink);
       }
     }
     if (!gap) ctx.restore();
@@ -98,8 +97,8 @@
     ctx.clearRect(0,0,640,360);
     const ink = color("primary"), text = color("on-surface");
     const paper = color("primary-container"), accent = color("tertiary-container");
-    const reveal = progress(1240,620);
-    const zoom = progress(3460,710,spatial) - progress(5410,650,spatial);
+    const reveal = progress(1240,400);
+    const zoom = progress(4960,710,spatial) - progress(6910,650,spatial);
     const focus = clamp(zoom);
     drawSigns(progress);
     if (reveal < 1) {
@@ -117,17 +116,19 @@
     for (const [i,cell] of cells.entries()) {
       const {glyph, x:col, y:row} = cell;
       const offset = glyph*62 + (col+row)*23;
-      const spread = progress(1240+offset,680,spatial);
-      const group = progress(2350+offset,550,spatial);
-      const opacity = progress(1240+offset,290) * (glyph ? (1-focus)**2 : 1);
+      const fontScale = progress(1240+glyph*60,610,spatial);
+      const spread = progress(2740+offset,680,spatial);
+      const split = progress(2740+offset,480);
+      const group = progress(3850+offset,550,spatial);
+      const opacity = progress(1240+glyph*60,300) * (glyph ? (1-focus)**2 : 1);
       if (!opacity) continue;
       const delay = (row*12+glyph*4+col)*22;
-      const merged = i===1 ? progress(4370,460) : progress(5860+delay,380);
-      const arrival = 7480+glyph*185+row*22;
+      const merged = i===1 ? progress(5870,460) : progress(7360+delay,380);
+      const arrival = 8980+glyph*185+row*22;
       const land = progress(arrival,830,spatial);
       const settle = progress(arrival,520);
-      const pitch = 18+22*spread+group*5+(glyph ? 0 : zoom*20);
-      const origin = 320+(glyph-1)*mix(72,208,spread) + (glyph ? 190 : 64)*zoom;
+      const pitch = 18+14*fontScale+8*spread+group*5+(glyph ? 0 : zoom*20);
+      const origin = 320+(glyph-1)*(72+80*fontScale+56*spread) + (glyph ? 190 : 64)*zoom;
       // 普通牌宽 20 点。每字 8 点，第三个字从下一块牌的左端起排。
       const target = centers[Math.floor(glyph/2)] + (glyph%2*8-6)*12;
       const x = mix(origin+(col-1.5)*pitch,target+(col-1.5)*24,land);
@@ -136,7 +137,14 @@
       const size = mix(pitch-group*9,24,land);
       ctx.globalAlpha = opacity*(1-settle);
       if (group) box(x-size/2,y-size/2,size,size,i===1 && zoom ? accent : paper,6*group);
-      tile(cell.bits,x-size/2,y-size/2,size,4*(1-merged),ink,group ? null : paper);
+      // 先连成完整字形。拆分时才显示空白格，包括字形下方的第八行。
+      const gap = 4*split*(1-merged);
+      if (split && !group) {
+        ctx.globalAlpha = opacity*split;
+        tile(15,x-size/2,y-size/2,size,gap,paper);
+        ctx.globalAlpha = opacity;
+      }
+      tile(cell.bits,x-size/2,y-size/2,size,gap,ink);
       if (settle) {
         ctx.globalAlpha = settle;
         tile(blocks.indexOf(cell.char),x-size/2,y-size/2,size,0,"#1d1d21");
@@ -144,7 +152,7 @@
     }
     if (focus) {
       ctx.globalAlpha = focus;
-      const join = progress(4370,460);
+      const join = progress(5870,460);
       const x = mix(89.5,470,zoom), y = mix(86.5,144,zoom)-52*Math.sin(focus*Math.PI);
       const size = mix(36,144,zoom);
       box(x-size/2-10,y-size/2-10,size+20,size+20,accent,35-19*join);
@@ -164,16 +172,17 @@
 
   const captions = [
     [0,1290,"输入「草方块」"],
-    [1260,2480,"拆成 8 行像素"],
-    [2450,3650,"每 2 × 2 个像素分成一组"],
-    [3620,5630,"右上角留空，拼成「▙」"],
-    [5600,7280,"换成四行块元素"]
+    [1260,2790,"换成 7 px 的寒蝉点阵体"],
+    [2760,3980,"拆成 8 行像素"],
+    [3950,5150,"每 2 × 2 个像素分成一组"],
+    [5120,7130,"右上角留空，拼成「▙」"],
+    [7100,8780,"换成四行块元素"]
   ];
   const control = document.createElement("button");
   control.type = "button";
   control.className = "gg-icon-btn";
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const duration = 9000;
+  const duration = 10500;
   let elapsed = motion.matches ? duration : 0;
   let paused = false, visible = false, frame = 0, previous = null;
   function icon() {
