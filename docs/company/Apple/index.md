@@ -46,7 +46,8 @@ dateCreated: "2022-08-03T09:18:38"
 > [App Store](App_Store.md)、
 > [AirDrop](AirDrop.md)、
 > [苹果地图](苹果地图.md)、
-> [Apple Watch](Apple_Watch.md)。
+> [Apple Watch](Apple_Watch.md)、
+> [苹果输入法](苹果输入法.md)。
 
 ## 在大陆不支持的服务
 
