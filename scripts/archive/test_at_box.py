@@ -321,8 +321,14 @@ class ArchiveToday(unittest.TestCase):
         self.assertEqual((links[1], len(self.tab.opened), len(self.notes)), ("https://archive.today/NowOn", 1, 1))
 
     def test_rate_limited_lookup_reads_the_list_instead(self):
-        with patch.object(archive, "fetch", return_value=(b"<h1>Too Many Requests</h1>", "text/html")), self.assertRaises(OSError):
-            archive.at_mementos(URL)
+        busy = (b"<h1>Too Many Requests</h1>", "text/html")
+        with (tempfile.TemporaryDirectory() as folder, patch.object(archive, "TIMEMAP_STOP", Path(folder) / "stop"), patch.object(archive.time, "sleep"),
+              patch.object(archive, "fetch", side_effect=[busy, (b"", ""), busy, busy]) as fetch):
+            self.assertEqual(archive.at_mementos(URL), [])  # 重试一次就好了
+            for calls in (4, 4):  # 两次都不行就停一阵，停着时不再去问
+                with self.assertRaisesRegex(OSError, "太频繁"):
+                    archive.at_mementos(URL)
+                self.assertEqual(fetch.call_count, calls)
         listing = "".join(f'<a href="{HOME}{code}">{text}</a>' for code, text in
                           (("OldOn", "18 May 2022 20:31"), ("NewOn", "code 403<br>29 Dec 2026 08:04"), ("OldOn", "标题"), ("HelpX", "说明")))
         self.assertEqual(archive.copies(listing), [HOME + "OldOn"])

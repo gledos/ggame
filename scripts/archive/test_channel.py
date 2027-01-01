@@ -55,6 +55,12 @@ class Channel(unittest.TestCase):
             bot.return_value.channel = "@test"
             telegram.main()
 
+    def test_old_copy_is_looked_at_before_sending(self):
+        self.assertIn("直接发", self.queue().notes[-1])
+        said = self.queue(source=self.source(look=True)).notes[-1]
+        self.assertIn("先别发", said)
+        self.assertIn("--discard", said)
+
     def test_login_copy_is_the_last_resort(self):
         mine = HTML.replace("<p>", "<p>我的账号名").encode()
         self.queue(source=self.source(body=mine))

@@ -65,7 +65,7 @@ from capture import browser_fetch, headless_fetch, public_page  # noqa: E402
 from internet_archive import (ExcludedFromWayback, SnapshotUnreachable, drop_unfinished, fetch_new_snapshot, first_capture, ia_existing, ia_raw, ia_save,  # noqa: E402
                               keep_unfinished, lost_images, minutes_old, tweet_snapshots, unfinished)
 from verify import Qwen, Verdict, verify  # noqa: E402
-from archive_today import ArchiveMismatch, CaptchaNeeded, at_old_note, at_save  # noqa: E402
+from archive_today import ArchiveMismatch, NO_OLD, CaptchaNeeded, at_old_note, at_save  # noqa: E402
 from download import comparable_url, fetch, log  # noqa: E402
 from judge import coverage, is_pdf, is_shell, looks_blocked, looks_gone, normalize, page_text, too_early  # noqa: E402
 import site_rules  # noqa: E402
@@ -148,7 +148,9 @@ def queue_for_channel(source: Source, page: Path) -> None:
     info = {"title": source.title, "author": source.author, "date": source.date, "key": source.key, "page": str(page.resolve()), "why": source.lost}
     channel_queue.add(source.url, info, body, kind if body else "")
     source.notes.append("已列入 ggame Archive 频道待发" + ("" if body else f"（没有单页文件：{kind}）")
-                        + f"，直接发：uv run scripts/archive/telegram.py '{source.url}'")
+                        + ("。先别发：打开 archive.today 的旧快照看一下（没查到的过一会儿再查 archive.today/timemap/原网址），能用就引它，"
+                           f"用 telegram.py '{source.url}' --discard 移出清单；不能用再发" if source.look else
+                           f"，直接发：uv run scripts/archive/telegram.py '{source.url}'"))
 
 
 # ---------------------------------------------------------------- 元数据与 Zotero
@@ -175,6 +177,7 @@ class Source:
     snapshot: bytes = b""  # Internet Archive 那份快照的网页
     submitted: float = 0.0  # 这次新存的快照是什么时候提交的
     stale: str = ""  # 加了 --fresh，Internet Archive 给的却是以前的快照
+    look: bool = False  # archive.today 有没核对过的旧快照，或者没查到有没有
     lost: str = ""  # 网络存档漏了图，写明是哪一边、几张
     uses: tuple[str, ...] = ()  # 条目参考了来源里的什么（见 uses.py），空的是没有标过
 
@@ -592,7 +595,8 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
         source.notes.append(f"本地副本也有 {missing} 张图没存下来，打开看一下")
     if not source.ia and not source.at:
         if at_blocked and not submit:
-            source.notes.append(f"两种网络存档都不提交，只存进 Zotero；{at_old_note(source.url)}")
+            source.notes.append(f"两种网络存档都不提交，只存进 Zotero；{(old := at_old_note(source.url))}")
+            source.look = old != NO_OLD
         else:
             source.notes.append("两种网络存档都没有成功；只存进 Zotero")
 

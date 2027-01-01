@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import collections
+import contextlib
 import datetime as dt
 import re
 import time
@@ -17,6 +18,7 @@ import images
 import sites
 from box import SCREEN, BoxTab
 from download import comparable_url, fetch, log
+from machine_lock import LOCK_FOLDER, machine_lock
 from judge import BLOCK_MARKERS, blocked_title, coverage, normalize, too_early
 from sites import SiteRefused
 
@@ -82,16 +84,33 @@ class CaptchaNeeded(RuntimeError):
                 "同时在后台用原来的命令加 --wait 重跑，通过后会自动接着存")
 
 
+TIMEMAP_STOP = LOCK_FOLDER / "timemap-stop"  # 被限流后到什么时候再查，几个会话共用
+TIMEMAP_RETRY, TIMEMAP_PAUSE = 20, 600  # 先隔这么久重试一次，还不行就都停这么久（秒）
+
+
 def at_mementos(url: str) -> list[str]:
-    """archive.today 已有的快照，从旧到新。用它的 TimeMap 查，不开浏览器，也不用人机验证。"""
-    try:
-        body, _ = fetch(f"https://archive.today/timemap/{url}", tries=2, timeout=25)
-    except urllib.error.HTTPError as error:
-        if error.code == 404:
-            return []
-        raise
-    if b"Too Many Requests" in body[:200]:  # 查得太勤，状态码却是 200，不能当成没有
-        raise OSError("archive.today 的 TimeMap 查得太频繁，暂时不给查")
+    """archive.today 已有的快照，从旧到新。用它的 TimeMap 查，不开浏览器，也不用人机验证。
+    几个会话排队查。被限流时停一阵，报错说明没查到，不能当成没有，也不要换客户端去绕。"""
+    limited = "archive.today 的 TimeMap 查得太频繁，暂时不给查"
+    with machine_lock("timemap"):
+        until = 0.0
+        with contextlib.suppress(OSError, ValueError):
+            until = float(TIMEMAP_STOP.read_text())
+        if time.time() < until:
+            raise OSError(f"{limited}，{dt.datetime.fromtimestamp(until):%H:%M} 以后再查")
+        for last in (False, True):
+            try:
+                body, _ = fetch(f"https://archive.today/timemap/{url}", tries=2, timeout=25)
+            except urllib.error.HTTPError as error:
+                if error.code == 404:
+                    return []
+                raise
+            if b"Too Many Requests" not in body[:200]:  # 状态码却是 200
+                break
+            if last:
+                TIMEMAP_STOP.write_text(str(time.time() + TIMEMAP_PAUSE))
+                raise OSError(limited)
+            time.sleep(TIMEMAP_RETRY)
     return [re.sub(r"^http:", "https:", link) for link in
             re.findall(r'<([^>]+)>;\s*rel="[^"]*\bmemento\b[^"]*"', body.decode("utf-8", "replace"))]
 
@@ -161,12 +180,15 @@ def at_wait(tab: BoxTab, deadline: float, url: str = "") -> tuple[str, dict, boo
     raise RuntimeError("archive.today 存档超时。")
 
 
+NO_OLD = "archive.today 没有旧快照"
+
+
 def at_old_note(url: str) -> str:
     try:
         old = at_mementos(url)
     except OSError as error:
         return f"archive.today 的旧快照暂时查不到（{error}）"
-    return f"archive.today 有旧快照，没有核对，能用就引用：{old[-1]}" if old else "archive.today 没有旧快照"
+    return f"archive.today 有旧快照，没有核对，能用就引用：{old[-1]}" if old else NO_OLD
 
 
 # ---------------------------------------------------------------- 同域名近期的情况
