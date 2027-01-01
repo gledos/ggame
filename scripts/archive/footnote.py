@@ -27,6 +27,8 @@ from pathlib import Path
 
 from ruamel.yaml import YAML
 
+from tweet_time import tweet_time
+
 API = "http://127.0.0.1:23119/api/users/0"
 ROOT = Path(__file__).resolve().parents[2]
 UNAVAILABLE = Path(__file__).resolve().parent / "archive_unavailable.yml"
@@ -188,11 +190,6 @@ def readable_url(url: str) -> str:
 # 外链图标显示小鸟，网站名写 Twitter。
 TWITTER_RENAMED = 1690070400  # 2023-07-23 00:00 UTC
 TWEET_URL = re.compile(r"https?://(?:www\.|mobile\.)?(?:twitter|x)\.com/([^/?#]+)/status(?:es)?/(\d+)(.*)")
-
-
-def tweet_time(tweet_id: int) -> int:
-    """推文 ID（Snowflake）里的发布时间，Unix 秒。"""
-    return ((tweet_id >> 22) + 1288834974657) // 1000
 
 
 def old_tweet(url: str) -> str:

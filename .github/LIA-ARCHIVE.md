@@ -99,6 +99,16 @@ uv run scripts/archive/archive.py 原网址 --page docs/路径/页面.md --open-
 
 公开的 X 帖子不用打开，`archive.py` 会自己取正文、图片、作者和日期。
 
+X 链接的编号里有发布时间，几家报道写的日期不一致时先算一下，不用联网：
+
+```sh
+python3 scripts/archive/tweet_time.py https://x.com/用户名/status/编号
+```
+
++   它同时打印北京时间和 UTC。外媒常按当地日期写，差一天多半是时区不同。
++   转发有自己的编号，链接形如 `x.com/转发者/status/编号`。只有原帖链接时，算出来的是原帖时间，只能说明转发不早于它。
++   打开 `https://api.vxtwitter.com/转发者/status/编号`，有 `retweet` 一项就是转发，里面是原帖。
+
 ## 选择存档方式
 
 游戏发售日等只需核对出处的资料，可以加 `--zotero-only`。脚本仍会下载原文和附件，保存本地快照并生成脚注。它会跳过 Internet Archive 和 archive.today 的提交及旧快照查询，无需 Internet Archive 密钥。已有的存档链接仍会出现在脚注里。日后用 `footnote.py` 重新生成时也可加 `--zotero-only`，省略缺少网络存档的提示。检查脚注时，注意区分报道发布日期和游戏发售日。
