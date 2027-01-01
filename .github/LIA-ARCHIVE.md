@@ -75,7 +75,7 @@ uv run scripts/archive/read.py 输出目录 旧稿=https://web.archive.org/web/2
 +   验证页、出错页、离线页和只有脚本的空壳会报错，留在 `名字.坏页.html`，不算读到。引的就是这种提示页时加 `--any`。提示「看一眼是不是验证页、登录页」的，自己打开确认。
 +   archive.today 的旧快照连着读十几份到三十几份，多半会要人机验证。份数多时加 `--wait` 放在后台跑，它会等 Lia 点完再接着读，不用另写脚本。
 +   查一个网址有哪些快照，也用 `read.py`，它会排队。写法照抄 `read.py` 开头「Internet Archive 的查询网址」那条，不要用 `curl`，多半会被限流。
-+   退出码 1 是有没读到的。3 是 archive.today 要人机验证，请 Lia 点一次后原样重跑。4 是 Internet Archive 一直限流，过一阵再重跑。
++   退出码 1 是有没读到的。3 是 archive.today 要人机验证，请 Lia 点一次，同时加 `--wait` 在后台重跑。4 是 Internet Archive 一直限流，过一阵再重跑。
 
 ### X 链接的发布时间
 
