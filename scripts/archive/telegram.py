@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["parsehub==2.4.15", "cryptography>=45", "requests[socks]>=2.32", "playwright>=1.55", "zhconv>=1.4", "ruamel.yaml>=0.18"]
+# dependencies = ["parsehub==2.4.15", "cryptography>=45", "requests[socks]>=2.32", "playwright>=1.55", "zhconv>=1.4", "ruamel.yaml>=0.18", "telethon==1.46.0", "cryptg>=0.5", "python-socks[asyncio]>=2.4"]
 # ///
 """把小红书、微博、知乎、X 等不便存档的内容转存到 Telegram 频道，打印消息网址。
 
@@ -19,6 +19,7 @@
 本机设置（主文件夹 .secrets/telegram.env）：
     TOKEN_FILE   含 bot 密钥的文件，里面有一行 TELEGRAM_BOT_TOKEN=…
     CHANNEL      频道，例如 @ggame_archive
+    API_ID、API_HASH  可选，my.telegram.org 申请的。有了才能发超过 50 MB 的文件
 """
 
 from __future__ import annotations
@@ -39,11 +40,12 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import big_file  # noqa: E402
 import channel_queue  # noqa: E402
 import footnote  # noqa: E402
 import zotero_local as zot  # noqa: E402
 import site_rules  # noqa: E402
-from machine_lock import machine_lock  # noqa: E402
+from machine_lock import drop_proxies, machine_lock  # noqa: E402
 from mentions import markup, plain  # noqa: E402
 from parsehub_post import parse_with_parsehub  # noqa: E402
 from post import BEIJING, Post, fail  # noqa: E402
@@ -199,10 +201,40 @@ def geph_proxy() -> dict[str, str] | None:
     return dict.fromkeys(("http", "https"), f"socks5h://{GEPH[0]}:{GEPH[1]}")
 
 
+def too_big(bot: Bot, post: Post) -> list[Path]:
+    """Bot API 发不了、但能用 big_file.py 发的文件。"""
+    return [path for path in post.files if FILE_BYTES < path.stat().st_size <= bot.limit]
+
+
+def send_big(bot: Bot, post: Post, first: int) -> bool:
+    """发超过 50 MB 的文件，回复在正文后面。正文已经发出，所以失败只记下来，不退出。
+    可能传很久，不占 telegram 锁，免得挡住别的会话。"""
+    done = True
+    for path in too_big(bot, post):
+        try:
+            bot.big_file(path, first)
+        except Exception as error:  # noqa: BLE001 —— 错误信息可能带密钥，只报类型
+            post.notes.append(f"大文件没有发成（{type(error).__name__}）。先到频道看有没有，没有再用 --big-files 补发")
+            done = False
+    return done
+
+
+def send_missing_big(bot: Bot, post: Post) -> None:
+    """--big-files：正文发过了，只补发当时太大的文件。"""
+    link = read_json(LEDGER).get(post.url) or fail("这个网址还没发过，去掉 --big-files。")
+    if not too_big(bot, post):
+        fail("没有要补发的大文件，或者 .secrets/telegram.env 里没有 API_ID、API_HASH。")
+    if not send_big(bot, post, int(link.rsplit("/", 1)[1])):
+        fail(post.notes[-1])
+    print(f"已补发到：{link}")
+
+
 class Bot:
-    def __init__(self, token: str, channel: str) -> None:
+    def __init__(self, token: str, channel: str, api: tuple[int, str] | None = None) -> None:
         self._base, self.channel = f"https://api.telegram.org/bot{token}/", channel
         self.maybe_sent = False  # 有消息发出去了，或者说不准
+        self._token, self._api = token, api
+        self.limit = big_file.LIMIT if api else FILE_BYTES
 
     def call(self, method: str, data: dict, files: list[Path] = (), optional: bool = False) -> object:
         """optional：Telegram 拒绝时返回空，不退出。发消息一律静音，连着发很多条也不打扰订阅的人。"""
@@ -230,6 +262,9 @@ class Bot:
                 fail(f"Telegram {method} 失败：{reply.get('description')}")
             time.sleep(wait + 1)
         fail(f"Telegram {method} 一直限速，稍后再试。")
+
+    def big_file(self, path: Path, reply_to: int) -> None:
+        big_file.send(path, self.channel, reply_to, self._token, self._api, GEPH)
 
     def text(self, body: str, reply_to: int | None) -> int:
         data = {"chat_id": self.channel, "text": body, "parse_mode": "HTML", "link_preview_options": '{"is_disabled":true}'}
@@ -259,8 +294,8 @@ def send(bot: Bot, post: Post, saved: str) -> int:
     for path in post.files:
         if kind := media_kind(path):
             files.append((path, kind))
-        else:
-            post.notes.append(f"{path.suffix.lstrip('.')} 文件超过 50 MB 或为空，没有上传")
+        elif not FILE_BYTES < path.stat().st_size <= bot.limit:
+            post.notes.append(f"{path.suffix.lstrip('.')} 文件超过 {bot.limit // 1_000_000} MB 或为空，没有上传")
     head, groups, first = header(post, saved), albums(files), None
     whole = f"{head}\n\n{markup(post.text, post.url)}".strip()
     if groups and tg_length(plain(whole)) <= CAPTION_LIMIT:
@@ -404,7 +439,8 @@ def open_bot() -> Bot:
     channel = settings.get("CHANNEL", "")
     if not token or not channel.startswith("@"):
         fail("缺少 .secrets/telegram.env 里的 TOKEN_FILE 或 CHANNEL。")
-    return Bot(token, channel)
+    api = (int(settings["API_ID"]), settings["API_HASH"]) if settings.get("API_ID") and settings.get("API_HASH") else None
+    return Bot(token, channel, api)
 
 
 def wait_and_retry(bot: Bot) -> None:
@@ -460,6 +496,7 @@ def main() -> None:
     parser.add_argument("--author", help="覆盖作者")
     parser.add_argument("--date", help="覆盖发布日期")
     parser.add_argument("--dry-run", action="store_true", help="只解析和下载，不发送")
+    parser.add_argument("--big-files", action="store_true", help="发过的网址，补发当时太大没发成的文件")
     parser.add_argument("--force", action="store_true", help="发过也再发一次")
     parser.add_argument("--sent", metavar="消息网址", help="上次中断前其实已经发完整了：记下第一条消息的网址，接着写脚注，不再发")
     parser.add_argument("--preview", action="store_true", help="这个网站以前没有链接预览，也再试一次")
@@ -468,6 +505,7 @@ def main() -> None:
     parser.add_argument("--discard", action="store_true", help="这个网址不发了，从待发清单里去掉")
     parser.add_argument("--background", action="store_true", help=argparse.SUPPRESS)
     args = parser.parse_args()
+    drop_proxies()
 
     if args.background:
         wait_and_retry(open_bot())
@@ -492,7 +530,7 @@ def main() -> None:
         with machine_lock("telegram"):
             mark(LEDGER, public_url(args.url), args.sent)
             mark(SENDING, public_url(args.url), None)
-    if not args.dry_run and not args.force and (old := read_json(LEDGER).get(public_url(args.url))):
+    if not args.dry_run and not args.force and not args.big_files and (old := read_json(LEDGER).get(public_url(args.url))):
         print(f"已经存过：{old}")
         start_background()
         if item:
@@ -522,9 +560,14 @@ def main() -> None:
         if sum(p.stat().st_size for p in post.files) > PHOTO_BYTES and not geph_proxy():
             fail("文件超过 10 MB，迷雾通没开，没有发送。打开迷雾通再重跑，不用付费节点传。")
         bot = open_bot()
+        if args.big_files:
+            send_missing_big(bot, post)
+            return
         shown = len(post.notes)
         with machine_lock("telegram"):
             link, first = send_once(bot, post, args.force)
+        if first:
+            send_big(bot, post, first)  # 下载的文件在临时文件夹里，要在删掉之前发
     print(f"Telegram 转存：{link}" if first else f"已经存过：{link}")
     for note in post.notes[shown:]:
         print(f"注意：{note}")

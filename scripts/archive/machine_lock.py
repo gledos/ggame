@@ -36,6 +36,12 @@ def browser_env() -> dict[str, str]:
     return {key: value for key, value in os.environ.items() if key.upper() not in PROXY_VARIABLES}
 
 
+def drop_proxies() -> None:
+    """去掉会话带来的代理变量（7901 是付费节点），由 Clash 按域名分流：国内直连，国外走迷雾通。"""
+    for key in [key for key in os.environ if key.upper() in PROXY_VARIABLES]:
+        del os.environ[key]
+
+
 @contextlib.contextmanager
 def machine_lock(name: str, wait: float = WAIT, slots: int = 1):
     """占用 name，等不到时抛出 TimeoutError。同一进程里可以嵌套。slots 是最多几个进程同时用。"""

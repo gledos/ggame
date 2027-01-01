@@ -33,6 +33,9 @@ from turns import turn
 
 sys.path.append(str(Path(__file__).resolve().parents[1] / "archive"))
 import ia_queue  # noqa: E402
+from machine_lock import drop_proxies  # noqa: E402
+
+drop_proxies()
 
 MAIN = Path(subprocess.check_output(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
                                     cwd=Path(__file__).parent, text=True).strip()).parent

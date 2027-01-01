@@ -23,7 +23,7 @@ import re
 import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import ProxyHandler, Request, build_opener
 
 from PIL import Image
 import pillow_jxl  # noqa: F401  注册 JPEG XL 解码器
@@ -104,7 +104,7 @@ def serve(route, scene):
         data = file.read_bytes()
     elif kind == "media":
         url = "https://media.gledos.science" + urlsplit(route.request.url).path.replace("/media/", "/ggame/", 1)
-        data = urlopen(Request(url, headers={"User-Agent": "banner-render"}), timeout=30).read()
+        data = build_opener(ProxyHandler({})).open(Request(url, headers={"User-Agent": "banner-render"}), timeout=30).read()
     else:
         print(f"{scene}：没有文件 {file}", file=sys.stderr)
         return route.fulfill(status=404)

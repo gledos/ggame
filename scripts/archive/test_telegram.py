@@ -3,16 +3,19 @@
 # dependencies = ["requests>=2.32", "pillow>=11", "zhconv>=1.4", "ruamel.yaml>=0.18"]
 # ///
 """离线运行：uv run scripts/archive/test_telegram.py"""
+import asyncio
 import io
 import json
 import re
 import sys
 import tempfile
+import time
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
+import big_file
 import parsehub_post
 import requests
 import telegram
@@ -253,6 +256,49 @@ class Telegram(unittest.TestCase):
             bot.call("deleteMessage", {"message_id": 1})
         self.assertEqual([call.kwargs["data"].get("disable_notification") for call in post.call_args_list], ["true", None])
 
+    def test_big_files_follow_the_text(self):
+        big = self.folder / "a.mp4"
+        big.write_bytes(b"0" * 11)
+        for api, sent in ((None, 0), ((1, "h"), 1)):
+            bot, post = FakeBot(), self.post(text="甲", files=[big])
+            bot.big_file = MagicMock()
+            with patch.object(telegram, "FILE_BYTES", 10):
+                bot.limit = 100 if api else 10
+                first = telegram.send(bot, post, "2026-12-28")
+                self.assertTrue(telegram.send_big(bot, post, first))
+            self.assertEqual(bot.big_file.call_count, sent)
+            self.assertEqual("没有上传" in bot.calls[0][1]["text"], not sent)
+            if sent:
+                bot.big_file.assert_called_with(big, 1)
+
+    def test_failed_big_file_hides_the_reason(self):
+        big = self.folder / "a.mp4"
+        big.write_bytes(b"0" * 11)
+        bot, post = FakeBot(), self.post(files=[big])
+        bot.limit, bot.big_file = 100, MagicMock(side_effect=ValueError("SECRET"))
+        with patch.object(telegram, "FILE_BYTES", 10):
+            self.assertFalse(telegram.send_big(bot, post, 1))
+        self.assertIn("--big-files", post.notes[0])
+        self.assertNotIn("SECRET", post.notes[0])
+
+    def test_big_file_gives_up_when_stuck(self):
+        with patch.object(big_file, "STALL", 0.05), self.assertRaises(TimeoutError):
+            asyncio.run(big_file.until_stalled(asyncio.sleep(30), [time.monotonic()]))
+
+    def test_big_files_are_sent_before_cleanup(self):
+        big = self.folder / "a.mp4"
+        big.write_bytes(b"0" * 11)
+        bot = FakeBot()
+        bot.limit, seen = 100, []
+        bot.big_file = lambda path, first: seen.append((path.exists(), first))
+        (self.folder / "token.env").write_text("TELEGRAM_BOT_TOKEN='1:SECRET'\n")
+        (self.folder / "telegram.env").write_text(f"TOKEN_FILE={self.folder / 'token.env'}\nCHANNEL=@test\n")
+        with patch.object(telegram, "FILE_BYTES", 10):
+            self.run_main(self.post(text="甲", files=[big]), bot=bot)
+            self.assertEqual(seen, [(True, 1)])
+            self.run_main(self.post(text="甲", files=[big]), "--big-files", bot=bot)
+        self.assertEqual(seen, [(True, 1)] * 2)
+
     def test_big_files_wait_for_geph(self):
         big = self.folder / "a.mp4"
         big.write_bytes(b"0" * (telegram.PHOTO_BYTES + 1))
@@ -325,11 +371,11 @@ class Telegram(unittest.TestCase):
         self.assertEqual(call.call_count, 2)
         self.assertTrue(all(one["tries"] == 1 and one["next"] > 0 for one in telegram.read_json(telegram.PENDING).values()))
 
-    def run_main(self, post, *options):
+    def run_main(self, post, *options, bot=None):
         with (patch.object(telegram, "parse_with_parsehub", return_value=post) as parse,
               patch.object(telegram, "secrets_folder", return_value=self.folder),
               patch.object(telegram, "send_preview", return_value=None), patch.object(telegram, "PENDING", self.folder / "pending.json"),
-              patch.object(telegram, "Bot", return_value=FakeBot()),
+              patch.object(telegram, "Bot", return_value=bot or FakeBot()),
               patch.object(sys, "argv", ["telegram.py", post.url, *options]), redirect_stdout(io.StringIO()) as out):
             telegram.main()
         return out.getvalue(), parse.called
