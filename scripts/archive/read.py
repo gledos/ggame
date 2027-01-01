@@ -22,6 +22,7 @@
 
 存成 名字.html 和 名字.txt（--page 的是 标签-时间，archive.today 的是 at-名字）。PDF 存成 .pdf，要另外读；
 JSON、纯文本原样存。已有的跳过，可以原样重跑。
+要读的一次全写上，不用拆成几条命令：原网页同时读三个，Internet Archive 和 archive.today 有限流，逐份读。
 
 验证页、出错页、离线页和只有脚本的空壳一律报错，留在 名字.坏页.html 里，不当成正文。
 要引的就是这种提示页时加 --any。
@@ -32,12 +33,15 @@ JSON、纯文本原样存。已有的跳过，可以原样重跑。
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
 import re
 import subprocess
 import sys
 import time
+from collections.abc import Callable
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import dataclass
 from html import unescape
 from pathlib import Path
@@ -55,6 +59,7 @@ CITED = re.compile(r'https?://web\.archive\.org/web/(\d{14})(?:\w\w_)?/(.*?)(?=\
 SHORT = re.compile(r"[A-Za-z0-9]{4,6}(?:#\S*)?")
 AT = re.compile(r"(?:https?://)?archive\.(?:today|is|ph|li|md|vn|fo)/(.+)")
 BROKEN = re.compile(r"(?:^|\W)(?:error\W*[45]\d\d|[45]\d\d\W+(?:error|bad gateway|service|web server))|temporarily offline|^wayback machine$", re.I)
+PAGES = 3  # 同时读几个原网页
 TABS = 4  # archive.today 每读几份放开一次排队，让别的会话用
 AGAIN = 3  # --wait 时，点完验证一份都没读到又要验证，连着几次就停
 
@@ -214,6 +219,10 @@ def download(item: Item) -> tuple[bytes, str]:
     return source.body, source.content_type
 
 
+def read_one(out: Path, item: Item, anything: bool) -> str:
+    return f"{item.name} {keep(out, item, *download(item), anything)} {item.url[:120]}"
+
+
 def read_at(tab: BoxTab, out: Path, item: Item, anything: bool) -> str:
     page, _ = archive_today.at_visit(tab, item.url, "", time.time() + 180)
     if not page:
@@ -244,17 +253,30 @@ def run(out: Path, items: list[Item], anything: bool = False, wait: bool = False
         print(f"{item.name} 没读到：{str(reason)[:300]}", flush=True)
 
     limited = False
-    for item in (item for item in todo if item.kind != "at"):
-        if limited and item.kind == "ia":
-            unread.append(item.name)
-            continue
+
+    def settle(item: Item, result: Callable[[], str]) -> None:
+        nonlocal limited
         try:
-            print(item.name, keep(out, item, *download(item), anything), item.url[:120], flush=True)
+            print(result(), flush=True)
         except Limited:
             limited = True
             failed(item, "Internet Archive 一直限流，已经自动停过几次，其余的快照先不读")
         except (Unread, OSError, RuntimeError) as error:
             failed(item, error)
+
+    pages = [item for item in todo if item.kind == "web"]
+    # 用进程，不用线程：无窗口 Chrome 打开期间会改整个进程的代理变量（chrome.direct）
+    with ProcessPoolExecutor(min(PAGES, len(pages))) if len(pages) > 1 else contextlib.nullcontext() as pool:
+        running = {pool.submit(read_one, out, item, anything): item for item in pages} if pool else {}
+        for item in todo:
+            if item.kind == "at" or item in running.values():
+                continue
+            if limited and item.kind == "ia":
+                unread.append(item.name)
+            else:
+                settle(item, lambda item=item: read_one(out, item, anything))
+        for done in as_completed(running):
+            settle(running[done], done.result)
 
     later = [item for item in todo if item.kind == "at"]
     waiting, stuck = list(later), 0

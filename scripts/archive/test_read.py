@@ -8,7 +8,9 @@ import io
 import json
 import subprocess
 import tempfile
+import threading
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -119,6 +121,20 @@ class Reading(unittest.TestCase):
                 self.assertEqual(self.go("a=https://a.example/"), 1)
             self.assertIn(said, self.said.getvalue())
         self.assertEqual(self.names(), [])
+
+    def test_original_pages_are_read_together(self):
+        together = threading.Barrier(read.PAGES, timeout=5)  # 没有同时读三个就会超时
+
+        def page(source):
+            together.wait()
+            if "/b" in source.url:
+                raise OSError("断了")
+            source.body = GOOD.encode()
+
+        with patch.object(read, "ProcessPoolExecutor", ThreadPoolExecutor), patch("archive.download_original", side_effect=page):
+            self.assertEqual(self.go("a=https://a.example/a", "b=https://a.example/b", "c=https://a.example/c", f"d={WAYBACK}", answers=[html(GOOD)]), 1)
+        self.assertEqual([name for name in self.names() if name.endswith(".txt")], ["a.txt", "c.txt", "d.txt"])
+        self.assertIn("没读到 1 份：b", self.said.getvalue())
 
     def test_other_files(self):
         cdx = "https://web.archive.org/cdx/search/cdx?url=a.example"
