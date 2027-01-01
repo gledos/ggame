@@ -33,6 +33,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from urllib.parse import quote
 
 import requests
 
@@ -125,38 +126,58 @@ def finish(item: dict, link: str) -> None:
 # ---------------------------------------------------------------- 排版
 
 
-# 网址和邮箱排在前面，先整段认出来，里面的 @ 就不会当成用户名。只认 ASCII：中文紧挨着 @ 时也要认得出。
-MENTION = re.compile(r"""
-    https?://[!-~]+
-  | (?<![A-Za-z0-9_@.-])(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}/[!-~]*              # 没写 https 的网址
-  | [A-Za-z0-9_][A-Za-z0-9_.+%-]*@(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}          # 邮箱
-  | (?<![A-Za-z0-9_])(?P<name>@[A-Za-z0-9_]+(?:[.-][A-Za-z0-9_]+)*(?:@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)?)
-""", re.X)
+DOMAIN = r"(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}"  # 域名
 
 
-def markup(text: str, tag: str = "") -> str:
-    """转成 HTML，@用户名 用等宽字体，免得 Telegram 链接到同名的别人。tag 是其余文字的样式，等宽不能和它嵌套。"""
+def mentions(handle: str) -> re.Pattern:
+    """找 @用户名。网址和邮箱排在前面，先整段认出来，里面的 @ 就不会当成用户名。"""
+    return re.compile(rf"""
+        https?://[!-~]+
+      | (?<![A-Za-z0-9_@.-]){DOMAIN}/[!-~]*                     # 没写 https 的网址
+      | [A-Za-z0-9_][A-Za-z0-9_.+%-]*@{DOMAIN}                  # 邮箱
+      | (?<![A-Za-z0-9_])@(?:                                 # 中文紧挨着 @ 时也要认得出
+            (?P<user>[A-Za-z0-9_]+(?:[.-][A-Za-z0-9_]+)*)@(?P<server>{DOMAIN})
+          | (?P<bluesky>(?:[A-Za-z0-9-]+\.)+bsky\.social)(?![A-Za-z0-9])
+          | (?P<local>(?>{handle or "(?!)"}))(?!…|\.\.\.)       # 后面是省略号的可能被截断过，不链接
+          | (?P<other>[A-Za-z0-9_]+(?:[.-][A-Za-z0-9_]+)*)
+        )""", re.X)
+
+
+def markup(text: str, url: str, tag: str = "") -> str:
+    """转成 HTML，@用户名 链接到原网站（url 所在的网站）的主页，免得 Telegram 链接到同名的别人；不知道主页的用等宽字体。
+
+    tag 是其余文字的样式，等宽不能和它嵌套。
+    """
     def styled(part: str) -> str:
         part = html.escape(part)
         return f"<{tag}>{part}</{tag}>" if tag and part else part
 
+    site = site_rules.find(url)
     done, place = "", 0
-    for found in MENTION.finditer(text):
-        if found["name"]:
-            done += f"{styled(text[place:found.start()])}<code>{found['name']}</code>"
-            place = found.end()
+    for found in mentions(site.handle if site.profile else "").finditer(text):
+        name = found[0]
+        if not name.startswith("@"):
+            continue
+        if found["server"]:
+            link = f"https://{found['server']}/@{found['user']}"
+        elif found["bluesky"]:
+            link = f"https://bsky.app/profile/{found['bluesky']}"
+        else:
+            link = site.profile.format(quote(found["local"])) if found["local"] else ""
+        done += styled(text[place:found.start()]) + (f'<a href="{html.escape(link)}">{name}</a>' if link else f"<code>{name}</code>")
+        place = found.end()
     return done + styled(text[place:])
 
 
 def shown_length(markup: str) -> int:
     """去掉标签以后的长度，Telegram 的上限按这个算。"""
-    return tg_length(html.unescape(re.sub(r"</?(?:b|code)>", "", markup)))
+    return tg_length(html.unescape(re.sub(r"</?(?:b|code|a)\b[^>]*>", "", markup)))
 
 
 def header(post: Post, saved: str) -> str:
     """消息开头：标题、作者、日期、原网址。返回 HTML。"""
-    lines = [markup(post.title, "b")] if post.title else []
-    lines.append(markup("，".join(x for x in (post.author, site_name(post.url), post.date) if x)))
+    lines = [markup(post.title, post.url, "b")] if post.title else []
+    lines.append(markup("，".join(x for x in (post.author, site_name(post.url), post.date) if x), post.url))
     lines += [html.escape(post.url), f"存档日期：{saved}", *(f"注：{html.escape(note)}" for note in post.notes)]
     return "\n".join(lines)
 
@@ -173,7 +194,10 @@ def split_text(text: str, limit: int) -> list[str]:
         while tg_length(text[:cut]) > limit:
             cut -= 1
         place = max(text.rfind("\n\n", 0, cut), text.rfind("\n", 0, cut))
-        cut = place + 1 if place > cut // 2 else cut
+        if place > cut // 2:
+            cut = place + 1
+        elif (name := re.search(r"@[\w.@-]*$", text[:cut])) and name.start() > cut // 2:
+            cut = name.start()  # 不把 @用户名 切成两半，半个会链接到别人
         parts.append(text[:cut])
         text = text[cut:]
     return [part for part in (*parts, text) if part.strip()]
@@ -269,16 +293,16 @@ def send(bot: Bot, post: Post, saved: str) -> int:
         else:
             post.notes.append(f"{path.suffix.lstrip('.')} 文件超过 50 MB 或为空，没有上传")
     head, groups, first = header(post, saved), albums(files), None
-    whole = f"{head}\n\n{markup(post.text)}".strip()
+    whole = f"{head}\n\n{markup(post.text, post.url)}".strip()
     if groups and shown_length(whole) <= CAPTION_LIMIT:
         first = bot.album(groups.pop(0), whole, None)
     else:
         room = TEXT_LIMIT - shown_length(head) - 2
         start = split_text(post.text, room)[:1]
         rest = post.text[len(start[0]):] if start else ""
-        first = bot.text(f"{head}\n\n{markup(start[0]) if start else ''}".strip(), None)
+        first = bot.text(f"{head}\n\n{markup(start[0], post.url) if start else ''}".strip(), None)
         for part in split_text(rest, TEXT_LIMIT):
-            bot.text(markup(part), first)
+            bot.text(markup(part, post.url), first)
     for group in groups:
         bot.album(group, "", first)
     return first

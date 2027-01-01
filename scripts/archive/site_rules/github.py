@@ -27,4 +27,5 @@ def metadata(url: str, html: str) -> dict[str, str]:
     return {}
 
 
-SITES = [Site("GitHub", ("github.com",), channel=False, metadata=metadata)]
+SITES = [Site("GitHub", ("github.com",), channel=False, metadata=metadata,
+              profile="https://github.com/{}", handle=r"[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*")]

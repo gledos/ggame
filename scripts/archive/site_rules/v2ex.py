@@ -59,4 +59,4 @@ def metadata(url: str, html: str) -> dict[str, str]:
     return {"title": unescape(found[1]), "author": unescape(found[2]), "site": "V2EX", "date": found[3]} if found else {}
 
 
-SITES = [Site("V2EX", ("v2ex.com",), channel=False, metadata=metadata, page=page)]
+SITES = [Site("V2EX", ("v2ex.com",), channel=False, metadata=metadata, page=page, profile="https://www.v2ex.com/member/{}")]

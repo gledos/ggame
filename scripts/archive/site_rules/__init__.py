@@ -10,14 +10,19 @@
 
 from __future__ import annotations
 
-from site_rules import bilibili, coolapk, discuz, facebook, github, greatfire, nga, steam, telegram_channel, v2ex, weibo, weixin, x, xiaohongshu, zhihu
+from site_rules import bilibili, bluesky, coolapk, discuz, facebook, github, greatfire, nga, steam, telegram_channel, v2ex, weibo, weixin, x, xiaohongshu, zhihu
 from site_rules.base import Site, host_of, without_fragment
 
-MODULES = (xiaohongshu, weibo, zhihu, x, bilibili, weixin, coolapk, nga, facebook, github, greatfire, telegram_channel, steam, v2ex)
+MODULES = (xiaohongshu, weibo, zhihu, x, bilibili, weixin, coolapk, nga, facebook, github, greatfire, telegram_channel, steam, v2ex, bluesky)
 # 只有名字、没有专门规则的网站
-PLAIN = {"douyin.com": "抖音", "douban.com": "豆瓣", "tieba.baidu.com": "百度贴吧", "threads.com": "Threads", "toutiao.com": "今日头条",
-         "bgm.tv": "Bangumi", "bangumi.tv": "Bangumi", "youtube.com": "YouTube", "instagram.com": "Instagram"}
-SITES = [site for module in MODULES for site in module.SITES] + [Site(name, (domain,)) for domain, name in PLAIN.items()]
+PLAIN = {"douyin.com": "抖音", "douban.com": "豆瓣", "tieba.baidu.com": "百度贴吧", "toutiao.com": "今日头条",
+         "bgm.tv": "Bangumi", "bangumi.tv": "Bangumi"}
+DOTTED = r"[A-Za-z0-9_]+(?:\.+[A-Za-z0-9_]+)*"  # 用户名中间可以有点，句末的点不算
+# 没有别的规则，只知道 @用户名 的主页在哪里
+PROFILES = [Site("Threads", ("threads.com", "threads.net"), profile="https://www.threads.com/@{}", handle=DOTTED),
+            Site("Instagram", ("instagram.com",), profile="https://www.instagram.com/{}/", handle=DOTTED),
+            Site("YouTube", ("youtube.com",), profile="https://www.youtube.com/@{}", handle=r"[A-Za-z0-9_]+(?:[.-]+[A-Za-z0-9_]+)*")]
+SITES = [site for module in MODULES for site in module.SITES] + PROFILES + [Site(name, (domain,)) for domain, name in PLAIN.items()]
 UNKNOWN = Site(channel=False)
 
 

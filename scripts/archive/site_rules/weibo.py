@@ -31,4 +31,5 @@ def refine(post, url: str, raw: dict) -> None:
     post.preview = weibo_desktop(raw)
 
 
-SITES = [Site("微博", ("weibo.com", "weibo.cn"), public_url=without_query, refine=refine)]
+SITES = [Site("微博", ("weibo.com", "weibo.cn"), public_url=without_query, refine=refine,
+              profile="https://weibo.com/n/{}", handle=r"[\w-]+")]  # 昵称可以有汉字

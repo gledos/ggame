@@ -83,5 +83,6 @@ def page(url: str) -> bytes:
             f"正文和图片取自 FxTwitter 的公开接口。{escape('；'.join(notes))}</footer></body></html>").encode()
 
 
-RULES = {"public_url": public_url, "metadata": metadata, "post": post, "post_pattern": TWEET_URL, "page": page, "untitled": True}
+RULES = {"public_url": public_url, "metadata": metadata, "post": post, "post_pattern": TWEET_URL, "page": page, "untitled": True,
+         "profile": "https://x.com/{}", "handle": r"[A-Za-z0-9_]{1,15}(?![A-Za-z0-9_])"}
 SITES = [Site("X", ("x.com",), **RULES), Site("Twitter", ("twitter.com",), **RULES)]

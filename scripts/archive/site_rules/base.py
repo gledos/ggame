@@ -31,6 +31,8 @@ class Site:
     post: Callable | None = None  # (网址, 文件夹) → Post；不写就交给 parsehub
     post_pattern: re.Pattern | None = None  # 只有符合的网址才用 post
     refine: Callable | None = None  # (Post, 网址, 原始数据)：补充 parsehub 的结果
+    profile: str = ""  # 正文里 @用户名 链接到哪里，{} 换成用户名；只凭用户名找不到主页的网站不写
+    handle: str = r"[A-Za-z0-9_]+"  # 用户名的正则，要写到整个用户名为止，只认出半个会链接到别人
     login: tuple[str, tuple[str, ...]] | None = None  # parsehub 要登录时：(登录后才有的 Cookie 名, 域名)
 
     def covers(self, host: str) -> bool:

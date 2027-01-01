@@ -195,32 +195,46 @@ class Telegram(unittest.TestCase):
             self.assertEqual("".join(parts), text)
             self.assertTrue(all(telegram.tg_length(part) <= 4096 for part in parts))
 
-    def test_mentions_are_monospace(self):
-        for text, names in (
-            ("@abc 你好", ["@abc"]),
-            ("转发@abc：好", ["@abc"]),
-            ("//@a_b1://@cd:(@ef)", ["@a_b1", "@cd", "@ef"]),
-            ("谢谢 @abc.", ["@abc"]),
-            ("@me.bsky.social 和 @me@mastodon.social", ["@me.bsky.social", "@me@mastodon.social"]),
-            ("https://t.cn/A6x @abc", ["@abc"]),
-            ("https://t.cn/A6x转发@abc", ["@abc"]),
-            ("联系a.b+c@example.com，或 x-y@mail.example.co.uk", []),
-            ("mailto:a@example.com", []),
-            ("https://www.youtube.com/@abc youtube.com/@abc https://a:b@example.com/?q=@abc", []),
-            ("icon@2x.png、5 @ 3、@中文名", []),
+    def test_mentions_link_to_the_original_site(self):
+        weibo, x, other = "https://m.weibo.cn/detail/1", "https://x.com/a/status/1", "https://example.org/1"
+        for url, text, marks in (
+            (weibo, "转发@abc：好//@a_b-1://@中文名abc:", {"@abc": "https://weibo.com/n/abc", "@a_b-1": "https://weibo.com/n/a_b-1",
+                                                     "@中文名abc": "https://weibo.com/n/%E4%B8%AD%E6%96%87%E5%90%8Dabc"}),
+            (x, "甲（@abc）谢谢@d_e转发 @fg.", {"@abc": "https://x.com/abc", "@d_e": "https://x.com/d_e", "@fg": "https://x.com/fg"}),
+            ("https://twitter.com/a/status/1", "@abc", {"@abc": "https://x.com/abc"}),
+            (x, "@sixteen_letters_ 被截断的 @abc… @abd...", {"@sixteen_letters_": "", "@abc": "", "@abd": ""}),
+            (x, "@me.bsky.social 和 @me@mastodon.social", {"@me.bsky.social": "https://bsky.app/profile/me.bsky.social",
+                                                          "@me@mastodon.social": "https://mastodon.social/@me"}),
+            ("https://bsky.app/profile/a/post/1", "@jay.bsky.team @abc", {"@jay.bsky.team": "https://bsky.app/profile/jay.bsky.team", "@abc": ""}),
+            ("https://www.threads.com/@a/post/1", "@a.b.", {"@a.b": "https://www.threads.com/@a.b"}),
+            ("https://www.instagram.com/p/1", "@a.b", {"@a.b": "https://www.instagram.com/a.b/"}),
+            ("https://www.youtube.com/watch?v=1", "@a-b", {"@a-b": "https://www.youtube.com/@a-b"}),
+            ("https://github.com/a/b", "@a-b", {"@a-b": "https://github.com/a-b"}),
+            ("https://www.v2ex.com/t/1", "@abc", {"@abc": "https://www.v2ex.com/member/abc"}),
+            (other, "//@abc: @中文名", {"@abc": ""}),
+            (x, "https://t.cn/A6x转发@abc", {"@abc": "https://x.com/abc"}),
+            *((url, text, {}) for url in (weibo, x, other) for text in (
+                "联系a.b+c@example.com，或 x-y@mail.example.co.uk", "mailto:a@example.com", "icon@2x.png、5 @ 3",
+                "https://www.youtube.com/@abc youtube.com/@abc https://a:b@example.com/?q=@abc")),
         ):
-            with self.subTest(text):
-                marked = telegram.markup(text)
-                self.assertEqual(re.findall("<code>(.*?)</code>", marked), names)
-                self.assertEqual(re.sub("</?code>", "", marked), text)
-        self.assertEqual(telegram.markup("a<b @abc & c", "b"), "<b>a&lt;b </b><code>@abc</code><b> &amp; c</b>")
+            with self.subTest(url=url, text=text):
+                marked = telegram.markup(text, url)
+                found = {name or code: link for link, name, code in re.findall('<a href="(.*?)">(.*?)</a>|<code>(.*?)</code>', marked)}
+                self.assertEqual(found, marks)
+                self.assertEqual(re.sub("<.*?>", "", marked), text)
+                self.assertEqual(telegram.shown_length(marked), telegram.tg_length(text))
+        self.assertEqual(telegram.markup("a<b @abc & c", other, "b"), "<b>a&lt;b </b><code>@abc</code><b> &amp; c</b>")
 
     def test_mentions_everywhere_in_a_post(self):
         bot = FakeBot()
         telegram.send(bot, self.post(title="题 @t1", author="甲 @a1", text="@b1\n" + "字" * 5000 + "\n@c1"), "2026-12-28")
         sent = "".join(call[1]["text"] for call in bot.calls)
-        self.assertEqual(re.findall("<code>(.*?)</code>", sent), ["@t1", "@a1", "@b1", "@c1"])
+        self.assertEqual(re.findall('<a href="https://weibo.com/n/.*?">(.*?)</a>', sent), ["@t1", "@a1", "@b1", "@c1"])
         self.assertTrue(all(telegram.shown_length(call[1]["text"]) <= 4096 for call in bot.calls))
+
+    def test_split_does_not_cut_a_name(self):
+        text = "字" * 4090 + "@abcdefghij 好"
+        self.assertEqual(telegram.split_text(text, 4096), ["字" * 4090, "@abcdefghij 好"])
 
     def test_short_post_is_one_message(self):
         bot = FakeBot()
