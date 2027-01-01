@@ -1,7 +1,7 @@
 ---
 title: DSGame
-description: "成人游戏开发组 DSGame 制作过《Seek Girl》系列。2023年5月，DSGame 有制作组成员被抓，工作室停止运作，正在开发的游戏全部停止，后续剧情直接发布在用户群里。"
-date: "2026-12-23T17:50:15"
+description: "成人游戏开发组 DSGame 制作过《Seek Girl》系列。2023年5月，有成员被抓，工作室停止运作，后续剧情直接发布在用户群里。2026年12月，《不双修就去世》的 Steam 页面恢复发布公告。"
+date: "2027-01-01T11:35:00"
 search_aliases: [小白兔DSGAME, Seek Girl]
 dateCreated: "2023-05-24T22:53:26"
 banner:
@@ -19,7 +19,8 @@ banner:
 > | ---- | ---- |
 > | 类型 | 成人游戏开发组 |
 > | 作品 | Seek Girl<br>不双修就去世<br>重生老王<br>月之镜<br>苦主救助中心 |
-> | 状态 | 停止运作（2023-05，有成员被抓） |
+> | 状态 | 2023-05 停止运作（有成员被抓） |
+> | | 2026-12-18 恢复发布 Steam 公告 |
 >
 > </div>
 
@@ -60,6 +61,14 @@ DSGame 是成人游戏开发组，在 Steam 上的名称是「小白兔DSGAME」
 这位 UP 主又在评论区置顶说：「dsgame出事了是真的，但是具体什么情况，我不知道」。
 一名自称在用户群里的网友则说，从上个月底起就没有任何官方消息，「大家也是群里瞎猜」。[^38217]
 
+## 恢复发布公告
+
+2026年12月18日，《不双修就去世》在 Steam 发布公告，宣传冬季特卖「限时 55% off」。[^29291]
+这款游戏的上一条公告发布于 2023年4月18日。
+12月24日 和 12月31日，又发布了圣诞节和新年的促销公告。[^90290]
+
+Lia 看到官方 Discord 也恢复了活动，但没有说明这段时间发生的事情。
+
 ## 相关内容
 
 > [!abstract]+ 相关链接
@@ -71,3 +80,7 @@ DSGame 是成人游戏开发组，在 Steam 上的名称是「小白兔DSGAME」
 [^Ni0ZH]: 留三撇很猛, 「[悲！ dsgame被解散了！](https://t.bilibili.com/796576520817606663)」, 哔哩哔哩, 2023-05-17.（参照 2023-05-24, [Archive Today](https://archive.is/Ni0ZH)）
 
 [^38217]: 留三撇很猛, 「[麻了，怎么还被发到各种地方去了](https://t.bilibili.com/796925534124638217)」, 哔哩哔哩, 2023-05-18.（参照 2026-12-22, [Archive Today](https://archive.is/wAPSa)）附言：作者称自己被哔哩哔哩限流，Internet Archive 等工具无法保存这个动态。
+
+[^29291]: 《[To Be or Not to Be - 冬季特卖｜〈不双修就去世〉限时 55% off - Steam News](https://store.steampowered.com/news/app/2190290/view/448834719639929291)》, Steam, 2026-12-18.（参照 2027-01-01, [Internet Archive](https://web.archive.org/web/20270101032859/https://store.steampowered.com/news/app/2190290/view/448834719639929291)）
+
+[^90290]: *[To Be or Not to Be - Steam News Hub](https://store.steampowered.com/news/app/2190290)*, Steam.（参照 2027-01-01, [Internet Archive](https://web.archive.org/web/20270101033413/https://store.steampowered.com/news/app/2190290)）
