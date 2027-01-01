@@ -11,7 +11,8 @@
 小红书只认带 xsec_token 的链接（App 或网页上复制的完整链接），登录也打不开不带参数的。发到频道的网址会去掉这些参数。
 小红书不用 Lia 的账号，也不读它的 Cookie：它警告过第三方脚本。知乎、NGA 需要登录，运行时从本机 Chrome 读取这个网站的 Cookie，钥匙串会询问；Cookie 不写文件、不显示。
 两种网络存档都没存成的来源由 archive.py 列入待发清单（--queue 列出，--discard 去掉）。上面列的网站照常发正文和图片，
-其它网站发没登录时存下的单页文件。发完自动写进 Zotero 和条目的脚注。
+其它网站发没登录时存下的单页文件。发完马上写进 Zotero 和条目的脚注，再发原链接、等预览；以前的消息补预览在后台做。
+中途断了就重跑同一条命令：发完了的接着写脚注，不会再发；发到一半断的会停下来，说明怎么查、怎么接着做。
 
 各网站怎么整理网址、取正文，写在 site_rules/，一个网站一个文件；其它网站用 parsehub（parsehub_post.py）。
 
@@ -52,6 +53,7 @@ ROOT = Path(__file__).resolve().parents[2]
 LEDGER = Path.home() / ".local" / "share" / "ggame-archive" / "telegram.json"
 PREVIEWS = LEDGER.with_name("telegram-previews.json")  # 各网站的链接预览：{"域名": true 成功过，false 不再试，数字是失败过几条}
 PENDING = LEDGER.with_name("telegram-pending.json")  # 等着重新抓预览的消息
+SENDING = LEDGER.with_name("telegram-sending.json")  # 正在发的：{"原网址": "开始的时间"}，发完去掉；留下来的就是发到一半断了
 RETRY_AFTER = (180, 1800, 86400)  # 没有预览时，过 3 分钟、半小时、一天各重试一次
 NO_PREVIEW = {"bbs.nga.cn"}  # 没登录一律 403，Telegram 抓不到（2026-12-28）
 GIVE_UP = 3  # 从没成功过的网站，这么多条都等不到预览，以后就不再发链接
@@ -189,6 +191,7 @@ def albums(files: list[tuple[Path, str]]) -> list[list[tuple[Path, str]]]:
 class Bot:
     def __init__(self, token: str, channel: str) -> None:
         self._base, self.channel = f"https://api.telegram.org/bot{token}/", channel
+        self.maybe_sent = False  # 有消息发出去了，或者说不准
 
     def call(self, method: str, data: dict, files: list[Path] = (), optional: bool = False) -> object:
         """optional：Telegram 拒绝时返回空，不退出。发消息一律静音，连着发很多条也不打扰订阅的人。"""
@@ -203,6 +206,8 @@ class Bot:
                     # 错误信息里有带密钥的网址，只报类型。没收到回复不等于没发出，不自动重发。
                     problem = type(error).__name__
                     reply = None
+            if method.startswith("send") and (reply is None or reply.get("ok")):
+                self.maybe_sent = True
             if reply is None:
                 fail(f"Telegram {method} 没有收到回复（{problem}），先到频道看有没有发出，再决定重试。")
             if reply.get("ok"):
@@ -343,29 +348,43 @@ def send_preview(bot: Bot, post: Post, first: int, retry: bool = False) -> int |
     return message
 
 
-def retry_previews(bot: Bot) -> None:
-    """到时间的消息，用编辑消息的办法让 Telegram 重新抓一次预览，不用重发。调用时要占着 telegram 锁。"""
-    for number, item in read_json(PENDING).items():
-        if item["next"] > time.time():
-            continue
-        message, link = int(number), item["link"]
-        post = Post(link, item["title"], text=item["text"])
+def retry_preview(bot: Bot, number: str, item: dict) -> None:
+    """用编辑消息的办法让 Telegram 重新抓一次预览，不用重发。"""
+    message, link = int(number), item["link"]
+    post = Post(link, item["title"], text=item["text"])
+    tries, settled = item["tries"] + 1, False
+    try:
         preview, seen = look(bot, message, 1)  # 可能已经自己出来了
         if not preview:
             # 网址加一个参数，避开 Telegram 记住的「没有预览」；消息里显示的网址不变
-            fresh = f"{link}{'&' if '?' in link else '?'}preview={item['tries'] + 1}"
+            fresh = f"{link}{'&' if '?' in link else '?'}preview={tries}"
             bot.call("editMessageText", {"chat_id": bot.channel, "message_id": message, "text": link,
                                          "link_preview_options": json.dumps({"url": fresh, "prefer_large_media": True})}, optional=True)
             preview, seen = look(bot, message, 3)
-        waiting, tries = read_json(PENDING), item["tries"] + 1
         if preview or (seen and tries >= len(RETRY_AFTER)):
-            waiting.pop(number, None)
             problem = settle(bot, link, message, preview, same_content(preview, post))
             print(f"https://t.me/{bot.channel[1:]}/{message}：{problem or '链接预览有了'}")
-        else:
-            tries = min(tries, len(RETRY_AFTER) - 1)
-            waiting[number] = item | {"tries": tries, "next": time.time() + RETRY_AFTER[tries]}
-        write_json(PENDING, waiting)
+            settled = True
+    except SystemExit as error:  # 一条没有回复，不耽误后面的，这条下次再试
+        print(error)
+    waiting = read_json(PENDING)
+    if settled:
+        waiting.pop(number, None)
+    else:
+        tries = min(tries, len(RETRY_AFTER) - 1)
+        waiting[number] = item | {"tries": tries, "next": time.time() + RETRY_AFTER[tries]}
+    write_json(PENDING, waiting)
+
+
+def retry_previews(bot: Bot) -> None:
+    """重试到时间的消息。一条要十几秒，所以每条单独排队，做完让一让，不挡住正要发的。"""
+    for number in read_json(PENDING):
+        with machine_lock("telegram"):
+            item = read_json(PENDING).get(number)  # 排队时别的进程可能做过了
+            if not item or item["next"] > time.time():
+                continue
+            retry_preview(bot, number, item)
+        time.sleep(1)  # 排队的每半秒看一次，不停一下别人抢不到
 
 
 def open_bot() -> Bot:
@@ -383,10 +402,44 @@ def wait_and_retry(bot: Bot) -> None:
         with machine_lock("telegram-previews", wait=1):
             while (due := min((item["next"] for item in read_json(PENDING).values()), default=float("inf"))) < time.time() + 3600:
                 time.sleep(max(0, due - time.time()))
-                with machine_lock("telegram"):
-                    retry_previews(bot)
+                retry_previews(bot)
     except TimeoutError:
         pass
+
+
+def start_background() -> None:
+    """有等着预览的消息时，在后台接着做，不占用这次运行的时间。"""
+    if read_json(PENDING):
+        subprocess.Popen([sys.executable, __file__, "--background"], start_new_session=True,
+                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def mark(path: Path, url: str, value: str | None) -> None:
+    """在记录里写上或去掉一个网址。调用时要占着 telegram 锁。"""
+    data = read_json(path)
+    data.pop(url, None)
+    write_json(path, data | ({url: value} if value else {}))
+
+
+def send_once(bot: Bot, post: Post, force: bool) -> tuple[str, int]:
+    """发正文，返回消息网址和编号；发过的编号是 0。调用时要占着 telegram 锁。"""
+    if not force and (old := read_json(LEDGER).get(post.url)):
+        return old, 0
+    if not force and (began := read_json(SENDING).get(post.url)):
+        fail(f"{began} 发这个网址时中断了，不知道发出了多少。先到 https://t.me/s/{bot.channel[1:]} 找有没有这个网址的消息：\n"
+             f"已经发完整：telegram.py '{post.url}' --sent 第一条消息的网址，记下来并接着写脚注，不会再发。\n"
+             "没有发出：加 --force 重发。只发出一部分：请 Lia 删掉那几条，再加 --force。")
+    mark(SENDING, post.url, dt.datetime.now(BEIJING).strftime("%Y-%m-%d %H:%M"))
+    try:
+        first = send(bot, post, dt.datetime.now(BEIJING).date().isoformat())
+    except SystemExit:
+        if not bot.maybe_sent:  # Telegram 明确拒绝，什么都没发出
+            mark(SENDING, post.url, None)
+        raise
+    link = f"https://t.me/{bot.channel[1:]}/{first}"
+    mark(LEDGER, post.url, link)
+    mark(SENDING, post.url, None)
+    return link, first
 
 
 def main() -> None:
@@ -397,6 +450,7 @@ def main() -> None:
     parser.add_argument("--date", help="覆盖发布日期")
     parser.add_argument("--dry-run", action="store_true", help="只解析和下载，不发送")
     parser.add_argument("--force", action="store_true", help="发过也再发一次")
+    parser.add_argument("--sent", metavar="消息网址", help="上次中断前其实已经发完整了：记下第一条消息的网址，接着写脚注，不再发")
     parser.add_argument("--preview", action="store_true", help="这个网站以前没有链接预览，也再试一次")
     parser.add_argument("--retry-previews", action="store_true", help="只重试还没有链接预览的消息，不用写网址")
     parser.add_argument("--queue", action="store_true", help="列出两种网络存档都没存成、等着发的来源")
@@ -408,8 +462,7 @@ def main() -> None:
         wait_and_retry(open_bot())
         return
     if args.retry_previews:
-        with machine_lock("telegram"):
-            retry_previews(open_bot())
+        retry_previews(open_bot())
         print(f"还在等预览的：{len(read_json(PENDING))} 条")
         return
     if args.queue:
@@ -422,8 +475,15 @@ def main() -> None:
     if args.discard:
         print("已去掉" if item and channel_queue.drop(item["url"]) else "待发清单里没有这个网址")
         return
+    if args.sent:
+        if not re.fullmatch(r"https://t\.me/\w+/\d+", args.sent):
+            parser.error("--sent 要写消息网址，例如 https://t.me/ggame_archive/268")
+        with machine_lock("telegram"):
+            mark(LEDGER, public_url(args.url), args.sent)
+            mark(SENDING, public_url(args.url), None)
     if not args.dry_run and not args.force and (old := read_json(LEDGER).get(public_url(args.url))):
         print(f"已经存过：{old}")
+        start_background()
         if item:
             finish(item, old)
         return
@@ -436,7 +496,6 @@ def main() -> None:
                 setattr(post, name, getattr(args, name))
         if not (post.title or post.text or post.files):
             fail("没有取到正文，也没有图片或视频，不发送。")
-        saved = dt.datetime.now(BEIJING).date().isoformat()
         print(f"标题：{post.title or '（无）'}\n作者：{post.author or '（无）'}\n日期：{post.date or '（无）'}\n网址：{post.url}\n"
               f"正文：{len(post.text)} 字\n文件：{len(post.files)} 个，{sum(p.stat().st_size for p in post.files) // 1024} KB")
         for note in post.notes:
@@ -450,35 +509,27 @@ def main() -> None:
             print("只预览，没有发送。")
             return
         bot = open_bot()
-        channel = bot.channel
+        shown = len(post.notes)
         with machine_lock("telegram"):
-            ledger = read_json(LEDGER)
-            if not args.force and (old := ledger.get(post.url)):
-                print(f"已经存过：{old}")
-                if item:
-                    finish(item, old)
-                return
-            shown = len(post.notes)
-            first = send(bot, post, saved)
-            link = f"https://t.me/{channel[1:]}/{first}"
-            ledger[post.url] = link
-            write_json(LEDGER, ledger)
-            for note in post.notes[shown:]:
-                print(f"注意：{note}")
-            post.notes.clear()
-            preview = send_preview(bot, post, first, args.preview)
-            retry_previews(bot)
-    if read_json(PENDING):
-        subprocess.Popen([sys.executable, __file__, "--background"], start_new_session=True,
-                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    if preview:
-        print(f"原链接：https://t.me/{channel[1:]}/{preview}")
-    for note in post.notes:
+            link, first = send_once(bot, post, args.force)
+    print(f"Telegram 转存：{link}" if first else f"已经存过：{link}")
+    for note in post.notes[shown:]:
         print(f"注意：{note}")
-    print(f"Telegram 转存：{link}")
-    if item:
-        finish(item, link)
+    post.notes.clear()
+    try:
+        if item:
+            finish(item, link)  # 先写脚注，再等预览：预览慢，也可能没有
+    finally:
+        if first:
+            with machine_lock("telegram"):
+                preview = send_preview(bot, post, first, args.preview)
+            if preview:
+                print(f"原链接：https://t.me/{bot.channel[1:]}/{preview}")
+            for note in post.notes:
+                print(f"注意：{note}")
+        start_background()
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(line_buffering=True)  # 输出存进文件时也逐行写，中途断了看得到做到哪一步
     main()

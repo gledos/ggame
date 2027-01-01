@@ -34,6 +34,9 @@ class FakeBot(telegram.Bot):
 class Telegram(unittest.TestCase):
     def setUp(self):
         self.folder = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        for name in ("LEDGER", "SENDING"):
+            self.enterContext(patch.object(telegram, name, self.folder / f"{name}.json"))
+        self.enterContext(patch.object(telegram, "machine_lock"))
 
     def images(self, count, size=(40, 30)):
         paths = [self.folder / f"{i:02d}.jpg" for i in range(count)]
@@ -285,12 +288,34 @@ class Telegram(unittest.TestCase):
         self.assertNotIn("SECRET", str(stopped.exception))
         self.assertEqual(broken.call_count, 1)
 
+    def test_marker_stays_only_when_something_may_be_out(self):
+        refused = MagicMock(json=lambda: {"ok": False, "description": "Bad Request"})
+        ok = MagicMock(json=lambda: {"ok": True, "result": {"message_id": 1}})
+        long = self.post(text="甲" * 5000)  # 要发两条
+        for replies, kept in (([refused], False), ([ok, refused], True), ([requests.Timeout()], True)):
+            telegram.write_json(telegram.SENDING, {})
+            with patch.object(telegram.requests, "post", side_effect=replies), self.assertRaises(SystemExit):
+                telegram.send_once(telegram.Bot("1:SECRET", "@test"), long, False)
+            self.assertEqual(long.url in telegram.read_json(telegram.SENDING), kept)
+            self.assertEqual(telegram.read_json(telegram.LEDGER), {})
+        link, _ = telegram.send_once(FakeBot(), long, True)
+        self.assertEqual((telegram.read_json(telegram.LEDGER), telegram.read_json(telegram.SENDING)), ({long.url: link}, {}))
+
+    def test_one_failed_retry_does_not_stop_the_rest(self):
+        self.previews("")
+        item = {"link": "https://mirror.example/1", "title": "", "text": "甲", "tries": 0, "next": 0}
+        telegram.write_json(telegram.PENDING, {"1": item, "2": item})
+        bot = FakeBot()
+        with patch.object(bot, "call", side_effect=[SystemExit("没有收到回复"), None]) as call, redirect_stdout(io.StringIO()):
+            telegram.retry_previews(bot)
+        self.assertEqual(call.call_count, 2)
+        self.assertTrue(all(one["tries"] == 1 and one["next"] > 0 for one in telegram.read_json(telegram.PENDING).values()))
+
     def run_main(self, post, *options):
-        with (patch.object(telegram, "LEDGER", self.folder / "ledger.json"),
-              patch.object(telegram, "parse_with_parsehub", return_value=post) as parse,
+        with (patch.object(telegram, "parse_with_parsehub", return_value=post) as parse,
               patch.object(telegram, "secrets_folder", return_value=self.folder),
               patch.object(telegram, "send_preview", return_value=None), patch.object(telegram, "PENDING", self.folder / "pending.json"),
-              patch.object(telegram, "Bot", return_value=FakeBot()), patch.object(telegram, "machine_lock"),
+              patch.object(telegram, "Bot", return_value=FakeBot()),
               patch.object(sys, "argv", ["telegram.py", post.url, *options]), redirect_stdout(io.StringIO()) as out):
             telegram.main()
         return out.getvalue(), parse.called

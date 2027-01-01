@@ -32,7 +32,7 @@ class Channel(unittest.TestCase):
         self.enterContext(contextlib.redirect_stderr(io.StringIO()))
         self.enterContext(patch.object(channel_queue, "FOLDER", self.folder / "channel"))
         self.enterContext(patch.object(sites, "RESULTS", self.folder / "results.jsonl"))
-        for name in ("LEDGER", "PREVIEWS", "PENDING"):
+        for name in ("LEDGER", "PREVIEWS", "PENDING", "SENDING"):
             self.enterContext(patch.object(telegram, name, self.folder / f"{name}.json"))
         self.page = self.folder / "页面.md"
         self.page.write_text(f"正文[^a]\n\n[^a]: 甲, 《[题]({URL})》, 例子.（参照 2026-12-29）\n", encoding="utf-8")
@@ -48,10 +48,10 @@ class Channel(unittest.TestCase):
             archive.channel_step(source, self.page, skip_at)
         return source
 
-    def telegram(self, *args):
+    def telegram(self, *args, preview=None):
         with (patch("sys.argv", ["telegram.py", *args]), patch.object(telegram, "open_bot") as bot, patch.object(telegram, "machine_lock"),
-              patch.object(telegram, "send", return_value=30) as self.send, patch.object(telegram, "send_preview", return_value=None),
-              patch.object(telegram, "retry_previews"), patch.object(footnote, "open_zotero"), patch.object(telegram.zot, "add_link") as self.link):
+              patch.object(telegram, "send", return_value=30) as self.send, patch.object(telegram, "send_preview", side_effect=preview, return_value=None),
+              patch.object(telegram, "retry_previews") as self.retry, patch.object(footnote, "open_zotero"), patch.object(telegram.zot, "add_link") as self.link):
             bot.return_value.channel = "@test"
             telegram.main()
 
@@ -126,6 +126,29 @@ class Channel(unittest.TestCase):
         self.send.assert_not_called()
         self.assertIn("https://t.me/test/9", self.page.read_text(encoding="utf-8"))
         self.assertEqual(channel_queue.every(), [])
+
+    def test_footnote_does_not_wait_for_previews(self):
+        self.queue()
+        telegram.write_json(telegram.PENDING, {"5": {"link": URL, "title": "", "text": "", "tries": 0, "next": 0}})  # 以前的消息在等预览
+        with patch.object(telegram.subprocess, "Popen"), self.assertRaises(KeyboardInterrupt):
+            self.telegram(URL, preview=KeyboardInterrupt)  # 等预览时被中断
+        self.assertIn("https://t.me/test/30", self.page.read_text(encoding="utf-8"))
+        self.assertEqual(channel_queue.every(), [])
+        self.retry.assert_not_called()
+        with patch.object(telegram.subprocess, "Popen") as background:
+            self.telegram(URL)
+        background.assert_called_once()
+
+    def test_half_sent_post_is_not_sent_again(self):
+        self.queue()
+        telegram.write_json(telegram.SENDING, {URL: "2027-01-01 11:36"})
+        with self.assertRaisesRegex(SystemExit, "--sent"):
+            self.telegram(URL)
+        self.send.assert_not_called()
+        self.telegram(URL, "--sent", "https://t.me/test/8")
+        self.send.assert_not_called()
+        self.assertIn("https://t.me/test/8", self.page.read_text(encoding="utf-8"))
+        self.assertEqual(telegram.read_json(telegram.SENDING), {})
 
     def test_known_site_falls_back_to_the_file(self):
         self.queue()
