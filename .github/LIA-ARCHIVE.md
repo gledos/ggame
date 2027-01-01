@@ -124,6 +124,16 @@ python3 scripts/archive/tweet_time.py https://x.com/用户名/status/编号
 +   转发有自己的编号，链接形如 `x.com/转发者/status/编号`。只有原帖链接时，算出来的是原帖时间，只能说明转发不早于它。
 +   打开 `https://api.vxtwitter.com/转发者/status/编号`，有 `retweet` 一项就是转发，里面是原帖。
 
+### 哔哩哔哩视频的字幕
+
+想知道视频里说了什么，先取字幕，不用下载视频。B 站登录后才给字幕，要读 Chrome 的登录，所以在**终端面板**里运行（Claude 桌面应用的 `run_in_terminal`，和 `tab_group.py` 一样），Bash 会被 macOS 拦住：
+
+```sh
+uv run scripts/archive/subtitle.py 输出目录 名字=视频网址
+```
+
+字幕多半是自动生成的，会听错人名和术语，只当线索，引用前对照原视频。画面上的字不在字幕里，要看画面就用 `yt-dlp` 下载，前面加 `env -u HTTPS_PROXY -u HTTP_PROXY`，走代理会被 B 站拦下。
+
 ## 选择存档方式
 
 游戏发售日等只需核对出处的资料，可以加 `--zotero-only`。脚本仍会下载原文和附件，保存本地快照并生成脚注。它会跳过 Internet Archive 和 archive.today 的提交及旧快照查询，无需 Internet Archive 密钥。已有的存档链接仍会出现在脚注里。日后用 `footnote.py` 重新生成时也可加 `--zotero-only`，省略缺少网络存档的提示。检查脚注时，注意区分报道发布日期和游戏发售日。
@@ -172,7 +182,7 @@ uv run scripts/archive/uses.py docs/路径/页面.md text,image 原网址
 +   老脚注只有 Archive Today 的，说明当时 Internet Archive 就用不了。补存时直接用 Archive Today，不再试 Internet Archive；Archive Today 也存不了就不做网络存档。
 +   两种都存不了的网站，只存 Zotero，并记入 [`scripts/archive/archive_unavailable.yml`](../scripts/archive/archive_unavailable.yml)，
     以后不再尝试。只有一种存不了时，也记下来，注明是哪一种（例如 YouTube 只用 Internet Archive，视频文件由它在后台慢慢存）。
-+   清单中的「否」只表示现在存不了、不提交新的。以前存的可能有正文，也可能是空壳，要看具体网页，所以 Internet Archive 的旧快照每次都会找，核对过才用。archive.today 的旧快照用 `archive.today/timemap/网址` 查，不开浏览器也不用验证；标「否」时只在提示里列出来，要打开看过再用。
++   清单中的「否」只表示现在存不了、不提交新的。以前存的可能有正文，也可能是空壳，要看具体网页，所以 Internet Archive 的旧快照每次都会找，核对过才用。archive.today 的旧快照用 `archive.today/timemap/网址` 查，不开浏览器也不用验证；标「否」时只在提示里列出来，要打开看过再用。有旧快照或者没查到时，先看完再决定发不发 Telegram 频道，能用就不发。
 +   清单按域名匹配，子域名也算；只有一部分存不了时可以写到路径，例如 `example.com/search`。几条都符合时用写得最细的一条，与先后无关。
 +   存不了的网站由脚本自己发现，不用等人登记。每次新存的结果都记在 `~/.local/share/ggame-archive/site-results.jsonl`，几个会话共用。同一网站连着两个不同网址存坏（以前存成过的要三个），就不再往那一边提交：Internet Archive 只找旧快照，archive.today 跳过。存好一次就重新计算，30 天后也会再试，加 `--fresh` 可以强制提交。原网站拒绝 archive.today 时，从进度页的状态码看出来，一分半钟后放弃并记下，不等到超时。断网、超时、对方太忙和原网页已经不在的不算。
 +   archive.today 有旧快照、又和现在的网页对得上，就直接用。要提交新的时，脚本才看这个网站近期能不能存：本地 7 天内有记录就用，没有才打开一次 `archive.today/域名`，只看标题，结果记在 `~/.local/share/ggame-archive/at-surveys.jsonl`。近 90 天都正常就存一次；有一部分是验证页（例如微信）就最多存 2–4 次；至少 4 份、九成以上是验证页就不提交，只找旧快照。
