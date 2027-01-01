@@ -1,6 +1,7 @@
 ---
 title: Apple Watch
 description: "苹果公司的智能手表，在大陆的功能和宣传与其他地区不同：心电图到 2021年12月 才开放，指南针不显示坐标，2022 年彩虹表带的商店页面不提骄傲和 LGBTQ+，2024 年起新闻稿也不再出现 LGBTQ+。"
+teaser: "心电图到 2021 年才在大陆开放，彩虹表带的页面不提 LGBTQ+。"
 date: "2026-12-31T14:39:32"
 banner:
   scene: full-apple-watch

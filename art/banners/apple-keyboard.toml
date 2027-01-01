@@ -1,0 +1,6 @@
+version = "bdc9cbc4-auto"
+sources = ["macOS 27.2 系统设置里「键盘」的图标，从本机的 KeyboardSettings.appex 导出 | https://support.apple.com/guide/mac-help/keyboard-settings-kbdm162/mac"]
+name = "苹果输入法"
+object = "src/icon.png"
+wide = 280
+card = 380

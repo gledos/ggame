@@ -1,6 +1,7 @@
 ---
 title: App Store
 description: "苹果公司的应用商店。本页记录大陆区下架纽约时报、VPN、无版号游戏、宗教应用、ChatGPT 类应用和 WhatsApp 等社交软件，以及 ICP 备案号要求和自由门开发者账号被终止。"
+teaser: "大陆区下架了 VPN、无版号游戏、ChatGPT 类应用和 WhatsApp。"
 date: "2026-12-23T14:30:00"
 icon: simple/appstore
 search_aliases: [苹果应用商店, 苹果商店]

@@ -13,6 +13,7 @@ from markdown.extensions import Extension
 from markdown.preprocessors import Preprocessor
 
 MARKER = re.compile(r"^(>\s*)?\{\{ blog_content ([\w-]+) \}\}\s*$")
+SUB_ENTRIES = re.compile(r"^\{\{ sub_entries ([^{}]+?) \}\}\s*$")
 RECENT = re.compile(r"^\{\{ recent_updates (\d+) \}\}\s*$")
 SECTION_MAP = re.compile(r"^\{\{ section_map \}\}\s*$")
 # 写在一行里任意位置的计数：{{ entry_count }} 条目数，{{ tag_count }} 标签数
@@ -95,6 +96,27 @@ def render_card(path, meta, folder, section=None):
             f'<h3><a href="{url}"><span>{title}</span></a></h3>{summary}'
             f'<div class="gg-entry__footer"><small class="post-section">{label}'
             f'<time datetime="{date}">{day}</time></small>{chips}</div></div>')
+
+
+def render_sub_entries(name):
+    """父级条目（如 company/Apple/index.md）的子条目卡片：横幅加一句话。没有横幅的显示标题。
+    那句话取子条目 front matter 的 teaser，没写就用摘要，样式只显示两行。"""
+    folder = DOCS / name
+    index = folder / "index.md"
+    if not index.is_file():
+        raise ValueError(f"sub_entries 找不到 docs/{name}/index.md")
+    root = "../" * len(folder.relative_to(DOCS).parts)
+    cards = []
+    for path, meta in listed_entries(name):
+        if path == index:
+            continue
+        title = str(meta.get("title_full") or meta.get("title") or path.stem)
+        banner = entry_banner(dict(meta, banner=resolve_banner(path, meta.get("title"), meta.get("banner"))), root)
+        text = escape(str(meta.get("teaser") or meta.get("description") or ""))
+        url = quote(path.relative_to(folder).with_suffix(".html").as_posix())
+        cards.append(f'<div class="blog-post">{banner}<h3><a href="{url}"><span>{escape(title)}</span></a></h3>'
+                     f'<p>{text}</p></div>')
+    return f'<div class="category-listing gg-sub-entries">{"".join(cards)}</div>'
 
 
 def render_recent(limit):
@@ -263,6 +285,10 @@ class CategoryListings(Preprocessor):
                 continue
             if SECTION_MAP.fullmatch(line):
                 lines[index] = self.md.htmlStash.store(render_section_map())
+                continue
+            children = SUB_ENTRIES.fullmatch(line)
+            if children:
+                lines[index] = self.md.htmlStash.store(render_sub_entries(children[1]))
                 continue
             recent = RECENT.fullmatch(line)
             if recent:

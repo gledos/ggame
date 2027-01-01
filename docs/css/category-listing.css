@@ -189,6 +189,40 @@
     overflow: hidden;
 }
 
+/* -------------------- 父级条目的子条目卡片（.gg-sub-entries，{{ sub_entries }}）--------------------
+   卡片是行内块，像文字一样绕开信息框：旁边排得下一张，过了信息框一行两张。
+   不能改成 grid 或 flex，那样整组会成为一个矩形，被挤到信息框下面。外面也不加底板，底板绕不开信息框。 */
+.md-typeset .gg-sub-entries {
+    --gg-sub-gap: .4rem;
+    margin: 0 calc(-1 * var(--gg-sub-gap)) var(--gg-space-section) 0;   /* 抵消每张卡片右边的间隔 */
+    line-height: 0;
+}
+
+.gg-sub-entries .blog-post {
+    display: inline-flex;
+    width: calc(50% - var(--gg-sub-gap));
+    margin: 0 var(--gg-sub-gap) var(--gg-sub-gap) 0;
+    vertical-align: top;
+}
+
+/* 正文栏较窄时半栏排不进信息框旁边，按信息框留下的宽度收窄。手机上信息框不浮动，不用收窄 */
+@media screen and (min-width: 45em) {
+    .md-typeset details.inline.end ~ .gg-sub-entries .blog-post {
+        width: min(50% - var(--gg-sub-gap), 100% - var(--gg-infobox-width) - var(--gg-infobox-gap) - var(--gg-infobox-text) - 2 * var(--gg-sub-gap));
+    }
+}
+
+/* 固定两行高，同一行的卡片才一样高 */
+.md-typeset .gg-sub-entries .blog-post p {
+    min-height: 3.2em;
+    margin: .35rem .55rem .45rem;
+}
+
+@media screen and (max-width: 44.984375em) {
+    .md-typeset .gg-sub-entries .blog-post { width: calc(100% - var(--gg-sub-gap)); }
+    .md-typeset .gg-sub-entries .blog-post p { min-height: 0; }
+}
+
 /* -------------------- 板块首页（.gg-listing）：第一屏、排序、标签筛选、显示更多 -------------------- */
 
 /* 标题：前面是和主页同款的板块图标。没有 .gg-section-top 的页面不显示 */

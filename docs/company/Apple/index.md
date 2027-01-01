@@ -41,13 +41,9 @@ dateCreated: "2022-08-03T09:18:38"
 苹果在大陆销售的设备和提供的服务，与其他地区有不少差别。本页记录这些差别，以及苹果的产品和网站涉及的审查。
 应用商店、地图等内容较多，另有条目。
 
-> [!abstract]+ 子条目
->
-> [App Store](App_Store.md)、
-> [AirDrop](AirDrop.md)、
-> [苹果地图](苹果地图.md)、
-> [Apple Watch](Apple_Watch.md)、
-> [苹果输入法](苹果输入法.md)。
+## 子条目
+
+{{ sub_entries company/Apple }}
 
 ## 在大陆不支持的服务
 
