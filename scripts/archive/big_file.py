@@ -58,7 +58,8 @@ def send(path: Path, channel: str, reply_to: int, token: str, api: tuple[int, st
             print(f"大文件上传 {tenth * 10}%（{done // 1_000_000}／{total // 1_000_000} MB）")
 
     async def run() -> None:
-        client = TelegramClient(MemorySession(), *api, proxy=("socks5", *proxy, True))
+        # 换节点、断线时一直重连，接着传；太久没有进展由 until_stalled 放弃
+        client = TelegramClient(MemorySession(), *api, proxy=("socks5", *proxy, True), connection_retries=None, retry_delay=3)
 
         async def work() -> None:
             await client.start(bot_token=token)
