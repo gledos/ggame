@@ -18,6 +18,7 @@ import json
 from pathlib import PurePosixPath
 from urllib.parse import quote
 
+from . import redirects
 from .site import BuildError
 
 HEADERS = """\
@@ -85,14 +86,7 @@ def run(site):
             raise BuildError("robots.txt 缺少唯一的通用抓取规则")
         robots.write_text(text.replace("User-agent: *\n", "User-agent: *\n" + "\n".join(rules) + "\n"), encoding="utf-8")
 
-    lines = ["# 由 scripts/sitebuild/cloudflare_files.py 生成，不要手改", "/ /index.html 200"]
-    for page in site:
-        path = PurePosixPath(page.path)
-        if path.name != "index.html" or page.path == "index.html":
-            continue
-        encoded = quote(path.parent.as_posix())
-        lines.append(f"/{encoded}/ /{encoded}/index.html 301")
-        lines.append(f"/{encoded} /{encoded}/index.html 301")
+    lines = ["# 由 scripts/sitebuild/cloudflare_files.py 生成，不要手改", *redirects.rules(site)]
     (site.root / "_redirects").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     (site.root / ".assetsignore").write_text(".DS_Store\nCNAME\nno-crawl.json\n", encoding="utf-8")

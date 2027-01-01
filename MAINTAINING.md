@@ -55,6 +55,8 @@ python3 scripts/serve-preview.py
 
 `overrides/main.html` 生成标题、Open Graph / Twitter Card 和 JSON-LD（首页 WebSite，其余页面 Article 与面包屑）。页面可在 front matter 写 `seo_title` 整句覆盖标题。Zensical 的模板引擎是 minijinja：没有 `page.is_homepage`、`page.is_index`，也不能调用字符串方法（`.split()`、`.count()`），判断页面类型用 `page.url` 和过滤器。未配置横幅时，分享封面是 `docs/og-cover.png`（1200×630），像素画源文件在 `art/og-cover.px.js`。构建后 `scripts/sitebuild/sitemap.py` 按 `date` 给 sitemap 写入 `lastmod`，并把首页的 canonical 和 sitemap 地址改为站点根目录。RSS 和 JSON Feed 输出全文（`mkdocs.yml` 的 `abstract_chars_count: -1`，不加 `utm_` 参数）；构建后 `scripts/sitebuild/feed_fulltext.py` 把条目正文里的站内相对地址改成完整网址，并删除 HTML 注释，`scripts/check_site.py` 会检查这两点。正文没有标题的页面由 `overrides/partials/content.html` 用 `title` 补出 h1，正文里不要再写一级标题。为 SEO 处理过的条目在 front matter 后留有 `<!-- 2026-12-07 SEO：… -->` 注释，说明改了什么、哪些正文待补充。
 
+构建后可以查看[正文入链报告](maintaining/构建流水线.md#正文入链)。页面改名或移动时，按[旧链接](maintaining/发布.md#旧链接)维护跳转。
+
 ### 批量找横幅素材
 
 在仓库根目录运行以下命令，按板块和条目列出信息框标志、封面和宽图的线索。已有横幅的条目排在最后。
@@ -69,7 +71,7 @@ PYTHONPATH=extensions uv run --python 3.12 --with-requirements requirements.txt 
 
 ## 合并进来的大型文档分站
 
-2026-12-17 起，原分站 ggame-large-document（gld.gledos.science）的内容并入本站：`docs/punish/APP侵害用户权益专项整治行动/`（工信部侵害通报与下架通报）和 `docs/allowlist/游戏审批结果/`（国产网络游戏审批信息）。这些页面 front matter 后留有 `<!-- 2026-12-17 合并：… -->` 注释，记着原地址和改动。审批名单 2017年8、9月每 250 项分了一个 `###` 小节，当时是为了绕开 Zensical 原生搜索对单个小节约 128 KB 的上限；换成 Pagefind 后已经没有这个限制。分站仓库只负责把旧链接跳到这里，新内容请写在本仓库。
+2026-12-17 起，原分站 ggame-large-document（gld.gledos.science）的内容并入本站：`docs/punish/APP侵害用户权益专项整治行动/`（工信部侵害通报与下架通报）和 `docs/allowlist/游戏审批结果/`（国产网络游戏审批信息）。这些页面 front matter 后留有 `<!-- 2026-12-17 合并：… -->` 注释，记着原地址和改动。审批名单 2017年8、9月每 250 项分了一个 `###` 小节，当时是为了绕开 Zensical 原生搜索对单个小节约 128 KB 的上限；换成 Pagefind 后已经没有这个限制。旧域名由 Cloudflare 代理，按[旧分站的跳转规则](maintaining/发布.md#旧分站)把旧链接转到这里。新内容写在本仓库。
 
 ## Markdown 阅读入口
 

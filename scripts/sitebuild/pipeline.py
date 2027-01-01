@@ -13,7 +13,7 @@ import subprocess
 from time import perf_counter
 
 from . import (a11y_markup, asset_versions, audio_embeds, cloudflare_files, compact_llms_index, contributors,
-               feed_fulltext, image_attrs, image_layout, link_marks, mark_pagefind_body, md3_native, nav_data,
+               feed_fulltext, image_attrs, image_layout, inlinks, link_marks, mark_pagefind_body, md3_native, nav_data,
                pagefind_index, pagefind_titles, reading_curtain, sitemap, social_cards, stable_styles, strip_comments, tags_page,
                theme_vendor, video_embeds)
 from .site import ROOT, SITE, BuildError, Site, load_config
@@ -46,6 +46,7 @@ STEPS = (
     strip_comments,       # 压缩 CSS、JS
     asset_versions,       # css/、js/ 引用加 ?v=内容哈希
     reading_curtain,      # 排版和资源地址定稿后加密阅读黑幕
+    inlinks,              # 本地正文入链报告
     cloudflare_files,     # _headers、_redirects、.assetsignore
 )
 

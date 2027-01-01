@@ -28,9 +28,23 @@ class BuildError(Exception):
     """产物和步骤预期的不一样。说明写给维护者看，流水线会在前面加上步骤名并停止构建。"""
 
 
+class ConfigLoader(yaml.BaseLoader):
+    """在 YAML 映射被转换为字典之前指出重复键的位置。"""
+
+    def construct_mapping(self, node, deep=False):
+        first = {}
+        for key, _ in node.value:
+            name = self.construct_object(key, deep=deep)
+            line = key.start_mark.line + 1
+            if name in first:
+                raise BuildError(f"配置键 {name} 重复，见第 {first[name]} 和 {line} 行")
+            first[name] = line
+        return super().construct_mapping(node, deep=deep)
+
+
 def load_config(path: Path = ROOT / "mkdocs.yml") -> dict:
     """只取文字。BaseLoader 不执行 !!python/name 之类的标记。"""
-    return yaml.load(path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+    return yaml.load(path.read_text(encoding="utf-8"), Loader=ConfigLoader)
 
 
 def split_article(html: str) -> tuple[str, str, str] | None:
