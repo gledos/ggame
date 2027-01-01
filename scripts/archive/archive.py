@@ -71,6 +71,7 @@ from judge import coverage, is_pdf, is_shell, looks_blocked, looks_gone, normali
 import site_rules  # noqa: E402
 import uses  # noqa: E402
 import sites  # noqa: E402
+import spare  # noqa: E402
 from sites import SiteRefused  # noqa: E402
 from metadata import clean_author, decode_html, fallback_title, guessed_from_domain, is_domain, is_site_itself, missing_fields, published_date, short_site, site_from_title, url_date
 import zotero_local as zot  # noqa: E402
@@ -626,7 +627,8 @@ def not_saved(source: Source, zotero_only: bool) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description="存档一个脚注来源，存进 Zotero，并生成脚注。")
     parser.add_argument("url", help="来源的原网址")
-    parser.add_argument("--page", type=Path, required=True, help="脚注要放入的页面，例如 docs/game/Steam.md")
+    parser.add_argument("--page", type=Path, help="脚注要放入的页面，例如 docs/game/Steam.md；只有 --spare 可以不写")
+    parser.add_argument("--spare", action="store_true", help="暂时不引用的审查资料：只存进 Zotero 的「备用」文件夹，不提交网络存档、不生成脚注；已经有的不存")
     parser.add_argument("--attach", action="append", default=[], metavar="URL", help="网页附件的网址（可重复）")
     parser.add_argument("--attach-title", action="append", default=[], metavar="标题", help="附件标题，按 --attach 的顺序")
     parser.add_argument("--title", default="", help="覆盖自动识别的标题")
@@ -647,13 +649,20 @@ def main() -> None:
     mode.add_argument("--no-zotero", action="store_true", help="只存档和核对，不写 Zotero、不生成脚注（测试用）")
     mode.add_argument("--open-tab", action="store_true", help="要登录才能看的（锁推等）：从 Lia 平时的 Chrome 里已经打开的标签页取正文，只存进 Zotero")
     args = parser.parse_args()
-    if args.open_tab:
-        args.zotero_only = True  # 只有 Lia 看得到的内容，不提交网络存档，也不列入频道
+    if not args.page and not args.spare:
+        parser.error("要写 --page")
+    if args.spare and (args.no_zotero or args.related):
+        parser.error("--spare 不能和 --no-zotero、--related 一起用")
+    if args.open_tab or args.spare:
+        args.zotero_only = True  # 只有 Lia 看得到的内容和备用资料，不提交网络存档，也不列入频道
     if args.wait:
         box.wait()
 
     if not args.no_zotero:
         footnote_mod.open_zotero()  # 先确认能用，免得存完档才发现写不进去
+    if args.spare and (place := spare.known(site_rules.cited_url(args.url))):
+        print(f"备用：已经有了，没有再存：{place}")
+        return
     keys = None if args.zotero_only else load_env("ia-s3.env")
     if keys is not None and not keys.get("IA_ACCESS_KEY"):
         sys.exit(f"archive.py: 缺少 Internet Archive 密钥（{SECRETS / 'ia-s3.env'}）。")
@@ -682,15 +691,19 @@ def main() -> None:
     finally:
         qwen.close()
 
-    folder = zot.page_folder(args.page, args.zotero_folder)
+    if args.spare and not main_source.body:
+        sys.exit("archive.py: 没有读到正文，没有存进备用。")
+    folder = spare.folder(args.page, args.zotero_folder) if args.spare else zot.page_folder(args.page, args.zotero_folder)
     if not args.no_zotero:
         with machine_lock("zotero"):
             footnote_mod.open_zotero()  # 前面可能排队很久，Zotero 中途关掉或崩溃了就再打开
             collection = zot.ensure_collection(folder)
             for source in [main_source, *attachments]:
+                if not args.spare and spare.promote(source.cited, collection):
+                    source.notes.append("这条原来在 Zotero 的「备用」里，已移到页面文件夹；本地快照是当时存的，核对一下所引的内容在不在里面")
                 source.key = save_to_zotero(source, collection, accessed, fresh=args.fresh)
             main_source.uses = uses.mark(main_source.key, args.uses)
-        if not args.related and (note := uses.reminder(main_source.uses)):
+        if not args.related and not args.spare and (note := uses.reminder(main_source.uses)):
             main_source.notes.append(note)
         if not args.zotero_only:
             for source in [main_source, *attachments]:
@@ -710,7 +723,9 @@ def main() -> None:
             print(f"  注意：{note}")
         if missing := not_saved(source, args.zotero_only):
             print(f"没有存成：{missing}")
-    if not args.no_zotero:
+    if args.spare:
+        print(f"\n备用：已存进 {folder}")
+    elif not args.no_zotero:
         print("\n相关链接：" if args.related else "\n脚注：")
         print(footnote_mod.footnote(main_source.key, [s.key for s in attachments], args.page, args.related,
                                     zotero_only=args.zotero_only))

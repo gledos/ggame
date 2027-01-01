@@ -21,6 +21,7 @@ class ZoteroOnly(unittest.TestCase):
         self.enterContext(redirect_stderr(self.err))
         self.zot = self.enterContext(patch.object(archive, "zot"))
         self.enterContext(patch.object(archive, "machine_lock"))
+        self.enterContext(patch.object(archive.spare, "promote", return_value=""))
         self.mark = self.enterContext(patch.object(archive.uses, "mark", side_effect=lambda key, kinds: kinds))
         self.open_zotero = self.enterContext(patch.object(archive.footnote_mod, "open_zotero"))
         self.env = self.enterContext(patch.object(archive, "load_env", return_value={}))

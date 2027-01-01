@@ -208,6 +208,9 @@ class Saving(unittest.TestCase):
             self.assertIn("没有存成", result)
             self.assertEqual(run("[^a]: 甲\n"), ("k [^a]: 甲", True))  # 没存成的会重跑
             self.assertEqual(run(""), ("k 已有脚注，跳过", False))
+            (folder / "k.log").unlink()
+            self.assertEqual(run("备用：已存进 甲\n"), ("k 备用：已存进 甲", True))
+            self.assertEqual(run(""), ("k 已存进备用，跳过", False))
 
     def test_not_saved_ignores_sites_that_cannot_be_archived(self):
         for policy, expected in ((("可", "可"), "没有网络存档（u）"), (("否", "否"), "")):

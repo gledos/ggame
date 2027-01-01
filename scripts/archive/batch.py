@@ -4,6 +4,7 @@
 
 同时处理三个来源，每个的输出写进 结果文件夹/键.log。已经存好的键跳过，没存成的可以原样重跑。
 来源属于几个页面时，在后面再写一个 docs/….md，它后面的就归那一页。最前面加 --zotero-only 时，全部只存 Zotero，不碰网络存档。
+暂时不引用的写成 '键=网址 --spare'，存进 Zotero 的「备用」。
 
 有来源要 archive.today 的人机验证时，其它的照常存完，最后以退出码 3 结束。这时在对话里把网址告诉 Lia，同时在后台
 把同一条命令加上 --wait 重跑（放在最前面）：Lia 一通过就自动接着存，不用再说一声。中途又要验证时接着等，只重跑停下的。
@@ -27,6 +28,7 @@ import deferred
 SCRIPT = Path(__file__).resolve().with_name("archive.py")
 MISSING = re.compile(r"^没有存成：.*$", re.M)
 FOOTNOTE = re.compile(r"^(?:\[\^[^\]]+\]: |> \+   ).*$", re.M)  # 后一种是「相关链接」里的一行
+SPARE = re.compile(r"^备用：.*$", re.M)  # archive.py --spare 存好了，没有脚注
 UNSURE = re.compile(r"^.*(?:需要人工看一下|没有核对正文).*$", re.M)
 PART = re.compile(r"'[^']*'|\"[^\"]*\"")
 QUOTED = re.compile(rf"(?:{PART.pattern})+")
@@ -52,15 +54,15 @@ def split(rest: str) -> list[str]:
 
 def archive(page: str, folder: Path, key: str, rest: str) -> str:
     log = folder / f"{key}.log"
-    if log.exists() and FOOTNOTE.search(old := log.read_text(encoding="utf-8")) and not MISSING.search(old):
-        return f"{key} 已有脚注，跳过"
+    if log.exists() and (FOOTNOTE.search(old := log.read_text(encoding="utf-8")) or SPARE.search(old)) and not MISSING.search(old):
+        return f"{key} {'已有脚注' if FOOTNOTE.search(old) else '已存进备用'}，跳过"
     with log.open("w", encoding="utf-8") as out:
         code = subprocess.run(["uv", "run", "-q", str(SCRIPT), *split(rest), "--page", page],
                               stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT).returncode
     if code == 3:
         return f"{key} {CAPTCHA}"
     text = log.read_text(encoding="utf-8")
-    footnote, missing = FOOTNOTE.search(text), MISSING.search(text)
+    footnote, missing = FOOTNOTE.search(text) or SPARE.search(text), MISSING.search(text)
     if not footnote or code:
         return f"{key} 需要看日志（退出 {code}）：{log}"
     unsure = UNSURE.search(text)

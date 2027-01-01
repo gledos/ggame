@@ -185,6 +185,14 @@ def set_tags(item: dict, tags: list[dict]) -> None:
         raise ZoteroError(f"{item['key']} 的标签没有写成")
 
 
+def set_collections(item: dict, keys: list[str]) -> None:
+    """换掉条目所在的文件夹，用读取时的版本防止覆盖编辑中的条目。"""
+    path = "/items/" + item["key"]
+    _request("PATCH", path, {"version": item["version"], "collections": keys})
+    if set(get(path)["data"]["collections"]) != set(keys):
+        raise ZoteroError(f"{item['key']} 没有移到新的文件夹")
+
+
 def update_metadata(item: dict, changes: dict) -> dict:
     """只写指定字段，用读取时的版本防止覆盖编辑中的条目。"""
     if not changes or not changes.keys() <= {"creators", "date", "title", "websiteTitle", "publisher"}:

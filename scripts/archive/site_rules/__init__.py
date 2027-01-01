@@ -4,6 +4,7 @@
 1. 在这个文件夹新建一个文件，写 SITES = [Site(...)]，能写哪些项目见 base.py。
 2. 在下面的 MODULES 里加上它。只有名字、没有规则的网站，写进 PLAIN 就行；另外只知道用户主页网址的，写进 PROFILES。
 3. 在 test_site_rules.py 里加一个例子。
+回帖也要搜得到的网站，再写进 THREADS，并把 library.py 的 RULES 加一，旧的才会重新提取。
 
 不在这里的：网站能不能网络存档，写在 archive_unavailable.yml；链接旁的图标，写在 scripts/link_icons.py。
 """
@@ -24,6 +25,9 @@ PROFILES = [Site("Misskey", ("misskey.io",), channel=False, profile="https://mis
             Site("Threads", ("threads.com", "threads.net"), profile="https://www.threads.com/@{}", handle=DOTTED),
             Site("Instagram", ("instagram.com",), profile="https://www.instagram.com/{}/", handle=DOTTED),
             Site("YouTube", ("youtube.com",), profile="https://www.youtube.com/@{}", handle=r"[A-Za-z0-9_]+(?:[.-]+[A-Za-z0-9_]+)*")]
+# 回帖也有用的网站：search.py 提取文字时取整页，不挑正文（识别库会丢掉回帖）
+THREADS = ("v2ex.com", "nga.cn", "nga.178.com", "ngabbs.com", "tieba.baidu.com", "bgm.tv", "bangumi.tv", "douban.com", "zhihu.com",
+           "reddit.com", "jandan.net", "ptt.cc", "gamer.com.tw")
 SITES = [site for module in MODULES for site in module.SITES] + PROFILES + [Site(name, (domain,)) for domain, name in PLAIN.items()]
 UNKNOWN = Site(channel=False)
 
@@ -32,6 +36,11 @@ def find(url: str) -> Site:
     """这个网址的规则；不认识的网站返回一份空的。"""
     host = host_of(url)
     return next((site for site in SITES if site.covers(host)), UNKNOWN)
+
+
+def is_thread(url: str, html: str) -> bool:
+    """帖子和回复都要的网页：先看网站，再看是不是常见的论坛程序。"""
+    return Site(domains=THREADS).covers(host_of(url)) or discuz.is_thread(html)
 
 
 def site_name(url: str) -> str:

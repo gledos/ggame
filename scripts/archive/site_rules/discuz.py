@@ -6,6 +6,10 @@ import re
 from html import unescape
 
 
+def is_thread(html: str) -> bool:
+    return bool(re.search(r'\bid="?(?:authorposton|postmessage_)\d', html))
+
+
 def metadata(url: str, html: str) -> dict[str, str]:
     """第一页第一层是楼主。识别库会把「发表于」当成作者。"""
     if not re.search(r'\bid="?authorposton\d', html) or not re.search(r"/thread-\d+-1-|[?&]tid=\d+(?!.*[?&]page=(?!1(?:&|$)))", url):
