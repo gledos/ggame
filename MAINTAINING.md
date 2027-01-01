@@ -18,6 +18,7 @@
 | 刷新和换页、转场、侧栏、翻译、读屏、存档回放 | [页面加载和导航](maintaining/页面加载和导航.md) |
 | Zensical 或 zensical-ui 的版本 | [升级 Zensical](maintaining/升级Zensical.md) |
 | 构建步骤、`scripts/sitebuild/`、测试 | [构建流水线](maintaining/构建流水线.md) |
+| 搜索资料、读网页和存档的脚本：为什么这样设计，试过什么 | [资料检索和存档](maintaining/资料检索和存档.md) |
 | CI、部署、Cloudflare 设置、缓存和重定向 | [发布](maintaining/发布.md) |
 
 ## 构建和预览
