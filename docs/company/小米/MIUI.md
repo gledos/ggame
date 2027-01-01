@@ -2,7 +2,7 @@
 title: MIUI
 description: "MIUI 是小米基于 Android 的手机系统，2023 年起由澎湃OS 接替。收录 Bootloader 解锁限制、ROM 互刷限制、浏览器黑名单、相机敏感词、应用安装拦截、上传应用列表和论坛关停等记录。"
 teaser: "浏览器有黑名单，相机有敏感词，还会拦截应用安装、上传应用列表。"
-date: "2026-12-31T15:37:01"
+date: "2027-01-01T18:55:00"
 search_aliases: [米柚, 澎湃OS, HyperOS, Xiaomi HyperOS]
 banner:
   scene: full-miui
@@ -168,6 +168,8 @@ Lia 推测，大概只有专业的 Android 开发者，才有能力通过这些�
 +   2025年2月6日，小米增加资格审查，内容包括账号注册是否满 180 天，近 180 天在小米社区有没有被警告、禁言、封号，有没有改过安全手机或邮箱，设备和 IP 属地有没有变动，「合理使用情况下」的变动不受影响。
     审查只告知通过或未通过。[^28978]
 +   2025年4月，审查内容又增加了「是否有与 BootLoader 解锁相关的投诉」，以及有没有用脚本获取社区成长值。[^45200]
++   2025年8月，小米停用旧版的 Fastboot 解锁服务器，初代小米MIX、小米Max 系列和部分采用骁龙 600 系芯片的早期红米Note 无法再通过官方解锁。[^policies]
++   2025年12月 月底，小米社区悄悄撤下了大陆的解锁申请入口，没有发公告。[^policies]
 
 前述题库项目称，答题场次不断删减，3 月到 5 月只安排了 6 场，每场 15 分钟。
 项目作者还称，有取得解锁资格的账号被「无故封禁」，建议想解锁的人「谨慎购买出厂澎湃机型」。[^mlgxb]
@@ -1143,3 +1145,5 @@ Lia 推测，硬编码的 DNS 也许是为了避免用户配置错误而断网�
 [^60608]: Skymnana, 《[小米全球社区屏蔽中国 DNS](https://www.v2ex.com/t/1060608)》, V2EX, 2024-07-28.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240728044200/https://www.v2ex.com/t/1060608)）
 
 [^24466]: 花贝, 「[应相关部门要求，自2024年5月31日起，中国大陆用户将无法访问海外社区……](https://x.com/0xBCD18E/status/1796630096884924466)」, X (formerly Twitter), 2024-06-01.（参照 2024-09-05, [Internet Archive](https://web.archive.org/web/20240905100151/https://nitter.privacydev.net/0xBCD18E/status/1796630096884924466)）
+
+[^policies]: 《[GitHub - chosenecho/bootloader-unlock-policies: 中国大陆手机厂商的引导程序解锁政策与公开理由（2018—2026）](https://github.com/chosenecho/bootloader-unlock-policies)》, GitHub.（参照 2027-01-01）
