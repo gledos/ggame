@@ -237,6 +237,11 @@ class Telegram(unittest.TestCase):
         text = "字" * 4090 + "@abcdefghij 好"
         self.assertEqual(telegram.split_text(text, 4096), ["字" * 4090, "@abcdefghij 好"])
 
+    def test_broken_images_are_dropped(self):
+        good, bad = self.images(2)
+        bad.write_bytes(b"<script>")
+        self.assertEqual(parsehub_post.drop_broken([good, bad]), ([good], 1))
+
     def test_messages_are_silent(self):
         reply = MagicMock(json=lambda: {"ok": True, "result": {"message_id": 1}})
         with patch.object(telegram.requests, "post", return_value=reply) as post:

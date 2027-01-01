@@ -92,6 +92,22 @@ def plain(markdown: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
+def is_image(path: Path) -> bool:
+    from PIL import Image
+
+    try:
+        with Image.open(path):
+            return True
+    except OSError:
+        return False
+
+
+def drop_broken(files: list[Path]) -> tuple[list[Path], int]:
+    """豆瓣等网站有时不给图片，下载到的是验证脚本。去掉这种文件，返回留下的和去掉的数量。"""
+    kept = [path for path in files if path.suffix.lower() not in (".jpg", ".jpeg", ".png", ".webp") or is_image(path)]
+    return kept, len(files) - len(kept)
+
+
 def parse_with_parsehub(url: str, folder: Path) -> Post:
     from loguru import logger
     from parsehub import ParseHub
@@ -135,7 +151,9 @@ def parse_with_parsehub(url: str, folder: Path) -> Post:
     refine = site_rules.find(post.url).refine or site.refine  # 短链接要看展开后的网址
     if refine:
         refine(post, url, raw[-1] if raw else {})
-    post.files = files
+    post.files, lost = drop_broken(files)
+    if lost:
+        post.notes.append(f"有 {lost} 张图片没有下载成功")
     if problem:
         post.notes.append(f"图片或视频没有下载完整（{problem}）")
     return post
