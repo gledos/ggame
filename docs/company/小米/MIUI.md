@@ -1146,4 +1146,4 @@ Lia 推测，硬编码的 DNS 也许是为了避免用户配置错误而断网�
 
 [^24466]: 花贝, 「[应相关部门要求，自2024年5月31日起，中国大陆用户将无法访问海外社区……](https://x.com/0xBCD18E/status/1796630096884924466)」, X (formerly Twitter), 2024-06-01.（参照 2024-09-05, [Internet Archive](https://web.archive.org/web/20240905100151/https://nitter.privacydev.net/0xBCD18E/status/1796630096884924466)）
 
-[^policies]: 《[GitHub - chosenecho/bootloader-unlock-policies: 中国大陆手机厂商的引导程序解锁政策与公开理由（2018—2026）](https://github.com/chosenecho/bootloader-unlock-policies)》, GitHub.（参照 2027-01-01）
+[^policies]: 《[GitHub - chosenecho/bootloader-unlock-policies: 中国大陆手机厂商的引导程序解锁政策与公开理由（2018—2026）](https://github.com/chosenecho/bootloader-unlock-policies)》, GitHub.（参照 2027-01-01, [Internet Archive](https://web.archive.org/web/20270101112405/https://github.com/chosenecho/bootloader-unlock-policies)）
