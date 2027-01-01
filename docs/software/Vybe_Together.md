@@ -61,7 +61,7 @@ Vybe Together 撤下了原来的网站，[^bi] 在 Instagram 的简介里写「A
 >
 > 在下方订阅，我们重新上线时会通知你。
 
-[^bi]: Allana Akhtar, *[Apple and TikTok booted an iPhone app promoting secret large, indoor parties as COVID-19 surges across the US](https://uk.news.yahoo.com/tiktok-removed-account-promoting-secret-231852630.html)*, Yahoo News UK, 2020-12-30.（参照 2026-12-29）
+[^bi]: Allana Akhtar, *[Apple and TikTok booted an iPhone app promoting secret large, indoor parties as COVID-19 surges across the US](https://uk.news.yahoo.com/tiktok-removed-account-promoting-secret-231852630.html)*, Yahoo News UK, 2020-12-30.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/196)）
 
 [^vt_r]: *[Apple removes app promoting private parties in pandemic](https://www.bbc.com/news/technology-55485961)*, BBC News, 2020-12-30.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20210104230618/https://www.bbc.com/news/technology-55485961)）
 

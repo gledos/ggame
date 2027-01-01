@@ -82,7 +82,7 @@ banner:
 
 [^xh545]: VPS信号旗播报, 《[免费域名eu.org的TLS连接被阻断](https://t.me/vps_xhq/545)》, Telegram, 2024-03-27.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20240329005923/https://t.me/s/vps_xhq/545)）
 
-[^27631]: snoopygao, 《[eu.org 套 CF 不行了啊？](https://www.v2ex.com/t/1027631 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-03-28.（参照 2026-12-30）
+[^27631]: snoopygao, 《[eu.org 套 CF 不行了啊？](https://www.v2ex.com/t/1027631 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-03-28.（参照 2026-12-30, [Telegram 转存](https://t.me/ggame_archive/220)）
 
 [^n4p]: xtexx, *[EU.ORG got blocked by GFW recently](https://github.com/net4people/bbs/issues/350)*, GitHub／net4people/bbs, 2024-04-05.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261126092056/https://github.com/net4people/bbs/issues/350)）
 

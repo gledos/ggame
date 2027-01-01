@@ -791,8 +791,8 @@ Livid 在帖中贴出《侵权删帖告知函》的邮件截图，说：「如�
 
 > [!abstract]- V2EX 相关帖子（3）
 >
-> +   [分享一封最近收到的威胁信](https://www.v2ex.com/t/331550 "需登录 V2EX 查看"){.login-required}, V2EX.
-> +   [V2EX 不是网络暴力的容器](https://www.v2ex.com/t/561180), V2EX.
+> +   [分享一封最近收到的威胁信](https://www.v2ex.com/t/331550 "需登录 V2EX 查看"){.login-required}, V2EX.（参照 2026-12-30, [Telegram 转存](https://t.me/ggame_archive/186)）
+> +   [V2EX 不是网络暴力的容器](https://www.v2ex.com/t/561180), V2EX.（参照 2026-12-30, [Telegram 转存](https://t.me/ggame_archive/192)）
 > +   [shadowsocks 节点从“技术”这个 tab 里移除了](https://web.archive.org/web/20150202092420/http://v2ex.com:80/t/154021), V2EX.
 
 [^logo]: 《[V2ex.png](https://commons.wikimedia.org/wiki/File:V2ex.png)》, 维基共享资源.（参照 2026-12-29）
@@ -803,7 +803,7 @@ Livid 在帖中贴出《侵权删帖告知函》的邮件截图，说：「如�
 
 [^73280]: Livid, 《[关于 20150227 这事的想法](https://www.v2ex.com/t/173280)》, V2EX, 2015-02-27.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20150301094429/http://www.v2ex.com/t/173280)）
 
-[^70079]: Livid, 《[关于 20210411 开始的在中国大陆境内的访问问题](https://www.v2ex.com/t/770079 "需登录 V2EX 查看"){.login-required}》, V2EX／水深火热, 2021-04-12.（参照 2026-12-29）
+[^70079]: Livid, 《[关于 20210411 开始的在中国大陆境内的访问问题](https://www.v2ex.com/t/770079 "需登录 V2EX 查看"){.login-required}》, V2EX／水深火热, 2021-04-12.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/184)）
 
 [^immo3]: Livid, 《Run! Run! Run!》, Livid’s Immortal, 2007-01-12.（参照 2024-03-22, [Internet Archive](https://web.archive.org/web/20070114101244/http://www.livid.cn/immortal/?p=3)）
 
@@ -883,13 +883,13 @@ Livid 在帖中贴出《侵权删帖告知函》的邮件截图，说：「如�
 
 [^x2T1v]: Livid, 「[在 V2EX 上建立了一个叫做『水深火热』的节点，专门用于容纳 flame war。这个节点里的新主题和新回复都不会影响到主页的时间轴。](https://twitter.com/Livid/status/23383519258476544)」, Twitter, 2011-01-07.（参照 2023-12-05, [Archive Today](http://archive.today/2023.12.05-061332/https://twitter.com/Livid/status/23383519258476544)）
 
-[^63309]: divoice, 《[关于水深火热节点的一些疑问](https://www.v2ex.com/t/763309 "需登录 V2EX 查看"){.login-required}》, V2EX, 2021-03-19.（参照 2026-12-29）
+[^63309]: divoice, 《[关于水深火热节点的一些疑问](https://www.v2ex.com/t/763309 "需登录 V2EX 查看"){.login-required}》, V2EX, 2021-03-19.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/242)）
 
-[^21v2_769]: ljpCN, 《[为啥这个帖子会重定向到 v 站首页？](https://www.v2ex.com/t/769231 "需登录 V2EX 查看"){.login-required}》, V2EX, 2021-04-08.（参照 2026-12-29）
+[^21v2_769]: ljpCN, 《[为啥这个帖子会重定向到 v 站首页？](https://www.v2ex.com/t/769231 "需登录 V2EX 查看"){.login-required}》, V2EX, 2021-04-08.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/166)）
 
-[^70920]: ming7435, 《[V 站已经彻底被墙了是么?](https://www.v2ex.com/t/770920 "需登录 V2EX 查看"){.login-required}》, V2EX, 2021-04-15.（参照 2026-12-29）
+[^70920]: ming7435, 《[V 站已经彻底被墙了是么?](https://www.v2ex.com/t/770920 "需登录 V2EX 查看"){.login-required}》, V2EX, 2021-04-15.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/254)）
 
-[^71224]: sudoy, 《[V2 是不是被墙了？](https://www.v2ex.com/t/771224 "需登录 V2EX 查看"){.login-required}》, V2EX, 2021-04-17.（参照 2026-12-29）
+[^71224]: sudoy, 《[V2 是不是被墙了？](https://www.v2ex.com/t/771224 "需登录 V2EX 查看"){.login-required}》, V2EX, 2021-04-17.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/188)）
 
 [^2011f]: 「[水深火热](https://www.v2ex.com/go/flamewar)」, V2EX.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20110110164657/http://www.v2ex.com/go/flamewar)）
 
@@ -903,7 +903,7 @@ Livid 在帖中贴出《侵权删帖告知函》的邮件截图，说：「如�
 
 [^0lhms]: Apprehensive-Yard385, 《[简单说一下我因为关注李老师被喝茶的经过](https://www.reddit.com/r/China_irl/comments/1b0lhms/简单说一下我因为关注李老师被喝茶的经过/)》, r/China_irl, 2024-02-26.（参照 2024-12-12, [Internet Archive](https://web.archive.org/web/20241201234901/https://www.reddit.com/r/China_irl/comments/1b0lhms/简单说一下我因为关注李老师被喝茶的经过/), [Archive Today](https://archive.today/2025.01.13-011334/https://www.reddit.com/r/China_irl/comments/1b0lhms/简单说一下我因为关注李老师被喝茶的经过/ "https://archive.today/CO6pz")）
 
-[^62239]: oooolongtea, 《[因为关注推特上某大 V，被请喝茶了。](https://www.v2ex.com/t/1062239 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-08-03.（参照 2026-12-29）
+[^62239]: oooolongtea, 《[因为关注推特上某大 V，被请喝茶了。](https://www.v2ex.com/t/1062239 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-08-03.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/238)）
 
 [^63336]: wangjie2016, 《[今天收到公安局打来的电话了](https://www.v2ex.com/t/1063336 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-08-07.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20240807142124/https://www.v2ex.com/t/1063336)）附言：存档只显示登录提示。
 
@@ -934,17 +934,17 @@ Livid 在帖中贴出《侵权删帖告知函》的邮件截图，说：「如�
 [^44f-2]: 帖子第 44 楼：「今天下午也被叫过去喝茶了，问我怎么知道的，为什么关注，有没有评论过，用什么软件，
     然后就放我回来了」
 
-[^67561]: jccaipc, 《[求大佬们普及下，安全科学知识，昨晚被请喝茶了](https://www.v2ex.com/t/1067561 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-08-25.（参照 2026-12-29）
+[^67561]: jccaipc, 《[求大佬们普及下，安全科学知识，昨晚被请喝茶了](https://www.v2ex.com/t/1067561 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-08-25.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/250)）
 
-[^82898]: Azukio, 《[被「骗」去派出所喝茶, 有点后怕](https://www.v2ex.com/t/1082898 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-10-23.（参照 2026-12-29）
+[^82898]: Azukio, 《[被「骗」去派出所喝茶, 有点后怕](https://www.v2ex.com/t/1082898 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-10-23.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/194)）
 
-[^48428]: freemanzhigang, 《[震惊，刚老家一警察打电话来说我加入了一个电报群组](https://www.v2ex.com/t/1048428#r_14844463 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-06-11.（参照 2026-12-29）
+[^48428]: freemanzhigang, 《[震惊，刚老家一警察打电话来说我加入了一个电报群组](https://www.v2ex.com/t/1048428#r_14844463 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-06-11.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/200)）
 
 [^63178]: 既要又要还要, 《[V2EX｜Rexxar：昨天在微信群指点江山，我被请喝茶了](https://chinadigitaltimes.net/chinese/663178.html)》, 中国数字时代, 2021-03-02.（参照 2025-10-04, [Internet Archive](https://web.archive.org/web/20250221144830/https://chinadigitaltimes.net/chinese/663178.html)）
 
-[^11072]: duty-machine, 《[昨天微信群指点江山，被请喝茶了](https://telegra.ph/昨天微信群指点江山被请喝茶了-11-07-2)》, Telegraph, 2020-11-07.（参照 2025-10-04）
+[^11072]: duty-machine, 《[昨天微信群指点江山，被请喝茶了](https://telegra.ph/昨天微信群指点江山被请喝茶了-11-07-2)》, Telegraph, 2020-11-07.（参照 2025-10-04, [Telegram 转存](https://t.me/ggame_archive/252)）
 
-[^25912]: Rexxar, 《[发了个作死贴进了水深火热，被降权了。](https://www.v2ex.com/t/725912)》, V2EX, 2020-11-16.（参照 2026-12-29）
+[^25912]: Rexxar, 《[发了个作死贴进了水深火热，被降权了。](https://www.v2ex.com/t/725912)》, V2EX, 2020-11-16.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/234)）
 
 [^67365]: Uynaity, 《[我自己做了个 Android 小软件，结果反诈中心打电话来了](https://www.v2ex.com/t/1067365 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-08-23.（参照 2024-08-27, [Internet Archive](https://web.archive.org/web/20240824011951/https://www.v2ex.com/t/1067365)）
 
@@ -966,7 +966,7 @@ Livid 在帖中贴出《侵权删帖告知函》的邮件截图，说：「如�
 
 [^41103]: he110comex, 《[发布这个内容需要你已经注册满 300 天](https://www.v2ex.com/t/741103)》, V2EX, 2021-01-02.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20230210072922/https://www.v2ex.com/t/741103)）
 
-[^38278]: jinliming2, 《[回复主题而被 ban ip](https://www.v2ex.com/t/838278)》, V2EX, 2022-03-06.（参照 2026-12-29）
+[^38278]: jinliming2, 《[回复主题而被 ban ip](https://www.v2ex.com/t/838278)》, V2EX, 2022-03-06.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/256)）
 
 [^QtKOs]: Imgur, 《[Imgur: The magic of the Internet](https://imgur.com/7AQtKOs)》, Imgur.（参照 2024-03-16, [Internet Archive](https://web.archive.org/web/20240316031721/https://imgur.com/7AQtKOs)）
 
@@ -978,33 +978,33 @@ Livid 在帖中贴出《侵权删帖告知函》的邮件截图，说：「如�
 
 [^22912]: MiniLED, 《[工作十年后，我想放弃之前的经验重新开始](https://www.v2ex.com/t/922912)》, V2EX, 2023-03-10.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20230515042155/https://www.v2ex.com/t/922912)）
 
-[^57185]: haimianbihdata, 《[看到今日推荐的 win 帖子还不错。想问关于 mac](https://www.v2ex.com/t/957185 "需登录 V2EX 查看"){.login-required}》, V2EX, 2023-07-16.（参照 2026-12-29）
+[^57185]: haimianbihdata, 《[看到今日推荐的 win 帖子还不错。想问关于 mac](https://www.v2ex.com/t/957185 "需登录 V2EX 查看"){.login-required}》, V2EX, 2023-07-16.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/170)）
 
-[^58988]: estk, 《[儿子开始唱儿歌了，感慨万分](https://www.v2ex.com/t/958988 "需登录 V2EX 查看"){.login-required}》, V2EX, 2023-07-23.（参照 2026-12-29）
+[^58988]: estk, 《[儿子开始唱儿歌了，感慨万分](https://www.v2ex.com/t/958988 "需登录 V2EX 查看"){.login-required}》, V2EX, 2023-07-23.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/218)）
 
-[^59475]: yygging, 《[如何将 http 代理的流量，转发到 vmess 上](https://www.v2ex.com/t/959475 "需登录 V2EX 查看"){.login-required}》, V2EX, 2023-07-25.（参照 2026-12-29）
+[^59475]: yygging, 《[如何将 http 代理的流量，转发到 vmess 上](https://www.v2ex.com/t/959475 "需登录 V2EX 查看"){.login-required}》, V2EX, 2023-07-25.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/240)）
 
-[^61440]: hsuyeung, 《[准备从 windows 转向 MAC 了，大家有什么使用上的建议吗？什么方面都可以](https://www.v2ex.com/t/961440 "需登录 V2EX 查看"){.login-required}》, V2EX, 2023-08-01.（参照 2026-12-29）
+[^61440]: hsuyeung, 《[准备从 windows 转向 MAC 了，大家有什么使用上的建议吗？什么方面都可以](https://www.v2ex.com/t/961440 "需登录 V2EX 查看"){.login-required}》, V2EX, 2023-08-01.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/198)）
 
-[^63849]: urhosts, 《[公司 Clash,SSR,V2ray 全部被封，求助新路子](https://www.v2ex.com/t/963849 "需登录 V2EX 查看"){.login-required}》, V2EX, 2023-08-09.（参照 2026-12-29）
+[^63849]: urhosts, 《[公司 Clash,SSR,V2ray 全部被封，求助新路子](https://www.v2ex.com/t/963849 "需登录 V2EX 查看"){.login-required}》, V2EX, 2023-08-09.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/174)）
 
-[^64007]: thinkm, 《[关于 APP 备案，大家可以去国务院举报](https://www.v2ex.com/t/964007 "需登录 V2EX 查看"){.login-required}》, V2EX, 2023-08-10.（参照 2026-12-29）
+[^64007]: thinkm, 《[关于 APP 备案，大家可以去国务院举报](https://www.v2ex.com/t/964007 "需登录 V2EX 查看"){.login-required}》, V2EX, 2023-08-10.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/202)）
 
-[^80643]: hooych, 《[「北极鲶鱼」有后续了](https://www.v2ex.com/t/980643 "需登录 V2EX 查看"){.login-required}》, V2EX, 2023-10-10.（参照 2026-12-29）
+[^80643]: hooych, 《[「北极鲶鱼」有后续了](https://www.v2ex.com/t/980643 "需登录 V2EX 查看"){.login-required}》, V2EX, 2023-10-10.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/248)）
 
 [^58714]: Yufan Sheng 标准件副厂长, 「[在 V2EX 回答了一个问题，触发了敏感词屏蔽，然后整个 IP 被 V2EX 封锁了，访问直接 403，但是对应的账号并没有被屏蔽。没想到这个论坛已经这样子了。作为 10 多年前就注册的老用户，这个社区我不会去了。](https://twitter.com/amehochan/status/1762369049202458714)」, X (formerly Twitter), 2024-02-27.（参照 2024-03-16）
 
-[^25479]: fengmengqiu, 《[notepad++使用人群](https://www.v2ex.com/t/1025479 "需登录 V2EX 查看"){.login-required}》, V2EX／[水深火热](#水深火热), 2024-03-20.（参照 2026-12-29）
+[^25479]: fengmengqiu, 《[notepad++使用人群](https://www.v2ex.com/t/1025479 "需登录 V2EX 查看"){.login-required}》, V2EX／[水深火热](#水深火热), 2024-03-20.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/224)）
 
-[^33630]: Moierby, 《[有什么景点是全中国老幼妇孺皆知的吗？](https://www.v2ex.com/t/1033630 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-04-18.（参照 2026-12-29）
+[^33630]: Moierby, 《[有什么景点是全中国老幼妇孺皆知的吗？](https://www.v2ex.com/t/1033630 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-04-18.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/258)）
 
-[^33787]: eggt, 《[有 1 个 socks5 代理，如何提供给 docker 做透明代理？](https://www.v2ex.com/t/1033787 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-04-19.（参照 2026-12-29）
+[^33787]: eggt, 《[有 1 个 socks5 代理，如何提供给 docker 做透明代理？](https://www.v2ex.com/t/1033787 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-04-19.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/262)）
 
 [^34113]: zf1968, 《[迷茫： 10 年后端开发应该具备什么能力](https://www.v2ex.com/t/1034113 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-04-20.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20240521170901/https://v2ex.com/t/1034113)）
 
-[^37534]: kilasuelika, 《[PowerBI 在开启代理时无法登录](https://www.v2ex.com/t/1037534 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-05-03.（参照 2026-12-29）
+[^37534]: kilasuelika, 《[PowerBI 在开启代理时无法登录](https://www.v2ex.com/t/1037534 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-05-03.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/178)）
 
-[^38323]: shrugginG, 《[关于一个 http_proxy 与 https_proxy 的问题](https://www.v2ex.com/t/1038323 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-05-07.（参照 2026-12-29）
+[^38323]: shrugginG, 《[关于一个 http_proxy 与 https_proxy 的问题](https://www.v2ex.com/t/1038323 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-05-07.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/162)）
 
 [^38338]: lwldcr, 《[给大家乐呵一下](https://www.v2ex.com/t/1038338 "需登录 V2EX 查看"){.login-required}》, V2EX, 2024-05-07.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20240524175245/https://www.v2ex.com/t/1038338)）
 
@@ -1014,7 +1014,7 @@ Livid 在帖中贴出《侵权删帖告知函》的邮件截图，说：「如�
 
 [^bg]: 《[搜索「罢工」](https://www.sov2ex.com/?q=罢工)》, SOV2EX.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20240528021110/https://www.sov2ex.com/?q=罢工&version=1.0.1&gte=1664582400000&lte=1716163200000&version=1.0.1)）附言：存档的检索范围到 2024年5月20日。
 
-[^60100]: luckyzd, 《[有人用过微软推出的 wowtab 浏览器标签页么，很难想象大公司居然能出这么简陋的工具。](https://www.v2ex.com/t/1060100)》, V2EX, 2024-07-25.（参照 2026-12-29）
+[^60100]: luckyzd, 《[有人用过微软推出的 wowtab 浏览器标签页么，很难想象大公司居然能出这么简陋的工具。](https://www.v2ex.com/t/1060100)》, V2EX, 2024-07-25.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/228)）
 
 [^60522]: icaolei, 《[因为触发敏感词被 ban 的 IP，会在一定时间后自动解 ban 吗？](https://www.v2ex.com/t/1060522)》, V2EX, 2024-07-27.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20240727120909/https://v2ex.com/t/1060522)）
 
@@ -1026,7 +1026,7 @@ Livid 在帖中贴出《侵权删帖告知函》的邮件截图，说：「如�
 
 [^842769]: vcfghtyjc, 《[最近很多长文是用图片发出的。不知道是不是规避了 V 站货币策略。](https://www.v2ex.com/t/842769)》, V2EX, 2022-03-25.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220426072042/https://www.v2ex.com/t/842769)）
 
-[^36678]: Livid, 《[@loading 你的账号因为造谣而被降权 -2](https://www.v2ex.com/t/336678)》, V2EX, 2017-01-24.（参照 2026-12-29）
+[^36678]: Livid, 《[@loading 你的账号因为造谣而被降权 -2](https://www.v2ex.com/t/336678)》, V2EX, 2017-01-24.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/168)）
 
 [^53279]: Death, 《[关于 V2EX 账号降权的问题，能不能让我们知道具体的降权机制呢？](https://www.v2ex.com/t/353279)》, V2EX, 2017-04-07.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20240316093218/https://www.v2ex.com/t/353279)）
 

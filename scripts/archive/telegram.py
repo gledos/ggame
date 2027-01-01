@@ -93,8 +93,7 @@ def page_words(path: Path) -> str:
 
 
 def page_post(item: dict) -> Post:
-    return Post(public_url(item["url"]), item["title"], item["author"], item["date"], files=[Path(item["file"])],
-                notes=["附件是网页当时的样子，下载后用浏览器打开"])
+    return Post(public_url(item["url"]), item["title"], item["author"], item["date"], files=[Path(item["file"])])
 
 
 def parse(url: str, item: dict | None, folder: Path) -> Post:
@@ -192,7 +191,9 @@ class Bot:
         self._base, self.channel = f"https://api.telegram.org/bot{token}/", channel
 
     def call(self, method: str, data: dict, files: list[Path] = (), optional: bool = False) -> object:
-        """optional：Telegram 拒绝时返回空，不退出。"""
+        """optional：Telegram 拒绝时返回空，不退出。发消息一律静音，连着发很多条也不打扰订阅的人。"""
+        if method.startswith("send"):
+            data = data | {"disable_notification": "true"}
         for _ in range(4):
             with contextlib.ExitStack() as stack:
                 handles = {f"file{i}": (path.name, stack.enter_context(path.open("rb"))) for i, path in enumerate(files)}

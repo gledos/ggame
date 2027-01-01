@@ -237,6 +237,14 @@ class Telegram(unittest.TestCase):
         text = "字" * 4090 + "@abcdefghij 好"
         self.assertEqual(telegram.split_text(text, 4096), ["字" * 4090, "@abcdefghij 好"])
 
+    def test_messages_are_silent(self):
+        reply = MagicMock(json=lambda: {"ok": True, "result": {"message_id": 1}})
+        with patch.object(telegram.requests, "post", return_value=reply) as post:
+            bot = telegram.Bot("1:SECRET", "@test")
+            bot.text("甲", None)
+            bot.call("deleteMessage", {"message_id": 1})
+        self.assertEqual([call.kwargs["data"].get("disable_notification") for call in post.call_args_list], ["true", None])
+
     def test_short_post_is_one_message(self):
         bot = FakeBot()
         self.assertEqual(telegram.send(bot, self.post(text="a < b", files=self.images(2)), "2026-12-28"), 1)

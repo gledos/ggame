@@ -75,7 +75,7 @@ GreatFire 从 2014 年开始检测 `https://github.io`，最早在 8月31日 记
 
 [^656367]: WoodenRobot, 《[Github pages 的 HTTPS 是不是出问题了？](https://www.v2ex.com/t/656367)》, V2EX, 2020-03-26.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210227062100/https://www.v2ex.com/t/656367)）附言：存档只有 332 条回复的最后一页，其余用 V2EX 的公开接口读取。
 
-[^694440]: jdhao, 《[github pages 被封了嘛，登不上去了😳](https://www.v2ex.com/t/694440 "需登录 V2EX 查看"){.login-required}》, V2EX, 2020-07-30.（参照 2022-05-18）附言：此链接需登录，否则会被重定向到 V2EX 的首页，该帖子的状态应该是「[秘密屏蔽](../../censorship/秘密屏蔽.md)」。2026-12-30 用 V2EX 的公开接口读到了正文和回复。
+[^694440]: jdhao, 《[github pages 被封了嘛，登不上去了😳](https://www.v2ex.com/t/694440 "需登录 V2EX 查看"){.login-required}》, V2EX, 2020-07-30.（参照 2022-05-18, [Telegram 转存](https://t.me/ggame_archive/246)）附言：此链接需登录，否则会被重定向到 V2EX 的首页，该帖子的状态应该是「[秘密屏蔽](../../censorship/秘密屏蔽.md)」。2026-12-30 用 V2EX 的公开接口读到了正文和回复。
 
 [^696315]: chenz197, 《[github.io 之类的都打不开了 大家也是这样吗](https://www.v2ex.com/t/696315)》, V2EX, 2020-08-07.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220513012914/https://www.v2ex.com/t/696315)）附言：存档只有 103 条回复的第一页，其余用 V2EX 的公开接口读取。
 

@@ -67,7 +67,7 @@ search_aliases: [多吉搜索, DogeDoge 搜索引擎, dogedoge.com]
 
 [^29507]: nicoljiang, 《[技术升级中，恢复时间待定...](https://www.v2ex.com/t/729507 "需登录 V2EX 查看"){.login-required}》, V2EX／[水深火热](V2EX.md#水深火热), 2020-11-26.（参照 2025-10-04, [Internet Archive](https://web.archive.org/web/20201126085803/https://www.v2ex.com/t/729507)）附言：存档早于作者的补充，看不到正文提到的附言。
 
-[^31919]: nicoljiang, 《[改造归来，大家久等了。](https://www.v2ex.com/t/731919 "需登录 V2EX 查看"){.login-required}》, V2EX／[水深火热](V2EX.md#水深火热), 2020-12-03.（参照 2026-12-30）
+[^31919]: nicoljiang, 《[改造归来，大家久等了。](https://www.v2ex.com/t/731919 "需登录 V2EX 查看"){.login-required}》, V2EX／[水深火热](V2EX.md#水深火热), 2020-12-03.（参照 2026-12-30, [Telegram 转存](https://t.me/ggame_archive/164)）
 
 [^39588]: 《[暂停服务！又一良心国产搜索引擎凉了？](https://www.sohu.com/a/461572525_539588)》, 搜狐号／政商参阅, 2021-04-19.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20210824005917/https://www.sohu.com/a/461572525_539588)）
 

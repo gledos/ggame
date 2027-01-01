@@ -141,9 +141,9 @@ Kira HRT Tracker 的界面和思路分叉自 Oyama's HRT Tracker，可以导入�
 
 [^99327]: スミルノワ, 「[我现在在等我学校发来的告知书，退学还是警告还说不清](https://x.com/smianya01/status/2137752741451899327)」, X, 2026-12-29.（参照 2026-12-29）附言：永久失效链接，账号已不存在。
 
-[^13271]: シュガーオレンジ, 「[Due to unforeseen circumstances affecting the original project team……](https://x.com/Estradiol_mtf/status/2137577059236913271)」, X, 2026-12-28.（参照 2026-12-29）
+[^13271]: シュガーオレンジ, 「[Due to unforeseen circumstances affecting the original project team……](https://x.com/Estradiol_mtf/status/2137577059236913271)」, X, 2026-12-28.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/236)）
 
-[^31321]: 牛, 「[成员被👮‍♂️了，现在公安强制要求关停服务](https://x.com/c0wnow/status/2137778702536831321)」, X, 2026-12-29.（参照 2026-12-29）
+[^31321]: 牛, 「[成员被👮‍♂️了，现在公安强制要求关停服务](https://x.com/c0wnow/status/2137778702536831321)」, X, 2026-12-29.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/222)）
 
 [^archived]: SmirnovaOyama, 《[GitHub - SmirnovaOyama/Oyama-s-HRT-Tracker: A hormone replacement therapy tracker. Algorithms by Laozhong(小中)](https://github.com/SmirnovaOyama/Oyama-s-HRT-Tracker/tree/main)》, GitHub, 2025-12-04.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261229122849/https://github.com/SmirnovaOyama/Oyama-s-HRT-Tracker/tree/main)）
 

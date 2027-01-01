@@ -85,7 +85,7 @@ GitLab 在 2024年12月 提交的源代码里，把受影响的账号记作 PIPL
 
 [^80123]: Wilson, 《[GitLab 停止为中国区用户提供 GitLab.com 账号服务](https://www.solidot.org/story?sid=80123)》, 奇客Solidot, 2024-12-23.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20241223075154/https://www.solidot.org/story?sid=80123)）
 
-[^f5c0a]: 层叠 - The Cascading, 《[陆港澳用户已无法直接注册 GitLab.com 帐号，会被跳转到极狐……](https://misskey.io/notes/a21mfq5faxaf5c0a)》, Misskey.io, 2024-12-21.（参照 2026-12-30）
+[^f5c0a]: 层叠 - The Cascading, 《[陆港澳用户已无法直接注册 GitLab.com 帐号，会被跳转到极狐……](https://misskey.io/notes/a21mfq5faxaf5c0a)》, Misskey.io, 2024-12-21.（参照 2026-12-30, [Telegram 转存](https://t.me/ggame_archive/182)）
 
 [^rfa24]: 梁銘康, 《[GitLab撤出中、港、澳　工程師：恐國安法例影響海外用戶](https://www.rfa.org/cantonese/news/us-gitlab-jihu-china-hong-kong-12272024115059.html)》, 自由亚洲电台粤语部, 2024-12-27.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20241228085628/https://www.rfa.org/cantonese/news/us-gitlab-jihu-china-hong-kong-12272024115059.html)）
 
@@ -97,6 +97,6 @@ GitLab 在 2024年12月 提交的源代码里，把受影响的账号记作 PIPL
 
 [^20085]: Michael Friedrich, *[Question about the GitLab can no longer service in Mainland China, Macao, and Hong Kong](https://forum.gitlab.com/t/question-about-the-gitlab-can-no-longer-service-in-mainland-china-macao-and-hong-kong/120085)*, GitLab Forum, 2025-01-22.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20250302103017/https://forum.gitlab.com/t/question-about-the-gitlab-can-no-longer-service-in-mainland-china-macao-and-hong-kong/120085)）
 
-[^pipl]: Panos Kanellidis, *[ee/app/models/compliance_management/pipl_user.rb](https://gitlab.com/gitlab-org/gitlab/-/blob/cb5dfce0419853bd2be312d2cb2177832db76d39/ee/app/models/compliance_management/pipl_user.rb)*, GitLab, 2024-12-19.（参照 2026-12-30）附言：2026-12-30 查看 master 分支，这两个期限没有变。
+[^pipl]: Panos Kanellidis, *[ee/app/models/compliance_management/pipl_user.rb](https://gitlab.com/gitlab-org/gitlab/-/blob/cb5dfce0419853bd2be312d2cb2177832db76d39/ee/app/models/compliance_management/pipl_user.rb)*, GitLab, 2024-12-19.（参照 2026-12-30, [Telegram 转存](https://t.me/ggame_archive/264)）附言：2026-12-30 查看 master 分支，这两个期限没有变。
 
 [^rf26]: 任霏, 《[GitLab 将删除中国大陆、香港和澳门用户账号：9 月 7 日前请备份迁移](https://blog.renfei.net/posts/1626402130325676143)》, 任霏的个人博客网站, 2026-08-09.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20260809032207/https://blog.renfei.net/posts/1626402130325676143)）

@@ -73,4 +73,4 @@ V2EX 用户 villivateur 在江苏联通的网络下查到的就是这样，回�
 
 [^857266]: villivateur, 《[patreon.com 被 DNS 污染](https://www.v2ex.com/t/857266)》, V2EX, 2022-06-04.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20220605014507/https://www.v2ex.com/t/857266)）
 
-[^gf]: *[Is https://www.patreon.com blocked in mainland China?](https://en.greatfire.org/https/www.patreon.com)*, GreatFire.（参照 2026-12-30）
+[^gf]: *[Is https://www.patreon.com blocked in mainland China?](https://en.greatfire.org/https/www.patreon.com)*, GreatFire.（参照 2026-12-30, [Telegram 转存](https://t.me/ggame_archive/226)）

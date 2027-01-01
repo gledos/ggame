@@ -83,4 +83,4 @@ F搜是一个聚合搜索引擎，2021年12月 上线。据开发者介绍，谷
 [^land22]: 山外的鸭子哥, 《[聚合搜索引擎F搜暂时无法访问 疑似内容审核问题暂时被阻断连接](https://www.landian.news/archives/92243.html)》, 蓝点网, 2022-01-16.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230074217/https://www.landian.news/archives/92243.html)）
 [^wrf]: 《[知名搜索引擎 F 搜开启公测，fsoufsou.com这是要回归初心吗？](https://www.wrfou.com/fsoufsou.html)》, 挖软否.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230074035/https://m.wrfou.com/fsoufsou.html)）附言：网页标的日期是 2024年5月7日，从内容看写于 2022 年。
 [^max]: Bang, 《[F搜 — 简洁无广告的搜索引擎，取消会员付费回归初心！](https://www.maxiaobang.com/14856.html)》, 马小帮, 2022-07-27.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20220811211605/https://www.maxiaobang.com/14856.html)）
-[^tt]: 不秃头程序员, 《[曾号称“国内版谷歌”的F搜，被360起诉索赔500万](https://www.toutiao.com/article/7514321724327936512/)》, 今日头条, 2025-06-10.（参照 2026-12-29）
+[^tt]: 不秃头程序员, 《[曾号称“国内版谷歌”的F搜，被360起诉索赔500万](https://www.toutiao.com/article/7514321724327936512/)》, 今日头条, 2025-06-10.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/204)）

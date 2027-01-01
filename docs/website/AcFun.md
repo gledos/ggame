@@ -147,7 +147,7 @@ CNMO科技 2026年5月 的文章说，AcFun 的版权资源、审核资源规模
 
 [^jiemian3]: 宋佳楠, 《[A站连续多天无法登陆 这一次真的会被关吗？](https://www.jiemian.com/article/1776524.html)》, 界面新闻, 2017-11-27.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20171201005108/http://www.jiemian.com:80/article/1776524.html)）
 
-[^digitaling]: 《[传A站被关停，网站已三天无法登录](https://www.digitaling.com/articles/41677.html)》, 腾讯科技, 数英, 2017-11-27.（参照 2026-12-29）
+[^digitaling]: 《[传A站被关停，网站已三天无法登录](https://www.digitaling.com/articles/41677.html)》, 腾讯科技, 数英, 2017-11-27.（参照 2026-12-29, [Telegram 转存](https://t.me/ggame_archive/180)）
 
 [^iachina]: 《[A站再次关停 多家上市公司投资恐打水漂](http://www.iachina.cn/art/2017/11/28/art_25_96552.html)》, 证券日报, 中国保险行业协会, 2017-11-28.（参照 2026-12-29, [Internet Archive](https://web.archive.org/web/20261230124314/https://www.iachina.cn/art/2017/11/28/art_25_96552.html)）
 

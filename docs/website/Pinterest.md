@@ -63,7 +63,7 @@ CNNMoney 在非工作时间联系 Pinterest，没有得到回应，国家网信�
 > [!abstract]+ 相关链接
 >
 > +   [日喀则网警巡查执法](../blocklist/日喀则网警巡查执法.md)
-> +   Elson Tong, *[Photo-sharing website Pinterest blocked in China, according to censorship watchdogs](https://www.hongkongfp.com/2017/03/17/photo-sharing-website-pinterest-blocked-china-according-censorship-watchdogs/)*, Hong Kong Free Press HKFP, 2017-03-17.（参照 2026-12-30）
+> +   Elson Tong, *[Photo-sharing website Pinterest blocked in China, according to censorship watchdogs](https://www.hongkongfp.com/2017/03/17/photo-sharing-website-pinterest-blocked-china-according-censorship-watchdogs/)*, Hong Kong Free Press HKFP, 2017-03-17.（参照 2026-12-30, [Telegram 转存](https://t.me/ggame_archive/176)）
 
 [^logo]: あーちゅん, 《[pinterest](https://worldvectorlogo.com/logo/pinterest-5)》, Worldvectorlogo.（参照 2026-12-30, [Internet Archive](https://web.archive.org/web/20261230070910/https://worldvectorlogo.com/logo/pinterest-5)）
 
