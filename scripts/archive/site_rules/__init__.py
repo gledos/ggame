@@ -2,7 +2,7 @@
 
 加一个网站：
 1. 在这个文件夹新建一个文件，写 SITES = [Site(...)]，能写哪些项目见 base.py。
-2. 在下面的 MODULES 里加上它。只有名字、没有规则的网站，写进 PLAIN 就行。
+2. 在下面的 MODULES 里加上它。只有名字、没有规则的网站，写进 PLAIN 就行；另外只知道用户主页网址的，写进 PROFILES。
 3. 在 test_site_rules.py 里加一个例子。
 
 不在这里的：网站能不能网络存档，写在 archive_unavailable.yml；链接旁的图标，写在 scripts/link_icons.py。
@@ -19,7 +19,9 @@ PLAIN = {"douyin.com": "抖音", "douban.com": "豆瓣", "tieba.baidu.com": "百
          "bgm.tv": "Bangumi", "bangumi.tv": "Bangumi"}
 DOTTED = r"[A-Za-z0-9_]+(?:\.+[A-Za-z0-9_]+)*"  # 用户名中间可以有点，句末的点不算
 # 没有别的规则，只知道 @用户名 的主页在哪里
-PROFILES = [Site("Threads", ("threads.com", "threads.net"), profile="https://www.threads.com/@{}", handle=DOTTED),
+PROFILES = [Site("Misskey", ("misskey.io",), channel=False, profile="https://misskey.io/@{}"),
+            Site("Mastodon", ("mastodon.social",), channel=False, profile="https://mastodon.social/@{}"),
+            Site("Threads", ("threads.com", "threads.net"), profile="https://www.threads.com/@{}", handle=DOTTED),
             Site("Instagram", ("instagram.com",), profile="https://www.instagram.com/{}/", handle=DOTTED),
             Site("YouTube", ("youtube.com",), profile="https://www.youtube.com/@{}", handle=r"[A-Za-z0-9_]+(?:[.-]+[A-Za-z0-9_]+)*")]
 SITES = [site for module in MODULES for site in module.SITES] + PROFILES + [Site(name, (domain,)) for domain, name in PLAIN.items()]

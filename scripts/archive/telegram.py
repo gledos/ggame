@@ -33,7 +33,6 @@ import sys
 import tempfile
 import time
 from pathlib import Path
-from urllib.parse import quote
 
 import requests
 
@@ -43,6 +42,7 @@ import footnote  # noqa: E402
 import zotero_local as zot  # noqa: E402
 import site_rules  # noqa: E402
 from machine_lock import machine_lock  # noqa: E402
+from mentions import markup, plain  # noqa: E402
 from parsehub_post import parse_with_parsehub  # noqa: E402
 from post import BEIJING, Post, fail  # noqa: E402
 from site_rules import public_url  # noqa: E402
@@ -124,54 +124,6 @@ def finish(item: dict, link: str) -> None:
 
 
 # ---------------------------------------------------------------- 排版
-
-
-DOMAIN = r"(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}"  # 域名
-
-
-def mentions(handle: str) -> re.Pattern:
-    """找 @用户名。网址和邮箱排在前面，先整段认出来，里面的 @ 就不会当成用户名。"""
-    return re.compile(rf"""
-        https?://[!-~]+
-      | (?<![A-Za-z0-9_@.-]){DOMAIN}/[!-~]*                     # 没写 https 的网址
-      | [A-Za-z0-9_][A-Za-z0-9_.+%-]*@{DOMAIN}                  # 邮箱
-      | (?<![A-Za-z0-9_])@(?:                                 # 中文紧挨着 @ 时也要认得出
-            (?P<user>[A-Za-z0-9_]+(?:[.-][A-Za-z0-9_]+)*)@(?P<server>{DOMAIN})
-          | (?P<bluesky>(?:[A-Za-z0-9-]+\.)+bsky\.social)(?![A-Za-z0-9])
-          | (?P<local>(?>{handle or "(?!)"}))(?!…|\.\.\.)       # 后面是省略号的可能被截断过，不链接
-          | (?P<other>[A-Za-z0-9_]+(?:[.-][A-Za-z0-9_]+)*)
-        )""", re.X)
-
-
-def markup(text: str, url: str, tag: str = "") -> str:
-    """转成 HTML，@用户名 链接到原网站（url 所在的网站）的主页，免得 Telegram 链接到同名的别人；不知道主页的用等宽字体。
-
-    tag 是其余文字的样式，等宽不能和它嵌套。
-    """
-    def styled(part: str) -> str:
-        part = html.escape(part)
-        return f"<{tag}>{part}</{tag}>" if tag and part else part
-
-    site = site_rules.find(url)
-    done, place = "", 0
-    for found in mentions(site.handle if site.profile else "").finditer(text):
-        name = found[0]
-        if not name.startswith("@"):
-            continue
-        if found["server"]:
-            link = f"https://{found['server']}/@{found['user']}"
-        elif found["bluesky"]:
-            link = f"https://bsky.app/profile/{found['bluesky']}"
-        else:
-            link = site.profile.format(quote(found["local"])) if found["local"] else ""
-        done += styled(text[place:found.start()]) + (f'<a href="{html.escape(link)}">{name}</a>' if link else f"<code>{name}</code>")
-        place = found.end()
-    return done + styled(text[place:])
-
-
-def shown_length(markup: str) -> int:
-    """去掉标签以后的长度，Telegram 的上限按这个算。"""
-    return tg_length(html.unescape(re.sub(r"</?(?:b|code|a)\b[^>]*>", "", markup)))
 
 
 def header(post: Post, saved: str) -> str:
@@ -294,10 +246,10 @@ def send(bot: Bot, post: Post, saved: str) -> int:
             post.notes.append(f"{path.suffix.lstrip('.')} 文件超过 50 MB 或为空，没有上传")
     head, groups, first = header(post, saved), albums(files), None
     whole = f"{head}\n\n{markup(post.text, post.url)}".strip()
-    if groups and shown_length(whole) <= CAPTION_LIMIT:
+    if groups and tg_length(plain(whole)) <= CAPTION_LIMIT:
         first = bot.album(groups.pop(0), whole, None)
     else:
-        room = TEXT_LIMIT - shown_length(head) - 2
+        room = TEXT_LIMIT - tg_length(plain(head)) - 2
         start = split_text(post.text, room)[:1]
         rest = post.text[len(start[0]):] if start else ""
         first = bot.text(f"{head}\n\n{markup(start[0], post.url) if start else ''}".strip(), None)

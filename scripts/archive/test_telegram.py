@@ -211,6 +211,7 @@ class Telegram(unittest.TestCase):
             ("https://www.youtube.com/watch?v=1", "@a-b", {"@a-b": "https://www.youtube.com/@a-b"}),
             ("https://github.com/a/b", "@a-b", {"@a-b": "https://github.com/a-b"}),
             ("https://www.v2ex.com/t/1", "@abc", {"@abc": "https://www.v2ex.com/member/abc"}),
+            ("https://misskey.io/notes/1", "@abc", {"@abc": "https://misskey.io/@abc"}),
             (other, "//@abc: @中文名", {"@abc": ""}),
             (x, "https://t.cn/A6x转发@abc", {"@abc": "https://x.com/abc"}),
             *((url, text, {}) for url in (weibo, x, other) for text in (
@@ -221,8 +222,8 @@ class Telegram(unittest.TestCase):
                 marked = telegram.markup(text, url)
                 found = {name or code: link for link, name, code in re.findall('<a href="(.*?)">(.*?)</a>|<code>(.*?)</code>', marked)}
                 self.assertEqual(found, marks)
-                self.assertEqual(re.sub("<.*?>", "", marked), text)
-                self.assertEqual(telegram.shown_length(marked), telegram.tg_length(text))
+                self.assertEqual(telegram.plain(marked), text)
+                self.assertEqual(telegram.tg_length(telegram.plain(marked)), telegram.tg_length(text))
         self.assertEqual(telegram.markup("a<b @abc & c", other, "b"), "<b>a&lt;b </b><code>@abc</code><b> &amp; c</b>")
 
     def test_mentions_everywhere_in_a_post(self):
@@ -230,7 +231,7 @@ class Telegram(unittest.TestCase):
         telegram.send(bot, self.post(title="题 @t1", author="甲 @a1", text="@b1\n" + "字" * 5000 + "\n@c1"), "2026-12-28")
         sent = "".join(call[1]["text"] for call in bot.calls)
         self.assertEqual(re.findall('<a href="https://weibo.com/n/.*?">(.*?)</a>', sent), ["@t1", "@a1", "@b1", "@c1"])
-        self.assertTrue(all(telegram.shown_length(call[1]["text"]) <= 4096 for call in bot.calls))
+        self.assertTrue(all(telegram.tg_length(telegram.plain(call[1]["text"])) <= 4096 for call in bot.calls))
 
     def test_split_does_not_cut_a_name(self):
         text = "字" * 4090 + "@abcdefghij 好"

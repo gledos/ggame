@@ -33,7 +33,8 @@ class SiteRules(unittest.TestCase):
     def test_names_do_not_match_lookalike_domains(self):
         for url, name in (("https://m.weibo.cn/detail/1", "微博"), ("https://notweibo.com/a", ""), ("https://twitter.com/a/status/1", "Twitter"),
                           ("https://mp.weixin.qq.com/s/a", "微信"), ("https://tieba.baidu.com/p/1", "百度贴吧"), ("https://www.baidu.com/", ""),
-                          ("https://www.greatfire.org/", ""), ("https://example.org/", "")):
+                          ("https://www.greatfire.org/", ""), ("https://example.org/", ""),
+                          ("https://www.threads.net/@a/post/1", "Threads"), ("https://bsky.app/profile/a/post/1", ""), ("https://misskey.io/notes/1", "")):
             self.assertEqual(site_rules.site_name(url), name, url)
 
     def test_only_matching_pages_use_the_special_parser(self):

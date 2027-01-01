@@ -177,7 +177,7 @@ uv run scripts/archive/telegram.py 原网址
 +   小红书只认带 `xsec_token` 的链接，登录也打不开普通链接。只有普通链接时，请 Lia 从 App 或网页上复制完整链接。
 +   知乎和 NGA 用本机 Chrome 的登录状态，钥匙串会询问。请求算在 Lia 的账号上，一次存一条，不要批量跑。
 +   单个文件最大 50 MB，超过的不上传，消息里会注明。
-+   标题、作者、正文里的 `@abc` 由脚本链接到原网站的主页，不然 Telegram 会链接到同名的别人。不知道主页网址的改用等宽字体。邮箱和网址里的 `@` 不动。手动发消息时也要这样写。主页网址写在各网站规则的 `profile`。
++   标题、作者、正文里的 `@abc` 由脚本链接到原网站的主页，不然 Telegram 会链接到同名的别人。不知道主页网址的，或者名字后面是省略号、可能被截断过的，改用等宽字体。邮箱和网址里的 `@` 不动。手动发消息时也要这样写。
 
 **待发清单**：两种网络存档都没存成，或者漏了图、而条目参考了图片或没有标过的来源，`archive.py` 会自动列入，放在 `~/.local/share/ggame-archive/channel/`。加了 `--skip-at`、还没试过 archive.today 的不列，后来存成的自动移走。
 
@@ -207,7 +207,7 @@ uv run scripts/archive/telegram.py 原网址 --discard
 
 ## 增加或修改网站规则
 
-怎么整理网址、怎么认标题和日期、怎么取正文，都写在 [`scripts/archive/site_rules/`](../scripts/archive/site_rules/__init__.py)，一个网站一个文件，`archive.py` 和 `telegram.py` 共用。加网站的步骤写在 `__init__.py` 开头。不要在别的脚本里按域名另写判断。
+怎么整理网址、怎么认标题和日期、怎么取正文、`@用户名` 链接到哪里，都写在 [`scripts/archive/site_rules/`](../scripts/archive/site_rules/__init__.py)，一个网站一个文件，`archive.py` 和 `telegram.py` 共用。加网站的步骤写在 `__init__.py` 开头。不要在别的脚本里按域名另写判断。
 能不能网络存档写在 `archive_unavailable.yml`，链接旁的图标写在 `scripts/link_icons.py`。
 
 ## Zotero 文件夹
