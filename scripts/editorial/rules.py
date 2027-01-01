@@ -31,7 +31,7 @@ FLAGS='--轻改 --新建 --脚注 --媒体'.split()
 kinds=[a for a in A if not a.startswith('-')]
 if bad:=[a for a in A if a.startswith('-') and a not in (*FLAGS,'--字数')]+[k for k in kinds if k not in KINDS]+kinds[1:]: sys.exit('不认识，或多写了：'+' '.join(bad)+'\n\n'+__doc__)
 if '--字数' in A and len(A)>1: sys.exit('--字数 要单独用')
-LIMIT={'.github/LIA-WORKFLOW.md':7000,'AGENTS.md':2000,'按类型打印的规则':17000}   # 字符数；要超过时先合并、删旧的
+LIMIT={'.github/LIA-WORKFLOW.md':7000,'.github/LIA-ARCHIVE.md':7500,'AGENTS.md':2000,'按类型打印的规则':17000}   # 字符数；要超过时先合并、删旧的
 if '--字数' in A:
     import subprocess
     size={f:len(open(f,encoding='utf-8').read()) for f in LIMIT if f.endswith('.md')}
