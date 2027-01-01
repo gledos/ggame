@@ -253,6 +253,20 @@ class Telegram(unittest.TestCase):
             bot.call("deleteMessage", {"message_id": 1})
         self.assertEqual([call.kwargs["data"].get("disable_notification") for call in post.call_args_list], ["true", None])
 
+    def test_big_files_wait_for_geph(self):
+        big = self.folder / "a.mp4"
+        big.write_bytes(b"0" * (telegram.PHOTO_BYTES + 1))
+        with patch.object(telegram, "geph_proxy", return_value=None), self.assertRaises(SystemExit) as stopped:
+            self.run_main(self.post(text="甲", files=[big]))
+        self.assertIn("迷雾通没开", str(stopped.exception))
+
+    def test_requests_go_through_geph(self):
+        reply = MagicMock(json=lambda: {"ok": True, "result": {"message_id": 1}})
+        with (patch.object(telegram.requests, "post", return_value=reply) as post,
+              patch.object(telegram.socket, "create_connection")):
+            telegram.Bot("1:SECRET", "@test").text("甲", None)
+        self.assertEqual(post.call_args.kwargs["proxies"]["https"], "socks5h://127.0.0.1:9909")
+
     def test_short_post_is_one_message(self):
         bot = FakeBot()
         self.assertEqual(telegram.send(bot, self.post(text="a < b", files=self.images(2)), "2026-12-28"), 1)

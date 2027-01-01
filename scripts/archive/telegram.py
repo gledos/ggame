@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["parsehub==2.4.15", "cryptography>=45", "requests>=2.32", "playwright>=1.55", "zhconv>=1.4", "ruamel.yaml>=0.18"]
+# dependencies = ["parsehub==2.4.15", "cryptography>=45", "requests[socks]>=2.32", "playwright>=1.55", "zhconv>=1.4", "ruamel.yaml>=0.18"]
 # ///
 """把小红书、微博、知乎、X 等不便存档的内容转存到 Telegram 频道，打印消息网址。
 
@@ -29,6 +29,7 @@ import datetime as dt
 import html
 import json
 import re
+import socket
 import subprocess
 import sys
 import tempfile
@@ -59,6 +60,7 @@ NO_PREVIEW = {"bbs.nga.cn"}  # 没登录一律 403，Telegram 抓不到（2026-1
 GIVE_UP = 3  # 从没成功过的网站，这么多条都等不到预览，以后就不再发链接
 TEXT_LIMIT, CAPTION_LIMIT, ALBUM = 4096, 1024, 10
 PHOTO_BYTES, FILE_BYTES = 10_000_000, 50_000_000  # Bot API 的上传上限
+GEPH = ("127.0.0.1", 9909)  # 迷雾通，流量不另计。会话里的 7901 是付费节点，不拿来传文件
 
 
 def secrets_folder() -> Path:
@@ -188,6 +190,15 @@ def albums(files: list[tuple[Path, str]]) -> list[list[tuple[Path, str]]]:
 # ---------------------------------------------------------------- 发送
 
 
+def geph_proxy() -> dict[str, str] | None:
+    """迷雾通开着就走它，不然返回空，跟随系统的代理。"""
+    try:
+        socket.create_connection(GEPH, timeout=2).close()
+    except OSError:
+        return None
+    return dict.fromkeys(("http", "https"), f"socks5h://{GEPH[0]}:{GEPH[1]}")
+
+
 class Bot:
     def __init__(self, token: str, channel: str) -> None:
         self._base, self.channel = f"https://api.telegram.org/bot{token}/", channel
@@ -201,7 +212,7 @@ class Bot:
             with contextlib.ExitStack() as stack:
                 handles = {f"file{i}": (path.name, stack.enter_context(path.open("rb"))) for i, path in enumerate(files)}
                 try:
-                    reply = requests.post(self._base + method, data=data, files=handles or None, timeout=300).json()
+                    reply = requests.post(self._base + method, data=data, files=handles or None, timeout=300, proxies=geph_proxy()).json()
                 except (requests.RequestException, ValueError) as error:
                     # 错误信息里有带密钥的网址，只报类型。没收到回复不等于没发出，不自动重发。
                     problem = type(error).__name__
@@ -508,6 +519,8 @@ def main() -> None:
                 print(f"单页文件：{item['file']}\n开头：{page_words(post.files[0])[:200]}")
             print("只预览，没有发送。")
             return
+        if sum(p.stat().st_size for p in post.files) > PHOTO_BYTES and not geph_proxy():
+            fail("文件超过 10 MB，迷雾通没开，没有发送。打开迷雾通再重跑，不用付费节点传。")
         bot = open_bot()
         shown = len(post.notes)
         with machine_lock("telegram"):
