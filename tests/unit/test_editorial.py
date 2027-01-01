@@ -82,8 +82,18 @@ class EvidenceTest(unittest.TestCase):
     def test_unregistered_sentence(self):
         out = self.report([], "这一句话没有写出处。\n\n这一句话有脚注。[^a]\n")
         self.assertIn("没有脚注，也没登记依据\n    这一句话没有写出处。", out)
-        self.assertNotIn("有脚注。", out)
+        self.assertNotIn("有脚注。", out)    # 太短的不查
         self.assertIn("旧稿原句", self.report([], "这一句话没有写出处。", "这一句话没有写出处。"))
+
+    def test_unregistered_sentence_beside_a_footnote(self):
+        now = "软件在 2022年3月 上架应用商店。[^a] 另一款软件没有停用下载功能。\n\n+   第三款软件也停用了下载功能。[^a]\n\n> 引文里的句子不用登记依据。[^a]\n"
+        e = {"page": "a/b", "text": "软件在 2022年3月 上架", "ev": [["x-20220303012436", "The app launched"]]}
+        files = {"x-20220303012436": "The app launched"}
+        out = self.report([e], now, files=files)
+        self.assertEqual(out.count("段落有脚注，这句却没登记依据"), 2)
+        self.assertIn("另一款软件没有停用下载功能。", out)
+        self.assertNotIn("引文里", out)
+        self.assertEqual(self.report([e], now, now, files), "")    # 旧稿原有的不列
 
     def test_reference_date_needs_a_cited_snapshot(self):
         line = f"[^a]: 张三, *[标题](https://example.com/)*, 某网站, 2022-03-03.（参照 {{}}, [Internet Archive]({IA})）"
@@ -142,6 +152,25 @@ class CheckCommandTest(unittest.TestCase):
         listed = subprocess.run(["sh", "-c", command], capture_output=True, text=True).stdout
         self.assertIn("官网被 GFW 封锁，厂商没有回应。", listed)
 
+    def test_new_page_needs_no_git_add(self):
+        new = self.root / "docs/a/新页.md"
+        new.write_text(FRONT.format("新页。") + "正文。\n", encoding="utf-8")
+        entry = [{"page": "a/新页", "text": "正文。", "ev": []}]
+        out = self.check("快照", "--brief", "新页", entries=entry)
+        self.assertIn(str(new.resolve()), out)
+        self.assertNotIn("页面不在了", out)
+        self.assertIn("2 files changed", self.check("快照", entries=entry))
+        status = subprocess.run(["git", "-c", "core.quotepath=off", "status", "--porcelain", "docs"], cwd=self.root, capture_output=True, text=True).stdout
+        self.assertIn("?? docs/a/新页.md", status)    # 真正的索引没动
+
+    def test_cards_wait_for_a_sentence(self):
+        cards = [{"page": "a/b", "who": "厂商", "limit": "当时", "ev": [["s", quote]]} for quote in ("官网打不开", "快照里没有的话")]
+        out = self.check("快照", entries=cards)
+        self.assertIn("摘句不在快照 s：快照里没有的话", out)
+        self.assertIn("备料：2 条没写进正文", out)
+        self.assertIn("机器核对：1 句", out)
+        self.assertIn("a/b", self.check("快照", "--brief", entries=cards))
+
     def test_brief_prefers_the_exact_page_name(self):
         for name in ("阿里云", "阿里云盘"):
             (self.root / f"docs/a/{name}.md").write_text(FRONT.format(name) + "正文。\n", encoding="utf-8")
@@ -194,6 +223,25 @@ class CheckCommandTest(unittest.TestCase):
 
     def test_missing_folder_is_an_error(self):
         self.assertIn("没有这个文件或目录：没有", self.check("没有", "--brief"))
+
+
+class RulesCommandTest(unittest.TestCase):
+    def rules(self, *args):
+        return subprocess.run([sys.executable, SCRIPTS / "rules.py", *args], cwd=SCRIPTS.parent.parent, capture_output=True, text=True)
+
+    def test_options_add_up(self):
+        alone = [self.rules(a).stdout for a in ("--新建", "--脚注", "--媒体")]
+        out = self.rules("软件", "--媒体", "--新建", "--脚注").stdout
+        for part in alone:
+            self.assertTrue(part.strip())
+            self.assertIn(part, out)
+        self.assertIn(self.rules("软件").stdout.partition("\n（没有印")[0], out)
+        self.assertNotIn("没有印", out)
+
+    def test_unknown_words_stop(self):
+        for args in (("软体",), ("软件", "--图片"), ("软件", "游戏"), ("软件", "--字数")):
+            with self.subTest(args=args):
+                self.assertNotEqual(self.rules(*args).returncode, 0)
 
 
 if __name__ == "__main__":

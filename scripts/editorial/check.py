@@ -6,8 +6,8 @@
     python3 scripts/editorial/check.py 起点提交 --evidence 依据.json 快照文本目录… --brief [页名…]
     python3 scripts/editorial/check.py 起点提交 --old 页名…
 
-起点是动笔前的提交，必须写明，免得把别的批次算进来。没提交的改动也会检查；
-全新的页面要先 git add，才会参加来源和引文的比对。
+起点是动笔前的提交，必须写明，免得把别的批次算进来。没提交的改动和全新的页面也会检查，
+不用先 git add。
 
 「错」要改完（退出码 1）。「要看」的逐条判断，不算没通过。
 --brief 不检查，只打印给核对子 agent 的任务书，一次写一两页。不写页名就是这批的全部页。
@@ -61,17 +61,16 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as folder:
         index = shutil.copy(git("rev-parse", "--path-format=absolute", "--git-path", "index"), folder)
         env = {**os.environ, "GIT_INDEX_FILE": index}
+        git("add", "-A", "--", "docs", env=env)  # 只加进副本，新页也能比对，不动真正的索引
         git("update-index", "-q", "--refresh", env=env)  # 只有修改时间变了时，不先刷新，stash create 会报错
         new = git("stash", "create", env=env) or git("rev-parse", "HEAD")
     if a.brief is not None:
         print(brief.text(base, new, a.evidence[0], a.evidence[1:], a.brief))
         return
     print(f"起点 {git('log', '-1', '--format=%h %s', base)}")
-    print(git("diff", "--stat=160", base, "--", "docs") or "docs/ 没有改动")
-    if fresh := git("ls-files", "-o", "--exclude-standard", "--", "docs"):
-        print("还没有 git add，下面的比对不包括：\n" + fresh)
+    print(git("diff", "--stat=160", base, new, "--", "docs") or "docs/ 没有改动")
 
-    jobs = [("空白", ["git", "diff", "--check", base, "--", "docs"]),
+    jobs = [("空白", ["git", "diff", "--check", base, new, "--", "docs"]),
             ("写法", [sys.executable, HERE / "style.py", base]),
             *((n, [sys.executable, HERE / "compare.py", base, new, "--only", n]) for n in ("来源", "引文", "注释", "限定词")),
             ("旧说法", [sys.executable, HERE / "compare.py", base, new, "--only", "旧说法", *(["--evidence", a.evidence[0]] if a.evidence else [])])]

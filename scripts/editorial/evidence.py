@@ -3,12 +3,13 @@
 用法：python3 scripts/editorial/evidence.py 依据.json 快照文本目录… [--base 起点提交] [--qwen]
 
 依据存在仓库外：[{"page": "板块/页面", "text": "条目里的句子", "ev": [["快照名", "摘句"], …]}, …]
+动笔前先备料，同样的格式，只是还没有 text：{"page": …, "who": "谁说的", "limit": "原文的限定", "ev": …}，写进正文时补上 text
 旧稿里不再写的说法也登记在这里：{"page": "板块/页面", "old": "旧句开头或其中一段", "why": "去向"}
 
 1. 每句仍在条目里，每条摘句逐字出现在快照文本里
 2. 句中的数字能在摘句、快照名或快照开头的网址、标题、日期里找到
 3. 直角引号里的话能在摘句里找到
-4. 整段没有脚注、也没登记依据的句子
+4. 没登记依据的句子。段落有脚注时，只列整句都没登记过的新句；表格、引文和提示框不查
 5. 给了 --base：旧快照的参照日期换新了，依据里却没有引用过这份快照。
    没重新读到就保留旧日期；引的话不在这份快照里，就要补存
 6. --qwen：本机 Qwen 逐句判断有没有说过头（eco 关着时跳过）
@@ -64,14 +65,18 @@ def heading(text: str) -> str:
     return "\n".join(line for line in text[:600].splitlines()[:6] if re.match(r"(?:URL|TITLE|DATE|AUTHOR)\b|\{", line))
 
 
-def unregistered(page: str, registered: str) -> list[str]:
-    """没有脚注的段落里，没登记依据的句子。"""
+def unregistered(page: str, registered: str) -> list[tuple[str, bool]]:
+    """没登记依据的句子，和所在段落有没有脚注。有脚注的，只要有连着 8 个字登记过就不算。"""
     text = re.sub(r"\A---\n.*?\n---\n|<!--.*?-->|^```.*?^```", "", page, flags=re.S | re.M)
     out = []
     for block in re.split(r"\n\s*\n", text):
-        if "[^" in block or re.match(r"\s*(?:[>#|!<+]|\[[^\]]+\]:)", block):
+        noted = "[^" in block
+        if re.match(r"\s*(?:[>#|!<]|\[[^\]]+\]:)" if noted else r"\s*(?:[>#|!<+]|\[[^\]]+\]:)", block):
             continue
-        out += [s.strip() for s in re.findall(r"[^。！？\n]+[。！？]", block) if len(letters(s)) >= 8 and letters(s) not in registered]
+        for s in re.findall(r"[^。！？\n]+[。！？]", block):
+            own = letters(s)
+            if len(own) >= 8 and not (any(own[i:i + 8] in registered for i in range(len(own) - 7)) if noted else own in registered):
+                out.append((s.strip(), noted))
     return out
 
 
@@ -89,6 +94,7 @@ class Evidence:
     def __init__(self, listing: str, folders: list[str]):
         entries = json.loads(Path(listing).read_text(encoding="utf-8"))
         self.entries = [e for e in entries if "text" in e]
+        self.cards = [e for e in entries if "text" not in e and "old" not in e]    # 备了料，还没写进正文
         self.folders = [Path(f) for f in folders]
         self.found = 0
 
@@ -112,13 +118,16 @@ class Evidence:
         self.found += 1
         print(f"✗ {page}｜{message}" + (f"\n    {bare(sentence)[:90]}" if sentence else ""))
 
+    def quoted(self, e: dict, text: str) -> None:
+        for name, quote in e.get("ev", []):
+            if squeeze(quote) not in squeeze(self.source(name)):
+                self.say(e["page"], f"摘句不在快照 {name}：{quote[:40]}", text)
+
     def sentence(self, e: dict, page: str) -> None:
         text, quotes = bare(e["text"]), [q for _, q in e["ev"]]
         if unquoted(text) not in unquoted(bare(page)):
             self.say(e["page"], "句子已不在条目里（改过就要更新依据）", text)
-        for name, quote in e["ev"]:
-            if squeeze(quote) not in squeeze(self.source(name)):
-                self.say(e["page"], f"摘句不在快照 {name}：{quote[:40]}", text)
+        self.quoted(e, text)
         known = numbers("\n".join(quotes + [name for name, _ in e["ev"]] + [heading(self.source(name)) for name, _ in e["ev"]]))
         if lost := [n for n in re.findall(r"\d+", re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", text)) if (n.lstrip("0") or "0") not in known]:
             self.say(e["page"], f"数字没有依据：{lost}", text)
@@ -129,8 +138,12 @@ class Evidence:
     def page(self, name: str, now: str, before: str) -> None:
         entries = [e for e in self.entries if e["page"] == name]
         old = letters(before)
-        for s in unregistered(now, "".join(letters(e["text"]) for e in entries)):
+        for s, noted in unregistered(now, "\n".join(letters(e["text"]) for e in entries)):
             kept = letters(s) in old
+            if noted:
+                if not kept:
+                    self.say(name, "段落有脚注，这句却没登记依据", s)
+                continue
             self.say(name, "没有脚注，也没登记依据" + ("（旧稿原句，找不到来源也保留，在记录里写明）" if kept else ""), s)
         cited, past = {source for e in entries for source, _ in e["ev"]}, dated(before)
         for key, (label, day) in dated(now).items():
@@ -174,7 +187,11 @@ def main() -> None:
                 e["page"] = name
                 checker.sentence(e, now)
         checker.page(name, now, "\n".join(show(a.base, f"docs/{n}.md") for n in dict.fromkeys([name, *names])) if a.base else "")
+    for e in checker.cards:
+        checker.quoted(e, "")
     print(f"机器核对：{len(checker.entries)} 句，{sum(len(e['ev']) for e in checker.entries)} 条摘句，{checker.found} 处要看")
+    if checker.cards:
+        print(f"备料：{len(checker.cards)} 条没写进正文。写了的补上 text，没用的留着")
     if a.qwen and not eco.enabled():
         print(f"Qwen：{eco.OFF}，没有逐句判断，改由子 agent 核对")
     elif a.qwen:
