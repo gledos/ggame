@@ -1,6 +1,7 @@
 ---
 title: MIUI
 description: "MIUI 是小米基于 Android 的手机系统，2023 年起由澎湃OS 接替。收录 Bootloader 解锁限制、ROM 互刷限制、浏览器黑名单、相机敏感词、应用安装拦截、上传应用列表和论坛关停等记录。"
+teaser: "浏览器有黑名单，相机有敏感词，还会拦截应用安装、上传应用列表。"
 date: "2026-12-31T15:37:01"
 search_aliases: [米柚, 澎湃OS, HyperOS, Xiaomi HyperOS]
 banner:

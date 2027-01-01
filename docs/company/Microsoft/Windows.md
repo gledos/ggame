@@ -1,6 +1,7 @@
 ---
 title: Windows
 description: "微软的桌面操作系统。2014 年起中央国家机关采购电脑排除 Windows 8，2017 年推出 Windows 10 中国政府版；2021 年连通性测试域名在大陆部分地区被劫持；2023 年起向大陆电脑推送电脑管家。"
+teaser: "中央国家机关采购时排除 Windows 8，微软后来推出 Windows 10 中国政府版。"
 date: "2026-12-31T14:51:54"
 search_aliases: [微软电脑管家, Windows 10 中国政府版, 视窗]
 dateCreated: "2021-10-08T22:25:51"

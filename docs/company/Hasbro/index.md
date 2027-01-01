@@ -38,6 +38,10 @@ Hasbro（孩之宝）是一家美国的跨国玩具和棋类游戏公司，1923�
 孩之宝还与探索传播（Discovery）联手推出电视节目以推广其产品。
 双方各占一半股份的儿童频道 The Hub 在 2010年10月 开播，2014年10月13日 改名为 Discovery Family Channel，孩之宝的持股降到 40%。[^hub][^wiki]
 
+## 子条目
+
+{{ sub_entries company/Hasbro }}
+
 ## 万智牌
 
 ### 中文卡牌不画骷髅

@@ -1,6 +1,7 @@
 ---
 title: chonglangTV
 description: "冲浪TV (chonglangTV) 是 Reddit 上的中文版块，成员多自称「浪人」，2022 年发起「大翻译运动」。2022年3月2日，Reddit 以发布个人信息为由将它永久封禁，6 月又关闭后继版块 CLTV。"
+teaser: "发起「大翻译运动」的中文版块，2022年3月 被 Reddit 永久封禁。"
 date: "2026-12-31T12:03:52"
 search_aliases: [冲浪TV, CLTV, 大翻译运动]
 dateCreated: "2022-03-14T16:07:02"

@@ -1,6 +1,7 @@
 ---
 title: Fuck闽政通
 description: "快速生成福建省八闽健康码的 Android 应用。2021年1月，网友举报健康码演示时也附上了它的 GitHub 仓库。作者称得知有人尝试滥用后删除了仓库，随后发布道歉公告，并请求重新上传代码的人删除。"
+teaser: "生成福建省八闽健康码的应用，2021年1月 作者删除仓库并道歉。"
 date: "2026-12-30T13:18:37"
 search_aliases: [FuckMinZhengTong, FuckMZT, 八闽健康码]
 tags:

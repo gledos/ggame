@@ -2,6 +2,7 @@
 title: "PlayStation"
 site_logo: custom/playstation-off
 description: "索尼游戏机的大陆版本「国行」能玩外版光盘，但默认登录不了外服账号。条目记录国行 PS4 上市前被玩家举报、推迟上市，两种解锁方法和 2020 年商店停服，以及国行游戏的删改和 PSN 截图被罚。"
+teaser: "国行能玩外版光盘，但默认登录不了外服，PSN 截图也有人被罚。"
 date: "2026-12-31T15:37:01"
 search_aliases: [PlayStation, PS4, PS5, PSV, PSN, 国行PS4, 国行PS5, 索尼互动娱乐, 备份大法, 按键大法, 玩站匹五, 锁区, 锁服]
 dateCreated: "2024-05-11T18:29:32"

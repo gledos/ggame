@@ -1,6 +1,7 @@
 ---
 title: Google翻译
 description: "Google 的翻译服务。2014 年 Google 在大陆被大规模干扰后，.cn 域名的网页版仍可使用，2017 年手机应用也不再需要代理。2022年9月，Google 以使用率低为由停止大陆服务。"
+teaser: "2017 年起手机应用不用代理也能用，2022 年以使用率低为由停止大陆服务。"
 date: "2026-12-31T14:26:27"
 dateCreated: "2022-09-29T15:41:05"
 icon: material/google-translate

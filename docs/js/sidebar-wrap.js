@@ -3,6 +3,7 @@
 // 绕排只会让框的右下角伸出去、空着一截。这时改为整块收窄（sidebar-narrow），框停在侧边栏左边。
 // 页尾的脚注面板（.footnote）也这样排，只是有一条排到了侧边栏下面就绕排，不看文字长短；
 // 侧边栏快到底了才开始的，直接排到侧边栏下面（sidebar-clear）。
+// 子条目卡片（.gg-sub-entries）另外处理，见 shiftCards。
 (function () {
   "use strict";
 
@@ -48,6 +49,17 @@
     return list;
   }
 
+  // start 前面浮动着的侧边栏（连同下外边距）的底边，没有时为 -Infinity
+  function floatBottom(start) {
+    var bottom = -Infinity;
+    for (var el = start.previousElementSibling; el; el = el.previousElementSibling) {
+      if (!el.matches(".inline.end")) continue;
+      var style = getComputedStyle(el);
+      if (style.float !== "none") bottom = Math.max(bottom, el.getBoundingClientRect().bottom + parseFloat(style.marginBottom));
+    }
+    return bottom;
+  }
+
   // 子条目卡片（.gg-sub-entries）：信息框只挡住下一行一点点时，那一行也只排得下一张，右边空出一格。
   // 这时把标题和卡片一起下移，正好让到信息框下面，这一行就能排两张。
   // 要移的距离超过半张卡片就不移，那样标题上面空得更多。
@@ -56,12 +68,7 @@
       var start = list.previousElementSibling;
       if (!start || !/^H[1-6]$/.test(start.tagName)) start = list;
       start.style.removeProperty("margin-top");
-      var bottom = -Infinity;
-      for (var el = start.previousElementSibling; el; el = el.previousElementSibling) {
-        if (!el.matches(".inline.end")) continue;
-        var style = getComputedStyle(el);
-        if (style.float !== "none") bottom = Math.max(bottom, el.getBoundingClientRect().bottom + parseFloat(style.marginBottom));
-      }
+      var bottom = floatBottom(start);
       var rects = Array.from(list.children, function (card) { return card.getBoundingClientRect(); });
       var beside = rects.filter(function (rect) { return rect.top < bottom; });
       var last = beside[beside.length - 1];

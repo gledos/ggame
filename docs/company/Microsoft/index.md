@@ -32,6 +32,10 @@ banner:
 
 Microsoft（微软）是美国知名的科技公司，1975年4月4日 成立，创始人是比尔·盖茨和保罗·艾伦，总部在华盛顿州雷德蒙德，业务包括操作系统、办公软件、云计算和游戏机。[^enms] 1992 年进入大陆。[^erica]
 
+## 子条目
+
+{{ sub_entries company/Microsoft }}
+
 ## 学习中国方式
 
 2002年7月12日，《南风窗》记者在上海采访了微软中国区总裁唐骏。谈到怎样把微软带入中国文化时，唐骏这么回答：
@@ -56,10 +60,6 @@ Microsoft（微软）是美国知名的科技公司，1975年4月4日 成立，�
 
 > [!abstract]+ 相关链接
 >
-> +   [Microsoft Bing](Bing.md)
-> +   [Microsoft Edge](EDGE.md)
-> +   [Windows](Windows.md)
-> +   [Xbox](xbox.md)
 > +   [领英](../../software/LinkedIn.md)
 > +   [GitHub](../../website/GitHub.md)
 

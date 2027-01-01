@@ -13,6 +13,7 @@ from markdown.extensions import Extension
 from markdown.preprocessors import Preprocessor
 
 MARKER = re.compile(r"^(>\s*)?\{\{ blog_content ([\w-]+) \}\}\s*$")
+FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 SUB_ENTRIES = re.compile(r"^\{\{ sub_entries ([^{}]+?) \}\}\s*$")
 RECENT = re.compile(r"^\{\{ recent_updates (\d+) \}\}\s*$")
 SECTION_MAP = re.compile(r"^\{\{ section_map \}\}\s*$")
@@ -68,12 +69,23 @@ def entry_banner(meta, root=""):
             f'{mark}</div>')
 
 
-def render_card(path, meta, folder, section=None):
-    """首页传入板块资料，板块清单则需要排序用的两个时间戳。"""
-    root = "" if section is not None else "../"
+def site_root(folder):
+    """从 docs/ 下某个文件夹的首页回到网站根目录的相对路径。"""
+    return "../" * len(folder.relative_to(DOCS).parts)
+
+
+def card_head(path, meta, folder):
+    """三种卡片共用的上半部分：(横幅, 标题链接)。folder 是卡片所在页面的文件夹，网址相对于它。"""
     url = quote(path.relative_to(folder).with_suffix(".html").as_posix())
     title = escape(str(meta.get("title_full") or meta.get("title") or path.stem))
-    banner = entry_banner(dict(meta, banner=resolve_banner(path, meta.get("title"), meta.get("banner"))), root)
+    banner = resolve_banner(path, meta.get("title"), meta.get("banner"))
+    return entry_banner(dict(meta, banner=banner), site_root(folder)), f'<h3><a href="{url}"><span>{title}</span></a></h3>'
+
+
+def render_card(path, meta, folder, section=None):
+    """首页传入板块资料，板块清单则需要排序用的两个时间戳。"""
+    root = site_root(folder)
+    banner, heading = card_head(path, meta, folder)
     description = "" if banner else escape(str(meta.get("description") or ""))
     tags = "".join(
         f'<a class="gg-tag-chip gg-tag-chip--dense" href="{root}tags.html#{tag_slug(tag)}">'
@@ -93,29 +105,25 @@ def render_card(path, meta, folder, section=None):
     summary = f'<p>{description}</p>' if description else ""
     chips = f'<div class="post-tags">{tags}</div>' if tags else ""
     return (f'<div class="blog-post" {attrs}>{banner}'
-            f'<h3><a href="{url}"><span>{title}</span></a></h3>{summary}'
+            f'{heading}{summary}'
             f'<div class="gg-entry__footer"><small class="post-section">{label}'
             f'<time datetime="{date}">{day}</time></small>{chips}</div></div>')
 
 
 def render_sub_entries(name):
-    """父级条目（如 company/Apple/index.md）的子条目卡片：横幅加一句话。没有横幅的显示标题。
-    那句话取子条目 front matter 的 teaser，没写就用摘要，样式只显示两行。"""
+    """父级条目（如 company/Apple/index.md）的子条目卡片，横幅下面是一句话。用法见 docs/mkdocs/新建页面.md。"""
     folder = DOCS / name
     index = folder / "index.md"
     if not index.is_file():
-        raise ValueError(f"sub_entries 找不到 docs/{name}/index.md")
-    root = "../" * len(folder.relative_to(DOCS).parts)
+        raise ValueError(f"{{{{ sub_entries {name} }}}}：找不到 docs/{name}/index.md")
     cards = []
     for path, meta in listed_entries(name):
-        if path == index:
-            continue
-        title = str(meta.get("title_full") or meta.get("title") or path.stem)
-        banner = entry_banner(dict(meta, banner=resolve_banner(path, meta.get("title"), meta.get("banner"))), root)
-        text = escape(str(meta.get("teaser") or meta.get("description") or ""))
-        url = quote(path.relative_to(folder).with_suffix(".html").as_posix())
-        cards.append(f'<div class="blog-post">{banner}<h3><a href="{url}"><span>{escape(title)}</span></a></h3>'
-                     f'<p>{text}</p></div>')
+        if path != index:
+            banner, heading = card_head(path, meta, folder)
+            text = escape(str(meta.get("teaser") or meta.get("description") or ""))
+            cards.append(f'<div class="blog-post">{banner}{heading}<p>{text}</p></div>')
+    if not cards:
+        raise ValueError(f"{{{{ sub_entries {name} }}}}：这个文件夹里没有条目")
     return f'<div class="category-listing gg-sub-entries">{"".join(cards)}</div>'
 
 
@@ -277,7 +285,16 @@ class CategoryListings(Preprocessor):
         own = next((found[2] for line in lines if (found := MARKER.fullmatch(line)) and not found[1]), None)
         if own:
             lines = lay_out_section(own, lines, self.md.htmlStash.store)
+        fence = ""  # 代码块里的标记是示例，原样显示
         for index, line in enumerate(lines):
+            edge = FENCE.match(line)
+            if fence:
+                if edge and edge[1].startswith(fence) and not edge[2].strip():
+                    fence = ""
+                continue
+            if edge and not (edge[1][0] == "`" and "`" in edge[2]):
+                fence = edge[1]
+                continue
             if "{{ " in line and COUNTS.search(line):
                 line = lines[index] = COUNTS.sub(lambda found: count(found[1]), line)
             if line.strip() == "{{ entry_catalog }}":

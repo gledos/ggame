@@ -34,6 +34,10 @@ Google 是美国的跨国科技公司。1998 年由拉里·佩奇和谢尔盖·�
 
 它拥有众多产品，包括电子邮箱 [Gmail](#gmail)、流媒体平台 [YouTube](Youtube.md)、[Google翻译](Google翻译.md) 和手机系统 Android 等。
 
+## 子条目
+
+{{ sub_entries company/Google }}
+
 ## 2002 年封锁
 
 2000 年，Google 开始提供中文版。这个网站大约有 10% 的时间无法访问，速度缓慢，也不可靠，似乎是因为大陆的互联网服务提供商大量过滤内容。[^abdc0]
@@ -378,8 +382,6 @@ Google 检查后认为问题不在自己，「这是一次来自政府的封堵�
 
 > [!abstract]+ 相关链接
 >
-> +   [Google翻译](Google翻译.md)
-> +   [YouTube](Youtube.md)
 > +   [敏感词](../../censorship/敏感词.md)
 > +   [GFW](../../censorship/技术/GFW.md)
 

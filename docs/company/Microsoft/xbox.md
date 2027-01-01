@@ -2,6 +2,7 @@
 title: "Xbox"
 site_logo: material/microsoft-xbox-controller-off
 description: "Xbox 是微软的游戏机。条目记录 Xbox 360 测试机用来追查泄密的隐藏序列号，Xbox 进入大陆的经过，国行主机的锁区和切换外服的方法，2020 年的国服实名认证，以及 2026 年主机重置后无法登录的情况。"
+teaser: "国行主机锁区，2020 年国服要求实名认证，2026 年有主机重置后无法登录。"
 date: "2026-12-31T15:21:14"
 banner:
   scene: full-xbox-region

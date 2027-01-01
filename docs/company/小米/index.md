@@ -32,6 +32,10 @@ banner:
 小米是雷军带领创建的、专注智能手机的移动互联网公司，2010年4月6日 在北京成立，[^81033][^05911] 总部也在北京，主要业务是手机、操作系统、智能硬件和汽车。[^xmgs]
 系统里的审查和限制写在 [MIUI](MIUI.md) 条目。
 
+## 子条目
+
+{{ sub_entries company/小米 }}
+
 ## 印度禁用小米应用
 
 2020年6月，印度政府以威胁印度主权和完整为由，禁用了 59 款来自大陆的应用，小米的用户社区 Mi Community 在名单里。[^tosay]
@@ -220,7 +224,6 @@ Hozoy 说，在此之前，大陆的主流安卓应用商店只有小米、华�
 
 > [!abstract]+ 相关链接
 >
-> +   [MIUI](MIUI.md)
 > +   [统一推送联盟](../../censorship/统一推送联盟.md)
 
 [^logo]: 《[File:Xiaomi logo (2021-).svg](https://commons.wikimedia.org/wiki/File:Xiaomi_logo_%282021-%29.svg)》, Wikimedia Commons.（参照 2026-12-30）

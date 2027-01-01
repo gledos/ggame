@@ -1,6 +1,7 @@
 ---
 title: Kindle
 description: "亚马逊的电子书阅读器。2009 年亚马逊远程删除用户设备里的《1984》和《动物庄园》，2022 年宣布关闭大陆的 Kindle 电子书店，2024 年停止下载已购图书。附时间表和微博话题搜索不到的记录。"
+teaser: "2009 年远程删除用户设备里的《1984》，2022 年宣布关闭大陆的电子书店。"
 date: "2026-12-26T19:32:09"
 search_aliases: [Amazon Kindle, 亚马逊Kindle, Kindle中国, Kindle商店, 泡面盖]
 dateCreated: "2021-07-08T17:39:49"

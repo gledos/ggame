@@ -1,6 +1,7 @@
 ---
 title: HarmonyOS
 description: "华为开发的操作系统。本页记录纯净模式限制安装应用、2021年发布会的哔哩哔哩直播间被封、OPPO 公关吐槽鸿蒙后离职、Linux 内核补丁争议，以及 HarmonyOS NEXT 的网页组件上传网址并拦截 YouTube。"
+teaser: "纯净模式限制安装应用，HarmonyOS NEXT 的网页组件会上传网址。"
 date: "2026-12-23T12:49:25"
 banner:
   scene: full-harmonyos

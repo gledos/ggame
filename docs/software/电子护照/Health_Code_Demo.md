@@ -1,6 +1,7 @@
 ---
 title: 健康码演示
 description: "能模拟各地健康码页面的 Android 应用。2021年1月11日 被网友举报，次日从 Google Play 下架，GitHub 源代码删除。杭州警方通报，开发者解某某被采取刑事强制措施，新华社称其涉嫌寻衅滋事罪。"
+teaser: "模拟各地健康码页面，被举报后下架，开发者被采取刑事强制措施。"
 date: "2026-12-30T12:24:42"
 search_aliases: [健康码模拟, Health Code Demo]
 tags:
