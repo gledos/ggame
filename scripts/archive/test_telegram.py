@@ -285,6 +285,24 @@ class Telegram(unittest.TestCase):
         with patch.object(big_file, "STALL", 0.05), self.assertRaises(TimeoutError):
             asyncio.run(big_file.until_stalled(asyncio.sleep(30), [time.monotonic()]))
 
+    def test_big_file_parts_are_complete(self):
+        types = MagicMock(InputFileBig=lambda *values: values)
+        calls = MagicMock(SaveBigFilePartRequest=lambda *values: values)
+        path, got = self.folder / "a.mp4", {}
+        path.write_bytes(bytes(range(256)) * 41)
+
+        async def client(request):
+            await asyncio.sleep(0)
+            got[request[1]] = request[3]
+            return True
+
+        with (patch.object(big_file, "part_size", return_value=1000), patch.dict(sys.modules, {"telethon.tl.types": types, "telethon.tl.functions.upload": calls})):
+            _, count, name = asyncio.run(big_file.upload([client] * 2, path, lambda *_: None))
+        self.assertEqual((count, name, sorted(got)), (11, "a.mp4", list(range(11))))
+        for size in (1, 524_288_001, big_file.LIMIT):
+            self.assertLessEqual(size, big_file.part_size(size) * big_file.PARTS)
+        self.assertEqual(b"".join(got[i] for i in range(count)), path.read_bytes())
+
     def test_big_files_are_sent_before_cleanup(self):
         big = self.folder / "a.mp4"
         big.write_bytes(b"0" * 11)
