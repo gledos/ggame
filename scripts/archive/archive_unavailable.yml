@@ -21,6 +21,7 @@ x.com:
   说明:
   - 需要登录
   - Internet Archive 直接拒绝提交（2027-01-02 试过），但有别人存的旧快照
+  - Archive Today 收下提交后一直停在 Loading（2027-01-02 换线路后试过两次），不再试存；也有别人存的旧快照
 twitter.com:
   Internet Archive: 否
   Archive Today: 否
