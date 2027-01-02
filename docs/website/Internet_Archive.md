@@ -74,6 +74,7 @@ Internet Archive 没有回应 The Verge 是否主动排除了它。The Verge 称
 
 2026年12月30日，网友发现 [鸿茅药酒](../company/鸿茅药酒.md) 官网被黑客攻击，打开后是一封悼念 [谭秦东](../people/谭秦东.md) 的公开信。[^35620]
 2027年1月1日，有网友发现这些页面的存档看不到了，访问 12 月的存档会跳转到 8 月时的页面。[^71555]
+消失的是黑客事件后的存档，2026年8月11日 及更早的还在，应是网站所有者申请删除的。[^search]
 
 ## 政府的要求和封锁
 
@@ -129,6 +130,8 @@ Internet Archive 没有回应 The Verge 是否主动排除了它。The Verge 称
 [^35620]: 李老师不是你老师, 「[鸿茅药酒官网被黑：关了他97天，没给一个说法；他赔上一条命，你们连一句节哀都嫌多。 12月30日，网友发现鸿茅药业官方……](https://x.com/whyyoutouzhele/status/2138148073519935620)」, X, 2026-12-30.（参照 2027-01-02, [Telegram 转存](https://t.me/ggame_archive/333)）
 
 [^71555]: 墙国蛙哈哈🐸, 「[2027年1月1日，美国互联网档案馆运营的网页时光机 @waybackmachine 服务删除了鸿茅药酒网站被黑客入侵后……](https://x.com/GFWfrog/status/2138942364232171555)」, X, 2027-01-01.（参照 2027-01-02, [Telegram 转存](https://t.me/ggame_archive/342)）
+
+[^search]: 在 [Internet Archive](https://web.archive.org/web/*/hongmaoshiye.com) 查询 hongmaoshiye.com 的快照。（参照 2027-01-02）
 
 [^ntent]: Chris Butler, *[Official EU Agencies Falsely Report More Than 550 Archive.org URLs as Terrorist Content](https://blog.archive.org/2019/04/10/official-eu-agencies-falsely-report-more-than-550-archive-org-urls-as-terrorist-content/)*, Internet Archive Blogs - Updates from the Internet Archive, 2019-04-10.（参照 2027-01-02, [Internet Archive](https://web.archive.org/web/20260610161218/https://blog.archive.org/2019/04/10/official-eu-agencies-falsely-report-more-than-550-archive-org-urls-as-terrorist-content/)）
 
