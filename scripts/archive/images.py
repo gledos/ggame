@@ -8,6 +8,7 @@ import urllib.parse
 import lxml.html
 import trafilatura
 
+from judge import without_embeds
 from metadata import decode_html
 
 REAL = ("data-actualsrc", "data-original", "data-lazy-src", "data-src")  # 滚动到才加载的图，真正的网址写在这些属性里。先取网页上显示的，知乎的原图太大
@@ -62,7 +63,7 @@ def missing_in(body: bytes) -> int:
 
 def in_article(body: bytes, base: str) -> list[str]:
     """正文里的图的网址。"""
-    html = decode_html(body)
+    html = decode_html(without_embeds(body))
     if "<img" not in html.lower():
         return []
     tree, found = lxml.html.document_fromstring(re.sub(r"^\s*<\?xml[^>]*\?>", "", html)), []

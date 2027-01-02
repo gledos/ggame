@@ -67,9 +67,9 @@ def extract(path: Path, url: str = "") -> str:
     warnings.filterwarnings("ignore", module="urllib3")
     import trafilatura
 
-    from judge import decode_html
+    from judge import decode_html, without_embeds
 
-    html = decode_html(re.sub(rb"data:[\w/+.-]+;base64,[A-Za-z0-9+/=]+", b"", body))  # 去掉单页文件里的图片
+    html = decode_html(without_embeds(body))
     title = re.search(r"(?is)<title[^>]*>(.*?)</title>", html)
     link = re.search(r'(?i)<link[^>]*rel="?canonical"?[^>]*href="?(https?://[^\s">]+)', html)
     url = url or (unescape(link[1]) if link else "")

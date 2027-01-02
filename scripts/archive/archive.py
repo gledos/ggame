@@ -67,7 +67,7 @@ from internet_archive import (ExcludedFromWayback, SnapshotUnreachable, drop_unf
 from verify import Qwen, Verdict, verify  # noqa: E402
 from archive_today import ArchiveMismatch, NO_OLD, CaptchaNeeded, at_old_note, at_save  # noqa: E402
 from download import comparable_url, fetch, log  # noqa: E402
-from judge import coverage, is_pdf, is_shell, looks_blocked, looks_gone, normalize, page_text, too_early  # noqa: E402
+from judge import coverage, is_pdf, is_shell, looks_blocked, looks_gone, normalize, page_text, too_early, without_embeds  # noqa: E402
 import site_rules  # noqa: E402
 import uses  # noqa: E402
 import sites  # noqa: E402
@@ -223,7 +223,7 @@ def date_in_page(date: str, url: str, html: str) -> bool:
 
 def guess_metadata(source: Source, qwen: Qwen | None) -> None:
     if source.body and not is_pdf(source.body, source.content_type):
-        html = decode_html(source.body)
+        html = decode_html(without_embeds(source.body))
         site_metadata(source, html)
         given_author = source.author
         known_date = source.date  # 手动指定的，或网站专门规则读到的，不用再核对

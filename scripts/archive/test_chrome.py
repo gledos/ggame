@@ -39,6 +39,12 @@ class HeadlessFetch(unittest.TestCase):
         self.assertEqual(self.sessions, [False])
         self.read.assert_not_called()
 
+    def test_huge_single_file_page_is_still_read(self):
+        font = b"<style>@font-face{src:url(data:font/woff2;base64," + b"A" * 21_000_000 + b")}</style>"
+        page = GOOD.replace(b"<body>", b"<head>" + font + b"</head><body>")
+        self.assertEqual(self.fetch(page), page)  # 存下的还是完整的网页
+        self.assertEqual(self.sessions, [False])  # 读到了就不去要登录
+
     def test_login_wall_uses_only_that_site(self):
         self.assertEqual(self.fetch(LOGIN, GOOD), GOOD)
         self.assertEqual(self.sessions, [False, True])

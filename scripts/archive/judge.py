@@ -56,9 +56,14 @@ def coverage(original: str, snapshot: str) -> float:
     return sum(p in snap for p in pieces) / len(pieces)
 
 
+def without_embeds(body: bytes) -> bytes:
+    """去掉单页文件里嵌着的图片和字体。识别库遇到超过 20 MB 的网页不报错，只返回空的。"""
+    return re.sub(rb"data:[\w/+.-]+;base64,[A-Za-z0-9+/=]+", b"", body)
+
+
 def page_text(body: bytes) -> str:
     # 有的网页（中国政府网的页头）中途多写了 </html>，解析器读到那里就停，正文全丢；这两种结束标签本来就可以省略
-    html = re.sub(r"(?i)</(?:html|body)\s*>", "", decode_html(body))
+    html = re.sub(r"(?i)</(?:html|body)\s*>", "", decode_html(without_embeds(body)))
     text = trafilatura.extract(html, include_comments=False, include_tables=True, favor_recall=True) or ""
     # 微信的短文没有标题，全文写在 og:title 里，由脚本显示；识别库只读到「微信扫一扫」之类
     if len(normalize(text)) < 200 and "mp.weixin.qq.com" in html:
@@ -100,7 +105,7 @@ def looks_gone(body: bytes | None) -> bool:
     """网站正常返回，标题却写着「条目不存在」「Page not found」：原来的内容已经不在了。"""
     if not body or body[:5] == b"%PDF-":
         return False
-    html = decode_html(body)
+    html = decode_html(without_embeds(body))
     # 有的网站（国家新闻出版署）<title> 只写站名，提示写在正文里；识别库会把它当成文章标题
     titles = [unescape(t) for t in re.findall(r"<title[^>]*>([^<]*)</title>", html, re.I)[:1]]
     if re.search("不存在|未找到|没有找到|删除|not found|404", html, re.I) and (meta := trafilatura.extract_metadata(html)):
