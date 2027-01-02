@@ -259,16 +259,7 @@
   window.location$.subscribe(function (url) {
     if (url.pathname === path) return;
     path = url.pathname;
-    var content = document.querySelector(".md-content");
-    // 经过一次即时换页后，主题在地址的 hash 变化时会立即滚到目标位置，
-    // 正文替换后还会再滚一次。只在下一帧绘制前旧正文仍在时抵消第一次滚动。
-    var x = scrollX, y = scrollY;
-    requestAnimationFrame(function () {
-      if (content?.isConnected && (scrollX !== x || scrollY !== y)) {
-        window.scrollTo({ left: x, top: y, behavior: "instant" });
-      }
-    });
-    begin(content, true);
+    begin(document.querySelector(".md-content"), true);
   });
 
   window.document$.subscribe(function () {

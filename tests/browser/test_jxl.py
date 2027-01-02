@@ -78,8 +78,17 @@ def main():
         page.wait_for_function('calls.includes("uncensored-library.jxl")')
         page.evaluate("history.back()")
         page.wait_for_function("stopped === 1 && location.pathname.endsWith('/game/index.html')")
-        page.evaluate("history.forward()")
-        page.wait_for_selector(cover)
+        # 封面节点先出现，主题随后才恢复历史滚动位置。等换页完成再滚到封面。
+        page.evaluate("""() => {
+          window.forwardReady = false;
+          const sub = document$.subscribe(() => {
+            if (!location.pathname.endsWith('/game/Minecraft.html')) return;
+            sub.unsubscribe();
+            requestAnimationFrame(() => { window.forwardReady = true; });
+          });
+          history.forward();
+        }""")
+        page.wait_for_function("window.forwardReady")
         page.locator(cover).evaluate("i => i.scrollIntoView({behavior:'instant'})")
         page.wait_for_function(ready, arg=cover)
         assert page.evaluate('calls.filter(url => url === "java-pc.jxl").length === 1'), "后退再前进重复转码"

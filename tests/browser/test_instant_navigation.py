@@ -47,6 +47,27 @@ def check_drawer(browser, base):
     page.wait_for_url(target)
     assert page.evaluate("window.sameDocument"), "抽屉里的链接触发了整页加载"
     expect_state(False)
+
+    # 窄屏加载、拉宽再换页。新左栏应按现在的宽度启用，不能沿用初始值。
+    page.set_viewport_size({"width": 1440, "height": 900})
+    expect(drawer).to_have_js_property("inert", False)
+    page.go_back()
+    expect(page.locator("article h1")).to_contain_text("防沉迷系统")
+    expect(drawer).to_have_js_property("inert", False)
+    page.set_viewport_size({"width": 390, "height": 844})
+    expect_state(False)
+
+    # 主题在点击外部时直接取消勾选，目录按钮的读屏状态也应同步。
+    toc = page.locator(".md-sidebar--secondary .md-sidebar-button")
+    toc.press("Space")
+    expect(toc).to_have_attribute("aria-expanded", "true")
+    page.locator("article h1").click()
+    expect(toc).to_have_attribute("aria-expanded", "false")
+    toc.press("Enter")
+    expect(toc).to_have_attribute("aria-expanded", "true")
+    page.keyboard.press("Escape")
+    expect(toc).to_have_attribute("aria-expanded", "false")
+    expect(toc).to_be_focused()
     assert not errors, errors
     page.close()
 
@@ -104,7 +125,9 @@ def check_search_navigation(browser, base):
             pending[0].continue_()
         expect(page.locator("article h1")).to_contain_text("Minecraft")
         if case == "slow":
-            assert page.evaluate("fadeStart > 0 && fadeStart < 1"), "新正文首帧透明或缺少淡入"
+            # 标题替换后，主题才通过 document$ 通知订阅者。等回调记录首帧。
+            page.wait_for_function("window.fadeStart !== null", timeout=5000)
+            assert 0 < page.evaluate("fadeStart") < 1, "新正文首帧透明或不透明"
         if case == "timeout":
             pending[0].abort()  # 释放测试拦住的旧请求
         expect(page.locator(".gg-loading, .gg-redacting, .gg-faded")).to_have_count(0)
@@ -169,7 +192,7 @@ def check_footnotes(page, base):
     page.evaluate("window.scrollTo({top:document.body.scrollHeight, behavior:'instant'})")
     expect(dialogs).to_have_count(0)
     # 《Sony》第 4 条脚注。先停在编号与卡片之间，再慢慢移进正文。
-    fourth = page.get_by_role("link", name="脚注 4", exact=True)
+    fourth = page.get_by_role("link", name="脚注 4", exact=True).first
     fourth.evaluate("e => scrollBy({top:e.getBoundingClientRect().top - 150, behavior:'instant'})")
     fourth.hover()
     expect(tip).to_be_visible()

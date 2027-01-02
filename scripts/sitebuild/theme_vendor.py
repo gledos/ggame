@@ -1,4 +1,4 @@
-"""构建时修正主题的即时换页订阅，并保留图片链接、停用主题灯箱。
+"""构建时按需挂载标题提示和脚注预览，并保留图片链接、停用主题灯箱。
 
 升级前后检查 maintaining/升级Zensical.md。不对未知 bundle 套用旧补丁。
 """
@@ -10,16 +10,11 @@ from .site import BuildError
 LIGHTBOX = '...[w(".glightbox",e)].filter(a=>a.length>0).map(a=>uc(a)),'
 
 
-# zensical-ui 0.0.47。校验整份原始脚本，防止上游修好订阅后重复注册。
-UPSTREAM_SHA256 = "3509a7a68b8fb07841ec17b5357503bcb187e90a0af83dd0b75e2ce2a54733d7"
-TOC = (
-    'let c=de(".md-sidebar--secondary");if(typeof c!="undefined"&&b(document.body,"click").subscribe(l=>'
-    '{let u=l.target;if(!c.contains(u)){let f=de(".md-nav__toggle",c);typeof f!="undefined"&&(f.checked=!1)}}),'
-)
-MEDIA = 'wn(r=>t.addListener(()=>r(t.matches))).pipe(W(t.matches))'
+# zensical-ui 0.0.48。校验整份原始脚本，升级时逐项核对补丁。
+UPSTREAM_SHA256 = "7ed7bb52e87859b71be882abdf96150e860bb2171d37d3a147a5b5c97a9b1f83"
 
 
-# j 是 Observable。标题用 mergeMap (ne)，脚注用 switchMap (g)，换页退订时一起清理。
+# j 是 Observable。标题用 mergeMap (oe)，脚注用 switchMap (g)，换页退订时一起清理。
 # 在捕获阶段挂载，目标上的监听器仍能收到第一次事件。
 TOOLTIPS = """
 function ggTooltips(root, selector, feature, mount) {
@@ -39,7 +34,7 @@ function ggTooltips(root, selector, feature, mount) {
     return () => {
       for (const type of events) root.removeEventListener(type, start, true);
     };
-  }).pipe(ne(mount));
+  }).pipe(oe(mount));
 }
 
 function ggFootnotes(root, mount) {
@@ -121,9 +116,6 @@ def patch_theme(text: str) -> str:
         # 刷新已还原左栏时跳过第一次居中，后续挂载照常处理。
         ('f.scrollTo({top:p-d/2})',
          'f.hasAttribute("data-gg-restored")?f.removeAttribute("data-gg-restored"):f.scrollTo({top:p-d/2})'),
-        # 正文链接使用 ~，站点地图写成 %7E。只在导航查找表里给同一地址增加别名。
-        ('r.set(`${l[0]}`,l);',
-         'r.set(`${l[0]}`,l);if(l[0].href.includes("%7E"))r.set(l[0].href.replace(/%7E/g,"~"),l);'),
         ("function xc(e,t){", TOOLTIPS + "function xc(e,t){"),
         ('...w("[title]:not([data-preview])",e).filter(()=>J("content.tooltips")).map(a=>rt(',
          'ggTooltips(e,"[title]:not([data-preview])","content.tooltips",a=>rt('),
@@ -133,10 +125,6 @@ def patch_theme(text: str) -> str:
         # 长表页由 image_layout.py 提前生成同样的滚动容器，换页时也不能再套一层。
         ('w("table:not([class])",e).map(a=>bc(a))',
          'w("table:not([class]):not(.md-typeset__table > table)",e).map(a=>bc(a))'),
-        # 点击目录外关闭只需在 docs/js/toc.js 绑定一次，不能在每次换页捕获旧侧栏。
-        (TOC, "if("),
-        # 用主题现有的 fromEvent 和 map，退订时自动移除 change 监听器，仍发送初始值。
-        (MEDIA, 'b(t,"change").pipe(m(()=>t.matches),W(t.matches))'),
     ):
         if text.count(before) != 1:
             raise BuildError(f"主题补丁匹配数量异常。{hint}")
@@ -161,4 +149,4 @@ def run(site):
     if not pages:
         raise BuildError(f"没有页面引用 {bundle.name}")
     bundle.unlink()
-    return f"修正换页订阅、停用主题灯箱，{pages} 页"
+    return f"按需挂载提示和脚注预览、停用主题灯箱，{pages} 页"

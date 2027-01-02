@@ -60,9 +60,9 @@ typing-extensions==4.16.0
     # via beautifulsoup4
 uniseg==0.10.1
     # via -r requirements.in
-zensical==0.1.8
+zensical==0.1.9
     # via -r requirements.in
-zensical-ui==0.0.47
+zensical-ui==0.0.48
     # via zensical
 zopfli==0.4.3
     # via fonttools

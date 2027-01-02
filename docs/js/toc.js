@@ -38,12 +38,10 @@
     });
   }
 
-  // 取代主题每次换页都注册的回调。每次点击只查当前目录，避免保留旧正文。
-  document.body.addEventListener("click", e => {
-    const toggle = document.querySelector(".md-sidebar--secondary #__toc:checked");
-    if (!toggle || toggle.closest(".md-sidebar--secondary").contains(e.target)) return;
-    toggle.checked = false;
-    toggle.dispatchEvent(new Event("change", { bubbles: true }));
+  // 主题在 body 上点击目录外时直接取消勾选，不触发 change。
+  document.addEventListener("click", () => {
+    document.querySelector('#__toc:not(:checked) ~ .md-sidebar-button__wrapper [aria-expanded="true"]')
+      ?.setAttribute("aria-expanded", "false");
   });
 
   document.addEventListener("keydown", e => {

@@ -34,12 +34,15 @@
     const open = drawer.checked && narrow.matches;
     opener.setAttribute("aria-expanded", String(open));
     for (const el of document.querySelectorAll(".md-header, .md-content, .md-sidebar--secondary, .md-footer")) el.inert = open;
-    $(".md-sidebar--primary").inert = narrow.matches && !drawer.checked;
     return open;
   }
   if (drawer && opener) {
     drawer.addEventListener("change", () => {
-      if (syncDrawer()) $(".md-sidebar--primary a[href]")?.focus({ preventScroll: true });
+      if (!syncDrawer()) return;
+      // 主题稍后才会解除左栏的 inert，等它处理完再移入焦点。
+      requestAnimationFrame(() => {
+        if (drawer.checked && narrow.matches) $(".md-sidebar--primary a[href]")?.focus({ preventScroll: true });
+      });
     });
     narrow.addEventListener("change", syncDrawer);
     window.document$?.subscribe(syncDrawer);

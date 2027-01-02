@@ -1,4 +1,4 @@
-zensical==0.1.8
+zensical==0.1.9
 jieba==0.42.1
 pillow==13.0.0
 uniseg==0.10.1
