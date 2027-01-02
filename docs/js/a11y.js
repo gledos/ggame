@@ -25,13 +25,14 @@
   });
 
   // ── 窄屏的导航抽屉 ──
-  // 收起时抽屉里的链接不进 Tab 顺序，也不念；打开时焦点进抽屉，后面的内容暂时不可用。
+  // 主题控制左栏的 inert。本站负责抽屉背后的内容和键盘焦点。
   const drawer = document.getElementById("__drawer");
   // 主题脚本会把页头的 label 换成 button，两种写法都认
   const opener = $(".md-header__button:is([for=__drawer], [data-md-component=drawer])");
   const narrow = matchMedia("(max-width: 76.234375em)");
+  const drawerOpen = () => drawer.checked && narrow.matches;
   function syncDrawer() {
-    const open = drawer.checked && narrow.matches;
+    const open = drawerOpen();
     opener.setAttribute("aria-expanded", String(open));
     for (const el of document.querySelectorAll(".md-header, .md-content, .md-sidebar--secondary, .md-footer")) el.inert = open;
     return open;
@@ -41,16 +42,21 @@
       if (!syncDrawer()) return;
       // 主题稍后才会解除左栏的 inert，等它处理完再移入焦点。
       requestAnimationFrame(() => {
-        if (drawer.checked && narrow.matches) $(".md-sidebar--primary a[href]")?.focus({ preventScroll: true });
+        if (drawerOpen()) $(".md-sidebar--primary a[href]")?.focus({ preventScroll: true });
       });
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape" || e.defaultPrevented || !drawerOpen()) return;
+      drawer.click();
+      opener.focus();
     });
     narrow.addEventListener("change", syncDrawer);
     window.document$?.subscribe(syncDrawer);
   }
 
-  // ── 当按钮用的 label（抽屉、侧栏里展开下一层）──
+  // ── 当按钮用的 label（浮动目录、侧栏里展开下一层）──
   document.addEventListener("change", e => {
-    if (!e.target.matches?.(".md-nav__toggle")) return;
+    if (!e.target.matches?.(".md-sidebar--primary .md-nav__toggle")) return;  // 浮动目录由 toc.js 同步
     $(`label[role=button][for="${CSS.escape(e.target.id)}"]`)?.setAttribute("aria-expanded", String(e.target.checked));
   });
   document.addEventListener("keydown", e => {
@@ -58,9 +64,6 @@
     if (e.key === " " && e.target.matches?.("label[role=button]")) {  // 主题只处理了回车
       e.preventDefault();
       if (!e.repeat) e.target.click();
-    } else if (e.key === "Escape" && drawer?.checked && narrow.matches) {
-      drawer.click();
-      opener.focus();
     }
   });
 

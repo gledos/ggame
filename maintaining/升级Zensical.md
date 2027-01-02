@@ -6,12 +6,14 @@
 
 `scripts/sitebuild/theme_vendor.py` 校验上游原始 bundle 的 SHA-256。脚本内容变化会中止构建。用新版 zensical-ui 包内的 `templates/assets/javascripts/bundle.*.min.js` 对照旧版，逐项确认后再用 `shasum -a 256` 计算原文件摘要，更新版本注释和摘要。不要用已经打过补丁的产物计算。
 
+核对 `PATCHES` 里的每一项。每段原文都应只出现一次，构建报错会给出补丁名称和匹配次数。还要查注入代码引用的压缩函数名，逐个对照新旧定义。即使原文匹配成功，同一个短名也可能已经指向别的函数。
+
 +   检查主题为普通表格生成的滚动容器。正文中各表合计达到 500 行（按 `<tr>` 计）时，`scripts/sitebuild/image_layout.py` 会为不带属性且未嵌套的表格预先生成同样的 `.md-typeset__scrollwrap > .md-typeset__table`，避免浏览器首次排版后再移动表格。主题脚本跳过已包装的表格。若上游已经跳过它们，移除对应选择器补丁。若结构变化，同步更新构建脚本。检查普通页和长表页之间来回换页、窄屏横向滚动、折叠、页内查找、表头朗读及打印，确保没有双层滚动容器。
 +   图片只应启动本站查看器。若上游已不再初始化 GLightbox，删除对应替换，保留正文图片标记。
 +   从游戏审批结果的目录点进 2017 年 10 月，再后退，确认两次都没有整页加载。[Zensical 0.1.9](https://github.com/zensical/zensical/pull/1283) 起站点地图保留 `~`。检查 `site/sitemap.xml` 里没有 `%7E`。
 +   正文的标题提示和脚注预览在第一次悬停、聚焦或触摸时才初始化。核对 `scripts/sitebuild/theme_vendor.py` 的 `ggTooltips`（标题用 mergeMap）、`ggFootnotes`（脚注用 switchMap）和主题挂载函数。脚注切换时立即移除旧预览，普通移出保留淡出。用《Sony》第 4 条脚注慢慢移入预览，检查 `footnotes.css` 里的 `.gg-footnote-gap` 与主题的上下偏移一致（16px）。淡出开始后，移回预览区域不应重新打开。用《Sony》测试连续悬停、按住编号拖出再松开、Esc、点击空白和滚出视口，确保预览不重叠、不残留。换页进入《灰度色调日》，检查首次悬停、键盘聚焦、移入预览内的链接和离开页面时的清理。触屏长按正文脚注编号时，`same-anchor.js` 通过聚焦打开预览。轻点仍跳转，预览打开时再次长按编号应显示原生菜单。若主题已按需初始化，删去对应补丁。构建后运行 `uv run --with playwright python tests/browser/test_instant_navigation.py`，用本机 Chrome 检查长表链接、这两类预览和窄屏抽屉。
 +   zensical-ui 0.0.48 起，媒体查询在[每次订阅时读取当前状态](https://github.com/zensical/ui/pull/365)，[退订时移除监听器](https://github.com/zensical/ui/pull/364)。反复跨过桌面和移动端断点，确认侧栏和目录正常切换。
-+   主题在换页时解绑旧目录的点击监听器。点目录外部时，主题直接取消勾选，不触发 `change`。`docs/js/toc.js` 在事件冒泡到 document 时同步 `aria-expanded`。检查换页后点击外部、键盘操作和焦点恢复。
++   主题在换页时解绑旧目录的点击监听器。点目录外部时，主题直接取消勾选，不触发 `change`。`docs/js/toc.js` 在事件冒泡到 document 时同步 `aria-expanded`。空格键由 `docs/js/a11y.js` 统一处理，回车键由主题处理。检查换页后点击外部、键盘操作和焦点恢复。
 +   在 Chrome 中循环切换游戏目录、《国际桥牌社》和《长津湖》60 次，分段强制垃圾回收，确认旧文章和事件监听器数量不随换页持续增长。
 
 ## 再核对构建输出

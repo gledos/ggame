@@ -7,14 +7,12 @@ import hashlib
 
 from .site import BuildError
 
-LIGHTBOX = '...[w(".glightbox",e)].filter(a=>a.length>0).map(a=>uc(a)),'
-
-
 # zensical-ui 0.0.48。校验整份原始脚本，升级时逐项核对补丁。
 UPSTREAM_SHA256 = "7ed7bb52e87859b71be882abdf96150e860bb2171d37d3a147a5b5c97a9b1f83"
 
 
-# j 是 Observable。标题用 mergeMap (oe)，脚注用 switchMap (g)，换页退订时一起清理。
+# 升级时核对函数定义，同一短名可能改指别的函数。
+# j 是 Observable，oe 是 mergeMap（同时挂载多个标题），g 是 switchMap（只保留当前脚注）。
 # 在捕获阶段挂载，目标上的监听器仍能收到第一次事件。
 TOOLTIPS = """
 function ggTooltips(root, selector, feature, mount) {
@@ -105,29 +103,38 @@ function ggFootnotes(root, mount) {
   }).pipe(g(preview => preview));
 }
 """
+# 名称、上游片段、替换内容。按顺序应用，脚注弹窗依赖前面插入的挂载函数。
+PATCHES = (
+    ("停用主题灯箱", '...[w(".glightbox",e)].filter(a=>a.length>0).map(a=>uc(a)),', ""),
+    # 刷新已还原左栏时跳过第一次居中，后续挂载照常处理。
+    ("刷新后保留左栏位置",
+     'f.scrollTo({top:p-d/2})',
+     'f.hasAttribute("data-gg-restored")?f.removeAttribute("data-gg-restored"):f.scrollTo({top:p-d/2})'),
+    ("插入提示挂载函数",
+     "function xc(e,t){", TOOLTIPS + "function xc(e,t){"),
+    ("按需挂载标题提示",
+     '...w("[title]:not([data-preview])",e).filter(()=>J("content.tooltips")).map(a=>rt(',
+     'ggTooltips(e,"[title]:not([data-preview])","content.tooltips",a=>rt('),
+    ("按需挂载脚注预览",
+     '...w(".footnote-ref",e).filter(()=>J("content.footnote.tooltips")).map(a=>Jr(',
+     'ggFootnotes(e,(a,append)=>Jr('),
+    ("接管脚注弹窗的插入",
+     's.next(u),document.body.append(u),()=>u.remove()', 's.next(u),append(u),()=>u.remove()'),
+    # 长表页由 image_layout.py 提前生成同样的滚动容器，换页时也不能再套一层。
+    ("跳过已包装的长表",
+     'w("table:not([class])",e).map(a=>bc(a))',
+     'w("table:not([class]):not(.md-typeset__table > table)",e).map(a=>bc(a))'),
+)
 
 
 def patch_theme(text: str) -> str:
-    hint = "请按 maintaining/升级Zensical.md核查 scripts/sitebuild/theme_vendor.py"
+    hint = "请按 maintaining/升级Zensical.md 核查 scripts/sitebuild/theme_vendor.py"
     if hashlib.sha256(text.encode()).hexdigest() != UPSTREAM_SHA256:
         raise BuildError(f"主题脚本已变化，未应用本地补丁。{hint}")
-    for before, after in (
-        (LIGHTBOX, ""),
-        # 刷新已还原左栏时跳过第一次居中，后续挂载照常处理。
-        ('f.scrollTo({top:p-d/2})',
-         'f.hasAttribute("data-gg-restored")?f.removeAttribute("data-gg-restored"):f.scrollTo({top:p-d/2})'),
-        ("function xc(e,t){", TOOLTIPS + "function xc(e,t){"),
-        ('...w("[title]:not([data-preview])",e).filter(()=>J("content.tooltips")).map(a=>rt(',
-         'ggTooltips(e,"[title]:not([data-preview])","content.tooltips",a=>rt('),
-        ('...w(".footnote-ref",e).filter(()=>J("content.footnote.tooltips")).map(a=>Jr(',
-         'ggFootnotes(e,(a,append)=>Jr('),
-        ('s.next(u),document.body.append(u),()=>u.remove()', 's.next(u),append(u),()=>u.remove()'),
-        # 长表页由 image_layout.py 提前生成同样的滚动容器，换页时也不能再套一层。
-        ('w("table:not([class])",e).map(a=>bc(a))',
-         'w("table:not([class]):not(.md-typeset__table > table)",e).map(a=>bc(a))'),
-    ):
-        if text.count(before) != 1:
-            raise BuildError(f"主题补丁匹配数量异常。{hint}")
+    for name, before, after in PATCHES:
+        count = text.count(before)
+        if count != 1:
+            raise BuildError(f"主题补丁「{name}」应匹配 1 处，实际匹配 {count} 处。{hint}")
         text = text.replace(before, after)
     return text
 

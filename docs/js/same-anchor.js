@@ -1,9 +1,7 @@
-// 页内锚点和脚注的触摸操作。
-//
-// 再点一次同一个页内链接时也要滚过去。
-// 主题开了 navigation.instant 后，网址里已经是这个 #锚点就什么都不做：点了「简易内容」、自己滚回顶部、再点就没有反应。
+// 重复点击当前锚点时重新定位。触屏长按脚注编号时打开预览。
 (() => {
   "use strict";
+  // 即时导航遇到相同网址会跳过滚动。读者滚开后再点同一个链接，仍应回到目标。
   document.addEventListener("click", e => {
     const link = e.target.closest("a[href]");
     if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.closest(".heimu")) return;

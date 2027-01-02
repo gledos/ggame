@@ -7,6 +7,14 @@
   syncLayout();
   narrow.addEventListener("change", syncLayout);
 
+  function syncExpanded() {
+    const toggle = document.getElementById("__toc");
+    const button = document.getElementById("gg-toc-button");
+    if (!toggle || !button) return;
+    const expanded = String(toggle.checked);
+    if (button.getAttribute("aria-expanded") !== expanded) button.setAttribute("aria-expanded", expanded);
+  }
+
   function setup() {
     const toggle = document.getElementById("__toc");
     const button = document.querySelector(".md-sidebar--secondary .md-sidebar-button");
@@ -20,33 +28,23 @@
     button.setAttribute("role", "button");
     button.setAttribute("aria-label", "目录");
     button.setAttribute("aria-controls", panel.id);
-    const sync = () => button.setAttribute("aria-expanded", String(toggle.checked));
-    sync();
-    toggle.addEventListener("change", sync);
-    // 主题已经会在聚焦 label 时把 Enter 转成点击。
-    button.addEventListener("keydown", e => {
-      if (e.key === " ") {
-        e.preventDefault();
-        if (!e.repeat) button.click();
-      }
-    });
+    syncExpanded();
+    toggle.addEventListener("change", syncExpanded);
     panel.addEventListener("click", e => {
       if (toggle.checked && e.target.closest("a[href]")) {
         toggle.checked = false;
-        sync();
+        syncExpanded();
       }
     });
   }
 
   // 主题在 body 上点击目录外时直接取消勾选，不触发 change。
-  document.addEventListener("click", () => {
-    document.querySelector('#__toc:not(:checked) ~ .md-sidebar-button__wrapper [aria-expanded="true"]')
-      ?.setAttribute("aria-expanded", "false");
-  });
+  document.addEventListener("click", syncExpanded);
 
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape" || e.defaultPrevented || e.composedPath().some(node => node instanceof HTMLDialogElement)) return;
-    const button = document.querySelector("#__toc:checked ~ .md-sidebar-button__wrapper .md-sidebar-button");
+    if (!document.getElementById("__toc")?.checked) return;
+    const button = document.getElementById("gg-toc-button");
     if (!button?.getClientRects().length) return;
     button.click();
     button.focus();
