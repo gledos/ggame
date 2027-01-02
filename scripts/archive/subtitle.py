@@ -4,7 +4,7 @@
 # ///
 """取哔哩哔哩视频的字幕，存成带时间的文本，供写稿时查。只读，不下载视频。
 
-B 站登录后才给字幕，要读 Chrome 里那个网站的登录，所以在终端面板里运行（见 LIA-ARCHIVE-DETAILS「要登录才能看的内容」）：
+B 站登录后才给字幕，要读 Chrome 里那个网站的登录，所以在终端面板里运行（见 LIA-ARCHIVE-DETAILS「登录」）：
 
     uv run scripts/archive/subtitle.py 输出目录 名字=视频网址 [名字=视频网址 …]
 
@@ -85,7 +85,7 @@ def main() -> int:
     try:
         cookies = {one["name"]: one["value"] for one in read_cookies(cookie_hosts(HOME))}
     except ChromeError as error:
-        sys.exit(f"subtitle.py: {error}。这个脚本要在终端面板里运行。")
+        sys.exit(f"subtitle.py: {error}")
     if "SESSDATA" not in cookies:
         sys.exit("subtitle.py: Chrome 里没有登录 B 站。")
     out = Path(sys.argv[1])

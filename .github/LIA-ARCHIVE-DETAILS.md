@@ -34,7 +34,9 @@
 
 能用正式版 Chrome 就用 Chrome：脚本开无窗口的临时会话，需要登录时只读取那个网站的 Cookie，用完就关。Lia 的账号登录在 Chrome 里。NGA 的账号登录在 `bbs.nga.cn`，别的 NGA 域名都换成它。
 
-日志说「系统不让读取 Chrome 的文件」时，是 macOS 没有允许：要由 Lia 在「系统设置 → 隐私与安全性 → 完全磁盘访问权限」里打开 Claude Code（2026-12-29 开过，更新后可能要重开）。重试、复制文件都没有用，也不要另找办法去读，在那之前先找不用登录的来源。
+**要读 Chrome 登录的命令，都在终端面板里运行**（Claude 桌面应用的 `run_in_terminal`），`read.py`、`archive.py`、`batch.py`、`subtitle.py`、`tab_group.py` 都一样。普通的 Bash 命令会被 macOS 拦住，日志说「系统不让读取 Chrome 的文件」，这时换到终端面板运行同一条命令，不用请 Lia 改系统设置。
+
+终端面板不收中文。命令里有中文路径或群组名时，先写进草稿目录里的脚本文件，第一行 `cd` 到工作树，再运行 `sh 脚本文件`。
 
 **V2EX 不用登录**：网页拦截脚本，`archive.py` 自动改用公开接口取主楼和全部回复，拼成单页文件存进 Zotero。两种网络存档都存不了它。
 
@@ -82,7 +84,7 @@ uv run scripts/archive/archive.py 原网址 --page docs/路径/页面.md --open-
 
 ### 哔哩哔哩视频的字幕
 
-想知道视频里说了什么，先取字幕，不用下载视频。B 站登录后才给字幕，要读 Chrome 的登录，所以在**终端面板**里运行（Claude 桌面应用的 `run_in_terminal`，和 `tab_group.py` 一样），Bash 会被 macOS 拦住：
+想知道视频里说了什么，先取字幕，不用下载视频。B 站登录后才给字幕，要读 Chrome 的登录，所以在[终端面板](#登录)里运行：
 
 ```sh
 uv run scripts/archive/subtitle.py 输出目录 名字=视频网址

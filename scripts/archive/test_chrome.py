@@ -62,7 +62,7 @@ class HeadlessFetch(unittest.TestCase):
         hosts = chrome.cookie_hosts("https://www.zhihu.com/question/1")
         with patch.object(chrome.sqlite3, "connect", side_effect=sqlite3.OperationalError("unable to open database file")):
             with patch.object(chrome.Path, "open", side_effect=PermissionError(1, "Operation not permitted")), \
-                    self.assertRaisesRegex(chrome.ChromeError, "系统不让读取"):
+                    self.assertRaisesRegex(chrome.ChromeError, "系统不让读取.*终端面板"):
                 chrome.read_cookies(hosts)
             with patch.object(chrome.Path, "open"), self.assertRaises(sqlite3.OperationalError):  # 读得到，是别的毛病
                 chrome.read_cookies(hosts)

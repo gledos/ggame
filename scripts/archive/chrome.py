@@ -19,7 +19,7 @@ from pathlib import Path
 PROXIES = ("HTTPS_PROXY", "HTTP_PROXY", "ALL_PROXY", "https_proxy", "http_proxy", "all_proxy")
 NO_COOKIES = ("xiaohongshu.com", "rednote.com", "xhslink.com")  # 小红书
 
-NOT_ALLOWED = "系统不让读取 Chrome 的文件，没能带上登录。重试没有用，不要另找办法去读，告诉 Lia"
+NOT_ALLOWED = "系统不让读取 Chrome 的文件，没能带上登录。换到 Claude 的终端面板里运行同一条命令，见 LIA-ARCHIVE-DETAILS「登录」"
 
 
 class ChromeError(RuntimeError):
