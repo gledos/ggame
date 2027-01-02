@@ -26,6 +26,53 @@ NEW, OLD, OLDER = (f"https://web.archive.org/web/{t}/{URL}" for t in ("202612280
 OK, BAD, UNSURE = (Verdict(s, s) for s in ("ok", "incomplete", "uncertain"))
 
 
+class Tweets(unittest.TestCase):
+    OLD, NEW = "1596535092595331072", "2004745211688128922"  # 2022-11、2025-12
+
+    def find(self, tweet, *stamps):
+        def listed(url, prefix=False, failed=None):
+            self.asked.append(url.split("/")[2])
+            self.assertTrue(prefix)
+            return [f"https://web.archive.org/web/{t}/{url}{tail}" for t, tail in stamps if url.startswith("https://x.com")]
+
+        self.asked = []
+        with patch.object(internet_archive, "ia_existing", side_effect=listed):
+            return [s[28:] for s in internet_archive.tweet_snapshots(f"https://x.com/a/status/{tweet}")]
+
+    def test_new_tweets_are_looked_up_too(self):
+        self.assertEqual(self.find(self.NEW, ("20261008035408", "")), [f"20261008035408/https://x.com/a/status/{self.NEW}"])
+        self.assertEqual(self.asked, ["x.com"])  # 那时已经没有 twitter.com 网址
+        self.find(self.OLD)
+        self.assertEqual(self.asked, ["twitter.com", "mobile.twitter.com", "x.com"])
+
+    def test_busy_is_not_the_same_as_none(self):
+        failed = []
+        with redirect_stderr(io.StringIO()), patch.object(internet_archive, "fetch", side_effect=OSError("503")):
+            self.assertEqual(internet_archive.tweet_snapshots(f"https://x.com/a/status/{self.NEW}", failed), [])
+        self.assertEqual(failed, [f"https://x.com/a/status/{self.NEW}"])
+
+    def test_addresses_with_options_count_but_other_pages_do_not(self):
+        found = self.find(self.OLD, ("20230101000000", "?s=20"), ("20230102000000", "/photo/1"), ("20230103000000", "9"), ("20230104000000", "/likes?s=20"))
+        self.assertEqual(found, [f"20230101000000/https://x.com/a/status/{self.OLD}?s=20"])
+
+    def test_periods_that_kept_the_text_come_first(self):
+        shells = [(f"2025{m:02}01000000", "") for m in range(1, 9)]
+        found = self.find(self.OLD, *shells, ("20230101000000", ""), ("20260922000000", ""))
+        self.assertEqual([s[:8] for s in found], ["20230101", "20250101", "20250201", "20250301", "20260922"])
+
+    def test_tweets_do_not_wait_for_archive_today(self):
+        tweet = f"https://x.com/a/status/{self.NEW}"
+        with patch.object(archive_today, "at_mementos", side_effect=OSError("太频繁")):
+            self.assertTrue(archive_today.at_old_note(tweet).startswith(archive_today.TWEET_UNKNOWN))
+            self.assertFalse(archive_today.at_old_note("https://example.org/1").startswith(archive_today.TWEET_UNKNOWN))
+        for mementos, error, look in (([], None, False), (["https://archive.md/1"], None, True), (None, OSError("太频繁"), False)):  # 找到了才要先看
+            source = archive.Source(tweet)
+            with (redirect_stderr(io.StringIO()), patch.object(archive, "download_original", return_value=False), patch.object(archive, "tweet_snapshots", return_value=[]),
+                  patch.object(archive_today, "at_mementos", return_value=mementos, side_effect=error)):
+                archive.process(source, {}, MagicMock(), False)
+            self.assertEqual(source.look, look)
+
+
 class ReuseSnapshot(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()

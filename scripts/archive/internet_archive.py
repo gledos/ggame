@@ -22,8 +22,10 @@ from footnote import TWEET_URL, tweet_time
 from machine_lock import machine_lock
 from sites import SiteRefused
 
-# 2023年6月30日 起 Twitter 要求登录才能看推文，此后 Internet Archive 基本存不到推文正文。
-TWEET_ARCHIVABLE_BEFORE = 1688083200  # 2023-06-30 00:00 UTC
+# 2027-01-02 抽查：Internet Archive 不收推文，但别人存的快照一直在增加。2024年6月 到 2026年8月 存的多半只有脚本，
+# 之前和 2026年9月 以后存的有正文。看的是哪天存的，不是推文哪天发的：老推文也可能最近才被人存下。
+TWEET_SHELLS = ("202406", "202609")
+TWITTER_COM_ENDED = 1735689600  # 2025-01-01 00:00 UTC，此后发的推文没有 twitter.com 网址的快照
 
 
 class ExcludedFromWayback(RuntimeError):
@@ -163,10 +165,10 @@ def latest_today(url: str) -> str:
     return link
 
 
-def ia_existing(url: str) -> list[str]:
-    """Internet Archive 里已有的快照，从旧到新。查询失败时当作没有。"""
+def ia_existing(url: str, prefix: bool = False, failed: list[str] | None = None) -> list[str]:
+    """Internet Archive 里已有的快照，从旧到新。查询失败时返回空的，网址记进 failed。prefix：网址后面还有别的也算，和 网址* 一样。"""
     query = urllib.parse.urlencode({"url": url, "output": "json", "filter": "statuscode:200",
-                                    "fl": "timestamp,original", "collapse": "digest"})
+                                    "fl": "timestamp,original", "collapse": "digest"} | ({"matchType": "prefix"} if prefix else {}))
     try:
         body, _ = fetch(f"https://web.archive.org/cdx/search/cdx?{query}", tries=2, timeout=30)
         rows = json.loads(body or b"[]")[1:]
@@ -178,21 +180,24 @@ def ia_existing(url: str) -> list[str]:
                 if excluded(reason):
                     raise ExcludedFromWayback() from reason
         log(f"  旧快照没查成，当作没有：{error}")
+        if failed is not None:
+            failed.append(url)
         return []
     return [f"https://web.archive.org/web/{t}/{ascii_url(o)}" for t, o in rows]
 
 
-def tweet_snapshots(url: str) -> list[str]:
-    """登录墙之前发布的推文：到 Internet Archive 找 twitter.com、x.com 等几种地址的已有快照。
+def tweet_snapshots(url: str, failed: list[str] | None = None) -> list[str]:
+    """推文已有的快照，最多五份，从旧到新。twitter.com、x.com 和后面带 ?s=20 之类的都找，多半有正文的先挑。
     账号改过名时，旧用户名下的快照找不到，需要手动查。"""
     match = TWEET_URL.match(url)
-    if not match or tweet_time(int(match.group(2))) >= TWEET_ARCHIVABLE_BEFORE:
+    if not match:
         return []
     user, tweet = match.group(1, 2)
-    found: list[str] = []
-    for host in ("twitter.com", "mobile.twitter.com", "x.com"):
-        found += [s for s in ia_existing(f"https://{host}/{user}/status/{tweet}") if s not in found]
-    return found[:8]
+    hosts = ("twitter.com", "mobile.twitter.com", "x.com") if tweet_time(int(tweet)) < TWITTER_COM_ENDED else ("x.com",)
+    found = {s: re.search(r"/web/(\d+)/", s)[1] for host in hosts for s in ia_existing(f"https://{host}/{user}/status/{tweet}", True, failed)
+             if re.search(rf"/{tweet}/?(?:\?.*)?$", s)}  # 不要 /likes 这些；/photo/1 抽到的都没有正文
+    best = sorted(found, key=lambda s: (TWEET_SHELLS[0] <= found[s] < TWEET_SHELLS[1], found[s]))
+    return sorted(best[:5], key=found.get)
 
 
 def excluded(error: OSError) -> bool:

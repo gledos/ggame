@@ -65,7 +65,7 @@ from capture import browser_fetch, headless_fetch, public_page  # noqa: E402
 from internet_archive import (ExcludedFromWayback, SnapshotUnreachable, drop_unfinished, fetch_new_snapshot, first_capture, ia_existing, ia_raw, ia_save,  # noqa: E402
                               keep_unfinished, lost_images, minutes_old, tweet_snapshots, unfinished)
 from verify import Qwen, Verdict, verify  # noqa: E402
-from archive_today import ArchiveMismatch, NO_OLD, CaptchaNeeded, at_old_note, at_save  # noqa: E402
+from archive_today import ArchiveMismatch, NO_OLD, TWEET_UNKNOWN, CaptchaNeeded, at_old_note, at_save  # noqa: E402
 from download import comparable_url, fetch, log  # noqa: E402
 from judge import coverage, is_pdf, is_shell, looks_blocked, looks_gone, normalize, page_text, too_early, without_embeds  # noqa: E402
 import site_rules  # noqa: E402
@@ -494,7 +494,10 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
     else:
         log(f"Internet Archive 查旧快照：{source.url}")
         try:
-            existing = tweet_snapshots(source.url) or ia_existing(source.url)
+            failed: list[str] = []
+            existing = tweet_snapshots(source.url, failed) if footnote_mod.TWEET_URL.match(source.url) else ia_existing(source.url, failed=failed)
+            if failed:
+                source.notes.append("Internet Archive 太忙，旧快照没查全，不能当成没有；不用等，先照别的提示做，过后重跑一次")
         except ExcludedFromWayback as error:
             source.notes.append(f"Internet Archive：{error}")
             ia_skip = True
@@ -596,7 +599,7 @@ def process(source: Source, keys: dict | None, qwen: Qwen, skip_at: bool, fresh:
     if not source.ia and not source.at:
         if at_blocked and not submit:
             source.notes.append(f"两种网络存档都不提交，只存进 Zotero；{(old := at_old_note(source.url))}")
-            source.look = old != NO_OLD
+            source.look = old != NO_OLD and not old.startswith(TWEET_UNKNOWN)
         else:
             source.notes.append("两种网络存档都没有成功；只存进 Zotero")
 

@@ -18,6 +18,7 @@ import images
 import sites
 from box import SCREEN, BoxTab
 from download import comparable_url, fetch, log
+from footnote import TWEET_URL
 from machine_lock import LOCK_FOLDER, machine_lock
 from judge import BLOCK_MARKERS, blocked_title, coverage, normalize, too_early
 from sites import SiteRefused
@@ -181,12 +182,15 @@ def at_wait(tab: BoxTab, deadline: float, url: str = "") -> tuple[str, dict, boo
 
 
 NO_OLD = "archive.today 没有旧快照"
+TWEET_UNKNOWN = "archive.today 的旧快照暂时查不到，不用等，也不要另外去查，先发频道，过后重跑一次"
 
 
 def at_old_note(url: str) -> str:
     try:
         old = at_mementos(url)
     except OSError as error:
+        if TWEET_URL.match(url):  # 新推文多半没有，不值得等
+            return f"{TWEET_UNKNOWN}（{error}）"
         return f"archive.today 的旧快照暂时查不到（{error}）"
     return f"archive.today 有旧快照，没有核对，能用就引用：{old[-1]}" if old else NO_OLD
 

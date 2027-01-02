@@ -112,6 +112,9 @@ python3 scripts/archive/batch.py --list 待存档.md
 +   两种都存不了的网站，只存 Zotero，并记入 [`scripts/archive/archive_unavailable.yml`](../scripts/archive/archive_unavailable.yml)，
     以后不再提交，加 `--fresh` 也不提交，要再试就改清单。只有一种存不了时，也记下来，注明是哪一种（例如 YouTube 只用 Internet Archive，视频文件由它在后台慢慢存）。
 +   清单中的「否」只表示现在存不了、不提交新的。以前存的可能有正文，也可能是空壳，要看具体网页，所以 Internet Archive 的旧快照每次都会找，核对过才用。archive.today 的旧快照用 `archive.today/timemap/网址` 查，不开浏览器也不用验证；标「否」时只在提示里列出来，要打开看过再用。
++   **推文**由 `archive.py` 两边都查旧快照，不用另外手工查，也不要自己写脚本逐条查，会被限流：
+    +   两边都有人一直在存，新旧推文都可能有。Internet Archive 的有些只有脚本，核对有正文才用。
+    +   没有，或者限流、太忙没查成，就先发到[频道](LIA-ARCHIVE.md#频道待发清单)，不用等。没查成的过后重跑一次。
 +   清单中的「略」表示主动跳过该服务。SteamGridDB 的标志来源只保存到 Zotero，无需网络存档。
 +   清单按域名匹配，子域名也算；只有一部分存不了时可以写到路径，例如 `example.com/search`。几条都符合时用写得最细的一条，与先后无关。
 +   存不了的网站由脚本自己发现，不用等人登记。每次新存的结果都记在 `~/.local/share/ggame-archive/site-results.jsonl`，几个会话共用。同一网站连着两个不同网址存坏（以前存成过的要三个），就不再往那一边提交：Internet Archive 只找旧快照，archive.today 跳过。存好一次就重新计算。存坏的记录满 30 天不再计数，以后存这个网站的新来源时才会再试，不会自动补存旧网址。这样停手的，加 `--fresh` 可以强制提交。原网站拒绝 archive.today 时，从进度页的状态码看出来，一分半钟后放弃并记下，不等到超时。断网、超时、对方太忙和原网页已经不在的不算。
